@@ -12,3 +12,15 @@ This is the public, technical implementation record for the existing `gs-command
 - Existing Space board remains authoritative. No private import, schedule changes, new workers, paid resources or cutover has occurred.
 
 Exact next action: implement and test identity/authorization/storage and owner login independently of mailbox provisioning; verify current secure execution mechanisms and service regressions before deployment.
+
+## 2026-11-30 — R2 implementation candidate
+- Implemented schema-2 session identities, preserved retired sessions, support-only helpers, one explicit task owner and assignment-bound acknowledged handoffs. Worker credentials bind exact session/type/role/scopes and reject broad or ambiguous credentials.
+- Implemented same-origin Google owner login with PKCE/state validation and an HttpOnly session, CSRF protection, compact dashboard, task/message controls and hub discovery. Owner setup-key entry is unnecessary.
+- Implemented revision CAS plus independent saved-revision readback, guarded source-hash-verified private import, full untrusted Gmail MIME reads, exact owner-authorized sends, single-attempt reservations and provider receipts. Unknown delivery cannot automatically resend.
+- Local full existing service suite passed 130 checks before the final assignment-lease regression; focused final command/import/Gmail suite passed 23 checks. Full final suite and GitHub CI/mobile fixture are next. Existing branch Studio/ClipLock runs before this change were successful.
+- Local browser installation is blocked by its download host and the preinstalled Chromium launcher lacks its binary. The focused mobile fixture will run in GitHub Actions before deployment; no browser pass is claimed yet.
+- Verified the six existing GS schedules. Their available configuration contains no secret-injection field and no attached executor details; secure credential delivery and actual scheduled API receipts remain unresolved. Schedules have not changed.
+- Render connector supports deployment/configuration writes but not reading existing secret variables. The Dashboard requires sign-in. Existing live health verifies Dropbox and Google OAuth configuration; it does not verify GS Gmail configuration or worker credentials. The connected Gmail accounts do not include the GS mailbox.
+- No private board import or cutover has occurred. Current source snapshot and known identities remain private. No operational send, new worker, new schedule, paid service or protected media-engine change occurred.
+
+Exact next action: publish this candidate through the connected GitHub API, run CI including the mobile fixture, resolve failures, then deploy the validated existing-service release. Preserve private source history separately and report credential/cutover gates to GS 00.

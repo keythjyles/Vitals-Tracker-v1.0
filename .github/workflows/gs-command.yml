@@ -1,13 +1,21 @@
 name: GS Command regression
 on:
   push:
-    branches: [gs-command-center-r1]
+    branches: [main, gs-command-center-r1]
     paths:
-      - 'tools-home/services/previewlock-api/gs-command*'
+      - 'tools-home/services/previewlock-api/**'
+      - 'tools-home/tools/command-center/**'
+      - 'tools-home/index.html'
+      - 'tools-home/tools-manifest.json'
+      - 'tools-home/source/tools-manifest.json'
       - '.github/workflows/gs-command.yml'
   pull_request:
     paths:
-      - 'tools-home/services/previewlock-api/gs-command*'
+      - 'tools-home/services/previewlock-api/**'
+      - 'tools-home/tools/command-center/**'
+      - 'tools-home/index.html'
+      - 'tools-home/tools-manifest.json'
+      - 'tools-home/source/tools-manifest.json'
       - '.github/workflows/gs-command.yml'
 permissions:
   contents: read
@@ -18,6 +26,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: node --test tools-home/services/previewlock-api/gs-command.test.mjs
+          node-version: '24'
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: node --test tools-home/services/previewlock-api/*.test.mjs
       - run: node --check tools-home/services/previewlock-api/server.js
+      - run: node --check tools-home/tools/command-center/app.mjs
+      - run: npm install --prefix /tmp/gs-command-browser --no-audit --no-fund playwright@1.62.1
+      - run: node /tmp/gs-command-browser/node_modules/playwright/cli.js install --with-deps chromium
+      - run: node tools-home/tools/command-center/tests/browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
