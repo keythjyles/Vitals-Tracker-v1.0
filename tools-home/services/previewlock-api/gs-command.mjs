@@ -5,8 +5,8 @@ const roles=['00','01','02','03','04','05'];
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length>0&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 export function principal(header,env=process.env){
  const key=typeof header==='string'&&header.startsWith('Bearer ')?header.slice(7):'';
- if(same(key,env.GS_COMMAND_OWNER_TOKEN))return 'owner';
  const matches=roles.filter(r=>same(key,env['GS_COMMAND_WORKER_'+r+'_TOKEN']));
+ if(same(key,env.GS_COMMAND_OWNER_TOKEN))matches.push('owner');
  return matches.length===1?matches[0]:null;
 }
 export function applyEvent(state,event,actor,now=new Date().toISOString()){
@@ -49,8 +49,8 @@ export async function handleCommand(req,res,u,getToken){
  if(read.ok){ledger=await read.json();rev=JSON.parse(read.headers.get('dropbox-api-result')||'{}').rev;if(!rev||ledger.schema!==1)return send(502,{error:'invalid_storage'})}
  else if(read.status!==409||!(await read.text()).includes('not_found'))return send(502,{error:'read_failed'});
  if(req.method==='GET')return send(200,{ledger,rev,actor});
- let raw='',size=0;for await(const c of req){size+=c.length;if(size>32768)return send(413,{error:'too_large'});raw+=c.toString()}
- let body;try{body=JSON.parse(raw)}catch{return send(400,{error:'invalid_json'})}
+ let chunks=[],size=0;for await(const c of req){size+=c.length;if(size>32768)return send(413,{error:'too_large'});chunks.push(c)}
+ let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return send(400,{error:'invalid_json'})}
  let next;try{next=applyEvent(ledger,body.event,actor)}catch(e){return send(409,{error:e.message})}
  if(next===ledger)return send(200,{rev,persisted:true,idempotent:true});
  if((body.rev??null)!==rev)return send(409,{error:'reload_required'});
