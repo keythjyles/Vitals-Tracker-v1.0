@@ -1,6 +1,7 @@
 // GS PreviewLock — practical Dropbox upload and playback service.
 import http from 'node:http';
 import {handleCommand} from './gs-command.mjs';
+import {handleGsGmail} from './gs-gmail-route.mjs';
 import {handleJokeProject} from './joke-project.mjs';
 import {listAssets} from './asset-catalog.mjs';
 import {geminiConfiguration,geminiHealth,checkGeminiAccess,handleGeminiPreflight} from './gemini-preflight.mjs';
@@ -76,6 +77,7 @@ const server=http.createServer(async(req,res)=>{
  }
  if(req.method==='OPTIONS'){res.writeHead(204,{'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,x-asset-name,x-audio-id,x-audio-name,x-audio-info,x-audio-sha256','access-control-allow-methods':'GET,POST,OPTIONS'});return res.end()}
  if(await handleCommand(req,res,u,token))return;
+ if(await handleGsGmail(req,res,u))return;
  // FG-01 uses the private Drive master and a separately authenticated test operator.
  if(u.pathname==='/api/fieldguide/fg01'){
   try{return await handleFieldGuideGemini(req,res,u)}catch{return send(res,502,{error:'fieldguide_unavailable'})}
