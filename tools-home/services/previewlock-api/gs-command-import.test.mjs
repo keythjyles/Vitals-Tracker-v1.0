@@ -9,9 +9,11 @@ const ids = ['GS-A3-20261130T160000000Z-ABCDEFGH', 'GS-A3-20261130T160000000Z-AB
 const page = 'page_0123456789abcdef0123456789abcdef';
 function fixture() {
  const markdown = 'Fixture roster: ' + ids.join(' / ') + '\nGS-003 is owned by ' + ids[0] + '. Retired support is ' + ids[1] + '.';
- const block = {id: 'fixture-block', markdown, hash: createHash('sha256').update(markdown).digest('hex')};
+ const checksum = createHash('sha256').update(markdown).digest('hex');
+ const block = {id: 'fixture-block', markdown, hash: 'opaque-provider-revision-hash'};
  return {id: 'fixture-import-00001', authorizationRef: 'Explicit fixture migration; no cutover',
   snapshot: {content: {page_id: page, blocks: [block], through_sequence: 2}, metadata: {page_id: page, url: 'https://chatgpt.com/space/' + page}},
+  sourceDigests: {[block.id]: {providerHash: block.hash, sha256: checksum}},
   sessions: ids.map((id, i) => ({id, role: '03', workerType: 'chat', status: i ? 'RETIRED' : 'PAUSED',
    sessionRef: 'fixture-session-' + i, label: 'Fixture session ' + i, sourceBlockId: block.id})),
   tasks: [{id: 'GS-003', ownerId: ids[0], sourceBlockId: block.id}],

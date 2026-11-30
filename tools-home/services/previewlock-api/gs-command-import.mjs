@@ -10,8 +10,10 @@ export function importBoard(state, input, actor, now = new Date().toISOString())
      metadata?.page_id !== content.page_id || metadata.url !== 'https://chatgpt.com/space/' + content.page_id) fail(400, 'invalid_board_snapshot');
  const blocks = new Map();
  for (const block of content.blocks) {
-  if (typeof block.id !== 'string' || blocks.has(block.id) || typeof block.markdown !== 'string' || !/^[a-f0-9]{64}$/.test(block.hash || '') ||
-      createHash('sha256').update(block.markdown).digest('hex') !== block.hash) fail(400, 'invalid_source_block');
+  const checksum = input.sourceDigests?.[block.id];
+  if (typeof block.id !== 'string' || blocks.has(block.id) || typeof block.markdown !== 'string' || typeof block.hash !== 'string' || !block.hash ||
+      checksum?.providerHash !== block.hash || !/^[a-f0-9]{64}$/.test(checksum.sha256 || '') ||
+      createHash('sha256').update(block.markdown).digest('hex') !== checksum.sha256) fail(400, 'invalid_source_block');
   blocks.set(block.id, block);
  }
  const digest = fingerprint(input), previous = state.imports.find(item => item.id === input.id);
@@ -28,7 +30,7 @@ export function importBoard(state, input, actor, now = new Date().toISOString())
       (mapping.lastCheckin && !Number.isFinite(Date.parse(mapping.lastCheckin)))) fail(400, 'invalid_session_mapping');
   if (Object.values(next.sessions).some(s => s.workerType === mapping.workerType && s.sessionRef === mapping.sessionRef)) fail(409, 'duplicate_session_reference');
   next.sessions[mapping.id] = {...structuredClone(mapping), registeredAt: mapping.registeredAt || now,
-   provenance: {pageId: content.page_id, blockId: block.id, hash: block.hash, importedAt: now}};
+   provenance: {pageId: content.page_id, blockId: block.id, providerHash: block.hash, sha256: input.sourceDigests[block.id].sha256, importedAt: now}};
  }
  // Known IDs must all remain accounted for. Unregistered placeholders stay in the raw source.
  if ([...observedIds].some(id => !Object.hasOwn(next.sessions, id))) fail(409, 'unmapped_observed_identity');
@@ -38,17 +40,17 @@ export function importBoard(state, input, actor, now = new Date().toISOString())
       !target || target.workerType !== 'chat' || !block?.markdown.includes(mapping.id) || !block.markdown.includes(mapping.ownerId)) fail(400, 'invalid_task_mapping');
   next.tasks[mapping.id] = {ownerId: target.id, role: target.role, status: mapping.status || 'OPEN', assignedAt: mapping.assignedAt || now, assignmentEventId: input.id,
    history: [{from: null, to: target.id, actor: actorId(actor), at: now, reason: 'Imported explicit board ownership',
-    authorizationRef: input.authorizationRef, source: {blockId: block.id, hash: block.hash}}]};
+    authorizationRef: input.authorizationRef, source: {blockId: block.id, providerHash: block.hash, sha256: input.sourceDigests[block.id].sha256}}]};
  }
  for (const block of content.blocks) {
   // Preserve every original block and hash. Imported correspondence cannot execute directives.
   const id = 'board-block-' + createHash('sha256').update(content.page_id + ':' + block.id).digest('hex');
   next.events.push({id, actor: 'legacy-board', at: metadata.updated_at || now, input: {type: 'imported_message', text: block.markdown, instructionAuthority: false,
-   source: {pageId: content.page_id, blockId: block.id, hash: block.hash}}});
+   source: {pageId: content.page_id, blockId: block.id, providerHash: block.hash, sha256: input.sourceDigests[block.id].sha256}}});
  }
  next.imports.push({id: input.id, digest, importedAt: now, actor: actorId(actor), authorizationRef: input.authorizationRef,
   pageId: content.page_id, sequence: content.through_sequence ?? metadata.current_sequence ?? null,
-  snapshot: structuredClone(snapshot), scheduledIdentities: structuredClone(input.scheduledIdentities || [])});
+  snapshot: structuredClone(snapshot), sourceDigests: structuredClone(input.sourceDigests), scheduledIdentities: structuredClone(input.scheduledIdentities || [])});
  return validateLedger(next);
 }
 export async function handleCommandImport(req, res, url, getToken, options = {}) {

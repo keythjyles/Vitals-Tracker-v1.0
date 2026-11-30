@@ -24,3 +24,9 @@ Exact next action: implement and test identity/authorization/storage and owner l
 - No private board import or cutover has occurred. Current source snapshot and known identities remain private. No operational send, new worker, new schedule, paid service or protected media-engine change occurred.
 
 Exact next action: publish this candidate through the connected GitHub API, run CI including the mobile fixture, resolve failures, then deploy the validated existing-service release. Preserve private source history separately and report credential/cutover gates to GS 00.
+
+## 2026-11-30 — acceptance evidence and source preservation
+- Candidate 4eeb52a5395e6e5bfb79250f29d5be8a38580925 is reviewable as PR #53. GS Command CI 46482421950 and push CI 46482407126 passed, including all 131 service checks and the focused 390/360px browser fixture. Studio and ClipLock checks passed; CapLock completion is being monitored.
+- Browser fixture verified private entry, separate same-role sessions, stale-draft retention/retry, one saved message, inert inbound HTML, exact email authorization and invalidation after editing. It used synthetic providers and sent no real email.
+- Preserved all 88 current source blocks, 9 observed registered identities and the configuration of the existing 6 GS schedules in the designated private Dropbox source archive. Original provider revision hashes and separate SHA-256 content digests are retained. One provider hash is opaque rather than the plain-text checksum; the import validator now handles that correctly and rejects altered content.
+- This is source preservation, not a live-ledger import or cutover. Final source-digest patch is undergoing its own CI before merge/deployment. Authentication and secure scheduled credential-delivery gates remain as described above.
