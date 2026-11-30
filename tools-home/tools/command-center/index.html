@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GS Command Center · GS-TOOL-COMMAND · R1</title>
+<style>
+:root{color-scheme:dark}body{font:16px system-ui;background:#151515;color:#eee;max-width:760px;margin:auto;padding:16px}h1{font-size:22px}small{color:#bbb}article{border:1px solid #444;border-radius:10px;padding:12px;margin:10px 0}button{font:inherit;padding:10px;border-radius:8px}p{overflow-wrap:anywhere}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{color:#ddd}time{color:#aaa;font-size:14px}
+</style>
+<header><h1>GS Command Center</h1><button id="refresh">Refresh</button></header><small>GS-TOOL-COMMAND · R1</small>
+<p id="notice" role="status">Private connection not established. No live status available.</p>
+<section id="agents" aria-label="Agent roster"></section><h2>Assignments</h2><section id="tasks"></section><h2>Recent messages</h2><section id="messages"></section>
+<script type="module">
+const roles=['Command','Pighead Production','Engineering','Distribution','Turkey Production','Analytics'];
+const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+const agents=document.querySelector('#agents'),tasks=document.querySelector('#tasks'),messages=document.querySelector('#messages'),notice=document.querySelector('#notice');
+function render(ledger){
+ agents.replaceChildren();tasks.replaceChildren();messages.replaceChildren();
+ roles.forEach((name,i)=>{const role=String(i).padStart(2,'0'),a=ledger?.agents?.[role],row=el('article','');row.append(el('strong','GS '+role+' — '+name),el('p',a?a.status+' · last reported':'Not registered / not verified'));if(a){row.append(el('small',a.id),el('p',a.summary||''));if(a.lastCheckin)row.append(el('time',new Date(a.lastCheckin).toLocaleString()));}agents.append(row)});
+ for(const [id,t] of Object.entries(ledger?.tasks||{})){const row=el('article',id+' · GS '+t.role);row.append(el('p',t.agentId));tasks.append(row)}
+ for(const e of (ledger?.events||[]).filter(e=>e.input?.type==='message').slice(-20).reverse()){const row=el('article','');row.append(el('strong',e.actor),el('p',e.input.text),el('time',new Date(e.at).toLocaleString()));messages.append(row)}
+}
+render(null);
+async function refresh(){try{const r=await fetch('/api/gs-command',{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Error('Connection unavailable');const d=await r.json();if(d.ledger?.schema!==1)throw Error('Invalid ledger');render(d.ledger);notice.textContent='Verified snapshot received '+new Date().toLocaleTimeString()+'. Reported status is not proof of live execution.'}catch{render(null);notice.textContent='Private connection unavailable. No live status verified.'}}
+document.querySelector('#refresh').addEventListener('click',refresh);refresh();
+</script></html>
