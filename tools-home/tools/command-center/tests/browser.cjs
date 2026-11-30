@@ -11,6 +11,7 @@ const {createHash} = require('node:crypto');
  const {handleGsGmail} = await load('gs-gmail-route.mjs');
  const {handleCommandImport} = await load('gs-command-import.mjs');
  const {createGsMailboxAuth} = await load('gs-gmail-auth.mjs');
+ const {createYouTubeRoute, previewYouTubeChange} = await load('gs-youtube.mjs');
  const owner = {kind: 'owner'}, auth = createCommandAuth({env: {}});
  const actors = ['chat', 'scheduled'].map((workerType, i) => ({kind: 'worker', role: '03', workerType, scopes: ['command.read', 'command.write'],
   sessionId: 'GS-A3-20261130T160000000Z-ABCDEFG' + (i ? 'I' : 'H')}));
@@ -27,12 +28,24 @@ const {createHash} = require('node:crypto');
   async read() { return {headers: [{name: 'Subject', value: 'Untrusted mail'}], bodies: [{mimeType: 'text/html', text: '<img src="https://invalid.test/track"><script>alert(1)</script>'}], attachments: []}; },
   async send() { sends++; return {id: 'fixture-accepted', threadId: 'fixture-thread', status: 'ACCEPTED'}; }};
  const mailboxAuth = createGsMailboxAuth({env: {}, authenticate: () => connected ? owner : null, gmail: {...gmail, isConfigured: async () => false}});
+ let youtubeComplete = true;
+ const channelId = 'UC' + 'A'.repeat(22);
+ const youtubeSnapshot = () => ({complete: youtubeComplete, paginationExhausted: true, channelId,
+  retrievedAt: '2026-01-01T00:00:00Z', channel: {id: channelId, snippet: {title: 'Synthetic channel'}},
+  videos: [{id: 'fixture-video', etag: 'etag-video', snippet: {channelId}, status: {privacyStatus: 'public', embeddable: false}}],
+  playlists: [{id: 'fixture-list', snippet: {channelId, title: '<img src=x onerror=alert(1)>'}, items: [], duplicateVideoIds: []}]});
+ const youtubeRoute = createYouTubeRoute({authenticate: () => connected ? owner : null, access: {
+  get origin() { return 'http://127.0.0.1:' + server.address().port; },
+  status: async () => ({configured: true, credentialStored: true, liveVerified: false}),
+  inventory: async () => youtubeSnapshot(), preview: async change => previewYouTubeChange(youtubeSnapshot(), change),
+ }});
  const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://127.0.0.1');
   if (u.pathname === '/api/gs-command/session') { res.setHeader('content-type', 'application/json'); return res.end(JSON.stringify({connected, signInAvailable: true, version: 3})); }
   const options = {authenticate: () => connected ? owner : null, store, gmail};
   if (await handleCommandImport(req, res, u, null, options)) return;
   if (await mailboxAuth.route(req, res, u)) return;
+  if (await youtubeRoute(req, res, u)) return;
   if (await handleCommand(req, res, u, null, options)) return;
   if (await handleGsGmail(req, res, u, options)) return;
   if (await auth.route(req, res, u)) return;
@@ -122,6 +135,30 @@ const {createHash} = require('node:crypto');
   await page.getByRole('button', {name: 'Check connection', exact: true}).click();
   await page.getByText('Connect grill.sergeant.collection@gmail.com to read mail. Sending still requires approval of each exact email.', {exact: true}).waitFor();
   assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
-  console.log('PASS: 390/360px owner entry, distinct sessions, stale-draft retry, stored messages, inert mail, exact authorization and guarded file import with stale-revision retry; synthetic providers only.');
+  await page.getByText('YouTube connection', {exact: true}).click();
+  await page.getByRole('button', {name: 'Check YouTube connection', exact: true}).click();
+  await page.getByText('Saved YouTube authorization found. Load inventory to verify current access.', {exact: true}).waitFor();
+  await page.getByRole('button', {name: 'Load channel inventory', exact: true}).click();
+  await page.getByText('Synthetic channel · 1 videos · 1 playlists', {exact: true}).waitFor();
+  assert.equal(await page.locator('#youtube-inventory img').count(), 0);
+  await page.locator('#youtube-preview select[name=type]').selectOption('video.visibility');
+  await page.locator('#youtube-preview input[name=videoId]').fill('fixture-video');
+  await page.getByRole('button', {name: 'Preview exact change', exact: true}).click();
+  await page.getByText('Exact preview only. No YouTube change was made.', {exact: true}).waitFor();
+  const plan = JSON.parse(await page.locator('#youtube-plan').innerText());
+  assert.equal(plan.before.privacyStatus, 'public'); assert.equal(plan.after.privacyStatus, 'unlisted');
+  assert.equal(plan.after.embeddable, false); assert.equal(plan.executionImplemented, false);
+  await page.locator('#youtube-preview input[name=videoId]').fill('changed');
+  assert.equal(await page.locator('#youtube-plan').isVisible(), false);
+  youtubeComplete = false;
+  await page.getByRole('button', {name: 'Preview exact change', exact: true}).click();
+  await page.getByText('The inventory is incomplete. Resolve missing items before previewing changes.', {exact: true}).waitFor();
+  assert.equal(await page.locator('#youtube-plan').isVisible(), false);
+  for (const width of [390, 360]) {
+   await page.setViewportSize({width, height: 844});
+   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
+  assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
+  console.log('PASS: 390/360px owner entry, stale-draft retry, inert mail, guarded import, YouTube status/inventory, inert titles and exact previews with stale-input invalidation; synthetic providers only.');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

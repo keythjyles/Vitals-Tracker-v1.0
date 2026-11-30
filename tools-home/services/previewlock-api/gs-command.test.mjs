@@ -47,6 +47,8 @@ test('bearer access binds immutable session, role, type and exact scopes; ambigu
  assert.equal(principal('Bearer ' + key, {GS_COMMAND_WORKERS_JSON: JSON.stringify([entry, entry])}), null);
  assert.equal(principal('Bearer ' + key, {GS_COMMAND_WORKERS_JSON: JSON.stringify([{...entry, workerType: 'scheduled', scopes: ['mail.send']}])}), null);
  assert.equal(principal('Bearer ' + key, {GS_COMMAND_WORKERS_JSON: '{invalid'}), null);
+ assert.deepEqual(principal('Bearer ' + key, {GS_COMMAND_WORKERS_JSON: JSON.stringify([{...entry, scopes: ['youtube.read']}])}).scopes, ['youtube.read']);
+ assert.equal(principal('Bearer ' + key, {GS_COMMAND_WORKERS_JSON: JSON.stringify([{...entry, scopes: ['youtube.write']}])}), null);
 });
 test('same-role chats, scheduled and implementation sessions remain distinct; identity cannot be edited or forged', () => {
  let state = registered(a, b, helper);

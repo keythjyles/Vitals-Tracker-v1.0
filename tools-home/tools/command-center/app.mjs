@@ -15,10 +15,11 @@ async function api(path, data) {
 }
 function clear() {
  revision = null; ledger = null; authorized = null; $('#workspace').hidden = true; $('#signout').hidden = true;
- for (const id of ['#agents', '#tasks', '#messages', '#decisions', '#mail-list']) $(id).replaceChildren();
+ for (const id of ['#agents', '#tasks', '#messages', '#decisions', '#mail-list', '#youtube-inventory']) $(id).replaceChildren();
  $('#mail-body').textContent = ''; $('#mail-body').hidden = true; $('#mail-send').hidden = true;
  $('#compose').reset(); $('#message').reset(); $('#signin').hidden = false;
  preparedImport = null; $('#board-import').reset(); $('#import-preview').textContent = ''; $('#import-save').disabled = true;
+ $('#youtube-plan').textContent = ''; $('#youtube-plan').hidden = true; $('#youtube-notice').textContent = ''; $('#youtube-preview').reset();
 }
 const describe = session => 'GS ' + session.role + ' · ' + session.label + ' · ' + session.workerType;
 function render(data) {
@@ -115,6 +116,52 @@ async function checkMailConnection() {
  } catch (error) { $('#mail-connection').textContent = 'Connection check unavailable: ' + error.message; }
 }
 $('#mail-check').addEventListener('click', checkMailConnection);
+const youtubeError = error => ({youtube_consent_required: 'Connect the Grill Sergeant YouTube account first.',
+ youtube_api_not_enabled: 'YouTube Data API must be enabled in the existing Google project.', youtube_wrong_channel: 'Choose the Grill Sergeant channel when connecting.',
+ youtube_configuration_missing: 'YouTube connection needs service configuration.', youtube_management_scope_missing: 'Google did not grant the requested YouTube management permission.',
+ youtube_unexpected_scope: 'Google returned unrelated permissions. The connection was not saved.',
+ youtube_snapshot_incomplete: 'The inventory is incomplete. Resolve missing items before previewing changes.'}[error.message] || 'YouTube request was not verified: ' + error.message);
+$('#youtube-check').addEventListener('click', async () => {
+ try {
+  const result = await api('/api/gs-youtube/status');
+  $('#youtube-notice').textContent = result.credentialStored ? 'Saved YouTube authorization found. Load inventory to verify current access.' : result.configured ? 'Connect the Grill Sergeant YouTube account to verify and save access.' : 'YouTube connection needs service configuration.';
+ } catch (error) { $('#youtube-notice').textContent = youtubeError(error); }
+});
+$('#youtube-connect').addEventListener('click', async () => {
+ $('#youtube-connect').disabled = true;
+ try {
+  const result = await api('/api/gs-youtube/connect', {}), destination = new URL(result.authorizationUrl);
+  if (destination.origin !== 'https://accounts.google.com' || destination.pathname !== '/o/oauth2/v2/auth') throw Error('Invalid authorization destination');
+  location.assign(destination.href);
+ } catch (error) { $('#youtube-notice').textContent = youtubeError(error); }
+ finally { $('#youtube-connect').disabled = false; }
+});
+$('#youtube-load').addEventListener('click', async () => {
+ $('#youtube-load').disabled = true;
+ try {
+  const snapshot = await api('/api/gs-youtube/inventory');
+  $('#youtube-inventory').replaceChildren();
+  $('#youtube-inventory').append(node('p', snapshot.channel.snippet?.title + ' · ' + snapshot.videos.length + ' videos · ' + snapshot.playlists.length + ' playlists'));
+  for (const list of snapshot.playlists) {
+   const row = node('article', ''); row.append(node('strong', list.snippet?.title || list.id), node('p', list.id + ' · ' + list.items.length + ' memberships · ' + list.duplicateVideoIds.length + ' repeated videos'));
+   $('#youtube-inventory').append(row);
+  }
+  $('#youtube-notice').textContent = snapshot.complete ? 'Fresh channel inventory verified. Previews read current state again before describing a change.' : 'Inventory contains unresolved items. Changes cannot be previewed until the inventory is complete.';
+ } catch (error) { $('#youtube-inventory').replaceChildren(); $('#youtube-notice').textContent = youtubeError(error); }
+ finally { $('#youtube-load').disabled = false; }
+});
+$('#youtube-preview').addEventListener('input', () => { $('#youtube-plan').hidden = true; $('#youtube-plan').textContent = ''; });
+$('#youtube-preview').addEventListener('submit', async event => {
+ event.preventDefault(); $('#youtube-plan').hidden = true; $('#youtube-plan').textContent = '';
+ const input = Object.fromEntries(new FormData(event.target)), change = input.type === 'video.visibility' ? {type: input.type, videoId: input.videoId.trim(), privacyStatus: input.privacyStatus} :
+  input.type === 'playlist.remove' ? {type: input.type, playlistId: input.playlistId.trim(), itemId: input.itemId.trim()} : {type: input.type, playlistId: input.playlistId.trim(), videoId: input.videoId.trim()};
+ try {
+  const plan = await api('/api/gs-youtube/preview', change);
+  if (plan.executionImplemented !== false || plan.state !== 'preview') throw Error('Unexpected preview response');
+  $('#youtube-plan').textContent = JSON.stringify(plan, null, 2); $('#youtube-plan').hidden = false;
+  $('#youtube-notice').textContent = 'Exact preview only. No YouTube change was made.';
+ } catch (error) { $('#youtube-notice').textContent = youtubeError(error); }
+});
 const mailPath = () => '/api/gs-mail?role=' + $('#mail-role').value;
 async function loadMail(more = false) {
  try {
