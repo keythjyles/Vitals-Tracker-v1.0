@@ -6,7 +6,7 @@ const env = {PREVIEWLOCK_SETUP_KEY: 'fixture-server-key', GOOGLE_OAUTH_CLIENT_ID
  GOOGLE_DRIVE_REFRESH_TOKEN: 'fixture-drive-grant-never-used'};
 function response() { return {status: null, headers: {}, body: '', writeHead(status, headers) { this.status = status; this.headers = headers; }, end(body) { this.body = body || ''; }}; }
 function fixture() {
- let current = null, serial = 0, email = GS_MAILBOX, scopes = GMAIL_SCOPES.join(' '), refreshToken = 'fixture-mail-refresh', writes = 0, resets = 0;
+ let current = null, serial = 0, email = GS_MAILBOX, scopes = GMAIL_SCOPES.join(' '), refreshToken = 'fixture-mail-refresh', writes = 0, resets = 0, profileResponse = null;
  const files = new Map(), calls = [], exchanges = [];
  const request = async (url, options) => {
   calls.push(url);
@@ -14,7 +14,7 @@ function fixture() {
    exchanges.push(Object.fromEntries(options.body));
    return Response.json({access_token: 'fixture-mail-access', refresh_token: refreshToken, scope: scopes, expires_in: 3600});
   }
-  if (url.endsWith('/profile')) return Response.json({emailAddress: email});
+  if (url.endsWith('/profile')) return profileResponse ? profileResponse() : Response.json({emailAddress: email});
   if (url.includes('create_folder_v2')) return Response.json({id: 'fixture-folder'});
   const arg = JSON.parse(options.headers['dropbox-api-arg']);
   if (url.includes('/download')) {
@@ -40,7 +40,8 @@ function fixture() {
   return res;
  }
  return {request, calls, exchanges, files, auth, create, start, callback, get writes() { return writes; }, get resets() { return resets; },
-  set email(value) { email = value; }, set scopes(value) { scopes = value; }, set refreshToken(value) { refreshToken = value; }};
+  set email(value) { email = value; }, set scopes(value) { scopes = value; }, set refreshToken(value) { refreshToken = value; },
+  set profileResponse(value) { profileResponse = value; }};
 }
 test('owner Gmail grant uses minimal scopes, PKCE and existing callback; encrypted private persistence survives restart', async () => {
  const f = fixture(), start = await f.start();
@@ -110,4 +111,16 @@ test('Gmail grant does not report connected when independent readback fails', as
  const done = await f.callback(await f.start(broken), broken);
  assert.notEqual(done.headers.location, '/command/?mail=connected');
  assert.equal(f.resets, 0);
+});
+test('API activation, access denial and upstream failure are distinguished without saving or leaking credentials', async () => {
+ for (const [status, reason, expected] of [[403, 'SERVICE_DISABLED', 'gmail-api-disabled'], [403, 'accessNotConfigured', 'gmail-api-disabled'],
+  [403, 'insufficientPermissions', 'gmail-api-denied'], [401, 'authError', 'gmail-access-rejected'], [503, '', 'gmail-api-unavailable']]) {
+  const f = fixture();
+  f.profileResponse = () => Response.json({error: {message: 'fixture-private-provider-detail', errors: [{reason}],
+   details: [{reason, metadata: {secret: 'fixture-private-metadata'}}]}}, {status});
+  const done = await f.callback(await f.start());
+  assert.equal(done.headers.location, '/command/?mail=' + expected);
+  assert.equal(f.writes, 0); assert.equal(f.resets, 0); assert.equal(await f.auth.credentials(), null);
+  assert.doesNotMatch(JSON.stringify(done), /fixture-private|fixture-mail-refresh|fixture-mail-access/);
+ }
 });

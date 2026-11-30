@@ -112,7 +112,16 @@ async function checkMailConnection() {
  try {
   const result = await api('/api/gs-mail/connection');
   $('#mail-connect').hidden = result.accountVerified === true;
-  $('#mail-connection').textContent = result.accountVerified ? 'GS mailbox verified.' : result.configured ? 'Mailbox connection needs attention: ' + (result.error || 'Verify access.') : 'Connect grill.sergeant.collection@gmail.com to read mail. Sending still requires approval of each exact email.';
+  const returned = new URLSearchParams(location.search).get('mail');
+  const connectionIssue = {'gmail-api-disabled': 'Google accepted the permissions, but Gmail API is disabled in the existing Google project. Enable Gmail API there, then reconnect.',
+   'gmail-api-denied': 'Google accepted the permissions, but Gmail API denied mailbox verification. Review the existing project and account restrictions before reconnecting.',
+   'gmail-access-rejected': 'Google rejected the mailbox access token. Reconnect the GS account.',
+   'gmail-api-unavailable': 'Google accepted the permissions, but the Gmail verification request was unavailable. No mailbox credential was saved.',
+   'wrong-account': 'The connected account was not the GS mailbox. Connect grill.sergeant.collection@gmail.com.',
+   'scope-or-offline-access-missing': 'Both requested email permissions and offline access are required. The connection was not saved.',
+   'expired': 'The connection approval expired. Start a fresh GS Gmail connection.',
+   'failed': 'Mailbox authorization was not verified or saved. Review the connection before retrying.'}[returned];
+  $('#mail-connection').textContent = result.accountVerified ? 'GS mailbox verified.' : result.configured ? 'Mailbox connection needs attention: ' + (result.error || 'Verify access.') : connectionIssue || 'Connect grill.sergeant.collection@gmail.com to read mail. Sending still requires approval of each exact email.';
  } catch (error) { $('#mail-connection').textContent = 'Connection check unavailable: ' + error.message; }
 }
 $('#mail-check').addEventListener('click', checkMailConnection);
