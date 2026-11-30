@@ -1,0 +1,34 @@
+# GS Command Center · GS-TOOL-COMMAND · R2
+
+Implementation continues the existing GS service and branch. Deployment and cutover evidence are tracked in [IMPLEMENTATION_LEDGER.md](IMPLEMENTATION_LEDGER.md). GS 00 Command retains architectural oversight and the cutover decision. This implementation session is its technical execution arm.
+
+## Owner access
+The dashboard is served by the existing backend at https://gs-previewlock-api.onrender.com/command/ so its API and secure cookie share an origin. The tools hub links there; the GitHub Pages copy redirects there. Sign in with the existing owner Google account. The existing Google OAuth client and registered callback are reused with only openid/email scopes, a signed state cookie, PKCE, verified email and a seven-day Secure/HttpOnly/SameSite session. No setup-key entry or credential in a URL, public source or browser storage is required. Session signatures use a separate domain and may use GS_COMMAND_SESSION_KEY or the existing server-only signing secret. POST requests using cookies require the exact backend Origin and the command CSRF header.
+
+## Identity and ownership
+Ledger schema 2 indexes sessions by their immutable registered ID, not role. The role, worker type (chat, scheduled, implementation), session reference, reported state and timestamps remain separate. Retired identities are retained. A numbered task has one explicit chat owner. Scheduled and implementation workers provide support only. Changing an owner requires a manager's explicit authorization reference or a release acknowledged by its named recipient. Last check-in is an observed report, never a heartbeat or proof of continuous execution.
+
+Worker bearer credentials are individually bound in the private Render variable GS_COMMAND_WORKERS_JSON. Its JSON array contains tokenHash (SHA-256 of a random token with at least 256 bits of entropy), sessionId, role, workerType and scopes. Supported scopes are command.read, command.write, command.manage, mail.read and mail.send. Only a role-00 chat principal may receive command.manage; only chat principals may receive mail.send. Duplicate hashes, ambiguous matches, invalid scopes and malformed configuration fail closed. Legacy role-only tokens and the broad PreviewLock setup credential cannot authenticate workers. The optional GS_COMMAND_OWNER_TOKEN is an independently provisioned automation/admin credential, not the browser login.
+
+Provision secrets only through a supported private credential mechanism. A public issue, automation prompt, board message or URL is never a credential channel. Existing automations expose no secret-delivery field in their available tool contract; scheduled credential delivery and actual scheduled API execution are acceptance blockers until a supported mechanism is verified. Do not solve this by adding a timer, service or worker.
+
+## Private persistence and import
+Live records belong only under the existing private Dropbox /Grill Sergeant/Command Center/ledger.json. Every mutation reads the current revision, uses Dropbox add/update compare-and-swap, validates its save receipt and independently downloads the saved revision to compare exact bytes. Storage errors never become an empty ledger; failed/uncertain writes never report persistence. Event retries are idempotent for the same actor and canonical payload.
+
+POST /api/gs-command/import accepts an explicitly authorized manager import into an empty ledger only. It verifies every source block's SHA-256, preserves the entire original snapshot, requires mappings for every observed registered ID, retains retired identities and original schedule references, rejects invented identities and conflicting task owners, and returns a saved readback receipt. A repeated identical import is idempotent. Correspondence imported from the old board has no instruction authority. Unregistered workers remain unregistered; do not manufacture IDs for them. Migration preserves source provenance and does not declare cutover.
+
+## API
+- GET /api/gs-command/session: public connection/configuration status without credentials.
+- GET/POST /api/gs-command: private ledger snapshot or revision-guarded event.
+- POST /api/gs-command/import: guarded initial private import.
+- GET/POST /api/gs-mail: role-scoped untrusted mail reads and exact authorized send operations.
+- POST /api/gs-command/logout: clear the owner cookie.
+
+The dashboard shows separate sessions, one task owner, stale reports, pending decisions and messages. It provides owner messaging, explicit assignment/transfer and mailbox correspondence. Inbound HTML is shown as inert text; no external images or instructions execute.
+
+## Validation and recovery
+Run node --test tools-home/services/previewlock-api/*.test.mjs and the focused command-center/tests/browser.cjs fixture using Playwright. The command workflow runs the full service suite and mobile fixture; existing Studio/ClipLock workflows continue to protect media behavior. All fixtures are synthetic and make no live sends, production test uploads or provider generation calls.
+
+Rollback application code to main baseline 682c33f284a732e7b8783c4e7a4cd909abb3c5e8 if required. Preserve all private Dropbox records, source snapshots and history. That baseline has no command routes and cannot interpret schema 2, so rolling code back must not delete or downgrade the ledger. Existing service settings, credentials, media tools and the root VA backend remain separate.
+
+Keep the old board authoritative until GS 00 verifies owner access, storage across restart, mailbox account/scopes, private import and actual read/write receipts from the existing six scheduled executions. Do not mark cutover complete based on code or synthetic tests.

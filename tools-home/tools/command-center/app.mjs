@@ -1,0 +1,134 @@
+const backend = 'https://gs-previewlock-api.onrender.com';
+if (location.hostname.endsWith('github.io')) location.replace(backend + '/command/');
+const $ = selector => document.querySelector(selector);
+const roles = ['Command', 'Pighead Production', 'Engineering', 'Distribution', 'Turkey Production', 'Analytics'];
+const node = (tag, value, className) => { const n = document.createElement(tag); n.textContent = value; if (className) n.className = className; return n; };
+let revision = null, ledger = null, pageToken = null, authorized = null;
+const pendingEvents = new Map();
+const notice = $('#notice');
+async function api(path, data) {
+ const response = await fetch(path, {credentials: 'same-origin', cache: 'no-store', ...(data ? {method: 'POST',
+  headers: {'content-type': 'application/json', 'x-gs-command': '1'}, body: JSON.stringify(data)} : {})});
+ const result = await response.json();
+ if (!response.ok) throw Object.assign(Error(result.error || 'Request unavailable'), {status: response.status, result});
+ return result;
+}
+function clear() {
+ revision = null; ledger = null; authorized = null; $('#workspace').hidden = true; $('#signout').hidden = true;
+ for (const id of ['#agents', '#tasks', '#messages', '#decisions', '#mail-list']) $(id).replaceChildren();
+ $('#mail-body').textContent = ''; $('#mail-body').hidden = true; $('#mail-send').hidden = true;
+ $('#compose').reset(); $('#message').reset(); $('#signin').hidden = false;
+}
+const describe = session => 'GS ' + session.role + ' · ' + session.label + ' · ' + session.workerType;
+function render(data) {
+ ledger = data.ledger; revision = data.rev;
+ $('#import-notice')?.remove();
+ if (ledger.imports.length) { const imported = node('p', 'Imported source history is retained. The existing board remains authoritative until GS 00 confirms cutover.', 'muted'); imported.id = 'import-notice'; $('#workspace').prepend(imported); }
+ for (const id of ['#agents', '#tasks', '#messages', '#decisions']) $(id).replaceChildren();
+ $('#owners').replaceChildren(); $('#recipients').replaceChildren(node('option', 'All sessions')); $('#recipients').firstChild.value = '';
+ for (const [index, title] of roles.entries()) {
+  const role = String(index).padStart(2, '0'), sessions = Object.values(ledger.sessions).filter(s => s.role === role);
+  const group = node('article', ''); group.append(node('strong', 'GS ' + role + ' — ' + title));
+  if (!sessions.length) group.append(node('p', 'No registered session', 'muted'));
+  for (const session of sessions) {
+   const row = node('div', ''); row.append(node('p', session.label + ' · ' + session.workerType + ' · ' + session.status + ' (reported)'));
+   row.append(node('small', session.id));
+   if (session.lastCheckin) {
+    const age = Date.now() - Date.parse(session.lastCheckin);
+    row.append(node('p', new Date(session.lastCheckin).toLocaleString() + (age > 7200000 ? ' · Old check-in' : ''), age > 7200000 ? 'stale' : 'muted'));
+   }
+   if (session.summary) row.append(node('p', session.summary));
+   if (session.blockers) row.append(node('p', 'Blocked: ' + session.blockers));
+   if (session.nextAction) row.append(node('p', 'Next: ' + session.nextAction));
+   group.append(row);
+   const option = node('option', describe(session)); option.value = session.id; $('#recipients').append(option);
+   if (session.workerType === 'chat' && session.status !== 'RETIRED') $('#owners').append(option.cloneNode(true));
+  }
+  $('#agents').append(group);
+ }
+ for (const [id, task] of Object.entries(ledger.tasks)) {
+  const row = node('article', ''); row.append(node('strong', id + ' · ' + task.status), node('p', task.ownerId));
+  $('#tasks').append(row);
+ }
+ const acknowledgments = new Set(ledger.events.filter(e => e.input.type === 'acknowledge').map(e => e.input.messageId));
+ for (const event of ledger.events.filter(e => ['message', 'handoff', 'acknowledge', 'imported_message'].includes(e.input.type)).slice(-30).reverse()) {
+  const row = node('article', ''); row.append(node('small', event.actor + ' · ' + new Date(event.at).toLocaleString()),
+   node('p', event.input.text), node('small', event.input.type + (event.input.task ? ' · ' + event.input.task : '') + (acknowledgments.has(event.id) ? ' · Acknowledged' : '')));
+  if (event.input.toSessionId) row.append(node('small', ' · To ' + event.input.toSessionId));
+  $('#messages').append(row);
+ }
+ for (const event of ledger.events.filter(e => e.input.type === 'decision' && e.input.status === 'PENDING')) {
+  const row = node('article', ''); row.append(node('strong', 'Pending decision'), node('p', event.input.text)); $('#decisions').append(row);
+ }
+ if (!$('#decisions').children.length) $('#decisions').append(node('p', 'No pending decisions recorded.', 'muted'));
+ $('#workspace').hidden = false; $('#signin').hidden = true; $('#signout').hidden = false;
+}
+async function refresh() {
+ $('#refresh').disabled = true;
+ try {
+  const session = await api('/api/gs-command/session');
+  if (!session.connected) { clear(); notice.textContent = session.signInAvailable ? 'Sign in with your Grill Sergeant Google account.' : 'Owner sign-in needs service configuration.'; return; }
+  const data = await api('/api/gs-command');
+  if (data.ledger?.schema !== 2) throw Error('Unsupported command ledger');
+  render(data); notice.textContent = 'Snapshot verified ' + new Date().toLocaleString() + '.';
+ } catch (error) { clear(); notice.textContent = error.status === 401 ? 'Sign in to view Command.' : 'Command connection unavailable. Refresh to retry.'; }
+ finally { $('#refresh').disabled = false; }
+}
+async function saveEvent(event) {
+ const signature = JSON.stringify(event);
+ if (!pendingEvents.has(signature)) pendingEvents.set(signature, crypto.randomUUID());
+ try { await api('/api/gs-command', {rev: revision, event: {id: pendingEvents.get(signature), ...event}}); pendingEvents.delete(signature); await refresh(); return true; }
+ catch (error) { notice.textContent = error.status === 409 ? 'The board changed. Refresh before saving again.' : 'Change was not verified: ' + error.message; return false; }
+}
+$('#refresh').addEventListener('click', refresh);
+$('#signout').addEventListener('click', async () => { try { await api('/api/gs-command/logout', {}); clear(); notice.textContent = 'Signed out.'; } catch { notice.textContent = 'Sign-out could not be verified.'; } });
+$('#message').addEventListener('submit', async event => {
+ event.preventDefault(); const input = Object.fromEntries(new FormData(event.target));
+ if (await saveEvent({type: 'message', text: input.text, ...(input.task ? {task: input.task} : {}), ...(input.toSessionId ? {toSessionId: input.toSessionId} : {})})) event.target.reset();
+});
+$('#assignment').addEventListener('submit', async event => { event.preventDefault(); await saveEvent({type: 'assign', ...Object.fromEntries(new FormData(event.target))}); });
+const mailPath = () => '/api/gs-mail?role=' + $('#mail-role').value;
+async function loadMail(more = false) {
+ try {
+  const result = await api(mailPath() + (more && pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''));
+  if (!more) $('#mail-list').replaceChildren();
+  pageToken = result.result.nextPageToken; $('#mail-more').hidden = !pageToken;
+  for (const message of result.result.messages) {
+   const button = node('button', message.id); button.type = 'button';
+   button.addEventListener('click', async () => {
+    try {
+     const data = (await api(mailPath() + '&id=' + encodeURIComponent(message.id))).result;
+     $('#mail-body').textContent = data.headers.map(h => h.name + ': ' + h.value).join('\n') + '\n\n' +
+      (data.bodies.find(b => b.mimeType === 'text/plain')?.text || data.bodies.map(b => b.text).join('\n')) +
+      (data.attachments.length ? '\n\nAttachments: ' + data.attachments.map(a => a.filename).join(', ') : '');
+     $('#mail-body').hidden = false;
+    } catch (error) { $('#mail-notice').textContent = error.message; }
+   }); $('#mail-list').append(button);
+  }
+  $('#mail-notice').textContent = result.result.messages.length ? 'Select a message.' : 'No messages in this result.';
+ } catch (error) { $('#mail-notice').textContent = error.message === 'gmail_not_configured' ? 'GS mailbox connection needs service configuration.' : 'Mailbox unavailable: ' + error.message; }
+}
+$('#mail-load').addEventListener('click', () => loadMail());
+$('#mail-more').addEventListener('click', () => loadMail(true));
+const invalidateMail = () => { authorized = null; $('#mail-send').hidden = true; };
+$('#compose').addEventListener('input', invalidateMail);
+$('#mail-role').addEventListener('change', () => { invalidateMail(); pageToken = null; $('#mail-list').replaceChildren(); $('#mail-body').textContent = ''; $('#mail-body').hidden = true; });
+$('#compose').addEventListener('submit', async event => {
+ event.preventDefault(); const input = Object.fromEntries(new FormData(event.target));
+ try {
+  const data = await api(mailPath(), {action: 'authorize', operationId: crypto.randomUUID(), rev: revision, ownerConfirmed: input.confirmed === 'on',
+   authorizationRef: 'Owner reviewed exact recipients, subject and body in GS Command R2.', mail: {to: input.to.split(',').map(s => s.trim()), subject: input.subject, text: input.text}});
+  authorized = data.operation; revision = data.rev; $('#mail-send').hidden = false; $('#mail-notice').textContent = 'Exact email authorized for 15 minutes. Select Send to deliver it.';
+ } catch (error) { $('#mail-notice').textContent = 'Email authorization was not saved: ' + error.message; }
+});
+$('#mail-send').addEventListener('click', async () => {
+ if (!authorized) return;
+ $('#mail-send').disabled = true;
+ try {
+  const data = await api(mailPath(), {action: 'send', operationId: authorized.id, fingerprint: authorized.fingerprint, rev: revision});
+  revision = data.rev; $('#mail-notice').textContent = data.operation.status === 'ACCEPTED' ? 'Gmail accepted the email. Receipt: ' + data.operation.receipt.id : 'Delivery needs review; do not retry.';
+  invalidateMail();
+ } catch (error) { invalidateMail(); $('#mail-notice').textContent = 'Check the delivery record before any further attempt: ' + error.message; }
+ finally { $('#mail-send').disabled = false; }
+});
+if (!location.hostname.endsWith('github.io')) refresh();

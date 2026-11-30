@@ -1,6 +1,16 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "tools": [
+    {
+      "tool": "command-center",
+      "tool_id": "GS-TOOL-COMMAND",
+      "source_version": "R2",
+      "hosted_path": "tools/command-center/index.html",
+      "description": "Owner-authenticated sessions, explicit task ownership, private messages and authorized Gmail correspondence. Cutover requires separate acceptance.",
+      "operator_guide": "tools/command-center/README.md",
+      "backend": "services/previewlock-api/gs-command.mjs",
+      "authentication": "Verified Google owner identity with a secure HttpOnly session; workers require individually scoped credentials."
+    },
     {
       "tool": "camlock",
       "tool_id": "GS-TOOL-CAMLOCK",
