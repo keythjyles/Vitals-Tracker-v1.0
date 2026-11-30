@@ -1,0 +1,54 @@
+{
+  "schema": "GS-Command-Release-1",
+  "tool": "GS-TOOL-COMMAND",
+  "release": "R2",
+  "date": "2026-11-30",
+  "codeCommit": "b0980f5fde22157501c6ff72ef601ad9a7a7e95a",
+  "candidate": "f378d72f9fb16067dca1bf817f15f0ed002324e9",
+  "pullRequest": 53,
+  "runtime": {
+    "service": "gs-previewlock-api",
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "deployId": "dep-dc6rtrojo6nc73cluk80",
+    "state": "live",
+    "liveAt": "2026-11-30T18:23:52Z",
+    "url": "https://gs-previewlock-api.onrender.com/command/"
+  },
+  "verification": {
+    "serviceTests": 131,
+    "mobileFixtureWidths": [
+      390,
+      360
+    ],
+    "syntheticProviders": true,
+    "liveOwnerEntry": true,
+    "liveUnauthorizedAccessDenied": true,
+    "liveOwnerMutation": false,
+    "liveGmailVerified": false,
+    "scheduledCredentialDeliveryVerified": false,
+    "mainChecks": {
+      "command": 46483609578,
+      "studio": 46483609215,
+      "cliplock": 46483609336,
+      "caplock": 46483609429,
+      "pages": 46483607732,
+      "allPassed": true
+    }
+  },
+  "migration": {
+    "sourcePreserved": true,
+    "preparedImportValidated": true,
+    "providerByteReadback": true,
+    "liveLedgerImported": false,
+    "cutover": false
+  },
+  "unchanged": {
+    "schedules": true,
+    "servicePlan": true,
+    "existingCredentials": true,
+    "mediaEngines": true,
+    "rootVaBackend": true
+  },
+  "rollbackCodeCommit": "682c33f284a732e7b8783c4e7a4cd909abb3c5e8",
+  "rollbackDataRule": "Retain private ledger and original snapshots; code rollback must not downgrade or delete private state."
+}
