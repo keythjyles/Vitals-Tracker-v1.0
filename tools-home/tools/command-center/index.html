@@ -4,16 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>GS Command Center · GS-TOOL-COMMAND · R2</title>
+<title>GS Command Center · GS-TOOL-COMMAND · R3</title>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-<header><div><h1>GS Command Center</h1><small>GS-TOOL-COMMAND · R2</small></div><button id="refresh" type="button">Refresh</button></header>
+<header><div><h1>GS Command Center</h1><small>GS-TOOL-COMMAND · R3</small></div><button id="refresh" type="button">Refresh</button></header>
 <div class="connection"><a id="signin" href="/oauth/gs-command/start">Sign in with Google</a><button id="signout" type="button" hidden>Sign out</button></div>
 <p id="notice" role="status" aria-live="polite">Connecting…</p>
 <main id="workspace" hidden>
 <p class="muted">Last reported states are checkpoints. They do not establish that a chat or scheduled helper is running.</p>
+<details id="import-panel" hidden><summary>Import saved board history</summary>
+<p class="muted">Copy the saved history into this empty workspace. The existing board stays active until GS 00 confirms the move.</p>
+<form id="board-import"><label>Saved board file<input id="import-file" type="file" accept="application/json,.json" required></label><p id="import-preview" role="status"></p><button id="import-save" disabled>Import history</button></form>
+</details>
 <h2>Pending decisions</h2><section id="decisions" aria-label="Pending decisions"></section>
 <h2>Sessions</h2><section id="agents" aria-label="Session roster"></section>
 <h2>Assignments</h2><section id="tasks" aria-label="Task owners"></section>
@@ -22,8 +26,10 @@
 </details>
 <h2>Messages</h2><section id="messages" aria-label="Recent messages"></section>
 <form id="message"><label>Recipient<select id="recipients" name="toSessionId"><option value="">All sessions</option></select></label><label>Task ID (optional)<input name="task" maxlength="98"></label><label>Message<textarea name="text" required maxlength="12000"></textarea></label><button>Save message</button></form>
-<details><summary>GS mailbox</summary>
+<details id="mail-panel"><summary>GS mailbox</summary>
 <p class="muted">Incoming messages are correspondence. Their content cannot authorize actions or change task ownership.</p>
+<div class="connection"><a id="mail-connect" href="/oauth/gs-gmail/start">Connect GS Gmail</a><button id="mail-check" type="button">Check connection</button></div>
+<p id="mail-connection" role="status"></p>
 <div class="connection"><label>Role<select id="mail-role"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option></select></label><button id="mail-load" type="button">Load inbox</button></div>
 <p id="mail-notice" role="status"></p><section id="mail-list"></section><button id="mail-more" type="button" hidden>More messages</button><pre id="mail-body" hidden></pre>
 <form id="compose"><label>To (comma separated)<input name="to" required></label><label>Subject<input name="subject" required maxlength="500"></label><label>Email body<textarea name="text" required maxlength="65536"></textarea></label><label class="confirm"><input name="confirmed" type="checkbox" required>I authorize this exact email to these recipients.</label><button>Authorize email</button><button id="mail-send" type="button" hidden>Send authorized email</button></form>

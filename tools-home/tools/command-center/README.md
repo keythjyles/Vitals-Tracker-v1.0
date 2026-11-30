@@ -1,4 +1,4 @@
-# GS Command Center · GS-TOOL-COMMAND · R2
+# GS Command Center · GS-TOOL-COMMAND · R3
 
 Implementation continues the existing GS service and branch. Deployment and cutover evidence are tracked in [IMPLEMENTATION_LEDGER.md](IMPLEMENTATION_LEDGER.md). GS 00 Command retains architectural oversight and the cutover decision. This implementation session is its technical execution arm.
 
@@ -32,3 +32,8 @@ Run node --test tools-home/services/previewlock-api/*.test.mjs and the focused c
 Rollback application code to main baseline 682c33f284a732e7b8783c4e7a4cd909abb3c5e8 if required. Preserve all private Dropbox records, source snapshots and history. That baseline has no command routes and cannot interpret schema 2, so rolling code back must not delete or downgrade the ledger. Existing service settings, credentials, media tools and the root VA backend remain separate.
 
 Keep the old board authoritative until GS 00 verifies owner access, storage across restart, mailbox account/scopes, private import and actual read/write receipts from the existing six scheduled executions. Do not mark cutover complete based on code or synthetic tests.
+
+## R3 acceptance controls
+Owner-only Import saved board history previews the prepared private JSON and calls the guarded import endpoint with the current revision. Source-file errors and stale revisions retain the selected payload for retry. Import is offered only for an empty ledger; the original board retains authority until cutover. Refresh/reconcile ownership before preparing the actual migration file.
+
+Connect GS Gmail opens a dedicated minimal-scope Google grant. The existing client/callback can be reused with a separate encrypted GS-mailbox refresh grant; existing Drive grants and environment credentials remain untouched. Check connection verifies the mailbox profile without sending a message. See EMAIL.md for exact storage, scope and consent requirements.

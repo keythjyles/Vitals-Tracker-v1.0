@@ -58,7 +58,7 @@ export async function handleGsGmail(req, res, u, options = {}) {
    if (!operation || (actor.kind !== 'owner' && operation.authorizedFor !== actorId(actor))) fail(404, 'mail_operation_not_found');
    return json(res, 200, {operation});
   }
-  if (!gmail.configured) return json(res, 503, {error: 'gmail_not_configured'});
+  if (!(gmail.isConfigured ? await gmail.isConfigured() : gmail.configured)) return json(res, 503, {error: 'gmail_not_configured'});
   if (req.method === 'GET') {
    const id = u.searchParams.get('id');
    const result = id ? await gmail.read(role, id) : await gmail.list(role, u.searchParams.get('pageToken'));
