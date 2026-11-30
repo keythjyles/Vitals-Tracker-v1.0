@@ -1,4 +1,4 @@
-# GS Command Center · GS-TOOL-COMMAND · R4
+# GS Command Center · GS-TOOL-COMMAND · R5
 
 Implementation continues the existing GS service and branch. Deployment and cutover evidence are tracked in [IMPLEMENTATION_LEDGER.md](IMPLEMENTATION_LEDGER.md). GS 00 Command retains architectural oversight and the cutover decision. This implementation session is its technical execution arm.
 
@@ -44,3 +44,6 @@ The existing Engineering connector is mounted on this same service. YouTube conn
 Check YouTube connection distinguishes a saved grant from a fresh live read. Load channel inventory exhausts pages, preserves exact IDs and duplicate memberships, and reports missing items. Preview exact change reads current state again and describes playlist additions/removals or a video visibility change. Editing the form hides the old preview. This release executes no YouTube mutation, and a preview or OAuth grant does not authorize one. See [YOUTUBE_ACCESS_R1.md](../../services/previewlock-api/YOUTUBE_ACCESS_R1.md) for routes, scope, storage, validation and the remaining executor handoff.
 
 The existing Google's Testing audience denied the operational mailbox on the live R3 attempt. Resolve the existing project's approved-test-user admission before requesting GS Gmail consent; keep the exact account and isolated scopes. Test-mode grants also have a limited lifetime; do not promise permanent unattended access from a test grant. Owner session entry itself has been verified and survived the R3 service deployment.
+
+## R5 connection diagnostics
+Test-user admission was subsequently resolved and the approved real Gmail permissions were submitted. The Gmail profile request then failed before credential persistence. R5 distinguishes an explicitly disabled Gmail API from permission denial, rejected access and an unavailable provider using safe allowlisted classifications. The dashboard displays the callback's concrete recovery instruction after checking connection status. Provider messages, tokens and metadata remain server-side and are not added to redirects, logs or public records. Existing verification and encrypted storage requirements are unchanged.

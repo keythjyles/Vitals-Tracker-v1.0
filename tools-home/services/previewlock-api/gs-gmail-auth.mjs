@@ -116,7 +116,15 @@ export function createGsMailboxAuth({env = process.env, getToken, authenticate, 
    if (!data.access_token || !data.refresh_token || !GMAIL_SCOPES.every(s => grantedScopes.includes(s)) ||
        grantedScopes.some(s => !GMAIL_SCOPES.includes(s) && !basicScopes.includes(s))) return redirect(res, 'scope-or-offline-access-missing', clear);
    const profile = await request('https://gmail.googleapis.com/gmail/v1/users/me/profile', {headers: {authorization: 'Bearer ' + data.access_token}, signal: AbortSignal.timeout(20000)});
-   if (!profile.ok) return redirect(res, 'gmail-api-unavailable', clear);
+   if (!profile.ok) {
+    const rejected = await profile.json().catch(() => ({}));
+    const reasons = [...(Array.isArray(rejected.error?.errors) ? rejected.error.errors : []),
+     ...(Array.isArray(rejected.error?.details) ? rejected.error.details : [])].map(item => item?.reason);
+    const disabled = reasons.some(reason => ['SERVICE_DISABLED', 'API_DISABLED', 'accessNotConfigured'].includes(reason));
+    // Return only an allowlisted classification, never provider messages, metadata or tokens.
+    return redirect(res, profile.status === 403 && disabled ? 'gmail-api-disabled' : profile.status === 403 ? 'gmail-api-denied' :
+     profile.status === 401 ? 'gmail-access-rejected' : 'gmail-api-unavailable', clear);
+   }
    if ((await profile.json()).emailAddress?.toLowerCase() !== GS_MAILBOX) return redirect(res, 'wrong-account', clear);
    await saveGrant(data.refresh_token, grantedScopes, pending.rev);
    gmail.reset();

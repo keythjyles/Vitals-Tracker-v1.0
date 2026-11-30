@@ -159,6 +159,9 @@ const {createHash} = require('node:crypto');
    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
   assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
-  console.log('PASS: 390/360px owner entry, stale-draft retry, inert mail, guarded import, YouTube status/inventory, inert titles and exact previews with stale-input invalidation; synthetic providers only.');
+  await page.goto(url + '?mail=gmail-api-disabled');
+  await page.getByText('Google accepted the permissions, but Gmail API is disabled in the existing Google project. Enable Gmail API there, then reconnect.', {exact: true}).waitFor();
+  assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
+  console.log('PASS: 390/360px owner entry, stale-draft retry, inert mail, guarded import, YouTube exact previews and actionable OAuth callback failure; synthetic providers only.');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
