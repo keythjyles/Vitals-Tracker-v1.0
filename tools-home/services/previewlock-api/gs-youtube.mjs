@@ -75,9 +75,9 @@ export function createYouTubeStore(getToken, request = fetch, path = '/Grill Ser
     headers: {...options.headers, authorization: 'Bearer ' + await getToken()}});
   } catch { fail(502, 'youtube_storage_unavailable'); }
  }
- async function read() {
+ async function read(selector = path) {
   const response = await call('https://content.dropboxapi.com/2/files/download', {
-   method: 'POST', headers: {'Dropbox-API-Arg': JSON.stringify({path})},
+   method: 'POST', headers: {'Dropbox-API-Arg': JSON.stringify({path: selector})},
   });
   if (response.status === 409) {
    const body = await response.json().catch(() => ({}));
@@ -87,7 +87,8 @@ export function createYouTubeStore(getToken, request = fetch, path = '/Grill Ser
   try {
    const metadata = JSON.parse(response.headers.get('dropbox-api-result') || '{}');
    const body = await response.text();
-   if (body.length > 32768 || !metadata.rev) throw Error();
+   if (Buffer.byteLength(body) > 32768 || !metadata.rev || metadata.path_lower !== path.toLowerCase() ||
+       metadata.size !== Buffer.byteLength(body) || (selector.startsWith('rev:') && metadata.rev !== selector.slice(4))) throw Error();
    return {record: JSON.parse(body), rev: metadata.rev};
   } catch { fail(502, 'youtube_storage_invalid'); }
  }
@@ -102,8 +103,8 @@ export function createYouTubeStore(getToken, request = fetch, path = '/Grill Ser
   if (response.status === 409) fail(409, 'youtube_storage_conflict');
   if (!response.ok) fail(502, 'youtube_storage_write_unverified');
   const saved = await response.json().catch(() => ({}));
-  if (!saved.rev) fail(502, 'youtube_storage_write_unverified');
-  const check = await read();
+  if (!saved.rev || saved.path_lower !== path.toLowerCase() || saved.size !== Buffer.byteLength(body)) fail(502, 'youtube_storage_write_unverified');
+  const check = await read('rev:' + saved.rev);
   if (check.rev !== saved.rev || JSON.stringify(check.record) !== body) fail(502, 'youtube_storage_write_unverified');
   return check.rev;
  }
@@ -160,7 +161,9 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
   } catch { fail(502, 'youtube_token_exchange_failed'); }
   if (data.error === 'invalid_grant') fail(401, 'youtube_consent_required');
   if (!response.ok || typeof data.access_token !== 'string' || !data.access_token) fail(502, 'youtube_token_exchange_failed');
-  if (data.scope && (typeof data.scope !== 'string' || !data.scope.split(' ').includes(YOUTUBE_SCOPE))) fail(403, 'youtube_management_scope_missing');
+  const granted = typeof data.scope === 'string' ? data.scope.split(' ').filter(Boolean) : [];
+  if ((parameters.grant_type === 'authorization_code' || data.scope !== undefined) && !granted.includes(YOUTUBE_SCOPE)) fail(403, 'youtube_management_scope_missing');
+  if (granted.some(scope => ![YOUTUBE_SCOPE, 'openid', 'email', 'https://www.googleapis.com/auth/userinfo.email'].includes(scope))) fail(403, 'youtube_unexpected_scope');
   const seconds = Number(data.expires_in);
   if (!Number.isFinite(seconds) || seconds <= 0) fail(502, 'youtube_token_response_invalid');
   return {...data, until: clock() + Math.max(0, seconds - 60) * 1000};

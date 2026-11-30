@@ -2,7 +2,7 @@ import {createHash, createHmac, randomBytes, timingSafeEqual} from 'node:crypto'
 import {readFile} from 'node:fs/promises';
 const roles = ['00', '01', '02', '03', '04', '05'];
 const kinds = ['chat', 'scheduled', 'implementation'];
-const scopes = ['command.read', 'command.write', 'command.manage', 'mail.read', 'mail.send'];
+const scopes = ['command.read', 'command.write', 'command.manage', 'mail.read', 'mail.send', 'youtube.read'];
 const sessionPattern = /^GS-A(?:[0-9]+|C)-[0-9]{8}T[0-9]{9}Z-[A-Z0-9]{8}$/;
 const cookieName = '__Host-gs-command';
 const stateName = '__Host-gs-command-state';
@@ -62,7 +62,7 @@ export function createCommandAuth({env = process.env, request = fetch, clock = D
  }
  async function route(req, res, url) {
   const path = url.pathname;
-  if (path === '/api/gs-command/session' && req.method === 'GET') return respond(res, 200, {connected: Boolean(authenticate(req)), signInAvailable: configured, version: 3});
+  if (path === '/api/gs-command/session' && req.method === 'GET') return respond(res, 200, {connected: Boolean(authenticate(req)), signInAvailable: configured, version: 4});
   if (path === '/api/gs-command/logout' && req.method === 'POST') {
    if (!authenticate(req)) return respond(res, 401, {error: 'unauthorized'});
    return respond(res, 200, {disconnected: true}, {'set-cookie': cookie(cookieName, '', 0)});

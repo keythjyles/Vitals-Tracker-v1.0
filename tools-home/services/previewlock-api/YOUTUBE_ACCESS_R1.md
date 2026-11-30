@@ -157,3 +157,26 @@ grant revocation, video deletion, uploads, publication or schedule changes.
   module syntax and whitespace checks also pass. No live provider calls were made.
 - Deployment/live-grant verification remains pending; this ledger contains no
   private operational records, credentials or session identities.
+
+## Command integration revision
+
+Command Work accepted PR #54 and mounted the module on the existing service
+dispatcher, before generic Google OAuth and media routes. The Command R4 owner
+dashboard includes connection, status, inventory and exact preview controls.
+The existing public Grill Sergeant channel `UCxAxAQfCu8gnDzeRb1gPNcQ` is the
+default target; `GS_YOUTUBE_CHANNEL_ID` remains an explicit configuration override.
+The client identity and server key are reused without replacing environment
+variables. The YouTube grant remains separate from Gmail and Drive.
+
+The principal validator now explicitly recognizes `youtube.read`; it grants no
+implicit access through `command.read` and does not provision worker credentials.
+Missing or unrelated returned scopes fail closed. Private storage receipts must
+match the exact path, byte size and saved revision, followed by independent
+revision-byte readback. Two additional regression cases bring this module's
+fixture suite to 23 tests. Live grant/inventory/restart acceptance remains pending.
+
+Google's current [Audience documentation](https://support.google.com/cloud/answer/15549945)
+states that Testing admits listed test users and expires their grants after
+seven days. A test-mode refresh token must not be presented as permanent access.
+The existing project's audience/production decision belongs to GS 00 and the
+owner. Do not create a duplicate Google project to bypass admission.

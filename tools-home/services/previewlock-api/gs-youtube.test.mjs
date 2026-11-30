@@ -234,18 +234,42 @@ test('Dropbox store uses guarded writes, readback verification and safe errors',
  let body = null, rev = null, conflict = false; const calls = [];
  const request = async (url, init) => {
   calls.push({url, init}); assert.equal(init.redirect, 'error');
-  if (url.endsWith('/download')) return body === null ? response({error: {'.tag': 'path', path: {'.tag': 'not_found'}}}, 409) : new Response(body, {headers: {'dropbox-api-result': JSON.stringify({rev})}});
+  if (url.endsWith('/download')) return body === null ? response({error: {'.tag': 'path', path: {'.tag': 'not_found'}}}, 409) : new Response(body, {headers: {'dropbox-api-result': JSON.stringify({rev, path_lower: '/grill sergeant/youtube connection.json', size: Buffer.byteLength(body)})}});
   if (conflict) return response({}, 409);
   const args = JSON.parse(init.headers['Dropbox-API-Arg']);
   if (rev) assert.deepEqual(args.mode, {'.tag': 'update', update: rev}); else assert.equal(args.mode, 'add');
   assert.equal(args.autorename, false); assert.equal(args.strict_conflict, true);
-  body = init.body; rev = 'rev' + calls.length; return response({rev});
+  body = init.body; rev = 'rev' + calls.length; return response({rev, path_lower: '/grill sergeant/youtube connection.json', size: Buffer.byteLength(body)});
  };
  const store = createYouTubeStore(async () => 'dropbox-fixture-token', request);
  assert.deepEqual(await store.read(), {record: null, rev: null});
  const saved = await store.save({schema: 1}, null); assert.equal((await store.read()).rev, saved);
+ assert.equal(JSON.parse(calls.find(c => c.url.endsWith('/download') && JSON.parse(c.init.headers['Dropbox-API-Arg']).path.startsWith('rev:')).init.headers['Dropbox-API-Arg']).path, 'rev:' + saved);
  await store.save({schema: 1, next: true}, saved);
  conflict = true; await rejects(store.save({}, rev), 'youtube_storage_conflict');
  const failed = createYouTubeStore(async () => { throw Error('secret-token'); }, request);
  await rejects(failed.read(), 'youtube_storage_unavailable');
+});
+
+test('missing or unrelated granted scopes cannot retain a management connection', async () => {
+ for (const scope of [undefined, YOUTUBE_SCOPE + ' https://www.googleapis.com/auth/drive']) {
+  const f = fixture({request: async url => url.hostname === 'oauth2.googleapis.com' ? response({access_token: 'a', refresh_token: 'r', expires_in: 3600, ...(scope ? {scope} : {})}) : null});
+  const pending = await f.access.begin();
+  await rejects(f.access.finish({state: pending.state, cookie: pending.state, code: 'code'}), scope ? 'youtube_unexpected_scope' : 'youtube_management_scope_missing');
+  assert.equal((await f.store.read()).record.connection, null);
+ }
+});
+
+test('Dropbox receipts and independent revision bytes must match the exact grant path', async () => {
+ const path = '/grill sergeant/youtube connection.json';
+ for (const mode of ['path', 'size', 'revision', 'bytes']) {
+  let body;
+  const request = async (url, init) => {
+   if (url.endsWith('/upload')) { body = init.body; return response({rev: 'saved', size: Buffer.byteLength(body), path_lower: mode === 'path' ? '/different.json' : path}); }
+   const arg = JSON.parse(init.headers['Dropbox-API-Arg']); assert.equal(arg.path, 'rev:saved');
+   return new Response(mode === 'bytes' ? '{"different":true}' : body, {headers: {'dropbox-api-result': JSON.stringify({rev: mode === 'revision' ? 'other' : 'saved', path_lower: path, size: mode === 'size' ? 1 : Buffer.byteLength(body)})}});
+  };
+  const store = createYouTubeStore(async () => 'fixture', request);
+  await assert.rejects(store.save({schema: 1}, null), error => error instanceof YouTubeError && /youtube_storage_/.test(error.message));
+ }
 });
