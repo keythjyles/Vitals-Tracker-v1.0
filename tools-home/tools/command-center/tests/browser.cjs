@@ -2,12 +2,15 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const {pathToFileURL} = require('node:url');
 const {resolve} = require('node:path');
+const {createHash} = require('node:crypto');
 (async () => {
  const root = resolve(__dirname, '../../../..');
  const load = name => import(pathToFileURL(resolve(root, 'tools-home/services/previewlock-api/' + name)));
  const {createCommandAuth} = await load('gs-command-auth.mjs');
  const {applyEvent, emptyLedger, handleCommand, CommandError} = await load('gs-command.mjs');
  const {handleGsGmail} = await load('gs-gmail-route.mjs');
+ const {handleCommandImport} = await load('gs-command-import.mjs');
+ const {createGsMailboxAuth} = await load('gs-gmail-auth.mjs');
  const owner = {kind: 'owner'}, auth = createCommandAuth({env: {}});
  const actors = ['chat', 'scheduled'].map((workerType, i) => ({kind: 'worker', role: '03', workerType, scopes: ['command.read', 'command.write'],
   sessionId: 'GS-A3-20261130T160000000Z-ABCDEFG' + (i ? 'I' : 'H')}));
@@ -23,10 +26,13 @@ const {resolve} = require('node:path');
  const gmail = {configured: true, async list() { return {messages: [{id: 'fixture-message', threadId: 'fixture-thread'}], nextPageToken: null}; },
   async read() { return {headers: [{name: 'Subject', value: 'Untrusted mail'}], bodies: [{mimeType: 'text/html', text: '<img src="https://invalid.test/track"><script>alert(1)</script>'}], attachments: []}; },
   async send() { sends++; return {id: 'fixture-accepted', threadId: 'fixture-thread', status: 'ACCEPTED'}; }};
+ const mailboxAuth = createGsMailboxAuth({env: {}, authenticate: () => connected ? owner : null, gmail: {...gmail, isConfigured: async () => false}});
  const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://127.0.0.1');
-  if (u.pathname === '/api/gs-command/session') { res.setHeader('content-type', 'application/json'); return res.end(JSON.stringify({connected, signInAvailable: true, version: 2})); }
+  if (u.pathname === '/api/gs-command/session') { res.setHeader('content-type', 'application/json'); return res.end(JSON.stringify({connected, signInAvailable: true, version: 3})); }
   const options = {authenticate: () => connected ? owner : null, store, gmail};
+  if (await handleCommandImport(req, res, u, null, options)) return;
+  if (await mailboxAuth.route(req, res, u)) return;
   if (await handleCommand(req, res, u, null, options)) return;
   if (await handleGsGmail(req, res, u, options)) return;
   if (await auth.route(req, res, u)) return;
@@ -85,6 +91,37 @@ const {resolve} = require('node:path');
   assert.equal(sends, 0);
   assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
   assert.equal(await page.evaluate(() => Object.keys(localStorage).length), 0);
-  console.log('PASS: 390/360px owner entry, distinct sessions, stale-draft retry, stored message, inert inbound HTML and explicit email authorization; synthetic provider only.');
+  state = emptyLedger(); revision = 'r-empty'; await page.reload();
+  await page.locator('#import-panel').waitFor({state: 'visible'});
+  await page.getByText('Import saved board history', {exact: true}).click();
+  await page.locator('#import-file').setInputFiles({name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{')});
+  await page.getByText('The saved board file could not be read.', {exact: true}).waitFor();
+  assert.equal(state.events.length, 0);
+  const pageId = 'page_0123456789abcdef0123456789abcdef';
+  const markdown = 'GS-003 owner ' + actors[0].sessionId + '; scheduled support ' + actors[1].sessionId;
+  const block = {id: 'fixture-import-block', markdown, hash: 'provider-fixture-hash'};
+  const payload = {id: 'browser-import-fixture-001', authorizationRef: 'Explicit synthetic import',
+   snapshot: {content: {page_id: pageId, blocks: [block]}, metadata: {page_id: pageId, url: 'https://chatgpt.com/space/' + pageId}},
+   sourceDigests: {[block.id]: {providerHash: block.hash, sha256: createHash('sha256').update(markdown).digest('hex')}},
+   sessions: actors.map(a => ({id: a.sessionId, role: a.role, workerType: a.workerType, sessionRef: 'import-fixture-' + a.workerType,
+    status: 'PAUSED', label: a.workerType === 'chat' ? 'Imported chat' : 'Imported support', sourceBlockId: block.id})),
+   tasks: [{id: 'GS-003', ownerId: actors[0].sessionId, sourceBlockId: block.id}]};
+  await page.locator('#import-file').setInputFiles({name: 'board.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(payload))});
+  await page.getByText('2 sessions · 1 assignments · 1 source blocks. Original IDs and history will be retained.', {exact: true}).waitFor();
+  revision = 'r-import-competing'; await page.locator('#import-save').click();
+  await page.getByText('Import was not verified: reload_required', {exact: true}).waitFor();
+  assert.equal(state.events.length, 0);
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click();
+  await page.locator('#refresh:not([disabled])').waitFor({state: 'visible'});
+  await page.locator('#import-save').click();
+  await page.getByText('Imported chat · chat · PAUSED (reported)', {exact: true}).waitFor();
+  assert.equal(state.tasks['GS-003'].ownerId, actors[0].sessionId);
+  assert.deepEqual(state.imports[0].snapshot, payload.snapshot);
+  assert.equal(await page.locator('#import-panel').isVisible(), false);
+  await page.getByText('GS mailbox', {exact: true}).click();
+  await page.getByRole('button', {name: 'Check connection', exact: true}).click();
+  await page.getByText('Connect grill.sergeant.collection@gmail.com to read mail. Sending still requires approval of each exact email.', {exact: true}).waitFor();
+  assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
+  console.log('PASS: 390/360px owner entry, distinct sessions, stale-draft retry, stored messages, inert mail, exact authorization and guarded file import with stale-revision retry; synthetic providers only.');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -4,6 +4,8 @@ import {handleCommand} from './gs-command.mjs';
 import {createCommandAuth} from './gs-command-auth.mjs';
 import {handleCommandImport} from './gs-command-import.mjs';
 import {handleGsGmail} from './gs-gmail-route.mjs';
+import {createGsGmail} from './gs-gmail.mjs';
+import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
 import {handleJokeProject} from './joke-project.mjs';
 import {listAssets} from './asset-catalog.mjs';
 import {geminiConfiguration,geminiHealth,checkGeminiAccess,handleGeminiPreflight} from './gemini-preflight.mjs';
@@ -27,6 +29,8 @@ const SECRET=process.env.DROPBOX_APP_SECRET||'';
 const REFRESH=process.env.DROPBOX_REFRESH_TOKEN||'';
 const ADMIN=process.env.PREVIEWLOCK_SETUP_KEY||'';
 const commandAuth=createCommandAuth();
+const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials());
+const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
@@ -44,7 +48,8 @@ async function metadata(path,t){const r=await fetch('https://api.dropboxapi.com/
 const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url||'/',BASE);
  if(await commandAuth.route(req,res,u))return;
- if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',commandVersion:2,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
+ if(await gsMailboxAuth.route(req,res,u))return;
+ if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',commandVersion:3,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
  if(await driveManager.route(req,res,u))return;
  if(await scribe.route(req,res,u))return;
  if(await audioDrive.route(req,res,u))return;
@@ -82,7 +87,7 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='OPTIONS'){res.writeHead(204,{'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,x-asset-name,x-audio-id,x-audio-name,x-audio-info,x-audio-sha256','access-control-allow-methods':'GET,POST,OPTIONS'});return res.end()}
  if(await handleCommandImport(req,res,u,token,{authenticate:commandAuth.authenticate}))return;
  if(await handleCommand(req,res,u,token,{authenticate:commandAuth.authenticate}))return;
- if(await handleGsGmail(req,res,u,{authenticate:commandAuth.authenticate,getToken:token}))return;
+ if(await handleGsGmail(req,res,u,{authenticate:commandAuth.authenticate,getToken:token,gmail:gsMailbox}))return;
  // FG-01 uses the private Drive master and a separately authenticated test operator.
  if(u.pathname==='/api/fieldguide/fg01'){
   try{return await handleFieldGuideGemini(req,res,u)}catch{return send(res,502,{error:'fieldguide_unavailable'})}

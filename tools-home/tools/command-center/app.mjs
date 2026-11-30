@@ -3,7 +3,7 @@ if (location.hostname.endsWith('github.io')) location.replace(backend + '/comman
 const $ = selector => document.querySelector(selector);
 const roles = ['Command', 'Pighead Production', 'Engineering', 'Distribution', 'Turkey Production', 'Analytics'];
 const node = (tag, value, className) => { const n = document.createElement(tag); n.textContent = value; if (className) n.className = className; return n; };
-let revision = null, ledger = null, pageToken = null, authorized = null;
+let revision = null, ledger = null, pageToken = null, authorized = null, preparedImport = null;
 const pendingEvents = new Map();
 const notice = $('#notice');
 async function api(path, data) {
@@ -18,10 +18,12 @@ function clear() {
  for (const id of ['#agents', '#tasks', '#messages', '#decisions', '#mail-list']) $(id).replaceChildren();
  $('#mail-body').textContent = ''; $('#mail-body').hidden = true; $('#mail-send').hidden = true;
  $('#compose').reset(); $('#message').reset(); $('#signin').hidden = false;
+ preparedImport = null; $('#board-import').reset(); $('#import-preview').textContent = ''; $('#import-save').disabled = true;
 }
 const describe = session => 'GS ' + session.role + ' · ' + session.label + ' · ' + session.workerType;
 function render(data) {
  ledger = data.ledger; revision = data.rev;
+ $('#import-panel').hidden = Object.keys(ledger.sessions).length > 0 || ledger.events.length > 0 || ledger.imports.length > 0;
  $('#import-notice')?.remove();
  if (ledger.imports.length) { const imported = node('p', 'Imported source history is retained. The existing board remains authoritative until GS 00 confirms cutover.', 'muted'); imported.id = 'import-notice'; $('#workspace').prepend(imported); }
  for (const id of ['#agents', '#tasks', '#messages', '#decisions']) $(id).replaceChildren();
@@ -87,6 +89,32 @@ $('#message').addEventListener('submit', async event => {
  if (await saveEvent({type: 'message', text: input.text, ...(input.task ? {task: input.task} : {}), ...(input.toSessionId ? {toSessionId: input.toSessionId} : {})})) event.target.reset();
 });
 $('#assignment').addEventListener('submit', async event => { event.preventDefault(); await saveEvent({type: 'assign', ...Object.fromEntries(new FormData(event.target))}); });
+$('#import-file').addEventListener('change', async event => {
+ preparedImport = null; $('#import-save').disabled = true;
+ try {
+  const file = event.target.files[0]; if (!file) return;
+  if (file.size > 2 * 1024 * 1024) throw Error('Choose a board file smaller than 2 MB.');
+  const input = JSON.parse(await file.text());
+  if (!input.id || !input.authorizationRef || !Array.isArray(input.sessions) || !Array.isArray(input.tasks) || !input.snapshot?.content?.blocks || !input.sourceDigests) throw Error('Choose the prepared board import file.');
+  preparedImport = input; $('#import-preview').textContent = input.sessions.length + ' sessions · ' + input.tasks.length + ' assignments · ' + input.snapshot.content.blocks.length + ' source blocks. Original IDs and history will be retained.';
+  $('#import-save').disabled = false;
+ } catch (error) { $('#import-preview').textContent = error instanceof SyntaxError ? 'The saved board file could not be read.' : error.message; }
+});
+$('#board-import').addEventListener('submit', async event => {
+ event.preventDefault(); if (!preparedImport) return; $('#import-save').disabled = true;
+ try {
+  const result = await api('/api/gs-command/import', {rev: revision, import: preparedImport});
+  revision = result.rev; await refresh(); $('#import-preview').textContent = 'History saved and verified. Existing board authority is retained.';
+ } catch (error) { $('#import-preview').textContent = 'Import was not verified: ' + error.message; $('#import-save').disabled = false; }
+});
+async function checkMailConnection() {
+ try {
+  const result = await api('/api/gs-mail/connection');
+  $('#mail-connect').hidden = result.accountVerified === true;
+  $('#mail-connection').textContent = result.accountVerified ? 'GS mailbox verified.' : result.configured ? 'Mailbox connection needs attention: ' + (result.error || 'Verify access.') : 'Connect grill.sergeant.collection@gmail.com to read mail. Sending still requires approval of each exact email.';
+ } catch (error) { $('#mail-connection').textContent = 'Connection check unavailable: ' + error.message; }
+}
+$('#mail-check').addEventListener('click', checkMailConnection);
 const mailPath = () => '/api/gs-mail?role=' + $('#mail-role').value;
 async function loadMail(more = false) {
  try {
@@ -117,7 +145,7 @@ $('#compose').addEventListener('submit', async event => {
  event.preventDefault(); const input = Object.fromEntries(new FormData(event.target));
  try {
   const data = await api(mailPath(), {action: 'authorize', operationId: crypto.randomUUID(), rev: revision, ownerConfirmed: input.confirmed === 'on',
-   authorizationRef: 'Owner reviewed exact recipients, subject and body in GS Command R2.', mail: {to: input.to.split(',').map(s => s.trim()), subject: input.subject, text: input.text}});
+   authorizationRef: 'Owner reviewed exact recipients, subject and body in GS Command R3.', mail: {to: input.to.split(',').map(s => s.trim()), subject: input.subject, text: input.text}});
   authorized = data.operation; revision = data.rev; $('#mail-send').hidden = false; $('#mail-notice').textContent = 'Exact email authorized for 15 minutes. Select Send to deliver it.';
  } catch (error) { $('#mail-notice').textContent = 'Email authorization was not saved: ' + error.message; }
 });
@@ -131,4 +159,4 @@ $('#mail-send').addEventListener('click', async () => {
  } catch (error) { invalidateMail(); $('#mail-notice').textContent = 'Check the delivery record before any further attempt: ' + error.message; }
  finally { $('#mail-send').disabled = false; }
 });
-if (!location.hostname.endsWith('github.io')) refresh();
+if (!location.hostname.endsWith('github.io')) refresh().then(() => { if (new URLSearchParams(location.search).has('mail') && ledger) { $('#mail-panel').open = true; checkMailConnection(); } });

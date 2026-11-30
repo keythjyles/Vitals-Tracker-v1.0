@@ -25,15 +25,24 @@ export function normalizeMail(input, role) {
  return {role, from: GS_MAILBOX, to, subject: input.subject, text: input.text.replace(/\r?\n/g, '\n')};
 }
 export const mailFingerprint = mail => createHash('sha256').update(JSON.stringify(mail)).digest('hex');
-export function createGsGmail(env = process.env, request = fetch) {
- const configured = Boolean(env.GS_GMAIL_CLIENT_ID && env.GS_GMAIL_CLIENT_SECRET && env.GS_GMAIL_REFRESH_TOKEN);
+export function createGsGmail(env = process.env, request = fetch, credentialProvider = null) {
+ const environmentConfigured = Boolean(env.GS_GMAIL_CLIENT_ID && env.GS_GMAIL_CLIENT_SECRET && env.GS_GMAIL_REFRESH_TOKEN);
+ const configured = environmentConfigured || Boolean(credentialProvider);
+ async function credentials() {
+  const stored = credentialProvider ? await credentialProvider() : null;
+  if (stored) return stored;
+  if (environmentConfigured) return {clientId: env.GS_GMAIL_CLIENT_ID, clientSecret: env.GS_GMAIL_CLIENT_SECRET, refreshToken: env.GS_GMAIL_REFRESH_TOKEN};
+  return null;
+ }
+ async function isConfigured() { return Boolean(await credentials()); }
  let cached = null, pending = null;
  async function token() {
   if (!configured) fail(503, 'gmail_not_configured');
   if (cached && cached.until > Date.now() + 60000) return cached.value;
   if (!pending) pending = (async () => {
-   const body = new URLSearchParams({client_id: env.GS_GMAIL_CLIENT_ID, client_secret: env.GS_GMAIL_CLIENT_SECRET,
-    refresh_token: env.GS_GMAIL_REFRESH_TOKEN, grant_type: 'refresh_token'});
+   const config = await credentials(); if (!config) fail(503, 'gmail_not_configured');
+   const body = new URLSearchParams({client_id: config.clientId, client_secret: config.clientSecret,
+    refresh_token: config.refreshToken, grant_type: 'refresh_token'});
    const r = await request('https://oauth2.googleapis.com/token', {method: 'POST', body, signal: AbortSignal.timeout(15000)});
    if (!r.ok) fail(503, 'gmail_refresh_failed');
    const d = await r.json(); if (!d.access_token) fail(503, 'gmail_invalid_token');
@@ -104,5 +113,5 @@ export function createGsGmail(env = process.env, request = fetch) {
   if (!data?.id || !data.threadId) throw new GmailError(502, 'gmail_delivery_unknown', true);
   return {provider: 'gmail', mailbox: GS_MAILBOX, id: data.id, threadId: data.threadId, messageId, status: 'ACCEPTED', at: new Date().toISOString()};
  }
- return {configured, profile, list, read, send};
+ return {configured, isConfigured, profile, list, read, send, reset() { cached = null; }};
 }
