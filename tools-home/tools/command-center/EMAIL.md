@@ -1,4 +1,4 @@
-# GS email integration · R2
+# GS email integration · R3
 Use the existing operational mailbox grill.sergeant.collection@gmail.com with +gs00 through +gs05 aliases. Existing labels/filters are accepted as owner-configured; no redundant alias probes are part of this implementation.
 
 Backend credentials remain server-only: GS_GMAIL_CLIENT_ID, GS_GMAIL_CLIENT_SECRET, GS_GMAIL_REFRESH_TOKEN. They are separate from the existing Drive OAuth credentials. Required Google scopes are gmail.readonly and gmail.send; no modify/delete scope is needed. The connector verifies the actual Gmail profile before each list, body read or send. Configuration presence alone is not a verified mailbox connection.
@@ -11,9 +11,12 @@ The private ledger durably reserves SENDING before the sole provider call. Gmail
 
 No live operational email was authorized by the implementation task itself. Tests use synthetic mailbox/provider fixtures and cannot establish real mailbox access or delivery. Check IMPLEMENTATION_LEDGER.md for actual provisioning and live verification evidence.
 
-## R3 direct connection (implementation candidate)
+## R3 direct connection (deployed)
 The owner connects the operational mailbox through /oauth/gs-gmail/start. This route requires the existing owner session and reuses /oauth/google/callback with a separate state namespace, signed/encrypted HttpOnly state and PKCE. Requested scopes remain gmail.readonly and gmail.send. The callback verifies the actual GS mailbox, both scopes and offline access before saving anything. No probe email is sent.
 
 GS_GMAIL_CLIENT_ID/SECRET remain supported as a dedicated client override. When absent, the already configured Google OAuth client identity is reused; the Drive refresh grant is never read or reused. The new GS refresh grant is encrypted independently at the private Command Center gmail-grant.json path. It uses revision CAS, metadata/size verification and exact saved-revision readback. The encrypted grant is bound to the client identity and mailbox. Stored GS grants take precedence over environment refresh credentials for an explicit reconnect; existing environment values are preserved. No raw token is displayed, downloaded to the browser, logged or committed.
 
 GET /api/gs-mail/connection is owner-only and verifies the mailbox profile without an alias test or send. Google consent and API availability remain live acceptance requirements. Provider references: https://developers.google.com/identity/protocols/oauth2/web-server and https://developers.google.com/workspace/gmail/api/auth/scopes.
+
+## Live acceptance checkpoint
+Actual owner login and the authenticated connection check are verified. The service reported no GS mailbox grant. Starting the real minimal-scope Google flow returned access_denied: the operational mailbox is not admitted as a tester of the existing app. Google Cloud Console returned HTTP 403 after one reload, so audience configuration was not changed. Resolve the existing project's admission before actual mailbox consent; do not substitute another account, create a duplicate project or expand scopes. No alias test or operational email was sent. Testing-mode grant expiration also requires an explicit durable configuration decision before claiming permanent unattended access; see Google's [Audience guidance](https://support.google.com/cloud/answer/15549945).
