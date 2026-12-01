@@ -1,5 +1,14 @@
 # GS 00 Command — Work implementation ledger
 
+## 2026-12-01 — central operating instructions and hourly check-in contract
+- Implemented the requested Preferences, Locations/connections, Email, Collaboration, Assignments, Responsibilities and Deliverables sections on the existing private authoritative board. Native saved-block readback verified the seven sections. Private operating content and session registrations remain outside this public repository.
+- Registered this existing Work conversation's own permanent implementation identity and verified its saved check-in; retained all existing production ownership and strategic GS 00 authority. The identity record was also saved privately and independently downloaded with matching bytes.
+- Verified a real completed execution of the existing hourly board-watch worker. Strengthened only that worker's prompt to require its own actual-run checkpoint, immutable self-registration where needed, guarded save/readback and an honest paused state between executions. Fresh configuration readback matched the saved prompt; the enabled hourly cadence, timezone, thread and existing board destination were preserved. A post-update execution/checkpoint is not yet verified.
+- This confirms existing private-board hourly monitoring, not scoped scheduled-worker access to the new Command backend. The supported credential-delivery and live import/cutover gates remain open. The previously verified Gmail and YouTube grants, R6 release and restart acceptance remain valid.
+- Documentation and private-board changes only; no runtime code change or deployment was needed. No new worker, schedule, service or operations board was created. Refresh the private source/import preparation before any migration; the earlier prepared snapshot predates these instructions and new registrations.
+
+Next: verify the next actual hourly worker's saved checkpoint, resolve the supported private credentials for the six existing scheduled executions under GS 00 oversight, then reconcile/import current private history and obtain the explicit cutover directive.
+
 This is the public, technical implementation record for the existing `gs-command-center-r1` branch. Private roster, messages, provider records and credentials must never be committed here. GS 00 Command retains architecture and cutover authority; this work session implements its handoff and does not claim a numbered assignment.
 
 ## 2026-11-30 — baseline inspection
