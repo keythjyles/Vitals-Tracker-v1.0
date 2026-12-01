@@ -14,6 +14,7 @@ async function api(path, data) {
  return result;
 }
 function clear() {
+ $('#public-board').hidden = true;
  revision = null; ledger = null; authorized = null; $('#workspace').hidden = true; $('#signout').hidden = true;
  for (const id of ['#agents', '#tasks', '#messages', '#decisions', '#mail-list', '#youtube-inventory']) $(id).replaceChildren();
  $('#mail-body').textContent = ''; $('#mail-body').hidden = true; $('#mail-send').hidden = true;
@@ -23,10 +24,11 @@ function clear() {
 }
 const describe = session => 'GS ' + session.role + ' · ' + session.label + ' · ' + session.workerType;
 function render(data) {
+ $('#public-board').hidden = true;
  ledger = data.ledger; revision = data.rev;
  $('#import-panel').hidden = Object.keys(ledger.sessions).length > 0 || ledger.events.length > 0 || ledger.imports.length > 0;
  $('#import-notice')?.remove();
- if (ledger.imports.length) { const imported = node('p', 'Imported source history is retained. The existing board remains authoritative until GS 00 confirms cutover.', 'muted'); imported.id = 'import-notice'; $('#workspace').prepend(imported); }
+ if (ledger.imports.length) { const imported = node('p', ledger.authority?.state === 'COMMAND' ? 'This is the canonical operations board. Original history is retained.' : 'Imported source history is retained. The existing board remains authoritative until GS 00 confirms cutover.', 'muted'); imported.id = 'import-notice'; $('#workspace').prepend(imported); }
  for (const id of ['#agents', '#tasks', '#messages', '#decisions']) $(id).replaceChildren();
  $('#owners').replaceChildren(); $('#recipients').replaceChildren(node('option', 'All sessions')); $('#recipients').firstChild.value = '';
  for (const [index, title] of roles.entries()) {
@@ -66,11 +68,31 @@ function render(data) {
  if (!$('#decisions').children.length) $('#decisions').append(node('p', 'No pending decisions recorded.', 'muted'));
  $('#workspace').hidden = false; $('#signin').hidden = true; $('#signout').hidden = false;
 }
+function renderPublic(data) {
+ $('#public-status').textContent = data.authority?.state === 'COMMAND' ? 'Current operations board. Check-ins show the latest saved reports.' : 'Migration checks are in progress. The existing board remains active.';
+ $('#public-instructions').textContent = data.instructions || '';
+ for (const id of ['#public-agents','#public-tasks','#public-messages']) $(id).replaceChildren();
+ for (const s of Object.values(data.sessions || {})) {
+  const row=node('article','');row.append(node('strong',s.label+' · '+s.workerType),node('p',s.status+' · '+s.id));
+  if(s.lastCheckin)row.append(node('small',new Date(s.lastCheckin).toLocaleString()));
+  for(const k of ['summary','blockers','nextAction'])if(s[k])row.append(node('p',s[k]));
+  $('#public-agents').append(row);
+ }
+ for(const [id,t] of Object.entries(data.tasks || {})){
+  const row=node('article','');row.append(node('strong',id+' · '+t.status),node('p',t.ownerId));
+  if(t.description)row.append(node('p',t.description));$('#public-tasks').append(row);
+ }
+ for(const e of (data.events||[]).slice(-30).reverse()){
+  const row=node('article','');row.append(node('small',e.actor+' · '+new Date(e.at).toLocaleString()),node('p',e.input.text||''));$('#public-messages').append(row);
+ }
+ $('#public-board').hidden=false;
+}
+
 async function refresh() {
  $('#refresh').disabled = true;
  try {
   const session = await api('/api/gs-command/session');
-  if (!session.connected) { clear(); notice.textContent = session.signInAvailable ? 'Sign in with your Grill Sergeant Google account.' : 'Owner sign-in needs service configuration.'; return; }
+  if (!session.connected) { clear(); const data=await api('/api/gs-command/public'); renderPublic(data); notice.textContent = session.signInAvailable ? 'Sign in with your Grill Sergeant Google account.' : 'Owner sign-in needs service configuration.'; return; }
   const data = await api('/api/gs-command');
   if (data.ledger?.schema !== 2) throw Error('Unsupported command ledger');
   render(data); notice.textContent = 'Snapshot verified ' + new Date().toLocaleString() + '.';
