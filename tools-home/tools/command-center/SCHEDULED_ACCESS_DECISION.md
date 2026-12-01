@@ -1,6 +1,6 @@
-# Existing scheduled access — decision for GS 00
+# Existing scheduled access — GS 00 implementation
 
-Status: prepared for the existing GS 00 architectural oversight. This record changes no canonical board, authentication rule, task owner or schedule.
+Status: this conversation is GS 00 and owns the authorized implementation work. This is its access/integration record, not a handoff waiting for another commander. The current canonical board, authentication rules, task owners and acceptance requirements remain in place.
 
 The owner permits public GS operating instructions, assignments, progress and deliverables. Board confidentiality is therefore not a migration requirement. Account credentials and unrelated personal correspondence remain protected. [Public operating instructions](OPERATING_INSTRUCTIONS.md) are usable without a Command sign-in.
 
@@ -13,13 +13,17 @@ The owner permits public GS operating instructions, assignments, progress and de
 
 ## Proposed bounded route
 
-Use the existing GitHub connection for a public canonical GS board if GS 00 accepts that architecture. Routine board reads would require no secret. Retain authenticated, revision-guarded writes through the established GitHub app, immutable session references, one explicit task owner and preserved history. Test a real existing scheduled worker's guarded write/readback before relying on unattended check-ins. Do not call an interactive write or an enabled schedule proof of unattended operation.
+Continue validating the existing GitHub connection as the public-board route. Routine board reads would require no secret. Retain authenticated, revision-guarded writes through the established GitHub app, immutable session references, one explicit task owner and preserved history. Test a real existing scheduled worker's guarded write/readback before relying on unattended check-ins. Do not call an interactive write or an enabled schedule proof of unattended operation.
 
-This route changes the original storage/access plan. GS 00 must choose the canonical representation and verify how the existing R6 dashboard reads it before cutover. Do not leave a writable GitHub board and a separately writable Space/Dropbox board competing as authority. Current files are an operating guide and a reviewable decision, not a second board. Keep Gmail, YouTube and account-changing operations on their existing authenticated paths with their current per-action approval requirements.
+This route changes the original storage/access plan. Implementation in this session must settle one canonical representation and verify how the existing R6 dashboard reads and writes it before cutover. Do not leave a writable GitHub board and a separately writable Space/Dropbox board competing as authority. Current files are an operating guide and a reviewable decision, not a second board. Keep Gmail, YouTube and account-changing operations on their existing authenticated paths with their current per-action approval requirements.
 
 The bounded check passed on the existing hourly Board Watch: it wrote and independently read back only `tools-home/tools/command-center/acceptance/board-watch-github.json` on the existing implementation branch, with `[skip render]`. Work did not create this receipt interactively. Preserve that receipt and do not repeat the write hourly. This is capability evidence, not a second board, new worker, Command API credential or cutover. Space registration/check-in remains unsaved because its interactive write authorization is separate.
 
-If GS 00 retains the current Command API plan, it still needs a supported credential channel for the existing workers. A custom OAuth MCP integration is another possible route, but its availability, exact per-session identity binding and unattended write support are not verified. Official documentation describes host-attached OAuth and plan-dependent custom MCP capabilities; it does not establish this account's eligibility or these six schedules' successful writes. Do not add a service, duplicate app, worker or timer as a speculative workaround.
+The current Command API plan still requires a supported credential channel for the existing workers. A custom OAuth MCP integration is another possible route, but its availability, exact per-session identity binding and unattended write support are not verified. Official documentation describes host-attached OAuth and plan-dependent custom MCP capabilities; it does not establish this account's eligibility or these six schedules' successful writes. Do not add a service, duplicate app, worker or timer as a speculative workaround.
+
+## Remaining helper checks
+
+The other five existing Pighead, Engineering, Distribution, Turkey and Analytics helpers now have a one-time bounded GitHub receipt/readback check in their existing prompts. Each uses only its own non-sensitive file under this directory's `acceptance/`, the current implementation branch and the established GitHub app. All prompt updates were independently read back with unchanged cadence, timezone, thread and enabled state. They do not redirect the canonical board, impersonate production chats, authorize provider operations or prove execution. The Pighead helper subsequently passed its actual test at 2026-12-01T15:23:32Z with receipt commit 34dbdd838ba3eee21b16e136229fd7fd62c5679d, independently inspected and fetched by Work. Four checks remain pending. Keep successful receipts instead of repeatedly writing them hourly.
 
 ## Acceptance before cutover
 
