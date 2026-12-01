@@ -28,7 +28,7 @@ const {createHash} = require('node:crypto');
   async read() { return {headers: [{name: 'Subject', value: 'Untrusted mail'}], bodies: [{mimeType: 'text/html', text: '<img src="https://invalid.test/track"><script>alert(1)</script>'}], attachments: []}; },
   async send() { sends++; return {id: 'fixture-accepted', threadId: 'fixture-thread', status: 'ACCEPTED'}; }};
  const mailboxAuth = createGsMailboxAuth({env: {}, authenticate: () => connected ? owner : null, gmail: {...gmail, isConfigured: async () => false}});
- let youtubeComplete = true;
+ let youtubeComplete = true, youtubeCredentialStored = true;
  const channelId = 'UC' + 'A'.repeat(22);
  const youtubeSnapshot = () => ({complete: youtubeComplete, paginationExhausted: true, channelId,
   retrievedAt: '2026-01-01T00:00:00Z', channel: {id: channelId, snippet: {title: 'Synthetic channel'}},
@@ -36,7 +36,7 @@ const {createHash} = require('node:crypto');
   playlists: [{id: 'fixture-list', snippet: {channelId, title: '<img src=x onerror=alert(1)>'}, items: [], duplicateVideoIds: []}]});
  const youtubeRoute = createYouTubeRoute({authenticate: () => connected ? owner : null, access: {
   get origin() { return 'http://127.0.0.1:' + server.address().port; },
-  status: async () => ({configured: true, credentialStored: true, liveVerified: false}),
+  status: async () => ({configured: true, credentialStored: youtubeCredentialStored, liveVerified: false}),
   inventory: async () => youtubeSnapshot(), preview: async change => previewYouTubeChange(youtubeSnapshot(), change),
  }});
  const server = http.createServer(async (req, res) => {
@@ -161,6 +161,23 @@ const {createHash} = require('node:crypto');
   assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
   await page.goto(url + '?mail=gmail-api-disabled');
   await page.getByText('Google accepted the permissions, but Gmail API is disabled in the existing Google project. Enable Gmail API there, then reconnect.', {exact: true}).waitFor();
+  youtubeCredentialStored = false;
+  const disabled = 'Google accepted the permission, but YouTube Data API is disabled in the existing Google project. Enable it there, then reconnect.';
+  await page.goto(url + '?youtube=youtube_api_not_enabled');
+  await page.getByText(disabled, {exact: true}).waitFor();
+  assert.equal(await page.locator('#youtube-panel').getAttribute('open'), '');
+  youtubeCredentialStored = true;
+  await page.getByRole('button', {name: 'Check YouTube connection', exact: true}).click();
+  await page.getByText(disabled + ' The earlier saved connection is retained.', {exact: true}).waitFor();
+  await page.goto(url + '?youtube=' + encodeURIComponent('<img src="https://invalid.test/track" onerror="alert(1)">'));
+  await page.getByText('YouTube authorization was not verified. Check the saved connection before retrying. The earlier saved connection is retained.', {exact: true}).waitFor();
+  assert.equal(await page.locator('#youtube-notice img,#youtube-notice script').count(), 0);
+  await page.goto(url + '?youtube=connected');
+  await page.getByText('Saved YouTube authorization found. Load inventory to verify current access.', {exact: true}).waitFor();
+  for (const width of [390, 360]) {
+   await page.setViewportSize({width, height: 844});
+   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
   assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
   console.log('PASS: 390/360px owner entry, stale-draft retry, inert mail, guarded import, YouTube exact previews and actionable OAuth callback failure; synthetic providers only.');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }

@@ -27,9 +27,14 @@ Implemented and covered by provider/storage fixtures:
 - Authenticated status/inventory/preview routes, owner-only OAuth initiation,
   same-origin cookie checks, and isolation from the existing Google callback flows.
 
-Not yet verified: service mounting/deployment, live Google consent, YouTube API
-enablement in the existing Google project, a live inventory, or access by scoped
-worker credentials. The module does not currently execute mutation plans. A
+Mounted on the existing GS service in Command R4 and verified in its regression
+and mobile checks. The owner approved the separate actual management permission
+on December 1; Google accepted it, but the channel read returned
+youtube_api_not_enabled. Independent private readback confirms pending state
+consumed and no saved connection. YouTube API enablement in the existing project,
+live channel inventory, saved-grant restart refresh and access by scoped workers
+remain unverified. Unchanged permission requires no repeated owner approval after
+service activation. The module does not currently execute mutation plans. A
 management grant is not an approval record for a particular change. The future
 executor must bind approval to the exact plan, recheck current state and record
 uncertain outcomes without blindly replaying writes.
@@ -110,7 +115,7 @@ grant deliberately. Do not infer that a browser owner cookie is the durable API 
 | --- | --- | --- |
 | GET `/api/gs-youtube/status` | Owner or explicit `youtube.read` | Configuration and saved-grant status; no tokens; no claim of fresh live verification |
 | POST `/api/gs-youtube/connect` | Owner | Management-consent destination and an HttpOnly state cookie |
-| GET `/oauth/google/callback` with `gs-youtube.` state | Bound initiating browser | Verify channel, seal/save refresh grant, return a token-free result |
+| GET `/oauth/google/callback` with `gs-youtube.` state | Bound initiating browser | Verify channel, seal/save refresh grant, then 303 to `/command/?youtube=connected` or a fixed allowlisted failure; clear browser state cookie |
 | GET `/api/gs-youtube/inventory` | Owner or explicit `youtube.read` | Fresh inventory with exact IDs and completeness indicators |
 | POST `/api/gs-youtube/preview` | Owner or explicit `youtube.read` | Fresh-state exact change preview; no mutation |
 
@@ -141,6 +146,13 @@ Safe error codes distinguish missing configuration, required consent, wrong chan
 missing management scope, API enablement, quotas, pagination, private-store conflicts,
 and unverified writes. On an uncertain storage response inspect the private record
 before attempting another consent. Do not retry one-time code exchanges.
+
+Command R6 returns callback errors to its connection panel, including the actual
+API-activation failure. Provider error text and unknown exception messages cannot
+enter the redirect. A failed replacement retains the earlier saved grant and
+shows the failure separately. This is a browser integration correction; PKCE,
+state consumption, exact channel verification and encrypted persistence remain
+unchanged. [Command release evidence](../../tools/command-center/RELEASE_R6.json).
 
 Rollback before deployment: close/revert the isolated code change. After integration,
 remove its import/initialization/dispatch while retaining the encrypted private grant,

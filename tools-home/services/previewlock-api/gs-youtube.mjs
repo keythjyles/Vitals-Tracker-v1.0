@@ -299,6 +299,14 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
 export function createYouTubeRoute({access, authenticate}) {
  const headers = {'cache-control': 'private, no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff'};
  const stateCookie = (value, seconds) => `${COOKIE}=${value}; Path=/; Max-Age=${seconds}; Secure; HttpOnly; SameSite=Lax`;
+ const callbackErrors = new Set(['youtube_api_not_enabled', 'youtube_wrong_channel', 'youtube_management_scope_missing',
+  'youtube_unexpected_scope', 'youtube_offline_grant_missing', 'youtube_oauth_state_invalid', 'youtube_oauth_state_expired',
+  'youtube_oauth_canceled', 'youtube_consent_required', 'youtube_quota_unavailable', 'youtube_storage_conflict',
+  'youtube_storage_unavailable', 'youtube_storage_invalid', 'youtube_storage_write_unverified']);
+ const returnToCommand = (res, result) => {
+  res.writeHead(303, {...headers, location: '/command/?youtube=' + result, 'set-cookie': stateCookie('', 0)});
+  res.end(); return true;
+ };
  const json = (res, status, data, extra = {}) => {
   res.writeHead(status, {...headers, 'content-type': 'application/json; charset=utf-8', ...extra}); res.end(JSON.stringify(data)); return true;
  };
@@ -312,10 +320,13 @@ export function createYouTubeRoute({access, authenticate}) {
     const cookies = Object.fromEntries((req.headers.cookie || '').split(';').map(v => v.trim().split(/=(.*)/s)).filter(v => v.length > 1));
     try {
      await access.finish({state: url.searchParams.get('state'), cookie: cookies[COOKIE], code: url.searchParams.get('code'), error: url.searchParams.get('error')});
-     res.writeHead(200, {...headers, 'content-type': 'text/html; charset=utf-8', 'set-cookie': stateCookie('', 0),
-      'content-security-policy': "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"});
-     res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>GS YouTube Access · GS-TOOL-YOUTUBE-ACCESS · R1</title><p>YouTube management access is verified with a read request and saved privately.</p><p><a href="/command/">Return to Command</a></p></html>'); return true;
-    } catch (error) { const e = safe(error); return json(res, e.status, {error: e.message}, {'set-cookie': stateCookie('', 0)}); }
+     return returnToCommand(res, 'connected');
+    } catch (error) {
+     const e = safe(error);
+     // Fixed local redirects remove one-time codes/state from the address bar.
+     // Only known classifications survive; no provider text or credentials do.
+     return returnToCommand(res, callbackErrors.has(e.message) ? e.message : 'youtube_authorization_failed');
+    }
    }
    const actor = await authenticate(req);
    if (!actor) return json(res, 401, {error: 'unauthorized'});
