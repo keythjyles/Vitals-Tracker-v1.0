@@ -1,5 +1,7 @@
 # GS Command Center · GS-TOOL-COMMAND · R6
 
+[Shareable operating instructions](OPERATING_INSTRUCTIONS.md) · [Scheduled-access decision for GS 00](SCHEDULED_ACCESS_DECISION.md). Keyth permits public routine GS instructions, assignments, progress and deliverables. Credentials and unrelated personal correspondence remain protected. The existing live board remains authoritative until verified cutover.
+
 R6 fixes the browser return from YouTube authorization. Both success and failure redirect to the same owner dashboard with a fixed outcome, clear the pending browser cookie and remove the one-time callback data from the resulting address. The connection panel opens automatically and preserves a specific recovery message; an earlier saved grant remains distinct from a failed replacement. See [R6 verification](RELEASE_R6.json) for candidate, CI and actual deployment evidence.
 
 The owner approved the separate YouTube management permission and enabled YouTube Data API in the existing project. A fresh actual flow verified the exact Grill Sergeant channel and saved the isolated encrypted refresh grant. Independent private provider readback confirmed the encrypted connection and consumed state. Complete live inventory and an unchanged exact preview passed; after service replacement, saved-grant refresh and complete inventory passed again. Gmail also refreshed and opened its real inbox/body after that same replacement. Supported access for the existing six schedules, private import and GS 00 cutover authority remain separate gates.
