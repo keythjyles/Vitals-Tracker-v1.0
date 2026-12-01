@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "status": "cutover-live-recovery-validation",
+  "status": "complete",
   "serviceId": "srv-dberk21srm7s73d4kqr0",
   "workspaceId": "tea-d6rno2aa214c73bjm3ag",
   "pullRequest": 60,
@@ -31,8 +31,10 @@
     }
   },
   "liveDeployment": {
-    "id": "dep-dc7hfuhksfps73f15bng",
-    "at": "2026-12-01T18:55:56.086328Z"
+    "id": "dep-dc7j3cvf3r2c73a30mo0",
+    "commit": "ee7b2e0950a134255bdd429f1310bbef99ab1bd1",
+    "at": "2026-12-01T20:45:42.035103Z",
+    "status": "live"
   },
   "liveImport": {
     "runId": 46718506886,
@@ -45,7 +47,7 @@
   "actualHelperApiCheckins": 6,
   "cutover": true,
   "rollback": "2e4a35cc47363b632d020fc403b0c8dbceb8a69b",
-  "notes": "No new service, worker, schedule, OAuth client or provider mutation. Preserve private grants and ledger/history on rollback.",
+  "notes": "Command setup and canonical migration are complete. Same service, ledger and six schedules; no new worker, OAuth client, provider mutation, email send, media edit or paid service. Old Space routing patch remains unsaved; verified canonical routing is in Command and the current GitHub operating entry. Preserve grants/history on rollback.",
   "pullRequests": [
     60,
     61
@@ -200,6 +202,111 @@
       "at": "2026-12-01T18:55:56.086328Z",
       "importAndGs00CheckpointRetained": true
     },
-    "afterCutover": null
+    "afterCutover": {
+      "runId": 46741433983,
+      "commit": "54f843de8beda9fb06c326aa189a3b655e5e47b9",
+      "revision": "016619892c0aebc0000000338214c31",
+      "authority": "COMMAND",
+      "sessions": 19,
+      "sourceBlocks": 240,
+      "ownersPreserved": true,
+      "allSessionIdsRetained": true,
+      "sixCheckpointsRetained": true,
+      "currentOperatingGuideLoaded": true,
+      "deployment": "dep-dc7j3cvf3r2c73a30mo0",
+      "liveAt": "2026-12-01T20:45:42.035103Z",
+      "verifiedAt": "2026-12-01T20:47:01.724Z"
+    }
+  },
+  "completedAt": "2026-12-01T20:50:14.941Z",
+  "operatingRelease": {
+    "pullRequest": 62,
+    "head": "07c67c80e78cfa3392d5425788169e0826471d88",
+    "merge": "ee7b2e0950a134255bdd429f1310bbef99ab1bd1",
+    "prCheck": 46740780016,
+    "pushCheck": 46740769751,
+    "mainCheck": 46741027613,
+    "pagesCheck": 46741020332,
+    "allPassed": true
+  },
+  "operationalPrompts": {
+    "verifiedAt": "2026-12-01T20:43:34Z",
+    "allSixSavedAndReadBack": true,
+    "schedulesAndSettingsUnchanged": true,
+    "helpers": [
+      {
+        "slug": "turkey",
+        "id": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+        "promptVerified": true,
+        "unchanged": true
+      },
+      {
+        "slug": "distribution",
+        "id": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+        "promptVerified": true,
+        "unchanged": true
+      },
+      {
+        "slug": "engineering",
+        "id": "Automation_7ebde98803f48191b502df06cf696bd9",
+        "promptVerified": true,
+        "unchanged": true
+      },
+      {
+        "slug": "pighead",
+        "id": "Automation_19fd9f1312908191a14b818e3cc64da7",
+        "promptVerified": true,
+        "unchanged": true
+      },
+      {
+        "slug": "coordinator",
+        "id": "6b0d936a65a48191bdf9d232a41e426e",
+        "promptVerified": true,
+        "unchanged": true
+      },
+      {
+        "slug": "analytics",
+        "id": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+        "promptVerified": true,
+        "unchanged": true
+      }
+    ]
+  },
+  "completionMessage": {
+    "path": "tools-home/tools/command-center/requests/command/gs00-r7-setup-complete-1796158055640.json",
+    "ok": true,
+    "status": 200,
+    "persisted": true,
+    "rev": "0166198a411ec7a0000000338214c31",
+    "eventId": "gs00-r7-setup-complete-1796158055640",
+    "operation": "message",
+    "actor": "owner",
+    "sourceCommit": "181c9fed3e72d51e9e4499c2203d54af2d6e2569",
+    "readbackVerified": true,
+    "runId": 46741671595
+  },
+  "verifiedCheckpoint": {
+    "path": "tools-home/tools/command-center/requests/chat/gs00-r7-verified-1796158057640.json",
+    "ok": true,
+    "status": 200,
+    "persisted": true,
+    "rev": "0166198a43a44c60000000338214c31",
+    "eventId": "gs00-r7-verified-1796158057640",
+    "operation": "checkin",
+    "actor": "GS-A0-20261201T093044453Z-Z2IL7GL3",
+    "sourceCommit": "8964baa65a8f549c1e52bdc2dab3e11773e55766",
+    "readbackVerified": true,
+    "savedSession": {
+      "id": "GS-A0-20261201T093044453Z-Z2IL7GL3",
+      "role": "00",
+      "workerType": "implementation",
+      "label": "GS 00 / Command Work implementation",
+      "status": "ACTIVE",
+      "lastCheckin": "2026-12-01T20:47:57.215Z",
+      "summary": "Canonical COMMAND cutover and post-replacement recovery passed. All240 source blocks,19 registered identities, six actual helper checkpoints and original owners retained. Current operating guide loaded. All six regular operating prompts saved and independently read back with existing schedule/thread/settings unchanged.",
+      "blockers": "No blocker to native Command operation. Old Space routing patch remains unsaved; canonical runtime and GitHub instructions provide verified routing.",
+      "nextAction": "Finish the main/source GitHub completion receipt and ledger sync, verify the final saved stopping checkpoint, then report Command setup ready."
+    },
+    "runId": 46741675723
   }
 }

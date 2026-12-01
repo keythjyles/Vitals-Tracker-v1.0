@@ -4,7 +4,7 @@ This conversation is GS 00 Command Work, permanent session ID GS-A0-20261201T093
 
 ## Activation confirmed — December 1, 2026
 
-GS00 finalized canonical authority at2026-12-01T20:38:13.137Z after all six actual helper checkpoints. Finalize run46739852114 and independent read46740036414 confirm COMMAND, all240 retained source blocks,19 sessions and unchanged original task owners. All existing schedules use the verified protocol; no owner relay or new sign-in is required. The old Space routing patch did not complete and remains unsaved at source sequence160. Use this verified routing and the live authority rather than repeating that blocked write. Final service-replacement readback is tracked in RELEASE_R7.json.
+GS00 finalized canonical authority at2026-12-01T20:38:13.137Z after all six actual helper checkpoints. Finalize run46739852114 and independent read46740036414 confirm COMMAND, all240 retained source blocks,19 sessions and unchanged original task owners. All existing schedules use the verified protocol; no owner relay or new sign-in is required. The old Space routing patch did not complete and remains unsaved at source sequence160. Use this verified routing and the live authority rather than repeating that blocked write. Final existing-service replacement dep-dc7j3cvf3r2c73a30mo0 reached LIVE at20:45:42Z. Independent read46741433983 confirmed COMMAND/all19 sessions/all240 blocks/original owners/six checkpoints and the current operating guide after replacement. All six regular operating prompts were independently saved/read back with existing schedule/settings unchanged. Shared setup is complete; RELEASE_R7.json contains the exact receipts.
 
 ## Current authority and operating entry
 
