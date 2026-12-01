@@ -124,3 +124,20 @@ test('GitHub read requests return only the public projection and cannot smuggle 
  source={...source,event:{type:'message',text:'not allowed in a read'}};assert.equal((await run()).status,403);assert.equal(writes,0);
  source={schema:'GS-Command-Request-1',operation:'read',automationId:HELPERS.pighead.id};assert.equal((await run()).status,403);
 });
+
+test('owner-attested command management lets registered GS 00 coordinate without granting helpers manager scope',async()=>{
+ const initial=await loadInitialImport();
+ const state=applyGithubBoardRequest(emptyLedger(),{schema:'GS-Command-Request-1',operation:'initialize'},source('command','initialize-fixture-001'),initial).next;
+ const operator='GS-A0-20261201T093044453Z-Z2IL7GL3';
+ const event={id:'operator-assign-fixture-001',type:'assign',task:'GS-TEST-NEXT',ownerId:state.tasks['GS-001'].ownerId,reason:'Fixture next assignment',authorizationRef:'Explicit fixture owner direction'};
+ const input={schema:'GS-Command-Request-1',operation:'manage',sessionId:operator,event};
+ const changed=applyGithubBoardRequest(state,input,source('command',event.id)).next;
+ assert.equal(changed.tasks['GS-TEST-NEXT'].ownerId,event.ownerId);
+ assert.equal(changed.events.at(-1).receipt.requestedBy,operator);
+ assert.equal(applyGithubBoardRequest(changed,input,source('command',event.id)).next,changed);
+ assert.throws(()=>applyGithubBoardRequest(state,{...input,sessionId:state.tasks['GS-004'].ownerId},source('command',event.id)),/command_operator_denied/);
+ assert.throws(()=>applyGithubBoardRequest(state,{...input,event:{...event,authorizationRef:''}},source('command',event.id)),/command_operator_denied/);
+ assert.throws(()=>applyGithubBoardRequest(state,{...input,event:{...event,type:'register'}},source('command',event.id)),/command_operator_denied/);
+ assert.throws(()=>applyGithubBoardRequest(state,{...input,event:{...event,type:'checkin'}},source('command',event.id)),/command_operator_denied/);
+ assert.throws(()=>applyGithubBoardRequest(state,input,{...source('command',event.id),actorId:'other'}),/github_owner_required/);
+});
