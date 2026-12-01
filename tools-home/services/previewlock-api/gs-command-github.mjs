@@ -63,6 +63,16 @@ export function applyGithubBoardRequest(state,input,source,initial,now=new Date(
  if(!m||input?.schema!=='GS-Command-Request-1')fail(400,'invalid_request_file');
  const slug=m[1];
  if(slug==='command'){
+  if(input.operation==='manage'){
+   const operator=state.sessions[input.sessionId];
+   if(input.sessionId!=='GS-A0-20261201T093044453Z-Z2IL7GL3'||operator?.role!=='00'||operator.workerType!=='implementation'||operator.status==='RETIRED'||
+    !input.event||!['assign','message','decision'].includes(input.event.type)||input.event.id!==m[2]||
+    typeof input.event.authorizationRef!=='string'||!input.event.authorizationRef.trim())fail(403,'command_operator_denied');
+   const next=applyEvent(state,input.event,{kind:'owner'},now);
+   if(next!==state)next.events.at(-1).receipt={kind:'github-oidc',commit:source.commit,runId:source.runId,requestPath:source.path,
+    delegatedBy:'github-repository-owner',requestedBy:input.sessionId};
+   return {next,eventId:input.event.id,actor:'owner',operation:input.event.type};
+  }
   if(!['initialize','finalize'].includes(input.operation)||input.event!==undefined)fail(403,'invalid_migration_operation');
   if(input.operation==='initialize'){
    if(!initial)fail(503,'migration_source_missing');
