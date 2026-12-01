@@ -1,0 +1,119 @@
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {applyEvent,emptyLedger,createCommandStore,validateLedger,CommandError,fail,readJson,json,SESSION_ID,ROLES} from './gs-command.mjs';
+import {importBoard} from './gs-command-import.mjs';
+import {verifyCommandGithubIdentity,REPOSITORY} from './gs-command-github-identity.mjs';
+export const HELPERS=Object.freeze({
+ coordinator:{role:'00',id:'6b0d936a65a48191bdf9d232a41e426e'},
+ pighead:{role:'01',id:'Automation_19fd9f1312908191a14b818e3cc64da7'},
+ engineering:{role:'02',id:'Automation_7ebde98803f48191b502df06cf696bd9'},
+ distribution:{role:'03',id:'Automation_ce7f857340408191b2b8aaa5debbfd60'},
+ turkey:{role:'04',id:'Automation_175571b5dff081919f4a6cbf0bc5fa25'},
+ analytics:{role:'05',id:'Automation_b88fcf6b34388191a53721a624c7ea7b'}
+});
+export const REQUEST_ROOT='tools-home/tools/command-center/requests/';
+export const LEGACY='https://chatgpt.com/space/page_7956e682ca0c8191a1bd33ca5299464c';
+export const COMMAND='https://gs-previewlock-api.onrender.com/command/';
+const allowed=new Set(['register','checkin','message','acknowledge','handoff','assign','retire']);
+const own=(o,k)=>Object.hasOwn(o,k);
+const clean=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj[k]!==undefined).map(k=>[k,structuredClone(obj[k])]));
+export function publicBoard(state,rev,instructions=''){
+ validateLedger(state);
+ const tasks=Object.fromEntries(Object.entries(state.tasks).map(([id,t])=>{
+  const ref=t.history?.[0]?.source?.blockId;
+  const source=state.imports?.[0]?.snapshot?.content?.blocks?.find(b=>b.id===ref);
+  return [id,{...clean(t,['ownerId','role','status','assignedAt']),description:source?.markdown||''}];
+ }));
+ const events=state.events.filter(e=>['message','handoff','acknowledge','decision'].includes(e.input.type)&&!e.input.privateTo).slice(-80)
+  .map(e=>({id:e.id,actor:e.actor,at:e.at,input:clean(e.input,['type','text','task','toSessionId','messageId','status'])}));
+ const sessions=Object.fromEntries(Object.entries(state.sessions).map(([id,s])=>[id,{...clean(s,['id','role','workerType','label','status','lastCheckin','summary','blockers','nextAction']),
+  ...(s.workerType==='scheduled'?{automationId:s.sessionRef}:{})}]));
+ const receipts=state.events.filter(e=>e.receipt?.kind==='github-oidc').slice(-200).map(e=>({eventId:e.id,type:e.input.type,actor:e.actor,at:e.at,...e.receipt}));
+ return {schema:2,rev,authority:state.authority||{state:'LEGACY',url:LEGACY},sessions,tasks,events,receipts,instructions,
+  history:{sourceBlocks:state.imports?.[0]?.snapshot?.content?.blocks?.length||0,retained:true},
+  access:{writeProtocol:'github-oidc',requests:REQUEST_ROOT,branch:'gs-command-center-r1',helpers:HELPERS}};
+}
+export async function loadInitialImport(){
+ const input=JSON.parse(await readFile(new URL('../../tools/command-center/migration/source-r7.json',import.meta.url),'utf8'));
+ input.sourceDigests=Object.fromEntries(input.snapshot.content.blocks.map(b=>[b.id,{providerHash:b.hash,sha256:createHash('sha256').update(b.markdown).digest('hex')}]));
+ return input;
+}
+function principalFor(state,slug,input){
+ const event=input.event;
+ if(!event||!allowed.has(event.type)||!SESSION_ID.test(input.sessionId||''))fail(400,'invalid_board_request');
+ let role,type,ref;
+ if(own(HELPERS,slug)){
+  const h=HELPERS[slug];if(input.automationId!==h.id)fail(403,'automation_mismatch');
+  role=h.role;type='scheduled';ref=h.id;
+  if(!['register','checkin','message','acknowledge'].includes(event.type))fail(403,'support_only_worker');
+ }else if(slug==='chat'){
+  const s=state.sessions[input.sessionId];
+  if(s){role=s.role;type=s.workerType;ref=s.sessionRef;}
+  else{if(event.type!=='register'||!ROLES.includes(event.role)||!['chat','implementation'].includes(event.workerType))fail(403,'registration_required');role=event.role;type=event.workerType;ref=event.sessionRef;}
+ }else fail(403,'invalid_board_sender');
+ const actor={kind:'worker',sessionId:input.sessionId,role,workerType:type,scopes:['command.read','command.write'],auth:'github-owner-delegation'};
+ if(event.type==='register'&&(event.sessionId!==actor.sessionId||event.role!==role||event.workerType!==type||event.sessionRef!==ref))fail(403,'identity_mismatch');
+ if(type!=='chat'&&event.task&&event.type==='checkin'&&event.supportOnly!==true)fail(403,'support_only_worker');
+ return actor;
+}
+export function applyGithubBoardRequest(state,input,source,initial,now=new Date().toISOString()){
+ validateLedger(state);
+ if(source.actorId!=='251250579')fail(403,'github_owner_required');
+ const m=source.path.match(/^tools-home\/tools\/command-center\/requests\/(command|chat|coordinator|pighead|engineering|distribution|turkey|analytics)\/([A-Za-z0-9_-]{16,100})\.json$/);
+ if(!m||input?.schema!=='GS-Command-Request-1')fail(400,'invalid_request_file');
+ const slug=m[1];
+ if(slug==='command'){
+  if(!['initialize','finalize'].includes(input.operation)||input.event!==undefined)fail(403,'invalid_migration_operation');
+  if(input.operation==='initialize'){
+   if(!initial)fail(503,'migration_source_missing');
+   const next=importBoard(state,initial,{kind:'owner'},now);
+   return {next,eventId:initial.id,actor:'owner',operation:'initialize'};
+  }
+  if(!state.imports.length)fail(409,'history_required');
+  const ready=Object.values(HELPERS).every(h=>state.events.some(e=>e.input.type==='checkin'&&e.receipt?.automationId===h.id&&e.receipt?.kind==='github-oidc'&&state.sessions[e.actor]?.workerType==='scheduled'&&state.sessions[e.actor]?.sessionRef===h.id));
+  if(!ready)fail(409,'helper_acceptance_incomplete');
+  if(state.authority?.state==='COMMAND')return {next:state,eventId:state.authority.eventId,actor:'owner',operation:'finalize'};
+  const event={id:m[2],type:'decision',status:'RESOLVED',text:'GS 00 cutover: this Command Center is the canonical operations board. Existing identities, owners and history retained. Original Space board is the migration archive.'};
+  const next=applyEvent(state,event,{kind:'owner'},now);
+  next.authority={state:'COMMAND',url:COMMAND,previous:LEGACY,at:now,eventId:event.id,authorizationRef:'Owner directed GS 00 to finish existing work setup; all existing helpers verified before cutover.'};
+  return {next,eventId:event.id,actor:'owner',operation:'finalize'};
+ }
+ const actor=principalFor(state,slug,input);
+ if(input.event.id!==m[2])fail(400,'event_path_mismatch');
+ const next=applyEvent(state,input.event,actor,now);
+ if(next!==state){
+  const entry=next.events.at(-1);
+  entry.receipt={kind:'github-oidc',commit:source.commit,runId:source.runId,requestPath:source.path,
+   ...(own(HELPERS,slug)?{automationId:HELPERS[slug].id}:{}),delegatedBy:'github-repository-owner'};
+ }
+ return {next,eventId:input.event.id,actor:actor.sessionId,operation:input.event.type};
+}
+async function sourceRequest(path,identity,request=fetch){
+ if(typeof path!=='string'||!/^tools-home\/tools\/command-center\/requests\/[a-z]+\/[A-Za-z0-9_-]{16,100}\.json$/.test(path))fail(400,'invalid_request_path');
+ const response=await request('https://raw.githubusercontent.com/'+REPOSITORY+'/'+identity.commit+'/'+path,{redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(!response.ok)fail(502,'github_source_unavailable');
+ const text=await response.text();if(Buffer.byteLength(text)>32768)fail(413,'request_too_large');
+ try{return JSON.parse(text);}catch{fail(400,'invalid_request_json');}
+}
+export function createGithubBoardBridge(getToken,{store=createCommandStore(getToken),verify=verifyCommandGithubIdentity,readSource=sourceRequest,loadImport=loadInitialImport,
+ getInstructions=()=>readFile(new URL('../../tools/command-center/OPERATING_INSTRUCTIONS.md',import.meta.url),'utf8')}={}){
+ return async function(req,res,url){
+  if(url.pathname==='/api/gs-command/public'){
+   if(!['GET','HEAD'].includes(req.method))return json(res,405,{error:'method_not_allowed'});
+   try{const current=await store.read();return json(res,200,publicBoard(current.ledger,current.rev,await getInstructions()));}
+   catch{return json(res,502,{error:'command_public_unavailable'});}
+  }
+  if(url.pathname!=='/api/gs-command/github')return false;
+  if(req.method!=='POST')return json(res,405,{error:'method_not_allowed'});
+  try{
+   let identity;try{identity=await verify(req.headers.authorization);}catch{fail(401,'unauthorized');}
+   const body=await readJson(req),input=await readSource(body.path,identity),current=await store.read();
+   const initial=input.operation==='initialize'?await loadImport():null;
+   const change=applyGithubBoardRequest(current.ledger,input,{...identity,path:body.path},initial);
+   if(change.next===current.ledger)return json(res,200,{persisted:true,idempotent:true,rev:current.rev,eventId:change.eventId,operation:change.operation});
+   if(!own(body,'rev')||body.rev!==current.rev)fail(409,'reload_required');
+   const rev=await store.save(change.next,current.rev);
+   return json(res,200,{persisted:true,rev,eventId:change.eventId,operation:change.operation,actor:change.actor,sourceCommit:identity.commit});
+  }catch(e){return json(res,e instanceof CommandError?e.status:502,{error:e instanceof CommandError?e.message:'github_board_unavailable'});}
+ };
+}
