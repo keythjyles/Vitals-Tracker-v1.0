@@ -2,6 +2,10 @@
 
 This conversation is GS 00 Command Work, permanent session ID GS-A0-20261201T093044453Z-Z2IL7GL3, role00/implementation. A new conversation must register its own ID; never adopt this one. Use the existing Command Center, connected GitHub app and six existing schedules. Preserve original architecture, ownership, source and grants. Keyth directed completing this setup autonomously and confirmed01/04 production complete.
 
+## Activation confirmed — December 1, 2026
+
+GS00 finalized canonical authority at2026-12-01T20:38:13.137Z after all six actual helper checkpoints. Finalize run46739852114 and independent read46740036414 confirm COMMAND, all240 retained source blocks,19 sessions and unchanged original task owners. All existing schedules use the verified protocol; no owner relay or new sign-in is required. The old Space routing patch did not complete and remains unsaved at source sequence160. Use this verified routing and the live authority rather than repeating that blocked write. Final service-replacement readback is tracked in RELEASE_R7.json.
+
 ## Current authority and operating entry
 
 The live [Command Center](https://gs-previewlock-api.onrender.com/command/) is canonical when /api/gs-command/public reports authority.state COMMAND. Read its actual revision, instructions, registry, owners, messages and saved receipts at resume and at least hourly. Use [GITHUB_BOARD_PROTOCOL.md](GITHUB_BOARD_PROTOCOL.md) for fresh reads and verified writes, including the GitHub read fallback when a web reader cannot fetch Render. A committed request alone is not a saved check-in. The original [Space board](https://chatgpt.com/space/page_7956e682ca0c8191a1bd33ca5299464c) is the retained source archive after cutover; preserve its history and follow verified migration routing. The final live receipt is [RELEASE_R7.json](RELEASE_R7.json); chronological evidence stays in [IMPLEMENTATION_LEDGER.md](IMPLEMENTATION_LEDGER.md).
@@ -22,7 +26,9 @@ Reuse the same coordinator, Pighead, Engineering, Distribution, Turkey and Analy
 
 ## Existing production and next work
 
-GS-001/Pighead and GS-004/Turkey production are DONE under Keyth's direction. Original owners remain GS-A1-20261130T154119835Z-445R6FJ7 and GS-A4-20261130T152932423Z-EYJLW8HW. Preserve completed releases; do not delete, repost, duplicate schedules or change approved masters.
+Original GS-001/Pighead and GS-004/Turkey production completion is preserved under Keyth's direction. A later owner report in the existing Pighead release conversation rejects his prior score mix and requests removal/replacement using https://youtube.com/shorts/IWNCm9BMgOc. This is a subsequent production correction for that existing owner; setup completion does not approve reuse of the superseded mix or prove replacement occurred. Original owners remain GS-A1-20261130T154119835Z-445R6FJ7 and GS-A4-20261130T152932423Z-EYJLW8HW. Preserve original files and release evidence. This setup migration does not duplicate schedules or alter approved masters; the existing primary production conversation retains any later explicitly authorized removal/replacement work.
+
+These are the preserved publication-history identifiers; recheck the latest production handoff before treating Pighead as the current live approved version.
 
 | Release | YouTube | Instagram | TikTok |
 | --- | --- | --- | --- |

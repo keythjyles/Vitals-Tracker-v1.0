@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "status": "live-acceptance-pending",
+  "status": "cutover-live-recovery-validation",
   "serviceId": "srv-dberk21srm7s73d4kqr0",
   "workspaceId": "tea-d6rno2aa214c73bjm3ag",
   "pullRequest": 60,
@@ -22,7 +22,13 @@
     "mobileFixture": [
       390,
       360
-    ]
+    ],
+    "main": {
+      "command": 46720243134,
+      "studio": 46720243130,
+      "cliplock": 46720243210,
+      "pages": 46720241471
+    }
   },
   "liveDeployment": {
     "id": "dep-dc7hfuhksfps73f15bng",
@@ -36,8 +42,8 @@
     "persisted": true,
     "readbackVerified": true
   },
-  "actualHelperApiCheckins": 5,
-  "cutover": false,
+  "actualHelperApiCheckins": 6,
+  "cutover": true,
   "rollback": "2e4a35cc47363b632d020fc403b0c8dbceb8a69b",
   "notes": "No new service, worker, schedule, OAuth client or provider mutation. Preserve private grants and ledger/history on rollback.",
   "pullRequests": [
@@ -48,8 +54,9 @@
   "helperAcceptance": [
     {
       "slug": "coordinator",
-      "id": "6b0d936a65a48191bdf9d232a41e426e",
-      "session": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "automationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "role": "00",
+      "sessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "lastCheckin": "2026-12-01T19:47:27.983Z",
       "receipt": {
         "eventId": "coordinator-checkin-20261201T194526Z",
@@ -66,26 +73,28 @@
     },
     {
       "slug": "pighead",
-      "id": "Automation_19fd9f1312908191a14b818e3cc64da7",
-      "session": "GS-A1-20261130T172144000Z-K7M4Q9TX",
-      "lastCheckin": "2026-12-01T19:21:34.914Z",
+      "automationId": "Automation_19fd9f1312908191a14b818e3cc64da7",
+      "role": "01",
+      "sessionId": "GS-A1-20261130T172144000Z-K7M4Q9TX",
+      "lastCheckin": "2026-12-01T20:23:23.024Z",
       "receipt": {
-        "eventId": "pighead-checkin-20261201T191904Z",
+        "eventId": "gs01-checkin-20261201T202139Z",
         "type": "checkin",
         "actor": "GS-A1-20261130T172144000Z-K7M4Q9TX",
-        "at": "2026-12-01T19:21:34.914Z",
+        "at": "2026-12-01T20:23:23.024Z",
         "kind": "github-oidc",
-        "commit": "5d8263d16a56f7db2744fb4a0d124d85334ac04d",
-        "runId": "46725342958",
-        "requestPath": "tools-home/tools/command-center/requests/pighead/pighead-checkin-20261201T191904Z.json",
+        "commit": "854c025e2c09036d49c27b34d9ca0e13e6bd115e",
+        "runId": "46737077313",
+        "requestPath": "tools-home/tools/command-center/requests/pighead/gs01-checkin-20261201T202139Z.json",
         "automationId": "Automation_19fd9f1312908191a14b818e3cc64da7",
         "delegatedBy": "github-repository-owner"
       }
     },
     {
       "slug": "engineering",
-      "id": "Automation_7ebde98803f48191b502df06cf696bd9",
-      "session": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "role": "02",
+      "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "lastCheckin": "2026-12-01T19:29:52.113Z",
       "receipt": {
         "eventId": "engineering-checkin-20261201T192750Z",
@@ -102,8 +111,9 @@
     },
     {
       "slug": "distribution",
-      "id": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "session": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "automationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "role": "03",
+      "sessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "lastCheckin": "2026-12-01T19:42:44.273Z",
       "receipt": {
         "eventId": "distribution-checkin-20261201T194026Z",
@@ -120,27 +130,76 @@
     },
     {
       "slug": "turkey",
-      "id": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "session": "GS-A4-20261130T173846000Z-R4K9M2TX",
-      "lastCheckin": "2026-12-01T19:46:00.868Z",
+      "automationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "role": "04",
+      "sessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+      "lastCheckin": "2026-12-01T20:38:41.470Z",
       "receipt": {
-        "eventId": "turkey-checkin-20261201T194356Z",
+        "eventId": "turkey-checkin-20261201T203708Z",
         "type": "checkin",
         "actor": "GS-A4-20261130T173846000Z-R4K9M2TX",
-        "at": "2026-12-01T19:46:00.868Z",
+        "at": "2026-12-01T20:38:41.470Z",
         "kind": "github-oidc",
-        "commit": "4e5d6e45b6f8bc6fc28af624e17b23293d7cdfcb",
-        "runId": "46729986793",
-        "requestPath": "tools-home/tools/command-center/requests/turkey/turkey-checkin-20261201T194356Z.json",
+        "commit": "632a42efeb4c13ca42c7ed35d2d3bd25bb9075d9",
+        "runId": "46739947410",
+        "requestPath": "tools-home/tools/command-center/requests/turkey/turkey-checkin-20261201T203708Z.json",
         "automationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
         "delegatedBy": "github-repository-owner"
       }
     },
     {
       "slug": "analytics",
-      "id": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "session": "GS-A5-20261130T174621000Z-N8Q4K7V2",
-      "receipt": null
+      "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "role": "05",
+      "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "lastCheckin": "2026-12-01T20:19:51.524Z",
+      "receipt": {
+        "eventId": "analytics-checkin-20261201T201802Z-N8Q4K7V2",
+        "type": "checkin",
+        "actor": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+        "at": "2026-12-01T20:19:51.524Z",
+        "kind": "github-oidc",
+        "commit": "efba04b7a6bcfce850460cea4ef8b0277b3eddea",
+        "runId": "46736428905",
+        "requestPath": "tools-home/tools/command-center/requests/analytics/analytics-checkin-20261201T201802Z-N8Q4K7V2.json",
+        "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+        "delegatedBy": "github-repository-owner"
+      }
     }
-  ]
+  ],
+  "cutoverReceipt": {
+    "state": "COMMAND",
+    "url": "https://gs-previewlock-api.onrender.com/command/",
+    "previous": "https://chatgpt.com/space/page_7956e682ca0c8191a1bd33ca5299464c",
+    "at": "2026-12-01T20:38:13.137Z",
+    "eventId": "finalize-r7-20261201",
+    "authorizationRef": "Owner directed GS 00 to finish existing work setup; all existing helpers verified before cutover.",
+    "commit": "47510bb6df02219dcd7ccc554369524169737e1a",
+    "runId": 46739852114,
+    "persisted": true,
+    "readbackVerified": true,
+    "revision": "01661988169ce190000000338214c31",
+    "independentRead": {
+      "commit": "b453c5800537cf32524d4b2493208bf087eaf73e",
+      "runId": 46740036414,
+      "revision": "0166198831d1d920000000338214c31",
+      "retainedSourceBlocks": 240,
+      "registeredSessions": 19,
+      "originalOwnersPreserved": true
+    }
+  },
+  "legacyRouting": {
+    "saved": false,
+    "sourceSequence": 160,
+    "checkedAt": "2026-12-01T20:37:10Z",
+    "reason": "Old Space patch did not finish; independent read confirms unchanged source. Browser fallback helper is unavailable. Use the verified Command authority and current GitHub operating entry."
+  },
+  "recovery": {
+    "beforeCutover": {
+      "deployment": "dep-dc7hfuhksfps73f15bng",
+      "at": "2026-12-01T18:55:56.086328Z",
+      "importAndGs00CheckpointRetained": true
+    },
+    "afterCutover": null
+  }
 }
