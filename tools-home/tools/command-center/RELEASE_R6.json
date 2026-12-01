@@ -1,12 +1,30 @@
 {
   "release": "GS-TOOL-COMMAND R6",
-  "status": "candidate; not deployed",
+  "status": "deployed; actual callback recovery verified; YouTube grant blocked on API activation",
   "baselineCommit": "1046b65b7bf50461de1285c1e0dd199ab8dc3548",
   "renderService": "srv-dberk21srm7s73d4kqr0",
   "validation": {
     "localServiceTests": 163,
     "syntaxAndWhitespace": "passed",
-    "mobileFixture": "pending CI; synthetic providers only"
+    "mobileFixture": "390/360px; passed; synthetic providers only; failed/retained/successful callback recovery and inert unknown outcomes",
+    "serviceTests": 163,
+    "commandCi": [
+      46602545316,
+      46602539628
+    ],
+    "studioCi": [
+      46602545346,
+      46602539679
+    ],
+    "clipLockCi": [
+      46602545334,
+      46602539635
+    ],
+    "mainCommandCi": 46602854847,
+    "mainStudioCi": 46602854821,
+    "mainClipLockCi": 46602854902,
+    "mainPagesCi": 46602853416,
+    "allReleaseCommitChecks": "completed successfully"
   },
   "liveAcceptance": {
     "ownerPermissionApproved": true,
@@ -15,15 +33,29 @@
     "youTubeGrantSaved": false,
     "privateReadback": "expected target; pending state consumed; connection empty",
     "googleConsole": "existing-project API settings returns HTTP 403 in this browser",
-    "gmail": "R5 saved grant and restart/body acceptance verified; R6 follow-up pending",
+    "gmail": "Saved grant refreshed after R6 replacement; real role-00 inbox and existing body read",
     "liveInventoryVerified": false,
     "scheduledCredentialChannelVerified": false,
     "liveCommandImport": false,
     "existingSchedulesRedirected": false,
     "cutover": false,
     "providerMutations": false,
-    "operationalEmailSent": false
+    "operationalEmailSent": false,
+    "ownerSessionRetainedAfterR6": true,
+    "actualYouTubeCallbackRecoveryVerified": true,
+    "youTubePermissionRetainedByGoogle": true,
+    "callbackResult": "/command/?youtube=youtube_api_not_enabled; specific recovery instruction; no one-time callback values in resulting address",
+    "privateArchive": "sequence 118 remains current; verified history preserved"
   },
-  "deployment": null,
-  "nextAction": "Validate R6 in CI, deploy only the existing GS service, verify callback recovery/Gmail, then enable YouTube Data API in the existing project and resume the already-approved flow. Preserve separate scheduled credential/private import/GS 00 cutover gates."
+  "deployment": {
+    "renderDeploy": "dep-dc77skrrjlhs7395n910",
+    "liveAt": "2026-12-01T08:00:23Z",
+    "strategy": "Verified ignored-commit event on GS, VA and voice; targeted only the existing GS service",
+    "serviceSettingsChanged": false,
+    "unrelatedServicesDeployed": false
+  },
+  "nextAction": "Enable YouTube Data API in the existing Google project, complete the already-approved flow, then verify exact channel, isolated encrypted save/readback, complete inventory and restart refresh. Preserve existing scheduled credential/private import/GS 00 cutover gates.",
+  "codeCommit": "671153df88ed7ad4776a57d4a5555d82fa68fc3f",
+  "candidateCommit": "3dc37053904d42c4d0ecd53894275895b183243b",
+  "pullRequest": 59
 }
