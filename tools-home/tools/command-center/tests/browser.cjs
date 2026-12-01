@@ -10,6 +10,7 @@ const {createHash} = require('node:crypto');
  const {applyEvent, emptyLedger, handleCommand, CommandError} = await load('gs-command.mjs');
  const {handleGsGmail} = await load('gs-gmail-route.mjs');
  const {handleCommandImport} = await load('gs-command-import.mjs');
+ const {createGithubBoardBridge} = await load('gs-command-github.mjs');
  const {createGsMailboxAuth} = await load('gs-gmail-auth.mjs');
  const {createYouTubeRoute, previewYouTubeChange} = await load('gs-youtube.mjs');
  const owner = {kind: 'owner'}, auth = createCommandAuth({env: {}});
@@ -39,10 +40,12 @@ const {createHash} = require('node:crypto');
   status: async () => ({configured: true, credentialStored: youtubeCredentialStored, liveVerified: false}),
   inventory: async () => youtubeSnapshot(), preview: async change => previewYouTubeChange(youtubeSnapshot(), change),
  }});
+ const bridge=createGithubBoardBridge(null,{store,getInstructions:async()=> 'Fixture operating instructions'});
  const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://127.0.0.1');
   if (u.pathname === '/api/gs-command/session') { res.setHeader('content-type', 'application/json'); return res.end(JSON.stringify({connected, signInAvailable: true, version: 3})); }
   const options = {authenticate: () => connected ? owner : null, store, gmail};
+  if (await bridge(req,res,u)) return;
   if (await handleCommandImport(req, res, u, null, options)) return;
   if (await mailboxAuth.route(req, res, u)) return;
   if (await youtubeRoute(req, res, u)) return;
@@ -64,6 +67,9 @@ const {createHash} = require('node:crypto');
   await page.goto(url);
   await page.getByText('Sign in with your Grill Sergeant Google account.').waitFor();
   assert.equal(await page.locator('#workspace').isVisible(), false);
+  assert.equal(await page.locator('#public-board').isVisible(),true);
+  assert.equal(await page.locator('#public-agents img').count(),0);
+  assert.match(await page.locator('#public-agents').innerText(),/Scheduled support/);
   connected = true; await page.getByRole('button', {name: 'Refresh', exact: true}).click();
   await page.locator('#workspace').waitFor({state: 'visible'});
   assert.equal(await page.locator('#agents article').count(), 6);

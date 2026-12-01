@@ -20,7 +20,30 @@ on:
 permissions:
   contents: read
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      test: ${{ steps.paths.outputs.test }}
+      requests: ${{ steps.paths.outputs.requests }}
+    steps:
+      - id: paths
+        uses: actions/github-script@v7
+        with:
+          script: |
+            let files=[];
+            const before=context.payload.before;
+            if(context.eventName==='push' && /^[a-f0-9]{40}$/.test(before||'') && !/^0+$/.test(before)){
+              const {data}=await github.rest.repos.compareCommitsWithBasehead({...context.repo,basehead:before+'...'+context.sha,per_page:100});
+              files=data.files||[];
+            }
+            const pattern=/^tools-home\/tools\/command-center\/requests\/(command|chat|coordinator|pighead|engineering|distribution|turkey|analytics)\/[A-Za-z0-9_-]{16,100}\.json$/;
+            const requests=context.eventName==='push'?files.filter(f=>f.status!=='removed'&&pattern.test(f.filename)).map(f=>f.filename):[];
+            const test=context.eventName!=='push'||!files.length||files.length>=300||files.some(f=>!pattern.test(f.filename));
+            core.setOutput('test',String(test));
+            core.setOutput('requests',JSON.stringify(requests));
   test:
+    needs: changes
+    if: needs.changes.outputs.test == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,9 +53,39 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - run: node --test tools-home/services/previewlock-api/*.test.mjs
       - run: node --check tools-home/services/previewlock-api/server.js
+      - run: node --check tools-home/services/previewlock-api/github-board-job.mjs
       - run: node --check tools-home/tools/command-center/app.mjs
       - run: npm install --prefix /tmp/gs-command-browser --no-audit --no-fund playwright@1.62.1
       - run: node /tmp/gs-command-browser/node_modules/playwright/cli.js install --with-deps chromium
       - run: node tools-home/tools/command-center/tests/browser.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+  board-delivery:
+    needs: [changes, test]
+    if: always() && github.event_name == 'push' && needs.changes.result == 'success' && needs.changes.outputs.requests != '[]' && (needs.test.result == 'success' || needs.test.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: tools-home/services/previewlock-api/github-board-job.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Deliver owner-attested board requests
+        run: node tools-home/services/previewlock-api/github-board-job.mjs
+        env:
+          GS_REQUEST_PATHS: ${{ needs.changes.outputs.requests }}
+      - name: Preserve sanitized delivery receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gs-command-delivery
+          path: gs-command-receipts.json
+          retention-days: 30
+          if-no-files-found: warn
