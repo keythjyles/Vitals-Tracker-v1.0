@@ -1,0 +1,29 @@
+{
+  "release": "GS-TOOL-COMMAND R6",
+  "status": "candidate; not deployed",
+  "baselineCommit": "1046b65b7bf50461de1285c1e0dd199ab8dc3548",
+  "renderService": "srv-dberk21srm7s73d4kqr0",
+  "validation": {
+    "localServiceTests": 163,
+    "syntaxAndWhitespace": "passed",
+    "mobileFixture": "pending CI; synthetic providers only"
+  },
+  "liveAcceptance": {
+    "ownerPermissionApproved": true,
+    "youTubePermissionSubmitted": true,
+    "youTubeResult": "youtube_api_not_enabled from actual channel request",
+    "youTubeGrantSaved": false,
+    "privateReadback": "expected target; pending state consumed; connection empty",
+    "googleConsole": "existing-project API settings returns HTTP 403 in this browser",
+    "gmail": "R5 saved grant and restart/body acceptance verified; R6 follow-up pending",
+    "liveInventoryVerified": false,
+    "scheduledCredentialChannelVerified": false,
+    "liveCommandImport": false,
+    "existingSchedulesRedirected": false,
+    "cutover": false,
+    "providerMutations": false,
+    "operationalEmailSent": false
+  },
+  "deployment": null,
+  "nextAction": "Validate R6 in CI, deploy only the existing GS service, verify callback recovery/Gmail, then enable YouTube Data API in the existing project and resume the already-approved flow. Preserve separate scheduled credential/private import/GS 00 cutover gates."
+}

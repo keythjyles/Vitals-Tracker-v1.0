@@ -183,8 +183,47 @@ test('callback namespaces preserve other Google flows and never return credentia
  assert.equal(await route({method: 'GET', headers: {}}, res(), new URL('/oauth/google/callback?state=gs-command.other', f.access.origin)), false);
  const out = res(), u = new URL('/oauth/google/callback', f.access.origin); u.searchParams.set('state', p.state); u.searchParams.set('code', 'code');
  await route({method: 'GET', headers: {cookie: '__Host-gs-youtube-state=' + p.state}}, out, u);
- assert.equal(out.status, 200); assert.equal(out.body.includes('refresh-fixture'), false);
+ assert.equal(out.status, 303); assert.equal(out.headers.location, '/command/?youtube=connected');
+ assert.equal(out.body, undefined);
  assert.match(out.headers['set-cookie'], /Max-Age=0/);
+});
+
+test('disabled API callback consumes pending state, preserves prior grant and redirects without one-time data', async () => {
+ let disabled = false;
+ const f = fixture({request: async url => disabled && url.pathname.endsWith('/channels') ? response({error: {
+  errors: [{reason: 'accessNotConfigured'}], message: 'private-provider-detail'}}, 403) : null});
+ await connect(f); const previous = (await f.store.read()).record.connection;
+ disabled = true; const p = await f.access.begin(), route = createYouTubeRoute({access: f.access, authenticate: () => null});
+ const out = res(), url = new URL('/oauth/google/callback', f.access.origin);
+ url.searchParams.set('state', p.state); url.searchParams.set('code', 'one-time-private-code');
+ await route({method: 'GET', headers: {cookie: '__Host-gs-youtube-state=' + p.state}}, out, url);
+ assert.equal(out.status, 303); assert.equal(out.headers.location, '/command/?youtube=youtube_api_not_enabled');
+ assert.equal((await f.store.read()).record.pending, null);
+ assert.equal((await f.store.read()).record.connection, previous);
+ assert.match(out.headers['set-cookie'], /Max-Age=0/);
+ const rendered = JSON.stringify(out);
+ for (const secret of [p.state, 'one-time-private-code', 'private-provider-detail', 'access-fixture', 'refresh-fixture']) assert.equal(rendered.includes(secret), false);
+ const count = f.calls.length;
+ await rejects(f.access.finish({state: p.state, cookie: p.state, code: 'one-time-private-code'}), 'youtube_oauth_state_expired');
+ assert.equal(f.calls.length, count);
+});
+
+test('callback redirects allowlist classifications and conceal unexpected error text', async () => {
+ for (const [error, expected] of [
+  [new YouTubeError(403, 'youtube_wrong_channel'), 'youtube_wrong_channel'],
+  [new YouTubeError(403, 'youtube_management_scope_missing'), 'youtube_management_scope_missing'],
+  [new YouTubeError(400, 'youtube_oauth_state_expired'), 'youtube_oauth_state_expired'],
+  [new YouTubeError(502, 'youtube_storage_write_unverified'), 'youtube_storage_write_unverified'],
+  [new YouTubeError(502, 'sensitive-unexpected-provider-text'), 'youtube_authorization_failed'],
+  [Error('private-token-details'), 'youtube_authorization_failed'],
+ ]) {
+  const route = createYouTubeRoute({access: {finish: async () => {throw error;}}, authenticate: () => null});
+  const out = res();
+  await route({method: 'GET', headers: {}}, out, new URL('https://example.test/oauth/google/callback?state=gs-youtube.private&code=private-code'));
+  assert.equal(out.status, 303); assert.equal(out.headers.location, '/command/?youtube=' + expected);
+  assert.equal(out.body, undefined); assert.match(out.headers['set-cookie'], /Max-Age=0/);
+  for (const secret of ['sensitive-unexpected-provider-text', 'private-token-details', 'gs-youtube.private', 'private-code']) assert.equal(JSON.stringify(out).includes(secret), false);
+ }
 });
 
 test('preview HTTP route rejects wrong origins, invalid JSON and oversized inputs before reading inventory', async () => {

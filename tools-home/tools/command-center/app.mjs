@@ -125,17 +125,33 @@ async function checkMailConnection() {
  } catch (error) { $('#mail-connection').textContent = 'Connection check unavailable: ' + error.message; }
 }
 $('#mail-check').addEventListener('click', checkMailConnection);
-const youtubeError = error => ({youtube_consent_required: 'Connect the Grill Sergeant YouTube account first.',
- youtube_api_not_enabled: 'YouTube Data API must be enabled in the existing Google project.', youtube_wrong_channel: 'Choose the Grill Sergeant channel when connecting.',
+const youtubeErrors = {youtube_consent_required: 'Connect the Grill Sergeant YouTube account first.',
+ youtube_api_not_enabled: 'Google accepted the permission, but YouTube Data API is disabled in the existing Google project. Enable it there, then reconnect.', youtube_wrong_channel: 'Choose the Grill Sergeant channel when connecting.',
  youtube_configuration_missing: 'YouTube connection needs service configuration.', youtube_management_scope_missing: 'Google did not grant the requested YouTube management permission.',
  youtube_unexpected_scope: 'Google returned unrelated permissions. The connection was not saved.',
- youtube_snapshot_incomplete: 'The inventory is incomplete. Resolve missing items before previewing changes.'}[error.message] || 'YouTube request was not verified: ' + error.message);
-$('#youtube-check').addEventListener('click', async () => {
+ youtube_offline_grant_missing: 'Google did not return offline access. Start a fresh YouTube connection.',
+ youtube_oauth_state_invalid: 'The YouTube connection approval could not be verified. Start a fresh connection.',
+ youtube_oauth_state_expired: 'The YouTube connection approval expired. Start a fresh connection.',
+ youtube_oauth_canceled: 'The YouTube connection was canceled.',
+ youtube_quota_unavailable: 'YouTube quota is unavailable. Check the existing project before retrying.',
+ youtube_storage_conflict: 'The saved YouTube connection changed. Check it before reconnecting.',
+ youtube_storage_unavailable: 'Private YouTube credential storage is unavailable. Check the saved connection before retrying.',
+ youtube_storage_invalid: 'The saved YouTube connection could not be verified. Review its private storage before reconnecting.',
+ youtube_storage_write_unverified: 'YouTube credential storage was not verified. Check the saved connection before reconnecting.',
+ youtube_authorization_failed: 'YouTube authorization was not verified. Check the saved connection before retrying.',
+ youtube_snapshot_incomplete: 'The inventory is incomplete. Resolve missing items before previewing changes.'};
+const youtubeError = error => Object.hasOwn(youtubeErrors, error.message) ? youtubeErrors[error.message] : 'YouTube request was not verified: ' + error.message;
+async function checkYouTubeConnection() {
  try {
   const result = await api('/api/gs-youtube/status');
-  $('#youtube-notice').textContent = result.credentialStored ? 'Saved YouTube authorization found. Load inventory to verify current access.' : result.configured ? 'Connect the Grill Sergeant YouTube account to verify and save access.' : 'YouTube connection needs service configuration.';
+  const returned = new URLSearchParams(location.search).get('youtube');
+  const callbackIssue = returned && returned !== 'connected' ? youtubeError({message: Object.hasOwn(youtubeErrors, returned) ? returned : 'youtube_authorization_failed'}) : null;
+  $('#youtube-notice').textContent = callbackIssue ? callbackIssue + (result.credentialStored ? ' The earlier saved connection is retained.' : '') :
+   result.credentialStored ? 'Saved YouTube authorization found. Load inventory to verify current access.' :
+   result.configured ? 'Connect the Grill Sergeant YouTube account to verify and save access.' : 'YouTube connection needs service configuration.';
  } catch (error) { $('#youtube-notice').textContent = youtubeError(error); }
-});
+}
+$('#youtube-check').addEventListener('click', checkYouTubeConnection);
 $('#youtube-connect').addEventListener('click', async () => {
  $('#youtube-connect').disabled = true;
  try {
@@ -215,4 +231,9 @@ $('#mail-send').addEventListener('click', async () => {
  } catch (error) { invalidateMail(); $('#mail-notice').textContent = 'Check the delivery record before any further attempt: ' + error.message; }
  finally { $('#mail-send').disabled = false; }
 });
-if (!location.hostname.endsWith('github.io')) refresh().then(() => { if (new URLSearchParams(location.search).has('mail') && ledger) { $('#mail-panel').open = true; checkMailConnection(); } });
+if (!location.hostname.endsWith('github.io')) refresh().then(() => {
+ if (!ledger) return;
+ const returned = new URLSearchParams(location.search);
+ if (returned.has('mail')) { $('#mail-panel').open = true; checkMailConnection(); }
+ if (returned.has('youtube')) { $('#youtube-panel').open = true; checkYouTubeConnection(); }
+});
