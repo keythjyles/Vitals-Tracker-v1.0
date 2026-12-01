@@ -1,3 +1,7 @@
+## GS Command operating entry
+
+For GS Command work, first read [the current implementation handoff](tools-home/tools/command-center/WORK_HANDOFF.md), [central operating instructions](tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md), [authenticated board protocol](tools-home/tools/command-center/GITHUB_BOARD_PROTOCOL.md) and [live acceptance receipt](tools-home/tools/command-center/RELEASE_R7.json). Follow the current runtime authority, preserve original session IDs/task owners and use the same six existing schedules. This GS00 Work conversation is00; do not create a different commander, duplicate workers/services/boards or repeat resolved setup. All existing media preservation and change-control rules below still apply.
+
 ## GS video tools change control
 
 Read the [GS video tools master plan](tools-home/GS_VIDEO_TOOLS_MASTER_PLAN.md) and the app's own `AGENTS.md` before changing AspectLock, CapLock, SxLock, Clipper, FrameLock, MotionLock, PreviewLock or their shared equipment. The plan defines the shared controls, each tool's job, the scope of owner approval, and the release and recovery record.

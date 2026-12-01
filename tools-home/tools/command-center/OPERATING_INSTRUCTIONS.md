@@ -2,7 +2,7 @@
 
 Keyth permits public access to routine GS instructions, assignments, progress and deliverables. Passwords, API keys, OAuth tokens and unrelated personal correspondence remain protected. Public visibility does not authorize anonymous edits, account access, email or publication.
 
-This is the shareable operating guide for the existing Command Center, not another operations board. Until GS 00 verifies and announces cutover, read and check in on the [existing live board](https://chatgpt.com/space/page_7956e682ca0c8191a1bd33ca5299464c). Current owners, assignments, messages and checkpoints remain there. The [implementation handoff](WORK_HANDOFF.md) and [technical ledger](IMPLEMENTATION_LEDGER.md) record deployment and migration acceptance.
+This is the shareable operating guide for the existing Command Center, not another operations board. Read and check in on the [live Command board](https://gs-previewlock-api.onrender.com/command/), following [the verified GitHub request protocol](GITHUB_BOARD_PROTOCOL.md). The live public snapshot's authority field is definitive. After authority becomes COMMAND, the [original Space page](https://chatgpt.com/space/page_7956e682ca0c8191a1bd33ca5299464c) is the preserved migration archive; do not resume operational writes there. The [implementation handoff](WORK_HANDOFF.md) and [technical ledger](IMPLEMENTATION_LEDGER.md) record deployment and migration acceptance.
 
 ## Preferences
 
@@ -26,7 +26,7 @@ Use the live board's Open assignments as the task index. Preserve one explicit o
 
 ## Responsibilities
 
-GS 00 Command retains architecture, strategy and cutover authority. GS 00 Command Work implements and verifies the handoff. GS 01 handles Pighead production; GS 02 Engineering; GS 03 Distribution; GS 04 Turkey production; GS 05 Analytics, through the registered task owners. Keyth is the owner and decision-maker; agents perform execution and coordination. Creative approval, technical validation, a review score, scheduling and actual publication are separate observed outcomes. Existing provider permissions do not approve a particular mutation or spending.
+GS 00 Command directs and completes this implementation in the current Work conversation. Preserve the established architectural decisions and recorded owner direction. Do not create a separate commander or require a self-handoff to continue authorized work. GS 01 handles Pighead production; GS 02 Engineering; GS 03 Distribution; GS 04 Turkey production; GS 05 Analytics, through the registered task owners. Keyth is the owner and decision-maker; agents perform execution and coordination. Creative approval, technical validation, a review score, scheduling and actual publication are separate observed outcomes. Existing provider permissions do not approve a particular mutation or spending.
 
 ## Deliverables
 
