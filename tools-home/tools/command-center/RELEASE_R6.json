@@ -1,6 +1,6 @@
 {
   "release": "GS-TOOL-COMMAND R6",
-  "status": "deployed; actual callback recovery verified; YouTube grant blocked on API activation",
+  "status": "deployed; actual owner/Gmail/YouTube acceptance complete for current grants; cutover gated on scheduled credentials/import/directive",
   "baselineCommit": "1046b65b7bf50461de1285c1e0dd199ab8dc3548",
   "renderService": "srv-dberk21srm7s73d4kqr0",
   "validation": {
@@ -29,12 +29,12 @@
   "liveAcceptance": {
     "ownerPermissionApproved": true,
     "youTubePermissionSubmitted": true,
-    "youTubeResult": "youtube_api_not_enabled from actual channel request",
-    "youTubeGrantSaved": false,
-    "privateReadback": "expected target; pending state consumed; connection empty",
-    "googleConsole": "existing-project API settings returns HTTP 403 in this browser",
-    "gmail": "Saved grant refreshed after R6 replacement; real role-00 inbox and existing body read",
-    "liveInventoryVerified": false,
+    "youTubeResult": "connected; exact channel verified; complete actual inventory and unchanged exact preview passed",
+    "youTubeGrantSaved": true,
+    "privateReadback": "expected target; encrypted grant present; state consumed; independent provider readback verified",
+    "googleConsole": "Earlier browser HTTP 403 historical; owner enabled API and actual channel reads now pass",
+    "gmail": "Saved grant refreshed after the latest acceptance replacement; real role-00 inbox/body opened",
+    "liveInventoryVerified": true,
     "scheduledCredentialChannelVerified": false,
     "liveCommandImport": false,
     "existingSchedulesRedirected": false,
@@ -44,8 +44,10 @@
     "ownerSessionRetainedAfterR6": true,
     "actualYouTubeCallbackRecoveryVerified": true,
     "youTubePermissionRetainedByGoogle": true,
-    "callbackResult": "/command/?youtube=youtube_api_not_enabled; specific recovery instruction; no one-time callback values in resulting address",
-    "privateArchive": "sequence 118 remains current; verified history preserved"
+    "callbackResult": "/command/?youtube=connected; exact channel verified before encrypted persistence",
+    "privateArchive": "sequence 132; 169 source blocks; 9 identities; 6 task mappings; provider bytes verified",
+    "youTubeRefreshAfterServiceReplacement": true,
+    "unchangedExactPreviewVerified": true
   },
   "deployment": {
     "renderDeploy": "dep-dc77skrrjlhs7395n910",
@@ -54,8 +56,20 @@
     "serviceSettingsChanged": false,
     "unrelatedServicesDeployed": false
   },
-  "nextAction": "Enable YouTube Data API in the existing Google project, complete the already-approved flow, then verify exact channel, isolated encrypted save/readback, complete inventory and restart refresh. Preserve existing scheduled credential/private import/GS 00 cutover gates.",
+  "nextAction": "GS 00 selects a supported private credential-delivery channel for the existing six scheduled executions; verify their scoped API receipts, then refresh/reconcile private history and verify guarded import/restart before explicit cutover. Preserve separate grant lifetime/durable audience configuration decision.",
   "codeCommit": "671153df88ed7ad4776a57d4a5555d82fa68fc3f",
   "candidateCommit": "3dc37053904d42c4d0ecd53894275895b183243b",
-  "pullRequest": 59
+  "pullRequest": 59,
+  "acceptanceRestart": {
+    "renderDeploy": "dep-dc78l6c9v7es73ao4mgg",
+    "deployedDocsCommit": "2e4a35cc47363b632d020fc403b0c8dbceb8a69b",
+    "liveAt": "2026-12-01T08:52:46Z",
+    "runtimeCodeUnchanged": true,
+    "ownerSessionRetained": true,
+    "youTubeGrantRefreshed": true,
+    "completeInventoryVerified": true,
+    "gmailGrantRefreshed": true,
+    "gmailInboxAndBodyVerified": true,
+    "serviceSettingsChanged": false
+  }
 }

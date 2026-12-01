@@ -27,14 +27,15 @@ Implemented and covered by provider/storage fixtures:
 - Authenticated status/inventory/preview routes, owner-only OAuth initiation,
   same-origin cookie checks, and isolation from the existing Google callback flows.
 
-Mounted on the existing GS service in Command R4 and verified in its regression
-and mobile checks. The owner approved the separate actual management permission
-on December 1; Google accepted it, but the channel read returned
-youtube_api_not_enabled. Independent private readback confirms pending state
-consumed and no saved connection. YouTube API enablement in the existing project,
-live channel inventory, saved-grant restart refresh and access by scoped workers
-remain unverified. Unchanged permission requires no repeated owner approval after
-service activation. The module does not currently execute mutation plans. A
+Mounted on the existing GS service in Command R4 and retained in validated R6.
+The owner approved the separate management permission and enabled YouTube Data
+API in the existing project on December 1. A fresh actual flow verified the exact
+configured channel and saved its isolated encrypted refresh grant. Independent
+private readback confirmed the encrypted connection and consumed state. Complete
+live inventory and an unchanged exact preview passed. After service replacement,
+saved-grant refresh and complete inventory passed again; Gmail's separate grant
+also remained usable. Scoped scheduled-worker access remains unverified. The
+module does not currently execute mutation plans. A
 management grant is not an approval record for a particular change. The future
 executor must bind approval to the exact plan, recheck current state and record
 uncertain outcomes without blindly replaying writes.
@@ -159,7 +160,7 @@ remove its import/initialization/dispatch while retaining the encrypted private 
 existing Google credentials and all prior OAuth routes. This module performs no
 grant revocation, video deletion, uploads, publication or schedule changes.
 
-## Implementation ledger
+## Initial module implementation ledger (before Command integration)
 
 - Source baseline: `0fc0ba5bdf1ba7d6cc8a832f217657a41263bdb1`.
 - Review branch: `gs-002-youtube-read-access-r1` (historical branch name; the
@@ -167,7 +168,7 @@ grant revocation, video deletion, uploads, publication or schedule changes.
 - Runtime validation: Node 24; provider/storage security and inventory fixtures.
 - Verified locally: all 21 tests pass with `node --test gs-youtube.test.mjs`;
   module syntax and whitespace checks also pass. No live provider calls were made.
-- Deployment/live-grant verification remains pending; this ledger contains no
+- Deployment/live-grant verification was pending at this isolated checkpoint; current evidence follows below. This ledger contains no
   private operational records, credentials or session identities.
 
 ## Command integration revision
@@ -185,7 +186,10 @@ implicit access through `command.read` and does not provision worker credentials
 Missing or unrelated returned scopes fail closed. Private storage receipts must
 match the exact path, byte size and saved revision, followed by independent
 revision-byte readback. Two additional regression cases bring this module's
-fixture suite to 23 tests. Live grant/inventory/restart acceptance remains pending.
+fixture suite to 23 tests before R6 callback regressions. Actual channel, encrypted
+grant/readback, complete inventory, unchanged exact preview and post-replacement
+refresh are now verified in R6. Scheduled-worker access and the future controlled
+executor remain separate work; see [current release evidence](../../tools/command-center/RELEASE_R6.json).
 
 Google's current [Audience documentation](https://support.google.com/cloud/answer/15549945)
 states that Testing admits listed test users and expires their grants after
