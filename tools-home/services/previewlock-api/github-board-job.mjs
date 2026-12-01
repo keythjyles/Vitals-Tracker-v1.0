@@ -13,11 +13,11 @@ for(const path of paths){
  if(!/^tools-home\/tools\/command-center\/requests\/(command|chat|coordinator|pighead|engineering|distribution|turkey|analytics)\/[A-Za-z0-9_-]{16,100}\.json$/.test(path))throw Error('Invalid board request path');
  let result;
  for(let attempt=0;attempt<3;attempt++){
-  const snapshot=await fetch(base+'/api/gs-command/public?at='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(30000)});
+  const snapshot=await fetch(base+'/api/gs-command/public?at='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(90000)});
   if(!snapshot.ok){result={path,ok:false,error:'board_snapshot_unavailable'};break;}
   const current=await snapshot.json();
   const response=await fetch(base+'/api/gs-command/github',{method:'POST',headers:{authorization:'Bearer '+identity,'content-type':'application/json'},
-   body:JSON.stringify({path,rev:current.rev}),redirect:'error',signal:AbortSignal.timeout(45000)});
+   body:JSON.stringify({path,rev:current.rev}),redirect:'error',signal:AbortSignal.timeout(60000)});
   const data=await response.json().catch(()=>({error:'invalid_service_response'}));
   if(response.status===409&&data.error==='reload_required')continue;
   result={path,ok:response.ok&&data.persisted===true,status:response.status,
@@ -25,7 +25,7 @@ for(const path of paths){
   if(result.ok&&data.operation==='read'&&data.boardSnapshot){
    console.log(JSON.stringify({type:'GS-Command-Public-Read-1',path,eventId:data.eventId,board:data.boardSnapshot}));
   }else if(result.ok&&data.eventId){
-   const readback=await fetch(base+'/api/gs-command/public?verify='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(30000)});
+   const readback=await fetch(base+'/api/gs-command/public?verify='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(90000)});
    const snapshot=readback.ok?await readback.json():null;
    result.readbackVerified=Boolean(snapshot&&(data.operation==='initialize'?snapshot.history.sourceBlocks>0:data.operation==='finalize'?snapshot.authority.state==='COMMAND':snapshot.receipts.some(r=>r.eventId===data.eventId)));
    if(!result.readbackVerified){result.ok=false;result.error='independent_readback_failed';}
