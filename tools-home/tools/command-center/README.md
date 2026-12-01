@@ -1,4 +1,10 @@
-# GS Command Center · GS-TOOL-COMMAND · R6
+# GS Command Center · GS-TOOL-COMMAND · R7
+
+R7 completes the supported board transport using the six existing helpers' already-connected GitHub access. The existing regression workflow obtains a short-lived GitHub OIDC identity; the current service verifies it and applies only guarded board operations. No worker secret is copied into a prompt or new environment. Read [GITHUB_BOARD_PROTOCOL.md](GITHUB_BOARD_PROTOCOL.md) for exact requests, identity preservation and saved-receipt verification. Public board reads exclude mailbox records, grants, private-to messages and raw imported source. The current owner's dashboard and its email/YouTube controls retain their existing authentication.
+
+Deployment/import/cutover are distinct acceptance steps. The pinned source preserves sequence160 with all240 source blocks, 13 registered identities, six task mappings and the six existing schedule references. Initial import cannot overwrite an existing ledger; cutover is rejected until every existing helper has a saved authenticated check-in. Current authority is reported by /api/gs-command/public. The initial candidate passed all169 service checks, mobile browser, Studio and ClipLock CI. Live R7 acceptance is recorded in RELEASE_R7.json when verified.
+
+The R6 release and connection evidence below is retained as history.
 
 [Shareable operating instructions](OPERATING_INSTRUCTIONS.md) · [Scheduled-access decision for GS 00](SCHEDULED_ACCESS_DECISION.md). Keyth permits public routine GS instructions, assignments, progress and deliverables. Credentials and unrelated personal correspondence remain protected. The existing live board remains authoritative until verified cutover.
 

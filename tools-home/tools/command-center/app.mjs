@@ -68,6 +68,15 @@ function render(data) {
  if (!$('#decisions').children.length) $('#decisions').append(node('p', 'No pending decisions recorded.', 'muted'));
  $('#workspace').hidden = false; $('#signin').hidden = true; $('#signout').hidden = false;
 }
+function appendBoardText(parent,value){
+ const text=String(value||''),pattern=/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;let at=0;
+ for(const match of text.matchAll(pattern)){
+  parent.append(document.createTextNode(text.slice(at,match.index)));
+  const link=node('a',match[1]);link.href=match[2];link.target='_blank';link.rel='noopener noreferrer';parent.append(link);at=match.index+match[0].length;
+ }
+ parent.append(document.createTextNode(text.slice(at)));return parent;
+}
+
 function renderPublic(data) {
  $('#public-status').textContent = data.authority?.state === 'COMMAND' ? 'Current operations board. Check-ins show the latest saved reports.' : 'Migration checks are in progress. The existing board remains active.';
  $('#public-instructions').textContent = data.instructions || '';
@@ -80,10 +89,10 @@ function renderPublic(data) {
  }
  for(const [id,t] of Object.entries(data.tasks || {})){
   const row=node('article','');row.append(node('strong',id+' · '+t.status),node('p',t.ownerId));
-  if(t.description)row.append(node('p',t.description));$('#public-tasks').append(row);
+  if(t.description)row.append(appendBoardText(node('p',''),t.description));$('#public-tasks').append(row);
  }
  for(const e of (data.events||[]).slice(-30).reverse()){
-  const row=node('article','');row.append(node('small',e.actor+' · '+new Date(e.at).toLocaleString()),node('p',e.input.text||''));$('#public-messages').append(row);
+  const row=node('article','');row.append(node('small',e.actor+' · '+new Date(e.at).toLocaleString()),appendBoardText(node('p',''),e.input.text||''));$('#public-messages').append(row);
  }
  $('#public-board').hidden=false;
 }
