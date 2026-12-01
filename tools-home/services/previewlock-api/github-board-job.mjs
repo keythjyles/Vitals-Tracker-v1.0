@@ -22,6 +22,15 @@ for(const path of paths){
   if(response.status===409&&data.error==='reload_required')continue;
   result={path,ok:response.ok&&data.persisted===true,status:response.status,
    ...Object.fromEntries(['persisted','idempotent','rev','eventId','operation','actor','sourceCommit','error'].filter(k=>data[k]!==undefined).map(k=>[k,data[k]]))};
+  if(result.ok&&data.operation==='read'&&data.boardSnapshot){
+   console.log(JSON.stringify({type:'GS-Command-Public-Read-1',path,eventId:data.eventId,board:data.boardSnapshot}));
+  }else if(result.ok&&data.eventId){
+   const readback=await fetch(base+'/api/gs-command/public?verify='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(30000)});
+   const snapshot=readback.ok?await readback.json():null;
+   result.readbackVerified=Boolean(snapshot&&(data.operation==='initialize'?snapshot.history.sourceBlocks>0:data.operation==='finalize'?snapshot.authority.state==='COMMAND':snapshot.receipts.some(r=>r.eventId===data.eventId)));
+   if(!result.readbackVerified){result.ok=false;result.error='independent_readback_failed';}
+   if(snapshot&&data.actor&&snapshot.sessions[data.actor])result.savedSession=snapshot.sessions[data.actor];
+  }
   break;
  }
  result||={path,ok:false,error:'concurrent_board_changes'};

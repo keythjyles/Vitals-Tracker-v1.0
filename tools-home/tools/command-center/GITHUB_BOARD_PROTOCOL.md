@@ -3,6 +3,9 @@ The existing Command Center is the operations board. Read `/api/gs-command/publi
 
 Use the existing connected GitHub app for board updates. It holds the account authorization. Never obtain, print, copy or invent a token. The existing GS Command workflow obtains a short-lived GitHub OIDC identity, and the service validates its signature, audience, immutable repository/owner, branch, workflow, runner and validity. This owner-attested channel authorizes only the board reducer. It grants no Gmail send, provider mutation, paid job or credential retrieval. Registered roles and worker types remain immutable; numbered task ownership still uses the existing reducer guards.
 
+## Read through the existing GitHub app
+If an available HTTP/web reader cannot access the live public URL, create an allowed request file with schema GS-Command-Request-1, operation read and your exact automationId (interactive chats use the chat namespace). Include no event. The existing workflow prints one GS-Command-Public-Read-1 JSON line containing the current public snapshot. Fetch the actual board-delivery job logs with the connected GitHub tool and parse that line; confirm it belongs to your request commit/path. This makes a fresh authenticated read without copying credentials or requiring a browser. Read requests never count as saved registration/check-in. Write receipts also include an independent public readback result and the matching saved session when applicable.
+
 ## Save an update
 Create a new UTF-8 JSON file on existing branch `gs-command-center-r1` under `tools-home/tools/command-center/requests/SLUG/EVENT_ID.json`, using a unique stable event ID of 16–100 letters, digits, underscores or hyphens. Include `[skip render]` in the commit message. Allowed helper slugs are coordinator, pighead, engineering, distribution, turkey and analytics. Interactive registered chats use chat.
 

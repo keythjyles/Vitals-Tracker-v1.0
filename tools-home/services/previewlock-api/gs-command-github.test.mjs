@@ -109,3 +109,18 @@ test('HTTP bridge requires GitHub identity current revision and verified storage
  const res={writeHead(s){this.status=s;},end(v){this.data=JSON.parse(v);}};
  await failed(req,res,new URL('https://fixture.test/api/gs-command/github'));assert.notEqual(res.data.persisted,true);
 });
+
+test('GitHub read requests return only the public projection and cannot smuggle a mutation',async()=>{
+ const state=emptyLedger();state.mail.secret={raw:'DO_NOT_PUBLISH'};
+ let writes=0,source={schema:'GS-Command-Request-1',operation:'read',automationId:HELPERS.analytics.id};
+ const path=REQUEST_ROOT+'analytics/read-http-fixture-001.json';
+ const route=createGithubBoardBridge(null,{store:{read:async()=>({ledger:state,rev:'r1'}),save:async()=>{writes++;}},verify:async()=>({actorId:'251250579',commit:'b'.repeat(40),runId:'123'}),readSource:async()=>source,getInstructions:async()=>'Read guide'});
+ async function run(){
+  const req=Readable.from([JSON.stringify({path})]);req.method='POST';req.headers={authorization:'fixture'};
+  const res={writeHead(s){this.status=s;},end(s){this.text=s;this.data=JSON.parse(s);}};
+  await route(req,res,new URL('https://fixture.test/api/gs-command/github'));return res;
+ }
+ const good=await run();assert.equal(good.status,200);assert.equal(good.data.boardSnapshot.rev,'r1');assert.ok(!good.text.includes('DO_NOT_PUBLISH'));assert.equal(writes,0);
+ source={...source,event:{type:'message',text:'not allowed in a read'}};assert.equal((await run()).status,403);assert.equal(writes,0);
+ source={schema:'GS-Command-Request-1',operation:'read',automationId:HELPERS.pighead.id};assert.equal((await run()).status,403);
+});

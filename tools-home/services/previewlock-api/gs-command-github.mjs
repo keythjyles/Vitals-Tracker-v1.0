@@ -108,6 +108,13 @@ export function createGithubBoardBridge(getToken,{store=createCommandStore(getTo
   try{
    let identity;try{identity=await verify(req.headers.authorization);}catch{fail(401,'unauthorized');}
    const body=await readJson(req),input=await readSource(body.path,identity),current=await store.read();
+   if(input.operation==='read'){
+    const part=body.path.slice(REQUEST_ROOT.length).split('/')[0];
+    if(identity.actorId!=='251250579'||input.schema!=='GS-Command-Request-1'||input.event!==undefined||
+     (part!=='chat'&&(!own(HELPERS,part)||input.automationId!==HELPERS[part].id)))fail(403,'invalid_read_request');
+    return json(res,200,{persisted:true,idempotent:true,operation:'read',eventId:body.path.split('/').at(-1).slice(0,-5),rev:current.rev,
+     boardSnapshot:publicBoard(current.ledger,current.rev,await getInstructions())});
+   }
    const initial=input.operation==='initialize'?await loadImport():null;
    const change=applyGithubBoardRequest(current.ledger,input,{...identity,path:body.path},initial);
    if(change.next===current.ledger)return json(res,200,{persisted:true,idempotent:true,rev:current.rev,eventId:change.eventId,operation:change.operation});
