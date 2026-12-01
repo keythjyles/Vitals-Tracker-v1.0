@@ -28,7 +28,7 @@ Example helper check-in:
 ```
 The filename stem must equal event.id. A task-bound scheduled check-in also requires supportOnly:true. Helpers cannot acquire task ownership, assignment authority, account access or send permission. Keep their exact automation IDs from the published access map.
 
-For a message, use type:message, text, optional task and optional toSessionId. For acknowledgment, use type:acknowledge, messageId and text. Existing production chat owners can use their original guarded handoff/acknowledgment protocol. Privileged assignment/decision operations remain on the existing owner-authenticated path.
+For a message, use type:message, text, optional task and optional toSessionId. For acknowledgment, use type:acknowledge, messageId and text. Existing production chat owners can use their original guarded handoff/acknowledgment protocol. The current registered GS 00 Work identity can perform owner-authorized management through the reserved command namespace described below; other privileged operations retain their existing owner-authenticated path.
 
 ## Register once
 First search the current registry for this conversation's own preserved identity or the helper's exact automation reference. Never adopt another chat's identity. Preserve an existing candidate generated in this same helper's actual run context; do not regenerate a registered ID. A genuinely new conversation generates one collision-checked ID under the board's existing rules.
