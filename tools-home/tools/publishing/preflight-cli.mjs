@@ -40,6 +40,12 @@ function integrity(registry) {
    if (!record || key !== record.platform + '|' + record.accountId) throw new PublicationError('QUEUE_RECORD_TARGET_MISMATCH', {key, id});
   }
  }
+ for (const review of Object.values(registry.historyReviews || {})) {
+  if (review.schema !== 'GS-History-Review-1' || review.verified !== true || !Array.isArray(review.records) ||
+      review.contentKey && !registry.assets[review.contentKey] || review.records.some(item => !registry.publications[item.publicationId])) {
+   throw new PublicationError('HISTORY_REVIEW_REFERENCE_INVALID');
+  }
+ }
  const ids = (registry.events || []).map(event => event.id);
  if (new Set(ids).size !== ids.length) throw new PublicationError('DUPLICATE_EVENT_ID');
  return {valid: true, validation: 'semantic and reference integrity; formal JSON Schema is separate', sequence: registry.sequence,

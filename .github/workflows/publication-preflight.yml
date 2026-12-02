@@ -2,13 +2,13 @@ name: Publication preflight regression
 on:
   push:
     paths:
-      - 'tools-home/tools/publishing/preflight*.mjs'
+      - 'tools-home/tools/publishing/*.mjs'
       - 'tools-home/tools/publishing/registry.schema.json'
       - 'tools-home/tools/publishing/README.md'
       - '.github/workflows/publication-preflight.yml'
   pull_request:
     paths:
-      - 'tools-home/tools/publishing/preflight*.mjs'
+      - 'tools-home/tools/publishing/*.mjs'
       - 'tools-home/tools/publishing/registry.schema.json'
       - 'tools-home/tools/publishing/README.md'
       - '.github/workflows/publication-preflight.yml'
