@@ -1,0 +1,14 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_19fd9f1312908191a14b818e3cc64da7",
+  "sessionId": "GS-A1-20261130T172144000Z-K7M4Q9TX",
+  "event": {
+    "id": "gs01-checkin-20261202T182221Z-r24",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "text": "Direct public board read failed DNS and web reader unavailable. Protocol R7 fetched from existing branch. Fresh operation:read request gs01-read-20261202T182138Z-r24 committed as bad51d1a741817f10d709f35de826bc82831d0df; three exact PUSH lookups returned no runs. Current main registry fetched independently: sequence 4, blob dd15c9fd7c502aa29d1071417d44f90465076e76, organic policy active, ads ON_HOLD. No provider call or other mutation. No fresh board authority or owner response confirmed.",
+    "blockers": "Fresh board snapshot and actual PUSH delivery receipt unavailable; r23 delivery not independently reconciled this run. Existing material-identity and queue gates are not waived.",
+    "nextAction": "Reconcile exact r24 read/check-in and outstanding r23 receipts, review current board owners/messages and lessons before proceeding. Preserve all existing ownership, approvals and holds. Do not recreate requests to evade uncertain delivery; GitHub commit alone is not board persistence."
+  }
+}
