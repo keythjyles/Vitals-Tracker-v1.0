@@ -56,11 +56,15 @@ test('exact native timestamp needs the actual native record binding and positive
  const item = input.records[0]; item.publishedAtBounds.latest = item.publishedAtBounds.earliest;
  assert.throws(() => apply(r, input), /HISTORY_REVIEW_NATIVE_TIMESTAMP_REQUIRED/);
  Object.assign(item, {nativePostId: 'legacy-native-1', nativeTimestampRef: 'fixture-native-post-exact-timestamp'});
- assert.equal(publicationTimeBounds(apply(r, input), 'legacy').earliest, Date.parse(item.publishedAtBounds.earliest));
+ const reviewed = apply(r, input);
+ assert.equal(publicationTimeBounds(reviewed, 'legacy').earliest, Date.parse(item.publishedAtBounds.earliest));
+ assert.equal(reviewed.historyReviews[input.id].records[0].nativeTimestampRef, item.nativeTimestampRef);
 });
 test('an actual per-record negative match permits only that requested creative and retains the unknown legacy identity', () => {
  const r = fixture(), reviewed = apply(r, mediaEvent(r));
  assert.equal(inspect(reviewed).allowed, true);
+ const stored = Object.values(reviewed.historyReviews)[0].records[0];
+ assert.equal(stored.nativePostId, 'legacy-native-1'); assert.equal(stored.videoCompared, true); assert.equal(stored.audioCompared, true);
  assert.ok(inspect(reviewed).warnings.some(x => x.code === 'LEGACY_RECORD_NEGATIVE_MATCH_REVIEWED'));
  assert.equal(inspect(reviewed, {contentKey: 'other', assetHash: B}).allowed, false);
  assert.deepEqual(reviewed.publications, r.publications); assert.deepEqual(reviewed.assets, r.assets);

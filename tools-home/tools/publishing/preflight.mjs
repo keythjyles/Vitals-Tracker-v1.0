@@ -247,7 +247,10 @@ function reviewHistory(next, event, actor, at) {
    if (proof.method === 'source_timestamp_bounds') {
     const center = floatingTimestamp(record.sourceTime?.raw);
     if (center === null || !text(proof.providerDefinitionRef) || lower > center - 14 * 60 * minute || upper < center + 14 * 60 * minute) fail('HISTORY_REVIEW_TIME_UNCERTAINTY_REQUIRED');
-   } else if (input.nativePostId !== record.nativePostId || lower !== upper || upper > at || !text(input.nativeTimestampRef)) fail('HISTORY_REVIEW_NATIVE_TIMESTAMP_REQUIRED');
+   } else {
+    if (input.nativePostId !== record.nativePostId || lower !== upper || upper > at || !text(input.nativeTimestampRef)) fail('HISTORY_REVIEW_NATIVE_TIMESTAMP_REQUIRED');
+    Object.assign(item, {nativePostId: input.nativePostId, nativeTimestampRef: input.nativeTimestampRef});
+   }
    const exact = time(record.publishedAt);
    if (exact !== null && (exact < lower || exact > upper)) fail('HISTORY_REVIEW_CONTRADICTS_NATIVE_TIME');
    item.publishedAtBounds = {earliest: new Date(lower).toISOString(), latest: new Date(upper).toISOString()};
@@ -255,7 +258,7 @@ function reviewHistory(next, event, actor, at) {
    if (input.finding !== 'NOT_SAME_CREATIVE' || record.contentKey === event.contentKey || next.assets[record.contentKey]?.identityConfidence === 'verified') fail('HISTORY_REVIEW_CANNOT_OVERRIDE_KNOWN_CREATIVE');
    if (proof.method === 'media_comparison') {
     if (input.nativePostId !== record.nativePostId || !text(input.comparisonRef) || input.videoCompared !== true || input.audioCompared !== true) fail('HISTORY_REVIEW_MEDIA_COMPARISON_REQUIRED');
-    item.comparisonRef = input.comparisonRef;
+    Object.assign(item, {nativePostId: input.nativePostId, comparisonRef: input.comparisonRef, videoCompared: true, audioCompared: true});
    } else {
     const start = time(proof.creativeAvailableNotBefore), coverage = proof.nativeWindow;
     const target = resolveAccount(next, coverage?.platform, coverage?.accountId), bounds = publicationTimeBounds(next, input.publicationId);
