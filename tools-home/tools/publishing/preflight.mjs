@@ -98,12 +98,35 @@ function activeReservation(record, at) {
 function recordTime(record) {
  return ['PLANNED', 'RESERVED', 'SUBMITTING', 'UNKNOWN'].includes(record.status) ? time(record.plannedAt) : time(record.publishedAt);
 }
-function historyRelevant(record, requestAt, window, at) {
+export const publicationReviewFingerprint = record => hash(record);
+export const creativeReviewFingerprint = (contentKey, asset) => hash({contentKey, creativeVersion: asset.creativeVersion || null,
+ fingerprints: asset.fingerprints || null, sha256: [...(asset.aliases?.sha256 || [])].sort()});
+const historical = record => (record.kind || 'organic') === 'organic' && ['OBSERVED_PUBLISHED', 'PUBLISHED', 'PRIVATE'].includes(record.status) && text(record.nativePostId, 200);
+function applicableReviews(registry, publicationId, record) {
+ const fingerprint = publicationReviewFingerprint(record);
+ return Object.values(registry.historyReviews || {}).filter(review => review.schema === 'GS-History-Review-1' && review.verified === true)
+  .flatMap(review => (review.records || [])
+  .filter(item => item.publicationId === publicationId && item.recordFingerprint === fingerprint).map(item => ({review, item})));
+}
+export function publicationTimeBounds(registry, publicationId) {
+ const record = registry.publications[publicationId]; if (!record) return null;
+ const exact = recordTime(record); if (exact !== null) return {earliest: exact, latest: exact};
+ if (!historical(record)) return null;
+ const reviews = applicableReviews(registry, publicationId, record).filter(({item}) => item.finding === 'TIME_BOUNDED').reverse();
+ const value = reviews[0]?.item.publishedAtBounds;
+ return value && time(value.earliest) !== null && time(value.latest) !== null ? {earliest: time(value.earliest), latest: time(value.latest)} : null;
+}
+function negativeCreativeReview(registry, publicationId, record, contentKey, asset) {
+ if (!historical(record) || !asset || record.contentKey === contentKey || registry.assets[record.contentKey]?.identityConfidence === 'verified') return null;
+ return applicableReviews(registry, publicationId, record).find(({review, item}) => item.finding === 'NOT_SAME_CREATIVE' &&
+  review.contentKey === contentKey && review.creativeFingerprint === creativeReviewFingerprint(contentKey, asset));
+}
+function historyRelevant(registry, publicationId, record, requestAt, window, at) {
  if (['FAILED', 'CANCELLED'].includes(record.status)) return false;
  if (record.status === 'RESERVED' && !activeReservation(record, at)) return false;
  if (uncertain.has(record.status) || activeReservation(record, at)) return true;
- const timestamp = recordTime(record);
- return timestamp === null || Math.abs(requestAt - timestamp) < window;
+ const bounds = publicationTimeBounds(registry, publicationId);
+ return bounds === null || bounds.latest > requestAt - window && bounds.earliest < requestAt + window;
 }
 function committedAdSpend(record, at) {
  if (['FAILED', 'CANCELLED'].includes(record.status) || record.status === 'RESERVED' && !activeReservation(record, at)) return 0;
@@ -163,17 +186,21 @@ export function inspectPublication(registry, input, options = {}) {
    if (!unused && !uncertain.has(record.status) && !activeReservation(record, at) && record.contentKey === canonical?.contentKey && record.batchId && record.batchId === request.batchId) {
     reasons.push(issue('BATCH_TARGET_ALREADY_USED', {publicationId: id})); continue;
    }
-   if (!historyRelevant(record, desiredAt, window, at)) continue;
+   if (!historyRelevant(registry, id, record, desiredAt, window, at)) continue;
    const known = record.contentKey && registry.assets[record.contentKey]?.identityConfidence === 'verified' && record.identityConfidence !== 'unverified';
-   if (!known) { reasons.push(issue('UNRESOLVED_RECENT_IDENTITY', {publicationId: id})); continue; }
+   if (!known) {
+    const negative = negativeCreativeReview(registry, id, record, canonical?.contentKey, canonical?.asset);
+    if (negative) { warnings.push(issue('LEGACY_RECORD_NEGATIVE_MATCH_REVIEWED', {publicationId: id, reviewId: negative.review.id})); continue; }
+    reasons.push(issue('UNRESOLVED_RECENT_IDENTITY', {publicationId: id})); continue;
+   }
    if (record.contentKey !== canonical?.contentKey) continue;
    if (record.existingOwnerQueueException?.approved) warnings.push(issue('EXISTING_OWNER_QUEUE_EXCEPTION_PRESERVED', {publicationId: id}));
    if (uncertain.has(record.status)) reasons.push(issue('SUBMISSION_OUTCOME_UNRESOLVED', {publicationId: id}));
    else if (activeReservation(record, at)) reasons.push(issue('CONTENT_ALREADY_RESERVED', {publicationId: id, expiresAt: record.expiresAt || null}));
    else {
-    const timestamp = recordTime(record);
-    reasons.push(issue(timestamp === null ? 'PUBLICATION_TIME_UNRESOLVED' : 'SAME_CONTENT_COOLDOWN', {publicationId: id,
-     eligibleAfter: timestamp === null ? null : new Date(timestamp + window).toISOString()}));
+    const bounds = publicationTimeBounds(registry, id);
+    reasons.push(issue(bounds === null ? 'PUBLICATION_TIME_UNRESOLVED' : 'SAME_CONTENT_COOLDOWN', {publicationId: id,
+     eligibleAfter: bounds === null ? null : new Date(bounds.latest + window).toISOString()}));
    }
   }
  }
@@ -189,6 +216,62 @@ export function inspectPublication(registry, input, options = {}) {
 function actorId(actor) { if (!plain(actor) || !text(actor.sessionId, 100)) fail('ACTOR_ID_REQUIRED'); return actor.sessionId; }
 function command(actor) { actorId(actor); if (actor.role !== '00') fail('COMMAND_DIRECTION_REQUIRED'); }
 function evidence(value) { if (!plain(value) || !text(value.source) || time(value.observedAt) === null) fail('NATIVE_RECONCILIATION_EVIDENCE_REQUIRED'); return structuredClone(value); }
+function floatingTimestamp(raw) {
+ if (typeof raw !== 'string' || !/^\d{14}$/.test(raw)) return null;
+ const parts = [raw.slice(0,4), raw.slice(4,6), raw.slice(6,8), raw.slice(8,10), raw.slice(10,12), raw.slice(12,14)].map(Number);
+ const parsed = Date.UTC(parts[0], parts[1]-1, parts[2], parts[3], parts[4], parts[5]);
+ return new Date(parsed).toISOString().replace(/[-:TZ]/g, '').slice(0,14) === raw ? parsed : null;
+}
+function reviewHistory(next, event, actor, at) {
+ command(actor); const proof = evidence(event.evidence);
+ if (time(proof.observedAt) > at || !text(proof.verificationRef) || !Array.isArray(event.records) || !event.records.length || event.records.length > 200) fail('HISTORY_REVIEW_EVIDENCE_REQUIRED');
+ const methods = ['source_timestamp_bounds', 'native_timestamp', 'media_comparison', 'material_availability_and_native_window'];
+ if (!methods.includes(proof.method)) fail('HISTORY_REVIEW_METHOD_UNSUPPORTED');
+ const negative = ['media_comparison', 'material_availability_and_native_window'].includes(proof.method);
+ let creativeFingerprint = null;
+ if (negative) {
+  const asset = next.assets[event.contentKey];
+  if (!asset || asset.identityConfidence !== 'verified' || !hashPattern.test(event.assetHash || '') || !asset.aliases?.sha256?.includes(event.assetHash)) fail('HISTORY_REVIEW_VERIFIED_CREATIVE_REQUIRED');
+  creativeFingerprint = creativeReviewFingerprint(event.contentKey, asset);
+ }
+ const seen = new Set(), records = [];
+ for (const input of event.records) {
+  const record = next.publications[input.publicationId];
+  if (!record || !historical(record) || seen.has(input.publicationId)) fail('HISTORY_REVIEW_HISTORICAL_RECORD_REQUIRED');
+  seen.add(input.publicationId);
+  if (input.recordFingerprint !== publicationReviewFingerprint(record) || !text(input.evidenceRef)) fail('HISTORY_REVIEW_RECORD_CHANGED');
+  const item = {publicationId: input.publicationId, recordFingerprint: input.recordFingerprint, finding: input.finding, evidenceRef: input.evidenceRef};
+  if (!negative) {
+   const lower = time(input.publishedAtBounds?.earliest), upper = time(input.publishedAtBounds?.latest);
+   if (input.finding !== 'TIME_BOUNDED' || lower === null || upper === null || lower > upper) fail('HISTORY_REVIEW_TIME_BOUNDS_INVALID');
+   if (proof.method === 'source_timestamp_bounds') {
+    const center = floatingTimestamp(record.sourceTime?.raw);
+    if (center === null || !text(proof.providerDefinitionRef) || lower > center - 14 * 60 * minute || upper < center + 14 * 60 * minute) fail('HISTORY_REVIEW_TIME_UNCERTAINTY_REQUIRED');
+   } else if (input.nativePostId !== record.nativePostId || lower !== upper || upper > at || !text(input.nativeTimestampRef)) fail('HISTORY_REVIEW_NATIVE_TIMESTAMP_REQUIRED');
+   const exact = time(record.publishedAt);
+   if (exact !== null && (exact < lower || exact > upper)) fail('HISTORY_REVIEW_CONTRADICTS_NATIVE_TIME');
+   item.publishedAtBounds = {earliest: new Date(lower).toISOString(), latest: new Date(upper).toISOString()};
+  } else {
+   if (input.finding !== 'NOT_SAME_CREATIVE' || record.contentKey === event.contentKey || next.assets[record.contentKey]?.identityConfidence === 'verified') fail('HISTORY_REVIEW_CANNOT_OVERRIDE_KNOWN_CREATIVE');
+   if (proof.method === 'media_comparison') {
+    if (input.nativePostId !== record.nativePostId || !text(input.comparisonRef) || input.videoCompared !== true || input.audioCompared !== true) fail('HISTORY_REVIEW_MEDIA_COMPARISON_REQUIRED');
+    item.comparisonRef = input.comparisonRef;
+   } else {
+    const start = time(proof.creativeAvailableNotBefore), coverage = proof.nativeWindow;
+    const target = resolveAccount(next, coverage?.platform, coverage?.accountId), bounds = publicationTimeBounds(next, input.publicationId);
+    if (start === null || start > time(proof.observedAt) || !text(proof.materialCreationEvidenceRef) || proof.firstMaterialVersionVerified !== true || !bounds || target.error ||
+        target.platform !== record.platform || target.accountId !== record.accountId || coverage.contentKey !== event.contentKey ||
+        coverage.complete !== true || coverage.exhausted !== true || coverage.allPostTypes !== true || coverage.noMatchingCreative !== true ||
+        time(coverage.from) === null || time(coverage.to) === null || time(coverage.from) > start || time(coverage.to) < time(proof.observedAt) ||
+        !(bounds.latest < start || bounds.earliest >= time(coverage.from) && bounds.latest <= Math.min(time(coverage.to), time(proof.observedAt)))) fail('HISTORY_REVIEW_BOUNDED_NATIVE_EVIDENCE_REQUIRED');
+   }
+  }
+  records.push(item);
+ }
+ next.historyReviews ||= {}; next.historyReviews[event.id] = {schema: 'GS-History-Review-1', id: event.id, verified: true,
+  actorId: actorId(actor), reviewedAt: new Date(at).toISOString(), evidence: proof, records,
+  ...(negative ? {contentKey: event.contentKey, assetHash: event.assetHash, creativeFingerprint} : {})};
+}
 function assetCollision(registry, contentKey, asset) {
  for (const [key, existing] of Object.entries(registry.assets)) {
   if (key === contentKey) continue;
@@ -214,6 +297,8 @@ export function applyPublicationEvent(registry, event, actor, options = {}) {
  if (event.type === 'activate_policy') {
   command(actor); if (!text(event.authorizationRef)) fail('ACTIVATION_DIRECTION_REQUIRED');
   Object.assign(next.policy, {status: 'active', activatedAt: now, activatedBy: who, authorizationRef: event.authorizationRef});
+ } else if (event.type === 'review_history') {
+  reviewHistory(next, event, actor, at);
  } else if (event.type === 'queue_check') {
   const target = resolveAccount(next, event.platform, event.accountId); if (target.error) fail(target.error.code);
   if (typeof event.complete !== 'boolean') fail('QUEUE_COVERAGE_REQUIRED');

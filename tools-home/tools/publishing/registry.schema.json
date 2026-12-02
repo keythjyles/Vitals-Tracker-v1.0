@@ -185,6 +185,12 @@
       "items": {
         "type": "object"
       }
+    },
+    "historyReviews": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/historyReview"
+      }
     }
   },
   "additionalProperties": true,
@@ -567,6 +573,136 @@
             "minLength": 1
           },
           "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "historyReview": {
+      "type": "object",
+      "required": [
+        "schema",
+        "id",
+        "verified",
+        "actorId",
+        "reviewedAt",
+        "evidence",
+        "records"
+      ],
+      "properties": {
+        "schema": {
+          "const": "GS-History-Review-1"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 16
+        },
+        "verified": {
+          "const": true
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "contentKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "creativeFingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "source",
+            "observedAt",
+            "verificationRef",
+            "method"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "verificationRef": {
+              "type": "string",
+              "minLength": 1
+            },
+            "method": {
+              "enum": [
+                "source_timestamp_bounds",
+                "native_timestamp",
+                "media_comparison",
+                "material_availability_and_native_window"
+              ]
+            }
+          },
+          "additionalProperties": true
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "required": [
+              "publicationId",
+              "recordFingerprint",
+              "finding",
+              "evidenceRef"
+            ],
+            "properties": {
+              "publicationId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recordFingerprint": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "finding": {
+                "enum": [
+                  "TIME_BOUNDED",
+                  "NOT_SAME_CREATIVE"
+                ]
+              },
+              "evidenceRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publishedAtBounds": {
+                "type": "object",
+                "required": [
+                  "earliest",
+                  "latest"
+                ],
+                "properties": {
+                  "earliest": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "latest": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": true
+          }
         }
       },
       "additionalProperties": true

@@ -32,6 +32,25 @@ The integrated seed contains 419 publication rows, 360 creative/source identitie
 
 Only unused `RESERVED` records can be cancelled locally or expire. Unknown, submitting and existing approved queue rows cannot be cancelled by this process. An existing owner exception authorizes preservation of its exact row; it does not authorize a copy, edit, reschedule or new destination.
 
+## Bounded legacy-history review
+
+A legacy native record can have an unknown creative and an unknown exact publication timezone. Those facts must not make every unrelated new creative permanently impossible. Command can append a `review_history` event, using the same SHA/CAS and immutable receipt path, to record positive, bounded evidence. The event never changes native status, creative identity, raw source time, or existing publication rows.
+
+Each batch carries shared `evidence` (`source`, `observedAt`, `verificationRef`, `method`) and at most 200 explicit `records` with `publicationId`, `recordFingerprint`, `finding` and `evidenceRef`. Compute `recordFingerprint` with `publicationReviewFingerprint(actualCurrentRecord)` immediately before staging; it binds the entire current record. A changed record invalidates a prior review. The supported findings are:
+
+| Finding / method | Required evidence and effect |
+| --- | --- |
+| `TIME_BOUNDED` / `source_timestamp_bounds` | Retained `sourceTime.raw` in `YYYYMMDDHHMMSS`, a provider metric-definition reference, and `publishedAtBounds:{earliest,latest}` encompassing at least ±14 hours around the floating source time. Wider ±24-hour bounds are supported. No UTC timezone is invented. Only a full interval outside the 30-day window ages a historical row out. An overlapping interval stays blocking. |
+| `TIME_BOUNDED` / `native_timestamp` | Actual native timestamp evidence: exact matching `nativePostId`, per-record `nativeTimestampRef`, and equal earliest/latest timestamps. It does not upgrade the creative identity. |
+| `NOT_SAME_CREATIVE` / `media_comparison` | One verified target `contentKey` and registered `assetHash`, plus each exact native ID, `comparisonRef`, `videoCompared:true` and `audioCompared:true`. These flags attest an actual complete media-identity review, including verified presence/absence of streams; title, caption, filename or duration alone is insufficient. The negative applies only to that creative identity. |
+| `NOT_SAME_CREATIVE` / `material_availability_and_native_window` | An actual proven first-material-version availability bound (`creativeAvailableNotBefore`, `materialCreationEvidenceRef`, `firstMaterialVersionVerified:true`) and an exhaustive account/creative-bound `nativeWindow`. Approval dates, first YouTube publication, and container timestamps alone are not creation evidence. The record must already have positive time bounds proving it predates that material version or falls fully inside the exhausted native window. |
+
+The native-window object includes ISO `from`/`to`, exact `platform`, canonical `accountId`, `contentKey`, and true `complete`, `exhausted`, `allPostTypes`, `noMatchingCreative` flags. Its start must cover the actual material availability bound and its end must cover the native observation. These are source-backed attestations reviewed by Command, not automatic conclusions inferred from a title or missing analytics row. Without those actual sources, the review is refused.
+
+Time bounds and negative reviews apply only to existing native historical `OBSERVED_PUBLISHED`, `PUBLISHED` or `PRIVATE` organic records. They never bypass `UNKNOWN`, `SUBMITTING`, `RESERVED` or `PLANNED`, known same-creative history, unresolved accounts, fresh queue/history requirements, exact approval, or the independent ad hold. A negative review retains the source-only legacy identity. Its stored target-creative fingerprint binds the canonical version, registered byte aliases and AV fingerprints; a changed identity invalidates the review. Another creative needs its own evidence.
+
+Batch timestamp methods separately when source evidence differs. For example, uncertain cached timestamps use one `source_timestamp_bounds` event and actual native anchors use a `native_timestamp` event. Add actual per-record negative comparisons only as they are proved. The regression suite checks aging, timezone overlap, false UTC precision, native/creative/record mismatches, uncertain states, stale reviews and atomic rejection. No initial history is rewritten by this implementation.
+
 ## Existing GitHub adapter
 
 `createPublicationRegistryClient` takes these callbacks, backed by the already-connected GitHub tools:
