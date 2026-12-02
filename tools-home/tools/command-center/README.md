@@ -1,4 +1,12 @@
-# GS Command Center · GS-TOOL-COMMAND · R7
+# GS Command Center · GS-TOOL-COMMAND · R8 candidate
+
+R8 adds the [controlled YouTube executor](../../services/previewlock-api/YOUTUBE_EXECUTOR_R2.md)
+and exact-plan owner authorization/apply/result-verification controls. It preserves
+the verified R7 canonical-board migration and all six existing schedules. This
+candidate's code/fixture verification does not establish deployment or live channel
+changes. No new provider grant, worker access or advertising permission is added.
+Original Engineering ownership is retained; earlier R7 executor-pending language
+below remains deployment history rather than this candidate's implementation state.
 
 Use the existing [Command Center](https://gs-previewlock-api.onrender.com/command/). Its live public snapshot at /api/gs-command/public reports the definitive authority, saved revision, instructions, immutable sessions, task owners and recent public messages. Authority LEGACY retains the original Space board during acceptance; COMMAND means the verified move is complete and Space is the historical archive. [RELEASE_R7.json](RELEASE_R7.json) records the actual stage and receipts.
 

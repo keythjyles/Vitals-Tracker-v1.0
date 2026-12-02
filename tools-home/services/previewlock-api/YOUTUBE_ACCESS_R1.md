@@ -1,4 +1,12 @@
-# GS YouTube Access · GS-TOOL-YOUTUBE-ACCESS · R1
+# GS YouTube Access · GS-TOOL-YOUTUBE-ACCESS · R2 candidate
+
+Current implementation: [controlled executor R2](YOUTUBE_EXECUTOR_R2.md), integrated
+with the existing owner session in the Command R8 candidate. The original grant
+and deployed R6/R7 acceptance below remain preserved history. R2 adds exact
+authorization, guarded execution and independent receipts for the three existing
+preview types; it does not establish a live deployment or authorize a provider
+change by itself. Earlier descriptions of the executor as future work are
+superseded only for this reviewable candidate.
 
 The integration reuses the existing Google OAuth web client and registered
 `/oauth/google/callback` on the PreviewLock service. A separate management grant

@@ -13,6 +13,7 @@ const {createHash} = require('node:crypto');
  const {createGithubBoardBridge} = await load('gs-command-github.mjs');
  const {createGsMailboxAuth} = await load('gs-gmail-auth.mjs');
  const {createYouTubeRoute, previewYouTubeChange} = await load('gs-youtube.mjs');
+ const {createYouTubeExecutor} = await load('gs-youtube-executor.mjs');
  const owner = {kind: 'owner'}, auth = createCommandAuth({env: {}});
  const actors = ['chat', 'scheduled'].map((workerType, i) => ({kind: 'worker', role: '03', workerType, scopes: ['command.read', 'command.write'],
   sessionId: 'GS-A3-20261130T160000000Z-ABCDEFG' + (i ? 'I' : 'H')}));
@@ -29,16 +30,27 @@ const {createHash} = require('node:crypto');
   async read() { return {headers: [{name: 'Subject', value: 'Untrusted mail'}], bodies: [{mimeType: 'text/html', text: '<img src="https://invalid.test/track"><script>alert(1)</script>'}], attachments: []}; },
   async send() { sends++; return {id: 'fixture-accepted', threadId: 'fixture-thread', status: 'ACCEPTED'}; }};
  const mailboxAuth = createGsMailboxAuth({env: {}, authenticate: () => connected ? owner : null, gmail: {...gmail, isConfigured: async () => false}});
- let youtubeComplete = true, youtubeCredentialStored = true;
+ let youtubeComplete = true, youtubeCredentialStored = true, youtubeWrites = 0, youtubeUncertain = false;
+ let youtubeStatus = {privacyStatus: 'public', embeddable: false};
  const channelId = 'UC' + 'A'.repeat(22);
  const youtubeSnapshot = () => ({complete: youtubeComplete, paginationExhausted: true, channelId,
   retrievedAt: '2026-01-01T00:00:00Z', channel: {id: channelId, snippet: {title: 'Synthetic channel'}},
-  videos: [{id: 'fixture-video', etag: 'etag-video', snippet: {channelId}, status: {privacyStatus: 'public', embeddable: false}}],
+  videos: [{id: 'fixture-video', etag: 'etag-video', snippet: {channelId}, status: structuredClone(youtubeStatus)}],
   playlists: [{id: 'fixture-list', snippet: {channelId, title: '<img src=x onerror=alert(1)>'}, items: [], duplicateVideoIds: []}]});
+ let youtubeJournal = null, youtubeRevision = null, youtubeSequence = 0;
+ const youtubeVersions = new Map(), youtubeExecutor = createYouTubeExecutor({channelId,
+  store: {async read(selector) { return structuredClone(selector ? youtubeVersions.get(selector.slice(4)) : {record: youtubeJournal, rev: youtubeRevision}); },
+   async save(record, rev) { if (rev !== youtubeRevision) throw Error('Fixture CAS conflict');
+    youtubeJournal = structuredClone(record); youtubeRevision = 'y' + ++youtubeSequence;
+    youtubeVersions.set(youtubeRevision, {record: structuredClone(record), rev: youtubeRevision}); return youtubeRevision; }},
+  inventory: async () => youtubeSnapshot(), preview: previewYouTubeChange,
+  mutate: async plan => { youtubeWrites++; youtubeStatus = structuredClone(plan.after); if (youtubeUncertain) throw Error('Synthetic lost response'); return {httpStatus: 200, id: 'fixture-video'}; },
+ });
  const youtubeRoute = createYouTubeRoute({authenticate: () => connected ? owner : null, access: {
   get origin() { return 'http://127.0.0.1:' + server.address().port; },
   status: async () => ({configured: true, credentialStored: youtubeCredentialStored, liveVerified: false}),
   inventory: async () => youtubeSnapshot(), preview: async change => previewYouTubeChange(youtubeSnapshot(), change),
+  authorize: youtubeExecutor.authorize, execute: youtubeExecutor.execute, reconcile: youtubeExecutor.reconcile, operation: youtubeExecutor.operation,
  }});
  const bridge=createGithubBoardBridge(null,{store,getInstructions:async()=> 'Fixture operating instructions'});
  const server = http.createServer(async (req, res) => {
@@ -153,9 +165,39 @@ const {createHash} = require('node:crypto');
   await page.getByText('Exact preview only. No YouTube change was made.', {exact: true}).waitFor();
   const plan = JSON.parse(await page.locator('#youtube-plan').innerText());
   assert.equal(plan.before.privacyStatus, 'public'); assert.equal(plan.after.privacyStatus, 'unlisted');
-  assert.equal(plan.after.embeddable, false); assert.equal(plan.executionImplemented, false);
+  assert.equal(plan.after.embeddable, false); assert.equal(plan.executionImplemented, true);
+  await page.locator('#youtube-authorize input[name=authorizationRef]').fill('Owner-approved fixture cleanup');
+  await page.locator('#youtube-authorize input[name=confirmed]').check();
+  await page.getByRole('button', {name: 'Authorize this change', exact: true}).click();
+  await page.getByText('Exact YouTube change authorized for 15 minutes. Select Apply to make it.', {exact: true}).waitFor();
   await page.locator('#youtube-preview input[name=videoId]').fill('changed');
   assert.equal(await page.locator('#youtube-plan').isVisible(), false);
+  assert.equal(await page.locator('#youtube-apply').isVisible(), false); assert.equal(youtubeWrites, 0);
+  await page.locator('#youtube-preview input[name=videoId]').fill('fixture-video');
+  await page.getByRole('button', {name: 'Preview exact change', exact: true}).click();
+  await page.locator('#youtube-authorize').waitFor({state: 'visible'});
+  await page.locator('#youtube-authorize input[name=authorizationRef]').fill('Owner-approved fixture cleanup');
+  await page.locator('#youtube-authorize input[name=confirmed]').check();
+  await page.getByRole('button', {name: 'Authorize this change', exact: true}).click();
+  await page.locator('#youtube-apply').waitFor({state: 'visible'});
+  await page.getByRole('button', {name: 'Apply authorized change', exact: true}).click();
+  await page.getByText('YouTube change saved and independently verified.', {exact: true}).waitFor();
+  assert.equal(youtubeWrites, 1); assert.equal(JSON.parse(await page.locator('#youtube-result').innerText()).operation.status, 'COMPLETED');
+  youtubeUncertain = true;
+  await page.locator('#youtube-preview select[name=privacyStatus]').selectOption('public');
+  await page.getByRole('button', {name: 'Preview exact change', exact: true}).click();
+  await page.locator('#youtube-authorize').waitFor({state: 'visible'});
+  await page.locator('#youtube-authorize input[name=authorizationRef]').fill('Owner-approved second fixture cleanup');
+  await page.locator('#youtube-authorize input[name=confirmed]').check();
+  await page.getByRole('button', {name: 'Authorize this change', exact: true}).click();
+  await page.locator('#youtube-apply').waitFor({state: 'visible'});
+  await page.getByRole('button', {name: 'Apply authorized change', exact: true}).click();
+  await page.getByText('YouTube result needs verification. Do not submit a replacement operation.', {exact: true}).waitFor();
+  assert.equal(youtubeWrites, 2); assert.equal(await page.locator('#youtube-apply').isVisible(), false);
+  await page.getByRole('button', {name: 'Verify saved result', exact: true}).click();
+  await page.getByText('YouTube change saved and independently verified.', {exact: true}).waitFor();
+  assert.equal(youtubeWrites, 2); youtubeUncertain = false;
+  await page.evaluate(() => localStorage.removeItem('gs-youtube-operation'));
   youtubeComplete = false;
   await page.getByRole('button', {name: 'Preview exact change', exact: true}).click();
   await page.getByText('The inventory is incomplete. Resolve missing items before previewing changes.', {exact: true}).waitFor();
@@ -185,6 +227,6 @@ const {createHash} = require('node:crypto');
    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
   assert.equal(sends, 0); assert.deepEqual(errors, []); assert.deepEqual(outsideRequests, []);
-  console.log('PASS: 390/360px owner entry, stale-draft retry, inert mail, guarded import, YouTube exact previews and actionable OAuth callback failure; synthetic providers only.');
+  console.log('PASS: 390/360px owner entry, stale-draft retry, inert mail, guarded import, exact YouTube authorization/apply/read-only reconciliation and actionable OAuth callback failure; synthetic providers only.');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

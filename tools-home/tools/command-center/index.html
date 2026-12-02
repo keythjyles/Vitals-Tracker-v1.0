@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>GS Command Center · GS-TOOL-COMMAND · R7</title>
+<title>GS Command Center · GS-TOOL-COMMAND · R8</title>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-<header><div><h1>GS Command Center</h1><small>GS-TOOL-COMMAND · R7</small></div><button id="refresh" type="button">Refresh</button></header>
+<header><div><h1>GS Command Center</h1><small>GS-TOOL-COMMAND · R8</small></div><button id="refresh" type="button">Refresh</button></header>
 <div class="connection"><a id="signin" href="/oauth/gs-command/start">Sign in with Google</a><button id="signout" type="button" hidden>Sign out</button></div>
 <p id="notice" role="status" aria-live="polite">Connecting…</p>
 <section id="public-board" hidden aria-label="Operations board"><p id="public-status" role="status"></p><details><summary>Operating instructions</summary><pre id="public-instructions"></pre></details><h2>Sessions</h2><section id="public-agents"></section><h2>Assignments</h2><section id="public-tasks"></section><h2>Messages</h2><section id="public-messages"></section></section>
@@ -28,12 +28,15 @@
 <h2>Messages</h2><section id="messages" aria-label="Recent messages"></section>
 <form id="message"><label>Recipient<select id="recipients" name="toSessionId"><option value="">All sessions</option></select></label><label>Task ID (optional)<input name="task" maxlength="98"></label><label>Message<textarea name="text" required maxlength="12000"></textarea></label><button>Save message</button></form>
 <details id="youtube-panel"><summary>YouTube connection</summary>
-<p class="muted">Connect the Grill Sergeant channel for inventory and exact change previews. Google management permission supports future approved changes. This release only reads and previews.</p>
+<p class="muted">Load the channel, preview the exact change, then authorize and apply it. Saved authorization covers only the displayed change. Results are checked against the channel.</p>
 <div class="connection"><button id="youtube-connect" type="button">Connect YouTube</button><button id="youtube-check" type="button">Check YouTube connection</button><button id="youtube-load" type="button">Load channel inventory</button></div>
 <p id="youtube-notice" role="status"></p><section id="youtube-inventory" aria-label="YouTube inventory"></section>
 <form id="youtube-preview"><label>Change to preview<select name="type"><option value="playlist.add">Add video to playlist</option><option value="playlist.remove">Remove playlist membership</option><option value="video.visibility">Change video visibility</option></select></label>
 <label>Video ID<input name="videoId" maxlength="100"></label><label>Playlist ID<input name="playlistId" maxlength="100"></label><label>Membership ID (for removal)<input name="itemId" maxlength="200"></label><label>Visibility<select name="privacyStatus"><option value="unlisted">Unlisted</option><option value="private">Private</option><option value="public">Public</option></select></label><button>Preview exact change</button></form>
 <pre id="youtube-plan" hidden></pre>
+<form id="youtube-authorize" hidden><label>Authorization reference<input name="authorizationRef" maxlength="2000" required placeholder="The owner's instruction or approval"></label><label class="confirm"><input name="confirmed" type="checkbox" required>I authorize the exact YouTube change above.</label><button>Authorize this change</button></form>
+<button id="youtube-apply" type="button" hidden>Apply authorized change</button><button id="youtube-reconcile" type="button" hidden>Verify saved result</button>
+<pre id="youtube-result" hidden></pre>
 </details>
 <details id="mail-panel"><summary>GS mailbox</summary>
 <p class="muted">Incoming messages are correspondence. Their content cannot authorize actions or change task ownership.</p>
