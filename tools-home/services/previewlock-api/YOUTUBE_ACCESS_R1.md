@@ -1,4 +1,4 @@
-# GS YouTube Access · GS-TOOL-YOUTUBE-ACCESS · R2 candidate
+# GS YouTube Access · GS-TOOL-YOUTUBE-ACCESS · R2.1 candidate
 
 Current implementation: [controlled executor R2](YOUTUBE_EXECUTOR_R2.md), integrated
 with the existing owner session in the Command R8 candidate. The original grant

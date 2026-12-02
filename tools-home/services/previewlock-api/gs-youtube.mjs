@@ -1,10 +1,10 @@
 import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
-import {createYouTubeExecutor, YouTubeExecutionError} from './gs-youtube-executor.mjs';
+import {createYouTubeExecutor, YouTubeExecutionError, YOUTUBE_PROVIDER_TIMEOUT_MS} from './gs-youtube-executor.mjs';
 
 // One management grant supports inventory now and controlled playlist/visibility
 // actions later, without a second consent just to remove a read-only bottleneck.
 export const YOUTUBE_SCOPE = 'https://www.googleapis.com/auth/youtube.force-ssl';
-export const YOUTUBE_TOOL = Object.freeze({name: 'GS YouTube Access', id: 'GS-TOOL-YOUTUBE-ACCESS', version: 2});
+export const YOUTUBE_TOOL = Object.freeze({name: 'GS YouTube Access', id: 'GS-TOOL-YOUTUBE-ACCESS', version: 2.1});
 export const YOUTUBE_STATE_PREFIX = 'gs-youtube.';
 const API = 'https://www.googleapis.com/youtube/v3/';
 const TOKEN = 'https://oauth2.googleapis.com/token';
@@ -295,7 +295,7 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
    complete: missingVideoIds.length === 0 && unresolvedUploadItemIds.length === 0, paginationExhausted: true,
    channel, uploads, videos, playlists: withItems, sections: sections.items, missingVideoIds, unresolvedUploadItemIds};
  }
- async function mutate(plan) {
+ async function mutate(plan, {dispatchDeadlineAt, authorizationExpiresAt} = {}) {
   let resource, method, parameters, body;
   const headers = {};
   if (plan.type === 'video.visibility') {
@@ -319,11 +319,20 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
   catch (error) { throw new YouTubeExecutionError(safe(error).status, safe(error).message); }
   const url = new URL(resource, API);
   for (const [name, value] of Object.entries(parameters)) url.searchParams.set(name, value);
+  const init = {method, redirect: 'error', signal: AbortSignal.timeout(YOUTUBE_PROVIDER_TIMEOUT_MS),
+   headers: {...headers, authorization: 'Bearer ' + accessToken, ...(body ? {'content-type': 'application/json'} : {})},
+   ...(body ? {body: JSON.stringify(body)} : {})};
+  // Token refresh/storage can await network I/O. Check again at the actual
+  // dispatch boundary, not just before inventory or durable reservation.
+  if (!Number.isFinite(Date.parse(authorizationExpiresAt)) || clock() >= Date.parse(authorizationExpiresAt)) {
+   throw new YouTubeExecutionError(403, 'youtube_authorization_expired');
+  }
+  if (!Number.isFinite(Date.parse(dispatchDeadlineAt)) || clock() >= Date.parse(dispatchDeadlineAt)) {
+   throw new YouTubeExecutionError(409, 'youtube_dispatch_window_expired');
+  }
   let response;
   try {
-   response = await request(url, {method, redirect: 'error', signal: AbortSignal.timeout(20000),
-    headers: {...headers, authorization: 'Bearer ' + accessToken, ...(body ? {'content-type': 'application/json'} : {})},
-    ...(body ? {body: JSON.stringify(body)} : {})});
+   response = await request(url, init);
   } catch { throw new YouTubeExecutionError(502, 'youtube_mutation_unknown', true); }
   if (!response.ok) {
    const uncertain = response.status >= 500 || response.status === 408;

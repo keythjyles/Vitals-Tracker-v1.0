@@ -26,7 +26,7 @@ Use the live board's Open assignments as the task index. Preserve one explicit o
 
 ## Responsibilities
 
-GS 00 Command directs and completes this implementation in the current Work conversation. Preserve the established architectural decisions and recorded owner direction. Do not create a separate commander or require a self-handoff to continue authorized work. GS 01 handles Pighead production; GS 02 Engineering; GS 03 Distribution; GS 04 Turkey production; GS 05 Analytics, through the registered task owners. Keyth is the owner and decision-maker; agents perform execution and coordination. Creative approval, technical validation, a review score, scheduling and actual publication are separate observed outcomes. Existing provider permissions do not approve a particular mutation or spending.
+GS 00 Command directs and completes this implementation in the current Work conversation. Preserve the established architectural decisions and recorded owner direction. Do not create a separate commander or require a self-handoff to continue authorized work. GS 01 handles Pighead production; GS 02 Engineering; GS 03 Distribution; GS 04 Turkey production; GS 05 develops advertising campaigns, with analytics supporting campaign decisions, through the registered task owners. Keyth is the owner and decision-maker; agents perform execution and coordination. Creative approval, technical validation, a review score, scheduling and actual publication are separate observed outcomes. Existing provider permissions do not approve a particular mutation or spending.
 
 ## Deliverables
 

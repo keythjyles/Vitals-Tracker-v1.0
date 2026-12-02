@@ -1,4 +1,36 @@
-# GS YouTube Access · GS-TOOL-YOUTUBE-ACCESS · R2
+# GS YouTube Access · GS-TOOL-YOUTUBE-ACCESS · R2.1 candidate
+
+## R2.1 release-gate correction
+
+Independent review after R8 found two gaps not exercised by its green188-test
+suite: approval could expire during awaited inventory/persistence/token access,
+and a concurrent reconciliation could release a live dispatch and discard its
+later actual receipt. Four direct Node reproductions failed before the patch.
+The R2.1 candidate rechecks approval after inventory and reservation persistence,
+and checks approval plus a bounded dispatch deadline immediately before the
+actual HTTP call after token access. An expired unsent operation is rejected
+without a provider write and releases only its own reservation.
+
+The journal retains a dispatch deadline and a later reconciliation barrier.
+A live dispatch is never terminalized by reconciliation; another process also
+waits beyond the bounded request window before recovering a stranded MUTATING
+record. Legacy R8 pending records without that deadline wait conservatively
+beyond their saved approval. VERIFYING already contains an actual returned
+provider receipt and can be reconciled by reads. A delayed actual receipt is
+retained even after independent recovery, without clearing a newer operation's
+reservation. These conditions have clock-crossing, real-adapter and explicit
+interleaving regression tests; they do not rely on sleeps or provider calls.
+
+Playlist insertion has no atomic provider-side order precondition. The private
+journal serializes this executor, while a separate native/manual client can
+still change a list between fresh preflight and the write. The independent
+complete-order check therefore remains mandatory and fails closed to UNKNOWN;
+this release does not claim to lock external clients.
+
+Command R8.1 also reflects the owner's current role05 assignment as Advertising
+Campaigns, with analytics supporting campaign development. Numeric role/session/
+ownership guards and original historical receipts are unchanged. Review this
+candidate's actual CI before lifting the hold on live controlled writes.
 
 Command R8 adds owner-authorized execution to the existing playlist and visibility
 previews. It reuses the established YouTube refresh grant, Google client, owner

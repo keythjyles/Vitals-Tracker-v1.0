@@ -80,6 +80,51 @@ test('expired authorizations and mismatched execution hashes do not send a reque
  await rejects(f.access.execute({operationId: input.operationId}, owner), 'youtube_authorized_plan_mismatch');
  f.tick(900000); await rejects(f.access.execute(input, owner), 'youtube_authorization_expired'); assert.equal(f.writes.length, 0);
 });
+test('authorization expiring during awaited inventory cannot reserve or dispatch a write', async () => {
+ const f = fixture(), input = await f.authorize(); f.tick(899999);
+ const access = createYouTubeExecutor({...f.config, inventory: async () => { f.tick(2); return f.config.inventory(); }});
+ await rejects(access.execute(input, owner), 'youtube_authorization_expired');
+ assert.equal(f.writes.length, 0); assert.equal((await f.store.read()).record.activeOperationId, null);
+});
+test('authorization expiring during reservation persistence releases only the unsent operation', async () => {
+ const backing = memory(); let f;
+ const store = {...backing, save: async (record, rev) => {
+  const saved = await backing.save(record, rev);
+  if (Object.values(record.operations).some(op => op.status === 'MUTATING')) f.tick(2);
+  return saved;
+ }};
+ f = fixture({store}); const input = await f.authorize(); f.tick(899999);
+ const result = await f.access.execute(input, owner);
+ assert.equal(f.writes.length, 0); assert.equal(result.operation.status, 'REJECTED');
+ assert.equal(result.operation.error, 'youtube_authorization_expired'); assert.equal((await backing.read()).record.activeOperationId, null);
+});
+test('a slow reservation save cannot start a write after its bounded dispatch preparation window', async () => {
+ const backing = memory(); let f;
+ const store = {...backing, save: async (record, rev) => {
+  const saved = await backing.save(record, rev);
+  if (Object.values(record.operations).some(op => op.status === 'MUTATING')) f.tick(30001);
+  return saved;
+ }};
+ f = fixture({store}); const input = await f.authorize();
+ const result = await f.access.execute(input, owner);
+ assert.equal(result.operation.status, 'REJECTED'); assert.equal(result.operation.error, 'youtube_dispatch_window_expired'); assert.equal(f.writes.length, 0);
+});
+test('reconciliation cannot release a live provider request or discard its eventual receipt', async () => {
+ let release, entered; const gate = new Promise(resolve => { release = resolve; }), dispatched = new Promise(resolve => { entered = resolve; });
+ const f = fixture({mutate: async (plan, apply) => { apply(plan); entered(); await gate; return {httpStatus: 200, id: 'new-member'}; }});
+ const input = await f.authorize({type: 'playlist.add', playlistId: 'list', videoId: 'video2'});
+ const running = f.access.execute(input, owner); await dispatched;
+ try {
+  const reconciliation = await createYouTubeExecutor(f.config).reconcile(input, owner);
+  assert.equal(reconciliation.inFlight, true); assert.equal(reconciliation.operation.status, 'MUTATING');
+  assert.equal((await f.store.read()).record.activeOperationId, input.operationId);
+  const other = await f.authorize(undefined, 'fixture-operation-002');
+  await rejects(f.access.execute(other, owner), 'youtube_execution_in_progress');
+ } finally { release(); }
+ const result = await running;
+ assert.equal(result.operation.status, 'COMPLETED'); assert.equal(result.operation.providerReceipt.id, 'new-member');
+ assert.equal(f.writes.length, 1);
+});
 test('durable reservation allows at most one provider call across concurrent executors and restarts', async () => {
  const f = fixture(), input = await f.authorize(), second = createYouTubeExecutor(f.config);
  const results = await Promise.allSettled([f.access.execute(input, owner), second.execute(input, owner)]);
@@ -118,8 +163,29 @@ test('successful provider result with failed receipt persistence is recovered by
  await assert.rejects(f.access.execute(input, owner));
  assert.equal((await backing.read()).record.operations[input.operationId].status, 'MUTATING'); assert.equal(f.writes.length, 1);
  failReceipt = false;
+ const deferred = await createYouTubeExecutor(f.config).reconcile(input, owner);
+ assert.equal(deferred.inFlight, true); assert.equal(deferred.operation.status, 'MUTATING');
+ f.tick(60001);
  const result = await createYouTubeExecutor(f.config).reconcile(input, owner);
  assert.equal(result.operation.status, 'COMPLETED'); assert.equal(f.writes.length, 1);
+});
+test('late actual receipts are retained without clearing a newer channel reservation', async () => {
+ const backing = memory(); let intercept = false, first, second;
+ const store = {...backing, read: async selector => {
+  if (intercept && !selector) {
+   intercept = false; const state = await backing.read();
+   state.record.operations[first.operationId].status = 'COMPLETED';
+   state.record.operations[first.operationId].independentlyVerified = true;
+   state.record.operations[second.operationId].status = 'MUTATING'; state.record.activeOperationId = second.operationId;
+   await backing.save(state.record, state.rev);
+  }
+  return backing.read(selector);
+ }};
+ const f = fixture({store, mutate: async (plan, apply) => { apply(plan); intercept = true; return {httpStatus: 200, id: 'actual-late-response'}; }});
+ first = await f.authorize(); second = await f.authorize(undefined, 'fixture-operation-002');
+ const result = await f.access.execute(first, owner);
+ assert.equal(result.operation.status, 'COMPLETED'); assert.equal(result.operation.providerReceipt.id, 'actual-late-response');
+ assert.equal((await backing.read()).record.activeOperationId, second.operationId); assert.equal(f.writes.length, 1);
 });
 test('a missing saved-revision readback prevents the only provider call', async () => {
  const backing = memory(); let corrupt = false;
@@ -157,12 +223,13 @@ test('playlist insert and remove verify complete exact order, not a video-presen
 
 const response = (data, status = 200) => new Response(JSON.stringify(data), {status});
 function providerFixture(options = {}) {
- const data = snapshot(), calls = [], store = memory(), operationStore = memory();
+ const data = snapshot(), calls = [], store = options.store || memory(), operationStore = memory();
  const channel = {...data.channel, contentDetails: {relatedPlaylists: {uploads: 'uploads'}}};
  const request = async (input, init) => {
   const url = new URL(input); calls.push({url, init});
   if (url.hostname === 'oauth2.googleapis.com') return response({access_token: 'access-secret', refresh_token: 'refresh-secret', scope: YOUTUBE_SCOPE, expires_in: 3600});
   const resource = url.pathname.split('/').at(-1);
+  if (init.method === 'GET' && options.onRead) await options.onRead(resource);
   if (init.method !== 'GET') {
    if (options.mutate) return options.mutate(url, init, data);
    if (init.method === 'PUT') { const body = JSON.parse(init.body); data.videos[0].status = {...data.videos[0].status, ...body.status}; return response({id: body.id, etag: 'new'}); }
@@ -176,10 +243,26 @@ function providerFixture(options = {}) {
   if (resource === 'playlistItems') return response({items: url.searchParams.get('playlistId') === 'uploads' ? data.videos.map(v => ({id: 'upload-' + v.id, contentDetails: {videoId: v.id}})) : data.playlists[0].items});
   throw Error('Unexpected fixture');
  };
- const config = {key: 'k'.repeat(32), clientId: 'fixture', clientSecret: 'fixture-secret', expectedChannelId: CHANNEL, store, operationStore, request};
+ const config = {key: 'k'.repeat(32), clientId: 'fixture', clientSecret: 'fixture-secret', expectedChannelId: CHANNEL, store, operationStore, request, ...options.config};
  const access = createYouTubeAccess(config);
  return {access, data, calls, config};
 }
+test('the actual HTTP adapter rechecks approval and dispatch deadlines after an awaited token-store read', async () => {
+ for (const [start, delay, expected] of [[899999, 2, 'youtube_authorization_expired'], [0, 30001, 'youtube_dispatch_window_expired']]) {
+ let now = Date.parse('2026-01-01T00:00:00Z'), enabled = false, advanceNextGrantRead = false; const backing = memory();
+ const f = providerFixture({config: {clock: () => now}, store: {...backing, read: async selector => {
+  if (advanceNextGrantRead) { advanceNextGrantRead = false; now += delay; } return backing.read(selector);
+ }}, onRead: async resource => { if (enabled && resource === 'channelSections') advanceNextGrantRead = true; }});
+ const pending = await f.access.begin(); await f.access.finish({state: pending.state, cookie: pending.state, code: 'fixture'});
+ const plan = await f.access.preview({type: 'video.visibility', videoId: 'video1', privacyStatus: 'unlisted'});
+ const input = {operationId: 'adapter-expiry-operation', planHash: plan.planHash};
+ await f.access.authorize({...input, plan, ownerConfirmed: true, authorizationRef: 'Exact fixture'}, owner);
+ now += start; enabled = true;
+ const result = await f.access.execute(input, owner);
+ assert.equal(result.operation.status, 'REJECTED'); assert.equal(result.operation.error, expected);
+ assert.equal(f.calls.filter(call => call.url.hostname === 'www.googleapis.com' && call.init.method !== 'GET').length, 0);
+ }
+});
 test('real access adapter sends only allowlisted exact requests, preserves writable video fields and validates independent state', async () => {
  const f = providerFixture(), pending = await f.access.begin(); await f.access.finish({state: pending.state, cookie: pending.state, code: 'fixture'});
  f.data.videos[0].status.publicStatsViewable = false; f.data.videos[0].status.selfDeclaredMadeForKids = false; f.data.videos[0].status.containsSyntheticMedia = true;
