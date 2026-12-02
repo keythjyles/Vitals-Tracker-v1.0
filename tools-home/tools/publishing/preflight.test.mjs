@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {inspectPublication, applyPublicationEvent, createPublicationRegistryClient, gitBlobSha, serializeRegistry, submissionReadiness, REGISTRY_SCHEMA} from './preflight.mjs';
+import {inspectPublication, applyPublicationEvent, createPublicationRegistryClient, gitBlobSha, serializeRegistry, submissionReadiness, REGISTRY_SCHEMA, MAX_REGISTRY_BYTES} from './preflight.mjs';
 
 const NOW = Date.parse('2026-12-02T06:00:00Z'), DAY = 86400000;
 const H1 = '9fc018038a80a57dffca99090d02528f7086536f9f86d99db2802538ec2a6a9d';
@@ -232,4 +232,32 @@ test('durable begin replay never reauthorizes dispatch and time crossing during 
   readVersion: async sha => ({sha, content: versions.get(sha)})});
  const late = await slow.commit(event('begin_submission', {publicationId: second.id, requestFingerprint: second.registry.publications[second.id].requestFingerprint}), actor);
  assert.equal(late.persisted, true); assert.equal(late.dispatchReady, false); assert.equal(late.registry.publications[second.id].status, 'SUBMITTING');
+});
+test('interleaved native reconciliation cannot discard the actual late provider receipt', () => {
+ for (const status of ['UNKNOWN', 'PUBLISHED', 'FAILED']) {
+  const first = reserve(fixture()), record = first.registry.publications[first.id];
+  const submitting = apply(first.registry, event('begin_submission', {publicationId: first.id, requestFingerprint: record.requestFingerprint})).registry;
+  const proof = {source: 'Independent native reconciliation', observedAt: iso(NOW), matchedContentKey: 'prior', platform: 'youtube', accountId: 'channel-1',
+   ...(status === 'FAILED' ? {disposition: 'provider_job_terminal_no_publication'} : {})};
+  const reconciled = apply(submitting, event('reconcile', {publicationId: first.id, status, evidence: proof, nativePostId: 'actual-post',
+   publishedAt: iso(NOW), definitiveNoSubmission: status === 'FAILED'})).registry;
+  const actual = {source: 'Actual delayed provider success receipt', observedAt: iso(NOW), requestId: 'real-response-1'};
+  const final = apply(reconciled, event('outcome', {publicationId: first.id, status: 'PUBLISHED', nativePostId: 'actual-post', publishedAt: iso(NOW), evidence: actual})).registry;
+  const saved = final.publications[first.id];
+  assert.ok(saved.receipt.source === actual.source || saved.observations.some(item => item.receipt.source === actual.source));
+  assert.ok(saved.observations.some(item => item.receipt.source === proof.source));
+  assert.equal(saved.status, status === 'FAILED' ? 'UNKNOWN' : 'PUBLISHED');
+  if (status === 'FAILED') assert.ok(codes(inspectPublication(final, request(), {now: NOW})).includes('SUBMISSION_OUTCOME_UNRESOLVED'));
+ }
+});
+test('compact writes retain values and the byte ceiling rejects a candidate before remote CAS', async () => {
+ const r = fixture(), content = serializeRegistry(r); assert.deepEqual(JSON.parse(content), r); assert.equal(content.split('\n').length, 2);
+ const padding = MAX_REGISTRY_BYTES - Buffer.byteLength(JSON.stringify(r)) - 80; r.storage.padding = 'x'.repeat(padding);
+ const initial = JSON.stringify(r) + '\n'; assert.ok(Buffer.byteLength(initial) < MAX_REGISTRY_BYTES);
+ let saves = 0;
+ const client = createPublicationRegistryClient({clock: () => NOW, read: async () => ({content: initial, sha: gitBlobSha(initial)}),
+  compareAndSwap: async () => {saves++;}, readVersion: async () => {throw Error('must not read');}});
+ await assert.rejects(client.commit(event('activate_policy', {authorizationRef: 'Fixture activation appends durable receipt'}), actor),
+  error => error.code === 'REGISTRY_STORAGE_LIMIT' && error.details.maximumBytes === MAX_REGISTRY_BYTES && /Never drop history/.test(error.details.nextAction));
+ assert.equal(saves, 0); assert.equal(r.sequence, 0);
 });

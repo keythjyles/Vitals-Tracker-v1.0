@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 
 export const REGISTRY_SCHEMA = 'GS-Publication-Registry-1';
 export const REGISTRY_PATH = 'tools-home/tools/publishing/registry.json';
+export const MAX_REGISTRY_BYTES = 1024 * 1024;
 const day = 86400000, minute = 60000;
 const hashPattern = /^[a-f0-9]{64}$/;
 const idPattern = /^[A-Za-z0-9_-]{16,100}$/;
@@ -254,10 +255,25 @@ export function applyPublicationEvent(registry, event, actor, options = {}) {
   Object.assign(record, {status: 'SUBMITTING', submittedAt: now, submissionEventId: event.id});
  } else if (['outcome', 'reconcile'].includes(event.type)) {
   const record = recordFor(); publicationId = event.publicationId;
-  if (event.type === 'outcome' && (record.reservedBy !== who || record.status !== 'SUBMITTING')) fail('SUBMISSION_RESULT_DENIED');
+  if (event.type === 'outcome' && (record.reservedBy !== who || !record.submissionEventId ||
+      !['SUBMITTING', 'UNKNOWN', 'PLANNED', 'PUBLISHED', 'FAILED'].includes(record.status))) fail('SUBMISSION_RESULT_DENIED');
   if (event.type === 'reconcile' && !['SUBMITTING', 'UNKNOWN', 'PLANNED', 'PUBLISHED', 'OBSERVED_PUBLISHED'].includes(record.status)) fail('RECONCILIATION_NOT_APPLICABLE');
   if (!['PLANNED', 'PUBLISHED', 'FAILED', 'UNKNOWN'].includes(event.status)) fail('OUTCOME_STATUS_INVALID');
-  if (event.status === 'UNKNOWN') Object.assign(record, {status: 'UNKNOWN', receipt: evidence(event.evidence), reconciledAt: event.type === 'reconcile' ? now : null});
+  // A reconciler may have read native state before the original provider call
+  // returns. Keep the actual late response without erasing that earlier proof.
+  if (record.receipt) { record.observations ||= []; record.observations.push({eventId: event.id, priorStatus: record.status, receipt: structuredClone(record.receipt)}); }
+  if (event.type === 'outcome' && ['PLANNED', 'PUBLISHED', 'FAILED'].includes(record.status)) {
+   const proof = evidence(event.evidence); record.observations ||= [];
+   record.observations.push({eventId: event.id, source: 'late_original_provider_outcome', status: event.status,
+    nativePostId: event.nativePostId || null, publishedAt: event.publishedAt || null, receipt: proof});
+   if (record.status === 'FAILED' && event.status !== 'FAILED' || record.status === 'PUBLISHED' && event.status === 'PUBLISHED' &&
+       event.nativePostId && event.nativePostId !== record.nativePostId) {
+    record.status = 'UNKNOWN'; record.providerOutcomeConflict = true;
+   } else if (record.status === 'PLANNED' && event.status === 'PUBLISHED') {
+    if (!text(event.nativePostId, 200) || time(event.publishedAt) === null) fail('ACTUAL_PUBLICATION_TIME_REQUIRED');
+    Object.assign(record, {status: 'PUBLISHED', nativePostId: event.nativePostId, publishedAt: new Date(time(event.publishedAt)).toISOString(), receipt: proof});
+   }
+  } else if (event.status === 'UNKNOWN') Object.assign(record, {status: 'UNKNOWN', receipt: evidence(event.evidence), reconciledAt: event.type === 'reconcile' ? now : null});
   else {
    const proof = evidence(event.evidence);
    if (event.type === 'reconcile' && ['PLANNED', 'PUBLISHED'].includes(event.status)) {
@@ -301,7 +317,12 @@ export function applyPublicationEvent(registry, event, actor, options = {}) {
  next.events.push(receipt); return {registry: next, receipt, idempotent: false};
 }
 
-export const serializeRegistry = registry => JSON.stringify(registry) + '\n';
+export function serializeRegistry(registry) {
+ const content = JSON.stringify(registry) + '\n', bytes = Buffer.byteLength(content);
+ if (bytes > MAX_REGISTRY_BYTES) fail('REGISTRY_STORAGE_LIMIT', {bytes, maximumBytes: MAX_REGISTRY_BYTES,
+  nextAction: 'Stop new submissions; preserve the current registry and pending outcomes. Command must expand durable storage before retrying. Never drop history to fit.'});
+ return content;
+}
 export const gitBlobSha = content => createHash('sha1').update('blob ' + Buffer.byteLength(content) + '\0').update(content).digest('hex');
 
 // Call again immediately before the one provider dispatch. Persistence is not a

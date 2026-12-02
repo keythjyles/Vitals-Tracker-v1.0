@@ -36,7 +36,10 @@ test('CLI stages local policy activation honestly, retains source and ads, and r
   const receipt = run([...args, gitBlobSha(before), '--now', '2026-12-02T06:00:00Z']);
   assert.equal(receipt.mode, 'LOCAL_CANDIDATE_ONLY'); assert.equal(receipt.persisted, false); assert.equal(receipt.dispatchReady, false);
   assert.equal(readFileSync(registry, 'utf8'), before);
-  const candidate = JSON.parse(readFileSync(output, 'utf8')); assert.equal(candidate.policy.status, 'active'); assert.equal(candidate.policy.ads.status, 'ON_HOLD');
+  const candidateBytes = readFileSync(output, 'utf8'), candidate = JSON.parse(candidateBytes);
+  assert.equal(candidateBytes, JSON.stringify(candidate) + '\n'); assert.ok(Buffer.byteLength(candidateBytes) < 1024 * 1024);
+  assert.deepEqual(candidate.assets, input.assets); assert.deepEqual(candidate.publications, input.publications);
+  assert.equal(candidate.policy.status, 'active'); assert.equal(candidate.policy.ads.status, 'ON_HOLD');
   assert.equal(Object.keys(candidate.publications).length, Object.keys(input.publications).length);
   assert.equal(Object.values(candidate.queueChecks).filter(check => check.complete).length, Object.values(input.queueChecks).filter(check => check.complete).length);
   assert.throws(() => run([...args, gitBlobSha(before)]), /EEXIST/);
