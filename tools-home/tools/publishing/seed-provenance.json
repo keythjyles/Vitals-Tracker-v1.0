@@ -1,0 +1,193 @@
+{
+  "schema": "GS-Publication-Seed-Provenance-1",
+  "preparedAt": "2026-12-02T05:55:13.201116+00:00",
+  "taskId": "GS-003-ALL-CHANNEL-CLEANUP-20261202",
+  "sources": [
+    {
+      "name": "GS_All_Channel_Cleanup_Manifest_2026-12-02_V03.json",
+      "sha256": "9d384c92eec9723be04362b3000a4a79d06a00bc60b034a184d71ae7a6c560fc",
+      "bytes": 219972,
+      "providerUrl": "https://drive.google.com/file/d/1-jagSe8KONKxBO4LZ47tIOuNn1OTF_48/view",
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/distribution_cleanup/GS_All_Channel_Cleanup_Manifest_2026-12-02_V03.json",
+      "durability": "Existing Drive/Library evidence"
+    },
+    {
+      "name": "metricool-queue-snapshot.json",
+      "sha256": "fb3d23279145af001b806636a6f067d266185810ec972b74a6c4ca1b712b98b9",
+      "bytes": 48275,
+      "providerUrl": null,
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/distribution_cleanup/publishing_registry/metricool-queue-snapshot.json",
+      "durability": "Bundled seed data/durable evidence package to be saved with registry handoff"
+    },
+    {
+      "name": "queue-media-hashes.json",
+      "sha256": "0e401c8556afdb8220fb864fbdc7ede0a47855d3cc3226d30c2d377b4394cb66",
+      "bytes": 4225,
+      "providerUrl": null,
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/distribution_cleanup/publishing_registry/queue-media-hashes.json",
+      "durability": "Bundled seed data/durable evidence package to be saved with registry handoff"
+    },
+    {
+      "name": "youtube-native-metadata.json",
+      "sha256": "d0c42bf5406c74b06176166795dae4a0119e8048d8f8c6214744827072d7973f",
+      "bytes": 69257,
+      "providerUrl": null,
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/distribution_cleanup/publishing_registry/youtube-native-metadata.json",
+      "durability": "Bundled seed data/durable evidence package to be saved with registry handoff"
+    },
+    {
+      "name": "va-native-metadata.json",
+      "sha256": "d12fc442e5fc8798f5aa1e2fa289728d88c7f42f40b9548cf5c17541655559f6",
+      "bytes": 24761,
+      "providerUrl": null,
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/distribution_cleanup/publishing_registry/va-native-metadata.json",
+      "durability": "Bundled seed data/durable evidence package to be saved with registry handoff"
+    },
+    {
+      "name": "GS_PIGHEAD_PUBLICATION_REGISTRY_MAPPING_V01.json",
+      "sha256": "8454b742ec9dbdee17f68326148be7048bcd5804b3a2419b49f888e8ab915240",
+      "bytes": 12871,
+      "providerUrl": "https://drive.google.com/file/d/1ND-BXV7nf3vgKcEG7qKkGAqstbhTwpWz/view",
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/pighead_recovery/GS_PIGHEAD_PUBLICATION_REGISTRY_MAPPING_V01.json",
+      "durability": "Existing Drive/Library evidence"
+    },
+    {
+      "name": "GS_TURKEY_FACEBOOK_REEL_3227652650766357_PROVENANCE_V01.json",
+      "sha256": "1be62444476c650f5b1bb43b567263260679f6825badba358462b63c3dd2fbcd",
+      "bytes": 6280,
+      "providerUrl": null,
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/pighead_recovery/GS_TURKEY_FACEBOOK_REEL_3227652650766357_PROVENANCE_V01.json",
+      "durability": "Bundled seed data/durable evidence package to be saved with registry handoff"
+    },
+    {
+      "name": "youtube_public_shorts_all_observed.json",
+      "sha256": "0ba3ce13767f8a1dea151aac3e9e6e9a5f15547e01ef0c402112fcec1c1c5598",
+      "bytes": 14379,
+      "providerUrl": null,
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/distribution_cleanup/youtube_public_shorts_all_observed.json",
+      "durability": "Bundled seed data/durable evidence package to be saved with registry handoff"
+    },
+    {
+      "name": "youtube_public_videos_observed.json",
+      "sha256": "32718a54ea3d2fc80671bd566a631be2411c65499aee99eb9cbf7f727fc9da04",
+      "bytes": 416,
+      "providerUrl": null,
+      "localSourcePath": "/workspace/scratch/a55bf7fd3abd/distribution_cleanup/youtube_public_videos_observed.json",
+      "durability": "Bundled seed data/durable evidence package to be saved with registry handoff"
+    }
+  ],
+  "counts": {
+    "nativeYoutubePublic": 104,
+    "historicalInstagramRows": 129,
+    "historicalTiktokRows": 120,
+    "plannerSourceRows": 25,
+    "plannerTargetRows": 52,
+    "uniqueQueueMediaHashes": 7,
+    "assets": 360,
+    "publicationRecords": 419,
+    "publicationStatusCounts": {
+      "PUBLISHED": 109,
+      "OBSERVED_PUBLISHED": 264,
+      "PLANNED": 44,
+      "UNKNOWN": 1,
+      "PRIVATE": 1
+    },
+    "platformRecordCounts": {
+      "youtube": 129,
+      "instagram": 144,
+      "tiktok": 134,
+      "facebook": 12
+    },
+    "priorApprovedArchiveExceptions": 37,
+    "approvedVaCollectionMembers": 34,
+    "rotationCandidateCards": 30,
+    "existingOwnerPendingTargets": 44,
+    "futureQueue30DayRepeatFlags": 28,
+    "futureVsKnownPublished30DayRepeatFlags": 1,
+    "futureVsSameCreativePublishedTimeUnknownFlags": 1
+  },
+  "atomicPublicationProcedure": [
+    "Read the single canonical registry path from its approved branch; retain blob SHA and registry sequence. Do not use a stale downloaded copy as the write base.",
+    "Resolve platform/account only through explicit verified bindings, establish exact approved creative/rendition identity and approval, and reconcile complete relevant native history plus all known pending queues within15 minutes.",
+    "Run inspectPublication on the current registry. Preserve exact existing owner queue entries as review exceptions; they do not authorize cloning or changes.",
+    "Apply reserve with unique idempotent event ID and batch ID. Compare-and-swap the complete reduced registry against the expected blob SHA/sequence. On conflict, re-read and re-inspect; never overwrite a newer registry.",
+    "Independently re-read the canonical registry and verify the reservation event ID/hash and actor ownership. A local success message alone is not a durable reservation.",
+    "Immediately before the one provider submission, atomically record begin_submission and independently verify readback. Do not make the provider call if that commit/readback is uncertain.",
+    "Submit the exact target once. Record the actual native ID/URL and actual publication time or actual future planned time from the provider receipt. Never convert a planned time into an actual publication time.",
+    "A timeout or ambiguous provider response becomes UNKNOWN and blocks resend until native reconciliation. SUBMITTING/UNKNOWN never auto-expire; fifteen-minute TTL applies only to an unused reservation with no attempted submission.",
+    "Record outcome/reconciliation through idempotent CAS events and verify independent readback. Paid boosts use a separate held ads gate and aggregate50USD cap; they reference an existing verified post rather than creating another organic post.",
+    "Root may activate the30-day policy through an authorized activation event after test review; proposed seed cannot reserve. Native/external clients are outside technical interception and must be reconciled before another agent submission."
+  ],
+  "evidenceLimits": [
+    "Historical provider analytics rows are not a live native inventory.",
+    "Local/Drive source artifact hashes prove the artifact bytes, not automatically the identity of every downstream re-encode.",
+    "No media-byte identity is inferred from matching title/caption or topic.",
+    "Profile/ads read access does not authorize publication or spending."
+  ],
+  "diversionsAndCorrections": [
+    {
+      "operation": "PublicYouTube playlist inventory parsing",
+      "diversion": "Legacy playlistVideoRenderer-only parser reported zero rows on modern Shorts/lockup pages.",
+      "effect": "Initial result was incomplete; no mutation or empty-playlist claim used it.",
+      "correction": "Traversed shortsLockupViewModel and video lockupViewModel, then crosschecked native channel badges and exact prior approved member IDs.",
+      "verified": "All8lists matched prior member counts/order;117memberships and zero duplicatevideoIDs.",
+      "prevention": "Zero parsed rows is incomplete until renderer types, native header/badge count and continuation state agree."
+    },
+    {
+      "operation": "Metricool metric-schema discovery",
+      "diversion": "One available-metrics call included unsupported brandId, and an attempted Facebook info connector was unavailable.",
+      "effect": "Both rejected before provider change.",
+      "correction": "Read active tool schema and used brandInfo info fields BRIN03/BRIN05; separated accountdata query from metriccatalog.",
+      "verified": "BrandInfo returned Facebook/MetaAds names blank and real IG/YT/TikTok names.",
+      "prevention": "Read active schema and network connector catalog before building metric calls; never infer connection from metric availability or zero data."
+    },
+    {
+      "operation": "Inherited prior cleanup validation",
+      "diversion": "Prior record includes two missing VA additions, one transient Private placeholder and one incorrect unsaved selection.",
+      "effect": "Potential missing or wrong membership; prior operator corrected before final save.",
+      "correction": "Prior operator added56V_86v0d6E/S8-xjibrgPQ and verified34VAIDs; freshread restoredGoatplaceholder; unsavedselection corrected.",
+      "verified": "This pass independently confirms identical VA34/DadJoke18 memberships.",
+      "prevention": "Verify saved exact member IDs and counts; refresh placeholders before changing visibility; do not replay uncertain mutations."
+    },
+    {
+      "operation": "Channel organization completeness reporting",
+      "diversion": "Seven public collections and total memberships including unlisted archive could obscure uncovered public uploads.",
+      "effect": "An all-channel organization-complete claim would overstate viewer-facing coverage. No such blanket claim used for this version.",
+      "correction": "Compared all104currentpublicIDs against union of only7publicviewercollections; isolated38gaps into37priorapprovedarchiveexceptions and1newHeroesorphan.",
+      "verified": "Exact per-ID category/approval-evidence map in publicViewingCoverage; insert-only next plan contains sole neworphan.",
+      "prevention": "Always reconcile full public uploadID set against PUBLIC viewer collection union, excluding working/private/unlistedarchive as a default viewer destination; record intentional exceptions explicitly."
+    },
+    {
+      "diversion": "Earlier 11-row planner window was incomplete for month-long reuse review.",
+      "cause": "The first bounded inspection did not cover the full December window.",
+      "correction": "Fresh Nov30-Jan2 query returned25 rows; seed includes all25 and per-platform targets.",
+      "effect": "Weekly unchanged-source repetitions are preserved as explicit owner exceptions and flagged instead of missed or silently canceled.",
+      "proof": "metricool-queue-snapshot.json query/data and computed counts.",
+      "prevention": "Record exact query bounds and completeness; never treat a bounded queue as an exhaustive negative."
+    },
+    {
+      "diversion": "Initial queue-media hash helper capped buffered responses at32MiB.",
+      "cause": "Heroes85MB and BlueAngels40MB exceeded a conservative memory bound.",
+      "correction": "Streamed each full response through SHA256; actual byte counts verified.",
+      "effect": "All seven unique saved publisher source files have complete hashes, without mislabeling a partial digest.",
+      "proof": "queue-media-hashes.json includes full-response streaming verification and byte sizes.",
+      "prevention": "Hash network media incrementally and record full byte count; never hash a truncated response as a whole asset."
+    },
+    {
+      "diversion": "Initial seed generation treated uncoveredPublicIds as a list although the source manifest stores a count.",
+      "cause": "A summary field name was assumed to contain IDs before its actual JSON type was inspected.",
+      "correction": "The generator uses uncovered[].videoId and validates that exactly37 prior approved archive exception rows are preserved.",
+      "effect": "The first local build aborted safely before any seed upload, repository write or provider mutation; corrected output passed schema and referential checks.",
+      "proof": "V03 publicViewingCoverage has uncoveredPublicIds:37 and a separate uncovered row array; build_seed.py resolves that array; final archive exception count is37.",
+      "prevention": "Inspect actual source types and distinguish count fields from row arrays before transforming provider/manifest data; fail rather than fabricate or silently drop IDs."
+    },
+    {
+      "diversion": "A manually typed internal VA-caption handoff compressed a space in Chapter 2.",
+      "cause": "The approved text was manually retyped in a compressed agent message.",
+      "correction": "Agent05 was directed to the exact stored native description in va-assets.json, which preserves Chapter 2 and all original spacing/text.",
+      "effect": "No provider caption, approved artifact or public content changed; only the internal handoff needed correction.",
+      "proof": "va-assets.json contains the full native description for w_2vcebFxSU; the follow-up handoff explicitly corrected the spacing.",
+      "prevention": "Copy exact approved text directly from the stored source artifact when publishing or quoting it; use links/IDs for internal handoffs instead of retyping creative copy."
+    }
+  ]
+}

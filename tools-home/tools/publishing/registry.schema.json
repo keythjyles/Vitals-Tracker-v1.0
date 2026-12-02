@@ -1,0 +1,575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/keythjyles/Vitals-Tracker-v1.0/tools-home/tools/publishing/registry.schema.json",
+  "title": "GS publication registry, canonical creative versions and account-scoped publication receipts",
+  "type": "object",
+  "required": [
+    "schema",
+    "sequence",
+    "policy",
+    "storage",
+    "accounts",
+    "assets",
+    "publications",
+    "queueChecks",
+    "events"
+  ],
+  "properties": {
+    "schema": {
+      "const": "GS-Publication-Registry-1"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "preparedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "storage": {
+      "type": "object",
+      "required": [
+        "repository",
+        "branch",
+        "path"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "status",
+        "sameContentWindowDays",
+        "queueCheckMaxAgeMinutes",
+        "reservationTtlMinutes",
+        "ads"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "proposed",
+            "active"
+          ]
+        },
+        "sameContentWindowDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "queueCheckMaxAgeMinutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reservationTtlMinutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "activatedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activatedBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorizationRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ads": {
+          "type": "object",
+          "required": [
+            "status",
+            "totalCapUsd"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ON_HOLD",
+                "ACTIVE"
+              ]
+            },
+            "totalCapUsd": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 50
+            },
+            "presentationAcceptanceRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "launchApprovalRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "accounts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/account"
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "publications": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/publication"
+      }
+    },
+    "queueChecks": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/queueCheck"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Append-only event receipts; reducer verifies idempotency by event ID and hash."
+    },
+    "archiveExceptions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "viewerCollections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "account": {
+      "type": "object",
+      "required": [
+        "platform",
+        "accountId",
+        "aliases",
+        "targetVerified"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "targetVerified": {
+          "type": "boolean"
+        },
+        "publishers": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "evidence": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "identityConfidence",
+        "aliases"
+      ],
+      "properties": {
+        "contentKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creativeVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "mediaType": {
+          "enum": [
+            "video",
+            "image",
+            "audio",
+            "document"
+          ]
+        },
+        "identityConfidence": {
+          "enum": [
+            "verified",
+            "source_identity_only",
+            "unverified"
+          ]
+        },
+        "identityReviewRequired": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "uniqueItems": true
+            },
+            "sourceVideoIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "fingerprints": {
+          "type": "object",
+          "properties": {
+            "videoEssenceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "decodedFrameSequenceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "audioPcmSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": true
+        },
+        "possibleSameCreativeAs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "materialChange": {
+          "type": "object"
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "rights": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "publication": {
+      "type": "object",
+      "required": [
+        "platform",
+        "accountId",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "organic",
+            "boost_existing"
+          ]
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assetHash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "batchId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "OBSERVED_PUBLISHED",
+            "PLANNED",
+            "RESERVED",
+            "SUBMITTING",
+            "UNKNOWN",
+            "PUBLISHED",
+            "FAILED",
+            "CANCELLED",
+            "PRIVATE"
+          ]
+        },
+        "nativePostId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nativeUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plannedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publishedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reservedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "submittedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expiresAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reconciledAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publisher": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "receipt": {
+          "type": "object"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "sourceTime": {
+          "type": "object",
+          "description": "Preserve raw provider time if timezone/actual UTC publication time is unknown."
+        },
+        "existingOwnerQueueException": {
+          "type": "object",
+          "required": [
+            "approved",
+            "requiresReview",
+            "authorizationRef",
+            "scope"
+          ],
+          "properties": {
+            "approved": {
+              "const": true
+            },
+            "requiresReview": {
+              "const": true
+            },
+            "authorizationRef": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assetHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "captionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "publisherRecordId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accountId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "plannedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "queueCheck": {
+      "type": "object",
+      "required": [
+        "checkedAt",
+        "complete",
+        "source",
+        "recordIds"
+      ],
+      "properties": {
+        "checkedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
