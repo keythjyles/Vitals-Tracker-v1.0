@@ -1,4 +1,10 @@
-# GS Command Center · GS-TOOL-COMMAND · R8 candidate
+# GS Command Center · GS-TOOL-COMMAND · R8.1 candidate
+
+R8.1 corrects the expired-approval and in-flight-reconciliation release gates in
+the reviewed R8 executor. See the [R2.1 correction](../../services/previewlock-api/YOUTUBE_EXECUTOR_R2.md).
+Current role05 presentation is Advertising Campaigns, with analytics supporting
+campaign development. Original numeric roles, ownership and historical receipts
+are preserved; this candidate does not claim deployment or live acceptance.
 
 R8 adds the [controlled YouTube executor](../../services/previewlock-api/YOUTUBE_EXECUTOR_R2.md)
 and exact-plan owner authorization/apply/result-verification controls. It preserves

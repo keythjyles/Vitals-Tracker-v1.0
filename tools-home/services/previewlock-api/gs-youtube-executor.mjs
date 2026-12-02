@@ -10,6 +10,9 @@ const stable = value => JSON.stringify(value, (_, item) => item && typeof item =
 const operationPattern = /^[A-Za-z0-9_-]{16,64}$/;
 const complete = new Set(['COMPLETED', 'NOOP', 'REJECTED']);
 const pending = new Set(['MUTATING', 'VERIFYING', 'UNKNOWN']);
+export const YOUTUBE_PROVIDER_TIMEOUT_MS = 20000;
+const dispatchPreparationMs = 30000, reconciliationGraceMs = 10000;
+const liveDispatches = new Set();
 const projection = plan => ({schema: plan.schema, channelId: plan.channelId, type: plan.type,
  target: plan.target, before: plan.before, after: plan.after, unchanged: plan.unchanged});
 
@@ -88,6 +91,10 @@ export function createYouTubeExecutor({channelId, store, inventory, preview, mut
   if (planHash !== undefined && planHash !== operation.plan.planHash) fail(409, 'youtube_authorized_plan_mismatch');
   return operation;
  };
+ const liveKey = operation => channelId + ':' + operation.id + ':' + operation.plan.planHash;
+ const authorizationValid = operation => Number.isFinite(Date.parse(operation.expiresAt)) && Date.parse(operation.expiresAt) > clock();
+ const dispatchError = operation => !authorizationValid(operation) ? 'youtube_authorization_expired' :
+  Date.parse(operation.dispatchDeadlineAt) <= clock() ? 'youtube_dispatch_window_expired' : null;
  async function authorize(input, actor) {
   owner(actor); identify(input?.operationId);
   if (input.ownerConfirmed !== true || typeof input.authorizationRef !== 'string' || !input.authorizationRef.trim() ||
@@ -110,7 +117,19 @@ export function createYouTubeExecutor({channelId, store, inventory, preview, mut
  async function outcome(id, planHash, update, release = false) {
   for (let attempt = 0; attempt < 3; attempt++) {
    const latest = await read(), previous = find(latest, id, planHash);
-   if (complete.has(previous.status)) return result(previous, latest.rev, {idempotent: true});
+   if (complete.has(previous.status)) {
+    // A recovery read may have observed the final state before a delayed actual
+    // response was persisted. Never discard that response or clear a newer lock.
+    if (!update.providerReceipt || stable(update.providerReceipt) === stable(previous.providerReceipt)) return result(previous, latest.rev, {idempotent: true});
+    const record = structuredClone(latest.record), operation = record.operations[id];
+    if (operation.providerReceipt) {
+     operation.additionalProviderReceipts ||= []; operation.additionalProviderReceipts.push(update.providerReceipt);
+     operation.providerReceiptConflict = true;
+    } else operation.providerReceipt = update.providerReceipt;
+    operation.providerResponseObservedAt = now();
+    try { return result(operation, await persist(record, latest.rev), {idempotent: true}); }
+    catch (error) { if (error.message !== 'youtube_storage_conflict' || attempt === 2) throw error; continue; }
+   }
    if (!pending.has(previous.status) || latest.record.activeOperationId !== id) fail(409, 'youtube_operation_state_changed');
    const record = structuredClone(latest.record), operation = {...record.operations[id], ...update};
    record.operations[id] = operation;
@@ -127,25 +146,30 @@ export function createYouTubeExecutor({channelId, store, inventory, preview, mut
   // A previous attempt, including a process crash before its receipt, cannot be
   // repeated. Explicit reconciliation only reads the provider's current state.
   if (pending.has(operation.status)) return result(operation, initial.rev, {reconciliationRequired: true});
-  if (operation.status !== 'AUTHORIZED' || !Number.isFinite(Date.parse(operation.expiresAt)) ||
-      Date.parse(operation.expiresAt) <= clock()) fail(403, 'youtube_authorization_expired');
+  if (operation.status !== 'AUTHORIZED' || !authorizationValid(operation)) fail(403, 'youtube_authorization_expired');
   if (initial.record.activeOperationId) fail(409, 'youtube_execution_in_progress');
   const snapshot = await inventory();
+  if (!authorizationValid(operation)) fail(403, 'youtube_authorization_expired');
   if (!youTubePlanMatches(snapshot, operation.plan, preview)) fail(409, 'youtube_plan_state_changed');
   const record = structuredClone(initial.record), reserved = record.operations[operation.id];
   if (operation.plan.unchanged) {
    Object.assign(reserved, {status: 'NOOP', completedAt: now(), independentlyVerified: true});
    return result(reserved, await persist(record, initial.rev));
   }
-  Object.assign(reserved, {status: 'MUTATING', attemptAt: now()}); record.activeOperationId = operation.id;
+  const deadline = Math.min(Date.parse(operation.expiresAt), clock() + dispatchPreparationMs);
+  Object.assign(reserved, {status: 'MUTATING', attemptAt: now(), dispatchDeadlineAt: new Date(deadline).toISOString(),
+   reconcileAfter: new Date(deadline + YOUTUBE_PROVIDER_TIMEOUT_MS + reconciliationGraceMs).toISOString()}); record.activeOperationId = operation.id;
   await persist(record, initial.rev); // Durable, exclusive channel reservation first.
+  const expired = dispatchError(reserved);
+  if (expired) return outcome(operation.id, operation.plan.planHash, {status: 'REJECTED', completedAt: now(), error: expired, dispatched: false}, true);
   let receipt;
-  try { receipt = await mutate(operation.plan); }
+  liveDispatches.add(liveKey(operation));
+  try { receipt = await mutate(operation.plan, {dispatchDeadlineAt: reserved.dispatchDeadlineAt, authorizationExpiresAt: operation.expiresAt}); }
   catch (error) {
    const rejected = error instanceof YouTubeExecutionError && error.uncertain === false;
    return outcome(operation.id, operation.plan.planHash, {status: rejected ? 'REJECTED' : 'UNKNOWN',
     completedAt: now(), error: error instanceof YouTubeExecutionError ? error.message : 'youtube_mutation_unknown'}, rejected);
-  }
+  } finally { liveDispatches.delete(liveKey(operation)); }
   await outcome(operation.id, operation.plan.planHash, {status: 'VERIFYING', providerReceipt: receipt});
   let verified = false, error = null;
   try { verified = youTubeResultMatches(await inventory(), operation.plan, receipt); }
@@ -159,6 +183,15 @@ export function createYouTubeExecutor({channelId, store, inventory, preview, mut
   if (typeof input?.planHash !== 'string') fail(409, 'youtube_authorized_plan_mismatch');
   if (complete.has(operation.status)) return result(operation, state.rev, {idempotent: true});
   if (!pending.has(operation.status)) fail(409, 'youtube_operation_not_attempted');
+  if (operation.status === 'MUTATING') {
+   // A live dispatch cannot be terminalized by a concurrent read. On another
+   // process, the persisted deadline outlasts the bounded request window. Legacy
+   // R8 records without a deadline wait conservatively beyond their approval.
+   const barrier = operation.reconcileAfter ? Date.parse(operation.reconcileAfter) : Date.parse(operation.expiresAt) + 180000;
+   if (liveDispatches.has(liveKey(operation)) || !Number.isFinite(barrier) || clock() < barrier) {
+    return result(operation, state.rev, {inFlight: true, reconciliationRequired: true, reconcileAfter: Number.isFinite(barrier) ? new Date(barrier).toISOString() : null});
+   }
+  }
   const snapshot = await inventory(), verified = youTubeResultMatches(snapshot, operation.plan, operation.providerReceipt);
   return outcome(operation.id, operation.plan.planHash, {status: verified ? 'COMPLETED' : 'UNKNOWN',
    reconciledAt: now(), independentlyVerified: verified, reconciliation: verified ? 'intended_state_observed' :

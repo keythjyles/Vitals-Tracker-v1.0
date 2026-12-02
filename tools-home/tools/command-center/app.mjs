@@ -1,7 +1,7 @@
 const backend = 'https://gs-previewlock-api.onrender.com';
 if (location.hostname.endsWith('github.io')) location.replace(backend + '/command/');
 const $ = selector => document.querySelector(selector);
-const roles = ['Command', 'Pighead Production', 'Engineering', 'Distribution', 'Turkey Production', 'Analytics'];
+const roles = ['Command', 'Pighead Production', 'Engineering', 'Distribution', 'Turkey Production', 'Advertising Campaigns'];
 const node = (tag, value, className) => { const n = document.createElement(tag); n.textContent = value; if (className) n.className = className; return n; };
 let revision = null, ledger = null, pageToken = null, authorized = null, preparedImport = null;
 let youtubePlan = null, youtubeOperation = null, youtubeEpoch = 0;
@@ -244,7 +244,7 @@ function showYouTubeOperation(result) {
  try { localStorage.setItem('gs-youtube-operation', operation.id); } catch {}
  $('#youtube-notice').textContent = operation.status === 'AUTHORIZED' ? 'Exact YouTube change authorized for 15 minutes. Select Apply to make it.' :
   operation.status === 'COMPLETED' ? 'YouTube change saved and independently verified.' : operation.status === 'NOOP' ? 'The channel already matches the preview. No YouTube write was needed.' :
-  operation.status === 'REJECTED' ? 'YouTube rejected the change. The saved result records the reason.' : 'YouTube result needs verification. Do not submit a replacement operation.';
+  operation.status === 'REJECTED' ? 'The change was not applied. The saved result records the reason.' : 'YouTube result needs verification. Do not submit a replacement operation.';
 }
 $('#youtube-preview').addEventListener('input', invalidateYouTubePlan);
 $('#youtube-preview').addEventListener('submit', async event => {
