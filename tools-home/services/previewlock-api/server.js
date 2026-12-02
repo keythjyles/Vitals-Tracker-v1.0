@@ -36,7 +36,8 @@ const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials())
 const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
 const youtubeAccess=createYouTubeAccess({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,
  clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
- expectedChannelId:process.env.GS_YOUTUBE_CHANNEL_ID||'UCxAxAQfCu8gnDzeRb1gPNcQ',store:createYouTubeStore(token),origin:BASE});
+ expectedChannelId:process.env.GS_YOUTUBE_CHANNEL_ID||'UCxAxAQfCu8gnDzeRb1gPNcQ',store:createYouTubeStore(token),
+ operationStore:createYouTubeStore(token,fetch,'/Grill Sergeant/Command Center/youtube-operations.json',{maxBytes:1048576}),origin:BASE});
 const youtubeRoute=createYouTubeRoute({access:youtubeAccess,authenticate:commandAuth.authenticate});
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});

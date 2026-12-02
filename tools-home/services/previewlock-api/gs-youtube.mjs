@@ -1,9 +1,10 @@
 import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
+import {createYouTubeExecutor, YouTubeExecutionError} from './gs-youtube-executor.mjs';
 
 // One management grant supports inventory now and controlled playlist/visibility
 // actions later, without a second consent just to remove a read-only bottleneck.
 export const YOUTUBE_SCOPE = 'https://www.googleapis.com/auth/youtube.force-ssl';
-export const YOUTUBE_TOOL = Object.freeze({name: 'GS YouTube Access', id: 'GS-TOOL-YOUTUBE-ACCESS', version: 1});
+export const YOUTUBE_TOOL = Object.freeze({name: 'GS YouTube Access', id: 'GS-TOOL-YOUTUBE-ACCESS', version: 2});
 export const YOUTUBE_STATE_PREFIX = 'gs-youtube.';
 const API = 'https://www.googleapis.com/youtube/v3/';
 const TOKEN = 'https://oauth2.googleapis.com/token';
@@ -17,7 +18,7 @@ export class YouTubeError extends Error {
  constructor(status, code) { super(code); this.name = 'YouTubeError'; this.status = status; }
 }
 const fail = (status, code) => { throw new YouTubeError(status, code); };
-const safe = (error, code = 'youtube_unavailable') => error instanceof YouTubeError ? error : new YouTubeError(502, code);
+const safe = (error, code = 'youtube_unavailable') => error instanceof YouTubeError || error instanceof YouTubeExecutionError ? error : new YouTubeError(502, code);
 
 // Pure previews. These describe exact changes but never call a mutation API or
 // equate an OAuth grant with approval of the described operation.
@@ -62,13 +63,14 @@ export function previewYouTubeChange(snapshot, change) {
  } else fail(400, 'youtube_change_not_supported');
  const plan = {schema: 1, channelId: snapshot.channelId, snapshotAt: snapshot.retrievedAt,
   type: change.type, target, before, after, unchanged: JSON.stringify(before) === JSON.stringify(after),
-  state: 'preview', requiresApproval: true, executionImplemented: false};
+  state: 'preview', requiresApproval: true, executionImplemented: true};
  return {...plan, planHash: hash(JSON.stringify(plan))};
 }
 
 // Keep this file outside GitHub and outside the public command ledger. Only sealed
 // credentials and sealed PKCE verifiers are persisted; getToken stays server-side.
-export function createYouTubeStore(getToken, request = fetch, path = '/Grill Sergeant/YouTube connection.json') {
+export function createYouTubeStore(getToken, request = fetch, path = '/Grill Sergeant/YouTube connection.json', {maxBytes = 32768} = {}) {
+ if (!Number.isInteger(maxBytes) || maxBytes < 32768 || maxBytes > 1048576) fail(500, 'youtube_storage_limit_invalid');
  async function call(url, options = {}) {
   try {
    return await request(url, {...options, redirect: 'error', signal: AbortSignal.timeout(20000),
@@ -87,14 +89,14 @@ export function createYouTubeStore(getToken, request = fetch, path = '/Grill Ser
   try {
    const metadata = JSON.parse(response.headers.get('dropbox-api-result') || '{}');
    const body = await response.text();
-   if (Buffer.byteLength(body) > 32768 || !metadata.rev || metadata.path_lower !== path.toLowerCase() ||
+   if (Buffer.byteLength(body) > maxBytes || !metadata.rev || metadata.path_lower !== path.toLowerCase() ||
        metadata.size !== Buffer.byteLength(body) || (selector.startsWith('rev:') && metadata.rev !== selector.slice(4))) throw Error();
    return {record: JSON.parse(body), rev: metadata.rev};
   } catch { fail(502, 'youtube_storage_invalid'); }
  }
  async function save(record, rev) {
   const body = JSON.stringify(record);
-  if (Buffer.byteLength(body) > 32768) fail(413, 'youtube_storage_too_large');
+  if (Buffer.byteLength(body) > maxBytes) fail(413, 'youtube_storage_too_large');
   const response = await call('https://content.dropboxapi.com/2/files/upload', {
    method: 'POST', headers: {'content-type': 'application/octet-stream', 'Dropbox-API-Arg': JSON.stringify({
     path, mode: rev ? {'.tag': 'update', update: rev} : 'add', autorename: false, mute: true, strict_conflict: true,
@@ -111,7 +113,7 @@ export function createYouTubeStore(getToken, request = fetch, path = '/Grill Ser
  return {read, save};
 }
 
-export function createYouTubeAccess({key, clientId, clientSecret, expectedChannelId, store,
+export function createYouTubeAccess({key, clientId, clientSecret, expectedChannelId, store, operationStore,
  origin = 'https://gs-previewlock-api.onrender.com', request = fetch, clock = Date.now, maxPages = 1000} = {}) {
  let parsed;
  try { parsed = new URL(origin); } catch { fail(500, 'youtube_origin_invalid'); }
@@ -229,7 +231,8 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
  }
  async function status() {
   const base = {tool: YOUTUBE_TOOL, configured, channelId: expectedChannelId || null, requestedPermission: 'management',
-   implementedOperations: ['inventory.read', 'change.preview'], liveVerified: false};
+   implementedOperations: ['inventory.read', 'change.preview', ...(executor.configured ? ['change.authorize', 'change.execute', 'change.reconcile', 'operation.read'] : [])],
+   executionConfigured: executor.configured, liveVerified: false};
   if (!configured) return {...base, state: 'configuration_missing', credentialStored: false};
   const {record} = await load();
   if (!record.connection) return {...base, state: 'consent_required', credentialStored: false};
@@ -292,8 +295,56 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
    complete: missingVideoIds.length === 0 && unresolvedUploadItemIds.length === 0, paginationExhausted: true,
    channel, uploads, videos, playlists: withItems, sections: sections.items, missingVideoIds, unresolvedUploadItemIds};
  }
+ async function mutate(plan) {
+  let resource, method, parameters, body;
+  const headers = {};
+  if (plan.type === 'video.visibility') {
+   const writable = new Set(['privacyStatus', 'license', 'embeddable', 'publicStatsViewable', 'selfDeclaredMadeForKids', 'containsSyntheticMedia']);
+   const readOnly = new Set(['uploadStatus', 'failureReason', 'rejectionReason', 'madeForKids']);
+   if (Object.keys(plan.after).some(name => !writable.has(name) && !readOnly.has(name))) {
+    throw new YouTubeExecutionError(409, 'youtube_status_fields_unhandled');
+   }
+   resource = 'videos'; method = 'PUT'; parameters = {part: 'status'};
+   body = {id: plan.target.videoId, status: Object.fromEntries(Object.entries(plan.after).filter(([name]) => writable.has(name)))};
+   headers['if-match'] = plan.target.etag;
+  } else if (plan.type === 'playlist.add') {
+   resource = 'playlistItems'; method = 'POST'; parameters = {part: 'snippet'};
+   body = {snippet: {playlistId: plan.target.playlistId, position: plan.target.position,
+    resourceId: {kind: 'youtube#video', videoId: plan.target.videoId}}};
+  } else if (plan.type === 'playlist.remove') {
+   resource = 'playlistItems'; method = 'DELETE'; parameters = {id: plan.target.itemId}; headers['if-match'] = plan.target.etag;
+  } else throw new YouTubeExecutionError(400, 'youtube_change_not_supported');
+  let accessToken;
+  try { accessToken = await token(); }
+  catch (error) { throw new YouTubeExecutionError(safe(error).status, safe(error).message); }
+  const url = new URL(resource, API);
+  for (const [name, value] of Object.entries(parameters)) url.searchParams.set(name, value);
+  let response;
+  try {
+   response = await request(url, {method, redirect: 'error', signal: AbortSignal.timeout(20000),
+    headers: {...headers, authorization: 'Bearer ' + accessToken, ...(body ? {'content-type': 'application/json'} : {})},
+    ...(body ? {body: JSON.stringify(body)} : {})});
+  } catch { throw new YouTubeExecutionError(502, 'youtube_mutation_unknown', true); }
+  if (!response.ok) {
+   const uncertain = response.status >= 500 || response.status === 408;
+   throw new YouTubeExecutionError(response.status === 412 ? 409 : response.status === 429 ? 429 : 502,
+    response.status === 412 ? 'youtube_provider_state_changed' : response.status === 429 ? 'youtube_quota_unavailable' :
+     uncertain ? 'youtube_mutation_unknown' : 'youtube_mutation_rejected', uncertain);
+  }
+  if (method === 'DELETE') return {httpStatus: response.status, itemId: plan.target.itemId};
+  let data;
+  try { data = await response.json(); }
+  catch { throw new YouTubeExecutionError(502, 'youtube_mutation_unknown', true); }
+  if (typeof data.id !== 'string' || !data.id || resource === 'videos' && data.id !== plan.target.videoId ||
+      resource === 'playlistItems' && (data.snippet?.playlistId !== plan.target.playlistId || data.snippet?.resourceId?.videoId !== plan.target.videoId)) {
+   throw new YouTubeExecutionError(502, 'youtube_mutation_unknown', true);
+  }
+  return {httpStatus: response.status, id: data.id, ...(typeof data.etag === 'string' ? {etag: data.etag} : {})};
+ }
  const preview = async change => previewYouTubeChange(await inventory(), change);
- return {configured, origin: parsed.origin, callback, status, begin, finish, inventory, preview};
+ const executor = createYouTubeExecutor({channelId: expectedChannelId, store: operationStore, inventory, preview: previewYouTubeChange, mutate, clock});
+ return {configured, origin: parsed.origin, callback, status, begin, finish, inventory, preview,
+  authorize: executor.authorize, execute: executor.execute, reconcile: executor.reconcile, operation: executor.operation};
 }
 
 export function createYouTubeRoute({access, authenticate}) {
@@ -337,6 +388,22 @@ export function createYouTubeRoute({access, authenticate}) {
     return json(res, 200, {authorizationUrl: result.url, tool: YOUTUBE_TOOL}, {'set-cookie': stateCookie(result.state, 600)});
    }
    if (path === '/api/gs-youtube/connect') return json(res, 405, {error: 'method_not_allowed'}, {allow: 'POST'});
+   if (['/api/gs-youtube/authorize', '/api/gs-youtube/execute', '/api/gs-youtube/reconcile'].includes(path)) {
+    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'}, {allow: 'POST'});
+    if (actor.kind !== 'owner') return json(res, 403, {error: 'youtube_owner_authorization_required'});
+    if (actor.auth !== 'bearer' && (req.headers.origin !== access.origin || req.headers['x-gs-command'] !== '1')) return json(res, 403, {error: 'origin_denied'});
+    if (!String(req.headers['content-type'] || '').startsWith('application/json')) return json(res, 415, {error: 'json_required'});
+    let body = '', input;
+    for await (const chunk of req) { body += chunk.toString(); if (Buffer.byteLength(body) > 65536) return json(res, 413, {error: 'request_too_large'}); }
+    try { input = JSON.parse(body); } catch { return json(res, 400, {error: 'invalid_json'}); }
+    const result = await access[path.split('/').at(-1)](input, actor);
+    return json(res, result.reconciliationRequired || result.operation.status === 'UNKNOWN' ? 409 : 200, result);
+   }
+   if (path === '/api/gs-youtube/operation') {
+    if (req.method !== 'GET') return json(res, 405, {error: 'method_not_allowed'}, {allow: 'GET'});
+    if (actor.kind !== 'owner') return json(res, 403, {error: 'youtube_owner_authorization_required'});
+    return json(res, 200, await access.operation(url.searchParams.get('id'), actor));
+   }
    if (path === '/api/gs-youtube/preview' && req.method === 'POST') {
     if (!readAllowed(actor)) return json(res, 403, {error: 'youtube_scope_denied'});
     if (actor.auth !== 'bearer' && (req.headers.origin !== access.origin || req.headers['x-gs-command'] !== '1')) return json(res, 403, {error: 'origin_denied'});

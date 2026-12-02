@@ -4,6 +4,7 @@ const $ = selector => document.querySelector(selector);
 const roles = ['Command', 'Pighead Production', 'Engineering', 'Distribution', 'Turkey Production', 'Analytics'];
 const node = (tag, value, className) => { const n = document.createElement(tag); n.textContent = value; if (className) n.className = className; return n; };
 let revision = null, ledger = null, pageToken = null, authorized = null, preparedImport = null;
+let youtubePlan = null, youtubeOperation = null, youtubeEpoch = 0;
 const pendingEvents = new Map();
 const notice = $('#notice');
 async function api(path, data) {
@@ -21,6 +22,8 @@ function clear() {
  $('#compose').reset(); $('#message').reset(); $('#signin').hidden = false;
  preparedImport = null; $('#board-import').reset(); $('#import-preview').textContent = ''; $('#import-save').disabled = true;
  $('#youtube-plan').textContent = ''; $('#youtube-plan').hidden = true; $('#youtube-notice').textContent = ''; $('#youtube-preview').reset();
+ youtubeEpoch++; youtubePlan = null; youtubeOperation = null; $('#youtube-authorize').reset(); $('#youtube-authorize').hidden = true;
+ $('#youtube-apply').hidden = true; $('#youtube-reconcile').hidden = true; $('#youtube-result').hidden = true; $('#youtube-result').textContent = '';
 }
 const describe = session => 'GS ' + session.role + ' · ' + session.label + ' · ' + session.workerType;
 function render(data) {
@@ -170,7 +173,12 @@ const youtubeErrors = {youtube_consent_required: 'Connect the Grill Sergeant You
  youtube_storage_invalid: 'The saved YouTube connection could not be verified. Review its private storage before reconnecting.',
  youtube_storage_write_unverified: 'YouTube credential storage was not verified. Check the saved connection before reconnecting.',
  youtube_authorization_failed: 'YouTube authorization was not verified. Check the saved connection before retrying.',
- youtube_snapshot_incomplete: 'The inventory is incomplete. Resolve missing items before previewing changes.'};
+ youtube_snapshot_incomplete: 'The inventory is incomplete. Resolve missing items before previewing changes.',
+ youtube_plan_state_changed: 'The channel changed after this preview. Create a fresh preview before authorizing another change.',
+ youtube_authorization_expired: 'This exact-change authorization expired. Create and review a fresh preview.',
+ youtube_execution_in_progress: 'A previous channel change needs verification before another can run.',
+ youtube_outcome_needs_review: 'The result is uncertain. Verify the saved result; do not submit a replacement operation.',
+ youtube_operation_write_unverified: 'The saved operation could not be verified. Check its result before taking another action.'};
 const youtubeError = error => Object.hasOwn(youtubeErrors, error.message) ? youtubeErrors[error.message] : 'YouTube request was not verified: ' + error.message;
 async function checkYouTubeConnection() {
  try {
@@ -180,6 +188,19 @@ async function checkYouTubeConnection() {
   $('#youtube-notice').textContent = callbackIssue ? callbackIssue + (result.credentialStored ? ' The earlier saved connection is retained.' : '') :
    result.credentialStored ? 'Saved YouTube authorization found. Load inventory to verify current access.' :
    result.configured ? 'Connect the Grill Sergeant YouTube account to verify and save access.' : 'YouTube connection needs service configuration.';
+  if (!callbackIssue && result.credentialStored && !youtubeOperation) {
+   let id; try { id = localStorage.getItem('gs-youtube-operation'); } catch {}
+   if (/^[A-Za-z0-9_-]{16,64}$/.test(id || '')) {
+    try {
+     const saved = await api('/api/gs-youtube/operation?id=' + encodeURIComponent(id));
+     youtubePlan = saved.operation.plan; $('#youtube-plan').textContent = JSON.stringify(youtubePlan, null, 2); $('#youtube-plan').hidden = false;
+     showYouTubeOperation(saved);
+    } catch (error) {
+     if (error.status === 404) { try { localStorage.removeItem('gs-youtube-operation'); } catch {} }
+     else $('#youtube-notice').textContent = youtubeError(error) + ' The previous saved operation still needs review.';
+    }
+   }
+  }
  } catch (error) { $('#youtube-notice').textContent = youtubeError(error); }
 }
 $('#youtube-check').addEventListener('click', checkYouTubeConnection);
@@ -206,17 +227,77 @@ $('#youtube-load').addEventListener('click', async () => {
  } catch (error) { $('#youtube-inventory').replaceChildren(); $('#youtube-notice').textContent = youtubeError(error); }
  finally { $('#youtube-load').disabled = false; }
 });
-$('#youtube-preview').addEventListener('input', () => { $('#youtube-plan').hidden = true; $('#youtube-plan').textContent = ''; });
+const pendingYouTubeResult = () => ['MUTATING', 'VERIFYING', 'UNKNOWN'].includes(youtubeOperation?.status);
+function invalidateYouTubePlan() {
+ youtubeEpoch++; youtubePlan = null; if (!pendingYouTubeResult()) youtubeOperation = null;
+ $('#youtube-plan').hidden = true; $('#youtube-plan').textContent = ''; $('#youtube-authorize').hidden = true; $('#youtube-authorize').reset(); $('#youtube-apply').hidden = true;
+}
+const setYouTubeBusy = busy => {
+ for (const input of document.querySelectorAll('#youtube-preview input,#youtube-preview select,#youtube-preview button,#youtube-authorize input,#youtube-authorize button,#youtube-apply,#youtube-reconcile')) input.disabled = busy;
+};
+function showYouTubeOperation(result) {
+ const operation = result.operation; youtubeOperation = operation;
+ $('#youtube-result').textContent = JSON.stringify(result, null, 2); $('#youtube-result').hidden = false;
+ $('#youtube-authorize').hidden = true;
+ $('#youtube-apply').hidden = operation.status !== 'AUTHORIZED' || Date.parse(operation.expiresAt) <= Date.now();
+ $('#youtube-reconcile').hidden = !['MUTATING', 'VERIFYING', 'UNKNOWN'].includes(operation.status);
+ try { localStorage.setItem('gs-youtube-operation', operation.id); } catch {}
+ $('#youtube-notice').textContent = operation.status === 'AUTHORIZED' ? 'Exact YouTube change authorized for 15 minutes. Select Apply to make it.' :
+  operation.status === 'COMPLETED' ? 'YouTube change saved and independently verified.' : operation.status === 'NOOP' ? 'The channel already matches the preview. No YouTube write was needed.' :
+  operation.status === 'REJECTED' ? 'YouTube rejected the change. The saved result records the reason.' : 'YouTube result needs verification. Do not submit a replacement operation.';
+}
+$('#youtube-preview').addEventListener('input', invalidateYouTubePlan);
 $('#youtube-preview').addEventListener('submit', async event => {
- event.preventDefault(); $('#youtube-plan').hidden = true; $('#youtube-plan').textContent = '';
+ event.preventDefault();
+ if (pendingYouTubeResult()) { $('#youtube-notice').textContent = 'Verify the previous YouTube result before creating another change.'; return; }
+ invalidateYouTubePlan(); const epoch = youtubeEpoch;
  const input = Object.fromEntries(new FormData(event.target)), change = input.type === 'video.visibility' ? {type: input.type, videoId: input.videoId.trim(), privacyStatus: input.privacyStatus} :
   input.type === 'playlist.remove' ? {type: input.type, playlistId: input.playlistId.trim(), itemId: input.itemId.trim()} : {type: input.type, playlistId: input.playlistId.trim(), videoId: input.videoId.trim()};
  try {
   const plan = await api('/api/gs-youtube/preview', change);
-  if (plan.executionImplemented !== false || plan.state !== 'preview') throw Error('Unexpected preview response');
+  if (epoch !== youtubeEpoch) return;
+  if (plan.executionImplemented !== true || plan.state !== 'preview' || !/^[a-f0-9]{64}$/.test(plan.planHash || '')) throw Error('Unexpected preview response');
+  youtubePlan = plan; $('#youtube-authorize').hidden = false;
   $('#youtube-plan').textContent = JSON.stringify(plan, null, 2); $('#youtube-plan').hidden = false;
   $('#youtube-notice').textContent = 'Exact preview only. No YouTube change was made.';
  } catch (error) { $('#youtube-notice').textContent = youtubeError(error); }
+});
+$('#youtube-authorize').addEventListener('submit', async event => {
+ event.preventDefault(); if (!youtubePlan) return;
+ const plan = youtubePlan, epoch = youtubeEpoch, input = Object.fromEntries(new FormData(event.target)); setYouTubeBusy(true);
+ try {
+  const result = await api('/api/gs-youtube/authorize', {operationId: crypto.randomUUID(), plan, planHash: plan.planHash,
+   ownerConfirmed: input.confirmed === 'on', authorizationRef: input.authorizationRef});
+  if (epoch === youtubeEpoch) showYouTubeOperation(result);
+ } catch (error) { if (epoch === youtubeEpoch) $('#youtube-notice').textContent = youtubeError(error); }
+ finally { setYouTubeBusy(false); }
+});
+async function runYouTubeOperation(action) {
+ if (!youtubeOperation) return;
+ const operation = youtubeOperation, epoch = youtubeEpoch; setYouTubeBusy(true); $('#youtube-apply').hidden = true;
+ try {
+  const result = await api('/api/gs-youtube/' + action, {operationId: operation.id, planHash: operation.plan.planHash});
+  if (epoch === youtubeEpoch) showYouTubeOperation(result);
+ } catch (error) {
+  if (epoch !== youtubeEpoch) return;
+  if (error.result?.operation) showYouTubeOperation(error.result);
+  else {
+   $('#youtube-notice').textContent = youtubeError(error) + ' Verify the saved operation before taking another action.';
+   $('#youtube-reconcile').hidden = false;
+  }
+ } finally { setYouTubeBusy(false); }
+}
+$('#youtube-apply').addEventListener('click', () => runYouTubeOperation('execute'));
+$('#youtube-reconcile').addEventListener('click', async () => {
+ if (!youtubeOperation) return;
+ const epoch = youtubeEpoch; setYouTubeBusy(true);
+ try {
+  const saved = await api('/api/gs-youtube/operation?id=' + encodeURIComponent(youtubeOperation.id));
+  if (epoch !== youtubeEpoch) return;
+  showYouTubeOperation(saved);
+  if (['MUTATING', 'VERIFYING', 'UNKNOWN'].includes(saved.operation.status)) await runYouTubeOperation('reconcile');
+ } catch (error) { if (epoch === youtubeEpoch) $('#youtube-notice').textContent = youtubeError(error); }
+ finally { setYouTubeBusy(false); }
 });
 const mailPath = () => '/api/gs-mail?role=' + $('#mail-role').value;
 async function loadMail(more = false) {

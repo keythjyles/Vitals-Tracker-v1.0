@@ -253,7 +253,7 @@ test('change previews preserve unrelated video status and expose exact playlist 
  const data = snapshot(), original = clone(data);
  const visibility = previewYouTubeChange(data, {type: 'video.visibility', videoId: 'video1', privacyStatus: 'unlisted'});
  assert.deepEqual(visibility.after, {privacyStatus: 'unlisted', embeddable: false, license: 'creativeCommon'});
- assert.equal(visibility.requiresApproval, true); assert.equal(visibility.executionImplemented, false);
+ assert.equal(visibility.requiresApproval, true); assert.equal(visibility.executionImplemented, true);
  assert.equal(visibility.planHash.length, 64); assert.deepEqual(data, original);
  const add = previewYouTubeChange(data, {type: 'playlist.add', playlistId: 'list', videoId: 'video2', position: 0});
  assert.equal(add.after[0].videoId, 'video2'); assert.equal(add.after[1].itemId, 'member1');
