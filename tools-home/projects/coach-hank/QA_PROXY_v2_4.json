@@ -1,0 +1,171 @@
+{
+  "role": "internal_QA_proxy_only",
+  "master": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_KB_v2_4_Right_Opening_Pullouts.mp4",
+    "sha256": "f90eb4f4b2669631c24c085ac20e568c22e97d1e49cd7a10ca24aae57eb3744c",
+    "size_bytes": 120174323,
+    "format": {
+      "filename": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_KB_v2_4_Right_Opening_Pullouts.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "56.960000",
+      "size": "120174323",
+      "bit_rate": "16878416",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "title": "Coach Hank - Right Opening Pullouts v2.4",
+        "encoder": "Lavf61.7.103",
+        "comment": "Lessons two and four open to the right with Hank held clear of the edge. Other treatments, doubled KB pace and original narration retained. Artifact repair deferred."
+      }
+    },
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "25/1",
+        "avg_frame_rate": "25/1",
+        "duration": "56.960000",
+        "nb_frames": "1424",
+        "sample_rate": null,
+        "channels": null
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "56.960000",
+        "nb_frames": "2671",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "aac": {
+      "sha256": "f4e71d2d53aa02ba800ab856064f4968a4cda859299a725a4ccd9bf2136e6caf",
+      "bytes": 925997
+    },
+    "pcm": {
+      "sha256": "eea063e8f4a532702208b90397c2e4978698cad8ab932d9d4b6d1b042117f1da",
+      "bytes": 10936320
+    },
+    "aac_matches_prior": true,
+    "pcm_matches_prior": true
+  },
+  "proxy": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_v2_4_QA_proxy.mp4",
+    "sha256": "961c1c432d14de1306cc7a90fcf6406b2468cabcefd29cf1fabe8e6feeb1726f",
+    "size_bytes": 20567432,
+    "format": {
+      "filename": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_v2_4_QA_proxy.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "56.960000",
+      "size": "20567432",
+      "bit_rate": "2888684",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "title": "Coach Hank v2.4 QA proxy only",
+        "encoder": "Lavf61.7.103",
+        "comment": "Internal review proxy only. Full 56.96-second timeline preserved; scale only, no new crop or edit. Original AAC copied."
+      }
+    },
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 540,
+        "height": 960,
+        "r_frame_rate": "25/1",
+        "avg_frame_rate": "25/1",
+        "duration": "56.960000",
+        "nb_frames": "1424",
+        "sample_rate": null,
+        "channels": null
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "56.960000",
+        "nb_frames": "2671",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "aac": {
+      "sha256": "f4e71d2d53aa02ba800ab856064f4968a4cda859299a725a4ccd9bf2136e6caf",
+      "bytes": 925997
+    },
+    "pcm": {
+      "sha256": "eea063e8f4a532702208b90397c2e4978698cad8ab932d9d4b6d1b042117f1da",
+      "bytes": 10936320
+    },
+    "aac_identical_to_master": true,
+    "pcm_identical_to_master": true
+  },
+  "command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_KB_v2_4_Right_Opening_Pullouts.mp4",
+    "-map",
+    "0:v:0",
+    "-map",
+    "0:a:0",
+    "-vf",
+    "scale=540:960:flags=lanczos",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "medium",
+    "-crf",
+    "22",
+    "-threads",
+    "2",
+    "-pix_fmt",
+    "yuv420p",
+    "-fps_mode",
+    "passthrough",
+    "-c:a",
+    "copy",
+    "-movflags",
+    "+faststart",
+    "-metadata",
+    "title=Coach Hank v2.4 QA proxy only",
+    "-metadata",
+    "comment=Internal review proxy only. Full 56.96-second timeline preserved; scale only, no new crop or edit. Original AAC copied.",
+    "-y",
+    "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_v2_4_QA_proxy.mp4"
+  ],
+  "changes": {
+    "scale": "1080x1920 to 540x960 Lanczos",
+    "crop": "none added",
+    "timeline": "unchanged",
+    "frame_rate": "25/1 unchanged",
+    "audio": "AAC bitstream copied, decoded PCM verified identical"
+  },
+  "publication": "not authorized or attempted",
+  "delivery": "not a replacement master or owner deliverable"
+}
