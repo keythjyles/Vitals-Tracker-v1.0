@@ -1,0 +1,103 @@
+{
+  "schema": "Coach-Hank-Lesson-Treatment-1",
+  "projectId": "COACH-HANK-5LESSONS",
+  "taskId": "COACH-HANK-LESSON-5",
+  "version": "v0.1",
+  "status": "SPEC_ONLY_AWAITING_HANK_CHAT_EXPORT",
+  "owner": "/root/coach_lesson_5",
+  "coordinatingSessionId": "GS-A0-20261203T011412966Z-2C018052",
+  "activeMasterCreator": "Existing Coach Hank production chat; no competing render created by this support assignment",
+  "source": {
+    "filename": "22036.mp4",
+    "localPath": "/workspace/scratch/30d5843a76b8/coach-recovery/22036.mp4",
+    "sha256": "c60ac6401cb0d43a545853694efd42e1adcbcf8db58f592e491c0d70becc2cff",
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "videoFrames": 1424,
+    "durationSeconds": 56.96
+  },
+  "span": {
+    "inFrame": 981,
+    "outFrameExclusive": 1424,
+    "frameCount": 443,
+    "inSeconds": 39.24,
+    "outSecondsExclusive": 56.96,
+    "firstToLastFrameSeconds": 17.68,
+    "content": "Whole lesson five and existing ending"
+  },
+  "latestOwnerRequirements": {
+    "newDistinctCompositionEachLesson": true,
+    "notMerelyReversedSiblingFraming": true,
+    "activeKbIntroHandledByLessonOne": true,
+    "cameraMotionRateMultiplier": 2,
+    "changeNarrationSpeed": false,
+    "preserveCompleteExistingAudioAndTiming": true,
+    "artifactRepair": "DEFERRED_BY_OWNER",
+    "forcedHypercrop": false,
+    "continuousWholeLessonMove": true,
+    "intraLessonCuts": 0
+  },
+  "perspective": {
+    "description": "Broad natural portrait develops into a left-weighted direct-address closing portrait, keeping room on Coach’s right. The increasing right-side background room distinguishes the closing view from centered lesson1 and right-weighted lesson2/3.",
+    "meaning": "Composition changes within the existing frontal shot; this does not invent a new physical camera angle.",
+    "start": "Natural medium portrait with face, full cap, beard, upper torso and gestures available.",
+    "end": "Moderately closer left-weighted head-and-upper-chest portrait with full cap and beard; no old extreme face crop.",
+    "setReviewRequired": "Active editor and independent reviewer must compare all five starting/ending views together; this is a proposal, not proof that the entire set has distinct perspectives."
+  },
+  "motion": {
+    "kind": "DIAGONAL_INWARD_PUSH_WITH_RIGHT_SIDE_REVEAL",
+    "continuousAcrossEntireSpan": true,
+    "progressExpression": "p = local_frame / 442, local_frame = 0..442",
+    "easing": "LINEAR_CONTINUOUS",
+    "zoomStart": 1.015,
+    "zoomEnd": 1.38330976,
+    "zoomExpression": "1.015 + 0.36830976 * p",
+    "slackAnchorXStart": 0.46,
+    "slackAnchorXEnd": 0.59,
+    "slackAnchorXExpression": "0.46 + 0.13 * p",
+    "slackAnchorY": 0.015,
+    "cropMapping": "crop_w=1080/z; crop_h=1920/z; crop_x=(1080-crop_w)*anchor_x; crop_y=(1920-crop_h)*anchor_y; resize to1080x1920",
+    "speedCalibration": {
+      "baselineSource": "Independent reviewer measured normal-view v2.2 registration, excluding old39–43s repair jump.",
+      "baselineSha256": "82592ee19676f47693bde0dda3fc4b3d381ff5713ea6f09f95de856e16c9735d",
+      "oldMagnitudeZoomUnitsPerSecond": 0.010416,
+      "proposedMagnitudeZoomUnitsPerSecond": 0.020832,
+      "zoomDelta": 0.36830976,
+      "ratioToMeasuredMagnitude": 2.0,
+      "direction": "Inward direction intentionally replaces the previous outward motion as a distinct closing proposal.",
+      "limits": "2× is calibrated to estimated zoom magnification rate; lateral drift is a new compositional choice, not a measured2× reproduction of old pan. Actual playback/creator recipe must corroborate perceived speed."
+    }
+  },
+  "proof": {
+    "inspectedSourceFrames": [
+      981,
+      1092,
+      1202,
+      1313,
+      1423
+    ],
+    "proofType": "Sampled source crops and matching baseline stills, not a rendered video",
+    "fullHatEyesBeard": "Retained in the five sampled inward-move crops",
+    "cropBounds": "All proposed crop boxes analytically remain within1080x1920 source bounds for0<=p<=1",
+    "rejectedAlternative": "A close-to-wide proposal clipped the outer cap brim at the first sampled frame and was rejected before staging.",
+    "artifact": "Not repaired or claimed concealed; deferred by latest owner direction.",
+    "limits": [
+      "Normal-speed motion has not been rendered or reviewed.",
+      "Five-sample inspection does not prove every source gesture is free of generation defects.",
+      "Full five-lesson composition and seam contrast require the actual active Hank export.",
+      "No auditory approval is claimed; original audio is to remain unchanged."
+    ]
+  },
+  "output": {
+    "rendered": false,
+    "newMediaGenerated": false,
+    "outputSha256": null,
+    "finalReviewStatus": "PENDING_ACTIVE_HANK_CHAT_EXACT_EXPORT_HASH",
+    "independentReviewer": "/root/coach_source_breakdown"
+  },
+  "reporting": {
+    "destination": "Existing Command board via coordinating GS00 session",
+    "nextAction": "Lead Hank editor considers the proposal within the latest brief, saves exact new export/version/hash and progress, then independent reviewer checks playback and all five views before final owner presentation."
+  }
+}
