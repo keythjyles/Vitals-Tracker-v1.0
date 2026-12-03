@@ -19,8 +19,43 @@ async function persist(record,{immediate=true}={}){record.savedAt=new Date().toI
 function changed(next,{render=true}={}){const r=current();r.song=next;r.cloudPending=true;r.conflict=false;void persist(r);clearTimeout(syncTimer);syncTimer=setTimeout(()=>void syncAll(),900);if(render)renderSong();else updateSummary();}
 function edit(action,event,{render=true}={}){if(crossTabConflict)throw Error('Another LyricLock tab saved a newer copy. Open Songs and reopen this song, or save your current project as a separate song.');const next=applyChange(song(),action,{inputType:event?.inputType||event?.type||null,data:event?.data??null});changed(next,{render});return next;}
 async function addSong(doc){validateSong(doc);const record={id:doc.id,song:doc,revision:null,cloudPending:true,storage:null,audioUploaded:{},savedAt:new Date().toISOString(),writer:activeTab};records.set(doc.id,record);currentId=doc.id;crossTabConflict=false;void setting('selectedSong',doc.id);await persist(record);renderSong();renderLibrary();void syncAll();}
-async function openSong(id){if(records.has(id)){currentId=id;crossTabConflict=false;void setting('selectedSong',id);renderSong();return;}const response=await api('song?id='+encodeURIComponent(id));validateSong(response.song);const record={id,song:response.song,revision:response.revision??response.rev,cloudPending:false,storage:response.storage,audioUploaded:{},savedAt:new Date().toISOString()};records.set(id,record);currentId=id;crossTabConflict=false;void setting('selectedSong',id);await persist(record);renderSong();}
-async function refreshCloud(){try{const state=await api('status');cloudConnected=state.connected!==false;$('connectionLink').hidden=cloudConnected;$('connectionLink').href=apiBase()+(state.connect||'/command/');$('cloudDetails').textContent=state.driveAvailable?'Established GS connection active. Drive primary storage is available.':'Established GS connection active. Drive write access is not currently available; Dropbox recovery copies remain separate from a verified Drive backup.';const list=await api('songs');remoteSongs.clear();for(const row of list.songs||[])remoteSongs.set(row.id,row);renderLibrary();status();return true;}catch(e){cloudConnected=false;$('cloudDetails').textContent=e.status===401||e.status===403?'Your browser recovery copy is retained. The existing GS owner session is required for private cloud save.':'Cloud unavailable: '+e.message;$('connectionLink').hidden=false;status();return false;}}
+function hasLocalEdits(record){
+ if(!record?.revision)return true;
+ if(record.pendingSave)return true;
+ const base=record.cloudBaseline||(record.lastSave?{seq:record.lastSave.song.journal.length,updatedAt:record.lastSave.song.updatedAt}:null);
+ return base?record.song.journal.length!==base.seq||record.song.updatedAt!==base.updatedAt:!!record.cloudPending;
+}
+function makeCloudRecord(response,previous){const doc=response.song;validateSong(doc);const storage=response.storage;return {id:doc.id,song:doc,revision:response.revision??response.rev,storage,cloudPending:!storage?.drive?.verified||!storage?.dropbox?.verified||allRecordings(doc).length>0,audioUploaded:previous?.audioUploaded||{},cloudBaseline:{seq:doc.journal.length,updatedAt:doc.updatedAt},savedAt:new Date().toISOString(),writer:activeTab};}
+async function preserveParallel(record){const doc=cloneSong(record.song,{title:record.song.title+' (recovered parallel edits)'}),copy={id:doc.id,song:doc,revision:null,cloudPending:true,storage:null,audioUploaded:clone(record.audioUploaded||{}),savedAt:new Date().toISOString(),writer:activeTab};records.set(copy.id,copy);await persist(copy);notice('Your earlier edits were preserved as “'+doc.title+'”.');return copy;}
+async function reconcileCloud(id,response,{explicit=false}={}){
+ const prior=records.get(id),revision=response.revision??response.rev;
+ if(prior&&prior.revision===revision)return prior;
+ if(prior?.pendingSave&&JSON.stringify(prior.pendingSave.song)===JSON.stringify(response.song)){
+  prior.revision=revision;prior.storage=response.storage;prior.cloudBaseline={seq:response.song.journal.length,updatedAt:response.song.updatedAt};prior.lastSave=clone(prior.pendingSave);delete prior.pendingSave;await persist(prior);return prior;
+ }
+ if(prior&&hasLocalEdits(prior)){
+  if(!explicit){prior.conflict=true;await persist(prior);notice('This song also changed in the cloud. Your local edits are retained; reopen it through Songs to keep both copies.',true);return prior;}
+  await preserveParallel(prior);
+ }
+ const record=makeCloudRecord(response,prior);records.set(id,record);await persist(record);if(currentId===id)renderSong();return record;
+}
+async function openSong(id){
+ let prior=records.get(id);
+ if(crossTabConflict&&currentId===id){const latest=(await allSongs()).find(r=>r.id===id);if(prior)await preserveParallel(prior);if(latest){records.set(id,latest);prior=latest;}crossTabConflict=false;}
+ if(cloudConnected){try{const response=await api('song?id='+encodeURIComponent(id));await reconcileCloud(id,response,{explicit:true});}catch(error){if(!prior)throw error;notice('Cloud is unavailable. Opened the retained browser copy.',true);}}
+ if(!records.has(id))throw Error('This song is unavailable. Refresh its cloud list.');
+ currentId=id;crossTabConflict=false;void setting('selectedSong',id);renderSong();
+}
+async function refreshCloud(){
+ try{
+  const state=await api('status');cloudConnected=state.connected!==false;
+  $('connectionLink').hidden=cloudConnected;$('connectionLink').href=apiBase()+(state.connect||'/command/');
+  $('cloudDetails').textContent=state.driveAvailable?'Established GS connection active. Drive primary storage is available.':'Established GS connection active. Drive write access is not currently available; Dropbox recovery copies remain separate from a verified Drive backup.';
+  const list=await api('songs');remoteSongs.clear();
+  for(const row of list.songs||[]){remoteSongs.set(row.id,row);const local=records.get(row.id);if(local&&local.revision!==row.revision){const response=await api('song?id='+encodeURIComponent(row.id));await reconcileCloud(row.id,response);}}
+  renderLibrary();status();return true;
+ }catch(e){cloudConnected=false;$('cloudDetails').textContent=e.status===401||e.status===403?'Your browser recovery copy is retained. The existing GS owner session is required for private cloud save.':'Cloud unavailable: '+e.message;$('connectionLink').hidden=false;status();return false;}
+}
 function allRecordings(doc){return doc.versions.flatMap(v=>[...v.recordings,...v.blocks.flatMap(b=>b.recordings),...v.archivedBlocks.flatMap(b=>b.recordings)]);}
 async function syncRecord(record){
  if(record.conflict)return;
@@ -29,7 +64,7 @@ async function syncRecord(record){
  if(!record.pendingSave){const retry=record.lastSave&&record.lastSave.song.journal.length===record.song.journal.length;record.pendingSave=retry?clone(record.lastSave):{song:clone(record.song),expectedRevision:record.revision??null,requestId:makeId('save')};await persist(record);}
  const transaction=record.pendingSave,snapshot=transaction.song,seq=snapshot.journal.length;
  const response=await api('song?id='+encodeURIComponent(record.id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(transaction)});
- record.revision=response.revision??response.rev;record.storage=response.storage;record.lastSave=clone(transaction);delete record.pendingSave;
+ record.revision=response.revision??response.rev;record.storage=response.storage;record.cloudBaseline={seq:snapshot.journal.length,updatedAt:snapshot.updatedAt};record.lastSave=clone(transaction);delete record.pendingSave;
  let audioPending=false;
  for(const meta of allRecordings(snapshot)){
   const id=meta.assetId||meta.sourceRecordingId||meta.id,sourceSongId=meta.songId||record.id;
