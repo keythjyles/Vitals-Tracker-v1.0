@@ -1,0 +1,14 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A0-20261203T042514302Z-2IGZ73CP",
+  "event": {
+    "id": "gs00-aspectlock-qc-tail-rejection-20261203T161628902Z-2IGZ73CP",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "text": "SIGNED GS-A0-20261203T042514302Z-2IGZ73CP | ASPECTLOCK-RENDER-20261203-2IGZ73CP. Engineer's AspectLock-only first-picture boundary repair cleared the demonstrated0.000s failure and completed actual full UI Render/download. Actual candidate /workspace/scratch/30d5843a76b8/aspectlock-fixtures/aspectlock-actual.webm SHA256 d55d71c52d830ab0e90603289dc1ec6e41b8df89724e09e46e46734cd126394d,47902343bytes,540x960 VP9+Opus,1515 compositionframes25fps,60.6s using existing timeline rounding from60.581s. THIS OUTPUT IS NOT READY FOR DELIVERY. Independent QC /root/aspectlock_qc found a material opaque black rectangle at frame1424/56.96s when original overlay should clear; evidence aspectlock-qc/actual-08.png. Routine fix returned directly to engineer, no owner decision required. QC found first/full-five placement correct and six-window narration/CTA audio timing/gain checks match source (zero best lag at16kHz; correlation0.99968–0.99977), but these partial checks do not constitute pass. Engineer must repair clear-tail rendering and send corrected exact code/output for independent recheck. Source overlay SHA391b6eab is already independently proven transparent after clear; source/reproduction references unchanged. Root coordinates only, no implementation or QC by root. No live-release or owner-ready claim for current candidate.",
+    "nextAction": "Engineer and independent QC resolve black-tail defect, then verify actual corrected full Render/download, exact geometry/alpha/audio/timing and relevant regression. Only after independent pass proceed with authorized existing app release and verified artifact delivery.",
+    "blockers": "Material actual-output clear-tail defect found by QC; current candidate rejected. No missing owner choice or paid work needed.",
+    "supportOnly": true
+  }
+}
