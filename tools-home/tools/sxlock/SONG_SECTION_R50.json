@@ -31,7 +31,8 @@
     "independent_browser_export_recovery_mobile": "PASS15 focused native source/audition/recovery/export/phone checks on exact final source hashes",
     "protected_regressions": "PASS real media/recording/library/playhead/mixed-media and independent FFmpeg picture/audio timing/gain measurements",
     "ci": "Source7b7bc3a98d4d06a754957cfa025d076016d9d596 passed Sx run47171483609; final source/test integration CI follows separately",
-    "live_deployment": "NOT_YET_DEPLOYED"
+    "live_deployment": "NOT_YET_DEPLOYED",
+    "final_ci_test_correction": "Exact-head CI exposed a preview measurement before the resumed node first render quantum; corrected test and independently reran15/15, no application change."
   },
   "limits": [
     "Source EOF selection is distinct from video output duration; an ordinary underlay is cut off at the existing composition end.",
@@ -45,6 +46,7 @@
     "Wait real decoded fixture clock6.08s/152frames, not an assumed6s duration.",
     "Clear same-path project file selection before reimport.",
     "Check actual AudioContext elapsed time after first render quantum when measuring preview fades.",
-    "Measure exported channel0 rather than equal-power stereo-to-mono fold-down for original mono amplitude."
+    "Measure exported channel0 rather than equal-power stereo-to-mono fold-down for original mono amplitude.",
+    "On resume, wait for the new source node to render at least0.03s of fresh audio time before sampling its AudioParam; accumulated source position alone is insufficient."
   ]
 }

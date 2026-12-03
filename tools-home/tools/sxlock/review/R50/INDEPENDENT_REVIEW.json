@@ -4,7 +4,7 @@
   "toolId": "GS-TOOL-SXLOCK",
   "release": "R50",
   "reviewer": "/root/sx_trim_qc",
-  "createdAt": "2026-12-03T18:26:42.698106+00:00",
+  "createdAt": "2026-12-03T18:31:19.871463+00:00",
   "readiness": "PASS_READY_FOR_TECHNICAL_RELEASE",
   "scope": "Owner-requested song section trimming and audition in native SxLock; no production music/video mix selected or altered.",
   "exact_application_sha256": {
@@ -60,7 +60,7 @@
       },
       {
         "name": "Selection audition uses trimmed source at 1x; pause/resume retains cursor",
-        "cursor": 4.261
+        "cursor": 4.259
       },
       {
         "name": "Full-source seek previews final 0.05s/EOF and works with invalid draft trim without editing timeline"
@@ -73,23 +73,26 @@
       },
       {
         "name": "Loop pause after a full source cycle resumes to original selection EOF",
-        "remaining": 0.34799999999999986
+        "remaining": 0.3506666666666667
       },
       {
         "name": "Selection fades follow actual audio time and resume at current position; switching mode keeps one live source",
         "firstFade": {
-          "gain": 0.025986485183238983,
-          "elapsed": 0.040000000000000036,
+          "gain": 0.032919760793447495,
+          "elapsed": 0.050666666666666416,
+          "freshElapsed": 0.050666666666666416,
           "level": 0.65
         },
         "laterFade": {
-          "gain": 0.143853098154068,
-          "elapsed": 0.22133333333333294,
+          "gain": 0.14211976528167725,
+          "elapsed": 0.21866666666666656,
+          "freshElapsed": 0.21866666666666656,
           "level": 0.65
         },
         "resumedFade": {
-          "gain": 0.1698530912399292,
-          "elapsed": 0.261333333333333,
+          "gain": 0.19423115253448486,
+          "elapsed": 0.301333333333333,
+          "freshElapsed": 0.050666666666666416,
           "level": 0.65
         }
       },
@@ -175,25 +178,25 @@
   "test_method_corrections": [
     "Await actual selected editor and project/video readiness; clear same file input before selecting identical project again.",
     "Use generated fixture real encoded duration6.08s/152frames, established by FFprobe.",
-    "Capture fade gain and elapsed time atomically on original AudioContext while live; avoid initial render-quantum default or disconnected node values.",
-    "Decode channel0 explicitly for gain measurement; default FFmpeg stereo fold-down raises identical channels bysqrt2. No application normalization was introduced."
+    "Decode channel0 explicitly for gain measurement; default FFmpeg stereo fold-down raises identical channels bysqrt2. No application normalization was introduced.",
+    "Capture fade gain and elapsed time atomically on original AudioContext while live. Require fresh elapsed of each newly started/resumed node >=0.03s separately from retained source offset; compare the envelope at source offset + fresh elapsed."
   ],
   "artifacts": {
     "portable_test_path": "tools-home/tools/sxlock/tests/song-section-regression.cjs",
-    "portable_test_sha256": "785016903940c77f4357f2850250104fa822e44336f5f9d6ff1c3783cb661f39",
-    "focused_log_sha256": "ed9b69bcc2172e1df3f7ed1419c5443076cecba6f3467895d79c2136eae95808",
+    "portable_test_sha256": "a37c235b6e77ed2aec1d5f1bd22770ffca2f872dc5e1b1f3055e02307aa6a8df",
+    "focused_log_sha256": "d1e562b1b0850a34fd46e8b0e37bd064221c390b3b15309f9fcc4aa54c6a5a4b",
     "screenshots": {
       "320": {
         "path": "/tmp/sx-qc-r50/regression/song-section-settings-320.png",
-        "sha256": "52cff7729d2826cb7f80c98b079ab28e68d9f4928808679dcb57a451ca86f39b"
+        "sha256": "472890566416ef7c3457dd395d50017c792542095ae97c2cbd7883181e22b0a6"
       },
       "390": {
         "path": "/tmp/sx-qc-r50/regression/song-section-settings-390.png",
-        "sha256": "e86597c95294193a7db36fb4b1514cd54eea06746745d008aae6a3ac05fff862"
+        "sha256": "74364068c368f1bad40069af2b118f86e7020680ee53cafadee9b2bdeb3d9155"
       },
       "430": {
         "path": "/tmp/sx-qc-r50/regression/song-section-settings-430.png",
-        "sha256": "953503f7764573952e26e5f9909fd90f7c7caf345e1f862b5a1153640cbc944f"
+        "sha256": "365371165ee77ba6db956e3cc837e719958883154eeaf0a0d595b019b24d54b1"
       }
     },
     "outputs": {
@@ -205,7 +208,7 @@
       "song-section-mixed.mp4": {
         "path": "/tmp/sx-qc-r50/regression/song-section-mixed.mp4",
         "bytes": 700303,
-        "sha256": "57f87abdde1380360dd00ee23fb32f88504e92044b783fd271c672e7562d721b"
+        "sha256": "a7729e327614fe25918d50ebdd0f67055342bb0276e3ab35d94ca9906bfb3666"
       }
     },
     "source_byte_preservation": "Portable source binary was byte-compared with the original generated WAV and matched exactly."
@@ -216,5 +219,22 @@
     "Synthetic test tone and portrait fixture only; no Bent Nails performance, five-lessons project, actual owner media or cloud asset changed.",
     "Ordinary inserted audio still follows existing video-end export cutoff unless explicitly appended; source selection may extend later and UI warns when video ends sooner.",
     "Unrelated GitHub directory discovery is stubbed empty in focused test; full dedicated library coverage is separate."
-  ]
+  ],
+  "ci_sampling_followup": {
+    "sourceCommit": "a0dc3d680d4f7b7a1850bf6250910a889ecb8be4",
+    "failedPushRun": 47173970057,
+    "failedJob": 144494643758,
+    "classification": "Test-only sampling error; application source unchanged.",
+    "observed": "On resumed preview, accumulated source elapsed0.250667s satisfied old predicate before the new AudioBufferSource rendered its first quantum; intrinsic AudioParam gain0.65 was sampled as if automation had started.",
+    "correction": "Require fresh node elapsed AudioContext.currentTime minus this source start timestamp >=0.03s independently, then compare gain against envelope at retained source offset plus fresh elapsed. Preserve exact gain expectation and live-node requirement.",
+    "independent_verification": "Focused full15-check regression exited0 after correction; initial and resumed fade points explicitly record freshElapsed>=0.03s. Actual WAV/MP4 levels, frequencies, boundaries, recovery and original-byte checks again passed.",
+    "resumed_fade_measurement": {
+      "gain": 0.19423115253448486,
+      "elapsed": 0.301333333333333,
+      "freshElapsed": 0.050666666666666416,
+      "level": 0.65
+    },
+    "ci_after_correction": "Pending root GitHub synchronization/CI; not claimed by this local review.",
+    "supersedes_review_sha256": "9e7d9569ced1ab77068408f8a505102a947e01a2fabfc47bd25090f8180b26f3"
+  }
 }
