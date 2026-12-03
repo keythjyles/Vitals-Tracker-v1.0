@@ -1,13 +1,13 @@
 {
   "schema": "GS-MediaInsert-IndependentQC-1",
   "reviewer": "/root/independent_qc",
-  "at": "2026-12-03T16:38:36.558212+00:00",
+  "at": "2026-12-03T16:43:14.664409+00:00",
   "baselineCommit": "a975a2c6d618e707c4c02fa628071a35de11e312",
-  "candidateCommit": "ab44a1c2d07c4e182b97b72ca2a577885e713696",
+  "candidateCommit": "9ae12253be9d839d116daf46d64c6992460489aa",
   "readiness": "PASS_FOR_TESTED_CANDIDATE",
   "scope": "Source/browser/decoded-output acceptance, not deployment or physical-phone acceptance",
   "sourceSha256": {
-    "tools-home/index.html": "5a3adb3361c30b66879b7165e1e341081d60d3607c728d0fb1ff7dc9f9d97138",
+    "tools-home/index.html": "03583561d4ffc929098ca82e48fab5017145f9045e8254cd103f8ce5f16fe4da",
     "tools-home/shared/compact-player.mjs": "d98bfd217d07f73ec35f84901e41785ae92700edcce344aedf7ae7c3d0ebda65",
     "tools-home/shared/media-insert.mjs": "d289149179f777705a15028814b26909adc2442fc185e5fcd46beab6bed6eef5",
     "tools-home/tools/camlock/app.mjs": "0fc25375f2a9c558f548bfd4ddc35f5df63b85c8a49724dcec650979dbbcf814",
@@ -428,6 +428,26 @@
       },
       "errors": [],
       "driveBackup": "pending fixture state, not provider verification"
+    },
+    "directory-qc-result.json": {
+      "at": "2026-12-03T16:42:47.193Z",
+      "errors": [],
+      "widths": [
+        {
+          "width": 320,
+          "searchResults": 1,
+          "caplockInsideViewport": true,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "searchResults": 1,
+          "caplockInsideViewport": true,
+          "horizontalOverflow": false
+        }
+      ],
+      "sourceSha256": "03583561d4ffc929098ca82e48fab5017145f9045e8254cd103f8ce5f16fe4da",
+      "status": "passed"
     }
   },
   "additionalIndependentRuns": [
@@ -480,6 +500,13 @@
       "issue": "Universal initialization opened the import dialog without original setup, so Saved cloud captions stayed hidden.",
       "resolution": "Restore railImport.onclick=openCaptionImport for non-toolbox cloud/Studio routes.",
       "recheck": "Independent complete native caption-to-Sx real-handler fixture PASS: Saved cloud captions, Gemini handoff, interrupted two-cut save/resume, exact placement, composite and editable sound; zero errors."
+    },
+    {
+      "id": "QC-CAP-DIRECTORY-SEARCH",
+      "severity": "discoverability regression",
+      "issue": "CapLock copy omitted caption, so all-word caption caplock search returned zero results.",
+      "resolution": "Directory description names images, video, captions and sound on one editable timeline.",
+      "recheck": "Independent native search finds exactly one CapLock card at 320 and 390 px; card and page stay within viewport, four categories and unique links retained; no app errors."
     }
   ],
   "limitations": [
@@ -489,12 +516,17 @@
     "Native Factory completed-render handoff was not exercised; source handoffs and the clip/manifest current-render guard were reviewed. AspectLock maintenance remains separate and its code was not edited by this work.",
     "Final release still needs root-owned exact commit CI, merge/deployment and live identity verification; the source hashes here bind the reviewed application candidate."
   ],
-  "candidateCommitCoverage": "Integration base ab44a1c2 plus final restored cloud/Studio caption-import handler; exact final sourceSha256 map is authoritative for this review.",
+  "candidateCommitCoverage": "Final functional candidate 9ae12253; exact final sourceSha256 map binds this review. Remaining report/receipt commits may be metadata only.",
   "postCandidateCorrections": [
     {
       "path": "tools-home/tools/caplock/caplock.mjs",
       "sha256": "791338644dec8ab684f1999d90fcdcee39ba4fb2b2eebb37ac626c0496e7e0bb",
       "change": "Restore existing openCaptionImport handler for saved-cloud/Studio Import captions; preserve universal mixed-media Insert separately."
+    },
+    {
+      "path": "tools-home/index.html",
+      "sha256": "03583561d4ffc929098ca82e48fab5017145f9045e8254cd103f8ce5f16fe4da",
+      "change": "Restore captions keyword in CapLock directory description so caption caplock search returns the existing tool."
     }
   ]
 }

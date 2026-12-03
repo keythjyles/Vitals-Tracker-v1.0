@@ -1,3 +1,9 @@
+## R43 final shared Insert adapter — December 3, 2026
+
+The all-tools alignment's first release is deployed at `f42243855137eb802033b644198ffa2432a506ba` after all six PR checks and independent review passed. Pages `47154725131` succeeded; fresh live browser verified CapLock R39/SxLock R49/Tools R6 and all 38 reviewed live files matched source hashes. Its detailed receipt is [MEDIA_INSERT_RELEASE_20261203.json](../audits/MEDIA_INSERT_RELEASE_20261203.json).
+
+The existing AspectLock team separately completed R42 (`5a8ae19b`) with real-render independent QC before that merge. The final R43 alignment now adds an explicit shared Insert media route for original bed/overlay plus a complete R33 checkpoint; native video-overlay controls remain under Overlay. Separate engineer/reviewer passed actual post-render byte/time/recipe handoffs, positive-PTS, alpha-tail and exclusive-OUT rendering, and fixed the metadata-only source availability gate. Export/composition/media-source/toolbox/CSS and pinned vendors stay byte-identical to R42. Follow-up CI and live R43 acceptance are still pending at this checkpoint. [R43 source receipt](aspectlock/MEDIA_INSERT_R43.json) · [independent QC](../audits/qc/ASPECTLOCK_R43_QC_20261203.json).
+
 ## December 3, 2026 — universal media insertion and SxLock mixing audit
 
 Candidate implementation and independent review are complete. [Integrated release evidence](../audits/MEDIA_INSERT_RELEASE_20261203.json) indexes exact per-tool receipts and [the source-hash-bound independent QC](../audits/qc/MEDIA_INSERT_QC_20261203.md). Initial hosted checks retained old direct-Insert test assumptions and exposed one cloud-caption initializer regression; the existing handler was restored and the complete caption-to-Sx production route independently passed. Final hosted checks and actual Pages/live acceptance remain separate required results. AspectLock's existing repair ownership and original media remain preserved.

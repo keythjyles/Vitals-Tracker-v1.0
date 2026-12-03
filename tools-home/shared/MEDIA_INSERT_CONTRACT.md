@@ -30,7 +30,7 @@ When native camera moves, cuts or other edits exist, the handoff identifies whet
 
 Same-browser handoff staging is temporary recovery storage. Existing project storage and authenticated media routes remain in use. No credentials, temporary provider URLs or media bytes go into navigation query strings. A saved project recipe is distinct from preserved original binaries and verified cloud receipts.
 
-AspectLock has a separate active render-repair owner and independent QC. Its integration is coordinated with that owner after the repair; an audit or a contract alone does not establish AspectLock implementation.
+AspectLock's separate engineer and reviewer completed the R42 render repair before its R43 shared-media adapter. Preserve that exact renderer and its R33 recipe. The shared adapter offers original-source choices with the complete native checkpoint; it does not offer a potentially stale render or imply native composition has been baked. Exact adapter implementation and live acceptance are separately recorded.
 
 ## Release evidence
 

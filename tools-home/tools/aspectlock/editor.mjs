@@ -1,3 +1,4 @@
+import {mountMediaInsert} from '../../shared/media-insert.mjs?v=1';
 import {fadeGainAt, mountClipAudio, mountFadeDurations, savedFades, validClipGain} from '../../shared/clip-audio.mjs?v=3';
 import {addColorWheel} from '../../shared/color-wheel.mjs?v=1';
 import {fitInsertionRate, mountInsertionSettings} from '../../shared/insertion-settings.mjs?v=1';
@@ -14,6 +15,7 @@ const backgroundButtons = {keep:'keyKeep',replace:'keyReplace',transparent:'keyT
 let lastKeySource = 'green', replaceBackground = false;
 const API='https://gs-previewlock-api.onrender.com',key=localStorage.getItem('gs_previewlock_key')||'',Q=id=>document.getElementById(id),C=Q('output'),ctx=C.getContext('2d'),stage=Q('stage'),bv=Q('bv'),ov=Q('ov'),work=Q('workPicture'),wc=work.getContext('2d'),compositor=new Composition();
 let pickerTarget = 'base', manualVideoSelection = false, assetPreview;
+let mediaInsertProjectId = null;
 function closeAssetPreview() {
  if (!assetPreview) return;
  const {button, video} = assetPreview;
@@ -1189,6 +1191,7 @@ if (inStudio) Promise.all([import('../studio/adapter.mjs?v=1'), import('../studi
   busy: () => rendering,
   pause: () => Q('pause').click(),
   async open({project,session}) {
+   mediaInsertProjectId = project.id;
    newEdit(true);
    detach('base');
    items = project.assets.filter(asset => /\.(mp4|webm|mov)$/i.test(asset.name)).map(asset => ({...asset,path_display:asset.path}));
@@ -1216,4 +1219,59 @@ if (inStudio) Promise.all([import('../studio/adapter.mjs?v=1'), import('../studi
   },
   checkpoint: ({project}) => moduleSession('scene',project.id,{spec:spec(),time:bedFrame()/FPS,view:{zoom:viewZoom,x:viewX,y:viewY},outputName:Q('outputName').value}),
  });
+});
+
+// The shared media route keeps AspectLock's single-overlay editor and R33
+// recipe intact. Its completed render is deliberately not offered: R42 retains
+// old render results after ordinary edits and does not prove they are current.
+mountMediaInsert({
+ host:Q('mediaInsertActions'),
+ pause:()=>{
+  if(rendering)throw Error('Wait for the current render to finish.');
+  toolbox.stopPreview();
+  Q('pause').click();
+ },
+ status:report,
+ getChoices:()=>{
+  const compositionFrame=stepFrame();
+  const sourceSeconds=Math.max(0,ov.currentTime||0);
+  const nativeRecipe=JSON.parse(JSON.stringify(spec()));
+  const backgroundTreatment=nativeRecipe.key,sourceRate=nativeRecipe.playbackRate;
+  delete nativeRecipe.key;
+  delete nativeRecipe.playbackRate;
+  const checkpoint={
+   schema:'GS-AspectLock-MediaCheckpoint-1',appRelease:'R43',
+   nativeRecipe,backgroundTreatment,sourceRate,
+   nativeRecipeFieldMap:{backgroundTreatment:'key',sourceRate:'playbackRate'},
+   paused:{compositionFrame,seconds:compositionFrame/FPS,fps:FPS,
+    overlaySourceFrame:Math.floor(sourceSeconds*FPS+1e-5),overlaySourceSeconds:sourceSeconds},
+   ...(mediaInsertProjectId?{projectId:mediaInsertProjectId}:{}),
+  };
+  const choices=[];
+  for(const [id,video,label] of [['base',bv,'Use original bed video'],['overlay',ov,'Use original overlay video']]){
+   // Metadata is enough for an original-byte handoff. A positive-PTS
+   // source may be seeking its first picture after a successful render.
+   if(video.readyState<1||!video.currentSrc||video.error)continue;
+   const original=localMedia[id],selected=Q(id).value;
+   const asset=items.find(item=>item.path_display===selected||item.path===selected||item.name===selected);
+   const name=original?.name||asset?.name||selected.split('/').pop()||(id==='base'?'AspectLock_bed.mp4':'AspectLock_overlay.webm');
+   const sourceURL=video.currentSrc;
+   const seconds=id==='base'?compositionFrame/FPS:sourceSeconds;
+   const frame=id==='base'?compositionFrame:Math.floor(seconds*FPS+1e-5);
+   const origin={tool:'AspectLock',toolId:'GS-TOOL-ASPECTLOCK',release:'R43',sourceName:name,sourceKind:'original',
+    ...(mediaInsertProjectId?{projectId:mediaInsertProjectId}:{}),
+    note:id==='base'?'Original bed only; overlay, framing, key, fades and mixing remain unrendered in the R33 checkpoint.':'Original animation only; placement, key, trim, rate and mixing remain unrendered in the R33 checkpoint.'};
+   choices.push({label,
+    description:id==='base'?'Opens the unchanged bed at this composition frame. The overlay and AspectLock treatment stay here and in the checkpoint.':'Opens the unchanged animation at its paused source time. Its AspectLock placement and treatment stay here and in the checkpoint.',
+    source:async()=>{
+     let blob=original;
+     if(!blob){const response=await fetch(sourceURL);if(!response.ok)throw Error('Could not read the selected original. Reload it before continuing.');blob=await response.blob();}
+     if(asset?.size&&blob.size!==asset.size)throw Error('The original source size changed. Reload it before continuing.');
+     return {blob,name,sha256:asset?.sha256,seconds,frame,fps:FPS,checkpoint,origin};
+    },
+   });
+  }
+  if(!choices.length)throw Error('Choose a bed video or animation first.');
+  return choices;
+ },
 });

@@ -11,6 +11,7 @@ Use the [full capability audit](audits/MEDIA_INSERT_AUDIT_20261203.md) and [shar
 | CamLock | V1.8 | Camera performance plus explicit composition handoff |
 | Clipper | R19 | Native cuts plus source/prepared-output composition handoff |
 | FrameLock / AnchorLock | 1.4.12 | Native frame correction plus explicit media handoff |
+| AspectLock | R43 | Exact original bed/overlay and R33 checkpoint into shared media composer; repaired R42 renderer preserved |
 | MotionLock | 0.1.10 | Preserve unrendered motion plan with original-source handoff |
 | WavLock | R1.9 | Source/cut audio into composition |
 | Sound Scrubber | R14.16 | Explicit approved-sound use; approval itself does not insert |
@@ -20,7 +21,7 @@ Use the [full capability audit](audits/MEDIA_INSERT_AUDIT_20261203.md) and [shar
 | Media Library / Wizard | R1 · GS-TOOL-FACTORY | Selected exact asset handoff preserving production stages |
 | Tools directory | R6 · VT-TOOLS-HOME | Clear composition and mixer entry points |
 
-AspectLock's render repair remains with its existing engineer and independent reviewer. Its integration is a recorded maintenance dependency; this branch leaves its source and release untouched. GS Studio retains its existing project/phase adapter and storage model. Account, coordination, fax and other non-media utilities remain outside composition scope.
+AspectLock's existing engineer and reviewer completed R42, merged in `5a8ae19bf68cf829017bfd3191ef5919bafafe73`. The separate R43 alignment adds only a shared media handoff; its repaired export/composition/media-source code remains unchanged. Earlier maintenance holds are historical. GS Studio retains its existing project/phase adapter and storage model. Account, coordination, fax and other non-media utilities remain outside composition scope.
 
 Source, independent QC, CI and deployed acceptance are separate records. The dated audit and each affected tool's release receipt record the actual stopping state; candidate versions alone are not deployment evidence.
 

@@ -18,7 +18,7 @@ module.exports = async function checkInsertAndNames(page, bedName, overlayFile, 
  await $('jumpFrame').tap();
  await $('play').tap();
  await page.waitForFunction(() => document.getElementById('bv').currentTime > 1.04);
- const insert = page.getByRole('button', {name:'Insert', exact:true});
+ const insert = page.getByRole('button', {name:'Overlay', exact:true});
  await $('aspectToolbox').locator(':scope > summary').tap();
  assert.equal(await $('aspectToolbox').evaluate(panel => panel.open), true);
  await page.waitForFunction(()=>document.getElementById('bv').paused&&!document.getElementById('bv').seeking);

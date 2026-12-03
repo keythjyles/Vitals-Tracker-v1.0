@@ -17,7 +17,7 @@
   "sharedEntry": "tools-home/shared/media-insert.mjs",
   "contract": "tools-home/shared/MEDIA_INSERT_CONTRACT.md",
   "implementationGuide": "tools-home/shared/MEDIA_INSERT.md",
-  "nextAction": "Finish and independently verify the existing AspectLock render repair first. Reconcile its exact head with PR67, then add Insert media through the existing shared handoff or properly supported native placements; do not merely widen video-only accept filters.",
+  "nextAction": "Verify new R43 source-only handoff and unchanged R42 first-PTS/alpha renderer, then release through separate scoped PR/CI and live acceptance.",
   "requiredContext": [
     "Use repaired exact rendered output only when current and completed; otherwise explicitly identify original bed and retain overlay/source trim/key/transform/audio recipe.",
     "Pause and capture source/composition time before asynchronous work.",
@@ -30,6 +30,13 @@
     "AspectLock recipe and current render remain intact",
     "Recheck original render regression after integration"
   ],
-  "status": "COORDINATED_WITH_EXISTING_OWNER; NO_ASPECTLOCK_IMPLEMENTATION_CLAIM",
-  "newWorkerOrSchedule": false
+  "status": "R42_REPAIR_COMPLETE_R43_ALIGNMENT_IMPLEMENTED_UNDER_REVIEW",
+  "newWorkerOrSchedule": false,
+  "repairReconciliation": {
+    "repairMerge": "5a8ae19bf68cf829017bfd3191ef5919bafafe73",
+    "ownerCheckin": "2026-12-03T16:40:02.288Z",
+    "rootReadRevision": "01661bd8bf03df80000000338214c31",
+    "result": "Original renderrepair and independentQCcomplete; originalmasterretained"
+  },
+  "integrationBranch": "gs-aspectlock-media-insert-20261203"
 }

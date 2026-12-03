@@ -135,6 +135,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const asse
  await require('../../aspectlock/background-browser.cjs')(browser,cleanBase);
  await require('../../aspectlock/frame-seek-browser.cjs')(browser,cleanBase);
  await require('../../aspectlock/first-pts-browser.cjs')(browser,cleanBase);
+ await require('../../aspectlock/media-insert-browser.cjs')(browser,cleanBase);
  await browser.close();
 
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -1,3 +1,7 @@
+## Completed AspectLock repair and R43 alignment
+
+The original AspectLock team completed R42 render repair with independent QC before its integration into `f422`. The separate owner-authorized R43 Insert media adapter preserves that renderer, native R33 recipe and original ownership/history. Its original bed/overlay choices retain exact source bytes and native checkpoint in the shared image/video/sound workspace. Native single-video overlay insertion is labeled Overlay. Follow the R43 receipt, shared insertion contract and integrated release evidence for actual CI/deployment state; earlier active-maintenance holds are historical.
+
 ## December 3, 2026 — common media Insert
 
 Keyth directed all-tools image/video/sound insertion and editable timeline alignment while preserving SxLock and AspectLock's active repair ownership. Read [the insertion contract](tools-home/shared/MEDIA_INSERT_CONTRACT.md), [actual handoff/recovery behavior](tools-home/shared/MEDIA_INSERT.md), [the capability audit](tools-home/audits/MEDIA_INSERT_AUDIT_20261203.md) and each touched tool's release receipt. CapLock is the existing multipurpose composition workspace; specialist handoffs preserve source bytes, clocks and native recipes. Keep original-source and completed-render treatment distinct. Committed, independently reviewed, CI-passed and live-deployed remain separate outcomes.
