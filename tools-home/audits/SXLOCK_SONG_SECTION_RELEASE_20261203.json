@@ -1,0 +1,167 @@
+{
+  "schema": "GS-Source-Release-1",
+  "tool": "SxLock",
+  "toolId": "GS-TOOL-SXLOCK",
+  "release": "R50",
+  "status": "DEPLOYED_LIVE_VERIFIED",
+  "date": "2026-12-03",
+  "sourceHead": "e996612eafc6a5a96e18af796c6444b9f1f8267e",
+  "mergeCommit": "a7c0ed9e464b4aad85df8cf370d7f313c2cebe43",
+  "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/71",
+  "baseAndRollback": "69fee155d70db2e4d0909bf5f0d71fbf703c027a",
+  "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/sxlock/?v=50",
+  "sha256": {
+    "index.html": "6f805f0741ae7769464a6c3652cbae719a461b3369151b6702e89254b167d58b",
+    "sxlock.js": "c9b81e8f9d5a84da9939be74d34ac1fcf8f6d2fd3f60a6687b20afa49bc74bc5",
+    "insertion-editor.css": "ee20899ef2d6df44c4a900cc89c79502b2241c693b7998291a66c35723987f61"
+  },
+  "review": {
+    "path": "tools-home/tools/sxlock/review/R50/INDEPENDENT_REVIEW.json",
+    "sha256": "9b4ba2155d37f5e4528004585c8b885f508178e30c8b167bc75996d10234481d",
+    "readiness": "PASS_READY_FOR_TECHNICAL_RELEASE",
+    "focusedChecks": 15
+  },
+  "ci": {
+    "sourceSx": {
+      "runId": 47174920061,
+      "jobId": 144498022149,
+      "status": "SUCCESS",
+      "nodeChecks": 203,
+      "nativeFocusedChecks": 15,
+      "protectedMediaLibraryMixedAndFfmpeg": "PASS"
+    },
+    "sourceConnectedVideoWorkflows": {
+      "runId": 47174919964,
+      "jobId": 144498021117,
+      "status": "SUCCESS",
+      "nodeChecks": 42,
+      "actualCutStageHandoffAndMixerIntegration": "PASS"
+    },
+    "sourceDuplicatePrAndBroadCommandStudio": "Pending package-installation steps at merge; separate from completed exact-head Sx/Clip checks. No failed application assertion at release head.",
+    "finalSourceRuns": [
+      {
+        "id": 47174931969,
+        "name": "SxLock media regression",
+        "status": "in_progress",
+        "conclusion": null,
+        "event": "pull_request",
+        "head_sha": "e996612eafc6a5a96e18af796c6444b9f1f8267e"
+      },
+      {
+        "id": 47174932171,
+        "name": "ClipLock cutter checks",
+        "status": "in_progress",
+        "conclusion": null,
+        "event": "pull_request",
+        "head_sha": "e996612eafc6a5a96e18af796c6444b9f1f8267e"
+      },
+      {
+        "id": 47174931943,
+        "name": "GS Command regression",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "pull_request",
+        "head_sha": "e996612eafc6a5a96e18af796c6444b9f1f8267e"
+      },
+      {
+        "id": 47174919975,
+        "name": "GS Studio checks",
+        "status": "in_progress",
+        "conclusion": null,
+        "event": "push",
+        "head_sha": "e996612eafc6a5a96e18af796c6444b9f1f8267e"
+      },
+      {
+        "id": 47174920061,
+        "name": "SxLock media regression",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "e996612eafc6a5a96e18af796c6444b9f1f8267e"
+      },
+      {
+        "id": 47174919964,
+        "name": "ClipLock cutter checks",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "e996612eafc6a5a96e18af796c6444b9f1f8267e"
+      }
+    ],
+    "mainRunsObservedAfterDeployment": [
+      {
+        "id": 47175829349,
+        "name": "GS Command regression",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "a7c0ed9e464b4aad85df8cf370d7f313c2cebe43"
+      },
+      {
+        "id": 47175829525,
+        "name": "GS Studio checks",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "a7c0ed9e464b4aad85df8cf370d7f313c2cebe43"
+      },
+      {
+        "id": 47175829543,
+        "name": "SxLock media regression",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "a7c0ed9e464b4aad85df8cf370d7f313c2cebe43"
+      },
+      {
+        "id": 47175829454,
+        "name": "ClipLock cutter checks",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "a7c0ed9e464b4aad85df8cf370d7f313c2cebe43"
+      },
+      {
+        "id": 47175826093,
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "dynamic",
+        "head_sha": "a7c0ed9e464b4aad85df8cf370d7f313c2cebe43"
+      }
+    ]
+  },
+  "deployment": {
+    "pagesRunId": 47175826093,
+    "status": "SUCCESS",
+    "pagesRunUrl": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/47175826093",
+    "sourceCommit": "a7c0ed9e464b4aad85df8cf370d7f313c2cebe43"
+  },
+  "live": {
+    "status": "PASS",
+    "observedAt": "2026-12-03T18:42:02.923940+00:00",
+    "method": "Cloud browser direct interaction with published page; no owner project loaded or changed",
+    "exactUrl": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/sxlock/?v=50",
+    "title": "SxLock · GS-TOOL-SXLOCK · R50",
+    "observations": [
+      "Visible persistent R50 tool identity.",
+      "Source IN/OUT, real slider and source/selection playback controls present in settings.",
+      "Native tenth-second step + Source IN here + To song end yielded source0.100..1.600, play length1.500s and unchanged1x.",
+      "Play selection showed Pause selection and advancing source cursor.",
+      "Stopped audition and closed uncommitted test draft; Insertions0, no file loaded, source files preserved."
+    ],
+    "limits": [
+      "Published browser UI and predeploy actual exports were separately verified; no physical Android/iOS test or listening approval.",
+      "Source hashes are exact repository/CI hashes; no independent byte-download/hash of served HTTP responses is claimed."
+    ]
+  },
+  "scope": "Song-section settings and preview; no actual Bent Nails source selection or five-lessons production edit.",
+  "storage": "Original media, SxLock-1.0 projects, local recording/Scribe/recovery keys retained; no owner cloud media altered.",
+  "limitations": [
+    "Physical Android/iOS and subjective listening not exercised.",
+    "Natural source OUT does not extend the existing video/composition cutoff.",
+    "Existing numbered owners and schedules preserved."
+  ],
+  "createdAt": "2026-12-03T18:38:22.730155+00:00",
+  "completedAt": "2026-12-03T18:42:02.923951+00:00"
+}
