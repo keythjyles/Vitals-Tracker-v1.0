@@ -1,5 +1,9 @@
 # Publication preflight
 
+## Current owner publish-first direction
+
+December 2, 2026: for an already approved organic release, Keyth explicitly directs publishing now and cleaning up routine issues afterward. This owner direction supersedes a broad hold for additional legacy-history searches, optional scoring, unrelated cleanup or routine metadata/cover uncertainty. Do not manufacture a complete history check to force an ALLOW result. Record a scoped `owner_directed_release` intent and actual native/provider receipts while preserving unresolved historical evidence, prior attempts and all existing task owners. Use one controlled submission per target, reconcile actual results and hide a positively identified accidental duplicate afterward. Required platform authentication, explicit spending holds and exact reviewed email drafts remain binding. This does not authorize resending a confirmed live release or changing protected access. See the current shared [operating instructions](../command-center/OPERATING_INSTRUCTIONS.md).
+
 The five GS agents must consult this registry before every **new** organic submission. An unchanged creative has a 30-day cooldown on the same platform and account. One batch may crosspost once to each different target. Account aliases bind native and publisher identities to one target. This process applies through the agents' operating instructions and saved receipts; external MCP tools, native apps and owner actions are not intercepted by this module.
 
 No provider, scheduling, advertising, credential or deployment calls run from these files. They reuse the existing repository and connected GitHub access. Engineering owns the reusable preflight implementation; Distribution owns source/queue reconciliation and rotation inputs; Command coordinates activation and assignments. Existing agent identities, owners, scheduled worker timing and provider grants remain intact.
