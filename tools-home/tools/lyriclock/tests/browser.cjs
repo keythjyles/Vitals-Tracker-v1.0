@@ -107,7 +107,7 @@ async function layout(page,width){await page.setViewportSize({width,height:900})
   await page.locator('#addBlock').click();await form(page,{type:'Chorus',name:'Closing chorus'});
   let rec=await readLocal(page);const secondId=version(rec).blocks.find(b=>b.id!==firstId).id;await block(page,secondId).locator('textarea.lyric-editor').fill('This chorus stays optional.');
   await block(page,firstId).locator('[data-action=down]').click();rec=await readLocal(page);assert.equal(version(rec).blocks[1].id,firstId);assert.equal(version(rec).blocks[1].recordings[0].id,take.id);
-  await block(page,firstId).dragTo(block(page,secondId));rec=await readLocal(page);assert.equal(version(rec).blocks[0].id,firstId);passed('Accessible reorder and actual drag/drop preserve stable recordings');
+  await block(page,firstId).locator('.block-drag').dragTo(block(page,secondId).locator('.block-name'));rec=await readLocal(page);assert.equal(version(rec).blocks[0].id,firstId);passed('Accessible reorder and actual drag/drop preserve stable recordings');
   const beforeCollapse=await clean(page);await block(page,firstId).locator('.block-name').click();assert.equal(await clean(page),beforeCollapse);await block(page,firstId).locator('.block-name').click();
   await block(page,secondId).locator('[data-action=hide]').click();assert.ok(!(await clean(page)).includes('This chorus stays optional.'));rec=await readLocal(page);assert.equal(version(rec).blocks.find(b=>b.id===secondId).included,false);
   await block(page,secondId).locator('[data-action=hide]').click();passed('Collapse retains export; Hide from Arrangement excludes and recovers');
