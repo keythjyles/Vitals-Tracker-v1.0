@@ -1,0 +1,162 @@
+{
+  "schema": "Coach-Hank-Lesson-Treatment-1",
+  "projectId": "COACH-HANK-5LESSONS",
+  "taskId": "COACH-HANK-LESSON-1",
+  "creator": "/root/coach_lesson_1",
+  "version": "v0.2-SPEC_ONLY",
+  "status": "SPEC_ONLY_AWAITING_HANK_CHAT_EXPORT",
+  "source": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/22036.mp4",
+    "libraryFileId": "libfile_fde3_f-1478f8848d248191b50b49cb6a7c18fb_9675f61bc11081918e656e6e56c81630",
+    "sha256": "c60ac6401cb0d43a545853694efd42e1adcbcf8db58f592e491c0d70becc2cff",
+    "bytes": 112928369,
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "frames": 1424,
+    "durationSeconds": 56.96
+  },
+  "span": {
+    "content": "Existing introduction plus complete lesson one: keep your word",
+    "inFrame": 0,
+    "outFrameExclusive": 374,
+    "frames": 374,
+    "inSeconds": 0.0,
+    "outSecondsExclusive": 14.96,
+    "lastSourceFrame": 373,
+    "frameConvention": "inclusive IN, exclusive OUT",
+    "boundaryEvidence": "Root supplied source analyst quiet interlesson gap14.705375\u201315.228667; cut14.96 before lesson-two cue."
+  },
+  "camera": {
+    "type": "KEN_BURNS_PUSH_IN",
+    "perspective": "Centered establishing medium-torso portrait progressing into a closer direct-address portrait; retain the full cap, beard and coach patch.",
+    "continuousWholeSpan": true,
+    "moves": 1,
+    "internalCuts": 0,
+    "scaleStart": 1.0,
+    "scaleEnd": 1.23,
+    "cropMarginAnchor": {
+      "x": 0.5,
+      "y": 0.035
+    },
+    "anchorConvention": "x/y give fractions of spare source width/height after inverse-zoom crop. Horizontal center and3.5% of vertical margin retain the full cap.",
+    "centerStartSourcePx": [
+      540.0,
+      960.0
+    ],
+    "centerEndSourcePx": [
+      540.0,
+      793.0536585365854
+    ],
+    "progress": "p = local_frame / 373",
+    "easing": "Linear constant camera speed. Do not add an initial static hold or a reset at the spoken lesson-one cue.",
+    "scaleExpression": "1.0 + 0.230*(local_frame/373)",
+    "cropExpression": {
+      "width": "1080/z",
+      "height": "1920/z",
+      "left": "(1080-1080/z)*0.5",
+      "top": "(1920-1920/z)*0.035"
+    },
+    "speedBasis": {
+      "referenceFilename": "Coach_Hank_KB_v2_2_Five_Treatments.mp4",
+      "referenceSha256": "82592ee19676f47693bde0dda3fc4b3d381ff5713ea6f09f95de856e16c9735d",
+      "observedScaleStart": 1.0000165656817652,
+      "observedScaleEnd": 1.114991746985841,
+      "observedScaleDelta": 0.1149751813040758,
+      "observedAverageScaleUnitsPerSecond": 0.007706111347458164,
+      "targetAverageScaleUnitsPerSecond": 0.015415549597855226,
+      "targetToObservedRatio": 2.000431722666452,
+      "measurementMethod": "Minimize mean absolute luminance error of270x480 exact-source-to-v2.2 affine crop fits using three starts and bounded Powell optimization. Approximate observed framing, not original renderer metadata.",
+      "measurementLimit": "Affine fits are approximate observations, not recovered original renderer settings.2\u00d7 is a camera-transform target, not a claim of completed rendered speed or changed source playback.",
+      "evidence": "existing-v2_2-measurements.json"
+    },
+    "rationale": "The existing span grows by approximately0.115 scale units. A0.230-unit full-span push gives the requested approximately2\u00d7 camera rate. Its centered establishing perspective should be paired with a distinctly offset or otherwise compositionally different lesson-two view, not the same centered crop run backwards."
+  },
+  "mediaPreservation": {
+    "outputWidth": 1080,
+    "outputHeight": 1920,
+    "fps": 25,
+    "preserveSourceTiming": true,
+    "preserveEverySourceFrame": true,
+    "preserveCompleteNarration": true,
+    "audioPolicy": "Root retains the original complete continuous AAC soundtrack in the integrated file; no gain, timing, pitch, music or wording changes.",
+    "sourceMirroring": false
+  },
+  "selfCheck": {
+    "sourceHashVerified": true,
+    "inspectedSourceFrames": [
+      0,
+      75,
+      150,
+      187,
+      275,
+      373
+    ],
+    "existingVersionInspectedFrames": [
+      0,
+      75,
+      150,
+      187,
+      275,
+      373
+    ],
+    "proof": "proposal-contact.jpg",
+    "inspection": "The sampled v2.2 frames show an existing approximatelylinear whole-span push, including the intro. The latest stronger proposal has been checked using source-derived crop stills. Full cap and beard remain present and no black edge appears at those checkpoints. No new full-motion clip was rendered.",
+    "findingsAgainstLatestBrief": [
+      "Existing v2.2 has movement in the intro at pixel level; its perceptual strength did not satisfy the owner.",
+      "Existing measured maximum scale is approximately1.115. Proposed target1.230 doubles the scale excursion at identical frame count.",
+      "One frontal source supports distinct framing and emphasis, not a genuinely new physical camera angle.",
+      "Distinctness from lesson two requires a different composition, not only opposite zoom direction."
+    ],
+    "risks": [
+      "Full-motion review must assess the stronger push and all-frame cap framing.",
+      "The independent reviewer must assess the actual new Hank-chat export, not this unrendered spec or old v2.2.",
+      "Do not apply the prior1.58\u00d7artifactcroporintroduce an internal cut; artifact work is deferred."
+    ],
+    "notClaimed": [
+      "New master or final clip",
+      "Full-motion visual approval",
+      "Audio review",
+      "Owner approval",
+      "Independent reviewer clearance",
+      "Successful new speed implementation"
+    ]
+  },
+  "review": {
+    "independentOwner": "/root/coach_source_breakdown",
+    "status": "NOT_STARTED",
+    "exactRenderedHash": null
+  },
+  "renderGate": {
+    "permittedNow": false,
+    "reason": "Existing Hank chat owns the active edit. This delegated task is specification only; await its single synchronized export rather than create a competing master.",
+    "nextAction": "Lead Hank chat uses the reconciled five-lesson design; independent reviewer later checks its exact output version/hash."
+  },
+  "latestOwnerDirection": {
+    "source": "Parent GS00 relayed latest verbatim Hank-chat direction in this delegated task",
+    "requirements": [
+      "Each lesson must have a genuinely distinct composition; reversing the same framing is insufficient.",
+      "Apply active KB movement from the first intro frame.",
+      "Double the existing KB camera-effect speed while preserving narration speed, full timing and duration.",
+      "Defer arm-artifact crop work until later in the project.",
+      "The existing Hank chat is the active media creator; this child supplies only its scoped lesson-one motion and perspective brief."
+    ]
+  },
+  "artifactPolicy": {
+    "status": "DEFERRED_BY_LATEST_OWNER_DIRECTION",
+    "applyCropRepairNow": false,
+    "newArtifactCrop": null
+  },
+  "revisionHistory": [
+    {
+      "version": "v0.1-PROPOSAL",
+      "status": "SUPERSEDED",
+      "reason": "Latest owner direction requires stronger2\u00d7effectspeed, distinct perspectives and deferredartifactwork."
+    },
+    {
+      "version": "v0.2-SPEC_ONLY",
+      "status": "CURRENT_SPEC_ONLY",
+      "change": "Measured v2.2 baseline; proposes1.000\u21921.230 active-intro push, preserves narration and defers all media creation to existingHankchat."
+    }
+  ]
+}
