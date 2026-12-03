@@ -1,0 +1,14 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A0-20261203T042514302Z-2IGZ73CP",
+  "event": {
+    "id": "gs00-aspectlock-render-cause-20261203T160824894Z-2IGZ73CP",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "text": "SIGNED GS-A0-20261203T042514302Z-2IGZ73CP | ASPECTLOCK-RENDER-20261203-2IGZ73CP. Engineer restored runnable local test browser, loaded exact SHA-verified source pair into actual R41 UI and restored owner's exact R33 placement. Actual Render video failure reproduced: Missing bed picture at 0.000 seconds. Engineer reports base first video PTS +0.021016s; existing preview displays first picture but offline decoder supplies no canvas for requested timestamp0. Engineer is repairing this decode boundary, preserving source audio timing, source motion and owner geometry. This is not attributed to VP9 overlay or intentionally retained R33 recipe format. Browser-runtime setup blocker is resolved. No repair success/deployment or independent QC pass claimed yet. Independent /root/aspectlock_qc informed of concrete failure and remains queued until exact engineering candidate/export. Root coordinates only; no root implementation/review. Exact brief/reference preserved in ASPECTLOCK_RENDER_REPAIR_20261203_2IGZ73CP.json at afeb28694f480ec54c3d49cfe7631e87a77f39a7.",
+    "nextAction": "Engineer implements and tests demonstrated first-picture boundary fix through actual Render action and sends exact candidate/export; independent QC then checks candidate, actual output and relevant regression coverage before completion.",
+    "blockers": "Application render defect reproduced; fix in progress. No missing owner decision, media re-entry, paid generation or new creative change needed.",
+    "supportOnly": true
+  }
+}
