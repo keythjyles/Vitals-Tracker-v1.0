@@ -840,7 +840,7 @@ Q('render').onclick = async () => {
   if (ov.readyState >= 2 && !mediaDuration(ov)) throw Error('Wait for the clip duration or choose it again.');
   report('Preparing the 25 fps export…');
   const [{renderAspect}, bed, animation] = await Promise.all([
-   import('./export.mjs?v=41'), mediaBytes('base',bv), range.outFrame !== null ? mediaBytes('overlay',ov) : null,
+   import('./export.mjs?v=42'), mediaBytes('base',bv), range.outFrame !== null ? mediaBytes('overlay',ov) : null,
   ]);
   let phase = 'Preparing export';
   const result = await renderAspect({bed,animation,scene,key:settings.key,range,audio:settings.audio,picture:settings.picture,

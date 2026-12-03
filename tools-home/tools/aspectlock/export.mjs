@@ -4,6 +4,28 @@ import {exportVideo,inspectVideo} from '../sxlock/export-engine.mjs?v=46';
 import {readSourceAudio} from '../caplock/source-audio.mjs?v=36';
 import {Composition,WIDTH,HEIGHT,FPS,placementAt,pictureOpacityAt} from './composition.mjs?v=41';
 
+async function* animationCanvases(video, timestamps) {
+ // Colour and alpha can have different key-frame boundaries. The sparse sink
+ // flushes at colour keys and may restart on an alpha delta, making a clear
+ // frame opaque. Decode continuously and retain only the current/next canvas.
+ const decoded = new CanvasSink(video,{alpha:true,poolSize:2}).canvases();
+ try {
+  let current = (await decoded.next()).value;
+  if (!current) throw Error('The selected animation has no readable picture.');
+  let next = (await decoded.next()).value;
+  for (const timestamp of timestamps) {
+   while (next && next.timestamp <= timestamp) {
+    current = next;
+    next = (await decoded.next()).value;
+   }
+   // Like native video, hold the first/last picture outside its packet span.
+   yield current;
+  }
+ } finally {
+  await decoded.return();
+ }
+}
+
 export async function renderAspect({bed, animation, scene, key, range, audio, picture, onPhase, onProgress}) {
  const inputs = [];
  const track = async blob => {
@@ -19,19 +41,24 @@ export async function renderAspect({bed, animation, scene, key, range, audio, pi
  const volume = validClipGain(audio.volume) ? audio.volume : Number(audio.cartoonSfx === 'on');
  try {
   const {video:bedVideo} = await track(bed);
-  const {end} = await inspectVideo(bedVideo);
+  const {timestamps:bedTimestamps,end} = await inspectVideo(bedVideo);
+  // Native video holds its first picture before a positive track PTS. The
+  // offline sink returns null there instead; keep the composition/audio clock
+  // unchanged and request that same first picture at the leading boundary.
+  const firstBedTime = bedTimestamps[0];
   const total = Math.ceil((end - .000002) * FPS);
   if (animation && range.outFrame > range.inFrame) {
    const {input,video} = await track(animation);
+   const firstAnimationTime = await video.getFirstTimestamp();
    const duration = await video.computeDuration();
    range = {...range,trimOut:Math.min(range.trimOut,duration),outFrame:Math.min(range.outFrame,total)};
    const frames = function*() {
     for (let frame = range.inFrame; frame < range.outFrame; frame++) {
      const target = placementAt(frame / FPS, range);
-     if (target) yield target.time + .0000001;
+     if (target) yield Math.max(firstAnimationTime,target.time + .0000001);
     }
    };
-   overlays = new CanvasSink(video,{alpha:true,poolSize:1}).canvasesAtTimestamps(frames());
+   overlays = animationCanvases(video,frames());
    if (volume > 0) {
     const sound = await input.getPrimaryAudioTrack();
     if (sound) {
@@ -42,7 +69,7 @@ export async function renderAspect({bed, animation, scene, key, range, audio, pi
    }
   }
   const timestamps = function*() {
-   for (let frame = 0; frame < total; frame++) yield Math.min(frame / FPS + .0000001,end - .000002);
+   for (let frame = 0; frame < total; frame++) yield Math.max(firstBedTime,Math.min(frame / FPS + .0000001,end - .000002));
   };
   baseFrames = new CanvasSink(bedVideo,{alpha:false,poolSize:1}).canvasesAtTimestamps(timestamps());
   return await exportVideo({
