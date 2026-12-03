@@ -1,4 +1,10 @@
-# GS Composition Planner · R1
+# GS Composition Planner
+
+## R3 volume precision
+
+Owner feedback after successful display: a usable music level was 7 on the 0–100 scale. R3 adds 0.1 percentage-point entry, slider steps and explicit nudges, plus a 0–10% fine slider range for quiet layers. The percentage remains linear source gain: 7% is 0.07 and 7.1% is 0.071. Selecting a range changes presentation only; it never changes the project, revision, saved gain or blueprint. Fine mode is unavailable above 10% instead of silently clamping a louder layer. Entering a higher value returns to the full range. Existing browser drafts, including R2 drafts without a range preference, retain their levels.
+
+Independent focused acceptance verified exact 7→7.1→7 changes, presentation-only range toggles, 0/100 endpoints, old-draft recovery and unchanged picture controls. The source/preview/mixing engines, timing and blueprint schema are untouched. Published Site receipts and owner-device acceptance remain distinct.
 
 ## R2 delivery correction
 

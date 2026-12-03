@@ -18,11 +18,12 @@ let selectedId = project.layers[0]?.id || null;
 if(stored?.id===project.id&&globalThis.openai?.widgetState?.privateContent?.selectedId)selectedId=globalThis.openai.widgetState.privateContent.selectedId;
 let selection = stored?.id===project.id&&globalThis.openai?.widgetState?.privateContent?.selection || {start:0,end:Math.min(10,effectiveDuration(project) || 10)};
 const assetMedia = new Map(Object.entries(seed.media || {}));
+const volumeRanges = new Map(Object.entries(globalThis.openai?.widgetState?.privateContent?.volumeRanges || {}));
 const ownedURLs = new Set();
 let history = [], future = [], activeEdit = null, persistTimer, recording = null, capturing = false;
 let audition = null, auditionTimer = null, ready, lastCapture = null, captureHandle = null;
 
-root.innerHTML = `<div class="cp-header"><h2>Composition planner</h2><span class="cp-version">GS-TOOL-COMPOSITION-PLANNER · R2</span></div>
+root.innerHTML = `<div class="cp-header"><h2>Composition planner</h2><span class="cp-version">GS-TOOL-COMPOSITION-PLANNER · R3</span></div>
   <div class="cp-stage"><canvas data-preview width="540" height="960" aria-label="Composition video preview"></canvas><div class="cp-empty" data-empty><span>Build the picture and sound together</span><span class="cp-secondary">Add a video, music or a graphic below.</span></div></div>
   <div class="cp-clock"><span data-clock>0:00.00 / 0:00.00</span><span data-source-label></span></div>
   <input type="range" class="cp-seek" data-field="seek" aria-label="Composition playhead in seconds" min="0" max="1" step=".04" value="0">
@@ -45,7 +46,7 @@ function persist() {
   persistTimer = setTimeout(() => {
     const host = globalThis.openai;
     if (!host?.setWidgetState) return;
-    const state = {modelContent:{projectId:project.id,title:project.title,revision:project.revision},privateContent:{compositionDraft:project,selectedId,selection}};
+    const state = {modelContent:{projectId:project.id,title:project.title,revision:project.revision},privateContent:{compositionDraft:project,selectedId,selection,volumeRanges:Object.fromEntries(volumeRanges)}};
     if(new TextEncoder().encode(JSON.stringify(state)).length>15000) return;
     Promise.resolve(host.setWidgetState(state)).catch(() => {});
   },300);
@@ -82,10 +83,20 @@ function renderLayers() {
   if(project.assets.some(a=>a.id===previous))choice.value=previous;
   $('[data-action=add-asset]').disabled=!project.assets.length;
 }
-function field(name,label,{min=0,max=100,step=1,multiplier=1,slider=false,unit='',nullable=false}={}) {
+function field(name,label,{min=0,max=100,sliderMax=max,step=1,multiplier=1,slider=false,unit='',nullable=false}={}) {
   const l = selected(); const raw = name.split('.').reduce((o,k)=>o?.[k],l);
   const value = raw == null ? '' : sec(raw*multiplier);
-  return `<label class="cp-field"><span class="cp-field-head"><span>${label}${unit?' '+unit:''}</span><input type="number" data-field="${name}" data-multiplier="${multiplier}" data-nullable="${nullable}" min="${min}" ${nullable?'':`max="${max}"`} step="${step}" value="${value}" aria-label="${label}${unit?' '+unit:''}" ${nullable?'placeholder="End"':''}></span>${slider?`<input type="range" data-field="${name}" data-multiplier="${multiplier}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label} slider">`:''}</label>`;
+  return `<label class="cp-field"><span class="cp-field-head"><span>${label}${unit?' '+unit:''}</span><input type="number" data-field="${name}" data-multiplier="${multiplier}" data-nullable="${nullable}" min="${min}" ${nullable?'':`max="${max}"`} step="${step}" value="${value}" aria-label="${label}${unit?' '+unit:''}" ${nullable?'placeholder="End"':''}></span>${slider?`<input type="range" data-field="${name}" data-multiplier="${multiplier}" min="${min}" max="${sliderMax}" step="${step}" value="${value}" aria-label="${label} slider">`:''}</label>`;
+}
+function fineVolume(layer=selected()) { return layer?.gain<=.1 && (volumeRanges.has(layer.id)?volumeRanges.get(layer.id):true); }
+function syncVolume() {
+  const layer=selected();if(!layer)return;
+  if(layer.gain>.1)volumeRanges.set(layer.id,false);
+  const fine=fineVolume(layer), range=$('input[type=range][data-field=gain]');
+  if(range){range.max=String(fine?10:100);range.value=String(sec(layer.gain*100));}
+  const mode=$('[data-action=volume-fine]');
+  if(mode){mode.setAttribute('aria-pressed',String(fine));mode.disabled=layer.gain>.1;}
+  const label=$('[data-volume-range]');if(label)label.textContent=fine?'0–10%':'0–100%';
 }
 function renderInspector() {
   const l = selected();
@@ -96,7 +107,7 @@ function renderInspector() {
   $('[data-inspector]').innerHTML = `<div class="cp-section-title"><h3>${escapeHTML(l.name)}</h3><button type="button" data-action="remove-layer">Remove</button></div>
     <label class="cp-field"><span class="cp-field-head">Layer name</span><input type="text" data-field="name" value="${escapeHTML(l.name)}" maxlength="160" aria-label="Layer name"></label>
     ${hasAudio?`<div class="cp-row"><label class="cp-toggle"><input type="checkbox" data-field="muted" ${l.muted?'checked':''}>Mute</label><label class="cp-toggle"><input type="checkbox" data-field="solo" ${l.solo?'checked':''}>Solo audio</label><button type="button" data-action="audition">Audition source</button></div>`:''}
-    <div class="cp-fields">${hasAudio?field('gain','Volume',{multiplier:100,slider:true,unit:'%'}):''}
+    <div class="cp-fields">${hasAudio?`<div class="cp-volume">${field('gain','Volume',{multiplier:100,step:.1,slider:true,sliderMax:fineVolume(l)?10:100,unit:'%'})}<div class="cp-row"><button type="button" data-action="volume-fine" aria-pressed="${fineVolume(l)}" ${l.gain>.1?'disabled':''}>Fine 0–10%</button><button type="button" data-action="volume-step" data-step="-.1" aria-label="Decrease volume by 0.1 percent">−0.1%</button><button type="button" data-action="volume-step" data-step=".1" aria-label="Increase volume by 0.1 percent">+0.1%</button></div><span class="cp-secondary" data-volume-range>${fineVolume(l)?'0–10%':'0–100%'}</span></div>`:''}
     ${hasPicture?field('geometry.opacity','Opacity',{multiplier:100,slider:true,unit:'%'})+field('geometry.scale','Size',{min:10,max:300,multiplier:100,slider:true,unit:'%'})+field('geometry.x','Horizontal',{multiplier:100,slider:true,unit:'%'})+field('geometry.y','Vertical',{multiplier:100,slider:true,unit:'%'}):''}
     ${l.type==='text'?`<label class="cp-field cp-wide"><span>Text</span><textarea data-field="text.value" rows="2" maxlength="1000" aria-label="Graphic text">${escapeHTML(l.text.value)}</textarea></label>`:''}
     ${field('start','On timeline',{max:86400,step:.04,unit:'s'})}${field('duration','Placement length',{max:86400,step:.04,unit:'s',nullable:true})}
@@ -196,6 +207,7 @@ root.addEventListener('input',event=>{
   const validation=validateBlueprint(project,{requireSourceIdentity:false});
   if(!validation.valid){Object.assign(layer,before);status(validation.errors.join(' '),true);return;}
   for(const pair of root.querySelectorAll(`[data-field="${name}"]`))if(pair!==input)pair.value=value==null?'':String(sec(value*Number(pair.dataset.multiplier||1)));
+  if(name==='gain')syncVolume();
   apply();
 });
 root.addEventListener('change',event=>{
@@ -214,6 +226,8 @@ root.addEventListener('click',event=>{
     if(action==='play'){stopAudition();if(player.playing)player.pause();else{player.setSelection({in:0,out:null,loop:false});await player.play();}}
     if(action==='play-selection'){stopAudition();if(selection.end<=selection.start)throw Error('Preview OUT must be after IN.');player.pause();player.setSelection({in:selection.start,out:selection.end,loop:false});player.seek(selection.start);await player.play();}
     if(action==='add-media')$('[data-action=files]').click();
+    if(action==='volume-fine'){const l=selected();if(l&&l.gain<=.1){volumeRanges.set(l.id,!fineVolume(l));syncVolume();persist();}}
+    if(action==='volume-step'){const l=selected();if(l){pushHistory();l.gain=Number(Math.max(0,Math.min(1,l.gain+Number(button.dataset.step)/100)).toFixed(8));for(const f of root.querySelectorAll('[data-field=gain]'))f.value=String(sec(l.gain*100));syncVolume();apply();}}
     if(action==='add-text'){pushHistory();const l=makeLayer({type:'text',name:'Text graphic',start:player.time||0,text:{value:'Your text here'},duration:4});project.layers.push(l);selectedId=l.id;apply({inspector:true});}
     if(action==='add-asset'){const a=project.assets.find(a=>a.id===$('[data-action=asset-choice]').value);if(a){pushHistory();const l=makeLayer({type:a.type,assetId:a.id,name:a.name,start:player.time||0,muted:a.type==='video',gain:a.type==='video'?0:1});project.layers.push(l);selectedId=l.id;apply({inspector:true});}}
     if(action==='remove-layer'){stopAudition();pushHistory();project.layers=project.layers.filter(l=>l.id!==selectedId);selectedId=project.layers[0]?.id;apply({inspector:true});}
