@@ -1,0 +1,99 @@
+{
+  "schema": "GS-AspectLock-Render-Repair-Brief-1",
+  "project": "COACH-HANK-5LESSONS",
+  "recordedBy": "GS-A0-20261203T042514302Z-2IGZ73CP",
+  "ownerInstruction": "Aspect failed to render the video. Dispatch an engineer followed by independent QC; do not repair it in root. Use the supplied JSON and screenshots for exact placement.",
+  "assignment": {
+    "engineer": "/root/aspectlock_engineer",
+    "independentQc": "Dispatch after engineering candidate exists",
+    "rootRole": "Coordinator only; no AspectLock implementation or self-review",
+    "numberedOwnersAndSchedules": "unchanged"
+  },
+  "settings": {
+    "tool": "AspectLock",
+    "toolId": "GS-TOOL-ASPECTLOCK",
+    "version": "R33",
+    "base": "22081.mp4",
+    "overlay": "22080.webm",
+    "canvas": {
+      "width": 540,
+      "height": 960
+    },
+    "portraitPerspective": {
+      "x": 0,
+      "y": 0,
+      "width": 540,
+      "finalOutput": "fixed 9:16 viewport"
+    },
+    "overlayTransform": {
+      "x": 17.878717472118957,
+      "y": 589.6471900613606,
+      "width": 540,
+      "height": 361.0843373493976,
+      "aspectRatio": 1.4954954954954955
+    },
+    "layerOrder": "overlay",
+    "blueRemoval": "blue",
+    "tolerance": 70,
+    "key": {
+      "mode": "blue",
+      "enabled": true,
+      "color": "#0a77d4",
+      "similarity": 0.18,
+      "blend": 0.04,
+      "backgroundOpacity": 0,
+      "tolerance": 70
+    },
+    "opacity": 1,
+    "audio": {
+      "source": "on",
+      "cartoonSfx": "off",
+      "bed": {
+        "volume": 1
+      },
+      "volume": 0
+    },
+    "picture": {
+      "bed": {},
+      "overlay": {}
+    },
+    "startFrame": 0,
+    "outFrame": null,
+    "playbackRate": 1,
+    "overlayTrim": {
+      "inFrame": 0,
+      "outFrame": null,
+      "frameRate": 25
+    },
+    "sourceMotion": "unchanged"
+  },
+  "observedReference": {
+    "headerVersion": "R41",
+    "copiedSettingsVersion": "R33",
+    "interpretation": "Preserve both as reproduction evidence. Version mismatch is not an established root cause.",
+    "screenshots": [
+      {
+        "name": "Screenshot_20261203_095542_Photos.jpg",
+        "libraryFileId": "libfile_fde3_f-219d7a2242b481918ad3d1696b89c920_9675f61bc11081918e656e6e56c81630"
+      },
+      {
+        "name": "1796313385569.jpeg",
+        "libraryFileId": "libfile_fde3_f-8144b19f51948191beefdacd182d84dc_9675f61bc11081918e656e6e56c81630"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "localOwnerName": "22081.mp4",
+      "driveId": "1HSH5nleiTzgJLyfog91dQrUC2pujhNfX",
+      "sha256": "8e6e928f5c2b234132d01559ce0e37a028e39e229947e7706d50254a84b20146"
+    },
+    {
+      "localOwnerName": "22080.webm",
+      "driveId": "1-23DEy33Ve4msjX3M-J22O0ZoKx5WpqV",
+      "sha256": "391b6eabec1c1ae0d38fb2830c7206b4d3ab9fb02377013e74d52f0b6d8c9eb4"
+    }
+  ],
+  "acceptance": "Actual AspectLock render succeeds using this source pair/settings; source audio, alpha, 9:16 output, placement, timing and source motion preserved. Independent QC verifies the engineer's exact candidate and rendered artifact, then the deployed behavior if applicable. A separate offline composite is not a substitute for fixing the app.",
+  "scope": "Routine diagnosis, repair, meaningful tests and existing authorized release workflow; no paid generation, social publication or graphics redesign."
+}
