@@ -52,4 +52,6 @@ An up arrow closes an open section and a down arrow opens a closed one. Insertio
 
 Valid source tracks may begin a few milliseconds after zero. Native preview holds their first picture, while the offline decoder returned no canvas and stopped rendering at frame0. The AspectLock export adapter now clamps only leading picture requests to each track's first timestamp. Existing timeline, source trim/rate, alpha/key treatment, placement, bed soundtrack and R33 saved recipes stay intact. Shared SxLock engine and vendor files are unchanged.
 
+Animation decoding stays continuous with only the current and next canvas held. Colour and alpha may have independent key-frame boundaries; restarting the alpha decoder at a colour-only key made a transparent ending opaque. Continuous decoding preserves that alpha state while selecting pictures at the saved source trim and rate.
+
 A real-media browser regression remuxes an audio-bearing MP4 and a true-alpha WebM with different positive first timestamps, restores a saved placement, presses Render video, and checks decoded first-picture/background/alpha/geometry and retained audio. The exact owner case is separately retained in the release receipt. R41 rollback base: `a975a2c6d618e707c4c02fa628071a35de11e312`. Preserve original media and saved edits on rollback.

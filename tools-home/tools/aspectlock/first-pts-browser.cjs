@@ -59,13 +59,19 @@ module.exports = async function checkFirstPicture(browser, caplockURL) {
   const actual=await $('resultVideo').evaluate(async video=>{
    if(video.readyState<2)await new Promise((resolve,reject)=>{video.onloadeddata=resolve;video.onerror=reject;});
    const c=document.createElement('canvas');c.width=video.videoWidth;c.height=video.videoHeight;
-   const g=c.getContext('2d');g.drawImage(video,0,0);
+   const g=c.getContext('2d');
    const pixel=(x,y)=>[...g.getImageData(x,y,1,1).data];
-   const {Input,ALL_FORMATS,BlobSource,AudioBufferSink}=await import('../sxlock/vendor/mediabunny-1.62.1-gs1.mjs');
+   const {Input,ALL_FORMATS,BlobSource,AudioBufferSink,VideoSampleSink}=await import('../sxlock/vendor/mediabunny-1.62.1-gs1.mjs');
    const blob=await(await fetch(video.currentSrc)).blob();
    const input=new Input({formats:ALL_FORMATS,source:new BlobSource(blob)});
    let peak=0;
    try{
+    // loadeddata need not mean the HTML video has painted its first display
+    // frame yet. Decode the finished file explicitly before sampling pixels.
+    const picture=await input.getPrimaryVideoTrack();
+    const sample=await new VideoSampleSink(picture).getSample(0);
+    const frame=sample.toVideoFrame();
+    try{g.drawImage(frame,0,0);}finally{frame.close();sample.close();}
     const audio=await input.getPrimaryAudioTrack();
     for await(const {buffer} of new AudioBufferSink(audio).buffers()){
      for(const value of buffer.getChannelData(0))peak=Math.max(peak,Math.abs(value));
