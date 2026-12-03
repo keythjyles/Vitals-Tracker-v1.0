@@ -2,6 +2,16 @@
   "version": "2.0",
   "tools": [
     {
+      "tool": "lyriclock",
+      "tool_id": "GS-TOOL-LYRICLOCK",
+      "source_version": "R1",
+      "hosted_path": "https://gs-previewlock-api.onrender.com/lyriclock/",
+      "description": "Write and arrange songs in movable lyric blocks; preserve locked masters, complete edit history and private guide recordings.",
+      "operator_guide": "tools/lyriclock/README.md",
+      "backend": "services/previewlock-api/lyriclock-store.mjs",
+      "authentication": "Existing GS owner session; existing Drive Manager grant for verified Drive primary saves."
+    },
+    {
       "tool": "command-center",
       "tool_id": "GS-TOOL-COMMAND",
       "source_version": "R7",

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b121a">
+  <title>LyricLock · GS-TOOL-LYRICLOCK · R1</title>
+  <link rel="stylesheet" href="./lyriclock.css?v=1">
+  <script type="module" src="./app.mjs?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#songWorkspace">Skip to song</a>
+  <header class="topbar">
+    <div><h1>LyricLock</h1><p class="identity">GS-TOOL-LYRICLOCK · R1</p></div>
+    <nav aria-label="Workspace"><a href="https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/">GS tools</a><button id="libraryButton" aria-controls="libraryPanel" aria-expanded="false">Songs</button><button id="viewButton" aria-controls="viewPanel" aria-expanded="false">View</button></nav>
+  </header>
+  <main>
+    <section id="libraryPanel" class="panel" hidden aria-labelledby="libraryTitle">
+      <h2 id="libraryTitle">Your songs</h2>
+      <div class="actions"><button id="newSong">New song</button><button id="importSong">Import</button><button id="refreshSongs">Refresh cloud</button></div>
+      <label>Find a song<input id="songSearch" type="search" placeholder="Title, artist or collection"></label>
+      <label class="check"><input id="showArchived" type="checkbox"> Show archived songs</label>
+      <ul id="songList" class="song-list"></ul>
+    </section>
+    <section id="viewPanel" class="panel" hidden aria-labelledby="viewTitle">
+      <h2 id="viewTitle">Reading and analysis</h2>
+      <label>Text size<select id="textSize"><option value="100">Standard</option><option value="125">Large</option><option value="150">Extra large</option><option value="200">Double size</option></select></label>
+      <label class="check"><input id="showAnalysis" type="checkbox"> Show syllables and phrasing for each line</label>
+      <p>Syllables are estimates until you confirm a count. A musical phrase can use a different count without changing the lyric.</p>
+    </section>
+    <section id="songWorkspace" tabindex="-1" aria-labelledby="songHeading">
+      <div class="song-head">
+        <p class="eyebrow">SONG WORKSPACE</p>
+        <h2 id="songHeading">Opening your workspace…</h2>
+        <p id="versionStatus"></p>
+        <p id="saveStatus" role="status" aria-live="polite">Recovering saved work…</p>
+      </div>
+      <div class="primary-actions" aria-label="Song actions">
+        <button id="addBlock" class="accent">Add block</button><button id="previewButton">Preview &amp; copy</button><button id="saveSong">Save</button>
+        <button id="undo" aria-label="Undo last change">Undo</button><button id="redo" aria-label="Redo last change">Redo</button>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <details class="panel" id="songDetails">
+        <summary>Song details &amp; files</summary>
+        <div class="form-grid">
+          <label>Song title<input id="songTitle" data-meta="title" autocomplete="off"></label>
+          <label>Artist<input id="artist" data-meta="artist" autocomplete="off"></label>
+          <label>Author<input id="author" data-meta="author" autocomplete="off"></label>
+          <label>Collection<input id="collection" data-meta="collection" placeholder="Optional collection" autocomplete="off"></label>
+        </div>
+        <div class="actions"><button id="saveAs">Save as new song</button><button id="duplicateSong">Duplicate song</button><button id="archiveSong">Archive song</button><button id="downloadProject">Export complete project</button></div>
+      </details>
+      <details class="panel" id="versionsPanel">
+        <summary>Versions &amp; arrangements</summary>
+        <label>Open version<select id="versionSelect"></select></label>
+        <div class="actions"><button id="newVersion">New version / arrangement</button><button id="lockMaster">Promote to locked master</button><button id="compareVersions">Compare versions</button></div>
+        <p>Locked masters stay intact. Create a working version to try another lyric, order or ending.</p>
+      </details>
+      <section class="arrangement" aria-labelledby="arrangementHeading">
+        <div class="section-heading"><h3 id="arrangementHeading">Arrangement</h3><span id="totals"></span></div>
+        <p id="lockedNotice" hidden>This master is locked. Create a new working version to edit it.</p>
+        <div id="blocks" aria-label="Lyric blocks"></div>
+      </section>
+      <details class="panel" id="songPerformance">
+        <summary>Whole-song performance &amp; recordings</summary>
+        <div id="songNotes"></div><div id="songRecordings"></div>
+        <button id="recordSong">Record song guide</button><button id="attachSong">Attach recording</button>
+      </details>
+      <details class="panel" id="recoveryPanel">
+        <summary>History, checkpoints &amp; recovery</summary>
+        <div class="actions"><button id="addCheckpoint">Name a checkpoint</button><button id="openHistory">Open edit journal</button><button id="recoverRecording">Recover interrupted recording</button></div>
+        <div id="checkpointList"></div><h3>Removed blocks</h3><ul id="archivedBlocks"></ul>
+      </details>
+      <details class="panel"><summary>Cloud save details</summary><p id="cloudDetails">Checking the established GS connection…</p><a id="connectionLink" href="/command/" hidden>Open existing GS account controls</a><button id="retrySync">Retry cloud save</button></details>
+    </section>
+  </main>
+  <dialog id="previewSheet" aria-labelledby="previewTitle">
+    <div class="dialog-head"><h2 id="previewTitle">Clean lyric preview</h2><button data-close="previewSheet">Close</button></div>
+    <div class="form-grid"><label>Format<select id="exportFormat"><option value="plain">Plain lyrics</option><option value="sections">With section labels</option><option value="performance">With performance directions</option></select></label><label>Arrangement<select id="exportVersion"></select></label></div>
+    <label class="check"><input id="exportVersionLabel" type="checkbox"> Include version identifier</label>
+    <details><summary>Select blocks to export</summary><p>Leave all unchecked for the complete active arrangement.</p><div id="exportBlocks"></div></details>
+    <textarea id="cleanLyrics" readonly rows="18" aria-label="Complete clean lyrics"></textarea>
+    <div class="actions"><button id="copyLyrics" class="accent">Copy entire lyric</button><button id="downloadLyrics">Export text</button></div><p id="copyStatus" role="status"></p>
+  </dialog>
+  <dialog id="historySheet" aria-labelledby="historyTitle"><div class="dialog-head"><h2 id="historyTitle">Complete editing history</h2><button data-close="historySheet">Close</button></div><p>Each lyric input and structural change is retained. Restoring creates a new journal entry.</p><ol id="historyList"></ol></dialog>
+  <dialog id="compareSheet" aria-labelledby="compareTitle"><div class="dialog-head"><h2 id="compareTitle">Compare versions</h2><button data-close="compareSheet">Close</button></div><div class="form-grid"><label>First version<select id="compareA"></select></label><label>Second version<select id="compareB"></select></label></div><div class="comparison"><pre id="compareTextA"></pre><pre id="compareTextB"></pre></div></dialog>
+  <dialog id="formSheet" aria-labelledby="formTitle"><form id="actionForm"><div class="dialog-head"><h2 id="formTitle"></h2><button type="button" data-close="formSheet">Cancel</button></div><div id="formFields"></div><p id="formError" role="alert"></p><button type="submit" class="accent">Apply</button></form></dialog>
+  <dialog id="recordSheet" aria-labelledby="recordTitle"><div class="dialog-head"><h2 id="recordTitle">Performance guide</h2><button id="closeRecorder">Close</button></div><p id="recordContext"></p><label>Recording name<input id="recordName" value="Performance guide"></label><label>Guide type<select id="recordKind"><option>Vocal demonstration</option><option>Spoken note</option><option>Melody guide</option><option>Instrumental guide</option><option>Harmony idea</option><option>Alternate performance</option><option>Pronunciation example</option></select></label><div class="actions"><button id="startRecorder" class="accent">Start recording</button><button id="stopRecorder" disabled>Stop</button><button id="retryRecording" hidden>Retry saving take</button></div><p id="recordStatus" role="status"></p><p id="recordElapsed"></p></dialog>
+  <input id="importFile" type="file" accept=".txt,.md,.json,text/plain,application/json" hidden>
+  <input id="attachFile" type="file" accept="audio/*" multiple hidden>
+</body>
+</html>
