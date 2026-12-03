@@ -47,3 +47,9 @@ Set or mark IN to calculate OUT from the full source selection at its current sp
 **Picture fades** and **Audio** appear near IN and OUT in Edit insertion and in Bed settings. Each fade has its own duration in 25 fps frames. Zero turns a fade off. The bed picture fades to black, or reveals a layer beneath it. An insertion picture fade reduces the layer's opacity and reveals the underlying picture. Audio fades use the shared clip controls and follow the placed audio in preview and export. Both fade types are saved in the R33 recipe.
 
 An up arrow closes an open section and a down arrow opens a closed one. Insertions has its own arrow. Open Scribe from its section. In the picker, Preview and Use sit beside each filename and open a video only on request. The R40 rollback revision is `275cccbacb784f731ff12e4e0ef089c442f7604e`.
+
+## R42 first picture at composition zero
+
+Valid source tracks may begin a few milliseconds after zero. Native preview holds their first picture, while the offline decoder returned no canvas and stopped rendering at frame0. The AspectLock export adapter now clamps only leading picture requests to each track's first timestamp. Existing timeline, source trim/rate, alpha/key treatment, placement, bed soundtrack and R33 saved recipes stay intact. Shared SxLock engine and vendor files are unchanged.
+
+A real-media browser regression remuxes an audio-bearing MP4 and a true-alpha WebM with different positive first timestamps, restores a saved placement, presses Render video, and checks decoded first-picture/background/alpha/geometry and retained audio. The exact owner case is separately retained in the release receipt. R41 rollback base: `a975a2c6d618e707c4c02fa628071a35de11e312`. Preserve original media and saved edits on rollback.
