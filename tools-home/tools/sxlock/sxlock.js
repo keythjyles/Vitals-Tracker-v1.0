@@ -61,7 +61,7 @@ async function audioContext(){
 }
 function releaseNode(n){n.onended=null;try{n.disconnect()}catch{}try{n._gain?.disconnect()}catch{}try{n.buffer=null}catch{}n._gain=null;n._clip=null;for(const list of [active,auditions]){const i=list.indexOf(n);if(i>=0)list.splice(i,1)}}
 function stopNodes(list){for(const n of [...list]){try{n.stop()}catch{}releaseNode(n)}list.length=0}
-let currentAuditionId=null,effectCursor=0,effectPreview=null,effectPreviewTimer=null;
+let currentAuditionId=null,effectCursor=0,effectPreview=null,effectPaused=null,effectPreviewTimer=null;
 function paintAuditionButtons(){for(const button of document.querySelectorAll('[data-preview-sound]')){const on=button.dataset.previewSound===currentAuditionId&&auditions.length>0;button.textContent=on?'Ⅱ Pause':'▶ Play';button.setAttribute('aria-pressed',String(on));}paintEffectPreview();document.dispatchEvent(new Event('sxlock-audition-change'));}
 function stopAuditions(){holdEffectPreview();currentAuditionId=null;auditionToken++;stopNodes(auditions);auditionGain=null;if($('libraryNowPlaying'))$('libraryNowPlaying').textContent='Preview stopped.';paintAuditionButtons()}
 function stopEffects(){scheduleToken++;clearTimeout(audioPump);audioPump=null;scheduled.clear();stopNodes(active)}
@@ -476,7 +476,7 @@ async function chooseSound(id,preserve=false){
   if(draft.sourceEndMode==='natural')$('effectSourceEnd').value='';
   $('effectLoop').checked=draft.loop;$('effectEnabled').checked=draft.enabled;
   $('hearSelected').dataset.previewSound=id;
-  effectCursor=draft.offset;$('effectSourceSeek').max=b.duration;$('effectOffset').max=b.duration;$('effectSourceEnd').max=b.duration;
+  effectCursor=draft.offset;effectPaused=null;$('effectSourceSeek').max=b.duration;$('effectOffset').max=b.duration;$('effectSourceEnd').max=b.duration;
   $('effectFitVideoEnd').hidden=!videoFile;
   $('sheetBrowse').hidden=true;$('sheetEditor').hidden=false;$('effectAudioFades').open=false;
   syncEffectTiming();paintAuditionButtons();
@@ -502,7 +502,7 @@ function effectPreviewPosition(){
  return Math.min(p.clip.sourceEnd,p.clip.offset+(p.clip.loop&&elapsed<p.clip.duration?travelled%region:Math.min(region,travelled)));
 }
 function holdEffectPreview(){
- if(effectPreview)effectCursor=effectPreviewPosition();
+ if(effectPreview){effectCursor=effectPreviewPosition();effectPaused={...effectPreview,elapsed:Math.min(effectPreview.clip.duration,effectPreview.elapsed+Math.max(0,ctx.currentTime-effectPreview.anchor))};}
  effectPreview=null;clearTimeout(effectPreviewTimer);effectPreviewTimer=null;
 }
 function paintEffectPreview(){
@@ -530,6 +530,7 @@ async function playEffectPreview(mode){
  const clip=mode==='selection'?selected:{...selected,offset:0,sourceEnd:b.duration,duration:b.duration/selected.rate,loop:false,fadeIn:0,fadeOut:0};
  const cursor=Math.max(clip.offset,Math.min(clip.sourceEnd,effectCursor));
  let elapsed=(cursor-clip.offset)/clip.rate;
+ if(effectPaused?.mode===mode&&JSON.stringify(effectPaused.clip)===JSON.stringify(clip))elapsed=effectPaused.elapsed;
  if(elapsed>=clip.duration-.00002||cursor>=clip.sourceEnd-.00002)elapsed=0;
  const soundId=draft.soundId;
  const playing=await audition(soundId,clip.volume,clip.loop,clip,elapsed);
@@ -585,7 +586,7 @@ function wireEffectTiming(){
  });
  // Preview toggles must reach audition before stopping its currently playing node.
  for(const [id,mode]of [['hearSelected','selection'],['effectSourcePlay','source']])$(id).onclick=guard(async()=>{try{await playEffectPreview(mode);$('sheetStatus').textContent='';}catch(e){$('sheetStatus').textContent=e.message;throw e;}});
- const seekSource=time=>{stopAuditions();effectCursor=Math.max(0,Math.min(sounds.get(draft?.soundId)?.buffer?.duration||0,time));paintEffectPreview();};
+ const seekSource=time=>{stopAuditions();effectPaused=null;effectCursor=Math.max(0,Math.min(sounds.get(draft?.soundId)?.buffer?.duration||0,time));paintEffectPreview();};
  $('effectSourceSeek').oninput=()=>seekSource(Number($('effectSourceSeek').value));
  $('effectSourceBack').onclick=()=>seekSource(effectPreviewPosition()-.1);
  $('effectSourceForward').onclick=()=>seekSource(effectPreviewPosition()+.1);
@@ -597,6 +598,7 @@ function wireEffectTiming(){
  $('effectFitVideoEnd').onclick=guarded(()=>{
   const start=Number($('effectStart').value),offset=Number($('effectOffset').value),rate=Number($('effectRate').value),end=effectSourceOut();
   if(!videoFile||sourceEnd()<=start)throw Error('Place the sound before the video ends.');
+  if(!Number.isFinite(offset)||offset<0||!Number.isFinite(end)||end<=offset||!Number.isFinite(rate)||rate<.1||rate>8)throw Error('Choose a valid source range and speed first.');
   const span=Math.min(sourceEnd()-start,(end-offset)/rate);
   if(!Number.isFinite(span)||span<=0)throw Error('Choose a valid source range and speed first.');
   $('effectLoop').checked=false;$('effectOutMode').value='trim';$('effectSourceEnd').value=offset+span*rate;$('effectDuration').value=span;syncEffectTiming();
