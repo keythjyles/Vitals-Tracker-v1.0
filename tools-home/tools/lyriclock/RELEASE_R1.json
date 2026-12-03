@@ -1,0 +1,187 @@
+{
+  "schema": "GS-LyricLock-Release-1",
+  "tool": "LyricLock",
+  "toolId": "GS-TOOL-LYRICLOCK",
+  "release": "R1",
+  "status": "LIVE",
+  "recordedAt": "2026-12-03T20:58:56.372596+00:00",
+  "sessionId": "GS-A2-20261203T174758402Z-154V0A79",
+  "source": {
+    "repository": "keythjyles/Vitals-Tracker-v1.0",
+    "implementationPath": "tools-home/tools/lyriclock",
+    "privateStoragePath": "tools-home/services/previewlock-api/lyriclock-store.mjs",
+    "reviewedCandidate": "9ea43117386493cce407d46bc77a38a378fa2370",
+    "releaseCommit": "668edc12ac2eab34d45a1a406750dcd3b77f16cc",
+    "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/70",
+    "protectedProductionEngines": "No AspectLock or SxLock engine edits in the LyricLock change; merge preserves concurrent authorized releases."
+  },
+  "deployment": {
+    "provider": "Render",
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "deployId": "dep-dc8rgamq1p3s739la5s0",
+    "status": "live",
+    "startedAt": "2026-12-03T18:42:50.324341Z",
+    "finishedAt": "2026-12-03T18:44:21.619481Z",
+    "method": "Targeted existing GS service only after matching skip-render commit_ignored events; no service, grant, credential or schedule created.",
+    "entry": "https://gs-previewlock-api.onrender.com/lyriclock/",
+    "songURL": "https://gs-previewlock-api.onrender.com/lyriclock/?song=song-2aa4339b-8456-4029-a59c-99c75e8458bd",
+    "healthLyricLockVersion": 1,
+    "deployedAssetChecks": [
+      {
+        "file": "index.html",
+        "match": true,
+        "sha256": "89291e30340f652cee51636c5cc4a6948d5e1b2171b023ba7629822f85f732b2"
+      },
+      {
+        "file": "app.mjs",
+        "match": true,
+        "sha256": "024f1f9c1cfec324011c370d41b427e6c71e81252f2dca454c8db15032e9a956"
+      },
+      {
+        "file": "core.mjs",
+        "match": true,
+        "sha256": "f2e8d8fb6503b3a9672097640cb5bbedd8d85dcf2c4bafe702d4dae7bbb68ea6"
+      },
+      {
+        "file": "local.mjs",
+        "match": true,
+        "sha256": "5284ba92ce2bfea1b7a57cc5bdd06f019ca2fb4559e245e9b82c74b5e8c9f65e"
+      },
+      {
+        "file": "recorder.mjs",
+        "match": true,
+        "sha256": "ad26852d9c67e52b4ce041f902355402fdfb53dd690da8e8bcd16d68e23080d0"
+      },
+      {
+        "file": "lyriclock.css",
+        "match": true,
+        "sha256": "f7db43440f59f8ce32d3f84e75b944f42ac83550c84041d002cec43d5a1505f2"
+      }
+    ]
+  },
+  "tests": {
+    "nodePassed": 247,
+    "nodeFailed": 0,
+    "independentActualChromiumScenarios": 16,
+    "workflow": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/47175408339",
+    "jobId": 144499777194,
+    "artifactId": 15761815188,
+    "companionChecks": {
+      "command": 47175408233,
+      "studio": 47175408256,
+      "cap": 47175408237,
+      "status": "success"
+    },
+    "clipRegression": {
+      "status": "PASS reused on independently verified byte-identical Clip/shared/service/workflow inputs",
+      "run": 47174576817,
+      "job": 144496808342,
+      "duplicateRun": 47175408225,
+      "duplicateFinalStatus": "cancelled",
+      "noProtectionBypass": true
+    },
+    "rootLiveOwnerChecks": [
+      {
+        "name": "Private Bent Nails fetched through live same-origin authenticated API",
+        "status": "PASS"
+      },
+      {
+        "name": "v1.1 locked six lyric editors readonly, Add block disabled",
+        "status": "PASS"
+      },
+      {
+        "name": "v1.2 separate nine-block experimental arrangement, exact source lyric capitalization retained",
+        "status": "PASS"
+      },
+      {
+        "name": "Accessible tag move up then Undo restores stable nine-block order",
+        "status": "PASS"
+      },
+      {
+        "name": "Final chorus Hide from Arrangement removes final chorus from plain preview and retains movable tag",
+        "status": "PASS"
+      },
+      {
+        "name": "Copy entire lyric completes; actual clipboard1556characters matches preview exactly after async completion",
+        "status": "PASS"
+      },
+      {
+        "name": "Reinclude final chorus, Save, Reload restores v1.2 intended full order",
+        "status": "PASS"
+      }
+    ]
+  },
+  "independentQualityControl": {
+    "verdict": "PASS",
+    "creatorReviewerSeparate": true,
+    "receipt": "INDEPENDENT_QC_R1.json",
+    "receiptSha256": "9e02d0467fb3450bcca43b8aa2fb8e64346f6481723ef63655a9d08d3451cd59",
+    "actualRuntimeInspected": true,
+    "actualPrivateProviderBytesInspected": true,
+    "privateDurableReceiptSha256": "e10a7cba00b0c487ec4251a1cf4ad241b4bc2550b708e7c5f8a33049174673b3",
+    "durableEnvelope": {
+      "providerId": "id:lnTiunUsDy8AAAAAAAAIVg",
+      "revision": "01661c0f799aee20000000338214c31",
+      "bytes": 227028,
+      "sha256": "3eb195d8c767453457418a3f00be72681b918a7e3d757718d70857990e594154",
+      "contentHash": "51599d25f753de800dbb27535b0f74a208020460c941e54f31d142fe23246f26"
+    },
+    "immutableSnapshot": {
+      "providerId": "id:lnTiunUsDy8AAAAAAAAIWg",
+      "revision": "01661c0f784091b0000000338214c31",
+      "bytes": 226219,
+      "sha256": "d8fa64c2f922dc418f1ff65905e4a969afbb53805a4d8b5442abfd60aecf4279",
+      "contentHash": "c4755f04b67432241761654774e522404c1c4068fc5fe6acbbb53791ac785743"
+    }
+  },
+  "initialSong": {
+    "title": "Bent Nails",
+    "artist": "Glasco",
+    "author": "Glasco",
+    "ownerSourceDate": "2026-12-03",
+    "ownerSourceBytes": 1914,
+    "ownerSourceSha256": "a462e9bf5566e915945a07d13cc3ebc6677e7f5623abc70c30b1a118e551287b",
+    "master": {
+      "version": "v1.1",
+      "status": "LOCKED",
+      "exactOwnerSourceRetained": true
+    },
+    "working": {
+      "label": "v1.2",
+      "status": "DRAFT",
+      "kind": "arrangement",
+      "blocks": 9,
+      "activeLines": 56,
+      "activeWords": 347,
+      "tagPosition": 6,
+      "bridgePosition": 5,
+      "finalVersePosition": 7,
+      "finalChorusPosition": 8,
+      "finalChorusIncluded": true,
+      "optionalOutroIncluded": false,
+      "artist": "Glasco",
+      "author": "Glasco"
+    },
+    "history": {
+      "events": 16,
+      "originalSeedEvents": 10,
+      "originalJournalPrefixRetained": true,
+      "completeReplayValidation": true
+    },
+    "lyricsBundledOrPublished": false,
+    "privatePreservation": "Exact raw source, locked master and combined experimental project saved and checksum-verified in the existing Bent Nails Drive folder; separate durable preservation receipts retained privately.",
+    "initialImport": "Canonical validated private snapshot and current envelope added through the existing connected Dropbox app without overwrite after browser file chooser tool interruptions; live owner editing then created verified API snapshots."
+  },
+  "knownLimitations": [
+    "Automatic Drive Manager mirroring is connection_pending in this browser. GS Dropbox current/recovery/history saves are verified; separately verified private Drive preservation copies do not establish automatic Drive mirroring.",
+    "Physical Samsung/Android microphone, speech-to-text and screen-reader behaviour were not directly tested; actual Chromium synthetic capture and measured320/390/430/1280px plus200percent lyric-size layouts passed.",
+    "Syllable counts are estimates until confirmed or overridden for musical delivery.",
+    "Recorder capture is limited to10minutes/32MiB; a song journal save is limited to32MiB."
+  ],
+  "operations": {
+    "authority": "GS Command Center",
+    "existingGS00AndGS02OwnersRetained": true,
+    "coordination": "Registered own permanent support session, independent creator/reviewer work and verified check-ins; final directed board delivery recorded separately.",
+    "noSpacesUsed": true
+  }
+}

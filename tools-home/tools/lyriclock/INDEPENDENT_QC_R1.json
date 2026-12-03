@@ -1,0 +1,680 @@
+{
+  "schema": "GS-LyricLock-Independent-Review-1",
+  "tool": "LyricLock",
+  "toolId": "GS-TOOL-LYRICLOCK",
+  "release": "R1",
+  "reviewer": "independent_qc; separate creator and reviewer executions",
+  "reviewedAt": "2026-12-03T20:58:03.417521+00:00",
+  "verdict": "PASS \u2014 implementation, actual browser runtime, production asset hashes and independently downloaded durable Bent Nails state. Automatic runtime Drive mirror remains connection_pending.",
+  "source": {
+    "repository": "keythjyles/Vitals-Tracker-v1.0",
+    "candidateCommit": "9ea43117386493cce407d46bc77a38a378fa2370",
+    "baselineCommit": "69fee155d70db2e4d0909bf5f0d71fbf703c027a",
+    "pullRequest": 70,
+    "verifiedFiles": 18,
+    "sha256": {
+      "tools-home/tools/lyriclock/index.html": "89291e30340f652cee51636c5cc4a6948d5e1b2171b023ba7629822f85f732b2",
+      "tools-home/tools/lyriclock/app.mjs": "024f1f9c1cfec324011c370d41b427e6c71e81252f2dca454c8db15032e9a956",
+      "tools-home/tools/lyriclock/core.mjs": "f2e8d8fb6503b3a9672097640cb5bbedd8d85dcf2c4bafe702d4dae7bbb68ea6",
+      "tools-home/tools/lyriclock/local.mjs": "5284ba92ce2bfea1b7a57cc5bdd06f019ca2fb4559e245e9b82c74b5e8c9f65e",
+      "tools-home/tools/lyriclock/recorder.mjs": "ad26852d9c67e52b4ce041f902355402fdfb53dd690da8e8bcd16d68e23080d0",
+      "tools-home/tools/lyriclock/lyriclock.css": "f7db43440f59f8ce32d3f84e75b944f42ac83550c84041d002cec43d5a1505f2",
+      "tools-home/services/previewlock-api/server.js": "c916962548f0cd52d8ce9810c9e1394dfcc5e0b75c26b8667ff4cb0fcb1f1931",
+      "tools-home/services/previewlock-api/drive-manager.mjs": "ebb6a8340d5d19b3fcb75b12f91efbc55956ad8627ee4d6bec07c9b6898b2a5d",
+      "tools-home/services/previewlock-api/lyriclock-store.mjs": "13fc9c8f15604954fca1e1414c150048a541c250e899c15b0375871fffc180b6",
+      ".github/workflows/lyriclock.yml": "8ca1f7ef04f9806b42e56ece91a95869297cf9a9efa153f15f33cf670391507f",
+      "tools-home/tools/lyriclock/core.test.mjs": "6d5d835c183b216ca91df2aeb854ec1ef24a8fef026c72f25fff9240392347ce",
+      "tools-home/tools/lyriclock/recorder.test.mjs": "8a75ff365daf5754147189ce1ad7a974d6fb1bc42236c99ee67b93dd647b942a",
+      "tools-home/tools/lyriclock/tests/browser.cjs": "0349a6f43d9bebbc3fc8230b813fef305fdba9b52b660aa86d6f09ca697d868f",
+      "tools-home/tools/lyriclock/tests/song-acceptance.test.mjs": "9009a9513aeacf46c75bcc4a62528f78b2135c772e0ccae88066224aef3bdea1",
+      "tools-home/tools/lyriclock/tests/recorder-acceptance.test.mjs": "bb794bb88c847f90ff6eacc8c94649a51e138b852118ef62e5981c24631babe3",
+      "tools-home/tools/lyriclock/tests/storage-acceptance.test.mjs": "47c079b018b61749c801eeef8f6eb4b0a1ce3ae3bd7017897799027380ba825c",
+      "tools-home/services/previewlock-api/lyriclock-store.test.mjs": "d6b44c00fb54688768ac21c14362e6b1fce35e48858a2a7e5460f371e0e8c171",
+      "tools-home/services/previewlock-api/lyriclock-drive.test.mjs": "5353f897efff785716ab1baa033b8507fcac5da14e7f958e2493deeb487ef738"
+    },
+    "protectedProductionToolsUnchanged": [
+      "tools-home/tools/sxlock",
+      "tools-home/tools/aspectlock"
+    ]
+  },
+  "evidence": {
+    "workflowRunId": 47175408339,
+    "jobId": 144499777194,
+    "event": "pull_request",
+    "testedMergeCommit": "91765fb",
+    "workflowUrl": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/47175408339",
+    "artifactId": 15761815188,
+    "artifactName": "lyriclock-independent-acceptance",
+    "artifactContains": [
+      "independent-browser.json",
+      "lyriclock-320.png",
+      "lyriclock-390.png",
+      "lyriclock-430.png",
+      "lyriclock-1280.png"
+    ],
+    "browserReportSha256": "8d02732df970e9a5cb55e7c0e70b126d202959cc0da63b32c544c011a296ba62"
+  },
+  "nodeTests": {
+    "passed": 247,
+    "failed": 0,
+    "scope": "Existing PreviewLock service tests plus LyricLock creator and independently authored semantic/recorder/storage cases"
+  },
+  "runtime": {
+    "passedScenarios": 16,
+    "browser": "Chromium on existing GitHub Actions worker",
+    "mode": "Actual shipped application, native controls, IndexedDB, clipboard and MediaRecorder with synthetic microphone; isolated authenticated provider fixtures",
+    "checks": [
+      {
+        "name": "Actual typing, deletion, paste and exact Unicode text journal",
+        "status": "PASS",
+        "events": 8,
+        "inputTypes": [
+          "insertText",
+          "insertText",
+          "insertText",
+          "insertText",
+          "insertText",
+          "deleteContentBackward",
+          "insertFromPaste"
+        ]
+      },
+      {
+        "name": "Manual count and phrasing preserve lyric and stay out of clean export",
+        "status": "PASS"
+      },
+      {
+        "name": "Real browser MediaRecorder encodes, stops and retains stable block recording",
+        "status": "PASS",
+        "bytes": 14465,
+        "mimeType": "audio/webm;codecs=opus"
+      },
+      {
+        "name": "Actual recording replacement, multiple attachments, rename, remove and undo retain media identity",
+        "status": "PASS"
+      },
+      {
+        "name": "Accessible reorder and actual drag/drop preserve stable recordings",
+        "status": "PASS"
+      },
+      {
+        "name": "Collapse retains export; Hide from Arrangement excludes and recovers",
+        "status": "PASS"
+      },
+      {
+        "name": "One-touch clipboard, performance mode and selected-block clean export are accurate",
+        "status": "PASS"
+      },
+      {
+        "name": "Duplicate, cursor split, merge, archive and recovery execute in actual UI",
+        "status": "PASS"
+      },
+      {
+        "name": "Reload recovers exact song/history and durable undo/redo remains usable",
+        "status": "PASS"
+      },
+      {
+        "name": "Locked master protection, separate experiment and Save As preserve source exactly",
+        "status": "PASS"
+      },
+      {
+        "name": "Uncertain successful cloud save retries idempotently without false conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "Clean phone/browser reopen receives the newer exact cloud revision from another device",
+        "status": "PASS"
+      },
+      {
+        "name": "Pending local/cloud conflict preserves a separate recovery song before reopening newer remote work",
+        "status": "PASS"
+      },
+      {
+        "name": "Visible complete journal restores an earlier point as a separate draft",
+        "status": "PASS"
+      },
+      {
+        "name": "Mobile/desktop high-contrast layout, labels, text scaling and primary touch targets",
+        "status": "PASS",
+        "layouts": [
+          {
+            "width": 320,
+            "scroll": 320,
+            "targets": [
+              {
+                "name": "Add block",
+                "height": 48,
+                "width": 288
+              },
+              {
+                "name": "Preview & copy",
+                "height": 48,
+                "width": 191.921875
+              },
+              {
+                "name": "Save",
+                "height": 48,
+                "width": 90.078125
+              },
+              {
+                "name": "Undo last change",
+                "height": 48,
+                "width": 141.640625
+              },
+              {
+                "name": "Redo last change",
+                "height": 48,
+                "width": 140.359375
+              },
+              {
+                "name": "Drag Verse to reorder",
+                "height": 48,
+                "width": 70.140625
+              },
+              {
+                "name": "Move Verse up",
+                "height": 48,
+                "width": 105.40625
+              },
+              {
+                "name": "Move Verse down",
+                "height": 48,
+                "width": 132.796875
+              }
+            ],
+            "unlabelled": []
+          },
+          {
+            "width": 390,
+            "scroll": 390,
+            "targets": [
+              {
+                "name": "Add block",
+                "height": 48,
+                "width": 149.140625
+              },
+              {
+                "name": "Preview & copy",
+                "height": 48,
+                "width": 202.859375
+              },
+              {
+                "name": "Save",
+                "height": 48,
+                "width": 113.46875
+              },
+              {
+                "name": "Undo last change",
+                "height": 48,
+                "width": 116.921875
+              },
+              {
+                "name": "Redo last change",
+                "height": 48,
+                "width": 115.609375
+              },
+              {
+                "name": "Drag Verse to reorder",
+                "height": 48,
+                "width": 70.140625
+              },
+              {
+                "name": "Move Verse up",
+                "height": 48,
+                "width": 105.40625
+              },
+              {
+                "name": "Move Verse down",
+                "height": 48,
+                "width": 132.796875
+              }
+            ],
+            "unlabelled": []
+          },
+          {
+            "width": 430,
+            "scroll": 430,
+            "targets": [
+              {
+                "name": "Add block",
+                "height": 48,
+                "width": 126.8125
+              },
+              {
+                "name": "Preview & copy",
+                "height": 48,
+                "width": 180.53125
+              },
+              {
+                "name": "Save",
+                "height": 48,
+                "width": 78.65625
+              },
+              {
+                "name": "Undo last change",
+                "height": 48,
+                "width": 196.640625
+              },
+              {
+                "name": "Redo last change",
+                "height": 48,
+                "width": 195.359375
+              },
+              {
+                "name": "Drag Verse to reorder",
+                "height": 48,
+                "width": 70.140625
+              },
+              {
+                "name": "Move Verse up",
+                "height": 48,
+                "width": 105.40625
+              },
+              {
+                "name": "Move Verse down",
+                "height": 48,
+                "width": 132.796875
+              }
+            ],
+            "unlabelled": []
+          },
+          {
+            "width": 1280,
+            "scroll": 1280,
+            "targets": [
+              {
+                "name": "Add block",
+                "height": 48,
+                "width": 200.234375
+              },
+              {
+                "name": "Preview & copy",
+                "height": 48,
+                "width": 253.953125
+              },
+              {
+                "name": "Save",
+                "height": 48,
+                "width": 152.078125
+              },
+              {
+                "name": "Undo last change",
+                "height": 48,
+                "width": 155.515625
+              },
+              {
+                "name": "Redo last change",
+                "height": 48,
+                "width": 154.21875
+              },
+              {
+                "name": "Drag Verse to reorder",
+                "height": 48,
+                "width": 72.140625
+              },
+              {
+                "name": "Move Verse up",
+                "height": 48,
+                "width": 107.40625
+              },
+              {
+                "name": "Move Verse down",
+                "height": 48,
+                "width": 134.796875
+              }
+            ],
+            "unlabelled": []
+          },
+          {
+            "width": 320,
+            "scroll": 320,
+            "targets": [
+              {
+                "name": "Add block",
+                "height": 48,
+                "width": 288
+              },
+              {
+                "name": "Preview & copy",
+                "height": 48,
+                "width": 191.921875
+              },
+              {
+                "name": "Save",
+                "height": 48,
+                "width": 90.078125
+              },
+              {
+                "name": "Undo last change",
+                "height": 48,
+                "width": 141.640625
+              },
+              {
+                "name": "Redo last change",
+                "height": 48,
+                "width": 140.359375
+              },
+              {
+                "name": "Drag Verse to reorder",
+                "height": 48,
+                "width": 70.140625
+              },
+              {
+                "name": "Move Verse up",
+                "height": 48,
+                "width": 105.40625
+              },
+              {
+                "name": "Move Verse down",
+                "height": 48,
+                "width": 132.796875
+              }
+            ],
+            "unlabelled": []
+          }
+        ]
+      },
+      {
+        "name": "Application executes without uncaught browser script errors",
+        "status": "PASS"
+      }
+    ],
+    "uncaughtScriptErrors": 0,
+    "directSongRouting": "PASS: fresh context opens requested song; requested URL overrides an unrelated cached selection and loads newer remote content"
+  },
+  "independentVisualInspection": {
+    "screenshotsInspected": [
+      "9a7bf2 320 CSS px",
+      "5f5969 390 CSS px",
+      "9ea431 final 390 CSS px"
+    ],
+    "findings": [
+      "High contrast readable text and clearly labelled native controls",
+      "Portrait wrapping without horizontal routine page scrolling",
+      "Visible drag handle and accessible move controls",
+      "Primary targets measure at least 48 CSS px high",
+      "No unlabelled visible input/select/textarea in measured scenes"
+    ],
+    "measurements": "320/390/430/1280 CSS px and 200 percent lyric scale measured by actual browser"
+  },
+  "defectsReturnedAndRetested": [
+    "Saved replay source could be rewritten behind a preserved journal prefix; immutable base guard now independently tested",
+    "Original copy implementation bypassed journal invariants; cloneSong preserves replay integrity and masters",
+    "Replacement recording metadata lost the actual saved audio ID; source identity retained and actual Replace tested",
+    "Block reordering required a visible drag handle and synchronous native drop payload capture; real handle drag and accessible movement retested",
+    "Uncertain successful cloud saves needed a retained exact transaction ID and snapshot; lost-response retry tested",
+    "Renamed recordings needed their authoritative declared name for locked-copy backup; actual rename/copy scenario tested",
+    "Cached clean copies failed to load newer cloud versions; clean two-browser-context reopen tested",
+    "Unsent local/cloud conflict must retain both copies; actual offline/newer-remote scenario restores remote while preserving a separate local recovery song",
+    "Clean recording-bearing remote loads wrote unchanged song revisions and caused false conflicts; receipt verification now reads without unnecessary content PUT, retested through two-context scenario",
+    "The final direct-song test awaited completion of asynchronous explicit song selection before inspecting IndexedDB; source identity and deep-link assertions remain unchanged"
+  ],
+  "privateInitialSong": {
+    "status": "PASS",
+    "sourceBytes": 1914,
+    "sourceSha256": "a462e9bf5566e915945a07d13cc3ebc6677e7f5623abc70c30b1a118e551287b",
+    "lockedMasterSha256": "1b97fd9951825705958af8a348ae691f8dcb68bd9485fd9f5a6b22f8fe43f5ae",
+    "experimentalDocumentSha256": "723e8f6909952b51267f90448ff9157438158d2e91ebe6bd8a0824b78f8be758",
+    "master": {
+      "label": "v1.1",
+      "status": "LOCKED",
+      "blockCount": 6,
+      "artist": "Glasco",
+      "author": "Glasco"
+    },
+    "experimental": {
+      "label": "v1.2",
+      "status": "DRAFT",
+      "kind": "arrangement",
+      "blockCount": 9
+    },
+    "checks": [
+      "Original full source retained byte for byte in locked master provenance",
+      "Six source sections independently reconstructed with exact text and internal blank lines",
+      "Locked master identical in separate master and combined document",
+      "Experimental exact nonempty lyric-line inventory equals locked source",
+      "Independent movable vocal tag retains exact source wording",
+      "Final chorus collapse stays exported; explicit exclusion removes it",
+      "Moving tag and excluding chorus never changes source master",
+      "Both complete documents pass durable replay-integrity validation"
+    ],
+    "privateLyricsPublished": false,
+    "liveAppImportVerifiedByThisReview": true,
+    "liveApplicationRecordMethod": "Owner-authorized canonical private store import, then actual live app reads/edits/saves; independent native provider byte readback"
+  },
+  "knownLimits": [
+    "Automatic runtime Drive mirroring remains connection_pending. The current live document has verified Dropbox recovery; original/master/initial experiment copies were preserved separately in private Drive by the root. Do not claim automatic verified Drive backups for new edits.",
+    "The independent reviewer executed native browser acceptance through existing Actions, inspected screenshots, verified all production static asset hashes and downloaded actual provider bytes. Only the root had the live owner-browser CUA surface.",
+    "Physical Samsung/Android microphone, speech-to-text and screen-reader behaviour were not independently exercised; Chromium recording acceptance used synthetic microphone audio.",
+    "No subjective audio-quality or musical-arrangement judgement is inferred from encoded fixture capture.",
+    "Syllable counts remain estimates until manually confirmed.",
+    "The documented 32 MiB song-history save limit and 32 MiB per-recording UI limit remain.",
+    "No private lyric bodies, private provider paths or credentials appear in this public receipt."
+  ],
+  "existingToolRegressionReuse": {
+    "status": "PASS on exactly unchanged relevant inputs; redundant latest job subsequently cancelled during dependency setup",
+    "observedAt": "2026-12-03T18:42:11.594466+00:00",
+    "passedCommit": "597b0f7d425a0abf29ef1f6d6570f54c896724a8",
+    "targetCommit": "9ea43117386493cce407d46bc77a38a378fa2370",
+    "passedRunId": 47174576817,
+    "passedJobId": 144496808342,
+    "passedRunUrl": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/47174576817",
+    "verifiedSameTrees": {
+      "tools-home/tools/cliplock": {
+        "fileCount": 29,
+        "manifestSha256": "19a956fdd3131f9b88cc2450c7972e932ccbc26a24c806a9f04a113c3d07ad5b"
+      },
+      "tools-home/shared": {
+        "fileCount": 57,
+        "manifestSha256": "d2f26baa1de74aec84a30f9e28aa7c4aea5d2151efa7c40949bcbd4da2949c5b"
+      },
+      "tools-home/services/previewlock-api": {
+        "fileCount": 60,
+        "manifestSha256": "1d3e53d160afec67fa306af2619830e08301d9ea568108e2d697687d82678ca0"
+      },
+      ".github/workflows/cliplock-checks.yml": {
+        "fileCount": 1,
+        "manifestSha256": "db91e4e73beb8482e09be869bbc605348d96bae14a44073743209a582ed1515d"
+      }
+    },
+    "onlyInterveningChange": "LyricLock browser acceptance test awaits async song selection; no application/backend/Clip/shared/workflow change",
+    "actualChecksObserved": [
+      "42 Clip Node tests passed",
+      "Caption browser selection, frames, marks, recovery and CapLock handoff passed",
+      "Video cut real picture/audio export, five-frame boundary and reload passed",
+      "Jokelet whole-video preservation, cloud-fixture recovery and editable sound passed",
+      "FrameLock/WavLock and seven shared media handoffs passed"
+    ],
+    "latestDuplicate": {
+      "runId": 47175408225,
+      "jobId": 144499776685,
+      "observedStatus": "completed",
+      "activeStep": "ffmpeg apt installation",
+      "stepStartedAt": "2026-12-03T18:35:04Z",
+      "testFailureObserved": false,
+      "conclusion": "cancelled",
+      "observedUpdatedAt": "2026-12-03T18:50:13Z"
+    },
+    "recommendation": "Completed test on identical source/workflow inputs covers regression requirement. Preserve native repository merge requirements; do not bypass or change protection."
+  },
+  "livePublicAssets": {
+    "status": "PASS",
+    "verifiedAt": "2026-12-03T18:49:55.217276+00:00",
+    "base": "https://gs-previewlock-api.onrender.com/lyriclock/",
+    "files": [
+      {
+        "name": "index.html",
+        "status": 200,
+        "bytes": 8676,
+        "sha256": "89291e30340f652cee51636c5cc4a6948d5e1b2171b023ba7629822f85f732b2",
+        "expectedSha256": "89291e30340f652cee51636c5cc4a6948d5e1b2171b023ba7629822f85f732b2",
+        "matches": true
+      },
+      {
+        "name": "app.mjs",
+        "status": 200,
+        "bytes": 39976,
+        "sha256": "024f1f9c1cfec324011c370d41b427e6c71e81252f2dca454c8db15032e9a956",
+        "expectedSha256": "024f1f9c1cfec324011c370d41b427e6c71e81252f2dca454c8db15032e9a956",
+        "matches": true
+      },
+      {
+        "name": "core.mjs",
+        "status": 200,
+        "bytes": 33427,
+        "sha256": "f2e8d8fb6503b3a9672097640cb5bbedd8d85dcf2c4bafe702d4dae7bbb68ea6",
+        "expectedSha256": "f2e8d8fb6503b3a9672097640cb5bbedd8d85dcf2c4bafe702d4dae7bbb68ea6",
+        "matches": true
+      },
+      {
+        "name": "local.mjs",
+        "status": 200,
+        "bytes": 4393,
+        "sha256": "5284ba92ce2bfea1b7a57cc5bdd06f019ca2fb4559e245e9b82c74b5e8c9f65e",
+        "expectedSha256": "5284ba92ce2bfea1b7a57cc5bdd06f019ca2fb4559e245e9b82c74b5e8c9f65e",
+        "matches": true
+      },
+      {
+        "name": "recorder.mjs",
+        "status": 200,
+        "bytes": 9378,
+        "sha256": "ad26852d9c67e52b4ce041f902355402fdfb53dd690da8e8bcd16d68e23080d0",
+        "expectedSha256": "ad26852d9c67e52b4ce041f902355402fdfb53dd690da8e8bcd16d68e23080d0",
+        "matches": true
+      },
+      {
+        "name": "lyriclock.css",
+        "status": 200,
+        "bytes": 6750,
+        "sha256": "f7db43440f59f8ce32d3f84e75b944f42ac83550c84041d002cec43d5a1505f2",
+        "expectedSha256": "f7db43440f59f8ce32d3f84e75b944f42ac83550c84041d002cec43d5a1505f2",
+        "matches": true
+      }
+    ]
+  },
+  "liveDurableRecord": {
+    "status": "PASS",
+    "verifiedAt": "2026-12-03T20:56:59.610Z",
+    "method": "Independent connected Dropbox metadata plus single-use actual-byte downloads; no browser cookie or provider credential copied",
+    "deployment": {
+      "id": "dep-dc8rgamq1p3s739la5s0",
+      "releaseCommit": "668edc12ac2eab34d45a1a406750dcd3b77f16cc"
+    },
+    "sourceMaster": {
+      "sourceSha256": "a462e9bf5566e915945a07d13cc3ebc6677e7f5623abc70c30b1a118e551287b",
+      "rawBytes": 1914,
+      "masterDocumentSha256": "1b97fd9951825705958af8a348ae691f8dcb68bd9485fd9f5a6b22f8fe43f5ae",
+      "status": "LOCKED",
+      "label": "v1.1",
+      "unchanged": true
+    },
+    "currentEnvelope": {
+      "revision": "01661c0f799aee20000000338214c31",
+      "bytes": 227028,
+      "sha256": "3eb195d8c767453457418a3f00be72681b918a7e3d757718d70857990e594154",
+      "contentHash": "51599d25f753de800dbb27535b0f74a208020460c941e54f31d142fe23246f26"
+    },
+    "immutableSnapshot": {
+      "revision": "01661c0f784091b0000000338214c31",
+      "bytes": 226219,
+      "sha256": "d8fa64c2f922dc418f1ff65905e4a969afbb53805a4d8b5442abfd60aecf4279",
+      "contentHash": "c4755f04b67432241761654774e522404c1c4068fc5fe6acbbb53791ac785743"
+    },
+    "currentArrangement": {
+      "label": "v1.2",
+      "status": "DRAFT",
+      "kind": "arrangement",
+      "blocks": 9,
+      "activeLines": 56,
+      "activeWords": 347,
+      "tagPosition": 6,
+      "bridgePosition": 5,
+      "finalVersePosition": 7,
+      "finalChorusPosition": 8,
+      "finalChorusIncluded": true,
+      "optionalOutroIncluded": false,
+      "artist": "Glasco",
+      "author": "Glasco"
+    },
+    "history": {
+      "events": 16,
+      "originalSeedEvents": 10,
+      "originalJournalPrefixRetained": true,
+      "completeReplayValidation": true
+    },
+    "checks": [
+      "Both actual downloaded file hashes and Dropbox content hashes verified",
+      "Current envelope song equals current immutable snapshot exactly",
+      "Envelope declared hash equals actual canonical song bytes",
+      "Original owner source retained byte for byte; v1.1 locked master deep-identical to authoritative private source",
+      "Final v1.2 entire block array matches pristine intended experimental arrangement",
+      "No lyric-line changes, substitutions, capitalization changes or lost repeated lines",
+      "Movable tag at6; Mama bridge5; coffin verse7; final chorus8 included; optional outro9 excluded",
+      "All ten initial source journal events retained; six real live UI changes recorded and replay validates"
+    ],
+    "storageStatus": {
+      "primary": "dropbox",
+      "status": "partial",
+      "dropboxVerified": true,
+      "drive": {
+        "verified": false,
+        "status": "connection_pending"
+      }
+    },
+    "privateReceiptFilename": "independent-live-durable-review.json"
+  },
+  "rootLiveOwnerUi": {
+    "status": "PASS; root observed actual live owner browser, independent reviewer did not control this browser",
+    "receiptSha256": "4bf8c3829e2eb8cca9f87d544693b660477e2c9d86ecbf173496ad2056a72d62",
+    "checks": [
+      {
+        "name": "Private Bent Nails fetched through live same-origin authenticated API",
+        "status": "PASS"
+      },
+      {
+        "name": "v1.1 locked six lyric editors readonly, Add block disabled",
+        "status": "PASS"
+      },
+      {
+        "name": "v1.2 separate nine-block experimental arrangement, exact source lyric capitalization retained",
+        "status": "PASS"
+      },
+      {
+        "name": "Accessible tag move up then Undo restores stable nine-block order",
+        "status": "PASS"
+      },
+      {
+        "name": "Final chorus Hide from Arrangement removes final chorus from plain preview and retains movable tag",
+        "status": "PASS"
+      },
+      {
+        "name": "Copy entire lyric completes; actual clipboard1556characters matches preview exactly after async completion",
+        "status": "PASS"
+      },
+      {
+        "name": "Reinclude final chorus, Save, Reload restores v1.2 intended full order",
+        "status": "PASS"
+      }
+    ],
+    "finalState": {
+      "version": "v1.2",
+      "status": "DRAFT",
+      "order": [
+        "Verse 1",
+        "Chorus",
+        "Verse 2",
+        "Harmonica break",
+        "Bridge",
+        "Vocal tag",
+        "Final verse",
+        "Final Chorus",
+        "Optional instrumental outro"
+      ],
+      "finalChorusIncluded": true,
+      "outroIncluded": false,
+      "activeLines": 56,
+      "activeWords": 347,
+      "estimatedSyllables": 395,
+      "saveStatus": "GS recovery saved \u00b7 Drive or recording backup pending"
+    }
+  }
+}
