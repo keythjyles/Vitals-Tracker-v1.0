@@ -1,0 +1,123 @@
+{
+  "schema": "Coach-Hank-Lesson-Treatment-1",
+  "projectId": "COACH-HANK-5LESSONS",
+  "taskId": "COACH-HANK-LESSON-3",
+  "version": "v0.1",
+  "status": "SPEC_ONLY_AWAITING_HANK_CHAT_EXPORT",
+  "owner": "/root/coach_lesson_3",
+  "coordinatingSessionId": "GS-A0-20261203T011412966Z-2C018052",
+  "leadEditOwner": "Existing Coach Hank chat, per current owner instruction",
+  "independentReviewer": "/root/coach_source_breakdown",
+  "latestOwnerDirection": {
+    "newPerspectivePerLesson": true,
+    "reversedIdenticalFramingRejected": true,
+    "activeIntroKenBurns": true,
+    "cameraEffectSpeedMultiplier": 2,
+    "preserveNarrationSpeed": true,
+    "armArtifact": "DEFERRED",
+    "heavyArtifactCrop": "DO_NOT_APPLY_IN_CURRENT_PASS",
+    "noCompetingMaster": true
+  },
+  "source": {
+    "filename": "22036.mp4",
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/22036.mp4",
+    "sha256": "c60ac6401cb0d43a545853694efd42e1adcbcf8db58f592e491c0d70becc2cff",
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "videoFrames": 1424,
+    "durationSeconds": 56.96
+  },
+  "range": {
+    "inFrame": 614,
+    "outFrameExclusive": 790,
+    "firstFrameSeconds": 24.56,
+    "exclusiveOutSeconds": 31.6,
+    "frameCount": 176,
+    "spanDurationSeconds": 7.04,
+    "lastVisibleFrame": 789,
+    "firstToLastVisibleSeconds": 7.0
+  },
+  "perspective": {
+    "description": "Right-biased upper-body portrait advancing toward an upper-chest portrait, with more room on Coach’s left. A diagonal reframing move distinguishes this span from lesson1 centered-torso framing and lesson2 lateral medium view.",
+    "actualCameraAngleChange": false,
+    "method": "Crop and pan from the same front-facing source; no invented second angle.",
+    "desiredFaceHorizontalFraction": {
+      "startApproximate": 0.52,
+      "endApproximate": 0.59
+    },
+    "headroom": "Keep the full cap and brim, eyes, beard and neckline readable. Proof frames retain them."
+  },
+  "motion": {
+    "direction": "DIAGONAL_PUSH_IN_WITH_MODEST_RIGHT_BIAS",
+    "continuousAcrossWholeSpan": true,
+    "cutsWithinSpan": 0,
+    "progressExpression": "p=(sourceFrame-614)/175 for sourceFrame614..789",
+    "easing": "LINEAR_CONTINUOUS: calibrated2xbaseline average scale velocity; no ramp ending early or static hold",
+    "start": {
+      "zoom": 1.05,
+      "cropX": 0.0,
+      "cropY": 0.0
+    },
+    "end": {
+      "zoom": 1.3096203180473662,
+      "cropX": 44.0,
+      "cropY": 12.0
+    },
+    "formulas": {
+      "zoom": "1.05 + (end.zoom-1.05)*p",
+      "cropX": "44*p",
+      "cropY": "12*p",
+      "cropWidth": "1080/zoom",
+      "cropHeight": "1920/zoom"
+    },
+    "output": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 25
+    },
+    "noArtifactHypercrop": true,
+    "firstAndLastFramesDifferent": true
+  },
+  "speedEvidence": {
+    "baselineFile": "Coach_Hank_KB_v2_2_Five_Treatments.mp4",
+    "baselineSha256": "82592ee19676f47693bde0dda3fc4b3d381ff5713ea6f09f95de856e16c9735d",
+    "measurementFile": "baseline-motion-measurement.json",
+    "method": "Fit grayscale same-frame raw-to-baseline scale/translation at f614,f702,f789 using bilinear similarity registration; approximate visual calibration, not recovered original render parameters.",
+    "baselineFirstScale": 1.075188755195303,
+    "baselineLastScale": 1.204998914218986,
+    "baselineAverageScaleUnitsPerSecond": 0.018544308431954728,
+    "proposedAverageScaleUnitsPerSecond": 0.037088616863909456,
+    "scaleVelocityRatioToMeasuredBaseline": 2.0,
+    "measurementLimit": "Mean absolute grayscale residual0.0123–0.0158 on0–1 intensity; source/encoder differences and subpixel fitting prevent an exact original-recipe claim. Camera speed remains subject to review of the new exact export."
+  },
+  "preservation": {
+    "audio": "No change. Use continuous source narration in the assembled master.",
+    "sourceTimeMapping": "Unchanged, one output frame per input frame.",
+    "newScriptMusicNarrationGeneration": false,
+    "artifactRepairApplied": false
+  },
+  "proofs": {
+    "rawAndBaselineContact": "raw-baseline-contact.jpg",
+    "proposedCompositionContact": "proposed-composition-proof.jpg",
+    "sourceFrameSamples": [
+      614,
+      702,
+      789
+    ],
+    "proofType": "Three still samples only; not an animation or whole-lesson quality approval."
+  },
+  "reviewRequirements": [
+    "Check complete motion on the actual new Hank export, not this specification.",
+    "Compare lesson2→3 and3→4 seams for distinct composition and comfortable scale change.",
+    "Confirm full cap/beard safety on all176frames, not only the three proof samples.",
+    "Check visible2xrate with no rushed narration or static ending.",
+    "Do not gate this KB pass on the deferred arm defect."
+  ],
+  "limits": [
+    "No final clip rendered or published here.",
+    "No auditory review; source timing and audio were not altered.",
+    "Single front-facing source permits new framing, not a new physical camera viewpoint.",
+    "The exact new export/hash has not arrived; final readiness is not established."
+  ]
+}
