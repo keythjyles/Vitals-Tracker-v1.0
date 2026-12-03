@@ -109,7 +109,7 @@ export async function listLyricSongs(db) {
   const {song, storage} = data.data;
   checkSong(song);
   const version = song.versions.find(x => x.id === song.currentVersionId);
-  songs.push({id: song.id, title: song.title, artist: song.artist, author: song.author, version: version?.label, status: version?.status, updatedAt: song.updatedAt, archived: Boolean(song.archivedAt), revision: data.rev, storage});
+  songs.push({id: song.id, title: song.title, artist: song.artist, author: song.author, collection: song.collection || version?.collection || '', version: version?.label, status: version?.status, updatedAt: song.updatedAt, archived: Boolean(song.archivedAt), revision: data.rev, storage});
  }
  return {songs: songs.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))};
 }
