@@ -1,0 +1,48 @@
+#gs-composition-planner{color-scheme:light dark;--cp-bg:light-dark(#ffffff,#171a1f);--cp-fg:light-dark(#171a1f,#f1f3f5);--cp-muted:light-dark(#515963,#bbc2cc);--cp-line:light-dark(#d5dbe2,#454d59);--cp-panel:light-dark(#f2f4f7,#222832);--cp-action:light-dark(#174a74,#add5f5);--cp-action-fg:light-dark(#ffffff,#122331);--cp-error:light-dark(#a72328,#ffb5b5);--cp-focus:light-dark(#275e88,#98cff6);font-family:system-ui,sans-serif;font-size:16px;color:var(--cp-fg);background:var(--cp-bg);border-radius:16px;padding:16px;box-sizing:border-box;max-width:736px;margin:auto}
+#gs-composition-planner *{box-sizing:border-box}
+#gs-composition-planner [hidden]{display:none!important}
+#gs-composition-planner h2,#gs-composition-planner h3,#gs-composition-planner p{margin:0;font-size:1rem;font-weight:500}
+#gs-composition-planner .cp-header{padding-right:90px;display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+#gs-composition-planner .cp-version,#gs-composition-planner .cp-secondary{font-size:.82rem;color:var(--cp-muted);font-weight:400}
+#gs-composition-planner .cp-stage{background:#080b0f;display:flex;justify-content:center;align-items:center;border-radius:10px;overflow:hidden;min-height:140px;position:relative}
+#gs-composition-planner canvas{display:block;max-width:100%;max-height:350px;width:auto;height:auto;aspect-ratio:9/16}
+#gs-composition-planner .cp-empty{position:absolute;inset:24px;display:grid;place-content:center;text-align:center;color:#f3f5f7;gap:8px;pointer-events:none}
+#gs-composition-planner .cp-clock{font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem;margin:8px 0;color:var(--cp-muted)}
+#gs-composition-planner button,#gs-composition-planner select,#gs-composition-planner input,#gs-composition-planner textarea{font:inherit}
+#gs-composition-planner button{color:var(--cp-fg);background:var(--cp-panel);border:1px solid var(--cp-line);border-radius:8px;min-height:40px;padding:8px 12px;cursor:default}
+#gs-composition-planner button:disabled{opacity:.5}
+#gs-composition-planner .cp-primary{color:var(--cp-action-fg);background:var(--cp-action);border-color:transparent}
+#gs-composition-planner .cp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#gs-composition-planner .cp-transport{justify-content:flex-end;margin:8px 0}
+#gs-composition-planner .cp-seek{width:100%;margin:4px 0;accent-color:var(--cp-action);min-height:32px}
+#gs-composition-planner .cp-section{margin-top:14px;padding-top:12px;border-top:1px solid var(--cp-line)}
+#gs-composition-planner .cp-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#gs-composition-planner .cp-layer-list{display:grid;gap:4px;margin:8px 0}
+#gs-composition-planner .cp-layer{display:flex;align-items:center;gap:6px;border-radius:8px;background:var(--cp-panel);padding:4px 6px}
+#gs-composition-planner .cp-layer[data-selected=true]{outline:2px solid var(--cp-focus);outline-offset:-2px}
+#gs-composition-planner .cp-layer label{display:flex;align-items:center;min-width:40px;min-height:40px;justify-content:center}
+#gs-composition-planner .cp-layer input{width:20px;height:20px;accent-color:var(--cp-action)}
+#gs-composition-planner .cp-layer button{flex:1;min-width:0;text-align:left;border:0;background:transparent;overflow-wrap:anywhere;padding:6px}
+#gs-composition-planner .cp-layer small{display:block;color:var(--cp-muted);font-size:.78rem;font-weight:400;margin-top:3px}
+#gs-composition-planner .cp-field{display:grid;gap:5px;min-width:0}
+#gs-composition-planner .cp-field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem}
+#gs-composition-planner .cp-field input[type=range]{width:100%;min-height:34px;accent-color:var(--cp-action)}
+#gs-composition-planner .cp-field input[type=number]{width:88px;text-align:right;padding:6px;border:1px solid var(--cp-line);border-radius:6px;background:var(--cp-bg);color:var(--cp-fg);min-height:36px;font-variant-numeric:tabular-nums}
+#gs-composition-planner .cp-field input[type=text],#gs-composition-planner .cp-field textarea,#gs-composition-planner select{width:100%;background:var(--cp-bg);color:var(--cp-fg);border:1px solid var(--cp-line);border-radius:6px;padding:8px;min-height:40px;min-width:0}
+#gs-composition-planner .cp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#gs-composition-planner .cp-wide{grid-column:1/-1}
+#gs-composition-planner .cp-toggle{display:flex;gap:8px;align-items:center;min-height:40px;font-size:.9rem}
+#gs-composition-planner .cp-toggle input{width:20px;height:20px;accent-color:var(--cp-action)}
+#gs-composition-planner .cp-library{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
+#gs-composition-planner .cp-status{font-size:.85rem;font-weight:400;color:var(--cp-muted);margin-top:10px;overflow-wrap:anywhere;min-height:20px}
+#gs-composition-planner .cp-status[data-error=true]{color:var(--cp-error)}
+#gs-composition-planner details{margin-top:12px}
+#gs-composition-planner summary{min-height:40px;display:list-item;padding-top:10px}
+#gs-composition-planner .cp-handoff{width:100%;margin-top:12px}
+#gs-composition-planner .cp-result video{display:block;max-width:100%;max-height:320px;margin:10px auto}
+#gs-composition-planner .cp-selection{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#gs-composition-planner .cp-selection label{font-size:.85rem;display:flex;gap:6px;align-items:center}
+#gs-composition-planner .cp-selection input{width:75px;min-height:36px;border:1px solid var(--cp-line);border-radius:6px;padding:5px;background:var(--cp-bg);color:var(--cp-fg)}
+#gs-composition-planner .cp-note{font-size:.82rem;color:var(--cp-muted);font-weight:400;margin-top:8px}
+#gs-composition-planner button:focus-visible,#gs-composition-planner input:focus-visible,#gs-composition-planner select:focus-visible,#gs-composition-planner textarea:focus-visible{outline:3px solid var(--cp-focus);outline-offset:2px}
+@media(max-width:420px){#gs-composition-planner{padding:12px;border-radius:12px}#gs-composition-planner .cp-fields{grid-template-columns:1fr}#gs-composition-planner button{min-height:44px}#gs-composition-planner .cp-field input[type=range]{min-height:44px}#gs-composition-planner .cp-clock{font-size:.82rem}#gs-composition-planner .cp-header{padding-right:70px}#gs-composition-planner .cp-transport{gap:6px}#gs-composition-planner .cp-transport button{padding:8px 10px}}

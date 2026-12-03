@@ -1,5 +1,9 @@
 # GS video tools master plan
 
+## December 3, 2026 — authorized in-chat composition planner
+
+Keyth authorized an in-chat video preview with selectable preloaded audio/graphic layers and exact sliders. The result is a source-bound blueprint handed directly to an existing specialist for final rendering. The isolated [Composition Planner R1](tools/composition-planner/README.md) adds that conversation interface, typed timing/geometry/audio recipe and browser draft capture. It does not change existing CapLock/SxLock/AspectLock engines or adopt the earlier unapproved shell. Original asset identities and current numbered task ownership remain intact. Actual inline microphone denial is reported; preview capture and source/CI/deployment receipts are distinct. See its release receipt for the exact independent verification and remaining host limitations.
+
 ## December 3, 2026 — media insertion alignment
 
 The existing AspectLock repair team subsequently completed R42 with independent render and delivery verification. R43 supplies the final shared Insert media adapter after that completed repair, preserving its renderer, native overlay flow and R33 recipe. The alignment now carries original bed/overlay bytes, clock and native checkpoint into the common timeline; it does not offer a stale render. See the exact per-tool and integrated release receipts for actual CI/deployment state.

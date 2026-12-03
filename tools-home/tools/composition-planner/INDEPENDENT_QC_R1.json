@@ -1,0 +1,161 @@
+{
+  "schema": "GS-Composition-Independent-QC-1",
+  "release": "R1",
+  "reviewer": "/root/composition_qc",
+  "at": "2026-12-03T18:35:01.883809+00:00",
+  "status": "PASS",
+  "scope": "In-chat composition planning, typed layer adjustments, exact blueprint handoff and real-time draft capture. This is not approval of a finished production composition.",
+  "sourceHashes": {
+    "blueprint.js": "bc65b8397ffd7ca4bac1b5f0873eaae749d41f727ad443a2d84aabba9c92b99c",
+    "media.js": "87cd39da7cf7e0cd2fe85b31d85a61a5fd62f776d386db02c465a23ace39f55a",
+    "app.js": "1273e9dcc6f3b74291c4fb885508218fd1152a6f34907f5e5de81ce18a636b22",
+    "planner.css": "317495583d384746e07d80cbf85e49c58c99abca6c3f53ec8410764453bd7486",
+    "index.html": "bfe4c70677df1875ba0a6b558d899719a2111b70ccae36089ec88fc45e15285c",
+    "build-inline.py": "d1dd4335959677766bdfba4c6f562944c5a2a74240968818383246aca9bb3b88",
+    "acceptance.mjs": "0bda54e7844bd94ff417294b510d7b47ecf40949750f7f632eb42b1ecd8cfc96",
+    "services/previewlock-api/composition-planner.mjs": "bcffa90ddef6b424dabfa59f4f48d40242e2d54d598028e538561ce81bf588ab",
+    "services/previewlock-api/composition-planner.test.mjs": "a10f6e419daa7097c4b4275c75f095c6fbef9832cc03db19a29ffff7b554956d",
+    "services/previewlock-api/server.js": "f5a036ac570038b57379bba47453c312efa59920ae88786e73be5d9a15506088"
+  },
+  "inlineFragment": {
+    "bytes": 761025,
+    "sha256": "a14371016bb777023de245e46e1a80b76f30b12e5522a15b108ed91c953b6c0e"
+  },
+  "verification": {
+    "sourceUi": {
+      "status": "pass",
+      "checks": [
+        "actual video, audio and graphic file import; source hashes and native duration preserved",
+        "working volume slider, exact source IN/OUT with natural-end blank, unchanged1\u00d7 rate, mute/solo and fades",
+        "layer inclusion, reusable insertion and independent picture sliders/text content",
+        "phone320/390 and desktop736 layout: controls fit, portrait preview cropped within surface",
+        "AI handoff uses exact current blueprint in synchronous user gesture; local files remain honestly unresolved",
+        "Play section honors bounds and actual UI render produces decoded video+audio"
+      ],
+      "javascriptErrors": []
+    },
+    "actualInlineSandbox": {
+      "status": "pass",
+      "checks": [
+        "actual embedded proxies match source manifest; original full-quality source hashes/provider IDs retained",
+        "actual private inline loads3 media sources under production-style sandbox; microphone honestly disabled",
+        "full song is seekable near its actual end; exact source trim/rate and original identity survive",
+        "actual wrapper host bridge preserves staged values and selected layer through reload",
+        "actual in-chat layout at phone320/390 and desktop736 fits without horizontal clipping",
+        "actual sandbox captures Coach/music/doink section into decodable video+audio",
+        "actual sandbox user-click handoff packages exact original refs/settings and optional disabled choice"
+      ],
+      "javascriptErrors": []
+    },
+    "independentMediaEngine": {
+      "status": "pass",
+      "checks": [
+        "real fixture sources prepared; independent source trim and timeline placement",
+        "decoded original picture + independently timed graphic boundaries",
+        "real capture decoded independently; picture and audio present",
+        "actual mixed capture muted",
+        "actual mixed capture solo",
+        "blank OUT means actual natural source end without time stretch"
+      ]
+    },
+    "actualInlineDraft": {
+      "capture": {
+        "bytes": 163782,
+        "duration": 1.6000000000000014,
+        "mimeType": "video/webm;codecs=vp9,opus",
+        "start": 58.8
+      },
+      "decodedDuration": 1.59,
+      "streams": [
+        {
+          "codec_name": "vp9",
+          "codec_type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec_name": "opus",
+          "codec_type": "audio"
+        }
+      ]
+    },
+    "decodedAudio": {
+      "status": "pass",
+      "measurements": {
+        "mix": {
+          "seconds": 3.0,
+          "before440": 0.08854055878156107,
+          "during440": 0.08808512839595972,
+          "during997": 0.00010400825411880758,
+          "during1499": 0.0705354354039042,
+          "after440": 0.08839185726655158,
+          "after1499": 0.00010040406400394584
+        },
+        "muted": {
+          "seconds": 3.0,
+          "before440": 0.08869791880427882,
+          "during440": 0.08826168857845726,
+          "during997": 3.247680394167655e-05,
+          "during1499": 3.398041022213161e-05,
+          "after440": 0.08793893590095034,
+          "after1499": 3.4511549705984876e-05
+        },
+        "solo": {
+          "seconds": 3.0,
+          "before440": 0.0,
+          "during440": 5.817917370208123e-05,
+          "during997": 0.00013867899397644338,
+          "during1499": 0.07051266148668983,
+          "after440": 1.7699535643643855e-61,
+          "after1499": 3.214936933300355e-48
+        }
+      }
+    },
+    "sandboxCapabilities": {
+      "secure": true,
+      "opaqueOrigin": true,
+      "mediaDevices": true,
+      "mediaRecorder": true,
+      "captureStream": true,
+      "microphone": {
+        "ok": false,
+        "name": "SecurityError",
+        "message": "Invalid security origin"
+      },
+      "capture": {
+        "ok": true,
+        "bytes": 28701,
+        "mimeType": "video/webm;codecs=vp9,opus",
+        "audioTracks": 1,
+        "videoTracks": 1
+      }
+    },
+    "serviceReview": {
+      "authentication": "Owner authentication is required before blueprint read/write. Existing board workers are denied.",
+      "concurrency": "Immutable snapshots, request-id reconciliation and Dropbox revision CAS preserve existing versions.",
+      "dataHandling": "Bounded JSON; rejects path traversal, transient media and credential-bearing references; no production binary or credentials in recipe records.",
+      "tests": "Independent rerun:10 service tests pass.",
+      "liveProviderVerification": false
+    }
+  },
+  "limitations": [
+    "Microphone recording is unavailable in this opaque-origin inline host; recording controls remain disabled with an explicit reason.",
+    "Actual inline sources are lightweight full-length proxies. The blueprint retains original source identities and settings; the final specialist render must use and hash-check the originals.",
+    "Blueprint handoff was verified with an explicit host-call spy inside a real user gesture. This does not claim that the owner clicked, another conversation was notified, or a specialist render completed.",
+    "Wrapper persistence was verified in the local host bridge. Cross-device durable cloud preservation is separate.",
+    "Existing-service route was reviewed and fixture-tested; this report does not establish deployment or a live authenticated cloud save.",
+    "Physical Android device playback and subjective music/voice balance remain owner-device checks."
+  ],
+  "rerun": {
+    "command": "node tools-home/tools/composition-planner/acceptance.mjs",
+    "requirements": [
+      "ffmpeg",
+      "Playwright Chromium"
+    ],
+    "configuration": [
+      "COMPOSITION_QC_DATA overrides temporary fixture/output directory.",
+      "BROWSER_EXECUTABLE and PLAYWRIGHT_MODULE select an installed runtime.",
+      "Synthetic fixture media is generated when missing; no production media is required."
+    ]
+  }
+}
