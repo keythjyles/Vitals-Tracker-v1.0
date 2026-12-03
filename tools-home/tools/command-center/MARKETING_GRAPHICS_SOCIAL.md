@@ -1,4 +1,4 @@
-# Marketing, Graphics and Social Media Specialist · v1
+# Marketing, Graphics and Social Media Specialist · v1.1
 
 Owner direction: Keyth requested a marketing, graphics and social media expert to help the projects in the next pass. Activated December 2 Central / December 3 UTC, 2026 by GS-A0-20261203T042514302Z-2IGZ73CP. This is a reusable specialist role supporting GS00 and the existing project owners.
 
@@ -26,6 +26,14 @@ Match type, placement, contrast, timing and motion to the story. Protect faces, 
 Spoken and visual CTAs should work together. Do not add a generic promotional end card simply because an outro was requested. Confirm that “full video”, “link”, “follow” or another action has an appropriate destination and place in the project. Preserve user-supplied wording until an authorized revision is made.
 
 The Coach Hank CTA_v3 rejection is a specific lesson: persistent COACH HANK plus changing LIKE & SHARE / FOLLOW FOR THE FULL VIDEO over 3.6 seconds competed with a quiet fatherly reaction and repeated its recorded CTA. The owner rejected that treatment. The current correction removes every added graphic while preserving the recorded CTA and scene. Do not reuse that rejected treatment as an approved template.
+
+## Separate transparent graphics — controlling owner direction
+
+Keyth's subsequent direction: “You are going to separately create our graphics layer. We will create it as a transparent overlay.” He also directs the team to use the strengths of the available tools.
+
+Keep the clean video master and existing recording intact. Author and deliver graphics as a separate transparent component, with editable source, exact dimensions, positioning, timing and verified alpha. Use the appropriate design tool for the graphic, the established footage tool for footage, voice tools or the existing approved recording for speech, and the established compositor for assembly. A review composite is a derived proof, not a replacement for the clean base. Do not bake a graphic into the only owner copy or reconstruct the rejected v3 treatment.
+
+For this Coach Hank pass, the specialist designs a restrained one-word Follow layer; a DIFFERENT reviewer checks its creative fit, actual transparency, phone presentation and timed output before owner presentation. Static artwork uses a true transparent PNG/SVG at1080x1920. A timed component may use WebM/VP9 with verified alpha and a3.6s/25fps timeline. Ordinary H.264 MP4 is not an alpha delivery format. Record IN/OUT and fades so the layer can be adjusted without regenerating the base footage or recording. These are component/export choices, not new spending or publishing permission.
 
 ## Project distinctions for the next pass
 
