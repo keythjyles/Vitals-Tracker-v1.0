@@ -1,7 +1,7 @@
 {
   "schema": "GS-MediaInsert-Release-1",
   "date": "2026-12-03",
-  "status": "PHASE1_DEPLOYED_VERIFIED_R43_FINAL_ADAPTER_QC_PASSED_CI_PENDING",
+  "status": "DEPLOYED_VERIFIED_COMPLETE",
   "ownerSession": "GS-A0-20261203T161020773Z-4FEA569E",
   "baselineRollback": "a975a2c6d618e707c4c02fa628071a35de11e312",
   "branch": "gs-media-alignment-20261203",
@@ -55,18 +55,8 @@
       "finding": "Timeline rows now share stable clip IDs; old preview visibility selectors matched both a row and the media layer. Narrowed exact preview selectors to .media-layer. Directory search also exposed missing caption discoverability after description wording; retained captions in multipurpose tool description."
     }
   ],
-  "protectedSourceUnchanged": [
-    "tools-home/tools/aspectlock/export.mjs",
-    "tools-home/tools/aspectlock/composition.mjs",
-    "tools-home/tools/aspectlock/media-source.mjs",
-    "tools-home/tools/aspectlock/toolbox.mjs",
-    "tools-home/tools/aspectlock/editor.css",
-    "tools-home/tools/sxlock/",
-    "tools-home/shared/player-shell.mjs",
-    "tools-home/shared/player-shell.css"
-  ],
   "sharedGuardChange": "Only explicit Sx timeline item-selection opt-in; no empty-space seek, drag or retiming; other consumers retain guard.",
-  "aspectLock": "Original R42 render repair COMPLETE; final R43 shared-media adapter independently passed source/native-state and unchanged real-render checks. Follow-up CI/deployment pending.",
+  "aspectLock": "R42 repair preserved. R43 shared media adapter deployed and independently verified live; original bed/overlay bytes, native clocks and full R33 checkpoint remain recoverable.",
   "deployment": {
     "merged": true,
     "codeCommit": "f42243855137eb802033b644198ffa2432a506ba",
@@ -106,7 +96,7 @@
   },
   "finalAdapter": {
     "branch": "gs-aspectlock-media-insert-20261203",
-    "status": "INDEPENDENT_QC_PASS_CI_PENDING",
+    "status": "DEPLOYED_INDEPENDENT_LIVE_QC_PASS",
     "receipt": "../tools/aspectlock/MEDIA_INSERT_R43.json",
     "independentQC": "qc/ASPECTLOCK_R43_QC_20261203.json",
     "nativeRendererPreserved": true,
@@ -114,11 +104,64 @@
     "typedSourceChoices": "Original bed or overlay into existing image/video/sound composition timeline; native video-overlay flow labeled Overlay",
     "privacyMapping": "backgroundTreatment\u2192R33.key;sourceRate\u2192R33.playbackRate; complete native settings independently restored and compared",
     "postRenderAvailability": "Source metadata-ready1 remains transferable after native Render; adapter-only gate corrected",
-    "clock": "Raw source seconds/native frame retained; common25fps navigation rounds nearest,\u226420ms"
+    "clock": "Raw source seconds/native frame retained; common25fps navigation rounds nearest,\u226420ms",
+    "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/69",
+    "reviewedHead": "c466ee8dd60b13590450ece71f5cc1d4c7084c95",
+    "mergeCommit": "0d24a37b4658d3c62ae4851ed24088f6c0e4f2c5",
+    "releaseChecks": {
+      "CapLock": {
+        "run": 47160517771,
+        "conclusion": "success"
+      },
+      "Clipper": {
+        "run": 47160517874,
+        "conclusion": "success"
+      },
+      "Studio": {
+        "run": 47160501805,
+        "conclusion": "success"
+      },
+      "Command": {
+        "run": 47160517799,
+        "stateAtMerge": "in_progress during browser dependency installation",
+        "runtimeChanged": false,
+        "sameRuntimeEarlierSuccess": 47153714701,
+        "conclusion": "success",
+        "completedAfterMerge": true
+      }
+    },
+    "pagesRun": 47162074554,
+    "pagesConclusion": "success",
+    "allFinalHeadReleaseChecksPassed": true,
+    "liveReceipt": "qc/LIVE_ASPECTLOCK_R43_20261203.json",
+    "liveSourceIntegrity": "LIVE_SOURCE_INTEGRITY_R43_20261203.json",
+    "liveReviewedFiles": 45,
+    "liveMatchedFiles": 45,
+    "liveLoadedSourceMatches": 20,
+    "independentActualExports": "Positive-PTS alpha, clear tail, exclusive OUT8, actual downloaded/decoded outputs, source handoffs after render and both ordinary native-source choices passed",
+    "phoneViewportChecks": "320px and 390px; browser emulation only",
+    "nativeOverlayAndRailGeometry": "pass; original controls retained",
+    "liveReceiptSha256": "2c30061dce09742ace11f005f9fc035bf8b9a0c45676b821f7d18cfbfb95adb0",
+    "liveIndependentReport": "qc/LIVE_ASPECTLOCK_R43_20261203.md",
+    "liveVisualReview": "PASS: no actionable regression in synthetic-media scope; downloaded renders byte-identical to accepted local exports"
   },
   "postMergeDuplicateSxCI": {
     "run": 47154727957,
     "initialOutcome": "cancelled during ffmpeg installation before application tests",
-    "action": "Specific job144425501633 rerun submitted; exact Sx code already passed PR47153714778 and live checks"
-  }
+    "action": "Specific cancelled media job144425501633 was rerun without source changes",
+    "rerunJob": 144438898156,
+    "finalOutcome": "success"
+  },
+  "completedAt": "2026-12-03T17:29:45.842300+00:00",
+  "liveToolsURL": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/",
+  "protectedSourceUnchangedInFinalAdapter": [
+    "tools-home/tools/aspectlock/export.mjs",
+    "tools-home/tools/aspectlock/composition.mjs",
+    "tools-home/tools/aspectlock/media-source.mjs",
+    "tools-home/tools/aspectlock/toolbox.mjs",
+    "tools-home/tools/aspectlock/editor.css",
+    "tools-home/tools/sxlock/",
+    "tools-home/shared/player-shell.mjs",
+    "tools-home/shared/player-shell.css"
+  ]
 }

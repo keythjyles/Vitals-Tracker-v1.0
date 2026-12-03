@@ -1,6 +1,6 @@
 {
   "schema": "GS-AspectLock-R43-MediaInsert-Candidate-1",
-  "status": "IMPLEMENTED_CREATOR_AND_INDEPENDENT_QC_PASSED_CI_PENDING",
+  "status": "DEPLOYED_INDEPENDENT_LIVE_QC_PASSED",
   "recordedAt": "2026-12-03T17:07:21.845059+00:00",
   "creator": "/root/cross_tool_insert",
   "coordinator": "GS-A0-20261203T161020773Z-4FEA569E",
@@ -532,5 +532,15 @@
     "renderChecks": "Actual positive-PTS/alpha-tail/exclusive-OUT renders passed with protected R42 engines byte-identical",
     "handoffChecks": "Exact source bytes/time and complete restored R33 checkpoint after sanitizer, cancellation, native Overlay and post-render metadata-only availability passed"
   },
-  "CIEnvironmentCorrection": "CapLock workflow now reuses installed ffmpeg with the same guarded fallback already used by Clipper. Initial R43 hosted checks stalled at an unconditional apt ffmpeg install before any browser tests. The browser suite and its dependencies remain required."
+  "CIEnvironmentCorrection": "CapLock workflow now reuses installed ffmpeg with the same guarded fallback already used by Clipper. Initial R43 hosted checks stalled at an unconditional apt ffmpeg install before any browser tests. The browser suite and its dependencies remain required.",
+  "deployment": {
+    "mergeCommit": "0d24a37b4658d3c62ae4851ed24088f6c0e4f2c5",
+    "reviewedHead": "c466ee8dd60b13590450ece71f5cc1d4c7084c95",
+    "pagesRun": 47162074554,
+    "pagesConclusion": "success",
+    "allFinalHeadReleaseChecksPassed": true,
+    "liveReceipt": "../../audits/qc/LIVE_ASPECTLOCK_R43_20261203.json",
+    "sourceIntegrity": "../../audits/LIVE_SOURCE_INTEGRITY_R43_20261203.json",
+    "integratedRelease": "../../audits/MEDIA_INSERT_RELEASE_20261203.json"
+  }
 }
