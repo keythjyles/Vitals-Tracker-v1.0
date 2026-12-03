@@ -1084,7 +1084,7 @@ if(UNIVERSAL_INSERT){
   end:()=>compositionFrames(project,bedFrames),extendedFrames:()=>project.canvas?compositionFrames(project):bedFrames&&maxFrame>=bedFrames?maxFrame+1:0,epoch:()=>projectEpoch,pause:()=>{if(isPlaying())frame=Math.min(maxFrame,Math.round(timelineFrame()));pause();draw();},say,change,api,
   attach:(c,blob)=>layers.attach(c,blob,{autoKey:false}),detach:id=>layers.detach(id),select:id=>{selectClip(id);editMode=clipCurrent()?.type==='audio'?'view':'move';project.editFocus='overlay';render();},seek,closeProperties:closeClipProperties});
  $('emptyMediaInsert').onclick=()=>toolboxUI.open();
- if(!TOOLBOX_MODE){$('railImport').textContent='Import captions';$('railImport').onclick=()=>{$('captionImport').showModal();renderCaptionImport();};}
+ if(!TOOLBOX_MODE){$('railImport').textContent='Import captions';$('railImport').onclick=openCaptionImport;}
  render();
 }
 

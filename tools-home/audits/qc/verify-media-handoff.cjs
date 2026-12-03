@@ -2,7 +2,7 @@
 const {server,sha,data}=require('./verify-media-insert.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
-const original='/tmp/sx-media-audit/fixture_30fps.mp4';
+const original=process.env.NATIVE30_SOURCE||'/tmp/sx-media-audit/fixture_30fps.mp4';
 const edit=async(page,id,value)=>{await page.locator('#'+id).fill(String(value));await page.locator('#'+id).press('Tab');};
 const draft=page=>page.evaluate(()=>JSON.parse(localStorage.getItem(document.documentElement.dataset.caplockDraftKey||'gs_caplock_draft_v1')));
 const semantic=clips=>clips.map(c=>({...c,ref:{kind:c.ref.kind,name:c.ref.name,path:c.ref.path||'',size:c.ref.size}}));
@@ -11,7 +11,7 @@ async function receive(popup){await popup.waitForURL(/mediaInsert=/);await popup
 async function record(page,id){return page.evaluate(async id=>{const {readMediaInsert}=await import('/tools-home/shared/media-insert.mjs');const r=await readMediaInsert(id);return {...r,blob:undefined};},id);}
 async function render(page,name){await page.locator('#toolboxClose').click();await page.locator('#capExportSection').evaluate(d=>d.open=true);const d=page.waitForEvent('download',{timeout:120000});await page.locator('#saveVideo').click();const p=path.join(data,name);await(await d).saveAs(p);return {path:p,sha256:sha(p),bytes:fs.statSync(p).size};}
 (async()=>{const s=await server();let browser;const report={at:new Date().toISOString(),checks:[],files:{},errors:[]};try{
- browser=await chromium.launch({executablePath:'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process','--autoplay-policy=no-user-gesture-required']});
+ browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process','--autoplay-policy=no-user-gesture-required']});
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true});context.on('page',p=>{p.on('pageerror',e=>report.errors.push(e.message));p.on('dialog',d=>d.accept());});const base='http://127.0.0.1:'+s.address().port;
  const ordinary=await context.newPage();await ordinary.goto(base+'/tools-home/tools/caplock/');await ordinary.locator('#newVideoFile').setInputFiles(path.join(data,'qc-bed.mp4'));await ordinary.waitForFunction(()=>document.querySelector('#itemCount').textContent==='1');const ordinaryDraft=await ordinary.evaluate(()=>localStorage.getItem('gs_caplock_draft_v1'));
  const page=await context.newPage();await page.goto(base+'/tools-home/tools/cliplock/?mode=video');await page.locator('#videoFile').setInputFiles(original);await page.waitForFunction(()=>!document.querySelector('#play').disabled);

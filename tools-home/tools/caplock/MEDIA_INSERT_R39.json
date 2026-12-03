@@ -71,7 +71,8 @@
       "phaseRoundTrip": true,
       "staleWriteRetainedEdit": true,
       "reloadRecovered": true,
-      "pageErrors": []
+      "pageErrors": [],
+      "asyncReadiness": "PASS after waiting exact placed count1 following typed Toolbox selection."
     },
     "independentMixedExport": {
       "reviewer": "/root/independent_qc",
@@ -92,17 +93,86 @@
         390,
         430
       ],
-      "handoffNamespaceAndReloadRecheck": "pending separate independent receipt"
+      "handoffNamespaceAndReloadRecheck": "PASS: ordinary standalone draft byte-identical, isolated handoff original+added PNG retained across same-ID reload; native30fpsF37 mapped through1.233333s toCapF31."
     },
     "syntaxAndWhitespace": "node --check on entry+Toolbox and git diff --check passed",
     "integratedGithubCI": "pending root commit",
     "deployment": "not claimed",
     "physicalAndroid": "not verified",
-    "productionPrivateCloud": "not operated by this change; saved-cloud tests are explicit authenticated fixtures"
+    "productionPrivateCloud": "not operated by this change; saved-cloud tests are explicit authenticated fixtures",
+    "independentFirstMedia": {
+      "reviewer": "/root/independent_qc",
+      "status": "PASS",
+      "audioFirst": {
+        "source": "WavLock selected0.5\u20131.5second component",
+        "width": 540,
+        "height": 960,
+        "frames": 25,
+        "durationSeconds": 1,
+        "picture": "decoded black portrait",
+        "decodedAudioRMS": 0.07046
+      },
+      "imageFirst": {
+        "width": 540,
+        "height": 960,
+        "frames": 25,
+        "durationSeconds": 1,
+        "picture": "correct red/blue2:1still and letterbox",
+        "portableProjectReconnect": "PASS"
+      },
+      "pageErrors": []
+    },
+    "existingLayerZeroFixture": {
+      "status": "PASS",
+      "coverage": [
+        "native36frame30fpssource trimmed to9compositionframes",
+        "actualtrimmedaudioandpixelchecks",
+        "append at exclusiveend",
+        "prepend audio",
+        "undo/replace",
+        "resume without source reselection",
+        "actual75frame3secondrecoveredexport"
+      ],
+      "pageErrors": [],
+      "ciFailureCorrection": "Hosted first run expected old layer-name prefix. Updated only exact assertion to include requested Video type label; app unchanged."
+    },
+    "singleJokeProductionRoute": {
+      "test": "../cliplock/tests/jokelet-browser.cjs",
+      "status": "PASS",
+      "realProjectHandler": true,
+      "disposableProviderFixture": true,
+      "originalVideoAndSoundtrackBytesPreserved": true,
+      "nativeCuts": {
+        "framesPerBed": 20,
+        "sourceHashAndCursorPreserved": true
+      },
+      "captionFlow": [
+        "exact pendingasset ID selection through typed Toolbox",
+        "actual revisionchecked cloud save before nextstage",
+        "interrupted batch resumes same pass",
+        "same waiting CapLock tab receives completed components",
+        "priorcaption andbedtransform retained",
+        "unplaced caption gate retained"
+      ],
+      "export": [
+        "alpha pixels verified",
+        "exclusive OUT verified",
+        "captioned composite carries50pictureframes+audio",
+        "SxLock editable soundpass saved",
+        "every picture frame matches through SX remix"
+      ],
+      "pageErrors": [],
+      "sxErrors": [],
+      "correction": "Restored cloud/Studio Import captions to original openCaptionImport() initialization; the earlier shorthand skipped saved-cloud controls."
+    },
+    "localFullCapBrowserAttempt": {
+      "status": "ENVIRONMENT_LIMIT",
+      "detail": "Full driver attempted after layer-zero pass; packaged local single-process Chromium exited SIGTRAP during browserContext.close. Targeted native media fixtures and full production route passed; hosted full-suite CI remains required."
+    }
   },
   "fileSha256": {
     "index.html": "f4621028d64c8644ee0a823d0c0fc8e0f12eca79329b2a86a2224c887c34a748",
-    "caplock.mjs": "00d3061f0c8ed920df4b19dc771475b5afc84829c4682ef372e3b0d90499d4f9",
+    "caplock.mjs": "791338644dec8ab684f1999d90fcdcee39ba4fb2b2eebb37ac626c0496e7e0bb",
     "core.mjs": "5c8eea788e57ae9ac7dc1904580befcb30fd37d15a8044fe58e802ff80f37a64",
     "toolbox-ui.mjs": "c47972b1564e91f52001d99e29c27edf13bbe48354667300e9aaef46d107df76",
     "toolbox-core.mjs": "448a2ee840f52e920e8b080f6dd24db9afd960cfa53dccb48a81b6355a811eb0",
@@ -115,8 +185,13 @@
     "tests/mixed-insert-browser.cjs": "7800e4ffed9ea5dad0d8573e1ef16bb9fbc4292b3a1354ccd78fb227a844f106",
     "tests/cloud-insert-browser.cjs": "e515c046468768eaf3a385cbf345c080676f2875286fb0481bb77aaf7b882fe7",
     "tests/browser.cjs": "baf8ef53c58dbe8338a905c8f4fb7abd489f33a1f25ed9c4727b5d3b3c105787",
-    "tests/toolbox-browser.cjs": "906525839e20cfe214be2bf0a370349b5f551422672bd12df4ca7cf13d8b4773"
+    "tests/toolbox-browser.cjs": "906525839e20cfe214be2bf0a370349b5f551422672bd12df4ca7cf13d8b4773",
+    "tests/layer-zero-browser.cjs": "35c94bb234ac2d91548075cc691bbd0b1883c422ed75bf79dfe49c419a58b612"
   },
   "recovery": "Retain original source files and schema11 projectJSON. Same mediaInsert URL restores its isolated draft. Ordinary ?recover=local restores its independent original composer draft. Rolling app code back must not remove newer-schema drafts or media.",
-  "nextAction": "Root publishes integrated candidate, reviews actual CI, reconciles independent handoff receipt and verifies deployed release identity; preserve all existing owners and worker schedules."
+  "nextAction": "Root publishes integrated candidate, reviews actual CI, reconciles independent handoff receipt and verifies deployed release identity; preserve all existing owners and worker schedules.",
+  "externalTestSha256": {
+    "tools-home/tools/studio/tests/browser.cjs": "e4535fd524f98bd4832192a71402a5f51facc7e5a056ed8274e74c10e3a4d701",
+    "tools-home/tools/cliplock/tests/jokelet-browser.cjs": "8577c37a76c5e2c8dc3ed49df2b55a74b3137e455d4689b822fdf24b3f81505f"
+  }
 }

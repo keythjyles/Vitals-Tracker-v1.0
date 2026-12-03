@@ -1,9 +1,9 @@
 name: ClipLock cutter checks
 on:
   push:
-    paths: ['tools-home/tools/cliplock/**', 'tools-home/tools/caplock/**', 'tools-home/tools/sxlock/**', 'tools-home/services/previewlock-api/**', 'tools-home/shared/**', 'tools-home/tools/studio/project-index.mjs', 'tools-home/tools/studio/project-picker.mjs', '.github/workflows/cliplock-checks.yml']
+    paths: ['tools-home/tools/cliplock/**', 'tools-home/tools/caplock/**', 'tools-home/tools/sxlock/**', 'tools-home/services/previewlock-api/**', 'tools-home/shared/**', 'tools-home/tools/camlock/**', 'tools-home/tools/framelock/**', 'tools-home/tools/motionlock/**', 'tools-home/tools/previewlock/**', 'tools-home/tools/wavlock/**', 'tools-home/tools/sound-scrubber/**', 'tools-home/tools/mixer/**', 'tools-home/tools/jokelets/**', 'tools-home/tools/studio/project-index.mjs', 'tools-home/tools/studio/project-picker.mjs', '.github/workflows/cliplock-checks.yml']
   pull_request:
-    paths: ['tools-home/tools/cliplock/**', 'tools-home/tools/caplock/**', 'tools-home/tools/sxlock/**', 'tools-home/services/previewlock-api/**', 'tools-home/shared/**', 'tools-home/tools/studio/project-index.mjs', 'tools-home/tools/studio/project-picker.mjs', '.github/workflows/cliplock-checks.yml']
+    paths: ['tools-home/tools/cliplock/**', 'tools-home/tools/caplock/**', 'tools-home/tools/sxlock/**', 'tools-home/services/previewlock-api/**', 'tools-home/shared/**', 'tools-home/tools/camlock/**', 'tools-home/tools/framelock/**', 'tools-home/tools/motionlock/**', 'tools-home/tools/previewlock/**', 'tools-home/tools/wavlock/**', 'tools-home/tools/sound-scrubber/**', 'tools-home/tools/mixer/**', 'tools-home/tools/jokelets/**', 'tools-home/tools/studio/project-index.mjs', 'tools-home/tools/studio/project-picker.mjs', '.github/workflows/cliplock-checks.yml']
 permissions:
   contents: read
 jobs:
@@ -60,6 +60,10 @@ jobs:
           PLAYWRIGHT_MODULE: /tmp/clip-browser/node_modules/playwright
       - name: Exact-source media insertion handoffs
         run: node tools-home/shared/tests/media-insert.browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/clip-browser/node_modules/playwright
+      - name: Mixer and production-library media insertion
+        run: node tools-home/tools/jokelets/tests/media-insert-browser.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/clip-browser/node_modules/playwright
       - name: Keep production-route proof

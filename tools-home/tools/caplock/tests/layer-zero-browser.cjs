@@ -56,7 +56,7 @@ module.exports=async(browser,base)=>{
  await (await chooser).setFiles('/tmp/caplock-fixtures/trim-source.mp4');
  await count(1);
  await page.waitForFunction(()=>!document.querySelector('#insertCaption').disabled);
- assert.match(await row().first().textContent(),/Layer 0 · trim-source.mp4/);
+ assert.match(await row().first().textContent(),/^Layer 0 · Video · trim-source\.mp4/);
  assert.equal(await page.locator('.gs-player-filename').textContent(),'trim-source.mp4');
  const initial=await draft(),baseId=initial.clips[0].id;
  assert.equal(initial.toolbox.length,1);

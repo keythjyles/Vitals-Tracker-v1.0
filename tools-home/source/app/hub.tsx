@@ -24,7 +24,7 @@ No separate AI API, paid generation service, automatic publishing or changes to 
   {name:'PreviewLock',version:'R35',desc:'Review an exact saved video or open its media composition timeline.',href:'./tools/previewlock/cloud-test.html',icon:Clapperboard},
   {name:'GS Studio',version:'R2',desc:'Select a joke. Carry its assets and saved edits through the production tools.',href:'./tools/studio/',icon:Clapperboard},
   {name:'Clipper',version:'R19',desc:'One cutter: video with sound or caption-animation components. Switch modes inside.',href:'./tools/cliplock/?mode=video&v=R19',icon:Scissors},
-  {name:'CapLock',version:'R39',desc:'Combine images, video and sound as editable timeline layers.',href:'./tools/caplock/',icon:Clapperboard},
+  {name:'CapLock',version:'R39',desc:'Combine images, video, captions and sound as editable timeline layers.',href:'./tools/caplock/',icon:Clapperboard},
   {name:'Sound Scrubber',version:'R14.16',desc:'Audition and approve sounds. Explicitly use an approved sound on the media timeline.',href:'./tools/sound-scrubber/',icon:Music2},
   {name:'SxLock',version:'R49',desc:'Insert image, video or sound. Edit every placement and mix aligned source audio.',href:'./tools/sxlock/',icon:Music2},
   {name:'WavLock',version:'R1.9',desc:'Precision audio cutting and reusable WAV export.',href:'./tools/wavlock/',icon:Scissors},
