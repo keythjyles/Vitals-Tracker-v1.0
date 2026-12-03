@@ -1,0 +1,154 @@
+{
+  "schema": "Coach-Hank-Lesson-Treatment-1",
+  "projectId": "COACH-HANK-5LESSONS",
+  "taskId": "COACH-HANK-LESSON-2",
+  "creator": "/root/coach_lesson_2",
+  "version": "v1.1-spec",
+  "status": "SPEC_ONLY_AWAITING_HANK_CHAT_EXPORT",
+  "supersedes": "Earlier centered pull-out study; owner rejected reverse-only repeated perspectives.",
+  "latestOwnerDirection": {
+    "newPerspectivePerLesson": true,
+    "introNeedsTreatment": true,
+    "deferArmArtifactRepair": true,
+    "stickToKenBurns": true,
+    "cameraMotionRateMultiplier": 2,
+    "preserveVoiceSpeedAndTiming": true,
+    "activeMasterCreator": "Existing Hank chat",
+    "doNotCreateCompetingMaster": true
+  },
+  "source": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/22036.mp4",
+    "filename": "22036.mp4",
+    "sha256": "c60ac6401cb0d43a545853694efd42e1adcbcf8db58f592e491c0d70becc2cff",
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "totalFrames": 1424
+  },
+  "range": {
+    "inFrame": 374,
+    "outFrameExclusive": 614,
+    "frameCount": 240,
+    "inSeconds": 14.96,
+    "outSecondsExclusive": 24.56,
+    "lastFrameSeconds": 24.52
+  },
+  "content": "Lesson two: never mistake cruelty for strength; choose protection over harm.",
+  "perspective": {
+    "description": "A right-weighted medium portrait opens toward a centered, wider view. A deliberate lateral reveal changes composition as it opens; this is not a centered reversal of lesson one.",
+    "distinctness": "Root must compare this start/end composition with all other lessons before handoff; uniqueness across the whole set is not yet independently established.",
+    "physicalCameraAngleChanged": false,
+    "sourcePreserved": true
+  },
+  "motion": {
+    "kind": "PULL_OUT_WITH_LATERAL_REVEAL",
+    "continuousAcrossEntireSpan": true,
+    "intraLessonCuts": 0,
+    "progressExpression": "p = local_frame / 239, local_frame = 0..239",
+    "easing": "LINEAR_CONTINUOUS",
+    "zoomExpression": "1.335 - 0.320 * p",
+    "zoomStart": 1.335,
+    "zoomEnd": 1.015,
+    "slackAnchorXExpression": "0.08 + 0.52 * p",
+    "slackAnchorXStart": 0.08,
+    "slackAnchorXEnd": 0.6,
+    "slackAnchorY": 0.025,
+    "cropMapping": "crop_w=1080/z; crop_h=1920/z; crop_x=(1080-crop_w)*anchor_x; crop_y=(1920-crop_h)*anchor_y; resize crop to1080x1920",
+    "speedCalibration": {
+      "basis": "Estimated v2.2 same-frame affine crop fit; approximate measurement, not recovered original recipe",
+      "oldZoomStartEstimate": 1.2349856293052401,
+      "oldZoomEndEstimate": 1.075030348666419,
+      "oldDeltaEstimate": 0.15995528063882114,
+      "oldAverageZoomRatePerSecondEstimate": 0.01673172391619468,
+      "proposedDelta": 0.32,
+      "proposedAverageZoomRatePerSecond": 0.03347280334728033,
+      "ratioToMeasuredDelta": 2.000559148294452,
+      "note": "Approximately2\u00d7 old zoom rate across the unchanged9.56s first-to-last-frame interval. New lateral reveal is deliberately new composition, not a measured2\u00d7 old pan."
+    }
+  },
+  "audio": {
+    "alteration": "NONE",
+    "retainOriginalTiming": true,
+    "retimeVoice": false,
+    "integrationInstruction": "Use original continuous source audio in assembled output; no audio edit or regenerated speech is part of this proposal."
+  },
+  "proof": {
+    "file": "proposal-proof-v1_1.png",
+    "type": "Three transformed still proofs only, not rendered movement or final media",
+    "samples": [
+      {
+        "sourceFrame": 374,
+        "progress": 0,
+        "zoom": 1.335,
+        "slackAnchorX": 0.08,
+        "slackAnchorY": 0.025,
+        "cropBoxPixels": [
+          21.68089887640449,
+          12.044943820224717,
+          808.9887640449439,
+          1438.2022471910113
+        ],
+        "normalizedCenter": [
+          0.39460674157303377,
+          0.3808052434456929
+        ]
+      },
+      {
+        "sourceFrame": 494,
+        "progress": 0.502092050209205,
+        "zoom": 1.1743305439330545,
+        "slackAnchorX": 0.3410878661087866,
+        "slackAnchorY": 0.025,
+        "cropBoxPixels": [
+          54.68562170821586,
+          7.125648014536904,
+          919.6729196729196,
+          1634.9740794185238
+        ],
+        "normalizedCenter": [
+          0.47640933476358854,
+          0.4294857748561452
+        ]
+      },
+      {
+        "sourceFrame": 613,
+        "progress": 1,
+        "zoom": 1.015,
+        "slackAnchorX": 0.6,
+        "slackAnchorY": 0.025,
+        "cropBoxPixels": [
+          9.576354679802852,
+          0.7093596059113282,
+          1064.0394088669952,
+          1891.6256157635469
+        ],
+        "normalizedCenter": [
+          0.5014778325123153,
+          0.49298029556650247
+        ]
+      }
+    ],
+    "geometryCheck": "All240 planned crop boxes remain inside1080x1920 mathematically.",
+    "fullHatAndBeard": "Visually checked on three sampled proposed crops; whole-motion review still required.",
+    "noFinalClipRendered": true
+  },
+  "selfCheckAgainstV2_2": {
+    "v2_2Composition": "Measured crop stays horizontally centered while scale decreases approximately1.235\u21921.075.",
+    "failedNewBrief": "The existing centered reversal does not supply this proposal\u2019s new lateral perspective and its measured zoom rate is about half the requested rate.",
+    "passingPreservation": "The recovered raw shares exact timeline/audio with the attached source per source-recovery evidence.",
+    "notReviewed": "No full-motion playback, independent artistic approval, actualHankchatnewexport or five-lesson uniqueness review yet."
+  },
+  "review": {
+    "independentReviewer": "/root/coach_source_breakdown",
+    "status": "NOT_READY_FOR_FINAL_PRESENTATION",
+    "required": [
+      "Compare composition against all other lesson perspectives",
+      "Review actualHankchatexactexport/hash atnormal speed",
+      "Check smooth motion acrossall240frames and phonecrop",
+      "Check face/fullhat/beard andno blackedges",
+      "Verify originalaudioand four interlesson joins",
+      "Return routine defects to creator and recheck corrected exactversion"
+    ]
+  },
+  "nextAction": "Handoff this staged lesson-2 perspective specification to active Hank chat through root; wait for that chat\u2019s new exact export before independent final review."
+}
