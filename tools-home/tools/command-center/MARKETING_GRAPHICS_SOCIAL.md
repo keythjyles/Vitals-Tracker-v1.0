@@ -1,4 +1,4 @@
-# Marketing, Graphics and Social Media Specialist · v1.1
+# Marketing, Graphics and Social Media Specialist · v1.2
 
 Owner direction: Keyth requested a marketing, graphics and social media expert to help the projects in the next pass. Activated December 2 Central / December 3 UTC, 2026 by GS-A0-20261203T042514302Z-2IGZ73CP. This is a reusable specialist role supporting GS00 and the existing project owners.
 
@@ -33,7 +33,7 @@ Keyth's subsequent direction: “You are going to separately create our graphics
 
 Keep the clean video master and existing recording intact. Author and deliver graphics as a separate transparent component, with editable source, exact dimensions, positioning, timing and verified alpha. Use the appropriate design tool for the graphic, the established footage tool for footage, voice tools or the existing approved recording for speech, and the established compositor for assembly. A review composite is a derived proof, not a replacement for the clean base. Do not bake a graphic into the only owner copy or reconstruct the rejected v3 treatment.
 
-For this Coach Hank pass, the specialist designs a restrained one-word Follow layer; a DIFFERENT reviewer checks its creative fit, actual transparency, phone presentation and timed output before owner presentation. Static artwork uses a true transparent PNG/SVG at1080x1920. A timed component may use WebM/VP9 with verified alpha and a3.6s/25fps timeline. Ordinary H.264 MP4 is not an alpha delivery format. Record IN/OUT and fades so the layer can be adjusted without regenerating the base footage or recording. These are component/export choices, not new spending or publishing permission.
+For this Coach Hank pass, the controlling owner brief is a cumulative five-lesson list: it fades in for a few seconds at lesson1, fades fully away, returns at lesson2 with point2 added, and builds the same way through points3/4/5. Keep narration as the story driver, preserve the previous entries on each return and emphasize the newest point with a restrained transition. Use source-backed concise summaries; point5 must retain the father's unconditional love. The clean video/outro stays unchanged. A DIFFERENT reviewer checks creative fit, actual transparency, phone presentation and timing before owner presentation. Deliver five true-transparent1080x1920PNG/SVG states and a timed WebM/VP9-alpha component on the full25fps timeline, with alpha fully zero outside the five brief windows. Ordinary H.264 MP4 is not an alpha delivery format. Record exact IN/OUT/fades; no extra footage/voice generation or new standing spending/publishing authority is implied.
 
 ## Project distinctions for the next pass
 
