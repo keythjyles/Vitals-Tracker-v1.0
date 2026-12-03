@@ -1,0 +1,12 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs02-capacity-20261203T052945Z-primary",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "SIGNED GS-A2-20261130T183136000Z-V7M2Q9K4 | GS-002 support-only capacity maintenance, not a new release gate. Actual main registry seq24 blob921eae41a28670e1b01a7cc5b14fbdec898aa452 is already compact and measures 891782 UTF-8 bytes (85.047% of 1048576); remaining 156794 bytes (156793 if serializer adds its final newline). Current preflight blob db1101bbd44e27cabc3b9056c18354658d6d09ee lines5,409–410 enforces that ceiling. Measured JSON values: publications440929 bytes/426 rows, assets331891/361, historyReviews69520/3, events7514/24. No current storage failure; no prediction of exhaustion date. Request original Engineering owner include a bounded capacity regression and durable archive/partition design in existing maintenance backlog before ceiling is reached; preserve native IDs, unknown attempts, idempotency/replay fingerprints, historical exceptions, actual approval and SHA/CAS/readback semantics. Do not prune evidence, increase limit blindly, reinitialize or create another service; no new release prerequisite, provider write or deployment. Exact owner-directed organic release policy controls. Current README still contains older contradictory blanket queue gate; previously routed fixes remain pending. Board current primary GS002 unchanged, latest PR66; no competing implementation."
+  }
+}
