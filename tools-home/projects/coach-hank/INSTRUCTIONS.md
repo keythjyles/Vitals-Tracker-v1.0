@@ -2,7 +2,7 @@
 
 Project: `COACH-HANK-5LESSONS`  
 Instructions: **v1.3**  
-Assignments: [`WORK_ASSIGNMENTS.json`](WORK_ASSIGNMENTS.json), revision 6  
+Assignments: [`WORK_ASSIGNMENTS.json`](WORK_ASSIGNMENTS.json), revision 7  
 Coordinating session: `GS-A0-20261203T011412966Z-2C018052`
 
 ## Current correction — lessons 2 and 4
@@ -11,7 +11,7 @@ The owner has requested a further framing correction after v2.3: the two section
 
 The existing Hank chat remains the sole editing lead. Preserve the active intro, distinct lesson treatments, 2× v2.2 camera-motion rate and original narration/timing. Arm repair stays deferred; do not restore the hypercrop. Inspect the revised pull-outs through their entire duration and at phone size, especially the incoming frames and the minimum face/hat clearance. A historical v2.3 pass does not clear a newer export.
 
-The actual revised export is **v2.4, Coach_Hank_KB_v2_4_Right_Opening_Pullouts.mp4**, SHA256 `f90eb4f4b2669631c24c085ac20e568c22e97d1e49cd7a10ca24aae57eb3744c`, 120174323 bytes, 1080×1920, 25 fps, 1424 frames, 56.96 seconds. Its original AAC and decoded PCM match the preceding versions. Independent exact-version review is in progress. The earlier source-ending check HANK-V23-S01 remains unresolved until the lead supplies evidence; do not infer a fix from an unchanged soundtrack.
+The actual revised export is **v2.4, Coach_Hank_KB_v2_4_Right_Opening_Pullouts.mp4**, SHA256 `f90eb4f4b2669631c24c085ac20e568c22e97d1e49cd7a10ca24aae57eb3744c`, 120174323 bytes, 1080×1920, 25 fps, 1424 frames, 56.96 seconds. Its original AAC and decoded PCM match the preceding versions. Independent exact-version framing review is complete. Both corrected pull-outs pass; see REVIEW_v2_4.md. The final owner copy still needs the existing source-ending check. The earlier source-ending check HANK-V23-S01 remains unresolved until the lead supplies evidence; do not infer a fix from an unchanged soundtrack.
 
 Correction evidence: Keyth's present report that the Hank chat is correcting the edit; his Hank-chat instruction at 2026-12-03T03:41:32Z and the lead's lessons-2/4 interpretation recovered through current conversation context. This is not a signed progress report or acknowledgment from that chat.
 
@@ -19,9 +19,9 @@ Correction evidence: Keyth's present report that the Hank chat is correcting the
 
 Authorization reference, paraphrasing the current owner request: move the Coach Hank project and its instructions to the existing GS Command board; assign five whole-lesson Ken Burns treatments to agents and require independent critical review before final owner presentation.
 
-Prepare five whole-lesson motion-design specifications for the existing source and approved character. **The existing Hank chat is the only active editing lead and produces the integrated master/export.** Root coordinates the project, board, five supporting design subtasks and independent review; root and the design agents must not produce a competing master. These agents provide design/review inputs, not mandatory replacement treatments for the lead's work. The current state is **V2_4_CORRECTION_REVIEW_IN_PROGRESS**.
+Prepare five whole-lesson motion-design specifications for the existing source and approved character. **The existing Hank chat is the only active editing lead and produces the integrated master/export.** Root coordinates the project, board, five supporting design subtasks and independent review; root and the design agents must not produce a competing master. These agents provide design/review inputs, not mandatory replacement treatments for the lead's work. The current state is **V2_4_FRAMING_REVIEW_COMPLETE_SOURCE_ENDING_CHECK_OPEN**.
 
-This request authorizes the requested editing, internal coordination and review within those responsibilities. New music, a new script, replacement narration, a new character and publication are outside this request. New paid generation, ad spending and purchases are not authorized. Necessary analysis within the existing allowance is permitted: the coordinator records **20 vidIQ credits already used for source and v2.3 analysis**. Do not treat that completed analysis as forbidden spending or add a broad permission stop.
+This request authorizes the requested editing, internal coordination and review within those responsibilities. New music, a new script, replacement narration, a new character and publication are outside this request. New paid generation, ad spending and purchases are not authorized. Necessary analysis within the existing allowance is permitted: the coordinator records **25 vidIQ credits used for source, v2.3 and v2.4 analysis**. Do not treat that completed analysis as forbidden spending or add a broad permission stop.
 
 Use the existing Grill Sergeant Command Center and its verified GitHub protocol. Do not use ChatGPT Space, create a new board, create a persistent worker or schedule, or transfer numbered GS task ownership. These project subtasks are temporary assignments under the existing coordinator. A board message is a saved instruction, not evidence that an inactive chat has started working.
 
@@ -140,7 +140,7 @@ For final review, the lead provides the exact exported file/version/hash to `/ro
 
 The revisioned assignment manifest is the project index, linked from the existing board. Root records actual progress, evidence, current versions, dependencies and the next action there and on the existing Command board as appropriate. Preserve existing hourly worker identities and schedules; create none for this project.
 
-Current state: **V2_4_CORRECTION_REVIEW_IN_PROGRESS**. The latest owner brief is synchronized; five spans and source identities are verified; all five temporary lesson support agents are assigned. The active Hank chat is editing. The exact v2.3 review is complete: the KB scope passes; the final owner copy still requires the lead source-ending check HANK-V23-S01. See REVIEW_v2_3.md and review-result-v2_3.json. Arm-artifact repair and the frame-978 proposal are deferred and do not block this pass. Drive destination and completed current-export review remain pending.
+Current state: **V2_4_FRAMING_REVIEW_COMPLETE_SOURCE_ENDING_CHECK_OPEN**. The latest owner brief is synchronized; five spans and source identities are verified; all five temporary lesson support agents are assigned. The active Hank chat is editing. The exact v2.4 review clears the revised lesson 2/4 pull-outs and preserves the previous KB movement/timing. The final owner copy still requires source-ending check HANK-V23-S01. See REVIEW_v2_4.md and review-result-v2_4.json. Arm-artifact repair and the frame-978 proposal are deferred and do not block this pass. Current-export framing review is complete. Drive delivery and the source-ending check remain pending.
 
 The unchanged previous documents are retained in [`archive/INSTRUCTIONS_v1.0.md`](archive/INSTRUCTIONS_v1.0.md) and [`archive/WORK_ASSIGNMENTS_rev2.json`](archive/WORK_ASSIGNMENTS_rev2.json). Root updates the current manifest from actual evidence. If an operation needs interaction, save its concrete checkpoint first, park only the affected step and continue other authorized work.
 
