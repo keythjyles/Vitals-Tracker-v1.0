@@ -1,3 +1,11 @@
+## December 3, 2026 — universal media insertion and SxLock mixing audit
+
+Owner directed all-tools image/video/sound Insert alignment, editable timeline placements and careful SxLock mixing repair, with temporary engineering and independent QC. Baseline main `a975a2c6d618e707c4c02fa628071a35de11e312`; isolated branch `gs-media-alignment-20261203`. Follow [the insertion contract](../shared/MEDIA_INSERT_CONTRACT.md) and [the dated capability audit](../audits/MEDIA_INSERT_AUDIT_20261203.md).
+
+The audit established that CapLock R38 and SxLock R48 already contain all-three placement engines. Initial demonstrated gaps: SxLock's Insert routing and omitted visual timeline entries; CapLock's still preview/geometry and type-specific property access; specialist media handoff is missing. A real delayed-soundtrack fixture reproduces a 978 ms early mixed-WAV bed from `decodeAudioData`; finished-video decoding retains packet timestamps. Creator fixes and independent output verification are in progress. AspectLock remains with its separate active repair engineer and reviewer; no competing source change is authorized by this entry.
+
+This checkpoint records authorized work and a measured baseline, not a completed release. Preserve SxLock R24 equipment, previous projects and all original media; no new worker, schedule, provider generation, cloud media write or paid infrastructure. Append actual candidate, checks, independent QC and deployed receipts below before reporting completion.
+
 ## Sound Scrubber R14.15 — Table to Farm review batch
 
 Owner-requested 70-item review slate, ten per category: turkey calls, single axe/cleaver-style wood chops, egg-timer dings, fluttering bird wings, pitter-patter footsteps, sighs and quick comedy scores. Audio source files were downloaded, decoded and SHA-256 checked before publishing. FSD50K archive entries were additionally checked against their archive byte counts and CRCs. Attribution and license data are retained on each row; Commons and Freesound recordings are identified as source recordings. Music previews stop at eight seconds, while explicit approval downloads the complete original. No row is pre-approved. The Table to Farm batch opts into a device download after approval while retaining the existing browser library and Drive queue behavior.
