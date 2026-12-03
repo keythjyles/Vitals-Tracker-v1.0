@@ -1,5 +1,11 @@
 # GS Composition Planner · R1
 
+## R2 delivery correction
+
+The owner reported that the R1 in-chat response showed nothing. The earlier browser checks established local functionality; they did not establish visibility in the owner's Android chat. R1 owner delivery is therefore failed. R2 replaces module/data-URI imports with one classic script and includes literal visible title, native video and disabled loading controls before JavaScript starts. A startup exception keeps that fallback visible. This repairs an empty-root risk without claiming it was the proven live-host cause.
+
+Independent R2 testing covers authored scripts disabled, actual classic-script boot, unchanged original-source references, sliders, host handoff and real mixed section capture. Android chat visibility remains unverified until the owner sees it. A separate direct-opening fallback uses the owner's existing private Release Review Site, preserves its review workflow and stores composition recipes for connected-agent retrieval. A direct web fallback is distinct from successful in-chat display.
+
 GS-TOOL-COMPOSITION-PLANNER is the owner-authorized in-chat planning interface from December 3, 2026. A video preview sits above independently selectable sound, video, image and text layers. Editing produces a source-bound blueprint for an existing specialist to render. It is not a replacement for CapLock, SxLock or their accepted production controls.
 
 The owner explicitly authorized building this after discussing adjustable in-chat layers, optional recording, draft rendering and direct AI handoff. No existing project instruction for this new tool existed; this document records its scoped contract. Existing tool engines, locked lyrics, source files, worker identities, numbered ownership and schedules are preserved.

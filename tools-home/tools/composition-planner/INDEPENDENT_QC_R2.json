@@ -1,0 +1,105 @@
+{
+  "schema": "GS-Composition-Independent-QC-2",
+  "release": "R2",
+  "reviewer": "/root/composition_qc",
+  "at": "2026-12-03T18:45:09.915042+00:00",
+  "status": "PASS_LOCAL_WRAPPER_ONLY",
+  "ownerDeliveryStatus": "UNVERIFIED",
+  "previousRelease": {
+    "release": "R1",
+    "ownerDeliveryStatus": "FAILED",
+    "evidence": "Owner reported an empty in-chat result. Local browser checks did not establish owner-visible delivery."
+  },
+  "repair": {
+    "removed": "ES module boot and data-URI module imports",
+    "added": "One classic script IIFE and literal static native-video/loading-control fallback",
+    "causeAssessment": "R1 depended entirely on JavaScript and its root had no static content. Script/module denial could explain an empty panel, but live-host/client cause is not proven."
+  },
+  "inlineFragment": {
+    "bytes": 952056,
+    "sha256": "0602ed94d3dee19f1c7a8ae21ccac2730803e4979ac24546a5b3c4bb662909a1"
+  },
+  "checks": [
+    {
+      "name": "JavaScript-disabled static srcdoc fallback remains visible; empty panel failure repaired",
+      "passed": true,
+      "text": "Composition planner\nGS-TOOL-COMPOSITION-PLANNER \u00b7 R2\n\nStarting the interactive layer controls\u2026\n\nMusic volume\nGraphic opacity",
+      "children": 5,
+      "width": 358,
+      "height": 544,
+      "buttonCount": 0
+    },
+    {
+      "name": "classic-script inline boot loads all actual media under production-style sandbox",
+      "passed": true,
+      "boot": {
+        "loaded": [
+          {
+            "id": "bed",
+            "ready": true,
+            "duration": 60.666667
+          },
+          {
+            "id": "music",
+            "ready": true,
+            "duration": 182.47
+          },
+          {
+            "id": "effect",
+            "ready": true,
+            "duration": 1.288
+          }
+        ],
+        "issues": [],
+        "version": "GS-TOOL-COMPOSITION-PLANNER \u00b7 R2",
+        "rootText": "Composition planner\nGS-TOOL-COMPOSITION-PLANNER \u00b7 R2\n0:00.00 / 1:00.60 \u00b7 F0\nLightweight preview \u00b7 original sources retained\nStart\nPlay\nPlay section\nLayers\nUndo\n",
+        "micDisabled": true
+      }
+    },
+    {
+      "name": "repaired bundle preserves live slider update and synchronous exact-blueprint host callback",
+      "passed": true,
+      "gain": 0.21,
+      "userGesture": true,
+      "schema": "GS-Composition-Blueprint-1"
+    },
+    {
+      "name": "repaired actual-media bundle produces decodable video+audio draft",
+      "passed": true,
+      "capture": {
+        "bytes": 155251,
+        "mimeType": "video/webm;codecs=vp9,opus",
+        "start": 58.8,
+        "duration": 1.6000000000000014
+      },
+      "streams": [
+        {
+          "codec_name": "vp9",
+          "codec_type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec_name": "opus",
+          "codec_type": "audio"
+        }
+      ]
+    }
+  ],
+  "javascriptErrors": [],
+  "sourceHashes": {
+    "app.js": "cc88e3046bcd1fdd9e44432e22ca31f79973da1a9ee1f953c8e57d2619d08bfb",
+    "blueprint.js": "bc65b8397ffd7ca4bac1b5f0873eaae749d41f727ad443a2d84aabba9c92b99c",
+    "media.js": "87cd39da7cf7e0cd2fe85b31d85a61a5fd62f776d386db02c465a23ace39f55a",
+    "planner.css": "317495583d384746e07d80cbf85e49c58c99abca6c3f53ec8410764453bd7486",
+    "build-inline.py": "e7a937b9d64b8c1ad668405aa523abf3944c8bed8999186482fffaf1bc510884",
+    "index.html": "bfe4c70677df1875ba0a6b558d899719a2111b70ccae36089ec88fc45e15285c",
+    "fallback.html": "9fed0fab6880fffad8e0fc0a291775e5f3af4780811359d708ee6a0f00ca6efa"
+  },
+  "limits": [
+    "Verification used the actual repaired private fragment in a production-style local iframe wrapper; it does not prove rendering in the owner\u2019s Android ChatGPT app.",
+    "Static fallback remained visible with JavaScript disabled and authored scripts blocked. A client that does not display the entire visualization surface remains a separate possible failure.",
+    "Host callback was checked with a user-gesture spy, not by triggering an owner render request.",
+    "No physical microphone capture, production render approval, publication, spending or new cloud save is established by these checks."
+  ]
+}

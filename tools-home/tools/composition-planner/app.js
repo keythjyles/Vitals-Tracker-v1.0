@@ -22,7 +22,7 @@ const ownedURLs = new Set();
 let history = [], future = [], activeEdit = null, persistTimer, recording = null, capturing = false;
 let audition = null, auditionTimer = null, ready, lastCapture = null, captureHandle = null;
 
-root.innerHTML = `<div class="cp-header"><h2>Composition planner</h2><span class="cp-version">GS-TOOL-COMPOSITION-PLANNER · R1</span></div>
+root.innerHTML = `<div class="cp-header"><h2>Composition planner</h2><span class="cp-version">GS-TOOL-COMPOSITION-PLANNER · R2</span></div>
   <div class="cp-stage"><canvas data-preview width="540" height="960" aria-label="Composition video preview"></canvas><div class="cp-empty" data-empty><span>Build the picture and sound together</span><span class="cp-secondary">Add a video, music or a graphic below.</span></div></div>
   <div class="cp-clock"><span data-clock>0:00.00 / 0:00.00</span><span data-source-label></span></div>
   <input type="range" class="cp-seek" data-field="seek" aria-label="Composition playhead in seconds" min="0" max="1" step=".04" value="0">
