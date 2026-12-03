@@ -1,0 +1,502 @@
+{
+  "schema": "Coach-Hank-Independent-Review-1",
+  "reviewVersion": "v2.4-reconciled-review-v1.1",
+  "reviewedAt": "2026-12-03T04:06:06.779299+00:00",
+  "reviewer": "coach_source_breakdown; independent reviewer, no master creation",
+  "artifact": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_KB_v2_4_Right_Opening_Pullouts.mp4",
+    "sha256": "f90eb4f4b2669631c24c085ac20e568c22e97d1e49cd7a10ca24aae57eb3744c",
+    "bytes": 120174323,
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "frames": 1424,
+    "durationSeconds": 56.96
+  },
+  "scope": "Latest correction: lessons2/4 pull out to reveal the right while keeping face/brim clear of left edge; preserve distinct whole-lesson treatments, active intro,2x KB pace and original audio/timing. Arm repair remains DEFERRED.",
+  "readiness": "KB_CORRECTION_PASS_ENDING_SOURCE_CHECK_OPEN",
+  "KBBlockingIssues": [],
+  "blockingIssues": [
+    {
+      "id": "HANK-V23-S01",
+      "severity": "HIGH_SOURCE_CONCERN",
+      "status": "NEEDS_LEAD_SOURCE_ENDING_CHECK",
+      "originatingReview": "v2.3",
+      "timeRangesSeconds": [
+        [
+          54,
+          56.96
+        ]
+      ],
+      "observation": "Previously analyzed final phrase may be incomplete. The v2.4 AAC payload and decoded PCM exactly match the same original source; no evidence of a completed ending or longer recovered tail was supplied.",
+      "fixScope": "Existing active Hank lead inspects full original narration last sentence and returns heard complete wording/source evidence or restores an existing complete tail if available without rewriting/accelerating narration. Any corrected export needs exact-hash re-review.",
+      "blocking": true,
+      "blocks": "Whole final owner-copy clearance; not the current KB correction."
+    }
+  ],
+  "ownerPresentationStatus": "KB correction passes independent local checks and complementary full normal-speed A/V review. Whole final owner copy remains uncleared only for the original source-ending check HANK-V23-S01.",
+  "sections": [
+    {
+      "section": "Intro",
+      "inFrame": 0,
+      "outFrame": 147,
+      "inSeconds": 0,
+      "outSeconds": 5.88
+    },
+    {
+      "section": "Lesson1",
+      "inFrame": 147,
+      "outFrame": 374,
+      "inSeconds": 5.88,
+      "outSeconds": 14.96
+    },
+    {
+      "section": "Lesson2",
+      "inFrame": 374,
+      "outFrame": 614,
+      "inSeconds": 14.96,
+      "outSeconds": 24.56
+    },
+    {
+      "section": "Lesson3",
+      "inFrame": 614,
+      "outFrame": 790,
+      "inSeconds": 24.56,
+      "outSeconds": 31.6
+    },
+    {
+      "section": "Lesson4",
+      "inFrame": 790,
+      "outFrame": 981,
+      "inSeconds": 31.6,
+      "outSeconds": 39.24
+    },
+    {
+      "section": "Lesson5",
+      "inFrame": 981,
+      "outFrame": 1424,
+      "inSeconds": 39.24,
+      "outSeconds": 56.96
+    }
+  ],
+  "whatWorks": [
+    "Lessons2/4 visibly pull out, widening mainly toward the right while left cap/face clearance improves.",
+    "Natural head movement is allowed; no rigid one-sided lock drives the crop outside source bounds.",
+    "Intro remains active and all five whole-lesson compositions remain distinct.",
+    "Measured zoom-rate magnitudes remain approximately2x actual v2.2 for every section.",
+    "Only intended five section boundaries; no new mid-lesson artifact crop or forced hypercrop.",
+    "All1424frames decode, no exact duplicate downscaled frames or black edge bars observed.",
+    "Other sections show no geometric regression from v2.3 and only small re-encoding pixel differences.",
+    "AAC and decoded PCM remain exact originals per independent recovery evidence."
+  ],
+  "trajectoriesLessons2And4": [
+    {
+      "lesson": 2,
+      "start": {
+        "frame": 374,
+        "time": 14.96,
+        "scale": 1.400264,
+        "dx108": -3.4917,
+        "dy192": 36.669,
+        "inputLeft1080": 179.294,
+        "inputRight1080": 950.578,
+        "error": 0.004897
+      },
+      "end": {
+        "frame": 613,
+        "time": 24.52,
+        "scale": 1.079893,
+        "dx108": -4.2839,
+        "dy192": 7.3296,
+        "inputLeft1080": 79.62,
+        "inputRight1080": 1079.719,
+        "error": 0.003841
+      },
+      "newlyRevealedRightSourcePixels": 129.14100000000008,
+      "newlyRevealedLeftSourcePixels": 99.674,
+      "rightShareOfNewlyRevealedWidth": 0.5643904464305226,
+      "verdict": "PASS; pullout reveals more right than left, with natural movement allowed by source bounds."
+    },
+    {
+      "lesson": 4,
+      "start": {
+        "frame": 790,
+        "time": 31.6,
+        "scale": 1.400376,
+        "dx108": -4.5567,
+        "dy192": 29.356,
+        "inputLeft1080": 186.929,
+        "inputRight1080": 958.15,
+        "error": 0.005006
+      },
+      "end": {
+        "frame": 980,
+        "time": 39.2,
+        "scale": 1.139935,
+        "dx108": -5.2118,
+        "dy192": 12.9674,
+        "inputLeft1080": 112.009,
+        "inputRight1080": 1059.432,
+        "error": 0.003102
+      },
+      "newlyRevealedRightSourcePixels": 101.28200000000004,
+      "newlyRevealedLeftSourcePixels": 74.92,
+      "rightShareOfNewlyRevealedWidth": 0.5748061883520051,
+      "verdict": "PASS; pullout reveals more right than left, with natural movement allowed by source bounds."
+    }
+  ],
+  "cameraRateEvidence": [
+    {
+      "section": "Intro",
+      "v22ScalePerSecond": 0.007719714285714273,
+      "v24ScalePerSecond": -0.01542911428571438,
+      "magnitudeRatio": 1.9986639031792597
+    },
+    {
+      "section": "Lesson1",
+      "v22ScalePerSecond": 0.00770996428571424,
+      "v24ScalePerSecond": 0.015421116666666665,
+      "magnitudeRatio": 2.000154098669482
+    },
+    {
+      "section": "Lesson2",
+      "v22ScalePerSecond": -0.01673769696969695,
+      "v24ScalePerSecond": -0.03348795757575754,
+      "magnitudeRatio": 2.000750619179352
+    },
+    {
+      "section": "Lesson3",
+      "v22ScalePerSecond": 0.01856371428571424,
+      "v24ScalePerSecond": 0.037161142857142886,
+      "magnitudeRatio": 2.001816139011596
+    },
+    {
+      "section": "Lesson4",
+      "v22ScalePerSecond": -0.017107499999999908,
+      "v24ScalePerSecond": -0.03422135714285709,
+      "magnitudeRatio": 2.0003715997578415
+    },
+    {
+      "section": "Lesson5",
+      "v22ScalePerSecond": -0.010415692307692315,
+      "v24ScalePerSecond": -0.020837195046439615,
+      "magnitudeRatio": 2.0005578535620425
+    }
+  ],
+  "technicalChecks": {
+    "decodedFrames": 1424,
+    "exactDuplicateDownscaledFrames": [],
+    "edgeChecks": {
+      "top": {
+        "maxFractionBelow8": 0.037037037037037035,
+        "framesOver95PercentBlack": []
+      },
+      "bottom": {
+        "maxFractionBelow8": 0.1574074074074074,
+        "framesOver95PercentBlack": []
+      },
+      "left": {
+        "maxFractionBelow8": 0.046875,
+        "framesOver95PercentBlack": []
+      },
+      "right": {
+        "maxFractionBelow8": 0.06770833333333333,
+        "framesOver95PercentBlack": []
+      }
+    },
+    "unchangedSectionsMADvsV23": {
+      "mean": 0.14561440111645718,
+      "max": 0.4255883487654321,
+      "scale": "8-bit luma,108x192",
+      "frames": 993
+    },
+    "boundaryFits": [
+      {
+        "frame": 145,
+        "time": 5.8,
+        "scale": 1.16049,
+        "dx108": -4.2047,
+        "dy192": 14.413,
+        "inputLeft1080": 110.911,
+        "inputRight1080": 1041.553,
+        "error": 0.002965
+      },
+      {
+        "frame": 146,
+        "time": 5.84,
+        "scale": 1.159795,
+        "dx108": -4.2496,
+        "dy192": 14.356,
+        "inputLeft1080": 111.042,
+        "inputRight1080": 1042.241,
+        "error": 0.002862
+      },
+      {
+        "frame": 147,
+        "time": 5.88,
+        "scale": 1.059885,
+        "dx108": 2.4896,
+        "dy192": 5.3809,
+        "inputLeft1080": 7.021,
+        "inputRight1080": 1026.0,
+        "error": 0.004406
+      },
+      {
+        "frame": 148,
+        "time": 5.92,
+        "scale": 1.060446,
+        "dx108": 2.5096,
+        "dy192": 5.4338,
+        "inputLeft1080": 7.115,
+        "inputRight1080": 1025.554,
+        "error": 0.004473
+      },
+      {
+        "frame": 373,
+        "time": 14.92,
+        "scale": 1.199487,
+        "dx108": 8.2723,
+        "dy192": 17.8864,
+        "inputLeft1080": 20.842,
+        "inputRight1080": 921.227,
+        "error": 0.002563
+      },
+      {
+        "frame": 374,
+        "time": 14.96,
+        "scale": 1.400264,
+        "dx108": -3.4917,
+        "dy192": 36.669,
+        "inputLeft1080": 179.294,
+        "inputRight1080": 950.578,
+        "error": 0.004897
+      },
+      {
+        "frame": 375,
+        "time": 15.0,
+        "scale": 1.399177,
+        "dx108": -3.4972,
+        "dy192": 36.535,
+        "inputLeft1080": 179.054,
+        "inputRight1080": 950.936,
+        "error": 0.005003
+      },
+      {
+        "frame": 494,
+        "time": 19.76,
+        "scale": 1.239247,
+        "dx108": -3.8961,
+        "dy192": 21.9335,
+        "inputLeft1080": 135.691,
+        "inputRight1080": 1007.188,
+        "error": 0.002542
+      },
+      {
+        "frame": 613,
+        "time": 24.52,
+        "scale": 1.079893,
+        "dx108": -4.2839,
+        "dy192": 7.3296,
+        "inputLeft1080": 79.62,
+        "inputRight1080": 1079.719,
+        "error": 0.003841
+      },
+      {
+        "frame": 614,
+        "time": 24.56,
+        "scale": 1.119869,
+        "dx108": 6.271,
+        "dy192": 10.7662,
+        "inputLeft1080": 1.803,
+        "inputRight1080": 966.201,
+        "error": 0.003247
+      },
+      {
+        "frame": 615,
+        "time": 24.6,
+        "scale": 1.121402,
+        "dx108": 6.324,
+        "dy192": 10.8946,
+        "inputLeft1080": 2.067,
+        "inputRight1080": 965.146,
+        "error": 0.003487
+      },
+      {
+        "frame": 789,
+        "time": 31.56,
+        "scale": 1.380211,
+        "dx108": 7.556,
+        "dy192": 29.3534,
+        "inputLeft1080": 94.01,
+        "inputRight1080": 876.499,
+        "error": 0.004529
+      },
+      {
+        "frame": 790,
+        "time": 31.6,
+        "scale": 1.400376,
+        "dx108": -4.5567,
+        "dy192": 29.356,
+        "inputLeft1080": 186.929,
+        "inputRight1080": 958.15,
+        "error": 0.005006
+      },
+      {
+        "frame": 791,
+        "time": 31.64,
+        "scale": 1.39933,
+        "dx108": -4.5587,
+        "dy192": 29.3061,
+        "inputLeft1080": 186.679,
+        "inputRight1080": 958.477,
+        "error": 0.005043
+      },
+      {
+        "frame": 885,
+        "time": 35.4,
+        "scale": 1.270104,
+        "dx108": -4.9022,
+        "dy192": 22.413,
+        "inputLeft1080": 153.434,
+        "inputRight1080": 1003.759,
+        "error": 0.002859
+      },
+      {
+        "frame": 980,
+        "time": 39.2,
+        "scale": 1.139935,
+        "dx108": -5.2118,
+        "dy192": 12.9674,
+        "inputLeft1080": 112.009,
+        "inputRight1080": 1059.432,
+        "error": 0.003102
+      },
+      {
+        "frame": 981,
+        "time": 39.24,
+        "scale": 1.380081,
+        "dx108": 2.2219,
+        "dy192": 30.8092,
+        "inputLeft1080": 132.619,
+        "inputRight1080": 915.181,
+        "error": 0.0045
+      },
+      {
+        "frame": 982,
+        "time": 39.28,
+        "scale": 1.379214,
+        "dx108": 2.2091,
+        "dy192": 30.7523,
+        "inputLeft1080": 132.456,
+        "inputRight1080": 915.51,
+        "error": 0.004504
+      }
+    ]
+  },
+  "audioEvidence": {
+    "source": "Existing source-recovery exact hashes, reused as independent technical evidence",
+    "aacSha256": "f4e71d2d53aa02ba800ab856064f4968a4cda859299a725a4ccd9bf2136e6caf",
+    "aacBytes": 925997,
+    "pcmSha256": "eea063e8f4a532702208b90397c2e4978698cad8ab932d9d4b6d1b042117f1da",
+    "pcmBytes": 10936320,
+    "identicalTo": [
+      "22036.mp4",
+      "22039.mp4",
+      "v2.2"
+    ],
+    "directListeningByThisReviewer": false
+  },
+  "issues": [
+    {
+      "id": "HANK-V24-A01",
+      "severity": "LOW_ADVISORY",
+      "status": "NOT_BLOCKING",
+      "timeRangesSeconds": [
+        [
+          14.96,
+          15.5
+        ],
+        [
+          31.6,
+          32.1
+        ]
+      ],
+      "observation": "Initial left-biased close frames still meet or slightly trim the outer cap edge. Eyes, cap lettering and facial expression are intact; subsequent pullout increases clearance rather than worsening it.",
+      "fixScope": "No mandatory fix under the requested hard-left start. Avoid further tightening.",
+      "blocking": false
+    },
+    {
+      "id": "HANK-ARM-DEFERRED",
+      "severity": "DEFERRED_OWNER_SCOPE",
+      "status": "DEFERRED",
+      "timeRangesSeconds": [
+        [
+          39.16,
+          39.6
+        ]
+      ],
+      "observation": "Original sleeve/hand artifact remains under explicit current deferral.",
+      "fixScope": "Retain historical analysis for later project work; do not repair or gate KB acceptance now.",
+      "blocking": false
+    },
+    {
+      "id": "HANK-V23-S01",
+      "severity": "HIGH_SOURCE_CONCERN",
+      "status": "NEEDS_LEAD_SOURCE_ENDING_CHECK",
+      "originatingReview": "v2.3",
+      "timeRangesSeconds": [
+        [
+          54,
+          56.96
+        ]
+      ],
+      "observation": "Previously analyzed final phrase may be incomplete. The v2.4 AAC payload and decoded PCM exactly match the same original source; no evidence of a completed ending or longer recovered tail was supplied.",
+      "fixScope": "Existing active Hank lead inspects full original narration last sentence and returns heard complete wording/source evidence or restores an existing complete tail if available without rewriting/accelerating narration. Any corrected export needs exact-hash re-review.",
+      "blocking": true,
+      "blocks": "Whole final owner-copy clearance; not the current KB correction."
+    }
+  ],
+  "additionalProviderReview": {
+    "jobId": "job_80a7a127-0c1e-4008-b751-4cab3b158533",
+    "source": "Coordinator relayed completed full normal-speed review of the verified scale-only proxy.",
+    "proxy": {
+      "path": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_v2_4_QA_proxy.mp4",
+      "sha256": "961c1c432d14de1306cc7a90fcf6406b2468cabcefd29cf1fabe8e6feeb1726f",
+      "bytes": 20567432,
+      "width": 540,
+      "height": 960,
+      "fps": 25,
+      "frames": 1424,
+      "durationSeconds": 56.96,
+      "recipe": "/workspace/scratch/30d5843a76b8/coach-recovery/v24-qa-proxy-recipe.json",
+      "boundMasterSha256": "f90eb4f4b2669631c24c085ac20e568c22e97d1e49cd7a10ca24aae57eb3744c",
+      "transform": "Lanczos scale only; no crop, cut or time changes; original AAC copied and PCM identical."
+    },
+    "providerVerdict": "PASS for lessons2/4 correction, controlled motion, natural framing and preserved other sections/voice. Source ending sounds incomplete.",
+    "adjudication": [
+      "Local trajectory measurement and provider normal-speed observation agree: both corrected shots pull out smoothly and reveal more on the right with improved face/hat breathing room.",
+      "Actual right-reveal shares are56.4% and57.5%, not a rigid one-sided lock.",
+      "Provider statement of no border clipping is moderated by inspected slight outer cap-edge trimming at initial close frames. Eyes and lettering are intact, and clearance increases.",
+      "Provider timestamp04:00\u201305:00 for deferred artifact is impossible in56.96seconds and is discarded. Verified historical artifact location remains39.16\u201339.60seconds, explicitly DEFERRED.",
+      "Provider hears final words near and whatever you become will only strength..., consistent with the unresolved source-ending concern. AAC/PCM identity establishes this is not newly introduced by the KB correction. No complete missing wording is invented."
+    ]
+  },
+  "capabilityLimits": [
+    "Local review uses actual1080master, full-resolution representative stills,57 phone-size samples, same-frame source/edit registration, boundary windows and all-frame decode/edge statistics. It does not claim direct normal-speed audiovisual playback.",
+    "Physical-phone playback and native platform overlay placement were not tested.",
+    "Geometric2D crop changes do not create a new physical camera angle.",
+    "Original last-sentence completeness remains a source question; unchanged PCM proves preservation, not semantic completion.",
+    "No editing, new voice, provider spending, external messaging, board write, cross-chat delivery, creator acknowledgment, new identity or schedule is claimed.",
+    "Completed normal-speed provider observations on the bound scale-only proxy were supplied by the coordinator and independently reconciled with local exact-master geometry/phone evidence. The local reviewer does not claim personal real-time listening."
+  ],
+  "creatorAcknowledgment": "PENDING",
+  "nextLeadAction": "Existing active Hank lead inspects full original narration last sentence and returns heard complete wording/source evidence or restores an existing complete tail if available without rewriting/accelerating narration. Any corrected export needs exact-hash re-review.",
+  "evidenceFiles": [
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v24-lessons2-4-trajectory.jpg",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v24-phone-contact-1.jpg",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v24-phone-contact-2.jpg",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v24-affine-samples.json",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v24-rate-comparison.json",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v24-continuity-check.json"
+  ]
+}
