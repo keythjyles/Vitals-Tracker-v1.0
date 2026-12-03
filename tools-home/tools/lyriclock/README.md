@@ -20,7 +20,9 @@ Cloud routes reuse the existing GS owner session and existing Drive grant; no cr
 
 ## Initial Bent Nails project
 
-Required source is Bent Nails v1.1 FINAL / LOCKED, December 3, 2026, owner-edited in “Current lyrics BN.” Library and both connected Drives were searched/read during this implementation. The available v1.1 file explicitly says owner edits pending; older locked sources use obsolete lyrics. No exact final master was recovered. **No reconstructed lyric has been seeded or committed.** Import the exact owner-approved source privately before creating Bent Nails v1.2 Experimental Arrangement. Preserve He, His, Father, punctuation, contractions and original line breaks. Keep the vocal tag independently movable and the final chorus independently includable. No inference about the author's religious belief is appropriate.
+The owner supplied the complete authoritative **Bent Nails v1.1 — Faith Version — FINAL / LOCKED**, December 3, 2026 during this assignment. Its exact1914-byte original text has SHA256 `a462e9bf5566e915945a07d13cc3ebc6677e7f5623abc70c30b1a118e551287b`. Preserve the exact source typography and capitalization, especially He, His and Father. Private source/master/project copies are saved separately from public application code; no lyrics are bundled in this repository.
+
+The private v1.1 document retains all six original section labels and exact text. Its separate v1.2 Experimental Arrangement keeps the source master unchanged and presents nine blocks: Verse1, Chorus, Verse2, Harmonica break, Bridge, Vocal tag, Final verse, Final Chorus and optional instrumental outro. The original standalone vocal-tag line is moved without rewriting; the final chorus remains independently includable, the empty outro starts excluded. Source and experiment both contain56active lyric lines/347words; syllables are estimates. Creator and independent seed checks verify raw reconstruction, locked-master equality, source provenance, lyric-line inventory and toggle/move isolation. Application import, private runtime saving and live acceptance are recorded separately in RELEASE_R1.json.
 
 ## Engineering and verification
 
