@@ -7,7 +7,7 @@ Use the [full capability audit](audits/MEDIA_INSERT_AUDIT_20261203.md) and [shar
 | Surface | Released version | Insertion role |
 | --- | --- | --- |
 | CapLock | R39 | Image, video and sound placements; any media type can start a portrait composition |
-| SxLock | R49 | All-three Toolbox and timeline; timestamp-preserving mixed-WAV soundtrack |
+| SxLock | R50 | Visible song sections, source seeking and selection playback; trim at unchanged speed |
 | CamLock | V1.8 | Camera performance plus explicit composition handoff |
 | Clipper | R19 | Native cuts plus source/prepared-output composition handoff |
 | FrameLock / AnchorLock | 1.4.12 | Native frame correction plus explicit media handoff |

@@ -1,0 +1,240 @@
+{
+  "schema": "GS-Independent-Review-1",
+  "tool": "SxLock",
+  "toolId": "GS-TOOL-SXLOCK",
+  "release": "R50",
+  "reviewer": "/root/sx_trim_qc",
+  "createdAt": "2026-12-03T18:31:19.871463+00:00",
+  "readiness": "PASS_READY_FOR_TECHNICAL_RELEASE",
+  "scope": "Owner-requested song section trimming and audition in native SxLock; no production music/video mix selected or altered.",
+  "exact_application_sha256": {
+    "index.html": "6f805f0741ae7769464a6c3652cbae719a461b3369151b6702e89254b167d58b",
+    "sxlock.js": "c9b81e8f9d5a84da9939be74d34ac1fcf8f6d2fd3f60a6687b20afa49bc74bc5",
+    "insertion-editor.css": "ee20899ef2d6df44c4a900cc89c79502b2241c693b7998291a66c35723987f61"
+  },
+  "what_works": [
+    "Visible source IN/OUT, blank OUT to song end and same-speed video-end trim; output includes precisely chosen musical sections at1x.",
+    "Real source scrubber and tenth-second steps locate a source section; marks, selection preview, pause/resume, loop deadline, fades and mode switching remain coherent.",
+    "Repeated uses of the same song keep independent ranges, start positions and levels; original source bytes, natural-end mode and earlier legacy trims survive portable/local recovery.",
+    "Settings are legible and fit320/390/430px; reviewer inspected actual320px screenshot including the real scrubber."
+  ],
+  "issues_resolved": [
+    {
+      "issue": "Queued dialog close event erased the next rapidly opened draft, leaving Apply silent.",
+      "severity": "medium",
+      "source": "Independently reproduced in repeated insertions; creator diagnosed and fixed.",
+      "correction": "Ignore stale close cleanup when sheet is open; invalidate pending selection on open.",
+      "independent_recheck": "PASS deterministic close()+openSheet() in one browser task, then source trim applies to live new draft and cancellation leaves timeline unchanged."
+    },
+    {
+      "issue": "Shared range protection hid the newly added source scrubber behind a numeric confirmation.",
+      "severity": "medium",
+      "source": "Creator screenshot inspection; independent reviewer verified corrected result.",
+      "correction": "Existing data-gs-continuous opt-out on source seek only.",
+      "independent_recheck": "PASS native source range is visible/unprotected, real pointer drag and ArrowRight change its source cursor, phone screenshot confirms."
+    },
+    {
+      "issue": "Loop pause/resume could add already played cycles.",
+      "severity": "medium",
+      "source": "Creator self-review during implementation.",
+      "correction": "Retain elapsed audition time separately while the clip and mode remain the same.",
+      "independent_recheck": "PASS pause after more than one source cycle; resume had0.348s remaining and reached original selection deadline."
+    }
+  ],
+  "focused_acceptance": {
+    "status": "PASS",
+    "hashes": {
+      "index.html": "6f805f0741ae7769464a6c3652cbae719a461b3369151b6702e89254b167d58b",
+      "sxlock.js": "c9b81e8f9d5a84da9939be74d34ac1fcf8f6d2fd3f60a6687b20afa49bc74bc5",
+      "insertion-editor.css": "ee20899ef2d6df44c4a900cc89c79502b2241c693b7998291a66c35723987f61"
+    },
+    "checks": [
+      {
+        "name": "New source defaults to natural EOF and unchanged 1x; trims visible"
+      },
+      {
+        "name": "Real source scrubber is visible and accepts pointer drag and keyboard seeking"
+      },
+      {
+        "name": "Immediate close/reopen preserves new draft and cancellation leaves timeline unchanged"
+      },
+      {
+        "name": "Selection audition uses trimmed source at 1x; pause/resume retains cursor",
+        "cursor": 4.259
+      },
+      {
+        "name": "Full-source seek previews final 0.05s/EOF and works with invalid draft trim without editing timeline"
+      },
+      {
+        "name": "Source mark controls, +/-0.1s, natural end and trim to original video end keep speed"
+      },
+      {
+        "name": "Loop audition remains inside selected source range"
+      },
+      {
+        "name": "Loop pause after a full source cycle resumes to original selection EOF",
+        "remaining": 0.3506666666666667
+      },
+      {
+        "name": "Selection fades follow actual audio time and resume at current position; switching mode keeps one live source",
+        "firstFade": {
+          "gain": 0.032919760793447495,
+          "elapsed": 0.050666666666666416,
+          "freshElapsed": 0.050666666666666416,
+          "level": 0.65
+        },
+        "laterFade": {
+          "gain": 0.14211976528167725,
+          "elapsed": 0.21866666666666656,
+          "freshElapsed": 0.21866666666666656,
+          "level": 0.65
+        },
+        "resumedFade": {
+          "gain": 0.19423115253448486,
+          "elapsed": 0.301333333333333,
+          "freshElapsed": 0.050666666666666416,
+          "level": 0.65
+        }
+      },
+      {
+        "name": "Actual source settings fit 320/390/430px screens"
+      },
+      {
+        "name": "Same song inserts twice with independent source ranges, position and levels"
+      },
+      {
+        "name": "Portable project preserves natural EOF, independent trims and legacy selected span"
+      },
+      {
+        "name": "Native mixed WAV and MP4 handlers produced real downloadable outputs"
+      },
+      {
+        "name": "FFmpeg proves chosen song sections, 1x speed, 50/100% levels, silent boundaries and complete152-frame video",
+        "measurements": [
+          {
+            "file": "song-section-mixed.wav",
+            "samples": 291840,
+            "hz": [
+              660,
+              880,
+              330
+            ],
+            "halfLevel": 0.04241372713635167,
+            "fullLevel": 0.08484204561468238
+          },
+          {
+            "file": "song-section-mixed.mp4",
+            "samples": 291840,
+            "hz": [
+              658,
+              880,
+              328
+            ],
+            "halfLevel": 0.042389054874077146,
+            "fullLevel": 0.08484021399570005
+          }
+        ]
+      },
+      {
+        "name": "Local reload restores source binaries and natural settings; closing stops preview"
+      }
+    ],
+    "errors": [],
+    "limits": [
+      "Headless Chromium simulated phone viewports; no physical device or subjective listening approval",
+      "Synthetic public fixtures only; no owner media or cloud persistence modified",
+      "Unrelated GitHub directory discovery is stubbed empty in this focused acceptance"
+    ]
+  },
+  "protected_regressions": {
+    "native_node_checks": "9/9 baseline and creator final rerun reported separately.",
+    "real_media_matrix": "PASS engine matrix/cancellation/frame placement/native UI video; source sound preview/WAV/MP4; mixer cues/interrupted ramps/fades/recovery on candidate before source-preview-only follow-ups.",
+    "library_playhead": "PASS corrected R50 identity expected; recording/library/first-play/EOF/docking/phone/Scribe/camera/recovery.",
+    "final_mixed_native_controls": "PASS final c9b81e8f source; mixed-media insert/native editors/selection and real WAV source-offset delta0samples.",
+    "independent_ffmpeg_matrix": "PASS exact picture, all timing windows,44.1kHz, delayed audio, repeat export and CFR conversion.",
+    "unchanged_protected_source": {
+      "tools-home/tools/sxlock/export-engine.mjs": {
+        "unchanged_from_base": true,
+        "sha256": "3ed2743d9aef0770ff679c2dec7f2b138c1e83043f371a580e01855610c3f293"
+      },
+      "tools-home/tools/sxlock/audio-insertion.mjs": {
+        "unchanged_from_base": true,
+        "sha256": "bdd0bf945e42b105f5c3f1db6d96023e80ecee12d361ee37752b43c5c05f8822"
+      },
+      "tools-home/tools/sxlock/mix-cues.mjs": {
+        "unchanged_from_base": true,
+        "sha256": "2057ef41b673706811389901476f256a19e8f99ef6127b159029950068a0a6a2"
+      },
+      "tools-home/tools/sxlock/vendor/mediabunny-1.62.1-gs1.mjs": {
+        "unchanged_from_base": true,
+        "sha256": "95d00c42bba61f8d98034ea16ad6a8e570f343780cb3aaa3f91dbcde78117a17"
+      },
+      "tools-home/tools/sxlock/vendor/mediabunny-aac-encoder-1.62.1-gs1.mjs": {
+        "unchanged_from_base": true,
+        "sha256": "2219202e8357d496dddfd4fa77fb1f7839c88245e3c667106a7e9847c200833b"
+      }
+    }
+  },
+  "test_method_corrections": [
+    "Await actual selected editor and project/video readiness; clear same file input before selecting identical project again.",
+    "Use generated fixture real encoded duration6.08s/152frames, established by FFprobe.",
+    "Decode channel0 explicitly for gain measurement; default FFmpeg stereo fold-down raises identical channels bysqrt2. No application normalization was introduced.",
+    "Capture fade gain and elapsed time atomically on original AudioContext while live. Require fresh elapsed of each newly started/resumed node >=0.03s separately from retained source offset; compare the envelope at source offset + fresh elapsed."
+  ],
+  "artifacts": {
+    "portable_test_path": "tools-home/tools/sxlock/tests/song-section-regression.cjs",
+    "portable_test_sha256": "a37c235b6e77ed2aec1d5f1bd22770ffca2f872dc5e1b1f3055e02307aa6a8df",
+    "focused_log_sha256": "d1e562b1b0850a34fd46e8b0e37bd064221c390b3b15309f9fcc4aa54c6a5a4b",
+    "screenshots": {
+      "320": {
+        "path": "/tmp/sx-qc-r50/regression/song-section-settings-320.png",
+        "sha256": "472890566416ef7c3457dd395d50017c792542095ae97c2cbd7883181e22b0a6"
+      },
+      "390": {
+        "path": "/tmp/sx-qc-r50/regression/song-section-settings-390.png",
+        "sha256": "74364068c368f1bad40069af2b118f86e7020680ee53cafadee9b2bdeb3d9155"
+      },
+      "430": {
+        "path": "/tmp/sx-qc-r50/regression/song-section-settings-430.png",
+        "sha256": "365371165ee77ba6db956e3cc837e719958883154eeaf0a0d595b019b24d54b1"
+      }
+    },
+    "outputs": {
+      "song-section-mixed.wav": {
+        "path": "/tmp/sx-qc-r50/regression/song-section-mixed.wav",
+        "bytes": 1167404,
+        "sha256": "4ba0f4f52a46ccc63120c25c2254b069a9fc7a1e35e1931441a24af964e8e709"
+      },
+      "song-section-mixed.mp4": {
+        "path": "/tmp/sx-qc-r50/regression/song-section-mixed.mp4",
+        "bytes": 700303,
+        "sha256": "a7729e327614fe25918d50ebdd0f67055342bb0276e3ab35d94ca9906bfb3666"
+      }
+    },
+    "source_byte_preservation": "Portable source binary was byte-compared with the original generated WAV and matched exactly."
+  },
+  "limits": [
+    "Source hash acceptance is distinct from GitHub CI, merge, deployment and live-site acceptance; root owns those steps.",
+    "Headless Chromium viewports only; no physical Android/iOS test or subjective human listening approval.",
+    "Synthetic test tone and portrait fixture only; no Bent Nails performance, five-lessons project, actual owner media or cloud asset changed.",
+    "Ordinary inserted audio still follows existing video-end export cutoff unless explicitly appended; source selection may extend later and UI warns when video ends sooner.",
+    "Unrelated GitHub directory discovery is stubbed empty in focused test; full dedicated library coverage is separate."
+  ],
+  "ci_sampling_followup": {
+    "sourceCommit": "a0dc3d680d4f7b7a1850bf6250910a889ecb8be4",
+    "failedPushRun": 47173970057,
+    "failedJob": 144494643758,
+    "classification": "Test-only sampling error; application source unchanged.",
+    "observed": "On resumed preview, accumulated source elapsed0.250667s satisfied old predicate before the new AudioBufferSource rendered its first quantum; intrinsic AudioParam gain0.65 was sampled as if automation had started.",
+    "correction": "Require fresh node elapsed AudioContext.currentTime minus this source start timestamp >=0.03s independently, then compare gain against envelope at retained source offset plus fresh elapsed. Preserve exact gain expectation and live-node requirement.",
+    "independent_verification": "Focused full15-check regression exited0 after correction; initial and resumed fade points explicitly record freshElapsed>=0.03s. Actual WAV/MP4 levels, frequencies, boundaries, recovery and original-byte checks again passed.",
+    "resumed_fade_measurement": {
+      "gain": 0.19423115253448486,
+      "elapsed": 0.301333333333333,
+      "freshElapsed": 0.050666666666666416,
+      "level": 0.65
+    },
+    "ci_after_correction": "Pending root GitHub synchronization/CI; not claimed by this local review.",
+    "supersedes_review_sha256": "9e7d9569ced1ab77068408f8a505102a947e01a2fabfc47bd25090f8180b26f3"
+  }
+}

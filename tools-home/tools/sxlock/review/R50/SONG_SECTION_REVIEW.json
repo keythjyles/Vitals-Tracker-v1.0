@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "hashes": {
+    "index.html": "6f805f0741ae7769464a6c3652cbae719a461b3369151b6702e89254b167d58b",
+    "sxlock.js": "c9b81e8f9d5a84da9939be74d34ac1fcf8f6d2fd3f60a6687b20afa49bc74bc5",
+    "insertion-editor.css": "ee20899ef2d6df44c4a900cc89c79502b2241c693b7998291a66c35723987f61"
+  },
+  "checks": [
+    {
+      "name": "New source defaults to natural EOF and unchanged 1x; trims visible"
+    },
+    {
+      "name": "Real source scrubber is visible and accepts pointer drag and keyboard seeking"
+    },
+    {
+      "name": "Immediate close/reopen preserves new draft and cancellation leaves timeline unchanged"
+    },
+    {
+      "name": "Selection audition uses trimmed source at 1x; pause/resume retains cursor",
+      "cursor": 4.259
+    },
+    {
+      "name": "Full-source seek previews final 0.05s/EOF and works with invalid draft trim without editing timeline"
+    },
+    {
+      "name": "Source mark controls, +/-0.1s, natural end and trim to original video end keep speed"
+    },
+    {
+      "name": "Loop audition remains inside selected source range"
+    },
+    {
+      "name": "Loop pause after a full source cycle resumes to original selection EOF",
+      "remaining": 0.3506666666666667
+    },
+    {
+      "name": "Selection fades follow actual audio time and resume at current position; switching mode keeps one live source",
+      "firstFade": {
+        "gain": 0.032919760793447495,
+        "elapsed": 0.050666666666666416,
+        "freshElapsed": 0.050666666666666416,
+        "level": 0.65
+      },
+      "laterFade": {
+        "gain": 0.14211976528167725,
+        "elapsed": 0.21866666666666656,
+        "freshElapsed": 0.21866666666666656,
+        "level": 0.65
+      },
+      "resumedFade": {
+        "gain": 0.19423115253448486,
+        "elapsed": 0.301333333333333,
+        "freshElapsed": 0.050666666666666416,
+        "level": 0.65
+      }
+    },
+    {
+      "name": "Actual source settings fit 320/390/430px screens"
+    },
+    {
+      "name": "Same song inserts twice with independent source ranges, position and levels"
+    },
+    {
+      "name": "Portable project preserves natural EOF, independent trims and legacy selected span"
+    },
+    {
+      "name": "Native mixed WAV and MP4 handlers produced real downloadable outputs"
+    },
+    {
+      "name": "FFmpeg proves chosen song sections, 1x speed, 50/100% levels, silent boundaries and complete152-frame video",
+      "measurements": [
+        {
+          "file": "song-section-mixed.wav",
+          "samples": 291840,
+          "hz": [
+            660,
+            880,
+            330
+          ],
+          "halfLevel": 0.04241372713635167,
+          "fullLevel": 0.08484204561468238
+        },
+        {
+          "file": "song-section-mixed.mp4",
+          "samples": 291840,
+          "hz": [
+            658,
+            880,
+            328
+          ],
+          "halfLevel": 0.042389054874077146,
+          "fullLevel": 0.08484021399570005
+        }
+      ]
+    },
+    {
+      "name": "Local reload restores source binaries and natural settings; closing stops preview"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Headless Chromium simulated phone viewports; no physical device or subjective listening approval",
+    "Synthetic public fixtures only; no owner media or cloud persistence modified",
+    "Unrelated GitHub directory discovery is stubbed empty in this focused acceptance"
+  ]
+}

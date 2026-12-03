@@ -1,3 +1,7 @@
+## December 3, 2026 — SxLock song-section controls
+
+Owner requests Bent Nails as an underlay beneath five lessons, with flexible source start/end and direct selection playback without speed changes. SxLock R50 exposes native source seek, independent source IN/OUT, source/selection playback and optional natural source OUT in the sound settings card. Its Trim to video end uses the original video's end at the current rate. Source marks never move the timeline insertion. Explicit Fit and rate controls retain their existing purpose; ordinary underlays keep the current composition cutoff. Original source media, earlier projects and R49 timestamp-preserving mixer/renderer behavior are retained. See [SxLock operation](tools/sxlock/README.md) and [release evidence](tools/sxlock/SONG_SECTION_R50.json).
+
 # GS video tools master plan
 
 ## December 3, 2026 — media insertion alignment
