@@ -20,7 +20,7 @@ No separate AI API, paid generation service, automatic publishing or changes to 
  function addLink(){try{const u=new URL(toolURL);if(u.protocol!=='https:')throw Error();const name=toolName.trim();if(!name)throw Error();const next={...custom,[name]:u.href};localStorage.setItem('toolsHub.links.v1',JSON.stringify(next));setCustom(next);setToolURL('');setMessage('Link added on this browser.');}catch{setMessage('Enter a tool name and a complete https:// address.');}}
  const tools=[
   {name:'CamLock',version:'V1.8',desc:'Perform camera moves and continue in the shared media composer.',href:'./tools/camlock/',icon:Clapperboard},
-  {name:'AspectLock',version:'R41',desc:'Frame a single overlay against a video bed. Render maintenance is separately owned.',href:'./tools/aspectlock/',icon:Clapperboard},
+  {name:'AspectLock',version:'R43',desc:'Frame one overlay and continue with image, video and sound on the shared media timeline.',href:'./tools/aspectlock/',icon:Clapperboard},
   {name:'PreviewLock',version:'R35',desc:'Review an exact saved video or open its media composition timeline.',href:'./tools/previewlock/cloud-test.html',icon:Clapperboard},
   {name:'GS Studio',version:'R2',desc:'Select a joke. Carry its assets and saved edits through the production tools.',href:'./tools/studio/',icon:Clapperboard},
   {name:'Clipper',version:'R19',desc:'One cutter: video with sound or caption-animation components. Switch modes inside.',href:'./tools/cliplock/?mode=video&v=R19',icon:Scissors},

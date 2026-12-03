@@ -14,6 +14,8 @@ node tools-home/audits/qc/verify-assembly-render.cjs
 node tools-home/audits/qc/verify-caption-route.cjs
 ```
 
+After the actual GitHub Pages deployment succeeds, `node tools-home/audits/qc/verify-live-media.cjs` checks the public Tools/CapLock/SxLock pages with a unique query, matches loaded source hashes, and uses only the disposable local sources. It blocks all HTTP writes and external service requests. This separate live receipt is not produced by the local checks above.
+
 Set `PLAYWRIGHT_MODULE` and `BROWSER_EXECUTABLE` to another installed Playwright/Chromium. The supplied defaults are the tested executor installation. `QC_DATA` overrides the generated fixture/output directory; `OFFSET_SOURCE` overrides the SxLock offset source. The handoff test uses the native 30 fps source generated in `/tmp/sx-media-audit`, or `NATIVE30_SOURCE`.
 
 The HTTP server and browser launch in one process because this executor isolates loopback between command sessions. Its runnable headless shell needs `--no-zygote --single-process`; separate fresh browser instances avoid context-recycling limitations. Production app failure is not inferred from an executor socket/context failure.

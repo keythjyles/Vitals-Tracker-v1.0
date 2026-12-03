@@ -1,0 +1,767 @@
+{
+  "schema": "GS-AspectLock-R43-IndependentQC-1",
+  "at": "2026-12-03T17:07:35.831Z",
+  "reviewer": "/root/independent_qc",
+  "baselineR42": "5a8ae19bf68cf829017bfd3191ef5919bafafe73",
+  "checks": [
+    "Native R42 positive-PTS and alpha-tail rendering preserved; explicit OUT8 clears at frame8; stale completed render never offered",
+    "Both actual source handoffs preserve exact bytes, composition/source clocks, complete reversible R33 recipe, native saved/live edit and rail geometry; Cancel safe; native Overlay still works; 320/390px fit"
+  ],
+  "protectedSourceSha256": {
+    "tools-home/tools/aspectlock/export.mjs": "d6dd43bb0e9d5ffb6ef21c3bfc16f81f44cafe4845c9675f218021249900d1ba",
+    "tools-home/tools/aspectlock/composition.mjs": "3320578ff21b7f1e45b6be0cbbc7d71dff20c8b866a08f808a825021f4b073d7",
+    "tools-home/tools/aspectlock/media-source.mjs": "749d8c8a4fbc9d985391648b1c700ce10fe59cb25745fbab204b0473756165e1",
+    "tools-home/tools/aspectlock/toolbox.mjs": "c689ae6b8573a6236afc069124c234c6a94ab43102be7cecaea63eba5024de62",
+    "tools-home/tools/aspectlock/editor.css": "f81b0015e742988f0b9bf365f43510f7a4d26191d58ba68d789c0ca9329346ae"
+  },
+  "vendorGitBlobIds": {
+    "tools-home/tools/sxlock/vendor/mediabunny-1.62.1-gs1.mjs": "caaf53e5b3eeb84db591087713d15dd18a4a6865",
+    "tools-home/tools/sxlock/vendor/mediabunny-1.62.1.mjs": "37cea9152e1bedf42c9118f082f3d30dad46ed1c",
+    "tools-home/tools/sxlock/vendor/mediabunny-aac-encoder-1.62.1-gs1.mjs": "94217edb6bb2526b0f02644d4ef0879fec336b5f",
+    "tools-home/tools/sxlock/vendor/mediabunny-aac-encoder-1.62.1.mjs": "f793ebfd86166a4cc242a6b1ed168430bdc68667"
+  },
+  "outputs": {
+    "firstPTS": {
+      "path": "/tmp/gs-media-qc/aspect-r43-positive-pts.webm",
+      "bytes": 18464,
+      "sha256": "3c81385c443a24a8b116f91d7138567cb034862cc578362e819564e002a04d26"
+    },
+    "exclusiveOut": {
+      "path": "/tmp/gs-media-qc/aspect-r43-exclusive-out.webm",
+      "bytes": 19076,
+      "sha256": "bf2fc3c32091f111206ef4e55b6d64d3b35339f285c3e8646b03b85ed6ea44e3"
+    }
+  },
+  "errors": [],
+  "nativeR33SpecFunctionSha256": "68eb063bd894c12bd9918a9a1eaed20141e0ec72cc11d69c8bbc2f959999511a",
+  "previousReviewedApplicationFilesUnchanged": 38,
+  "nativeFirstPTS": {
+    "frames": 11,
+    "duration": 0.44,
+    "samples": {
+      "0": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          206,
+          135,
+          73,
+          255
+        ]
+      },
+      "0.28": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          206,
+          135,
+          73,
+          255
+        ]
+      },
+      "0.32": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          206,
+          135,
+          73,
+          255
+        ]
+      },
+      "0.36": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          206,
+          135,
+          73,
+          255
+        ]
+      }
+    }
+  },
+  "nativeExclusiveOut": {
+    "frames": 11,
+    "duration": 0.44,
+    "samples": {
+      "0": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          206,
+          135,
+          73,
+          255
+        ]
+      },
+      "0.28": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          206,
+          135,
+          73,
+          255
+        ]
+      },
+      "0.32": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          31,
+          51,
+          67,
+          255
+        ]
+      },
+      "0.36": {
+        "bed": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "transparent": [
+          31,
+          51,
+          67,
+          255
+        ],
+        "paint": [
+          31,
+          51,
+          67,
+          255
+        ]
+      }
+    }
+  },
+  "afterRenderSourceReadiness": [
+    {
+      "id": "bv",
+      "ready": 4,
+      "seeking": false,
+      "time": 0,
+      "source": true,
+      "error": null
+    },
+    {
+      "id": "ov",
+      "ready": 1,
+      "seeking": true,
+      "time": 0,
+      "source": true,
+      "error": null
+    }
+  ],
+  "staleRenderNeverOffered": true,
+  "postRenderOverlayHandoff": {
+    "sha256": "64f5d8d3d47bc63528167a41a00040ba9b4ed9271d11ab49a6968f985c324850",
+    "size": 1363,
+    "seconds": 0,
+    "origin": {
+      "tool": "AspectLock",
+      "toolId": "GS-TOOL-ASPECTLOCK",
+      "release": "R43",
+      "sourceName": "first-pts-alpha.webm",
+      "sourceKind": "original",
+      "note": "Original animation only; placement, key, trim, rate and mixing remain unrendered in the R33 checkpoint."
+    },
+    "checkpoint": {
+      "schema": "GS-AspectLock-MediaCheckpoint-1",
+      "appRelease": "R43",
+      "nativeRecipe": {
+        "tool": "AspectLock",
+        "toolId": "GS-TOOL-ASPECTLOCK",
+        "version": "R33",
+        "base": "first-pts-bed.mp4",
+        "overlay": "first-pts-alpha.webm",
+        "canvas": {
+          "width": 540,
+          "height": 960
+        },
+        "portraitPerspective": {
+          "x": 0,
+          "y": 0,
+          "width": 540,
+          "finalOutput": "fixed 9:16 viewport"
+        },
+        "overlayTransform": {
+          "x": 17.878717472118957,
+          "y": 589.6471900613606,
+          "width": 200,
+          "height": 360,
+          "aspectRatio": 0.5555555555555556
+        },
+        "layerOrder": "overlay",
+        "blueRemoval": "alpha",
+        "tolerance": 70,
+        "opacity": 0.61,
+        "audio": {
+          "source": "on",
+          "cartoonSfx": "off",
+          "bed": {
+            "volume": 1
+          },
+          "volume": 0
+        },
+        "picture": {
+          "bed": {},
+          "overlay": {}
+        },
+        "startFrame": 0,
+        "outFrame": 8,
+        "overlayTrim": {
+          "inFrame": 0,
+          "outFrame": null,
+          "frameRate": 25
+        },
+        "sourceMotion": "unchanged"
+      },
+      "backgroundTreatment": {
+        "mode": "alpha",
+        "enabled": true,
+        "color": "#0a77d4",
+        "similarity": 0.18,
+        "blend": 0.04,
+        "backgroundOpacity": 0,
+        "tolerance": 70
+      },
+      "sourceRate": 1,
+      "nativeRecipeFieldMap": {
+        "backgroundTreatment": "key",
+        "sourceRate": "playbackRate"
+      },
+      "paused": {
+        "compositionFrame": 0,
+        "seconds": 0,
+        "fps": 25,
+        "overlaySourceFrame": 0,
+        "overlaySourceSeconds": 0
+      }
+    },
+    "received": {
+      "at": "2026-12-03T17:07:38.526Z",
+      "toolId": "GS-TOOL-CAPLOCK",
+      "release": "R39"
+    }
+  },
+  "handoffs": [
+    {
+      "source": "bed",
+      "sha256": "dbd4151699d7687c00eb1161c5c0e0a58cd2252dc7b389141439a35e1dd09d42",
+      "size": 84047,
+      "seconds": 1.28,
+      "frame": 32,
+      "fps": 25,
+      "origin": {
+        "tool": "AspectLock",
+        "toolId": "GS-TOOL-ASPECTLOCK",
+        "release": "R43",
+        "sourceName": "qc-bed.mp4",
+        "sourceKind": "original",
+        "note": "Original bed only; overlay, framing, key, fades and mixing remain unrendered in the R33 checkpoint."
+      },
+      "checkpoint": {
+        "schema": "GS-AspectLock-MediaCheckpoint-1",
+        "appRelease": "R43",
+        "nativeRecipe": {
+          "tool": "AspectLock",
+          "toolId": "GS-TOOL-ASPECTLOCK",
+          "version": "R33",
+          "base": "qc-bed.mp4",
+          "overlay": "qc-video.mp4",
+          "canvas": {
+            "width": 540,
+            "height": 960
+          },
+          "portraitPerspective": {
+            "x": -13,
+            "y": 21,
+            "width": 620,
+            "finalOutput": "fixed 9:16 viewport"
+          },
+          "overlayTransform": {
+            "x": 47,
+            "y": 530,
+            "width": 330,
+            "height": 165,
+            "aspectRatio": 2
+          },
+          "layerOrder": "overlay",
+          "blueRemoval": "custom",
+          "tolerance": 70,
+          "opacity": 0.73,
+          "audio": {
+            "source": "on",
+            "cartoonSfx": "on",
+            "bed": {
+              "volume": 0.65,
+              "previousVolume": 0.65,
+              "fadeIn": 0.12,
+              "fadeOut": 0.16
+            },
+            "volume": 0.3,
+            "previousVolume": 0.3,
+            "fadeIn": 0.04,
+            "fadeOut": 0.08
+          },
+          "picture": {
+            "bed": {
+              "fadeIn": 0.08,
+              "fadeOut": 0.12
+            },
+            "overlay": {
+              "fadeIn": 0.04,
+              "fadeOut": 0.16
+            }
+          },
+          "startFrame": 7,
+          "outFrame": 54,
+          "overlayTrim": {
+            "inFrame": 5,
+            "outFrame": 40,
+            "frameRate": 25
+          },
+          "sourceMotion": "unchanged"
+        },
+        "backgroundTreatment": {
+          "mode": "custom",
+          "enabled": true,
+          "color": "#03cc11",
+          "similarity": 0.23,
+          "blend": 0.07,
+          "backgroundOpacity": 0.42,
+          "tolerance": 70,
+          "replacement": {
+            "enabled": true,
+            "color": "#210f43"
+          }
+        },
+        "sourceRate": 0.75,
+        "nativeRecipeFieldMap": {
+          "backgroundTreatment": "key",
+          "sourceRate": "playbackRate"
+        },
+        "paused": {
+          "compositionFrame": 32,
+          "seconds": 1.28,
+          "fps": 25,
+          "overlaySourceFrame": 23,
+          "overlaySourceSeconds": 0.95
+        }
+      },
+      "received": {
+        "at": "2026-12-03T17:07:39.676Z",
+        "toolId": "GS-TOOL-CAPLOCK",
+        "release": "R39"
+      },
+      "provenance": {
+        "id": "media-insert-62d3026c-2781-4056-ba73-4d1949e0af2c",
+        "createdAt": "2026-12-03T17:07:39.466Z",
+        "origin": {
+          "tool": "AspectLock",
+          "toolId": "GS-TOOL-ASPECTLOCK",
+          "release": "R43",
+          "sourceName": "qc-bed.mp4",
+          "sourceKind": "original",
+          "note": "Original bed only; overlay, framing, key, fades and mixing remain unrendered in the R33 checkpoint."
+        },
+        "sha256": "dbd4151699d7687c00eb1161c5c0e0a58cd2252dc7b389141439a35e1dd09d42",
+        "seconds": 1.28,
+        "frame": 32,
+        "fps": 25,
+        "checkpoint": {
+          "schema": "GS-AspectLock-MediaCheckpoint-1",
+          "appRelease": "R43",
+          "nativeRecipe": {
+            "tool": "AspectLock",
+            "toolId": "GS-TOOL-ASPECTLOCK",
+            "version": "R33",
+            "base": "qc-bed.mp4",
+            "overlay": "qc-video.mp4",
+            "canvas": {
+              "width": 540,
+              "height": 960
+            },
+            "portraitPerspective": {
+              "x": -13,
+              "y": 21,
+              "width": 620,
+              "finalOutput": "fixed 9:16 viewport"
+            },
+            "overlayTransform": {
+              "x": 47,
+              "y": 530,
+              "width": 330,
+              "height": 165,
+              "aspectRatio": 2
+            },
+            "layerOrder": "overlay",
+            "blueRemoval": "custom",
+            "tolerance": 70,
+            "opacity": 0.73,
+            "audio": {
+              "source": "on",
+              "cartoonSfx": "on",
+              "bed": {
+                "volume": 0.65,
+                "previousVolume": 0.65,
+                "fadeIn": 0.12,
+                "fadeOut": 0.16
+              },
+              "volume": 0.3,
+              "previousVolume": 0.3,
+              "fadeIn": 0.04,
+              "fadeOut": 0.08
+            },
+            "picture": {
+              "bed": {
+                "fadeIn": 0.08,
+                "fadeOut": 0.12
+              },
+              "overlay": {
+                "fadeIn": 0.04,
+                "fadeOut": 0.16
+              }
+            },
+            "startFrame": 7,
+            "outFrame": 54,
+            "overlayTrim": {
+              "inFrame": 5,
+              "outFrame": 40,
+              "frameRate": 25
+            },
+            "sourceMotion": "unchanged"
+          },
+          "backgroundTreatment": {
+            "mode": "custom",
+            "enabled": true,
+            "color": "#03cc11",
+            "similarity": 0.23,
+            "blend": 0.07,
+            "backgroundOpacity": 0.42,
+            "tolerance": 70,
+            "replacement": {
+              "enabled": true,
+              "color": "#210f43"
+            }
+          },
+          "sourceRate": 0.75,
+          "nativeRecipeFieldMap": {
+            "backgroundTreatment": "key",
+            "sourceRate": "playbackRate"
+          },
+          "paused": {
+            "compositionFrame": 32,
+            "seconds": 1.28,
+            "fps": 25,
+            "overlaySourceFrame": 23,
+            "overlaySourceSeconds": 0.95
+          }
+        }
+      },
+      "compositionClock": "F32 · 0:01.280 · 25 fps",
+      "compositionFrame": 32,
+      "navigationRoundingSeconds": 0
+    },
+    {
+      "source": "overlay",
+      "sha256": "2d6705851bbdf0ad25737acababcd0fefd430d17e4130f714ec0d815ca343df6",
+      "size": 42264,
+      "seconds": 0.95,
+      "frame": 23,
+      "fps": 25,
+      "origin": {
+        "tool": "AspectLock",
+        "toolId": "GS-TOOL-ASPECTLOCK",
+        "release": "R43",
+        "sourceName": "qc-video.mp4",
+        "sourceKind": "original",
+        "note": "Original animation only; placement, key, trim, rate and mixing remain unrendered in the R33 checkpoint."
+      },
+      "checkpoint": {
+        "schema": "GS-AspectLock-MediaCheckpoint-1",
+        "appRelease": "R43",
+        "nativeRecipe": {
+          "tool": "AspectLock",
+          "toolId": "GS-TOOL-ASPECTLOCK",
+          "version": "R33",
+          "base": "qc-bed.mp4",
+          "overlay": "qc-video.mp4",
+          "canvas": {
+            "width": 540,
+            "height": 960
+          },
+          "portraitPerspective": {
+            "x": -13,
+            "y": 21,
+            "width": 620,
+            "finalOutput": "fixed 9:16 viewport"
+          },
+          "overlayTransform": {
+            "x": 47,
+            "y": 530,
+            "width": 330,
+            "height": 165,
+            "aspectRatio": 2
+          },
+          "layerOrder": "overlay",
+          "blueRemoval": "custom",
+          "tolerance": 70,
+          "opacity": 0.73,
+          "audio": {
+            "source": "on",
+            "cartoonSfx": "on",
+            "bed": {
+              "volume": 0.65,
+              "previousVolume": 0.65,
+              "fadeIn": 0.12,
+              "fadeOut": 0.16
+            },
+            "volume": 0.3,
+            "previousVolume": 0.3,
+            "fadeIn": 0.04,
+            "fadeOut": 0.08
+          },
+          "picture": {
+            "bed": {
+              "fadeIn": 0.08,
+              "fadeOut": 0.12
+            },
+            "overlay": {
+              "fadeIn": 0.04,
+              "fadeOut": 0.16
+            }
+          },
+          "startFrame": 7,
+          "outFrame": 54,
+          "overlayTrim": {
+            "inFrame": 5,
+            "outFrame": 40,
+            "frameRate": 25
+          },
+          "sourceMotion": "unchanged"
+        },
+        "backgroundTreatment": {
+          "mode": "custom",
+          "enabled": true,
+          "color": "#03cc11",
+          "similarity": 0.23,
+          "blend": 0.07,
+          "backgroundOpacity": 0.42,
+          "tolerance": 70,
+          "replacement": {
+            "enabled": true,
+            "color": "#210f43"
+          }
+        },
+        "sourceRate": 0.75,
+        "nativeRecipeFieldMap": {
+          "backgroundTreatment": "key",
+          "sourceRate": "playbackRate"
+        },
+        "paused": {
+          "compositionFrame": 32,
+          "seconds": 1.28,
+          "fps": 25,
+          "overlaySourceFrame": 23,
+          "overlaySourceSeconds": 0.95
+        }
+      },
+      "received": {
+        "at": "2026-12-03T17:07:39.944Z",
+        "toolId": "GS-TOOL-CAPLOCK",
+        "release": "R39"
+      },
+      "provenance": {
+        "id": "media-insert-7c77eea8-dc4e-457a-9836-0ec206f74673",
+        "createdAt": "2026-12-03T17:07:39.781Z",
+        "origin": {
+          "tool": "AspectLock",
+          "toolId": "GS-TOOL-ASPECTLOCK",
+          "release": "R43",
+          "sourceName": "qc-video.mp4",
+          "sourceKind": "original",
+          "note": "Original animation only; placement, key, trim, rate and mixing remain unrendered in the R33 checkpoint."
+        },
+        "sha256": "2d6705851bbdf0ad25737acababcd0fefd430d17e4130f714ec0d815ca343df6",
+        "seconds": 0.95,
+        "frame": 23,
+        "fps": 25,
+        "checkpoint": {
+          "schema": "GS-AspectLock-MediaCheckpoint-1",
+          "appRelease": "R43",
+          "nativeRecipe": {
+            "tool": "AspectLock",
+            "toolId": "GS-TOOL-ASPECTLOCK",
+            "version": "R33",
+            "base": "qc-bed.mp4",
+            "overlay": "qc-video.mp4",
+            "canvas": {
+              "width": 540,
+              "height": 960
+            },
+            "portraitPerspective": {
+              "x": -13,
+              "y": 21,
+              "width": 620,
+              "finalOutput": "fixed 9:16 viewport"
+            },
+            "overlayTransform": {
+              "x": 47,
+              "y": 530,
+              "width": 330,
+              "height": 165,
+              "aspectRatio": 2
+            },
+            "layerOrder": "overlay",
+            "blueRemoval": "custom",
+            "tolerance": 70,
+            "opacity": 0.73,
+            "audio": {
+              "source": "on",
+              "cartoonSfx": "on",
+              "bed": {
+                "volume": 0.65,
+                "previousVolume": 0.65,
+                "fadeIn": 0.12,
+                "fadeOut": 0.16
+              },
+              "volume": 0.3,
+              "previousVolume": 0.3,
+              "fadeIn": 0.04,
+              "fadeOut": 0.08
+            },
+            "picture": {
+              "bed": {
+                "fadeIn": 0.08,
+                "fadeOut": 0.12
+              },
+              "overlay": {
+                "fadeIn": 0.04,
+                "fadeOut": 0.16
+              }
+            },
+            "startFrame": 7,
+            "outFrame": 54,
+            "overlayTrim": {
+              "inFrame": 5,
+              "outFrame": 40,
+              "frameRate": 25
+            },
+            "sourceMotion": "unchanged"
+          },
+          "backgroundTreatment": {
+            "mode": "custom",
+            "enabled": true,
+            "color": "#03cc11",
+            "similarity": 0.23,
+            "blend": 0.07,
+            "backgroundOpacity": 0.42,
+            "tolerance": 70,
+            "replacement": {
+              "enabled": true,
+              "color": "#210f43"
+            }
+          },
+          "sourceRate": 0.75,
+          "nativeRecipeFieldMap": {
+            "backgroundTreatment": "key",
+            "sourceRate": "playbackRate"
+          },
+          "paused": {
+            "compositionFrame": 32,
+            "seconds": 1.28,
+            "fps": 25,
+            "overlaySourceFrame": 23,
+            "overlaySourceSeconds": 0.95
+          }
+        }
+      },
+      "compositionClock": "F24 · 0:00.960 · 25 fps",
+      "compositionFrame": 24,
+      "navigationRoundingSeconds": 0.010000000000000009
+    }
+  ],
+  "aspectCandidateSha256": {
+    "tools-home/tools/aspectlock/editor.mjs": "0f2daf0ffa7d30f3b9faabf885c845e69001bd11ed8592ee81cb1d618ab795cc",
+    "tools-home/tools/aspectlock/index.html": "1947e883eecd23484e656ea593b1b1ee0f687164774256ab18eed53700756bd2"
+  },
+  "status": "passed",
+  "limits": [
+    "Synthetic local media and isolated browser only; no production cloud writes, paid requests or publication.",
+    "No physical Android/iOS or subjective audio listening. Native R42 first-PTS/alpha/OUT evidence is decoded output, separate from owner-media maintenance acceptance."
+  ]
+}

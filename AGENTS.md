@@ -2,6 +2,10 @@
 
 For GS Command work, first read [the current implementation handoff](tools-home/tools/command-center/WORK_HANDOFF.md), [central operating instructions](tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md), [authenticated board protocol](tools-home/tools/command-center/GITHUB_BOARD_PROTOCOL.md) and [live acceptance receipt](tools-home/tools/command-center/RELEASE_R7.json). Follow the current runtime authority, preserve original session IDs/task owners and use the same six existing schedules. This GS00 Work conversation is00; do not create a different commander, duplicate workers/services/boards or repeat resolved setup. All existing media preservation and change-control rules below still apply.
 
+## Completed AspectLock repair and R43 alignment
+
+The original AspectLock team completed R42 render repair with independent QC before its integration into `f422`. The separate owner-authorized R43 Insert media adapter preserves that renderer, native R33 recipe and original ownership/history. Its original bed/overlay choices retain exact source bytes and native checkpoint in the shared image/video/sound workspace. Native single-video overlay insertion is labeled Overlay. Follow the R43 receipt, shared insertion contract and integrated release evidence for actual CI/deployment state; earlier active-maintenance holds are historical.
+
 ## GS video tools change control
 
 Read the [GS video tools master plan](tools-home/GS_VIDEO_TOOLS_MASTER_PLAN.md) and the app's own `AGENTS.md` before changing AspectLock, CapLock, SxLock, Clipper, FrameLock, MotionLock, PreviewLock or their shared equipment. The plan defines the shared controls, each tool's job, the scope of owner approval, and the release and recovery record.

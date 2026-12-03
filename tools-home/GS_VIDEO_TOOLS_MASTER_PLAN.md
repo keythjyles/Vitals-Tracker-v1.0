@@ -2,6 +2,8 @@
 
 ## December 3, 2026 — media insertion alignment
 
+The existing AspectLock repair team subsequently completed R42 with independent render and delivery verification. R43 supplies the final shared Insert media adapter after that completed repair, preserving its renderer, native overlay flow and R33 recipe. The alignment now carries original bed/overlay bytes, clock and native checkpoint into the common timeline; it does not offer a stale render. See the exact per-tool and integrated release receipts for actual CI/deployment state.
+
 Keyth directed an audit of every tool and consistent insertion of image, video and sound, with every placement visible and editable on the timeline. Use the [shared media insertion contract](shared/MEDIA_INSERT_CONTRACT.md) and [dated audit](audits/MEDIA_INSERT_AUDIT_20261203.md). CapLock supplies the existing multipurpose composition model; SxLock keeps its accepted player, sound and recording controls. Specialist tools retain their native purposes and offer an explicit media-composition handoff that preserves source bytes, playhead and native edits. AspectLock's active render repair retains its separate engineering and QC ownership. Candidate implementation, actual export checks and deployed acceptance must be recorded separately.
 
 ## Objective

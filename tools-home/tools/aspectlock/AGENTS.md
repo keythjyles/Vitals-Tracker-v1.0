@@ -55,3 +55,11 @@ Valid source tracks may begin a few milliseconds after zero. Native preview hold
 Animation decoding stays continuous with only the current and next canvas held. Colour and alpha may have independent key-frame boundaries; restarting the alpha decoder at a colour-only key made a transparent ending opaque. Continuous decoding preserves that alpha state while selecting pictures at the saved source trim and rate.
 
 A real-media browser regression remuxes an audio-bearing MP4 and a true-alpha WebM with different positive first timestamps, restores a saved placement, presses Render video, and checks decoded first-picture/background/alpha/geometry and retained audio. The exact owner case is separately retained in the release receipt. R41 rollback base: `a975a2c6d618e707c4c02fa628071a35de11e312`. Preserve original media and saved edits on rollback.
+
+## R43 shared media insertion
+
+The separate **Insert media** action opens the existing image/video/sound composition timeline. The former native Insert button is now **Overlay**; its ID, position, dimensions, handler and single-animation behavior are unchanged. Do not broaden the native video picker to imply unsupported image/audio composition.
+
+Insert media pauses/captures the composition frame and offers the actual original bed or original animation with explicit unrendered-treatment descriptions. It preserves the complete R33 recipe in a sanitized checkpoint. Because the shared privacy filter removes generic `key` and playback-named fields, the checkpoint aliases these legitimate recipe fields to `backgroundTreatment` and `sourceRate`; `nativeRecipeFieldMap` records their exact restoration to R33 `key` and `playbackRate`. No R33 saved-recipe schema or current edit is changed. Existing R42 render results are not offered as current because ordinary edits do not invalidate them.
+
+Keep the R42 renderer, continuous alpha decode, native placement/audio/crop/source timing and original media unchanged. Verify actual handoff bytes/time/checkpoint and native Overlay behavior, then independently recheck the R42 first-picture/alpha export regression. [R43 adapter scope and verification](MEDIA_INSERT_R43.md).
