@@ -1,0 +1,285 @@
+{
+  "schema": "Coach-Hank-Independent-Review-1",
+  "reviewVersion": "v2.3-reconciled-review-v1.1",
+  "reviewer": "coach_source_breakdown; independent source analyst/reviewer, no master creation",
+  "reviewedAt": "2026-12-03T03:26:12.708442+00:00",
+  "artifact": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_KB_v2_3_New_Perspectives_2x.mp4",
+    "sha256": "5e2182b5dfc8ee153d6fd3e0d57ff377c9be6c43bc76411318c49f2af6c19096",
+    "bytes": 119290003,
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "frames": 1424,
+    "durationSeconds": 56.96
+  },
+  "scope": "Latest owner KB-only brief: distinct composition each lesson; active intro;2x camera rate vs v2.2; original narration/timing; controlled motion; no extra cuts/hypercrop. Arm repair explicitly deferred.",
+  "readiness": "KB_SCOPE_PASS_FINAL_OWNER_COPY_NOT_FULLY_CLEARED",
+  "ownerPresentationStatus": "KB treatment passes its current scope. Whole owner-final copy is not fully cleared until active Hank lead verifies the original last sentence and source tail.",
+  "blockingIssues": [
+    {
+      "id": "HANK-V23-S01",
+      "severity": "HIGH_SOURCE_CONCERN",
+      "status": "NEEDS_LEAD_SOURCE_ENDING_CHECK",
+      "timeRangesSeconds": [
+        [
+          54.0,
+          56.96
+        ]
+      ],
+      "observation": "Completed full A/V provider review hears an incomplete-sounding final phrase ending near will only strength; earlier independent source analysis likewise transcribed strength\u2014. This local reviewer has not directly heard the final wording. Audio payload and decoded PCM are identical to the original, so any such incompleteness predates the KB edit.",
+      "evidenceLimits": "Waveform fades to low amplitude near the end, which neither proves nor disproves sentence/word completeness. Conclusive clipping is not established.",
+      "fixScope": "Active Hank lead inspects the full original narration last sentence. Restore the complete existing tail if available without rewriting or accelerating narration. Return exact source evidence/heard complete wording or a corrected export with exact hash. Independently rereview any changed version.",
+      "blocking": true,
+      "blocks": "Whole owner-final copy clearance only; current KB treatment scope passes."
+    }
+  ],
+  "whatWorks": [
+    "Actual intro plus five complete lesson sections; all cuts in measured speech pauses.",
+    "Distinct horizontal anchors and crop scales separate lesson1/2 and3/4; these are not merely identical framing played in reverse.",
+    "Measured zoom-rate ratios range1.9987\u20132.0019 versus actual v2.2.",
+    "Natural portrait close/medium framing; eyes, facial expression, hat lettering and beard remain legible at phone size.",
+    "Five intended composition changes only; no previous mid-lesson39\u201343 repair jump.",
+    "Full1424-frame decode succeeds; zero exact duplicate downscaled frames; no observed black bars.",
+    "Source-recovery proved exact AAC and decoded PCM identity to original, separately from visual assessment."
+  ],
+  "sections": [
+    {
+      "section": "Intro",
+      "inFrame": 0,
+      "outFrame": 147,
+      "inSeconds": 0,
+      "outSeconds": 5.88
+    },
+    {
+      "section": "Lesson1",
+      "inFrame": 147,
+      "outFrame": 374,
+      "inSeconds": 5.88,
+      "outSeconds": 14.96
+    },
+    {
+      "section": "Lesson2",
+      "inFrame": 374,
+      "outFrame": 614,
+      "inSeconds": 14.96,
+      "outSeconds": 24.56
+    },
+    {
+      "section": "Lesson3",
+      "inFrame": 614,
+      "outFrame": 790,
+      "inSeconds": 24.56,
+      "outSeconds": 31.6
+    },
+    {
+      "section": "Lesson4",
+      "inFrame": 790,
+      "outFrame": 981,
+      "inSeconds": 31.6,
+      "outSeconds": 39.24
+    },
+    {
+      "section": "Lesson5",
+      "inFrame": 981,
+      "outFrame": 1424,
+      "inSeconds": 39.24,
+      "outSeconds": 56.96
+    }
+  ],
+  "cameraRateEvidence": [
+    {
+      "section": "Intro",
+      "v22ScalePerSecond": 0.007719714285714273,
+      "v23ScalePerSecond": -0.01542911428571438,
+      "magnitudeRatio": 1.9986639031792597
+    },
+    {
+      "section": "Lesson1",
+      "v22ScalePerSecond": 0.00770996428571424,
+      "v23ScalePerSecond": 0.015421400000000026,
+      "magnitudeRatio": 2.0001908476507824
+    },
+    {
+      "section": "Lesson2",
+      "v22ScalePerSecond": -0.01673769696969695,
+      "v23ScalePerSecond": -0.03348005454545451,
+      "magnitudeRatio": 2.000278449661805
+    },
+    {
+      "section": "Lesson3",
+      "v22ScalePerSecond": 0.01856371428571424,
+      "v23ScalePerSecond": 0.037162535714285676,
+      "magnitudeRatio": 2.001891170178385
+    },
+    {
+      "section": "Lesson4",
+      "v22ScalePerSecond": -0.017107499999999908,
+      "v23ScalePerSecond": -0.03420260714285711,
+      "magnitudeRatio": 1.9992755892361418
+    },
+    {
+      "section": "Lesson5",
+      "v22ScalePerSecond": -0.010415692307692315,
+      "v23ScalePerSecond": -0.020837829721362208,
+      "magnitudeRatio": 2.00061878805433
+    }
+  ],
+  "audioEvidence": {
+    "source": "Existing source-recovery exact hashes, reused as independent technical evidence",
+    "aacSha256": "f4e71d2d53aa02ba800ab856064f4968a4cda859299a725a4ccd9bf2136e6caf",
+    "aacBytes": 925997,
+    "pcmSha256": "eea063e8f4a532702208b90397c2e4978698cad8ab932d9d4b6d1b042117f1da",
+    "pcmBytes": 10936320,
+    "identicalTo": [
+      "22036.mp4",
+      "22039.mp4",
+      "v2.2"
+    ],
+    "directListeningByThisReviewer": false
+  },
+  "issues": [
+    {
+      "id": "HANK-V23-A01",
+      "severity": "LOW_ADVISORY",
+      "timeRangesSeconds": [
+        [
+          14.96,
+          16.0
+        ],
+        [
+          31.6,
+          32.5
+        ]
+      ],
+      "observation": "Left-biased close compositions trim the outer left cap/hair edge. Eyes, cap lettering and facial expression remain intact. This reads as intentional framing at phone size.",
+      "fixScope": "No mandatory fix under latest brief; avoid further tightening. If creator elects minor recentering, keep current motion rate and independently recheck exact new hash.",
+      "blocking": false
+    },
+    {
+      "id": "HANK-V23-D01",
+      "severity": "DEFERRED_OWNER_SCOPE",
+      "timeRangesSeconds": [
+        [
+          39.16,
+          39.6
+        ]
+      ],
+      "observation": "Original sleeve/hand deformation remains around4\u21925, as expected under current explicit deferral.",
+      "fixScope": "Historical crop analysis retained for later authorized project work. Do not apply repair or block current KB acceptance for this.",
+      "blocking": false
+    },
+    {
+      "id": "HANK-V23-A02",
+      "severity": "CREATIVE_ADVISORY",
+      "status": "NO_MANDATORY_FIX_ESTABLISHED",
+      "timeRangesSeconds": [
+        [
+          0,
+          5.88
+        ]
+      ],
+      "observation": "Provider perceives intro as mostly static. Rendered measurement verifies active pull-out plus lateral travel, at1.9987x the v2.2 rate magnitude. It is controlled rather than absent.",
+      "fixScope": "Retain as perceptual feedback for active Hank lead; no automatic extra zoom, hypercrop or new cut.",
+      "blocking": false
+    },
+    {
+      "id": "HANK-V23-A03",
+      "severity": "CREATIVE_ADVISORY",
+      "status": "NO_MANDATORY_FIX_ESTABLISHED",
+      "timeRangesSeconds": [
+        [
+          5.88,
+          24.56
+        ],
+        [
+          24.56,
+          39.24
+        ]
+      ],
+      "observation": "Provider perceives paired shots as too similar. Exact-frame registration verifies materially different horizontal anchors and scales; phone-size comparison shows the changes. All footage remains the same original front-facing coach, so2D reframing does not create a new physical camera angle.",
+      "fixScope": "Retain as qualitative feedback. Do not claim artistic certainty or generate new angles contrary to KB-only scope.",
+      "blocking": false
+    },
+    {
+      "id": "HANK-V23-S01",
+      "severity": "HIGH_SOURCE_CONCERN",
+      "status": "NEEDS_LEAD_SOURCE_ENDING_CHECK",
+      "timeRangesSeconds": [
+        [
+          54.0,
+          56.96
+        ]
+      ],
+      "observation": "Completed full A/V provider review hears an incomplete-sounding final phrase ending near will only strength; earlier independent source analysis likewise transcribed strength\u2014. This local reviewer has not directly heard the final wording. Audio payload and decoded PCM are identical to the original, so any such incompleteness predates the KB edit.",
+      "evidenceLimits": "Waveform fades to low amplitude near the end, which neither proves nor disproves sentence/word completeness. Conclusive clipping is not established.",
+      "fixScope": "Active Hank lead inspects the full original narration last sentence. Restore the complete existing tail if available without rewriting or accelerating narration. Return exact source evidence/heard complete wording or a corrected export with exact hash. Independently rereview any changed version.",
+      "blocking": true,
+      "blocks": "Whole owner-final copy clearance only; current KB treatment scope passes."
+    }
+  ],
+  "capabilityLimits": [
+    "Direct real-time audiovisual playback was not available to this local reviewer. Visual review used full-resolution representative frames,57 phone-size samples across entire duration, same-frame raw/edit transform matching, exact boundary-frame checks and full-frame decode statistics.",
+    "Physical-phone playback and native Instagram/TikTok overlay occlusion were not tested. Standard9:16 portrait was inspected at216px width.",
+    "Last spoken phrase completeness was not independently established by listening; unchanged audio hashes establish preservation, not that the original performance was semantically complete.",
+    "Provider A/V findings were relayed by coordinator and adjudicated against local exact-file visual/technical evidence. They do not replace direct creator/source confirmation of the final sentence."
+  ],
+  "additionalProviderReview": {
+    "jobId": "job_c52cd415-36a5-410d-9c51-5d7b75fbeb33",
+    "boundArtifactSha256": "5e2182b5dfc8ee153d6fd3e0d57ff377c9be6c43bc76411318c49f2af6c19096",
+    "source": "Coordinator relayed completed full A/V review for this exact v2.3 file. This local reviewer has not claimed direct real-time playback.",
+    "providerObservations": [
+      {
+        "timeSeconds": [
+          0,
+          6
+        ],
+        "providerSeverity": "MEDIUM",
+        "claim": "Intro feels mostly static."
+      },
+      {
+        "timeSeconds": [
+          5.88,
+          24.56
+        ],
+        "providerSeverity": "HIGH",
+        "claim": "Lessons1/2 feel too similar in framing."
+      },
+      {
+        "timeSeconds": [
+          54,
+          56.96
+        ],
+        "providerSeverity": "HIGH",
+        "claim": "Ending sounds mid-sentence at approximately will only strength."
+      },
+      {
+        "claim": "Smooth motion, natural portrait framing and original voice are positives."
+      }
+    ],
+    "adjudication": [
+      "Intro motion and2x magnification rate are objectively verified; mostly static is a perceptual advisory, not absence of KB.",
+      "Distinct lesson1/2 and3/4 anchor and scale changes are verified. Perceptual similarity remains a creative advisory, not a demonstrated failure of the requested composition change.",
+      "The provider cannot independently measure2x against v2.2; local raw/edit registrations do.",
+      "The ending concern is potentially source-existing, not introduced by v2.3: AAC and PCM are unchanged. The provider and earlier source analysis both transcribe an incomplete-sounding final phrase. Low waveform level at the tail does not establish semantic completeness.",
+      "Do not assert conclusive clipping, invent missing words, accelerate/rewrite narration, or gate current KB on the deferred arm artifact."
+    ]
+  },
+  "evidenceFiles": [
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v23-phone-contact-1.jpg",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v23-phone-contact-2.jpg",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v23-affine-samples.json",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v23-rate-comparison.json",
+    "/workspace/scratch/30d5843a76b8/coach-analysis/v23-continuity-check.json"
+  ],
+  "KBBlockingIssues": [],
+  "nextLeadAction": {
+    "target": "Existing active Hank creator/lead",
+    "task": "Inspect original narration last sentence and return evidence or complete existing tail; preserve original voice/timing and KB-only direction.",
+    "ownerQuestionRequired": false,
+    "artifactRepair": "DEFERRED",
+    "changedVersionNeedsReview": true,
+    "boardRoutingBy": "GS00 coordinator",
+    "creatorAcknowledgment": "PENDING; no delivery to another conversation claimed."
+  }
+}
