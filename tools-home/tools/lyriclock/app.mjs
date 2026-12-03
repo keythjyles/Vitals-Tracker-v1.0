@@ -25,7 +25,7 @@ function hasLocalEdits(record){
  const base=record.cloudBaseline||(record.lastSave?{seq:record.lastSave.song.journal.length,updatedAt:record.lastSave.song.updatedAt}:null);
  return base?record.song.journal.length!==base.seq||record.song.updatedAt!==base.updatedAt:!!record.cloudPending;
 }
-function makeCloudRecord(response,previous){const doc=response.song;validateSong(doc);const storage=response.storage;return {id:doc.id,song:doc,revision:response.revision??response.rev,storage,cloudPending:!storage?.drive?.verified||!storage?.dropbox?.verified||allRecordings(doc).length>0,audioUploaded:previous?.audioUploaded||{},cloudBaseline:{seq:doc.journal.length,updatedAt:doc.updatedAt},savedAt:new Date().toISOString(),writer:activeTab};}
+function makeCloudRecord(response,previous){const doc=response.song;validateSong(doc);const storage=response.storage;return {id:doc.id,song:doc,revision:response.revision??response.rev,storage,cloudPending:!storage?.drive?.verified||!storage?.dropbox?.verified||allRecordings(doc).length>0,audioUploaded:previous?.audioUploaded||{},lastSave:response.requestId?{song:clone(doc),expectedRevision:response.revision??response.rev,requestId:response.requestId}:null,cloudBaseline:{seq:doc.journal.length,updatedAt:doc.updatedAt},savedAt:new Date().toISOString(),writer:activeTab};}
 async function preserveParallel(record){const doc=cloneSong(record.song,{title:record.song.title+' (recovered parallel edits)'}),copy={id:doc.id,song:doc,revision:null,cloudPending:true,storage:null,audioUploaded:clone(record.audioUploaded||{}),savedAt:new Date().toISOString(),writer:activeTab};records.set(copy.id,copy);await persist(copy);notice('Your earlier edits were preserved as “'+doc.title+'”.');return copy;}
 async function reconcileCloud(id,response,{explicit=false}={}){
  const prior=records.get(id),revision=response.revision??response.rev;
@@ -59,12 +59,17 @@ async function refreshCloud(){
 function allRecordings(doc){return doc.versions.flatMap(v=>[...v.recordings,...v.blocks.flatMap(b=>b.recordings),...v.archivedBlocks.flatMap(b=>b.recordings)]);}
 async function syncRecord(record){
  if(record.conflict)return;
- // Persist a transaction identifier and its exact snapshot before sending. An
- // uncertain delivery retries that transaction instead of inventing a new one.
- if(!record.pendingSave){const retry=record.lastSave&&record.lastSave.song.journal.length===record.song.journal.length;record.pendingSave=retry?clone(record.lastSave):{song:clone(record.song),expectedRevision:record.revision??null,requestId:makeId('save')};await persist(record);}
- const transaction=record.pendingSave,snapshot=transaction.song,seq=snapshot.journal.length;
- const response=await api('song?id='+encodeURIComponent(record.id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(transaction)});
- record.revision=response.revision??response.rev;record.storage=response.storage;record.cloudBaseline={seq:snapshot.journal.length,updatedAt:snapshot.updatedAt};record.lastSave=clone(transaction);delete record.pendingSave;
+ let snapshot=clone(record.song),seq=snapshot.journal.length;
+ const writeDocument=record.pendingSave||hasLocalEdits(record)||(!record.storage?.drive?.verified&&record.lastSave);
+ if(writeDocument){
+  // An uncertain delivery retains its exact snapshot and idempotent request.
+  if(!record.pendingSave){const retry=record.lastSave&&record.lastSave.song.journal.length===record.song.journal.length;record.pendingSave=retry?clone(record.lastSave):{song:clone(record.song),expectedRevision:record.revision??null,requestId:makeId('save')};await persist(record);}
+  const transaction=record.pendingSave;snapshot=transaction.song;seq=snapshot.journal.length;
+  const response=await api('song?id='+encodeURIComponent(record.id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(transaction)});
+  record.revision=response.revision??response.rev;record.storage=response.storage;record.cloudBaseline={seq:snapshot.journal.length,updatedAt:snapshot.updatedAt};record.lastSave=clone(transaction);delete record.pendingSave;
+ }
+ // Clean reopen only reads original-audio receipts. It cannot advance the song
+ // revision and manufacture a conflict with another device's legitimate edit.
  let audioPending=false;
  for(const meta of allRecordings(snapshot)){
   const id=meta.assetId||meta.sourceRecordingId||meta.id,sourceSongId=meta.songId||record.id;

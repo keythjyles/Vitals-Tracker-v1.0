@@ -59,7 +59,7 @@ async function mirrored(drive, input) {
  try { return await drive.mirror(input); }
  catch { return {verified: false, status: 'verification_pending'}; }
 }
-function responseSong(stored, revision) { return {song: stored.song, revision, rev: revision, storage: stored.storage, persisted: true}; }
+function responseSong(stored, revision) { return {song: stored.song, revision, rev: revision, storage: stored.storage, requestId: stored.requestId, persisted: true}; }
 export async function readLyricSong(db, songId) {
  const stored = await db.read(songPath(identity(songId)));
  if (!stored) throw new LyricLockError(404, 'Song not found.');
