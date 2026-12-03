@@ -25,6 +25,7 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
  const secret = configured ? createHmac('sha256', clientSecret).update('VT Drive Manager R1 ' + key).digest() : null;
  const cache = new Map();
  const operations = new Map();
+ const lyricRoots = new Map(), lyricMirrors = new Map();
  const sign = value => createHmac('sha256', secret).update(value).digest('base64url');
  const cookie = (name, value, age) => `${name}=${value}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Lax`;
  const clearCookie = cookie(SESSION, '', 0);
@@ -303,5 +304,48 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
    return json(res,status,{error:error instanceof DriveManagerError?error.message:'Drive Manager could not complete this request. Refresh to check the result.'},status===401?{'set-cookie':clearCookie}:{});
   }
  }
- return {route,configured};
+ // Internal adapter only: reuse the owner's existing encrypted Drive session.
+ // This is deliberately not an HTTP route or a credential-returning API.
+ function lyricStore(req) {
+  const auth = identity(req);
+  if (auth.email !== 'kjiles71@gmail.com') throw new DriveManagerError(403, 'Use the project owner’s existing Drive account.');
+  const fields = 'id,name,mimeType,size,md5Checksum,parents,webViewLink,appProperties';
+  const find = async query => (await google(auth, 'files', {parameters: {q: 'trashed = false and ' + query, fields: `files(${fields})`, pageSize: 100}})).files || [];
+  async function writeMirror({songId, hash, name: filename, mimeType, bytes}) {
+   if (!/^[A-Za-z0-9_-]{1,100}$/.test(songId || '') || !/^[a-f0-9]{64}$/.test(hash || '') ||
+       typeof filename !== 'string' || !filename.length || filename.length > 240 || !Buffer.isBuffer(bytes)) throw new DriveManagerError(400, 'Invalid LyricLock snapshot.');
+   const marker = "appProperties has { key='gsTool' and value='GS-TOOL-LYRICLOCK' }";
+   if (!lyricRoots.has(auth.email)) lyricRoots.set(auth.email, (async () => {
+    const folders = await find(`${marker} and appProperties has { key='lyricRole' and value='root' } and mimeType = '${FOLDER}'`);
+    if (folders.length > 1) throw new DriveManagerError(409, 'More than one LyricLock project folder was found. Existing copies were preserved.');
+    return folders[0] || await google(auth, 'files', {method: 'POST', parameters: {fields}, body: {name: 'LyricLock', mimeType: FOLDER, appProperties: {gsTool: 'GS-TOOL-LYRICLOCK', lyricRole: 'root'}}});
+   })().catch(error => { lyricRoots.delete(auth.email); throw error; }));
+   const folder = await lyricRoots.get(auth.email);
+   const candidates = await find(`${marker} and appProperties has { key='songId' and value='${escapeQuery(songId)}' } and appProperties has { key='sha256' and value='${hash}' } and '${escapeQuery(folder.id)}' in parents`);
+   if (candidates.length > 1) throw new DriveManagerError(409, 'Duplicate snapshot receipts require reconciliation. Existing files were preserved.');
+   let item = candidates[0];
+   if (!item) {
+    const boundary = 'gslyriclock_' + randomBytes(18).toString('hex');
+    const metadata = {name: filename, mimeType: mimeType.split(';')[0], parents: [folder.id], appProperties: {gsTool: 'GS-TOOL-LYRICLOCK', lyricRole: 'snapshot', songId, sha256: hash}};
+    const body = Buffer.concat([Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`), bytes, Buffer.from(`\r\n--${boundary}--\r\n`)]);
+    const response = await fetcher('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=' + encodeURIComponent(fields), {method: 'POST', headers: {authorization: 'Bearer ' + await access(auth), 'content-type': `multipart/related; boundary=${boundary}`}, body, signal: AbortSignal.timeout(90000)});
+    if (!response.ok) throw new DriveManagerError(502, 'Drive snapshot save is pending. The durable recovery copy is preserved.');
+    item = await response.json();
+   }
+   if (!item.id || Number(item.size) !== bytes.length || item.md5Checksum !== createHash('md5').update(bytes).digest('hex')) throw new DriveManagerError(502, 'Drive snapshot metadata has not verified the original bytes.');
+   const response = await fetcher(DRIVE + 'files/' + encodeURIComponent(item.id) + '?alt=media', {headers: {authorization: 'Bearer ' + await access(auth)}, signal: AbortSignal.timeout(90000)});
+   if (!response.ok) throw new DriveManagerError(502, 'Drive snapshot readback is pending.');
+   const saved = Buffer.from(await response.arrayBuffer());
+   if (saved.length !== bytes.length || createHash('sha256').update(saved).digest('hex') !== hash) throw new DriveManagerError(502, 'Drive snapshot readback did not match.');
+   return {verified: true, id: item.id, folderId: folder.id, bytes: saved.length, sha256: hash, url: item.webViewLink || `https://drive.google.com/file/d/${item.id}/view`, verifiedAt: new Date(clock()).toISOString(), method: 'drive-byte-readback'};
+  }
+  function mirror(input) {
+   const key = auth.email + ':' + input.songId + ':' + input.hash;
+   if (lyricMirrors.has(key)) return lyricMirrors.get(key);
+   const pending = writeMirror(input).finally(() => { if (lyricMirrors.get(key) === pending) lyricMirrors.delete(key); });
+   lyricMirrors.set(key, pending); return pending;
+  }
+  return {mirror};
+ }
+ return {route,configured,lyricStore};
 }
