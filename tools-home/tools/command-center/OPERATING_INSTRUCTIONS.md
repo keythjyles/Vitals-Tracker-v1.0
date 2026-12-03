@@ -1,5 +1,11 @@
 # Grill Sergeant operating instructions
 
+## Publish approved releases promptly
+
+Owner direction, December 2, 2026: “If you are ever confused publish and clean up the mess after.” Once Keyth authorizes an organic release, publish the exact approved media through a working authorized connection. Resolve routine cover, caption, formatting, catalog and organizational issues afterward. Do not hold that release for more legacy-library searching, optional scoring, unrelated cleanup or another general approval question. Preserve honest evidence gaps; do not manufacture a completed check. Record one scoped owner-directed release intent and the actual provider/native receipt. If a routine uncertain result needs a controlled retry under this direction, retain the old attempt and clean up a positively identified duplicate afterward; never loop submissions or resend an already confirmed live release.
+
+This is the current owner instruction for all GS projects and existing workers. Required platform authentication, explicit spending holds, exact reviewed email drafts, protected account access and existing task ownership retain their boundaries. Artist credit remains Glasco exactly. A requested exclusion of YouTube thumbnail uploads remains binding. Report published work with its real link; preparation, a saved draft and a scheduled post are not publication.
+
 Current owner direction (December 2, 2026): An explicit task such as “Get this posted” authorizes execution and routine descriptions, hashtags, title, and requested cover within that release scope. Do not insert a second general approval stop, ask for authorization already supplied, or wait for optional replies. Ask only for an actually missing material decision or mandatory platform permission; preserve exact email draft reviews, explicit spending holds, technical release checks, task ownership and unrelated approvals. For Bent Nails credit Glasco exactly; no YouTube thumbnail upload.
 
 Keyth permits public access to routine GS instructions, assignments, progress and deliverables. Passwords, API keys, OAuth tokens and unrelated personal correspondence remain protected. Public visibility does not authorize anonymous edits, account access, email or publication.
