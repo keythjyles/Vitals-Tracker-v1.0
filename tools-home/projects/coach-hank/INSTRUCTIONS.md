@@ -1,15 +1,15 @@
 # Coach Hank — Five Lessons for Sons
 
 Project: `COACH-HANK-5LESSONS`  
-Instructions: **v1.1**  
-Assignments: [`WORK_ASSIGNMENTS.json`](WORK_ASSIGNMENTS.json), revision 4  
+Instructions: **v1.2**  
+Assignments: [`WORK_ASSIGNMENTS.json`](WORK_ASSIGNMENTS.json), revision 5  
 Coordinating session: `GS-A0-20261203T011412966Z-2C018052`
 
 ## Owner direction and authorized scope
 
 Authorization reference, paraphrasing the current owner request: move the Coach Hank project and its instructions to the existing GS Command board; assign five whole-lesson Ken Burns treatments to agents and require independent critical review before final owner presentation.
 
-Prepare five whole-lesson motion-design specifications for the existing source and approved character. **The existing Hank chat is the only active editing lead and produces the integrated master/export.** Root coordinates the project, board, five supporting design subtasks and independent review; root and the design agents must not produce a competing master. These agents provide design/review inputs, not mandatory replacement treatments for the lead's work. The current state is **V2_3_RECOVERED_INDEPENDENT_REVIEW_IN_PROGRESS**.
+Prepare five whole-lesson motion-design specifications for the existing source and approved character. **The existing Hank chat is the only active editing lead and produces the integrated master/export.** Root coordinates the project, board, five supporting design subtasks and independent review; root and the design agents must not produce a competing master. These agents provide design/review inputs, not mandatory replacement treatments for the lead's work. The current state is **INITIAL_REVIEW_COMPLETE_AWAITING_HANK_LEAD_REPORT**.
 
 This request authorizes the requested editing, internal coordination and review within those responsibilities. New music, a new script, replacement narration, a new character and publication are outside this request. New paid generation, ad spending and purchases are not authorized. Necessary analysis within the existing allowance is permitted: the coordinator records **10 vidIQ credits already used for source analysis**. Do not treat that completed analysis as forbidden spending or add a broad permission stop.
 
@@ -73,11 +73,13 @@ Lesson 1 and lesson 2 agents are active for **SPEC_ONLY_AWAITING_HANK_CHAT_EXPOR
 
 ## Whole-lesson camera treatment
 
-Each design agent specifies **one continuous Ken Burns camera move throughout the entire assigned span**, including active motion from the start of the introduction in span 1. Use intentional variation across the five lessons: some push in and some pull out, with a visibly different framing/composition for each lesson. Reversing an otherwise identical composition for lessons 1/2 or 3/4 is insufficient. Root consolidates these specifications for the active Hank editor. Do not fragment a lesson into numerous moves, static shots, nine-cut treatments or rapid microcuts.
+Each of the five whole lessons has one continuous Ken Burns camera move and a visibly distinct framing/composition. The intro also has active motion from its first frame; it may use its own treatment before lesson one. The first support assignment covers both intro and lesson one. The reviewed v2.3 has an intro-to-lesson-one cut at 5.88 seconds, then four lesson transitions at 14.96, 24.56, 31.60 and 39.24 seconds. These occur in quiet gaps; do not add rapid microcuts inside a lesson.
 
-The latest instruction requires **2× the current v2.2 camera movement rate**. Increase the spatial camera effect, not playback or speech speed. Keep motion continuous and controlled, without whiplash or a hypercrop. Record start/end framing, direction, scale and position, easing, source identity and verified frame range; identify how the specified movement relates to the v2.2 baseline. Distinguish a calculated comparison from an unmeasured visual estimate. Check face, hat and beard throughout the move, including the greatest crop. Do not expose black edges or make the portrait framing uncomfortably tight.
+Use intentional variation in composition as well as direction. Merely reversing an otherwise identical crop for lessons 1/2 or 3/4 is insufficient. These are 2D framing choices under the KB-only brief; do not generate new camera angles. Support specifications are inputs to the active Hank editor, not mandatory replacements for the lead's choices.
 
-Cuts in this pass belong only at the four lesson transitions. Inspect incoming and outgoing framing together to prevent unintended seam jumps. Preserve the character, source timing and complete narration. Artifact concealment is deferred and does not justify an additional cut or hypercrop in this pass.
+The requested speed is 2× the current v2.2 camera-movement rate. Change the spatial camera effect, not playback, voice or narration timing. Keep each lesson moving continuously and smoothly, without a forced hypercrop. Record source identity, frame range, start/end framing, direction, scale, position and motion recipe. Distinguish measured speed from a visual impression. Inspect face, hat, beard and portrait edges across the full movement.
+
+The exact v2.3 review measured rate ratios of approximately 1.999–2.002× and verified changed anchors/scales. See REVIEW_v2_3.md for evidence, creative advisories and limits. Current artifact work is deferred and does not justify an additional cut or hypercrop.
 
 ## Historical arm-artifact analysis — deferred
 
@@ -128,6 +130,14 @@ For final review, the lead provides the exact exported file/version/hash to `/ro
 
 The revisioned assignment manifest is the project index, linked from the existing board. Root records actual progress, evidence, current versions, dependencies and the next action there and on the existing Command board as appropriate. Preserve existing hourly worker identities and schedules; create none for this project.
 
-Current state: **V2_3_RECOVERED_INDEPENDENT_REVIEW_IN_PROGRESS**. The latest owner brief is synchronized; five spans and source identities are verified; all five temporary lesson support agents are assigned. The active Hank chat is editing. The exact v2.3 export has been recovered and is undergoing independent QA; no readiness result is claimed yet. Arm-artifact repair and the frame-978 proposal are deferred and do not block this pass. Drive destination and completed current-export review remain pending.
+Current state: **INITIAL_REVIEW_COMPLETE_AWAITING_HANK_LEAD_REPORT**. The latest owner brief is synchronized; five spans and source identities are verified; all five temporary lesson support agents are assigned. The active Hank chat is editing. The exact v2.3 review is complete: the KB scope passes; the final owner copy still requires the lead source-ending check HANK-V23-S01. See REVIEW_v2_3.md and review-result-v2_3.json. Arm-artifact repair and the frame-978 proposal are deferred and do not block this pass. Drive destination and completed current-export review remain pending.
 
 The unchanged previous documents are retained in [`archive/INSTRUCTIONS_v1.0.md`](archive/INSTRUCTIONS_v1.0.md) and [`archive/WORK_ASSIGNMENTS_rev2.json`](archive/WORK_ASSIGNMENTS_rev2.json). Root updates the current manifest from actual evidence. If an operation needs interaction, save its concrete checkpoint first, park only the affected step and continue other authorized work.
+
+## Current review handoff
+
+The exact v2.3 master SHA256 is `5e2182b5dfc8ee153d6fd3e0d57ff377c9be6c43bc76411318c49f2af6c19096`. Its current KB scope passes independent review: intro movement, distinct lesson compositions and approximately doubled camera rates are verified. Full A/V analysis adds creative advisories about perceived subtlety; those are retained in the review, not treated as objective absence of motion.
+
+**HANK-V23-S01:** At 54.00–56.96 seconds, two analyses heard an incomplete-sounding last phrase. Conclusive clipping is not established. The AAC payload and decoded PCM are identical to the original, so any incompleteness predates this KB edit. The active Hank lead checks the full original narration's closing sentence, restores only an existing complete tail if available without rewriting or accelerating it, and returns source evidence or an exact corrected export/hash. Independently recheck a changed version before labeling the whole copy final. The arm artifact remains deferred. No new owner approval question is required for the source check.
+
+The board reporting contract is saved and verified. The existing coordinator has already consumed/routed the project's initial GS00 checkpoint. **Direct acknowledgment and a signed progress report from the active Hank chat are still pending**; do not claim that chat has read these instructions or that a board message wakes it. Preserve its own identity and editing ownership.
