@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
       - run: npm install --prefix /tmp/cap-browser --no-audit --no-fund playwright@1.62.1
       - run: node /tmp/cap-browser/node_modules/playwright/cli.js install --with-deps chromium
       - run: node --test tools-home/tools/caplock/tests/*.test.mjs tools-home/tools/aspectlock/*.test.mjs

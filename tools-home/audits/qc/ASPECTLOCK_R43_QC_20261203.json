@@ -532,7 +532,7 @@
           }
         }
       },
-      "compositionClock": "F32 · 0:01.280 · 25 fps",
+      "compositionClock": "F32 \u00b7 0:01.280 \u00b7 25 fps",
       "compositionFrame": 32,
       "navigationRoundingSeconds": 0
     },
@@ -750,7 +750,7 @@
           }
         }
       },
-      "compositionClock": "F24 · 0:00.960 · 25 fps",
+      "compositionClock": "F24 \u00b7 0:00.960 \u00b7 25 fps",
       "compositionFrame": 24,
       "navigationRoundingSeconds": 0.010000000000000009
     }
@@ -763,5 +763,42 @@
   "limits": [
     "Synthetic local media and isolated browser only; no production cloud writes, paid requests or publication.",
     "No physical Android/iOS or subjective audio listening. Native R42 first-PTS/alpha/OUT evidence is decoded output, separate from owner-media maintenance acceptance."
+  ],
+  "nativeRenderBridgeSha256": "d0faeed3530ebe9f8ff36037ee2f7ad9598782ec1ef75d745d0bd2724dc42ff6",
+  "immutableR42DiffReview": {
+    "baseline": "5a8ae19bf68cf829017bfd3191ef5919bafafe73",
+    "editorRemovedLines": 0,
+    "nativeRenderBridgeCharacters": 3924,
+    "nativeRenderBridgeIdentical": true,
+    "nativeR33SpecIdentical": true,
+    "scope": "New shared-module import, transient handoff project identifier and adapter appended after native handlers. Existing native renderer/spec bodies unchanged."
+  },
+  "correctedFindings": [
+    {
+      "severity": "P2",
+      "issue": "Recipe privacy filter removed native key and playbackRate fields.",
+      "fix": "Reversible backgroundTreatment/sourceRate aliases with explicit native field mapping.",
+      "independentRecheck": "Deep-restored R33 recipe equals native saved recipe after actual byte handoff and CapLock receiver validation; nondefault trim/rate/key/transform/audio/picture fades retained.",
+      "status": "fixed"
+    },
+    {
+      "severity": "P2",
+      "issue": "After successful positive-PTS render, original overlay had readyState=1, seeking=true, source present and no error, so >=2 readiness gate hid the loaded original.",
+      "fix": "Adapter accepts metadata-ready original source (>=1) without changing rendering.",
+      "independentRecheck": "Strict post-render chooser offered both original sources; original alpha bytes transferred to CapLock and complete R33 recipe restored. Stale completed render was not offered.",
+      "status": "fixed"
+    }
+  ],
+  "visuallyReviewedScreenshots": [
+    {
+      "path": "/tmp/gs-media-qc/aspect-r43-render.png",
+      "sha256": "663b4cb295256178c04c4d67f1bdf0b34ed8ea1159863d4f681d6aa75ff57932",
+      "observed": "390px portrait page with native Overlay in rail, shared Insert media below player, retained timeline and rendered alpha patch."
+    },
+    {
+      "path": "/tmp/gs-media-qc/aspect-r43-handoff.png",
+      "sha256": "22e3582387508a70b7345849d0464de8056355024ffcadf66226191958d1d40c",
+      "observed": "390px native editor after handoffs retains F32/1.280s and overlay placement; controls fit viewport."
+    }
   ]
 }

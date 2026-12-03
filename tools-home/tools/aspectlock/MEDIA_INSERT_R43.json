@@ -531,5 +531,6 @@
     "receipt": "../../audits/qc/ASPECTLOCK_R43_QC_20261203.json",
     "renderChecks": "Actual positive-PTS/alpha-tail/exclusive-OUT renders passed with protected R42 engines byte-identical",
     "handoffChecks": "Exact source bytes/time and complete restored R33 checkpoint after sanitizer, cancellation, native Overlay and post-render metadata-only availability passed"
-  }
+  },
+  "CIEnvironmentCorrection": "CapLock workflow now reuses installed ffmpeg with the same guarded fallback already used by Clipper. Initial R43 hosted checks stalled at an unconditional apt ffmpeg install before any browser tests. The browser suite and its dependencies remain required."
 }
