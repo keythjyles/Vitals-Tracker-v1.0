@@ -1,0 +1,150 @@
+{
+  "schema": "Coach-Hank-Lesson-Treatment-1",
+  "projectId": "COACH-HANK-5LESSONS",
+  "assignmentId": "COACH-HANK-LESSON-4",
+  "version": "v0.2",
+  "owner": "/root/coach_lesson_4",
+  "status": "SPEC_ONLY_AWAITING_HANK_CHAT_EXPORT",
+  "coordinatorSessionId": "GS-A0-20261203T011412966Z-2C018052",
+  "activeMasterCreator": "Existing Coach Hank chat, per Keyth; this subtask does not create a competing master",
+  "latestOwnerDirection": {
+    "distinctCompositionPerLesson": true,
+    "notMerelyReversedPreviousShot": true,
+    "introRequiresVisibleKB": true,
+    "cameraEffectSpeedMultiplier": 2,
+    "audioSpeedMultiplier": 1,
+    "armArtifact": "DEFERRED_BY_OWNER",
+    "hypercrop": "DO_NOT_ADD",
+    "method": "KEN_BURNS_ONLY"
+  },
+  "source": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/22036.mp4",
+    "sha256": "c60ac6401cb0d43a545853694efd42e1adcbcf8db58f592e491c0d70becc2cff",
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "totalFrames": 1424,
+    "durationSeconds": 56.96
+  },
+  "span": {
+    "inFrame": 790,
+    "outFrameExclusive": 981,
+    "frameCount": 191,
+    "inSeconds": 31.6,
+    "outSecondsExclusive": 39.24,
+    "containerDurationSeconds": 7.64,
+    "firstToLastSampleSeconds": 7.6,
+    "frameConvention": "INCLUSIVE_IN_EXCLUSIVE_OUT",
+    "content": "Whole fourth lesson; no artifact-motivated boundary shift"
+  },
+  "perspective": {
+    "description": "Wide upper body opening with left timber/background context, progressing to a frame-right direct-address portrait; a top-left anchored diagonal push gives a different composition from a centered lesson-three view.",
+    "meaning": "Reframing of the same approved front-facing source, not a fabricated new camera angle.",
+    "startFraming": "Nearly full upper body; hand area, cap and coach badge remain visible.",
+    "endFraming": "Medium close upper body with Coach toward frame-right; cap, eyes, beard and badge retained.",
+    "distinctionFromPrevious": "Different starting scale, subject screen position, background balance and anchoring; not simply the reverse of lesson three."
+  },
+  "motion": {
+    "moves": 1,
+    "continuousAcrossWholeLesson": true,
+    "direction": "DIAGONAL_PUSH_TOWARD_UPPER_LEFT_SOURCE_REGION",
+    "curve": "LINEAR_CONSTANT_SCALE_RATE",
+    "scaleStart": 1.025,
+    "scaleEnd": 1.284886234054504,
+    "sourceCropXStart": 0,
+    "sourceCropXEnd": 0,
+    "sourceCropYStart": 0,
+    "sourceCropYEnd": 0,
+    "expression": "z(n)=1.025000000+(0.259886234)*n/190, n=0..190; crop=(x=0,y=0,w=1080/z,h=1920/z), resample to1080x1920",
+    "centerNormalizedStart": {
+      "x": 0.48780487804878053,
+      "y": 0.48780487804878053
+    },
+    "centerNormalizedEnd": {
+      "x": 0.3891395103691261,
+      "y": 0.3891395103691261
+    },
+    "targetScaleUnitsPerSecond": 0.03419555711243474,
+    "earlyMotionCompletionOrStaticHoldAllowed": false,
+    "intraLessonCuts": 0,
+    "integrationTransition": "Existing lesson-boundary cut only; lead editor/reviewer checks relation to lessons3and5."
+  },
+  "baselineMeasurement": {
+    "path": "/workspace/scratch/30d5843a76b8/coach-recovery/Coach_Hank_KB_v2_2_Five_Treatments.mp4",
+    "sha256": "82592ee19676f47693bde0dda3fc4b3d381ff5713ea6f09f95de856e16c9735d",
+    "method": "Four same-time raw/v2.2 frame registrations at270x480; fit scale+translation using bilinear luminance sampling and robust absolute-error minimization.",
+    "samples": [
+      {
+        "seconds": 31.6,
+        "scale": 1.2049675517736689,
+        "txAt270Width": -35.89657647066389,
+        "tyAt480Height": -4.341702557215573,
+        "normalizedLumaMAE": 0.018042384176465184
+      },
+      {
+        "seconds": 34.16,
+        "scale": 1.1611855336003551,
+        "txAt270Width": -23.84336967109121,
+        "tyAt480Height": -3.165564636333694,
+        "normalizedLumaMAE": 0.01685550113912979
+      },
+      {
+        "seconds": 36.68,
+        "scale": 1.1181275155151043,
+        "txAt270Width": -14.290055389306664,
+        "tyAt480Height": -2.1419809669642627,
+        "normalizedLumaMAE": 0.014569518171343412
+      },
+      {
+        "seconds": 39.12,
+        "scale": 1.0763922570309143,
+        "txAt270Width": -7.26465007317686,
+        "tyAt480Height": -1.2606810877252843,
+        "normalizedLumaMAE": 0.01461160827306298
+      }
+    ],
+    "observedDirection": "PULL_OUT_WITH_TRANSLATION",
+    "estimatedScaleUnitsPerSecond": -0.01709777855621737,
+    "doubleRateDefinition": "Twice the magnitude of measured baseline zoom-scale velocity; the changed composition also changes perceived optic flow, which needs playback review.",
+    "confidence": "Approximate image-derived measurement, not recovered original editor parameters."
+  },
+  "proof": {
+    "inspectedBaselineTimesSeconds": [
+      31.6,
+      34.16,
+      36.68,
+      39.2
+    ],
+    "inspectedProposalTimesSeconds": [
+      31.6,
+      35.4,
+      39.2
+    ],
+    "proposalEvidence": "Three still crop previews inspected in memory at300x533; cap/brim, eyes, beard and coach badge fit; no black edges. No proof image files retained under this restricted write scope.",
+    "fullMotionPlaybackReviewed": false,
+    "audioReviewedByThisSubtask": false,
+    "newMasterRendered": false,
+    "finalReadinessClaim": false
+  },
+  "audioHandling": "No audio written or altered. Lead editor must retain the original uninterrupted narration and original timing.",
+  "reviewGate": {
+    "independentReviewer": "/root/coach_source_breakdown",
+    "requiresActualNewExportAndHash": true,
+    "checks": [
+      "New composition relative to adjacent lessons",
+      "Visibly faster but controlled whole-lesson KB motion",
+      "No static hold or extra cut",
+      "Full cap/face/portrait framing at extrema",
+      "Original audio/timing unchanged",
+      "Artifact remains deferred; no forced crop gate"
+    ],
+    "routineFixesReturnTo": "Active Hank editor with lesson4 spec support"
+  },
+  "limitations": [
+    "A one-source KB move changes framing, not actual camera viewpoint.",
+    "2x figure is the measured zoom-rate target, not a claim about an unrendered master.",
+    "Only sampled stills were inspected; all frames and motion must be independently reviewed on the new export.",
+    "New source export from the active Hank chat is still required."
+  ],
+  "nextAction": "Lead Hank editor coordinates this perspective with all5lesson views and produces the updated master; independent reviewer checks exact resulting version/hash before owner presentation."
+}
