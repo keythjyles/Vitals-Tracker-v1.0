@@ -1,3 +1,13 @@
+## SxLock R50 — song sections and source preview
+
+In a sound's insertion settings, **Song / sound section** stays visible. Use its source slider and **Play source** to find any part of the recording. **Source IN here** / **Source OUT here** mark that source position; the numeric seconds remain editable. Fine steps move 0.1 second. **Selection IN** returns the source cursor to the trim start. **Play selection** auditions only the selected insertion at its saved level, speed, loop and fades; Pause retains the cursor and Play resumes. At selection EOF it restarts from IN. Stop, source navigation, timing edits, switching sounds and closing the panel stop preview without committing the draft.
+
+New sounds start at 1× with source OUT blank. A blank OUT or **To song end** selects the source's natural end. Existing projects preserve their saved trim and rate; optional `sourceEndMode: natural` retains an intentionally blank field across saves/reopening. The saved numeric `sourceEnd` continues through the existing preview/video/WAV mapper. Older clients can play these projects without the new field. Explicit trims retain the current rate; **Fit source to OUT** and item speed remain deliberate choices.
+
+**Start in video** and insertion IN/OUT position the sound on the composition, separately from source selection. **Trim to video end** shortens the selected source to the original video's end at the current speed; it never stretches, slows, enables looping or extends a short source. Ordinary underlays retain the existing output cutoff at the video/composition end. A blank source OUT does not extend the video. Source and placement clocks are labeled separately. Two uses of a song remain independently editable; source bytes stay intact.
+
+Rollback source: `69fee155d70db2e4d0909bf5f0d71fbf703c027a`. Preserve originals, all SxLock-1.0 projects, recording cache, Scribe history and recovery keys. No shared renderer, decoder, media, default mixer level or recording change. Candidate/CI/live and physical-device evidence are recorded separately in `SONG_SECTION_R50.json`.
+
 ## SxLock R49 — mixed media insertion and aligned WAV sound
 
 **Insert** opens the existing Toolbox at the paused frame for images, videos and sounds. The separate **+ Effect** shortcut and existing sound library remain available. **Toolbox** below the player opens the same files. Every placed sound and visual appears in Insertions and the timeline, with a named row that opens that content's existing settings. Previous/Next follows the combined timeline order. Image settings retain their hold/opacity/geometry; video settings retain trim, speed and opt-in source sound; sounds retain native trim, loop, gain and fades. Video insertions still start muted.

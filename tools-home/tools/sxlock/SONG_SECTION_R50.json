@@ -1,0 +1,40 @@
+{
+  "tool": "GS-TOOL-SXLOCK",
+  "release": "R50",
+  "date": "2026-12-03",
+  "status": "CANDIDATE_IN_REVIEW",
+  "authorization": "Keyth requests easy source front/back trimming and settings-card audition for Bent Nails under the five-lessons video, without changing song speed.",
+  "branch": "sxlock-song-trim-r50-20261203",
+  "base_and_rollback": "69fee155d70db2e4d0909bf5f0d71fbf703c027a",
+  "source_sha256": {
+    "index.html": "8b6c231caf276217284a7b4e70a47229ce04532e6344a919aa973640efbb6faf",
+    "sxlock.js": "e27b7ecb61cdad62147e53f7e2fc24146262c02db5fbf6c1a9215e1025067b56",
+    "insertion-editor.css": "ee20899ef2d6df44c4a900cc89c79502b2241c693b7998291a66c35723987f61"
+  },
+  "changes": [
+    "Visible source IN/OUT, full-source seeking and exact0.1s steps, current-position source marks.",
+    "Separate source exploration and bounded selection preview; pause/resume, source clock and selection-IN seek.",
+    "Blank source OUT means natural source end; optional sourceEndMode retained in native/portable projects.",
+    "Trim to original video end preserves rate and does not stretch a shorter source; fit and rate remain explicit."
+  ],
+  "preserved": [
+    "SxLock-1.0 schema and prior ranges/rates",
+    "Original audio/video and independent placements",
+    "Recording, Scribe history and recovery storage",
+    "R49 packet-timestamp WAV mix",
+    "Default MP4 renderer and pinned vendors",
+    "Current video/composition cutoff for ordinary underlays"
+  ],
+  "verification": {
+    "native_node_checks": "9/9 passed",
+    "independent_browser_export_recovery_mobile": "IN_PROGRESS",
+    "protected_regressions": "IN_PROGRESS",
+    "ci": "PENDING",
+    "live_deployment": "NOT_YET_DEPLOYED"
+  },
+  "limits": [
+    "Source EOF selection is distinct from video output duration; an ordinary underlay is cut off at the existing composition end.",
+    "No physical Android/iOS test or subjective music mix acceptance claimed.",
+    "No owner media selection, production render, paid job, provider mutation, upload or publication performed."
+  ]
+}

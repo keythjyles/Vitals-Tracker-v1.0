@@ -1,3 +1,7 @@
+## December 3 — SxLock R50 music underlay selection
+
+Owner-directed branch `sxlock-song-trim-r50-20261203`, base/rollback `69fee155d70db2e4d0909bf5f0d71fbf703c027a`. Native insertion card adds source seeking/marks, source versus selected-section audition, blank-OUT natural-end recovery and Trim to video end at the existing rate. Earlier trims, independent placements, saved SxLock-1.0 projects, recording, Scribe, R49 mixed-WAV alignment and default MP4 engine are retained. Independent exact-candidate/browser/export/mobile/recovery review and protected regressions are required before release. Actual source/CI/deployment receipts and limits: [SONG_SECTION_R50.json](sxlock/SONG_SECTION_R50.json). Production song/video are not replaced by synthetic verification fixtures.
+
 ## R43 final shared Insert adapter — December 3, 2026
 
 The all-tools alignment's first release is deployed at `f42243855137eb802033b644198ffa2432a506ba` after all six PR checks and independent review passed. Pages `47154725131` succeeded; fresh live browser verified CapLock R39/SxLock R49/Tools R6 and all 38 reviewed live files matched source hashes. Its detailed receipt is [MEDIA_INSERT_RELEASE_20261203.json](../audits/MEDIA_INSERT_RELEASE_20261203.json).
