@@ -1,17 +1,27 @@
 # Coach Hank — Five Lessons for Sons
 
 Project: `COACH-HANK-5LESSONS`  
-Instructions: **v1.2**  
-Assignments: [`WORK_ASSIGNMENTS.json`](WORK_ASSIGNMENTS.json), revision 5  
+Instructions: **v1.3**  
+Assignments: [`WORK_ASSIGNMENTS.json`](WORK_ASSIGNMENTS.json), revision 6  
 Coordinating session: `GS-A0-20261203T011412966Z-2C018052`
+
+## Current correction — lessons 2 and 4
+
+The owner has requested a further framing correction after v2.3: the two sections beginning with Hank hard left must **start left and pull out, expanding toward the right**, so the movement gives him breathing room rather than pressing him harder into the left border. The active Hank chat identified these as lesson 2 (14.96–24.56 seconds) and lesson 4 (31.60–39.24 seconds). This owner correction supersedes the earlier review's acceptance of their edge framing as advisory.
+
+The existing Hank chat remains the sole editing lead. Preserve the active intro, distinct lesson treatments, 2× v2.2 camera-motion rate and original narration/timing. Arm repair stays deferred; do not restore the hypercrop. Inspect the revised pull-outs through their entire duration and at phone size, especially the incoming frames and the minimum face/hat clearance. A historical v2.3 pass does not clear a newer export.
+
+The actual revised export is **v2.4, Coach_Hank_KB_v2_4_Right_Opening_Pullouts.mp4**, SHA256 `f90eb4f4b2669631c24c085ac20e568c22e97d1e49cd7a10ca24aae57eb3744c`, 120174323 bytes, 1080×1920, 25 fps, 1424 frames, 56.96 seconds. Its original AAC and decoded PCM match the preceding versions. Independent exact-version review is in progress. The earlier source-ending check HANK-V23-S01 remains unresolved until the lead supplies evidence; do not infer a fix from an unchanged soundtrack.
+
+Correction evidence: Keyth's present report that the Hank chat is correcting the edit; his Hank-chat instruction at 2026-12-03T03:41:32Z and the lead's lessons-2/4 interpretation recovered through current conversation context. This is not a signed progress report or acknowledgment from that chat.
 
 ## Owner direction and authorized scope
 
 Authorization reference, paraphrasing the current owner request: move the Coach Hank project and its instructions to the existing GS Command board; assign five whole-lesson Ken Burns treatments to agents and require independent critical review before final owner presentation.
 
-Prepare five whole-lesson motion-design specifications for the existing source and approved character. **The existing Hank chat is the only active editing lead and produces the integrated master/export.** Root coordinates the project, board, five supporting design subtasks and independent review; root and the design agents must not produce a competing master. These agents provide design/review inputs, not mandatory replacement treatments for the lead's work. The current state is **INITIAL_REVIEW_COMPLETE_AWAITING_HANK_LEAD_REPORT**.
+Prepare five whole-lesson motion-design specifications for the existing source and approved character. **The existing Hank chat is the only active editing lead and produces the integrated master/export.** Root coordinates the project, board, five supporting design subtasks and independent review; root and the design agents must not produce a competing master. These agents provide design/review inputs, not mandatory replacement treatments for the lead's work. The current state is **V2_4_CORRECTION_REVIEW_IN_PROGRESS**.
 
-This request authorizes the requested editing, internal coordination and review within those responsibilities. New music, a new script, replacement narration, a new character and publication are outside this request. New paid generation, ad spending and purchases are not authorized. Necessary analysis within the existing allowance is permitted: the coordinator records **10 vidIQ credits already used for source analysis**. Do not treat that completed analysis as forbidden spending or add a broad permission stop.
+This request authorizes the requested editing, internal coordination and review within those responsibilities. New music, a new script, replacement narration, a new character and publication are outside this request. New paid generation, ad spending and purchases are not authorized. Necessary analysis within the existing allowance is permitted: the coordinator records **20 vidIQ credits already used for source and v2.3 analysis**. Do not treat that completed analysis as forbidden spending or add a broad permission stop.
 
 Use the existing Grill Sergeant Command Center and its verified GitHub protocol. Do not use ChatGPT Space, create a new board, create a persistent worker or schedule, or transfer numbered GS task ownership. These project subtasks are temporary assignments under the existing coordinator. A board message is a saved instruction, not evidence that an inactive chat has started working.
 
@@ -51,7 +61,7 @@ Preserve this Library attachment as received. It contains a prior crop repair an
 
 **Recovered clean render source: `22036.mp4`.** Local working path: `/workspace/scratch/30d5843a76b8/coach-recovery/22036.mp4`; Library file ID: `libfile_fde3_f-1478f8848d248191b50b49cb6a7c18fb_9675f61bc11081918e656e6e56c81630`; SHA-256: `c60ac6401cb0d43a545853694efd42e1adcbcf8db58f592e491c0d70becc2cff`; `112928369` bytes. It has the same `1080 × 1920`, `25 fps`, `1424` frames and `56.96` seconds. The coordinator's verified recovery reports exact AAC and decoded-PCM matches with `22039.mp4` and the preserved latest v2.2. This is the identified source without the prior baked repair, available to the active Hank editor and for independent QA; it is not a claim that the original arm artifact is absent. Design agents do not render a separate master.
 
-The earlier `22034.mp4` is the wrong-size, letterboxed version and must not be used as the render source. Preserve latest v2.2 without treating it as approved: Library file ID `libfile_fde3_f-3aef12afa1688191947fabe238411b05_9675f61bc11081918e656e6e56c81630`, SHA-256 `82592ee19676f47693bde0dda3fc4b3d381ff5713ea6f09f95de856e16c9735d`, `116990660` bytes. Before rendering, compare actual input bytes, hash and media properties with the revisioned manifest.
+The earlier `22034.mp4` is the wrong-size, letterboxed version and must not be used as the render source. Preserve v2.2 as the historical speed baseline: Library file ID `libfile_fde3_f-3aef12afa1688191947fabe238411b05_9675f61bc11081918e656e6e56c81630`, SHA-256 `82592ee19676f47693bde0dda3fc4b3d381ff5713ea6f09f95de856e16c9735d`, `116990660` bytes. Before rendering, compare actual input bytes, hash and media properties with the revisioned manifest.
 
 The repository stores instructions, treatments, manifests and receipts, not media binaries. Google Drive is the canonical media destination. Discover and reuse the existing project folder if available, and record verified folder/file IDs. Do not invent a Drive destination or claim that a local export or repository commit proves a media save.
 
@@ -69,7 +79,7 @@ Use frame ranges with inclusive IN and exclusive OUT. The five spans must cover 
 | 4 | Whole fourth lesson | `[790, 981)` | `31.60–39.24 s` | `/root/coach_lesson_4` |
 | 5 | Whole fifth lesson plus the existing outro | `[981, 1424)` | `39.24–56.96 s` | `/root/coach_lesson_5` |
 
-Lesson 1 and lesson 2 agents are active for **SPEC_ONLY_AWAITING_HANK_CHAT_EXPORT** work. All five temporary lesson support agents have been created; their specifications remain inputs to the existing Hank editor. Every agent supplies design, not a competing master. Preserve the original full duration, `1424` frames and complete audio in the active editor's result. Keep the soundtrack continuous across joins; do not remove pauses, change the voice, shorten the advice or replace the existing outro.
+All five temporary lesson support specifications have been completed and saved; they remain optional inputs to the existing Hank editor. Every agent supplies design, not a competing master. Preserve the original full duration, `1424` frames and complete audio in the active editor's result. Keep the soundtrack continuous across joins; do not remove pauses, change the voice, shorten the advice or replace the existing outro.
 
 ## Whole-lesson camera treatment
 
@@ -130,13 +140,13 @@ For final review, the lead provides the exact exported file/version/hash to `/ro
 
 The revisioned assignment manifest is the project index, linked from the existing board. Root records actual progress, evidence, current versions, dependencies and the next action there and on the existing Command board as appropriate. Preserve existing hourly worker identities and schedules; create none for this project.
 
-Current state: **INITIAL_REVIEW_COMPLETE_AWAITING_HANK_LEAD_REPORT**. The latest owner brief is synchronized; five spans and source identities are verified; all five temporary lesson support agents are assigned. The active Hank chat is editing. The exact v2.3 review is complete: the KB scope passes; the final owner copy still requires the lead source-ending check HANK-V23-S01. See REVIEW_v2_3.md and review-result-v2_3.json. Arm-artifact repair and the frame-978 proposal are deferred and do not block this pass. Drive destination and completed current-export review remain pending.
+Current state: **V2_4_CORRECTION_REVIEW_IN_PROGRESS**. The latest owner brief is synchronized; five spans and source identities are verified; all five temporary lesson support agents are assigned. The active Hank chat is editing. The exact v2.3 review is complete: the KB scope passes; the final owner copy still requires the lead source-ending check HANK-V23-S01. See REVIEW_v2_3.md and review-result-v2_3.json. Arm-artifact repair and the frame-978 proposal are deferred and do not block this pass. Drive destination and completed current-export review remain pending.
 
 The unchanged previous documents are retained in [`archive/INSTRUCTIONS_v1.0.md`](archive/INSTRUCTIONS_v1.0.md) and [`archive/WORK_ASSIGNMENTS_rev2.json`](archive/WORK_ASSIGNMENTS_rev2.json). Root updates the current manifest from actual evidence. If an operation needs interaction, save its concrete checkpoint first, park only the affected step and continue other authorized work.
 
-## Current review handoff
+## Historical v2.3 review handoff
 
-The exact v2.3 master SHA256 is `5e2182b5dfc8ee153d6fd3e0d57ff377c9be6c43bc76411318c49f2af6c19096`. Its current KB scope passes independent review: intro movement, distinct lesson compositions and approximately doubled camera rates are verified. Full A/V analysis adds creative advisories about perceived subtlety; those are retained in the review, not treated as objective absence of motion.
+The exact v2.3 master SHA256 is `5e2182b5dfc8ee153d6fd3e0d57ff377c9be6c43bc76411318c49f2af6c19096`. Under the earlier brief its KB scope passed independent review: intro movement, distinct lesson compositions and approximately doubled camera rates are verified. Full A/V analysis adds creative advisories about perceived subtlety; those are retained in the review, not treated as objective absence of motion.
 
 **HANK-V23-S01:** At 54.00–56.96 seconds, two analyses heard an incomplete-sounding last phrase. Conclusive clipping is not established. The AAC payload and decoded PCM are identical to the original, so any incompleteness predates this KB edit. The active Hank lead checks the full original narration's closing sentence, restores only an existing complete tail if available without rewriting or accelerating it, and returns source evidence or an exact corrected export/hash. Independently recheck a changed version before labeling the whole copy final. The arm artifact remains deferred. No new owner approval question is required for the source check.
 
