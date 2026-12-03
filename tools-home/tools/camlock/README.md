@@ -116,3 +116,7 @@ Verification: the existing source, path, Scribe, live insertion, phone-width and
 Cancel restores settings. If the source stayed at the captured point it performs no seek; if the operator deliberately navigated while editing, cancellation returns to the captured point. The original opening, raw path, source video and full-source rendering are preserved.
 
 38 Node checks and 36 real-media browser checks passed. At F30 / 1.2 seconds with a distinct 0.4-second opening, both Insert and Wizard reported zero seek events through setup and arming; Action started and set its origin at 1.2 seconds. During Play, Insert paused at 1.921617 seconds and cancellation held that exact time with no seek. Existing camera, Scribe, phone-width and actual MP4/WebM output checks passed. Physical phone testing remains separate. [Receipt](RELEASE_V1_7.json). Base/rollback: d3775df2bddc29be3a5251b90c897f8d09314e4d.
+
+## V1.8 — shared media insertion
+
+Camera move retains the native camera-action setup. The separate Insert media action opens the existing composition timeline for images, videos and sounds. Choose a current completed camera render to retain the visible treatment, or deliberately choose the unchanged original with its camera-project checkpoint. Capture occurs at the paused source position; rendered time is relative to any output trim. Neither choice replaces the camera project or uploads media. See [the shared insertion contract](../../shared/MEDIA_INSERT.md).

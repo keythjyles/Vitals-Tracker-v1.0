@@ -1,0 +1,500 @@
+{
+  "schema": "GS-MediaInsert-IndependentQC-1",
+  "reviewer": "/root/independent_qc",
+  "at": "2026-12-03T16:38:36.558212+00:00",
+  "baselineCommit": "a975a2c6d618e707c4c02fa628071a35de11e312",
+  "candidateCommit": "ab44a1c2d07c4e182b97b72ca2a577885e713696",
+  "readiness": "PASS_FOR_TESTED_CANDIDATE",
+  "scope": "Source/browser/decoded-output acceptance, not deployment or physical-phone acceptance",
+  "sourceSha256": {
+    "tools-home/index.html": "5a3adb3361c30b66879b7165e1e341081d60d3607c728d0fb1ff7dc9f9d97138",
+    "tools-home/shared/compact-player.mjs": "d98bfd217d07f73ec35f84901e41785ae92700edcce344aedf7ae7c3d0ebda65",
+    "tools-home/shared/media-insert.mjs": "d289149179f777705a15028814b26909adc2442fc185e5fcd46beab6bed6eef5",
+    "tools-home/tools/camlock/app.mjs": "0fc25375f2a9c558f548bfd4ddc35f5df63b85c8a49724dcec650979dbbcf814",
+    "tools-home/tools/camlock/core.mjs": "1d5d88ad5a94933050a8ae5fb660c99f612c2dc6de5875f2f3583a2d2dd8d014",
+    "tools-home/tools/camlock/index.html": "639359d9e3bee1623361e9ad45390e4b125e6e8a408deb4323291f1e727b3c03",
+    "tools-home/tools/camlock/render.mjs": "c44c8a47d27c60838a1bd796b1765379963fdf121b1f0abf877361c1c6e8fafe",
+    "tools-home/tools/caplock/caplock.mjs": "791338644dec8ab684f1999d90fcdcee39ba4fb2b2eebb37ac626c0496e7e0bb",
+    "tools-home/tools/caplock/caption-batch.mjs": "57f8fcc460072e0be8cb15a7d54c59058f3a35d0b0bcce4de5e218660de9642f",
+    "tools-home/tools/caplock/composite.mjs": "5b739f321b9f48974c14614d0729cc1d5411940621a3d0bb623aa82559f5c2bf",
+    "tools-home/tools/caplock/core.mjs": "5c8eea788e57ae9ac7dc1904580befcb30fd37d15a8044fe58e802ff80f37a64",
+    "tools-home/tools/caplock/index.html": "f4621028d64c8644ee0a823d0c0fc8e0f12eca79329b2a86a2224c887c34a748",
+    "tools-home/tools/caplock/layer-track.mjs": "f3674309b7f1ef25599ab54fbc84c3b98392a71940bd211667bac62a8ed7e4a1",
+    "tools-home/tools/caplock/script.mjs": "25313f66015cac5a57b0b573d00490439797a54b7e3abd8df9ff3b5185e0ffde",
+    "tools-home/tools/caplock/toolbox-core.mjs": "448a2ee840f52e920e8b080f6dd24db9afd960cfa53dccb48a81b6355a811eb0",
+    "tools-home/tools/caplock/toolbox-media.mjs": "49f4d4cc39d78957a3c7ea4276fcd8a17b1b23eda42fcb9f401a60c44ffa5300",
+    "tools-home/tools/caplock/toolbox-ui.mjs": "c47972b1564e91f52001d99e29c27edf13bbe48354667300e9aaef46d107df76",
+    "tools-home/tools/cliplock/cliplock.mjs": "2e0024543b2f45f0c771857934c556b4ec593c2afef1267ca574605618776ab2",
+    "tools-home/tools/cliplock/index.html": "c5da37638c15aa92d191e1ed2b9d457cd44c8a4a094f414450c47ce2bc570043",
+    "tools-home/tools/framelock/framelock.mjs": "92c1f1c3c992ffaa2dff8614e9413f7667e0ed446bbfea16b7a40f03354ae1fd",
+    "tools-home/tools/framelock/index.html": "bfbf3ef0f4c8f6a72f266bbe5720dfb9d904d1ee95f63a610b57f4721397a8e5",
+    "tools-home/tools/jokelets/factory.html": "be9d4673741549822d5499fbfd0c2bd2113ad00d29c0d2c52c157a8bced80167",
+    "tools-home/tools/jokelets/factory.js": "5445059217e3ad9fb91478074e93cf690bec92e79d7e73f85d110a7271cbf873",
+    "tools-home/tools/jokelets/index.html": "0379b1551463fc68f3bc832e2b872c2c210d9cd56e14e1ed6a3b5c0069b8fdc8",
+    "tools-home/tools/jokelets/library.js": "bafee8031cf67c1a21b87139bef6ff7ffc174e3d5b5a7e5819826871ea5cbc4d",
+    "tools-home/tools/jokelets/media-insert.mjs": "ace75c6b81ecac5c72152a2f6e7ac1b91fd1d463b519bedaa023fa5a0f4addf0",
+    "tools-home/tools/jokelets/media-insert.test.mjs": "f671e7b62115b74ee644fcf57ce8a1c1c78d2f3729114e85c6de2a6ae2cf7b29",
+    "tools-home/tools/mixer/index.html": "f2006d641d1b339ab5204c448a8c313c038ddc93dca2154ea8dc5a3fb5121f59",
+    "tools-home/tools/motionlock/index.html": "a53e905cff56c093bd0feb6bbcda4e1ce9fd54423106aa41b5fe278fd1382027",
+    "tools-home/tools/previewlock/cloud-test.html": "9a0bac012205b4fabb34b1f5aa630fd67ec8530cdd0fb8e9969ac0f2772d467f",
+    "tools-home/tools/sound-scrubber/index.html": "651853ee13b63a37bb796bd8b730376dbf49db1da25ee9f7cd46b10f61cfce21",
+    "tools-home/tools/sxlock/index.html": "ef6b9b750f76dedc35ffb3983a352c1852a957094dfe8b6179347fdde666b871",
+    "tools-home/tools/sxlock/player-view.mjs": "00dde756ec42c5653deedd6e92957046f48c84f73307cf05e220456a76c4f655",
+    "tools-home/tools/sxlock/sxlock.js": "f2e8766cc66a64642b31df5e29f39a8969a14e9f4adbc1100b7c49b8f7a8db82",
+    "tools-home/tools/sxlock/toolbox.mjs": "19b186763ebea3308ca99f4a3539083982bf2ad11d9246c39b027c7e23137858",
+    "tools-home/tools/sxlock/visual-placement.mjs": "2b86c0bf8a6107975ed872d651d4ba91566daea88e20a9ade2487f0b2101e573",
+    "tools-home/tools/wavlock/index.html": "4173c6ec20fc0b31ff711e3b89074156d95a8a3fb4887c71833ad597661b9685",
+    "tools-home/tools/wavlock/wavlock.mjs": "dd7cf32a19cc704775dd4efa817e6c03289716080009f0593f8b48d30c91c79c"
+  },
+  "results": {
+    "sx-ui-result.json": {
+      "at": "2026-12-03T16:17:18.937Z",
+      "source": {
+        "path": "/tmp/sx-media-audit/fixture_audio_offset.mp4",
+        "sha256": "7fd6d35f366fdff2e0df54acbe4b5283da8013fe1f7c69e32c0b19106be109b4"
+      },
+      "files": {
+        "sx-bed100.wav": {
+          "path": "/tmp/gs-media-qc/sx-bed100.wav",
+          "size": 1167404,
+          "sha256": "15c5884d6f0b4d6243a5775302e6b7fe59522d8857e52ac9cf14302ae5b7eba7"
+        },
+        "sx-bed50.wav": {
+          "path": "/tmp/gs-media-qc/sx-bed50.wav",
+          "size": 1167404,
+          "sha256": "26323c0d22a63e2d6e0609732ccf53f18fc21739895d140d143ed73c21422df0"
+        },
+        "sx-bed0.wav": {
+          "path": "/tmp/gs-media-qc/sx-bed0.wav",
+          "size": 1167404,
+          "sha256": "9f209a391899d2df4720efbd53b25c9fc3740d3f344bfdacfd8e5e4ab9d32cc7"
+        },
+        "sx-effects-empty.wav": {
+          "path": "/tmp/gs-media-qc/sx-effects-empty.wav",
+          "size": 1167404,
+          "sha256": "9f209a391899d2df4720efbd53b25c9fc3740d3f344bfdacfd8e5e4ab9d32cc7"
+        },
+        "sx-default.mp4": {
+          "path": "/tmp/gs-media-qc/sx-default.mp4",
+          "size": 731304,
+          "sha256": "7fd6d35f366fdff2e0df54acbe4b5283da8013fe1f7c69e32c0b19106be109b4"
+        }
+      },
+      "checks": [
+        "Insert opens common Toolbox; native effect path retained",
+        "Native buttons downloaded WAV100/WAV50/WAV0/effects-empty and default MP4"
+      ],
+      "defaultMp4ByteIdentical": true,
+      "errors": [],
+      "status": "passed"
+    },
+    "sx-pcm-result.json": {
+      "sx-bed100.wav": {
+        "duration": 6.08,
+        "firstSignal": 0.9866875,
+        "rms": 0.04640543159456103,
+        "peak": 0.200225830078125,
+        "silenceBefore0_97Peak": 0.0
+      },
+      "sx-bed50.wav": {
+        "duration": 6.08,
+        "firstSignal": 0.9970416666666667,
+        "rms": 0.023197027113730586,
+        "peak": 0.10009765625,
+        "silenceBefore0_97Peak": 0.0
+      },
+      "sx-bed0.wav": {
+        "duration": 6.08,
+        "firstSignal": null,
+        "rms": 0.0,
+        "peak": 0.0,
+        "silenceBefore0_97Peak": 0.0
+      },
+      "sx-effects-empty.wav": {
+        "duration": 6.08,
+        "firstSignal": null,
+        "rms": 0.0,
+        "peak": 0.0,
+        "silenceBefore0_97Peak": 0.0
+      },
+      "halfLevelMedianRatio": 0.5
+    },
+    "qc-ui-result.json": {
+      "at": "2026-12-03T16:19:26.199Z",
+      "mode": "cap",
+      "cap": {
+        "status": "passed",
+        "spans": [
+          {
+            "name": "qc-bed.mp4",
+            "type": "video",
+            "in": 0,
+            "out": 100,
+            "rate": 1,
+            "volume": 1
+          },
+          {
+            "name": "qc-image.png",
+            "type": "image",
+            "in": 25,
+            "out": 50,
+            "rate": 1,
+            "volume": 0
+          },
+          {
+            "name": "qc-video.mp4",
+            "type": "video",
+            "in": 50,
+            "out": 75,
+            "rate": 2,
+            "volume": 0
+          },
+          {
+            "name": "qc-tone.wav",
+            "type": "audio",
+            "in": 75,
+            "out": 100,
+            "rate": 1,
+            "volume": 1
+          }
+        ],
+        "typeControls": {
+          "imageAudioVisible": false,
+          "imageSpeedVisible": false,
+          "imageTrimVisible": false
+        },
+        "imageDimensions": [
+          160,
+          80
+        ],
+        "portableProjectSha256": "76ce1bef7d5ced72389cc91db0d97c78ecb276d1f1bba33e25488688d06e4ed5",
+        "output": {
+          "path": "/tmp/gs-media-qc/cap-qc-composite.mp4",
+          "bytes": 104976,
+          "sha256": "5eb5049b14b847e86efc8625816549382d8ec1cfe10933cfe640ff791b4802b4"
+        },
+        "phoneWidths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "cloudRequests": 0
+      }
+    },
+    "cap-output-inspection.json": {
+      "status": "passed",
+      "streams": {
+        "video": {
+          "codec_name": "h264",
+          "width": 180,
+          "height": 320,
+          "nb_frames": "100",
+          "duration": "4.000000",
+          "avg_frame_rate": "25/1"
+        },
+        "audio": {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "duration": "4.010667"
+        }
+      },
+      "pixels": {
+        "0.5": {
+          "center": [
+            28,
+            63,
+            95
+          ],
+          "above": [
+            28,
+            63,
+            95
+          ],
+          "left": [
+            28,
+            63,
+            95
+          ]
+        },
+        "1.5": {
+          "center": [
+            250,
+            0,
+            0
+          ],
+          "above": [
+            28,
+            63,
+            95
+          ],
+          "left": [
+            0,
+            0,
+            252
+          ]
+        },
+        "2.5": {
+          "center": [
+            252,
+            240,
+            1
+          ],
+          "above": [
+            28,
+            63,
+            95
+          ],
+          "left": [
+            252,
+            240,
+            1
+          ]
+        },
+        "3.5": {
+          "center": [
+            28,
+            63,
+            95
+          ],
+          "above": [
+            28,
+            63,
+            95
+          ],
+          "left": [
+            28,
+            63,
+            95
+          ]
+        }
+      },
+      "firstChannelAmplitudes": {
+        "bedBefore": 0.12492276656460978,
+        "bedDuring": 0.12495866935371962,
+        "soundBefore": 1.3829694863645109e-06,
+        "soundDuring": 0.10004435794296798,
+        "mutedVideo": 2.606395962952755e-07
+      }
+    },
+    "handoff-qc-result.json": {
+      "at": "2026-12-03T16:26:48.158Z",
+      "checks": [
+        "Clipper native30fps F37 maps through exact1.233333s to compositionF31; original bytes/checkpoint/cancel retained",
+        "Same handoff URL refresh retains added placement and editable settings",
+        "Selected WAV cut is a separate derivative with original trim recipe; audio-first composition exports25frame portrait MP4",
+        "Image-first composition exports and portable project reopens/reconnects original without retiming"
+      ],
+      "files": {
+        "audioFirst": {
+          "path": "/tmp/gs-media-qc/audio-first.mp4",
+          "sha256": "2d288838721ae24a5722fc1439411c457efa80a712cc74342e8437fc8a341ccb",
+          "bytes": 34519
+        },
+        "imageFirst": {
+          "path": "/tmp/gs-media-qc/image-first.mp4",
+          "sha256": "b4b4953f56ea162d9629fe75caf229f933328c2c26d3a53c40756ff45daa3f80",
+          "bytes": 4462
+        }
+      },
+      "errors": [],
+      "clipper": {
+        "id": "media-insert-5e6383ea-8561-4bf5-8864-d333b3c21a3e",
+        "sha256": "2a0ccbfc5b7ffeda13a4c7f3f8a8fcfac7da49254b142e796492f9c12ec95d6a",
+        "sourceFrame": 37,
+        "sourceFps": 30,
+        "seconds": 1.2333333333333334,
+        "compositionFrame": 31,
+        "cuts": 1
+      },
+      "wav": {
+        "id": "media-insert-4ca20f31-7c62-46e1-a7b4-e9111cdf0748",
+        "sha256": "f862f2850723a3ac323a811acecdce949d524be1e9e29c077334eb0e1d2ce12f",
+        "sourceKind": "rendered",
+        "sourceRange": {
+          "start": 0.5,
+          "end": 1.5
+        },
+        "compositionFrames": 25
+      },
+      "status": "passed"
+    },
+    "first-media-output-inspection.json": {
+      "audio-first.mp4": {
+        "videoFrames": 25,
+        "dimensions": [
+          540,
+          960
+        ],
+        "duration": "1.000000",
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          0
+        ],
+        "audio": true,
+        "rms": 0.07046125829219818,
+        "peak": 0.11150310188531876
+      },
+      "image-first.mp4": {
+        "videoFrames": 25,
+        "dimensions": [
+          540,
+          960
+        ],
+        "duration": "1.000000",
+        "center": [
+          250,
+          0,
+          0
+        ],
+        "left": [
+          0,
+          0,
+          252
+        ],
+        "top": [
+          0,
+          0,
+          0
+        ],
+        "audio": false
+      }
+    },
+    "assembly-render-qc-result.json": {
+      "at": "2026-12-03T16:29:08.017Z",
+      "checks": [
+        "Actual native assembly render handed off byte-identically with rendered provenance",
+        "Native edit invalidates completed-render option and fixture review state"
+      ],
+      "errors": [],
+      "output": {
+        "path": "/tmp/gs-media-qc/assembly-current-render.mp4",
+        "bytes": 6224544,
+        "sha256": "58e585a9c21b45eb942e5eab4b44ae4a162abe1f7dfa1caefc8cf2022fbf6287"
+      },
+      "status": "passed"
+    },
+    "legacy-caption-production-route": {
+      "status": "passed",
+      "caplockSha256": "791338644dec8ab684f1999d90fcdcee39ba4fb2b2eebb37ac626c0496e7e0bb",
+      "nativeSavedCloudCaptionEntry": true,
+      "realProjectHandler": true,
+      "provider": "disposable in-memory fixture",
+      "geminiHandoff": true,
+      "twoCutsAndInterruptedSaveResume": true,
+      "compositeToSx": true,
+      "editableSound": true,
+      "pictureFramesPreserved": true,
+      "picture": {
+        "codec": "h264",
+        "width": 90,
+        "height": 160,
+        "fps": 25,
+        "frames": 50,
+        "duration": 2
+      },
+      "audio": {
+        "codec": "aac",
+        "duration": 2.005333
+      },
+      "outputs": {
+        "source.mp4": {
+          "bytes": 44836,
+          "sha256": "64c086553f95357b650aab80c20ac0b122df06a1ff4ea20cd3c8b2629be8b780"
+        },
+        "Gemini-blue.mp4": {
+          "bytes": 2443,
+          "sha256": "7dfb9f3931fe63f2e2e3cfd87a9f657817770d458189365407087f7d152dd855"
+        },
+        "composite.mp4": {
+          "bytes": 99301,
+          "sha256": "eba06dbd77d0ef82e79ec5813cde070078b754bce46ea031451230de63585015"
+        },
+        "finished-jokelet.mp4": {
+          "bytes": 129973,
+          "sha256": "2387988fca4d723edaa1e9372185b8977a580ccbbc91df581a8612583dfd07e3"
+        }
+      },
+      "errors": [],
+      "driveBackup": "pending fixture state, not provider verification"
+    }
+  },
+  "additionalIndependentRuns": [
+    {
+      "command": "SxLock mixed-media-regression.cjs",
+      "result": "PASS after precise map-selection opt-in; image/video/audio editor, map selection without playhead movement, empty map inert, navigation"
+    },
+    {
+      "command": "Jokelet adapters media-insert-browser.cjs",
+      "result": "5 native browser checks PASS: Mixer audio and mix checkpoint; Assembly video source; Factory image/audio sources and retained Wizard state; 320px layout"
+    },
+    {
+      "inspection": "Current completed-render guards",
+      "result": "Assembly actual render and invalidation tested; Wav selected derivative tested; Cam invalidation and Clipper prepared-range guard reviewed; Factory getClips/currentManifest match reviewed, native Factory completed render not exercised"
+    },
+    {
+      "independentMeasurement": "FFmpeg source/wav first signal",
+      "result": "Timestamp-aware mono downmix onset delta 0 samples at 48kHz; 100% WAV first channel onset0.9866875s; original no-effect MP4 byte-identical"
+    },
+    {
+      "command": "Full existing cliplock/tests/jokelet-browser.cjs using same-process static server and real handleJokeProject with disposable in-memory provider",
+      "result": "PASS complete caption-to-Sx production route; source originals/audio and cut cursor preserved; saved caption project/reopen; interrupted caption save resumes same pass; alpha pixels/exclusive OUT; all50 final picture frames retained through Sx mix; app errors=[]; no production provider write."
+    }
+  ],
+  "fixedReviewFindings": [
+    {
+      "id": "QC-SX-MAP-GUARD",
+      "severity": "blocking candidate defect",
+      "issue": "Shared read-only capture guard prevented the new native timeline item-selection handler.",
+      "resolution": "Bounded Sx insertion-map opt-in allows selection only; blank canvas cannot seek or retime.",
+      "recheck": "Native browser mixed-media regression PASS; no shared-player dimensions changed."
+    },
+    {
+      "id": "QC-CAP-HANDOFF-RELOAD",
+      "severity": "blocking edit-recovery defect",
+      "issue": "Reloading a received handoff could initialize the source again and reset later placements.",
+      "resolution": "Same-ID source-bound draft resumes editable placements and reconnects only a missing exact original.",
+      "recheck": "Added PNG survives same-URL reload; hash/checkpoint retained."
+    },
+    {
+      "id": "QC-CAP-HANDOFF-ISOLATION",
+      "severity": "blocking workspace isolation defect",
+      "issue": "Incoming specialist edits could share the ordinary standalone draft namespace.",
+      "resolution": "Per-handoff validated draft and archive keys; ordinary project key retained.",
+      "recheck": "Ordinary draft exact bytes unchanged through new handoff; received composition reads its declared private key."
+    },
+    {
+      "id": "QC-CAP-CLOUD-CAPTION-ENTRY",
+      "severity": "blocking existing-production regression",
+      "issue": "Universal initialization opened the import dialog without original setup, so Saved cloud captions stayed hidden.",
+      "resolution": "Restore railImport.onclick=openCaptionImport for non-toolbox cloud/Studio routes.",
+      "recheck": "Independent complete native caption-to-Sx real-handler fixture PASS: Saved cloud captions, Gemini handoff, interrupted two-cut save/resume, exact placement, composite and editable sound; zero errors."
+    }
+  ],
+  "limitations": [
+    "Physical Android/iOS, headphone/speaker listening and subjective auditory quality were not exercised. Audio findings are decoded-sample, timing, gain and spectral measurements.",
+    "This review uses synthetic media and isolated local/fixture storage. It does not establish production cloud saves, account permission, cross-device handoff, provider action or publication.",
+    "Headless executor socket/context-isolation failures were resolved as harness/runtime issues, not app defects. Portable-project checks compare editable semantics after expected file-reference normalization.",
+    "Native Factory completed-render handoff was not exercised; source handoffs and the clip/manifest current-render guard were reviewed. AspectLock maintenance remains separate and its code was not edited by this work.",
+    "Final release still needs root-owned exact commit CI, merge/deployment and live identity verification; the source hashes here bind the reviewed application candidate."
+  ],
+  "candidateCommitCoverage": "Integration base ab44a1c2 plus final restored cloud/Studio caption-import handler; exact final sourceSha256 map is authoritative for this review.",
+  "postCandidateCorrections": [
+    {
+      "path": "tools-home/tools/caplock/caplock.mjs",
+      "sha256": "791338644dec8ab684f1999d90fcdcee39ba4fb2b2eebb37ac626c0496e7e0bb",
+      "change": "Restore existing openCaptionImport handler for saved-cloud/Studio Import captions; preserve universal mixed-media Insert separately."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Independent media insertion acceptance
+
+These scripts exercise the native editors and download their actual rendered files using disposable generated sources. They perform no production-media operation, cloud save, paid request or publication.
+
+From the repository root:
+
+```sh
+python tools-home/audits/qc/make-media-fixtures.py
+python tools-home/tools/sxlock/tests/make_fixtures.py /tmp/sx-media-audit
+node tools-home/audits/qc/verify-sx-mix.cjs
+node tools-home/audits/qc/verify-media-insert.cjs
+node tools-home/audits/qc/verify-media-handoff.cjs
+node tools-home/audits/qc/verify-assembly-render.cjs
+node tools-home/audits/qc/verify-caption-route.cjs
+```
+
+Set `PLAYWRIGHT_MODULE` and `BROWSER_EXECUTABLE` to another installed Playwright/Chromium. The supplied defaults are the tested executor installation. `QC_DATA` overrides the generated fixture/output directory; `OFFSET_SOURCE` overrides the SxLock offset source. The handoff test uses the native 30 fps source generated in `/tmp/sx-media-audit`, or `NATIVE30_SOURCE`.
+
+The HTTP server and browser launch in one process because this executor isolates loopback between command sessions. Its runnable headless shell needs `--no-zygote --single-process`; separate fresh browser instances avoid context-recycling limitations. Production app failure is not inferred from an executor socket/context failure.
+
+The final report and JSON receipt bind the reviewed source hashes and observed output hashes. MP4 creation-time metadata can produce a different whole-file output hash on a rerun. Assert frames, timing, pixels, audio and provenance rather than expecting a historical output hash.

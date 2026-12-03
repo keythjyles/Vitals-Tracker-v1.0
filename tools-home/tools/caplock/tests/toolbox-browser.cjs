@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 module.exports=async(browser,base)=>{
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),page=await context.newPage(),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await context.route('https://gs-previewlock-api.onrender.com/**',r=>{requests.push(r.request().url());return r.fulfill({status:503,json:{error:'Device-only test'}});});
- await page.goto(base);assert.equal(await page.locator('#play').isDisabled(),true);assert.equal(await page.locator('#editActiveCaption').isDisabled(),true);
+ await page.goto(base);assert.equal(await page.locator('#play').isDisabled(),true);assert.equal(await page.locator('#editActiveCaption').isDisabled(),false);assert.equal(await page.locator('#insertCaption').isDisabled(),false);
  await page.locator('#newVideoFile').setInputFiles('/tmp/caplock-fixtures/source25.mp4');await page.waitForFunction(()=>!document.querySelector('#play').disabled);
  const bedVideo=page.locator('.media-layer video').first();
  await bedVideo.evaluate(video=>{

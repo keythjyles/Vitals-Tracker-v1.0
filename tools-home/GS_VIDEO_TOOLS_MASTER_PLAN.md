@@ -1,5 +1,9 @@
 # GS video tools master plan
 
+## December 3, 2026 — media insertion alignment
+
+Keyth directed an audit of every tool and consistent insertion of image, video and sound, with every placement visible and editable on the timeline. Use the [shared media insertion contract](shared/MEDIA_INSERT_CONTRACT.md) and [dated audit](audits/MEDIA_INSERT_AUDIT_20261203.md). CapLock supplies the existing multipurpose composition model; SxLock keeps its accepted player, sound and recording controls. Specialist tools retain their native purposes and offer an explicit media-composition handoff that preserves source bytes, playhead and native edits. AspectLock's active render repair retains its separate engineering and QC ownership. Candidate implementation, actual export checks and deployed acceptance must be recorded separately.
+
 ## Objective
 
 Build a phone-first production system that can repeat the same editing and motion-graphics method across dozens of elements per chapter and hundreds across the series. Keyth can supply copy and exact frame cues. The operator can build, insert, verify and deliver the graphics in the established bed. Keyth can also open local sources and place an animation directly when desired.

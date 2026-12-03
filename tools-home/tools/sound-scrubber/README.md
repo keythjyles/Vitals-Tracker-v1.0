@@ -128,3 +128,7 @@ Validation before release: all 48 automated state/provider/classification checks
 Open the [Table to Farm? review batch](?batch=SX-INTAKE-20261127-70&review=table%20to%20farm) for 70 pending candidates: ten each for turkey calls, single wood chops, timer dings, fluttering bird wings, quick footsteps, sighs and short comedy cues. Play auditions inline. Music previews stop after eight seconds; approval downloads the full original. **Approve and download** keeps the selected original in the approved library and starts a named audio-file download to the device. Each candidate remains pending until the owner approves it. Source, author and license details remain attached to each item.
 
 ## Sound Scrubber R14.14 — clear during an active decision
+
+## R14.16 — Insert approved audio in a composition
+
+The separate Insert media action carries the currently opened/auditioned approved sound into the existing composition editor as a real audio layer on an independent portrait canvas. Undecided/rejected sounds remain subject to the existing approval workflow; this action never approves, uploads or changes cloud receipts. Audio originals, trim metadata and the acquisition queue stay intact. See [the shared contract](../../shared/MEDIA_INSERT.md).

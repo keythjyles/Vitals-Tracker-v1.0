@@ -1,0 +1,8 @@
+/* Run the existing complete native caption route with the real project handler
+ * and disposable in-memory provider fixture. No production provider writes. */
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const pw=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
+const repo=path.resolve(__dirname,'../../..'),types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.mp4':'video/mp4','.webm':'video/webm'};
+const server=http.createServer((q,r)=>{let file=path.resolve(repo,'.'+decodeURIComponent(new URL(q.url,'http://qc').pathname));if(!file.startsWith(repo+path.sep)){r.writeHead(403);return r.end();}try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');r.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(r);}catch{r.writeHead(404);r.end();}});
+server.listen(8767,'127.0.0.1',()=>{const launch=pw.chromium.launch.bind(pw.chromium);pw.chromium.launch=async options=>{const browser=await launch({...options,args:[...(options.args||[]),'--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process','--autoplay-policy=no-user-gesture-required']});const close=browser.close.bind(browser);browser.close=async()=>{await close();server.close();};return browser;};process.env.BROWSER_EXECUTABLE||='/tmp/chromium';process.env.PLAYWRIGHT_MODULE||='/opt/codex/cua_node/lib/node_modules/playwright';require(path.join(repo,'tools-home/tools/cliplock/tests/jokelet-browser.cjs'));});
+setTimeout(()=>server.close(),240000).unref();

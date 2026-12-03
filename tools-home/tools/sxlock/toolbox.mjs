@@ -156,6 +156,7 @@ export function setupToolbox({
   render();
  }
  $('openToolbox').onclick = open;
+ $('openToolboxList').onclick = open;
  $('toolboxAdd').onclick = () => $('toolboxFiles').click();
  $('toolboxFiles').onchange = async event => {
   const selected = [...event.target.files], startRevision = revision;

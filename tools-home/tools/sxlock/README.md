@@ -1,3 +1,11 @@
+## SxLock R49 — mixed media insertion and aligned WAV sound
+
+**Insert** opens the existing Toolbox at the paused frame for images, videos and sounds. The separate **+ Effect** shortcut and existing sound library remain available. **Toolbox** below the player opens the same files. Every placed sound and visual appears in Insertions and the timeline, with a named row that opens that content's existing settings. Previous/Next follows the combined timeline order. Image settings retain their hold/opacity/geometry; video settings retain trim, speed and opt-in source sound; sounds retain native trim, loop, gain and fades. Video insertions still start muted.
+
+Mixed WAV now preserves the original soundtrack's packet timestamps, edit-list priming and gaps, using the same pinned decoder already used by finished-video and source-audio paths. Previously the browser's whole-file `decodeAudioData` shifted a delayed soundtrack early. The synthetic offset fixture reproduced a 978 ms displacement; the corrected native-button WAV matches the source onset at zero-sample difference in FFmpeg measurement. Bed, Effects, recording and insertion gain schedules are unchanged. No normalization, ducking or new default gain is added.
+
+The source video, recording cache, project schema/keys, Scribe history, accepted right-hand transport dimensions, vendor modules and default MP4 renderer remain intact. Base/rollback: `a975a2c6d618e707c4c02fa628071a35de11e312`; preserve all current media and editable project backups when reverting. Candidate verification and limits are recorded in `MIXED_MEDIA_R49.json`; a source commit is separate from deployed/browser/physical-phone acceptance.
+
 ## SxLock R41
 
 Tap the sound name in the library, Toolbox, recordings list or audition and insertion panel to edit it. The name follows the sound across this browser's projects. Recovered and imported recordings keep the edited name in their saved metadata.

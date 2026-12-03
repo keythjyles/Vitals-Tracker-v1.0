@@ -1,0 +1,35 @@
+{
+  "schema": "GS-MediaInsert-Adapters-1",
+  "date": "2026-12-03",
+  "baseline_commit": "a975a2c6d618e707c4c02fa628071a35de11e312",
+  "releases": {
+    "mixer": "v2.7",
+    "assembly": "R1",
+    "factory": "R1"
+  },
+  "scope": "Explicit source/current-render handoff to existing shared composer; native approvals and render engines retained",
+  "tests": {
+    "node": "5/5 focused source/checkpoint identity checks passed",
+    "native_browser": "5/5 rerun after per-handoff draft isolation: Mixer audio, Assembly video, Factory image/audio source handoff/hash/clock/selection/320px checks passed",
+    "application_errors": [],
+    "browser": "Headless Chromium, 390px native flow and 320px layout",
+    "physical_android": "Not exercised",
+    "actual_current_render_handoff": "Helper checked; native completed-render route not exercised by creator browser test",
+    "cloud_writes": "None; isolated browser fixture only",
+    "handoff_namespaces": "All four native handoffs read their own documentElement.dataset.caplockDraftKey, saved the matching origin hash and preserved an existing ordinary composition draft byte-for-byte.",
+    "ci_runtime": "PLAYWRIGHT_MODULE override; BROWSER_EXECUTABLE/CHROMIUM_PATH optional; default Playwright browser; optional BROWSER_ARGUMENTS_JSON",
+    "identity_markup": "Assembly and Factory identities use separate sibling small elements; no nested identity small."
+  },
+  "deployment": "Not performed by this support agent; root owns integration and remote release",
+  "independent_review": "Pending root independent_qc review of exact candidate",
+  "files": {
+    "tools-home/tools/mixer/index.html": "f2006d641d1b339ab5204c448a8c313c038ddc93dca2154ea8dc5a3fb5121f59",
+    "tools-home/tools/jokelets/index.html": "0379b1551463fc68f3bc832e2b872c2c210d9cd56e14e1ed6a3b5c0069b8fdc8",
+    "tools-home/tools/jokelets/library.js": "bafee8031cf67c1a21b87139bef6ff7ffc174e3d5b5a7e5819826871ea5cbc4d",
+    "tools-home/tools/jokelets/factory.html": "be9d4673741549822d5499fbfd0c2bd2113ad00d29c0d2c52c157a8bced80167",
+    "tools-home/tools/jokelets/factory.js": "5445059217e3ad9fb91478074e93cf690bec92e79d7e73f85d110a7271cbf873",
+    "tools-home/tools/jokelets/media-insert.mjs": "ace75c6b81ecac5c72152a2f6e7ac1b91fd1d463b519bedaa023fa5a0f4addf0",
+    "tools-home/tools/jokelets/media-insert.test.mjs": "f671e7b62115b74ee644fcf57ce8a1c1c78d2f3729114e85c6de2a6ae2cf7b29",
+    "tools-home/tools/jokelets/tests/media-insert-browser.cjs": "744a7e6e537167049a0005577eab530a3ad377d0aaca294d39455bde3d4e4b48"
+  }
+}

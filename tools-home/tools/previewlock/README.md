@@ -58,3 +58,7 @@ Playback repair: open the exact Timmy Motion Library filename FIRST, without wai
 Checks before deployment:4 playback tests (exact file before slow/failed catalog, selection race, absent auth, autoplay rejection);69 backend tests including3 new pagination/failure/cursor tests. Live browser/physical-phone verification is separate and must be recorded after deployment. No new paid generation.
 
 Rollback: restore cloud-test.html and server.js from c0df90fe3872eb0407ae1bb209ba748c62425cbf; remove R28-only JS/CSS/module imports. Source media/project caches were not migrated or removed.
+
+## R35 — Insert media from the reviewed source
+
+Insert media transfers the exact opened saved or device-preview video at its paused review position into the existing composition timeline. Known saved source hashes/bytes are checked; local preview remains local. The source reviewer stays open, with project membership, decisions, authentication and original files unchanged. This is same-browser staging, not a new cloud-save or publication receipt. See [the shared contract](../../shared/MEDIA_INSERT.md).

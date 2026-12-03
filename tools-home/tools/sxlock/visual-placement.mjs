@@ -23,7 +23,7 @@ function pictureRect(item, width, height, sourceWidth, sourceHeight) {
  return {x:shape.x/100*width-w/2, y:shape.y/100*height-h/2, w, h};
 }
 
-export function setupVisualPlacement({stage,video,playhead,duration,playing,fps,edit,pause,canEdit,canHear,connectAudio,changed,fileById}) {
+export function setupVisualPlacement({stage,video,playhead,duration,playing,fps,edit,pause,canEdit,canHear,connectAudio,changed,selected:onSelected=()=>{},fileById}) {
  const $ = id=>document.getElementById(id);
  const layer = document.createElement('div');
  layer.className = 'sx-visual-layer';
@@ -235,6 +235,7 @@ export function setupVisualPlacement({stage,video,playhead,duration,playing,fps,
   if(!item || !canEdit())return;
   pause();
   selected = item;
+  onSelected(item.id);
   selectedHasAudio = undefined;
   moving = true;
   $('visualName').value = item.name;

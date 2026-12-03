@@ -1,0 +1,76 @@
+{
+  "schema": "GS-MediaInsert-Release-1",
+  "date": "2026-12-03",
+  "status": "INDEPENDENT_QC_PASSED_FINAL_HOSTED_CI_PENDING",
+  "ownerSession": "GS-A0-20261203T161020773Z-4FEA569E",
+  "baselineRollback": "a975a2c6d618e707c4c02fa628071a35de11e312",
+  "branch": "gs-media-alignment-20261203",
+  "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/67",
+  "initialImplementationCommit": "ab44a1c2d07c4e182b97b72ca2a577885e713696",
+  "releases": {
+    "caplock": "R39",
+    "sxlock": "R49",
+    "camlock": "V1.8",
+    "clipper": "R19",
+    "framelock": "1.4.12",
+    "motionlock": "0.1.10",
+    "previewlock": "R35",
+    "wavlock": "R1.9",
+    "soundScrubber": "R14.16",
+    "mixer": "2.7",
+    "jokeletAssembly": "R1",
+    "factory": "R1",
+    "toolsHome": "R6"
+  },
+  "sourceAudit": "MEDIA_INSERT_AUDIT_20261203.md",
+  "independentQC": "qc/MEDIA_INSERT_QC_20261203.json",
+  "verifiedLocal": {
+    "sharedConsumers": "Seven video editors and WavLock fixed geometry, native playback/trim/recovery/Scribe passed",
+    "units": "143 final Node tests passed; new focused insertion subset12/12; per-tool receipts record full final suites",
+    "creatorHandoffs": "Seven native source routes with exact bytes/hash/time/recipient acknowledgement and ordinary draft unchanged",
+    "independentMedia": "Real mixed-media, image-first and sound-first MP4, delayed WAV,50% PCM,true mute,default MP4 byte identity,selected WAV cut,30fps cutter mapping,ordinary draft and same-IDreload preservation,actualAssemblyrender and source/library handoffs",
+    "cloudAndStudio": "Authenticated fixtures only;72 CapLock Node checks and cloud/Studio source saves/recovery passed; no production-cloud mutation",
+    "fullProductionRoute": "Restored cloud caption handler and exact typed placement waits; creator and independent reviewer passed full Clipper\u2192CapLock\u2192SxLock source/picture/audio/alpha/save/reload route"
+  },
+  "retainedFailures": [
+    {
+      "run": 47151005550,
+      "area": "CapLock",
+      "finding": "Old test expected Layer0 filename immediately after prefix; type label intentionally inserted. Exact index/type/name assertion corrected and full affected layerzero fixture passed."
+    },
+    {
+      "run": 47151005613,
+      "area": "Studio",
+      "finding": "Test read existing zero-count node before asynchronous placement; now waits actual count1 and fullStudio roundtrip passed."
+    },
+    {
+      "run": 47151005313,
+      "area": "Clipper production",
+      "finding": "Old direct Insert tests did not choose typed asset or await imported media. Full route then caught a real cloud caption menu initializer regression; original openCaptionImport handler restored and independently rechecked."
+    },
+    {
+      "area": "Local full Cap driver",
+      "finding": "Timeline rows now share stable clip IDs; old preview visibility selectors matched both a row and the media layer. Narrowed exact preview selectors to .media-layer. Directory search also exposed missing caption discoverability after description wording; retained captions in multipurpose tool description."
+    }
+  ],
+  "protectedSourceUnchanged": [
+    "tools-home/tools/aspectlock/",
+    "tools-home/tools/sxlock/export-engine.mjs",
+    "tools-home/tools/sxlock/vendor/",
+    "tools-home/shared/player-shell.mjs",
+    "tools-home/shared/player-shell.css"
+  ],
+  "sharedGuardChange": "Only explicit Sx timeline item-selection opt-in; no empty-space seek, drag or retiming; other consumers retain guard.",
+  "aspectLock": "Existing repair owner GS-A0-20261203T042514302Z-2IGZ73CP retains source and independent QC; integration packet ASPECTLOCK_MEDIA_INSERT_HANDOFF_20261203.json.",
+  "deployment": {
+    "merged": false,
+    "pages": false,
+    "liveBrowser": false
+  },
+  "limits": [
+    "No physical Android/iOS or subjective listening approval",
+    "No cross-device local-handoff guarantee",
+    "No production media/provider write, paid job, publication, source deletion or schedule change",
+    "Factory completed-render route reviewed but not exercised; actual Assembly completed-render and Wav cut were exercised"
+  ]
+}

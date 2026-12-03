@@ -1,5 +1,5 @@
 import {fadeGainAt} from '../../shared/clip-audio.mjs?v=2';
-import {FPS} from './core.mjs?v=38';
+import {FPS} from './core.mjs?v=39';
 import {clipTime,pictureTime} from './clip-time.mjs?v=28';
 import {BackgroundSurface,DEFAULT_CHROMA,detectBackground} from './background.mjs?v=38';
 /* Independent reusable media-layer preview. Source picture/audio are never rewritten. */

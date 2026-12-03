@@ -1,0 +1,48 @@
+/* Independent acceptance. Uses disposable synthetic sources and real native UI exports. */
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const repo=path.resolve(__dirname,'../../..'),data=process.env.QC_DATA||'/tmp/gs-media-qc';
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
+const mime=file=>/\.m?js$/.test(file)?'text/javascript':file.endsWith('.html')?'text/html':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':file.endsWith('.png')?'image/png':file.endsWith('.mp4')?'video/mp4':file.endsWith('.wav')?'audio/wav':'application/octet-stream';
+const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+async function server(){const s=http.createServer((q,r)=>{const u=new URL(q.url,'http://qc'),root=u.pathname.startsWith('/qc/')?data:repo,relative=decodeURIComponent(u.pathname.startsWith('/qc/')?u.pathname.slice(4):u.pathname.slice(1));let file=path.resolve(root,relative);if(!file.startsWith(root+path.sep)){r.writeHead(403);return r.end();}try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');const st=fs.statSync(file);let a=0,b=st.size-1;const range=/bytes=(\d+)-(\d*)/.exec(q.headers.range||'');if(range){a=Number(range[1]);if(range[2])b=Math.min(b,Number(range[2]));r.statusCode=206;r.setHeader('Content-Range',`bytes ${a}-${b}/${st.size}`);}r.setHeader('Content-Type',mime(file));r.setHeader('Accept-Ranges','bytes');r.setHeader('Content-Length',b-a+1);fs.createReadStream(file,{start:a,end:b}).pipe(r);}catch{r.writeHead(404);r.end();}});await new Promise(r=>s.listen(0,'127.0.0.1',r));return s;}
+async function change(page,id,value){await page.locator('#'+id).fill(String(value));await page.locator('#'+id).press('Tab');}
+async function go(page,frame){await page.locator('[data-for=seek] input').fill(String(frame));await page.getByRole('button',{name:'Go to frame',exact:true}).click();}
+async function cap(browser,base){
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true}),page=await context.newPage(),errors=[],net=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await context.route('https://gs-previewlock-api.onrender.com/**',r=>{net.push(r.request().url());return r.fulfill({status:503,json:{error:'QC device-only fixture'}});});
+ try{
+  await page.goto(base+'/tools-home/tools/caplock/');await page.locator('#newVideoFile').setInputFiles(path.join(data,'qc-bed.mp4'));await page.waitForFunction(()=>!document.querySelector('#play').disabled);
+  await go(page,25);await page.locator('#insertCaption').click();assert.equal(await page.locator('#toolboxDialog').evaluate(d=>d.open),true);
+  await page.locator('#toolboxFiles').setInputFiles(['qc-image.png','qc-video.mp4','qc-tone.wav'].map(n=>path.join(data,n)));await page.waitForFunction(()=>document.querySelectorAll('#toolboxList .toolbox-row').length===4);
+  const draft=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('gs_caplock_draft_v1')));
+  let p=await draft();const imageAsset=p.toolbox.find(a=>a.type==='image');assert.deepEqual([imageAsset.width,imageAsset.height],[160,80],'Image imports must retain real dimensions');
+  await page.getByRole('button',{name:'Preview qc-image.png',exact:true}).click();await page.waitForFunction(()=>{const p=document.querySelector('#toolboxPreview');return p&&!p.hidden&&[...p.querySelectorAll('img,canvas')].some(e=>!e.hidden&&e.getBoundingClientRect().width>0);});
+  await page.screenshot({path:path.join(data,'cap-image-preview.png'),fullPage:true});
+  await page.getByRole('button',{name:'Insert qc-image.png',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#itemCount').textContent==='2');
+  await page.locator('#clipTimeline .item-open').last().click();assert.equal(await page.locator('#clipStart').inputValue(),'25');
+  const typeControls={imageAudioVisible:await page.locator('#clipVolumeRow').isVisible(),imageSpeedVisible:await page.locator('#clipSpeed').isVisible(),imageTrimVisible:await page.locator('#openTrim').isVisible()};
+  assert.deepEqual(typeControls,{imageAudioVisible:false,imageSpeedVisible:false,imageTrimVisible:false},'Still image settings must only expose meaningful controls');
+  await change(page,'clipEnd',50);await change(page,'clipX',50);await change(page,'clipY',50);await change(page,'clipWidth',90);await page.locator('#applyClip').click();
+  if(await page.locator('#captionBackground').isVisible()){await page.locator('#captionBackground').evaluate(d=>d.open=true);await page.locator('#chromaKeep').click();}
+  await page.locator('#closeClipProperties').click();await page.locator('#layerUndo').click();await page.locator('#layerRedo').click();
+  await go(page,50);await page.locator('#insertCaption').click();await page.getByRole('button',{name:'Insert qc-video.mp4',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#itemCount').textContent==='3');
+  await page.locator('#clipTimeline .item-open').last().click();assert.equal(await page.locator('#clipVolumeRow').isVisible(),true);assert.equal(await page.locator('#openTrim').isVisible(),true);await change(page,'clipEnd',75);await page.locator('#captionBackground').evaluate(d=>d.open=true);await page.locator('#chromaKeep').click();await page.locator('#closeClipProperties').click();
+  await go(page,75);await page.locator('#insertCaption').click();await page.getByRole('button',{name:'Insert qc-tone.wav',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#itemCount').textContent==='4');
+  await page.locator('#clipTimeline .item-open').last().click();assert.equal(await page.locator('#clipStart').inputValue(),'75');assert.equal(await page.locator('#clipVolumeRow').isVisible(),true);assert.equal(await page.locator('#moveMode').isVisible(),false);assert.equal(await page.locator('#clipWidth').isVisible(),false);assert.equal(await page.locator('#captionBackground').isVisible(),false);await change(page,'clipEnd',100);await page.locator('#closeClipProperties').click();
+  p=await draft();const audio=p.clips.find(c=>c.type==='audio');assert.equal(audio.playbackRate,1,'Audio OUT trimming must retain rate');assert.equal(audio.outFrame,100);assert.equal(audio.inFrame,75);
+  const before=JSON.stringify(p.clips);await page.locator('#clipTimeline .item-open').last().click();await page.locator('#sheetForward').click();assert.equal(JSON.stringify((await draft()).clips),before,'Navigation must not change insertion');await page.locator('#closeClipProperties').click();
+  const savePanel=page.locator('#capExportSection');await savePanel.evaluate(d=>d.open=true);
+  const jsonDownload=page.waitForEvent('download');await page.locator('#save').click();const projectFile=path.join(data,'cap-qc-project.json');await(await jsonDownload).saveAs(projectFile);const portable=JSON.parse(fs.readFileSync(projectFile));assert.equal(portable.clips.length,4);
+  const videoDownload=page.waitForEvent('download',{timeout:120000});await page.locator('#saveVideo').click();const output=path.join(data,'cap-qc-composite.mp4');await(await videoDownload).saveAs(output);assert.ok(fs.statSync(output).size>1000);
+  const spans=p.clips.map(c=>({name:c.name,type:c.type,in:c.inFrame,out:c.outFrame,rate:c.playbackRate,volume:c.volume}));
+  await go(page,35);await page.screenshot({path:path.join(data,'cap-composition-image.png'),fullPage:true});
+  for(const width of [320,390,430]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Page overflow at '+width);const scene=await page.locator('#scene').boundingBox();assert.ok(Math.abs(scene.width/scene.height-9/16)<.01);}
+  await page.locator('#projectFile').setInputFiles(projectFile);await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Project restored'));await page.locator('#reconnectFiles').setInputFiles(['qc-bed.mp4','qc-image.png','qc-video.mp4','qc-tone.wav'].map(n=>path.join(data,n)));await page.waitForFunction(()=>document.querySelectorAll('.media-layer').length===4);
+  const semantic=clips=>clips.map(c=>({...c,ref:{kind:c.ref.kind,name:c.ref.name,path:c.ref.path||'',size:c.ref.size}}));
+  assert.deepEqual(semantic((await draft()).clips),semantic(p.clips),'Portable project/reconnect must preserve placements and settings');assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
+  return {status:'passed',spans,typeControls,imageDimensions:[imageAsset.width,imageAsset.height],portableProjectSha256:sha(projectFile),output:{path:output,bytes:fs.statSync(output).size,sha256:sha(output)},phoneWidths:[320,390,430],errors,cloudRequests:net.length};
+ }finally{await context.close();}
+}
+async function main(){fs.mkdirSync(data,{recursive:true});const s=await server();let browser;const result={at:new Date().toISOString(),mode:process.argv[2]||'cap'};try{browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process','--autoplay-policy=no-user-gesture-required']});result.cap=await cap(browser,'http://127.0.0.1:'+s.address().port);}catch(e){result.status='failed';result.error=e.stack;process.exitCode=1;}finally{if(browser)await browser.close();s.close();fs.writeFileSync(path.join(data,'qc-ui-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));}}
+module.exports={server,mime,sha,data,repo};
+if(require.main===module)main();

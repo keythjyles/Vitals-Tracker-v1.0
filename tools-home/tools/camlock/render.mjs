@@ -2,7 +2,7 @@ import {Input,ALL_FORMATS,BlobSource,CanvasSink} from '../sxlock/vendor/mediabun
 import {exportVideo,inspectVideo} from '../sxlock/export-engine.mjs?v=46';
 import {readSourceAudio} from '../caplock/source-audio.mjs?v=36';
 import {mixClipAudio} from '../../shared/clip-audio.mjs?v=3';
-import {drawScene,stateAt,clipRange} from './core.mjs?v=4';
+import {drawScene,stateAt,clipRange} from './core.mjs?v=10';
 
 export async function inspectSource(file) {
  const input=new Input({source:new BlobSource(file),formats:ALL_FORMATS});
