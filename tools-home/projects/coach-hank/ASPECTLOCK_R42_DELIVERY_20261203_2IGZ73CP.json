@@ -1,0 +1,95 @@
+{
+  "schema": "GS-AspectLock-R42-Repair-Delivery-1",
+  "status": "RELEASED_INDEPENDENTLY_REVIEWED_AND_MEDIA_SAVED",
+  "recorded_by": "GS-A0-20261203T042514302Z-2IGZ73CP",
+  "creator": "/root/aspectlock_engineer",
+  "independent_qc": "/root/aspectlock_qc",
+  "root_role": "Coordination, board records and artifact delivery only. Root did not implement or review the app repair.",
+  "owner_reference": "tools-home/projects/coach-hank/ASPECTLOCK_RENDER_REPAIR_20261203_2IGZ73CP.json",
+  "tool": {
+    "id": "GS-TOOL-ASPECTLOCK",
+    "version": "R42",
+    "saved_recipe_version": "R33",
+    "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/aspectlock/?source=device&release=R42",
+    "fixed": "First bed picture at a positive initial PTS is available at composition start. Continuous bounded animation decoding preserves VP9 alpha through the clean ending.",
+    "source_motion_and_owner_geometry": "Preserved exactly according to supplied recipe.",
+    "shared_engine_and_vendor": "Unchanged."
+  },
+  "release": {
+    "pull_request": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/68",
+    "reviewed_head": "82971d4051cb63ef361fd836d795a1594abbe30e",
+    "tested_runtime_head": "60e45b101a47898eaf038729b97a8ee4b97493c5",
+    "merge_commit": "5a8ae19bf68cf829017bfd3191ef5919bafafe73",
+    "pages_deployment": 47152098051,
+    "pages_status": "success",
+    "required_branch_checks": {
+      "CapLock": 47151020308,
+      "Studio": 47151020247,
+      "result": "success"
+    },
+    "required_main_checks": {
+      "CapLock": 47152099798,
+      "Studio": 47152099729,
+      "result": "success"
+    },
+    "optional_unaffected_ClipLock": "Broad workflow run was incidental, not a new release gate; no false passing claim. Repository-enforced merge requirements were honored.",
+    "published_runtime_identity": "Both engineer and independent QC verified R42 HTML and canonical versioned editor/export bytes match accepted runtime."
+  },
+  "media": {
+    "file": "Coach_Hank_AspectLock_R42_Exact_Placement.webm",
+    "drive_id": "1M0RjiG1K1c_uH2JKvhKs54UvjnFoTrLL",
+    "url": "https://drive.google.com/file/d/1M0RjiG1K1c_uH2JKvhKs54UvjnFoTrLL/view",
+    "sha256": "747084f8e202dea36a02817652c07155ecaad23c352c3571f29bd7c0873da853",
+    "md5": "55dc5c6a8fa2fa297c4b7936f34c3f56",
+    "bytes": 48277314,
+    "dimensions": [
+      540,
+      960
+    ],
+    "fps": 25,
+    "frames": 1515,
+    "container_seconds": 60.62,
+    "picture_seconds": 60.6,
+    "codecs": [
+      "VP9",
+      "Opus"
+    ],
+    "provider_readback_verified": true,
+    "provider_folder_id": "16iGxp8J5SEgm7GkRSX7GhddOX5K1QBYK",
+    "reviewed_independent_UI_download_identical": true
+  },
+  "native_saves": {
+    "video": {
+      "library_file_id": "libfile_fde3_f-a821d24f81508191b3cba38d956c4d99_9675f61bc11081918e656e6e56c81630",
+      "version": 0
+    },
+    "candidate_qc": {
+      "library_file_id": "libfile_fde3_f-bce1f28938848191aa1cd8df7a097622_9675f61bc11081918e656e6e56c81630",
+      "version": 0
+    },
+    "live_qc": {
+      "library_file_id": "libfile_fde3_f-5741a6ba71a081919d1aea6cb14f0eef_9675f61bc11081918e656e6e56c81630",
+      "version": 0
+    }
+  },
+  "independent_evidence": {
+    "candidate_qc": {
+      "sha256": "f630d4968e037691a2497c670ebeea7c2343b88734470672172088c356c7fd89",
+      "text": "{\n  \"schema\": \"AspectLock-R42-Independent-QC-1\",\n  \"reviewer\": \"/root/aspectlock_qc\",\n  \"creator\": \"/root/aspectlock_engineer\",\n  \"status\": \"PASS_READY_FOR_SCOPED_RELEASE_AND_DELIVERY\",\n  \"reviewed_at\": \"2026-12-03T16:32:47.896370+00:00\",\n  \"code\": {\n    \"repository\": \"keythjyles/Vitals-Tracker-v1.0\",\n    \"branch\": \"aspectlock-render-fix-20261203\",\n    \"tested_runtime_commit\": \"60e45b101a47898eaf038729b97a8ee4b97493c5\",\n    \"final_reviewed_commit\": \"82971d4051cb63ef361fd836d795a1594abbe30e\",\n    \"followup\": \"Test/docs only. Direct GitHub blob comparison confirms export.mjs/editor.mjs/index.html exactly match the independently exercised runtime.\",\n    \"runtime_blobs\": {\n      \"export.mjs\": \"c015b9984f40ff11152f2ad00f1f45843adbfb2b\",\n      \"editor.mjs\": \"a5d6d37ade02af1742e274b5cf8a4f5cdd1c0b42\",\n      \"index.html\": \"4d9b0c2d721c0f4f3430ed0979ff8d5c81f0572f\"\n    },\n    \"shared_engine_and_vendor\": \"Unchanged. Scope is AspectLock adapter, cache/release identity, scoped regression and operating notes.\"\n  },\n  \"exact_media\": {\n    \"creator_output\": \"/workspace/scratch/30d5843a76b8/aspectlock-fixtures/aspectlock-r42-candidate.webm\",\n    \"independent_ui_download\": \"/workspace/scratch/30d5843a76b8/aspectlock-fixtures/aspectlock-qc-r42.webm\",\n    \"sha256\": \"747084f8e202dea36a02817652c07155ecaad23c352c3571f29bd7c0873da853\",\n    \"bytes\": 48277314,\n    \"independent_download_identical\": true,\n    \"width\": 540,\n    \"height\": 960,\n    \"fps\": 25,\n    \"frames\": 1515,\n    \"container_duration_seconds\": 60.62,\n    \"codecs\": [\n      \"VP9\",\n      \"Opus\"\n    ],\n    \"duration_assessment\": \"Matches established 25fps composition-ceiling contract for the 60.581-second source clock:60.6-second picture plus codec/container tail. No source trim or playback-rate change was introduced.\"\n  },\n  \"actual_ui_execution\": {\n    \"viewport\": [\n      390,\n      844\n    ],\n    \"touch_mobile_emulation\": true,\n    \"browser\": \"Headless Chromium143 via /tmp/chromium; not a physical Android device\",\n    \"actions\": \"Choose bed, import overlay, restore source-bound R33 recipe, navigate representative frame, press actual Render, observe progress/validation, press Download.\",\n    \"owner_recipe_exact_match\": true,\n    \"errors\": [],\n    \"result\": \"Render ready to download.\",\n    \"evidence\": \"/workspace/scratch/30d5843a76b8/aspectlock-fixtures/reproduction-qc-r42.json\"\n  },\n  \"quality_checks\": {\n    \"placement\": \"Exact owner JSON retained. Decoded native-size first/full-five/clear-tail pictures and four-state phone contact reviewed. Existing words, paint colors, black keyword lettering, lower-left scale/position and intended viewport clipping retained.\",\n    \"animation\": \"Actual settled states at frames 195/454/698/854/1058 are consistent with original reveal order. Independent bounded actual-encoder mapping cases verify source trim at 2x and 0.5x, source-frame color transitions, transparent border and exclusive OUT.\",\n    \"cleared_tail\": \"Earlier output d55d71c5 was rejected for an opaque rectangle beginning frame 1424 / 56.96 seconds. Corrected exact output shows normal coat/hands at 1424 and unobscured doorway at 1450. Tail ROI scan flags only the final global-black frame, not a rectangle.\",\n    \"audio\": \"Corrected output has 3031 Opus packets with payloads/PTS/DTS/durations identical to the independently waveform-checked initial output. Six original-source waveform windows through 60.5 seconds show best lag 0 at 16 kHz, correlation0.999679\\u20130.999770 and RMS gain ratio0.998638\\u20131.000928. Narration/CTA clock and level are preserved through expected re-encoding.\",\n    \"native_playback\": \"The independent downloaded output loads at 540x960 / 60.62 seconds, plays with an advancing clock and no media error, and seeks to a clean ending.\",\n    \"test_followup_review\": \"Final regression explicitly decodes finished-file frame 0 instead of assuming HTML loadeddata implies painted pixels. Positive-PTS,540x960, bed/transparent/paint pixel and source-audio peak assertions remain intact.\"\n  },\n  \"resolved_issues\": [\n    {\n      \"id\": \"first-picture-at-zero\",\n      \"resolution\": \"Actual full UI render succeeds on the positive-PTS source and completes download.\"\n    },\n    {\n      \"id\": \"opaque-cleared-tail\",\n      \"resolution\": \"Continuous animation decode restores source alpha across the mismatched color/alpha key boundary; actual exact corrected media rechecked.\"\n    }\n  ],\n  \"open_material_issues\": [],\n  \"nonblocking_advisory\": {\n    \"scope\": \"Pre-existing saturated-color conversion; unchanged by R42 and outside this render repair.\",\n    \"native_source_green\": [\n      0,\n      200,\n      2,\n      255\n    ],\n    \"r41_and_r42_green\": [\n      0,\n      170,\n      2,\n      255\n    ],\n    \"new_source_frame_mapping\": \"Both R42 speed2 and speed-half cases match exact expected frame transitions and exclusive OUT; R41 baseline has the separately recorded boundary deviation.\",\n    \"test_oracle_resolution\": \"Initial ideal-RGB assertion exposed a legacy source-to-export color conversion. Direct R41/R42 comparisons establish unchanged colors. The initial baseline-frame assertion also revealed an old boundary mismatch; final assertions apply requested-frame semantics to R42 while retaining the control evidence.\"\n  },\n  \"limits\": [\n    \"Candidate/local exact-media QC passed; no live GitHub Pages deployment is claimed here.\",\n    \"Physical Android/iOS behavior, direct listening and uninterrupted realtime 60-second viewing were not performed.\",\n    \"Saturated synthetic palette has a pre-existing R41 source-to-export conversion difference, unchanged in R42; no broad shared-engine color change is approved by this report.\",\n    \"No publication or social-platform crop/control verification is implied.\"\n  ],\n  \"evidence\": [\n    \"corrected-output-metadata.json\",\n    \"corrected-tail-independent-check.json\",\n    \"corrected-audio-packet-check.json\",\n    \"audio-independent-check.json\",\n    \"playback-mapping-independent-check.json\",\n    \"corrected-build-states-contact.jpg\",\n    \"corrected-06.png\",\n    \"corrected-09.png\",\n    \"corrected-10.png\",\n    \"review-initial-candidate.json\"\n  ],\n  \"next_action\": \"Proceed through existing required green CI and GitHub Pages release controls; verify deployed R42 identity/runtime bytes. Deliver only exact 747084f8 corrected media, never rejected d55d71c5.\"\n}\n"
+    },
+    "live_qc": {
+      "sha256": "f36fbdbece67efd734ed596bb4aa70d9f2121800661967d96a95541033c839f8",
+      "text": "{\n  \"schema\": \"AspectLock-R42-Independent-Live-QC-Addendum-1\",\n  \"reviewer\": \"/root/aspectlock_qc\",\n  \"checked_at\": \"2026-12-03T16:37:18.015755+00:00\",\n  \"status\": \"PASS_LIVE_IDENTITY_AND_RUNTIME\",\n  \"merge_commit\": \"5a8ae19bf68cf829017bfd3191ef5919bafafe73\",\n  \"accepted_final_commit\": \"82971d4051cb63ef361fd836d795a1594abbe30e\",\n  \"accepted_exercised_runtime_commit\": \"60e45b101a47898eaf038729b97a8ee4b97493c5\",\n  \"checks\": [\n    {\n      \"file\": \"index.html\",\n      \"url\": \"https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/aspectlock/?source=device&release=R42&qc=20261203T163713Z\",\n      \"http_status\": 200,\n      \"headers\": {\n        \"Content-Type\": \"text/html; charset=utf-8\",\n        \"ETag\": \"\\\"6b119a42-57a8\\\"\",\n        \"Cache-Control\": \"max-age=600\",\n        \"Last-Modified\": \"Thu, 03 Dec 2026 16:35:14 GMT\"\n      },\n      \"bytes\": 22440,\n      \"sha256\": \"cdd1a94bcd58f551c4c446584914dd2f0bb4d29ebfad3c553350724392178897\",\n      \"accepted_runtime_sha256\": \"cdd1a94bcd58f551c4c446584914dd2f0bb4d29ebfad3c553350724392178897\",\n      \"bytes_identical_to_accepted_runtime\": true,\n      \"visible_identity_r42\": true,\n      \"title_r42\": true,\n      \"editor_v42\": true\n    },\n    {\n      \"file\": \"editor.mjs\",\n      \"url\": \"https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/aspectlock/editor.mjs?v=42\",\n      \"http_status\": 200,\n      \"headers\": {\n        \"Content-Type\": \"text/javascript; charset=utf-8\",\n        \"ETag\": \"\\\"6b119a43-da16\\\"\",\n        \"Cache-Control\": \"max-age=600\",\n        \"Last-Modified\": \"Thu, 03 Dec 2026 16:35:15 GMT\"\n      },\n      \"bytes\": 55830,\n      \"sha256\": \"8e3062fb01072b53fce9f7b9cd30f65cd37cd04ff82f400a3fb745c5ed43c126\",\n      \"accepted_runtime_sha256\": \"8e3062fb01072b53fce9f7b9cd30f65cd37cd04ff82f400a3fb745c5ed43c126\",\n      \"bytes_identical_to_accepted_runtime\": true,\n      \"dynamic_export_v42\": true\n    },\n    {\n      \"file\": \"export.mjs\",\n      \"url\": \"https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/aspectlock/export.mjs?v=42\",\n      \"http_status\": 200,\n      \"headers\": {\n        \"Content-Type\": \"text/javascript; charset=utf-8\",\n        \"ETag\": \"\\\"6b119a42-14c2\\\"\",\n        \"Cache-Control\": \"max-age=600\",\n        \"Last-Modified\": \"Thu, 03 Dec 2026 16:35:14 GMT\"\n      },\n      \"bytes\": 5314,\n      \"sha256\": \"d6dd43bb0e9d5ffb6ef21c3bfc16f81f44cafe4845c9675f218021249900d1ba\",\n      \"accepted_runtime_sha256\": \"d6dd43bb0e9d5ffb6ef21c3bfc16f81f44cafe4845c9675f218021249900d1ba\",\n      \"bytes_identical_to_accepted_runtime\": true\n    }\n  ],\n  \"scope\": \"Independent HTTP identity/cache/runtime byte verification only. Existing full actual-UI/media QC applies to these identical published runtime bytes.\",\n  \"limits\": [\n    \"No new full live render performed.\",\n    \"No physical Android/iOS verification or direct listening claimed.\"\n  ],\n  \"existing_review\": \"review-r42-final.json\",\n  \"existing_media_sha256\": \"747084f8e202dea36a02817652c07155ecaad23c352c3571f29bd7c0873da853\"\n}\n"
+    },
+    "engineering_release": {
+      "sha256": "b95b3b4f628031bb98b6e6e2d18fd46f88ca7296379aa89cff85265ded0483c9",
+      "text": "{\n  \"checked_at\": \"2026-12-03T16:36:45.051680+00:00\",\n  \"files\": [\n    {\n      \"file\": \"index.html\",\n      \"url\": \"https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/aspectlock/?source=device&release=R42\",\n      \"sha256\": \"cdd1a94bcd58f551c4c446584914dd2f0bb4d29ebfad3c553350724392178897\",\n      \"matches_candidate\": true,\n      \"cache_control\": \"max-age=600\",\n      \"etag\": \"\\\"6b119a42-57a8\\\"\"\n    },\n    {\n      \"file\": \"editor.mjs\",\n      \"url\": \"https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/aspectlock/editor.mjs?v=42\",\n      \"sha256\": \"8e3062fb01072b53fce9f7b9cd30f65cd37cd04ff82f400a3fb745c5ed43c126\",\n      \"matches_candidate\": true,\n      \"cache_control\": \"max-age=600\",\n      \"etag\": \"\\\"6b119a43-da16\\\"\"\n    },\n    {\n      \"file\": \"export.mjs\",\n      \"url\": \"https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/aspectlock/export.mjs?v=42\",\n      \"sha256\": \"d6dd43bb0e9d5ffb6ef21c3bfc16f81f44cafe4845c9675f218021249900d1ba\",\n      \"matches_candidate\": true,\n      \"cache_control\": \"max-age=600\",\n      \"etag\": \"\\\"6b119a42-14c2\\\"\"\n    }\n  ],\n  \"ready\": true\n}"
+    }
+  },
+  "limits": [
+    "Physical Android/iOS hardware and direct listening were not tested; actual UI, native playback and waveform checks used phone-emulated Chromium.",
+    "Live QC verified published runtime identity/bytes; no redundant new full live render was performed.",
+    "Pre-existing saturated synthetic palette conversion in R41 is unchanged and recorded in the independent report."
+  ],
+  "scope": "No graphics redesign, social publication, new paid generation, new persistent workers or schedule/task ownership changes."
+}
