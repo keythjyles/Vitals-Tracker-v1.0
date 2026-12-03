@@ -86,7 +86,7 @@ No workflow schedules, workers, credentials, media originals, cloud files, provi
 - Read mandatory repository entry points, master plan, applicable app operating notes, tool registry, both tool manifests, Studio master handoff and actual source routes.
 - Fresh public HTTP reads of 19 live tool routes succeeded with status200 on December3. Titles matched the versions in the inventory; this checks route/identity only, not media editing, account authentication or export correctness.
 - Baseline inventory and read receipts are retained in `MEDIA_INSERT_INVENTORY_20261203.json`.
-- No full browser/media render suite was executed by the inventory author. Creator and independent reviewer must report their exact candidate hashes, tests, exports and phone-width behavior separately. Physical Android playback and latest production project recovery are not verified here.
+- At baseline inventory completion no full browser/media render suite had been executed by the inventory author. The subsequently assigned adapter implementation checks below are separately scoped. Creator and independent reviewer must report their exact candidate hashes, tests, exports and phone-width behavior separately. Physical Android playback and latest production project recovery are not verified here.
 
 ## Release acceptance required for the alignment
 
@@ -94,3 +94,9 @@ Use a portrait source with identifiable frame/audio markers, one transparent ima
 
 The independent reviewer should recheck any corrected version and return routine defects to the creator. Record which specialist handoffs are implemented and tested, which are planned, and the AspectLock maintenance dependency before presenting a universal-completion claim.
 
+
+## Additional source adapters — local candidate
+
+After the baseline audit, GS00 assigned this support agent only the Mixer and Jokelet surfaces for implementation. Audio Cue Mixer is now v2.7 with consistent visible/settings identity and GS-TOOL-MIXER. Jokelet Assembly R1 (GS-TOOL-JOKELET-ASSEMBLY) and Media Library/Jokelet Wizard R1 (GS-TOOL-FACTORY) expose Insert media in their header and/or exact asset card. The shared handoff carries captured source bytes/hash/time and a sanitized native checkpoint. Library approval and fixed Wizard stages are unchanged. A raw source is labelled as such, and an actual in-memory current render is a separate choice. No render is initiated by Insert.
+
+Five focused Node checks passed for source immutability, missing-media failure, sanitized checkpoint privacy, rendered/source distinction and filename identity. Five native browser checks passed for real Mixer audio, Assembly video, and Factory image/audio handoffs, exact staged SHA-256, captured Mixer .8s, unchanged native levels/approvals/selection, and a 320px Factory layout. No application errors occurred. This does not establish physical Android, native completed-render handoff, deployment or cloud acceptance. Exact candidate file hashes and evidence are in [MEDIA_INSERT_R1.json](../tools/jokelets/MEDIA_INSERT_R1.json). Independent review remains with GS00's separate reviewer.

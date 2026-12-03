@@ -1,22 +1,23 @@
 import {mountClipAudio} from '../../shared/clip-audio.mjs?v=2';
+import {readMediaInsert,acknowledgeMediaInsert,sanitizeMediaInsertOrigin} from '../../shared/media-insert.mjs?v=1';
 import {mountInsertionSettings} from '../../shared/insertion-settings.mjs?v=1';
 import {addColorWheel} from '../../shared/color-wheel.mjs?v=1';
 import {setupPinnedSections} from '../../shared/pinned-sections.mjs?v=32';
 import {writeFrameClock,frameStepControl} from '../../shared/frame-stamp.mjs?v=2';
 import {compositionFrames,bedTime,TailClock} from './composition-time.mjs?v=25';
 import {percentGain,inspectSourceAudio} from './source-audio.mjs?v=28';
-import {createToolboxUI} from './toolbox-ui.mjs?v=38';
+import {createToolboxUI} from './toolbox-ui.mjs?v=39';
 import {rememberLocalMedia,readLocalMedia} from './local-media.mjs?v=31';
-import {isToolboxEntry,makeToolboxPlacement,fitVideoPlacement,setPlacementSpeed,shiftPlacementIn,fitPlacementOut} from './toolbox-core.mjs?v=38';
-import {inspectToolboxFile} from './toolbox-media.mjs?v=28';
-import {createTrimDialog} from './trim-dialog.mjs?v=28';
+import {isToolboxEntry,makeToolboxPlacement,fitVideoPlacement,setPlacementSpeed,shiftPlacementIn,fitPlacementOut,editPlacementOut} from './toolbox-core.mjs?v=39';
+import {inspectToolboxFile} from './toolbox-media.mjs?v=39';
+import {createTrimDialog} from './trim-dialog.mjs?v=39';
 import {passFilename,matchLocalFile,localPassKey} from './local-pass.mjs?v=21';
-import {renderCaptioned} from './composite.mjs?v=38';
+import {renderCaptioned} from './composite.mjs?v=39';
 import {DEFAULT_CHROMA,DEFAULT_REPLACEMENT_COLOR,detectBackground} from './background.mjs?v=38';
 import {captionJobStatus} from '../../shared/caption-job-status.mjs?v=1';
 import {stageAsset,stageRecord,stageFilename,captionRecipe,stageForName,pendingCaptions} from '../../shared/production-stages.mjs?v=34';
 import {saveProductionStage} from '../../shared/production-client.mjs?v=1';
-import {withCaptionBatch} from './caption-batch.mjs?v=22';
+import {withCaptionBatch} from './caption-batch.mjs?v=39';
 import {openVideoProject} from '../../shared/video-project.mjs?v=1';
 import {caplockTarget} from '../../shared/caption-handoff.mjs?v=2';
 import {inStudio,installAdapter} from '../studio/adapter.mjs?v=1';
@@ -28,17 +29,22 @@ import {fitPortrait,preferredBed} from '../studio/project-index.mjs?v=5-studio';
 import {captionNumber,numberedCaptionFiles,activeCaption,startCaptionSequence,navigateCaption,moveCaptionDraft,insertCaption} from './placement.mjs?v=19-named';
 import {paintMatrix,matrixFrame} from '../../shared/item-matrix.mjs?v=1';
 import {rateOf,fitRate} from './clip-time.mjs?v=28';
-import {words,moveWords,shiftWords,geminiPrompt} from './script.mjs?v=4';
-import {LayerTracks} from './layer-track.mjs?v=38';
-import {FPS,DEFAULT_STYLE,createProject,phrase,importTranscript,subtitle,timed,effective,validateProject,validateStyle} from './core.mjs?v=38';
+import {words,moveWords,shiftWords,geminiPrompt} from './script.mjs?v=39';
+import {LayerTracks} from './layer-track.mjs?v=39';
+import {FPS,DEFAULT_STYLE,createProject,phrase,importTranscript,subtitle,timed,effective,validateProject,validateStyle} from './core.mjs?v=39';
 const $=id=>document.getElementById(id),v=$('video'),API='https://gs-previewlock-api.onrender.com';
 // Owner lock: built-in text captions cannot be enabled by UI, URL, or restored data.
 const BUILTIN_CAPTIONING_LOCKED=true;
 const params=new URLSearchParams(location.search);
 const STUDIO=inStudio(),CLOUD_VIDEO=params.get('new')==='cloud-video';
 const TOOLBOX_MODE=isToolboxEntry(location.search,STUDIO);
-const draftKey='gs_caplock_draft_v1',cloudDraftKey='gs_caplock_cloud_draft_v1';
-const previousKey='gs_caplock_previous_workspaces',cloudPreviousKey='gs_caplock_cloud_previous_workspaces';
+const UNIVERSAL_INSERT=params.get('legacy')!=='1';
+const handoffId=/^[A-Za-z0-9_-]{16,100}$/.test(params.get('mediaInsert')||'')?params.get('mediaInsert'):null;
+// A specialist handoff has its own draft/archive namespace. It cannot replace
+// the ordinary composition that remains open in another tab.
+const draftKey=handoffId?'gs_caplock_media_insert_'+handoffId:'gs_caplock_draft_v1',cloudDraftKey='gs_caplock_cloud_draft_v1';
+const previousKey=handoffId?draftKey+'_previous_workspaces':'gs_caplock_previous_workspaces',cloudPreviousKey='gs_caplock_cloud_previous_workspaces';
+document.documentElement.dataset.caplockDraftKey=draftKey;
 const videoSourceButtons=['newVideoFiles','newVideoPhotos','emptyVideoFiles','emptyVideoPhotos'];
 if(STUDIO){
  for(const id of ['newVideoFiles','emptyVideoFiles']){
@@ -155,7 +161,7 @@ function render(){
  syncExtent();
  const localRefs=project.media?.kind==='local'||project.clips.some(c=>c.ref.kind==='local');
  const firstLayer=project.canvas&&project.clips[0];
- const hasPicture=firstLayer?project.clips.some(c=>c.type==='video'&&layers.media.has(c.id)):!!bedBlob;
+ const hasPicture=firstLayer?project.clips.some(c=>layers.media.has(c.id)):!!bedBlob;
  const connected=firstLayer?layers.media.has(firstLayer.id):hasPicture;
  const stageSource=projectContext?.assets?.find(a=>a.path===project.media?.path);
  $('bedLoader').classList.toggle('has-media',hasPicture);
@@ -238,7 +244,7 @@ async function addEditableBed(blob,ref,meta){
  else project.toolbox.push(asset);
  toolboxUI?.remember(asset,blob);
  project.canvas=canvas;
- project.version=10;
+ project.version=Math.max(10,project.version);
  project.media=null;
  project.clips.unshift(clip);
  setProjectDrawer(false);
@@ -306,7 +312,7 @@ async function openProject(raw){
    missing?'Project restored. Use Reconnect files to select the originals.':
    p.canvas?'Project restored from this device.':'Project restored.');
  }finally{
-  if(epoch===projectEpoch){restoring=false;$('playerDock').setAttribute('aria-busy','false');}
+  if(epoch===projectEpoch){restoring=false;$('playerDock').setAttribute('aria-busy','false');render();}
  }
  saveDraft();
 }
@@ -424,7 +430,7 @@ const trimUI=createTrimDialog((clip,range,timing)=>{
   clip.sourceDuration=timing.end;
   if(range.inFrame!==0||range.outFrame!==clip.sourceFrames)delete clip.holdLastFrame;
   setPlacementSpeed(clip,rateOf(clip));
-  project.version=10;
+  project.version=Math.max(10,project.version);
  });
 });
 $('openTrim').onclick=()=>{
@@ -432,9 +438,10 @@ $('openTrim').onclick=()=>{
  if(clip?.type==='video'&&!clip.locked&&media){pause();void trimUI.open(clip,media);}
 };
 function fitSelectedVideo(){
- const clip=clipCurrent(),video=layers.media.get(clip?.id)?.el;
- if(project.canvas&&clip?.type==='video'&&!clip.locked&&video?.videoWidth){
-  change(()=>fitVideoPlacement(clip,{width:video.videoWidth,height:video.videoHeight},project.canvas));
+ const clip=clipCurrent(),media=layers.media.get(clip?.id)?.el;
+ const width=media?.videoWidth||media?.naturalWidth,height=media?.videoHeight||media?.naturalHeight;
+ if(project.canvas&&clip&&clip.type!=='audio'&&!clip.locked&&width){
+  change(()=>fitVideoPlacement(clip,{width,height},project.canvas));
  }
 }
 $('clipFit').onclick=fitSelectedVideo;
@@ -463,13 +470,17 @@ function renderClips(){
  $('clipPropertiesTitle').textContent = title;
  $('clipPropertiesTitle').title = title;
  $('openTrim').hidden=c?.type!=='video';
+ $('clipOutModeRow').hidden=c?.type!=='audio';$('clipOutMode').value=c?.outMode||'fit';$('clipOutMode').disabled=!c||c.locked;
+ for(const id of ['clipWidth','clipX','clipY','clipOpacity','clipRotation'])$(id).closest('label').hidden=c?.type==='audio';
+ for(const id of ['rotateMode','square','clipBack','clipFront'])$(id).hidden=c?.type==='audio';
+ $('clipLoop').closest('label').hidden=c?.type==='image';
  $('openTrim').disabled=!!c?.locked||!layers.media.has(c?.id);
  $('replaceVideo').hidden=!assembly||!TOOLBOX_MODE||c?.type!=='video';
  $('replaceVideo').disabled=!!c?.locked;
- $('clipFit').hidden=!assembly||c?.type!=='video';
+ $('clipFit').hidden=!assembly||!c||c.type==='audio';
  $('clipFit').disabled=!!c?.locked||!layers.media.has(c?.id);
- $('clipTrim').closest('label').hidden=TOOLBOX_MODE||!!c?.sourceTrim;
- $('clipTrimOut').closest('label').hidden=TOOLBOX_MODE||!!c?.sourceTrim;
+ $('clipTrim').closest('label').hidden=c?.type!=='audio'&&(TOOLBOX_MODE||!!c?.sourceTrim)||c?.type==='image';
+ $('clipTrimOut').closest('label').hidden=c?.type!=='audio'&&(TOOLBOX_MODE||!!c?.sourceTrim)||c?.type==='image';
  $('produceCaptioned').hidden=assembly;
  $('cloudExportHint').hidden=assembly;
  $('placeClip').hidden=!!c?.captionNumber;
@@ -501,7 +512,8 @@ function renderClips(){
   row.className='item-row'+(t.locked?' locked-placement':'');
   const open=document.createElement('button'),title=document.createElement('span'),details=document.createElement('small');
   open.className='item-open';
-  title.textContent=(assembly?'Layer '+index+' · ':'')+t.name;
+  row.dataset.mediaType=t.type;row.dataset.clipId=t.id;
+  title.textContent=(assembly?'Layer '+index+' · ':'')+({image:'Image',video:'Video',audio:'Sound'}[t.type])+' · '+t.name;
   details.textContent=`F${t.inFrame}–${t.outFrame} · ${rateOf(t).toFixed(3)}x${t.sourceFrames?' · '+t.sourceFrames+(t.type==='audio'?' timeline frames':' source frames'):''}${t.locked?' · locked':''}${t.visible?'':' · hidden'}${layers.media.has(t.id)?'':' · reconnect media'}`;
   open.append(title,details);
   open.setAttribute('aria-pressed',String(t.id===selectedClip));
@@ -536,6 +548,7 @@ function renderClips(){
  for(const [id,mode] of [['viewMode','view'],['moveMode','move'],['rotateMode','rotate']])$(id).setAttribute('aria-pressed',String(editMode===mode));$('layerRoot').className='edit-'+editMode;$('railMove').setAttribute('aria-pressed',String(editMode==='move'));$('railRotate').setAttribute('aria-pressed',String(editMode==='rotate'));
  $('unlockClip').hidden=!c?.locked;for(const id of ['applyClip','square','speedDown','speedUp','speedReset','speedFit','placeClip'])$(id).disabled=!!c?.locked;renderPlacement();$('clipStatus').textContent=c?`${c.name} · ${layers.media.has(c.id)?'Media connected':'Reselect this original file to reconnect'} · ${editMode==='rotate'?'Rotate unlocked. Square returns to exactly 0°.':'Rotation locked. Select Rotate to rotate.'}`:'Import transparent WebM animations or PNG graphics. Overlays start muted. Open Audio to use their original sound.';
 }
+$('clipOutMode').onchange=()=>{const clip=clipCurrent();if(clip?.type==='audio'&&!clip.locked)change(()=>{clip.outMode=$('clipOutMode').value;project.version=11;});};
 $('clipSelect').onchange=()=>selectClip($('clipSelect').value);for(const [id,mode] of [['viewMode','view'],['moveMode','move'],['rotateMode','rotate']])$(id).onclick=()=>{if(mode!=='view'&&!clipCurrent())return say('Select a clip first.');pause();editMode=mode;renderClips();if(mode==='rotate'&&!project.canvas)closeClipProperties();};
 for(const [id,key] of orientationButtons)$(id)?.addEventListener('click',()=>change(()=>{
  const c=clipCurrent();
@@ -552,13 +565,19 @@ $('saveClipName').onclick = () => {
 $('applyClip').onclick=()=>change(()=>{
  const c=clipCurrent();
  if(!c)return;
+ const priorSource=JSON.stringify([c.trimInFrame,c.trimOutFrame,rateOf(c)]);
  c.name=$('clipName').value.trim()||c.name;
  for(const [id,key] of Object.entries(clipFields)){
   if(key==='inFrame'||key==='outFrame'||key==='rotation'&&editMode!=='rotate')continue;
-  if(['trimInFrame','trimOutFrame'].includes(key)&&(c.sourceTrim||TOOLBOX_MODE))continue;
+  if(['trimInFrame','trimOutFrame'].includes(key)&&(c.type==='image'||c.sourceTrim||TOOLBOX_MODE&&c.type!=='audio'))continue;
+  if(c.type==='audio'&&['x','y','width','rotation','opacity'].includes(key)||c.type==='image'&&key==='playbackRate')continue;
   c[key]=key==='trimOutFrame'&&$(id).value===''?null:gainFields.has(key)?percentGain($(id).value):Number($(id).value);
  }
- c.loop=$('clipLoop').checked;
+ c.loop=c.type!=='image'&&$('clipLoop').checked;
+ if(c.type==='audio'){
+  c.outMode=$('clipOutMode').value;project.version=11;
+  if(priorSource!==JSON.stringify([c.trimInFrame,c.trimOutFrame,rateOf(c)]))setPlacementSpeed(c,rateOf(c));
+ }
 });
 function editInsertionTiming(edge, value) {
  const clip = clipCurrent();
@@ -568,7 +587,7 @@ function editInsertionTiming(edge, value) {
   || clip.sourceDuration || layers.media.get(clip.id)?.el.duration;
  const changed = change(() => edge === 'in'
   ? shiftPlacementIn(clip, value)
-  : fitPlacementOut(clip, value, sourceDuration));
+  : editPlacementOut(clip, value, sourceDuration));
  $('clipTimingError').textContent = changed ? '' : $('status').textContent;
  if (!changed) renderClips();
 }
@@ -712,7 +731,7 @@ $('removeClip').onclick=()=>removeItem(selectedClip);
 for(const [id,delta] of [['clipBack',-1],['clipFront',1]])$(id).onclick=()=>change(()=>{const i=project.clips.indexOf(clipCurrent()),j=i+delta;if(i>=0&&j>=0&&j<project.clips.length)[project.clips[i],project.clips[j]]=[project.clips[j],project.clips[i]];});
 async function importLayer(blob,ref,restore=null,{staged=false}={}){
  pause();
- const epoch=projectEpoch;const type=/\.(png|webp)$/i.test(ref.name)?'image':/\.(wav|mp3|m4a|aac|ogg)$/i.test(ref.name)?'audio':'video';
+ const epoch=projectEpoch;const type=/\.(png|webp|jpe?g|gif|avif)$/i.test(ref.name)||blob.type.startsWith('image/')?'image':/\.(wav|mp3|m4a|aac|ogg|flac)$/i.test(ref.name)||blob.type.startsWith('audio/')?'audio':'video';
  if(cloudSession&&ref.kind==='local')ref=await storeCloudAsset(ref,blob,type==='audio'?'voice':'animation');
  const reconnect=restore||(!staged&&project.clips.find(c=>c.ref.kind==='local'&&c.ref.name===ref.name&&c.ref.size===ref.size&&!layers.media.has(c.id)));
  const start=current()?.inFrame??frame;const c=reconnect||{id:crypto.randomUUID(),name:ref.name,phraseId:selected||'',type,ref,inFrame:start,outFrame:start+50,trimInFrame:0,trimOutFrame:null,playbackRate:1,x:50,y:75,width:90,rotation:0,opacity:1,volume:type==='audio'?1:0,visible:true,loop:false};
@@ -837,7 +856,7 @@ function archiveWorkspace(key=archiveSlot(),slot=draftSlot()){
  localStorage.setItem(key,JSON.stringify(archive.slice(-20)));
 }
 function renderPlacement(){
- if(TOOLBOX_MODE&&toolboxUI){toolboxUI.render();return;}
+ if(toolboxUI){toolboxUI.render();return;}
  const seq=project.captionSequence,c=activeCaption(project),index=seq?.clipIds.indexOf(seq.activeId)??-1;
  $('editActiveCaption').textContent=c?`${index+1}/${seq.clipIds.length} · ${c.name}`:'Import captions';
  $('placementState').textContent=c?(c.placed?'Placed · editable':'Ready to place'):'';
@@ -1045,7 +1064,7 @@ $('reconnectFiles').onchange=async e=>{
  try{
   let count=0;const bed=matchLocalFile(files,project.media);
   if(bed){await loadMedia(bed,project.media);if(epoch!==projectEpoch)throw Error('Project changed during reconnect.');}
-  if(TOOLBOX_MODE)await toolboxUI.reconnect(files);
+  if(toolboxUI)await toolboxUI.reconnect(files);
   for(const c of [...project.clips]){
    if(epoch!==projectEpoch)throw Error('Project changed during reconnect.');
    const file=matchLocalFile(files,c.ref);if(!file||layers.media.get(c.id)?.blob===file)continue;
@@ -1056,13 +1075,16 @@ $('reconnectFiles').onchange=async e=>{
 };
 
 // The manual workspace uses a per-bed file toolbox; each insertion is independent.
-if(TOOLBOX_MODE){
- toolboxUI=createToolboxUI({project:()=>project,selected:()=>selectedClip,media:()=>layers.media,ready:()=>!importingVideo&&(!!project.canvas||!!project.media&&!!bedBlob&&v.readyState>=1),
+if(UNIVERSAL_INSERT){
+ toolboxUI=createToolboxUI({project:()=>project,selected:()=>selectedClip,media:()=>layers.media,ready:()=>!importingVideo&&!restoring,playReady:()=>!importingVideo&&(!!project.canvas&&placedClips().some(c=>layers.media.has(c.id))||!!project.media&&!!bedBlob&&v.readyState>=1),
+  prepareAsset:async(asset,blob)=>{if(cloudSession)asset.ref=await storeCloudAsset(asset.ref,blob,asset.type==='audio'?'voice':'animation');},
+  navigatePrepared:navigatePlacement,editPrepared:openClipProperties,placePrepared:(clip,at)=>insertCaption(project,at),
   frame:()=>frame,rememberLocal:(id,blob)=>{void rememberLocalMedia(id,blob).catch(()=>{$('saveStatus').textContent='This browser could not keep a media copy. Keep the original file to reconnect.';});},
   readLocal:asset=>readLocalMedia(asset).catch(()=>null),
   end:()=>compositionFrames(project,bedFrames),extendedFrames:()=>project.canvas?compositionFrames(project):bedFrames&&maxFrame>=bedFrames?maxFrame+1:0,epoch:()=>projectEpoch,pause:()=>{if(isPlaying())frame=Math.min(maxFrame,Math.round(timelineFrame()));pause();draw();},say,change,api,
-  attach:(c,blob)=>layers.attach(c,blob,{autoKey:false}),detach:id=>layers.detach(id),select:id=>{selectClip(id);editMode='move';project.editFocus='overlay';render();},seek,closeProperties:closeClipProperties});
- $('clipTrim').closest('label').hidden=true;$('clipTrimOut').closest('label').hidden=true;
+  attach:(c,blob)=>layers.attach(c,blob,{autoKey:false}),detach:id=>layers.detach(id),select:id=>{selectClip(id);editMode=clipCurrent()?.type==='audio'?'view':'move';project.editFocus='overlay';render();},seek,closeProperties:closeClipProperties});
+ $('emptyMediaInsert').onclick=()=>toolboxUI.open();
+ if(!TOOLBOX_MODE){$('railImport').textContent='Import captions';$('railImport').onclick=()=>{$('captionImport').showModal();renderCaptionImport();};}
  render();
 }
 
@@ -1074,3 +1096,46 @@ window.addEventListener('DOMContentLoaded', () => {
  setupPinnedSections({host:$('capPinnedSections'),player,key:'caplock-pinned-section'});
 }, {once:true});
 
+
+
+// Specialist handoffs retain original bytes and recipes. A received source is
+// an editable first layer; opening the Toolbox never flattens the source.
+async function receiveMediaInsertion(id){
+ if(!toolboxUI)throw Error('Open media insertion in the current editor, without legacy recovery mode.');
+ const record=await readMediaInsert(id);
+ const file=new File([record.blob],record.name,{type:record.mime||record.blob.type,lastModified:Date.parse(record.createdAt)||Date.now()});
+ const savedText=localStorage.getItem(draftKey);
+ if(savedText){
+  const saved=JSON.parse(savedText);
+  if(saved.mediaInsertOrigin?.id===id){
+   if(saved.mediaInsertOrigin.sha256!==record.sha256)throw Error('The handoff differs from this saved composition. Existing edits are retained.');
+   await openProject(saved);
+   // The handoff original is also a recovery source if its browser media cache
+   // is unavailable. Reconnect only that source, retaining all later placements.
+   for(const clip of project.clips){
+    const asset=project.toolbox.find(item=>item.id===clip.toolboxId);
+    if(!layers.media.has(clip.id)&&asset?.sha256===record.sha256){
+     toolboxUI.remember(asset,file);await layers.attach(clip,file,{autoKey:false});
+    }
+   }
+   render();toolboxUI.open();
+   say('Saved composition restored. All insertions and the original specialist checkpoint are retained.');
+   return;
+  }
+ }
+ const meta=await inspectToolboxFile(file,file.name,{autoKey:false});
+ if(meta.type==='video')await loadDeviceVideo(file,{throwOnError:true});
+ else{
+  archiveWorkspace();clearTimeout(cloudTimer);cloudSession=null;projectContext=null;$('saveCloud').hidden=true;
+  await openProject(createProject());
+  const assets=await toolboxUI.add([file]);
+  if(!assets?.length||!await toolboxUI.insert(assets[0].id))throw Error('The source is staged. Retry insertion; its original editor is retained.');
+ }
+ const origin=sanitizeMediaInsertOrigin(record);
+ if(!change(()=>{project.mediaInsertOrigin=origin;project.version=11;const source=project.toolbox.find(asset=>asset.ref.name===record.name&&asset.ref.size===record.size);if(source)source.sha256=record.sha256;}))throw Error('The source loaded, but its handoff checkpoint could not be saved.');
+ await seek(Math.round(record.seconds*FPS));
+ await acknowledgeMediaInsert(id,{toolId:'GS-TOOL-CAPLOCK',release:'R39'});
+ toolboxUI.open();
+ say('Original '+meta.type+' loaded with its '+record.origin.tool+' checkpoint. Choose an image, video or sound to insert at F'+frame+'.');
+}
+if(params.has('mediaInsert'))receiveMediaInsertion(params.get('mediaInsert')).catch(error=>say('Media insertion paused: '+error.message));

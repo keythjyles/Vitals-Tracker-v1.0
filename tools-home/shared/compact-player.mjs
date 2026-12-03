@@ -1,7 +1,7 @@
 import {installControlHelp} from './control-help.mjs?v=2';
 import {mountPlayerShell} from './player-shell.mjs?v=34';
 /** Shared UI adapter; never stores or rewrites media or native edit records. */
-export const COMPACT_PLAYER_VERSION='6';
+export const COMPACT_PLAYER_VERSION='7';
 export function explicitValue(value,min,max){const n=Number(value);if(String(value).trim()===''||!Number.isFinite(n)||n<min||n>max)throw Error('Enter a value from '+min+' to '+max+'.');return n;}
 export function hapticClick(device=globalThis.navigator){try{return device?.vibrate?.(12)??false;}catch{return false;}}
 if(typeof document!=='undefined'){
@@ -62,7 +62,12 @@ if(typeof document!=='undefined'){
  }
  function scan(){for(const range of $$('input[type=range]'))protectRange(range);}
  // Painted timelines remain useful as maps. Use their item list or explicit Go field.
- for(const canvas of $$('canvas[role=slider]'+(tool==='sxlock'?',canvas#timeline':''))){canvas.dataset.gsReadonlyTimeline='true';canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(canvas.getAttribute('aria-label')||'Timeline').replace(/ · seek paused|; tap to seek/g,'')+' (read-only)');canvas.tabIndex=-1;for(const name of ['pointerdown','mousedown','touchstart','click','keydown'])canvas.addEventListener(name,e=>{e.stopImmediatePropagation();if(name==='click'||name==='keydown')e.preventDefault();},true);}
+ for(const canvas of $$('canvas[role=slider]'+(tool==='sxlock'?',canvas#timeline':''))){
+  // SxLock opts into item selection only. Its handler cannot seek or retime;
+  // all other painted maps retain the established precision-navigation guard.
+  if(tool==='sxlock'&&canvas.id==='timeline'&&canvas.dataset.gsInsertionMap==='select')continue;
+  canvas.dataset.gsReadonlyTimeline='true';canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(canvas.getAttribute('aria-label')||'Timeline').replace(/ · seek paused|; tap to seek/g,'')+' (read-only)');canvas.tabIndex=-1;for(const name of ['pointerdown','mousedown','touchstart','click','keydown'])canvas.addEventListener(name,e=>{e.stopImmediatePropagation();if(name==='click'||name==='keydown')e.preventDefault();},true);
+ }
  scan();let last=0;
  function refresh(time){if(time-last>120){for(const [range,sync]of adapters)if(range.isConnected)sync();last=time;}requestAnimationFrame(refresh);}requestAnimationFrame(refresh);
  new MutationObserver(()=>scan()).observe(document.body,{subtree:true,childList:true});

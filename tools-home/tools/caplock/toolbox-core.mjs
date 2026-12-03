@@ -31,7 +31,7 @@ export function makeToolboxPlacement(asset,frame,id,previous){
  if(!Number.isInteger(frame)||frame<0)throw Error('Choose an insertion frame.');
  const duration=asset.duration||(asset.type==='image'?2:0);if(!duration)throw Error('Reconnect this file to read its clip length.');
  const span=Math.max(1,Math.ceil(duration*25-1e-6));
- return {id,toolboxId:asset.id,name:asset.name,phraseId:'',type:asset.type,ref:{...asset.ref},inFrame:frame,outFrame:frame+span,trimInFrame:0,trimOutFrame:asset.type==='image'?null:span,playbackRate:1,x:previous?.x??50,y:previous?.y??75,width:previous?.width??90,rotation:previous?.rotation??0,opacity:previous?.opacity??1,volume:asset.type==='audio'?1:0,visible:true,placed:true,locked:false,loop:false,...(asset.frames?{sourceFrames:asset.frames}:{}),...(asset.type!=='image'?{sourceDuration:duration}:{}),...(asset.chroma?{chroma:{...asset.chroma}}:{})};
+ return {id,toolboxId:asset.id,name:asset.name,phraseId:'',type:asset.type,ref:{...asset.ref},inFrame:frame,outFrame:frame+span,trimInFrame:0,trimOutFrame:asset.type==='image'?null:span,playbackRate:1,x:previous?.x??50,y:previous?.y??75,width:previous?.width??90,rotation:previous?.rotation??0,opacity:previous?.opacity??1,volume:asset.type==='audio'?1:0,visible:true,placed:true,locked:false,loop:false,...(asset.type==='audio'?{outMode:'trim'}:{}),...(asset.frames?{sourceFrames:asset.frames}:{}),...(asset.type!=='image'?{sourceDuration:duration}:{}),...(asset.chroma?{chroma:{...asset.chroma}}:{})};
 }
 export function shiftPlacementIn(c,value){
  if(!Number.isSafeInteger(value)||value<0)throw Error('IN must be a nonnegative frame.');
@@ -42,6 +42,16 @@ export function fitPlacementOut(c,value,duration=c.sourceDuration){
  if(c.type==='image'){c.outFrame=value;return c;}
  const {start,end}=clipRange(c,duration),rate=fitInsertionRate(end-start,(value-c.inFrame)/25);
  c.outFrame=value;c.playbackRate=rate;if(duration)c.sourceDuration=duration;return c;
+}
+// Trim changes the placement end without stretching speech, music or effects.
+// Keep the source range intact so a shortened placement can be extended again.
+export function editPlacementOut(c,value,duration=c.sourceDuration){
+ if(c.type!=='audio'||c.outMode!=='trim')return fitPlacementOut(c,value,duration);
+ if(!Number.isSafeInteger(value)||value<=c.inFrame)throw Error('OUT must follow IN.');
+ const {start,end}=clipRange(c,duration);
+ if(!c.loop&&value-c.inFrame>Math.ceil((end-start)*25/(c.playbackRate??1)-1e-6))throw Error('OUT exceeds the selected source. Enable Loop or choose Fit source to OUT.');
+ c.outFrame=value;
+ return c;
 }
 export function setPlacementSpeed(c,rate,duration=c.sourceDuration){
  if(!Number.isFinite(rate)||rate<.1||rate>8)throw Error('Speed must be 0.1× to 8×.');
@@ -56,5 +66,5 @@ export function fitVideoPlacement(c,asset,canvas){
  Object.assign(c,{x:50,y:50,width:Math.round(width*1e6)/1e6});
  return c;
 }
-export function assetFrameLabel(a){return a?.frames?(a.type==='image'?'1 still frame':a.type==='audio'?`Sound · ${a.duration.toFixed(3)}s · ${a.frames} timeline frames`:`${a.frames} source frames · ${(a.frames/a.duration).toFixed(2).replace(/\.00$/,'')} fps · ${a.duration.toFixed(3)}s`):'Reconnect to read source frames';}
+export function assetFrameLabel(a){return a?.frames?(a.type==='image'?`Image${a.width?' · '+a.width+' × '+a.height:''}`:a.type==='audio'?`Sound · ${a.duration.toFixed(3)}s · ${a.frames} timeline frames`:`Video · ${a.frames} source frames · ${(a.frames/a.duration).toFixed(2).replace(/\.00$/,'')} fps · ${a.duration.toFixed(3)}s`):'Reconnect to read source frames';}
 

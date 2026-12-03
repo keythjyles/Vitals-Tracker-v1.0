@@ -19,17 +19,20 @@ No separate AI API, paid generation service, automatic publishing or changes to 
  function launch(kind:'seeds'|'analysis'|'longform'){const p=prompt(kind);setDisplayPrompt(p);void copy(p).then(ok=>{if(ok)setMessage('Prompt copied. Paste in the ChatGPT tab to run it.');});window.open('https://chatgpt.com/','_blank','noopener,noreferrer');}
  function addLink(){try{const u=new URL(toolURL);if(u.protocol!=='https:')throw Error();const name=toolName.trim();if(!name)throw Error();const next={...custom,[name]:u.href};localStorage.setItem('toolsHub.links.v1',JSON.stringify(next));setCustom(next);setToolURL('');setMessage('Link added on this browser.');}catch{setMessage('Enter a tool name and a complete https:// address.');}}
  const tools=[
-  {name:'GS Studio',version:'R1',desc:'Select a joke. Carry its assets and saved edits through the production tools.',href:'./tools/studio/',icon:Clapperboard},
-  {name:'Clipper',version:'R6',desc:'One cutter: video with sound or caption-animation components. Switch modes inside.',href:'./tools/cliplock/?mode=video&v=R6',icon:Scissors},
-  {name:'CapLock',version:'R3',desc:'Transcript-first Gemini animation briefs and transparent media layers; optional native captions.',href:'./tools/caplock/',icon:Clapperboard},
-  {name:'Sound Scrubber',version:'R14',desc:'Discover and review sounds: inline play, approve, reject and rename. Dropbox save with queued verified Drive mirror.',href:'./tools/sound-scrubber/',icon:Music2},
-  {name:'SxLock',version:'R1.11',desc:'Frame-based sound placement and mixing.',href:'./tools/sxlock/',icon:Music2},
-  {name:'WavLock',version:'R1.3',desc:'Precision audio cutting and reusable WAV export.',href:'./tools/wavlock/',icon:Scissors},
-  {name:'JokeLab',version:'3.3',desc:'Edit a specimen. Choose tone and tense. Build a prompt and save the cluster.',href:jokePath,icon:FlaskConical},
+  {name:'CamLock',version:'V1.8',desc:'Perform camera moves and continue in the shared media composer.',href:'./tools/camlock/',icon:Clapperboard},
+  {name:'AspectLock',version:'R41',desc:'Frame a single overlay against a video bed. Render maintenance is separately owned.',href:'./tools/aspectlock/',icon:Clapperboard},
+  {name:'PreviewLock',version:'R35',desc:'Review an exact saved video or open its media composition timeline.',href:'./tools/previewlock/cloud-test.html',icon:Clapperboard},
+  {name:'GS Studio',version:'R2',desc:'Select a joke. Carry its assets and saved edits through the production tools.',href:'./tools/studio/',icon:Clapperboard},
+  {name:'Clipper',version:'R19',desc:'One cutter: video with sound or caption-animation components. Switch modes inside.',href:'./tools/cliplock/?mode=video&v=R19',icon:Scissors},
+  {name:'CapLock',version:'R39',desc:'Combine images, video and sound as editable timeline layers.',href:'./tools/caplock/',icon:Clapperboard},
+  {name:'Sound Scrubber',version:'R14.16',desc:'Audition and approve sounds. Explicitly use an approved sound on the media timeline.',href:'./tools/sound-scrubber/',icon:Music2},
+  {name:'SxLock',version:'R49',desc:'Insert image, video or sound. Edit every placement and mix aligned source audio.',href:'./tools/sxlock/',icon:Music2},
+  {name:'WavLock',version:'R1.9',desc:'Precision audio cutting and reusable WAV export.',href:'./tools/wavlock/',icon:Scissors},
+  {name:'JokeLab',version:'R5',desc:'Edit a specimen. Choose tone and tense. Build a prompt and save the cluster.',href:jokePath,icon:FlaskConical},
   {name:'Joke reports',version:'1.0',desc:'Open a Chat-generated batch. Browse by tone and tense. Select a joke to work.',href:jokePath+'?view=reports',icon:BookOpen},
-  {name:'FrameLock with AnchorLock',version:'1.3.12 + hub.1',desc:'Clean manual frame editor and correction notes. Load your video locally.',href:'./tools/framelock/index.html',icon:Scissors},
-  {name:'MotionLock',version:'0.1.5 + hub.1',desc:'Set camera cuts, Z levels and B-roll events. Carry the edit plan back to ChatGPT.',href:'./tools/motionlock/index.html',icon:Clapperboard},
-  {name:'Audio cue mixer',version:'2.3 + hub.1',desc:'Preview three audio layers against video. Export volumes, cues and fade settings.',href:'./tools/mixer/index.html',icon:Music2},
+  {name:'FrameLock with AnchorLock',version:'1.4.12',desc:'Clean manual frame editor and correction notes. Load your video locally.',href:'./tools/framelock/index.html',icon:Scissors},
+  {name:'MotionLock',version:'0.1.10',desc:'Set camera cuts, Z levels and B-roll events. Carry the edit plan back to ChatGPT.',href:'./tools/motionlock/index.html',icon:Clapperboard},
+  {name:'Audio cue mixer',version:'2.7',desc:'Preview three audio layers against video. Export volumes, cues and fade settings.',href:'./tools/mixer/index.html',icon:Music2},
   ...(staticMode?[{name:'Vitals Tracker',version:'existing app',desc:'Open your existing Vitals Tracker at its original address. Its records remain at the same origin.',href:'../index.html',icon:BookOpen},{name:'Angel Code',version:'existing app',desc:'Open the Angel Code tool already hosted on your site.',href:'../AN/index.html',icon:Sparkles},{name:'Birthday Code',version:'existing app',desc:'Open the Birthday Code tool already hosted on your site.',href:'../BC/index.html',icon:Sparkles}]:[]),
  ];
  return <div className="hub"><header className="hub-top"><h1>Tools</h1><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <ExternalLink size={18}/></a></header><main>

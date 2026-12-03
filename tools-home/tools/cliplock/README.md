@@ -196,3 +196,7 @@ The existing 40 MB cloud per-file limit applies to originals and cuts. Local dow
 
 Source baseline ac16a29694359ff328698a3bfca47d05b14fcb0f. New isolated feature branch; no backend, SxLock, AspectLock, CapLock or scheduling changes. Rollback removes this tool's launch entries/files, retaining all cloud originals/derived clips/recipes. Release is not production-verified until CI, browser and deployment receipts are recorded.
 
+
+## R19 — shared media insertion
+
+Insert media opens the existing composition timeline. Use a current already-prepared selected video cut when available; its exact rendered bytes and original cut recipe are retained, without a new render. Pending edits disable that earlier-render choice. The original-source choice preserves all named cuts/marks as a separate checkpoint and clearly leaves them unrendered. Existing Next → CapLock remains the project-bound named-cut route. Source bytes, native frames, saved passes and current projects remain intact. See [the shared contract](../../shared/MEDIA_INSERT.md).

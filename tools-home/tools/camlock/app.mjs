@@ -1,5 +1,6 @@
-import {newProject,initialCamera,stateAt,Action,CameraTouch,CameraJoystick,drawScene,pathDocument,importDocument,clamp,snapSquare,clipRange,actionLimit,fitActionDuration} from './core.mjs?v=9';
-import {inspectSource,renderCamera} from './render.mjs?v=2';
+import {mountMediaInsert} from '../../shared/media-insert.mjs?v=1';
+import {newProject,initialCamera,stateAt,Action,CameraTouch,CameraJoystick,drawScene,pathDocument,importDocument,clamp,snapSquare,clipRange,actionLimit,fitActionDuration} from './core.mjs?v=10';
+import {inspectSource,renderCamera} from './render.mjs?v=3';
 import {mountPlayerScribe} from '../../shared/player-scribe.mjs?v=34';
 import {mountClipAudio,fadeGainAt} from '../../shared/clip-audio.mjs?v=3';
 import {PLAYER_PROFILE} from '../../shared/player-shell.mjs?v=34';
@@ -7,7 +8,7 @@ import {mountPanelDrag} from '../../shared/panel-drag.mjs?v=1';
 
 const $=id=>document.getElementById(id),video=$('sourceVideo'),canvas=$('picture'),ctx=canvas.getContext('2d',{alpha:false,colorSpace:'srgb'}),view=$('viewport');
 const KEY='gs-camlock-project-v1'+(new URLSearchParams(location.search).get('qa')==='acceptance'?'-qa':''),COPY=v=>JSON.parse(JSON.stringify(v));
-const VERSION='V1.7',DOCK_KEY=KEY+'-player-docked';
+const VERSION='V1.8',DOCK_KEY=KEY+'-player-docked';
 let project=newProject(),file=null,sourceURL=null,camera=initialCamera(),action=null,reverseTimer=null,busy=false,renderResult=null,renderURL=null,cancelled=false;
 let loading=0,playRequest=0,raf=0,sampleTimer=null,lastTime=0,stageGesture=null,stagePoints=new Map(),dirty=false;
 let playerDocked=true,topMenuOpen=false;
@@ -402,3 +403,13 @@ try{playerDocked=localStorage.getItem(DOCK_KEY)!=='false';}catch{}
 topMenuOpen=!playerDocked;applyPlayerDock();
 if($('scribe').open)openSettingsCard('scribe');
 
+
+// Media insertion shares the composition editor; camera Action remains native.
+mountMediaInsert({host:$('reference'),pause:()=>{if(busy||wizard)throw Error('Finish the current camera operation first.');stop();persist();},status:say,getChoices:()=>{
+ if(!sourceReady())throw Error('Load the original video first.');
+ const at=video.currentTime||0,rate=project.fps,checkpoint={schema:'GS-CamLock-Checkpoint-1',project:COPY(project)};
+ const base={seconds:at,frame:frame(),fps:rate,checkpoint,origin:{tool:'CamLock',toolId:'GS-TOOL-CAMLOCK',release:VERSION,sourceName:file.name,sourceKind:'original',note:'Original source; camera instructions remain in the CamLock checkpoint.'}};
+ const options=[];
+ if(renderResult){const range=clipRange(project),time=Math.max(0,at-range.start);options.push({label:'Use current camera render',description:'Includes the current camera treatment and output trim.',source:{...base,blob:renderResult.blob,name:outputFilename(),seconds:time,frame:Math.floor(time*rate),origin:{...base.origin,sourceKind:'rendered',note:'Completed current CamLock render; camera recipe retained separately.'}}});}
+ options.push({label:'Use original video',description:project.path.length?'Camera moves and output trim are preserved here and in the checkpoint; they are not baked into this original.':'Open the original at this frame on the composition timeline.',source:{...base,blob:file,name:file.name}});return options;
+}});

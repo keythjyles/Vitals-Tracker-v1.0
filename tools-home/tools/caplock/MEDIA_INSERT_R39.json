@@ -1,0 +1,122 @@
+{
+  "schema": "GS-Tool-Release-1",
+  "tool": "CapLock",
+  "toolId": "GS-TOOL-CAPLOCK",
+  "release": "R39",
+  "date": "2026-12-03",
+  "status": "CANDIDATE_TESTED_INTEGRATED_CI_AND_DEPLOYMENT_PENDING",
+  "baseRollback": "a975a2c6d618e707c4c02fa628071a35de11e312",
+  "branch": "gs-media-alignment-20261203",
+  "authorization": "Keyth requested image, video and sound Insert across tools, all insertions on an editable timeline with content-appropriate settings; authorizes audit and alignment while preserving SXLock and separate AspectLock maintenance.",
+  "changes": [
+    "Same typed Toolbox in standalone, saved cloud and Studio; original image/video/audio placement remains editable and reusable.",
+    "True still preview and dimensions; still fits portrait; ordinary image background starts Keep.",
+    "Image/audio first on independent540x960 canvas; no fake video bed.",
+    "Audio source trim reachable; picture-only controls hidden for audio; rate/trim/audio controls hidden for stills.",
+    "New audio OUT defaults Trim at current speed; explicit Fit alternative; legacy missing mode retains Fit.",
+    "Schema11 reads1\u201310 while preserving optional sound OUT mode and sanitized original-source specialist checkpoint.",
+    "Specialist handoffs preserve exactbytes+SHA and use isolated browser draft/archive; same-ID reload resumes all later placements.",
+    "Every changed owned module cache ancestry advanced to39."
+  ],
+  "preserved": [
+    "Protected player shell/equipment/vendors",
+    "AspectLock source and separate maintenance ownership",
+    "SxLock source (separate engineer owns authorized mixing fix)",
+    "Original media, previous drafts and cloud project identity",
+    "Legacy ?legacy=1 direct numbered-caption recovery path"
+  ],
+  "verification": {
+    "node": {
+      "command": "node --test tools-home/tools/caplock/tests/*.test.mjs",
+      "passed": 72,
+      "failed": 0
+    },
+    "creatorNativeExport": {
+      "test": "tests/mixed-insert-browser.cjs",
+      "status": "PASS",
+      "firstSource": "image",
+      "additionalSource": "audio",
+      "frames": 25,
+      "durationSeconds": 1,
+      "width": 540,
+      "height": 960,
+      "picture": "decoded still pixel quadrants and black canvas margins verified",
+      "audio": "decoded source RMS >0.04",
+      "phoneWidths": [
+        320,
+        390,
+        430
+      ],
+      "unexpectedCloudRequests": 0
+    },
+    "savedCloudFixture": {
+      "test": "tests/cloud-insert-browser.cjs",
+      "status": "PASS",
+      "insertTypes": [
+        "image",
+        "video",
+        "audio"
+      ],
+      "uploadsOpeningInsert": 0,
+      "explicitOriginalUploads": 3,
+      "revisionCheckedWorkspaceWrites": 1,
+      "reloadedRefsAndPlacementsUnchanged": true,
+      "pageErrors": []
+    },
+    "studioFixture": {
+      "test": "../studio/tests/browser.cjs",
+      "status": "PASS",
+      "studioWrites": 18,
+      "renderCalls": 0,
+      "phaseRoundTrip": true,
+      "staleWriteRetainedEdit": true,
+      "reloadRecovered": true,
+      "pageErrors": []
+    },
+    "independentMixedExport": {
+      "reviewer": "/root/independent_qc",
+      "status": "PASS",
+      "outputSha256": "5eb5049b14b847e86efc8625816549382d8ec1cfe10933cfe640ff791b4802b4",
+      "outputBytes": 104976,
+      "frames": 100,
+      "durationSeconds": 4,
+      "width": 180,
+      "height": 320,
+      "bedTone440HzBefore": 0.12492,
+      "bedTone440HzAfter": 0.12496,
+      "soundTone1000HzIntendedInterval": 0.10004,
+      "mutedVideo1400Hz": "negligible",
+      "projectAndReconnect": "editable placement semantics retained",
+      "phoneWidths": [
+        320,
+        390,
+        430
+      ],
+      "handoffNamespaceAndReloadRecheck": "pending separate independent receipt"
+    },
+    "syntaxAndWhitespace": "node --check on entry+Toolbox and git diff --check passed",
+    "integratedGithubCI": "pending root commit",
+    "deployment": "not claimed",
+    "physicalAndroid": "not verified",
+    "productionPrivateCloud": "not operated by this change; saved-cloud tests are explicit authenticated fixtures"
+  },
+  "fileSha256": {
+    "index.html": "f4621028d64c8644ee0a823d0c0fc8e0f12eca79329b2a86a2224c887c34a748",
+    "caplock.mjs": "00d3061f0c8ed920df4b19dc771475b5afc84829c4682ef372e3b0d90499d4f9",
+    "core.mjs": "5c8eea788e57ae9ac7dc1904580befcb30fd37d15a8044fe58e802ff80f37a64",
+    "toolbox-ui.mjs": "c47972b1564e91f52001d99e29c27edf13bbe48354667300e9aaef46d107df76",
+    "toolbox-core.mjs": "448a2ee840f52e920e8b080f6dd24db9afd960cfa53dccb48a81b6355a811eb0",
+    "toolbox-media.mjs": "49f4d4cc39d78957a3c7ea4276fcd8a17b1b23eda42fcb9f401a60c44ffa5300",
+    "composite.mjs": "5b739f321b9f48974c14614d0729cc1d5411940621a3d0bb623aa82559f5c2bf",
+    "layer-track.mjs": "f3674309b7f1ef25599ab54fbc84c3b98392a71940bd211667bac62a8ed7e4a1",
+    "caption-batch.mjs": "57f8fcc460072e0be8cb15a7d54c59058f3a35d0b0bcce4de5e218660de9642f",
+    "script.mjs": "25313f66015cac5a57b0b573d00490439797a54b7e3abd8df9ff3b5185e0ffde",
+    "tests/media-insert.test.mjs": "6e86f4203f6ba38a14090b51f1499c3e81976cd3d5d8ae69a3752f9d481b5f10",
+    "tests/mixed-insert-browser.cjs": "7800e4ffed9ea5dad0d8573e1ef16bb9fbc4292b3a1354ccd78fb227a844f106",
+    "tests/cloud-insert-browser.cjs": "e515c046468768eaf3a385cbf345c080676f2875286fb0481bb77aaf7b882fe7",
+    "tests/browser.cjs": "baf8ef53c58dbe8338a905c8f4fb7abd489f33a1f25ed9c4727b5d3b3c105787",
+    "tests/toolbox-browser.cjs": "906525839e20cfe214be2bf0a370349b5f551422672bd12df4ca7cf13d8b4773"
+  },
+  "recovery": "Retain original source files and schema11 projectJSON. Same mediaInsert URL restores its isolated draft. Ordinary ?recover=local restores its independent original composer draft. Rolling app code back must not remove newer-schema drafts or media.",
+  "nextAction": "Root publishes integrated candidate, reviews actual CI, reconciles independent handoff receipt and verifies deployed release identity; preserve all existing owners and worker schedules."
+}

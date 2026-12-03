@@ -1,4 +1,4 @@
-import {uid} from './core.mjs?v=3';
+import {uid} from './core.mjs?v=39';
 export function words(c){
  const text=c.text.trim().split(/\s+/).filter(Boolean);
  if(c.words?.map(w=>w.text).join(' ')===text.join(' '))return c.words;

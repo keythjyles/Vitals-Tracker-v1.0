@@ -1,3 +1,4 @@
+import {mountMediaInsert} from '../../shared/media-insert.mjs?v=1';
 import {writeFrameClock} from '../../shared/frame-stamp.mjs?v=1';
 import {clipName,constantFrameRate,cutFrameRate,frameAt,frameSeekTime,selection} from '../cliplock/core.mjs?v=4';
 
@@ -510,3 +511,8 @@ window.toolsHubState = () => ({
 
 refreshSource();
 void openLinkedSource();
+
+mountMediaInsert({host:document.querySelector('.tools-hub-nav'),pause:()=>{if(loading||trimJob||rec&&rec.state!=='inactive')throw Error('Finish the current trim or recording first.');stopReverse();stopSelectionPlayback();v.pause();saveHistory();},status:text=>{$('meta').textContent=text;},getChoices:()=>{
+ if(!sourceReady())throw Error('Load a video first.');const seconds=cursorTime(),rate=fps||25,checkpoint=window.toolsHubState();
+ return [{label:'Use original video',description:'Frame repeats and trim marks remain in FrameLock and its checkpoint. Use the rendered file as a source to include those edits.',source:{blob:source,name:source.name,seconds,frame:frame(),fps:rate,checkpoint,origin:{tool:'FrameLock',toolId:'GS-TOOL-FRAMELOCK',release:'1.4.12',sourceName:source.name,sourceKind:'original',note:'Original source; trim marks, frame repeats and Scribe notes retained separately.'}}}];
+}});

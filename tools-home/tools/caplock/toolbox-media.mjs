@@ -1,10 +1,10 @@
 import {Input,ALL_FORMATS,BlobSource,EncodedPacketSink} from '../sxlock/vendor/mediabunny-1.62.1-gs1.mjs';
 import {DEFAULT_CHROMA,detectBackground} from './background.mjs?v=23';
-import {packetDuration} from './toolbox-core.mjs?v=28';
+import {packetDuration} from './toolbox-core.mjs?v=39';
 import {mediaContainer,mediaType} from '../../shared/production-stages.mjs?v=22';
 export async function inspectToolboxFile(blob,name,{autoKey=true}={}){
  if(/\.(png|webp|jpe?g)$/i.test(name)||blob.type.startsWith('image/')){
-  const image=await createImageBitmap(blob);try{return {type:'image',frames:1,duration:2,chroma:detectBackground(image)||{...DEFAULT_CHROMA,enabled:false}};}finally{image.close();}
+  const image=await createImageBitmap(blob);try{return {type:'image',frames:1,duration:2,width:image.width,height:image.height,chroma:(autoKey&&detectBackground(image))||{...DEFAULT_CHROMA,enabled:false}};}finally{image.close();}
  }
  const input=new Input({formats:ALL_FORMATS,source:new BlobSource(blob)});let video,url;
  try{

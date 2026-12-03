@@ -14,7 +14,7 @@ async function main(){
   }catch{s.writeHead(404);s.end();}
  }).listen(0,'127.0.0.1');await new Promise(r=>server.on('listening',r));
  const proxyUrl=process.env.LIVE_URL&&(process.env.HTTPS_PROXY||process.env.HTTP_PROXY);
- const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,...(proxyUrl?{proxy:{server:proxyUrl}}:{}),args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
+ const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,...(proxyUrl?{proxy:{server:proxyUrl}}:{}),args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream',...JSON.parse(process.env.BROWSER_ARGUMENTS_JSON||'[]')]});
  const context=await browser.newContext({viewport:{width:412,height:915},hasTouch:true,isMobile:true,ignoreHTTPSErrors:!!process.env.LIVE_URL});
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  const url=process.env.LIVE_URL||'http://127.0.0.1:'+server.address().port+'/tools-home/tools/sxlock/index.html';
@@ -34,7 +34,7 @@ async function main(){
  try{
   await page.route('https://api.github.com/repos/keythjyles/Vitals-Tracker-v1.0/contents/tools-home/tools/sxlock/sounds/incoming',r=>r.fulfill({json:[{type:'file',name:'Owner_uploaded-cut.WAV',sha:'disposable-test',html_url:'https://github.com/example/sound',download_url:'https://r27-test.invalid/sound.wav'}]}));
   await page.route('https://r27-test.invalid/sound.wav',r=>r.fulfill({contentType:'audio/wav',body:wav}));
-  await page.goto(url);await page.waitForFunction(()=>window.SxLock);await page.evaluate(()=>SxLock.ready);
+  await page.goto(url);await page.waitForFunction(async()=>{if(!window.SxLock)return false;await SxLock.ready;return true;});
   await page.evaluate(async data=>{
    const open=indexedDB.open('SxLock-media',3),db=await new Promise((r,j)=>{open.onsuccess=()=>r(open.result);open.onerror=()=>j(open.error)});
    const legacy={id:'custom-legacy',name:'Owner original bee.wav',duration:.1,builtin:false},deleted={id:'custom-deleted',name:'Intentionally deleted.wav',duration:.1,builtin:false};
@@ -44,13 +44,13 @@ async function main(){
    localStorage.setItem('sxlock-project-v1',JSON.stringify(current));localStorage.setItem('sxlock-project-v1-previous',JSON.stringify(backup));
    localStorage.setItem('sx-scrubber-review-v2',JSON.stringify({approvedtest:{name:'Approved test sound',status:'approved',category:'Nature',duration:.1,storedBytes:9600,sha256:'test-approved'}}));
   },wav.toString('base64'));
-  await page.reload();await page.waitForFunction(()=>window.SxLock);await page.evaluate(()=>SxLock.ready);
+  await page.reload();await page.waitForFunction(async()=>{if(!window.SxLock)return false;await SxLock.ready;return true;});
   const recovered=await page.evaluate(()=>({custom:[...SxLock.sounds.values()].filter(s=>!s.builtin).map(s=>({id:s.id,name:s.name,data:!!s.data})),directory:SxLock.sounds.has('rec-dir-owner-uploaded-cut-wav'),approved:SxLock.sounds.has('scrubber-approvedtest'),clips:SxLock.snapshot().clips.length,source:document.getElementById('video').getAttribute('src'),project:JSON.parse(localStorage.getItem('sxlock-project-v1'))}));
   console.log('BOOT',JSON.stringify(recovered));
   if(!process.env.OBSERVE_ONLY){assert.equal(recovered.custom.length,3);assert.equal(recovered.custom.find(s=>s.id==='custom-legacy').name,'Owner original bee.wav');assert(recovered.custom.every(s=>s.data));assert(recovered.directory);assert(recovered.approved);assert.equal(recovered.clips,0);assert.equal(recovered.source,null);assert.equal(recovered.project.notes,'Current recovery project');
    assert.equal(await page.evaluate(async()=>{const ac=await SxLock.audioContext();return(await SxLock.buffer('custom-legacy',ac)).duration}),.1);
    await importWav('New sound before video.wav');
-   await page.reload();await page.waitForFunction(()=>window.SxLock);await page.evaluate(()=>SxLock.ready);
+   await page.reload();await page.waitForFunction(async()=>{if(!window.SxLock)return false;await SxLock.ready;return true;});
    assert(await page.evaluate(()=>[...SxLock.sounds.values()].some(s=>s.name==='New sound before video.wav'&&s.data)),'Import without a video was lost');
    // Opening a project must not replace the independent recording library.
    const project={schema:'SxLock-1.0',sounds:[],clips:[],notes:'Explicit project'};
@@ -60,7 +60,7 @@ async function main(){
    await page.locator('#soundSection').evaluate(section=>{section.open=true;});
    await page.locator('#manageSounds').evaluate(el=>el.open=true);page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Delete forever Owner original bee.wav',exact:true}).click();
    await page.waitForFunction(()=>!SxLock.sounds.has('custom-legacy'));
-   await page.reload();await page.waitForFunction(()=>window.SxLock);await page.evaluate(()=>SxLock.ready);assert(!(await page.evaluate(()=>SxLock.sounds.has('custom-legacy'))),'A deleted sound returned from a backup');
+   await page.reload();await page.waitForFunction(async()=>{if(!window.SxLock)return false;await SxLock.ready;return true;});assert(!(await page.evaluate(()=>SxLock.sounds.has('custom-legacy'))),'A deleted sound returned from a backup');
   }
   const transport=[];
   for(const [name,delayedMetadata] of [['fixture_40s.mp4',false],['fixture_no_duration.webm',false],['fixture_40s.mp4',true]]){
@@ -95,7 +95,7 @@ async function main(){
    await page.locator('#videoFile').setInputFiles(path.join(data,'fixture_40s.mp4'));
    await page.waitForFunction(()=>document.getElementById('video').readyState>=2&&!document.getElementById('play').disabled);
    await page.getByRole('button',{name:'Show file picker'}).click();
-   await page.getByText('SxLock · GS-TOOL-SXLOCK · R48',{exact:true}).waitFor();
+   await page.getByText('SxLock · GS-TOOL-SXLOCK · R49',{exact:true}).waitFor();
    await page.evaluate(()=>window.scrollTo(0,10));
    await page.locator('.gs-source-drawer').waitFor({state:'hidden'});
    await page.evaluate(()=>window.scrollTo(0,0));
@@ -328,7 +328,7 @@ async function main(){
    const scrubber=page.frameLocator('#scrubberFrame');
    await scrubber.getByRole('button',{name:'Chapter 3 gasps'}).tap();
    await scrubber.getByRole('button',{name:'Approve and add Young male gasping, surprised startled.wav',exact:true}).waitFor();
-   assert.equal(await scrubber.locator('#queueCount').textContent(),'1000');
+   assert.match(await scrubber.locator('#queueCount').textContent(),/(?:^| of )1000$/,'The selected category retains the full 1,000-sound catalog.');
    assert.equal(await page.evaluate(()=>[...SxLock.sounds.keys()].filter(id=>/^scrubber-freesound:/.test(id)).length),0);
    await scrubber.locator('#queueFilter').selectOption('Medical');
    await scrubber.locator('#queueQuery').fill('blood pressure');

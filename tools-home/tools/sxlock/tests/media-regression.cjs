@@ -23,7 +23,7 @@ async function main(){
   }catch{s.writeHead(404);s.end('not found');}
  }).listen(0,'127.0.0.1');
  await new Promise(r=>server.on('listening',r));
- const args=['--no-sandbox','--autoplay-policy=no-user-gesture-required','--disable-dev-shm-usage'];
+ const args=['--no-sandbox','--autoplay-policy=no-user-gesture-required','--disable-dev-shm-usage',...JSON.parse(process.env.BROWSER_ARGUMENTS_JSON||'[]')];
  const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args,headless:true});
  const base='http://127.0.0.1:'+server.address().port;
  const page=await browser.newPage({viewport:{width:1000,height:1200},acceptDownloads:true});
@@ -158,6 +158,9 @@ async function main(){
   await soundPage.waitForFunction(()=>window.SxLock);
   await soundPage.evaluate(()=>SxLock.ready);
   const control=id=>soundPage.locator('#'+id);
+  // Start this fixture explicitly empty; minimal headless single-process browsers may share local recovery across contexts.
+  await control('loadProject').setInputFiles({name:'empty-overlay-test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'SxLock-1.0',clips:[],sounds:[],recordings:[],sourceFps:25,videoVolume:100,export:{fps:25,size:'original'}}))});
+  await soundPage.waitForFunction(()=>document.getElementById('status').textContent==='Project and stored assets restored.');
   await control('videoFile').setInputFiles(path.join(data,'fixture_landscape.mp4'));
   await soundPage.waitForFunction(()=>document.getElementById('video').readyState>=2&&!document.getElementById('play').disabled);
   await control('bed').evaluate(slider=>{slider.value=0;slider.dispatchEvent(new Event('input',{bubbles:true}));});

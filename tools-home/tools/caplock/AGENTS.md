@@ -1,5 +1,7 @@
 # CapLock operating notes
 
+R39: Insert accepts images, video and sound through the same Toolbox in standalone, saved-project and Studio contexts. Preserve typed timeline rows, image preview/dimensions, genuine still/sound-first portrait compositions, content-specific controls, and new audio Trim/explicit Fit OUT behavior. Schema11 retains sound OUT mode and sanitized specialist origin/checkpoint while reading versions1–10 unchanged. Each mediaInsert handoff has its own draft/archive namespace; same-ID refresh must restore later insertions, and the ordinary composer draft must remain intact. Keep the legacy recovery route and all source media. Read MEDIA_INSERT_R39.json and the current README before changing this contract.
+
 R38: explicit Transparent/Sample clip can find an internal green or blue screen when scene edges are not uniform. Green screen and Blue screen directly choose the key and 0% background opacity. Ordinary import detection remains edge-only. Preserve the existing saved edit and original media; see SCREEN_BACKGROUND_R38.json for evidence and rollback.
 
 Read the [GS video tools master plan](../../GS_VIDEO_TOOLS_MASTER_PLAN.md) and the [root operating rules](../../../AGENTS.md) before editing this app.

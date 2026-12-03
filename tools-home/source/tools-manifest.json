@@ -1,10 +1,10 @@
 {
-  "version": "1.9",
+  "version": "2.0",
   "tools": [
     {
       "tool": "command-center",
       "tool_id": "GS-TOOL-COMMAND",
-      "source_version": "R6",
+      "source_version": "R7",
       "hosted_path": "tools/command-center/index.html",
       "description": "Owner-authenticated sessions, explicit task ownership, private messages and authorized Gmail correspondence. Cutover requires separate acceptance.",
       "operator_guide": "tools/command-center/README.md",
@@ -14,9 +14,9 @@
     {
       "tool": "camlock",
       "tool_id": "GS-TOOL-CAMLOCK",
-      "source_version": "V1.7",
+      "source_version": "V1.8",
       "hosted_path": "tools/camlock/index.html",
-      "description": "Play the armed video bed and touch to insert a camera performance, with fine touch/joystick direction, source-time path editing and whole-source rendering unless trimmed.",
+      "description": "Perform camera moves and continue with exact source or a completed render in the shared media composition timeline.",
       "operator_guide": "tools/camlock/README.md",
       "verification": "tools/camlock/tests/BROWSER_ACCEPTANCE_V1_7.json"
     },
@@ -41,42 +41,45 @@
     {
       "tool": "framelock",
       "source_file": "FrameLock_v1.3.12_CLEAN_MANUAL_25FPS.html",
-      "source_version": "1.4.10",
+      "source_version": "1.4.12",
       "source_sha256": "ca182c8155d6dd650ecb5dee3e7d1af288b8f667a61b618464e7183224b999f0",
       "hub_revision": "hub.1",
       "source_preserved": "tool-sources/FrameLock_v1.3.12_CLEAN_MANUAL_25FPS.html",
       "hosted_path": "tools/framelock/index.html",
       "changes": "Added common home, handoff-note import and Export to ChatGPT controls; tool editing logic retained.",
-      "verification": "Syntax and build checks; no phone browser/media render test."
+      "verification": "Syntax and build checks; no phone browser/media render test.",
+      "description": "Inspect and trim native source frames; retain correction plans and hand exact source or completed output to Insert media."
     },
     {
       "tool": "motionlock",
       "source_file": "v0.1.5_MotionLock.html",
-      "source_version": "0.1.9",
+      "source_version": "0.1.10",
       "source_sha256": "660703a6916804f38926b7f098d825ffca0a5d6321502bcf4e5bc3abfa3d97c5",
       "hub_revision": "hub.1",
       "source_preserved": "tool-sources/v0.1.5_MotionLock.html",
       "hosted_path": "tools/motionlock/index.html",
       "changes": "Added common home, handoff-note import and Export to ChatGPT controls; tool editing logic retained.",
-      "verification": "Syntax and build checks; no phone browser/media render test."
+      "verification": "Syntax and build checks; no phone browser/media render test.",
+      "description": "Plan camera moves and B-roll; hand the exact original and unrendered plan to the shared media composer."
     },
     {
       "tool": "mixer",
       "source_file": "GS_FIRESIDE_WOLF_CUE_MIXER_v2.3_LIGHTWEIGHT.html",
-      "source_version": "2.6",
+      "source_version": "2.7",
       "source_sha256": "509a521f133eb36112419bca7ae20616124f41448f12de865daf1e0a3a8ad6a3",
       "hub_revision": "hub.1",
       "source_preserved": "tool-sources/GS_FIRESIDE_WOLF_CUE_MIXER_v2.3_LIGHTWEIGHT.html",
       "hosted_path": "tools/mixer/index.html",
       "changes": "Added common home, handoff-note import and Export to ChatGPT controls; tool editing logic retained.",
-      "verification": "Syntax and build checks; no phone browser/media render test."
+      "verification": "Syntax and build checks; no phone browser/media render test.",
+      "description": "Audition timed audio tracks and open exact loaded media with its cue-plan checkpoint in the shared composer."
     },
     {
       "tool": "sxlock",
       "hosted_path": "tools/sxlock/index.html",
-      "source_version": "R43",
+      "source_version": "R49",
       "tool_id": "GS-TOOL-SXLOCK",
-      "description": "Place and mix effects with frame-accurate review and recoverable Scribe history.",
+      "description": "Insert image, video or sound; edit every placement on the timeline and preserve source soundtrack timing in mixed WAV.",
       "navigation": [
         "sound-scrubber",
         "sxlock",
@@ -88,9 +91,9 @@
     {
       "tool": "wavlock",
       "hosted_path": "tools/wavlock/index.html",
-      "source_version": "R1.6",
+      "source_version": "R1.9",
       "tool_id": "GS-TOOL-WAVLOCK",
-      "description": "Live searchable Approved effects list with Preview/Use, plus existing precision cutter, file import and WAV export.",
+      "description": "Trim and export reusable WAV cuts; explicitly insert the exact selected sound in the shared media composer.",
       "navigation": [
         "sound-scrubber",
         "sxlock",
@@ -101,9 +104,9 @@
     {
       "tool": "sound-scrubber",
       "tool_id": "GS-TOOL-SOUND-SCRUBBER",
-      "source_version": "R14.12",
+      "source_version": "R14.16",
       "hosted_path": "tools/sound-scrubber/index.html",
-      "description": "Search, play, rename and approve sounds. REC captures playback and approves the named take.",
+      "description": "Find, audition and approve sounds; explicitly use an approved sound in the shared media composition timeline.",
       "workflow": "Approval makes the cached sound available in SxLock and WavLock. Google Drive saves the original or named take in the background.",
       "navigation": {
         "sxlock": "tools/sxlock/",
@@ -125,9 +128,9 @@
     {
       "tool": "caplock",
       "tool_id": "GS-TOOL-CAPLOCK",
-      "source_version": "R34",
+      "source_version": "R39",
       "hosted_path": "tools/caplock/index.html",
-      "description": "Device-first video and reusable layers with browser recovery. Optional saved Dropbox projects and existing Drive backup.",
+      "description": "Combine image, video and sound as editable timeline layers; start with any media type and retain source trim, picture and sound controls.",
       "navigation": [
         "tools",
         "aspectlock",
@@ -140,20 +143,35 @@
     {
       "tool": "aspectlock",
       "tool_id": "GS-TOOL-ASPECTLOCK",
-      "source_version": "R37",
+      "source_version": "R41",
       "hosted_path": "tools/aspectlock/index.html",
       "description": "Single-animation compositor with compact fixed right controls, placement matrix, added-item row and tap-to-edit property sheet; paused seeking."
     },
     {
       "tool": "cliplock",
       "tool_id": "GS-TOOL-CLIPLOCK",
-      "source_version": "R18",
+      "source_version": "R19",
       "hosted_path": "tools/cliplock/index.html",
-      "description": "Optional cutter for joke videos or Gemini caption animations; saved components carry verified production stages.",
+      "description": "Cut source-frame video/caption components and insert exact source or prepared output in the shared media composer.",
       "verification": "tools/cliplock/CAPTION_RECOVERY_R16.json",
       "operator_guide": "tools/cliplock/README.md",
       "changes": "Visible named partial clips, frame progress, same-pass retry and faster pixel-identical lossless alpha encoding."
+    },
+    {
+      "tool": "jokelet-assembly",
+      "tool_id": "GS-TOOL-JOKELET-ASSEMBLY",
+      "source_version": "R1",
+      "hosted_path": "tools/jokelets/index.html",
+      "description": "Sequence jokelets and B-roll; explicitly hand selected source or current rendered output to the media composer.",
+      "insertion_contract": "shared/MEDIA_INSERT_CONTRACT.md"
+    },
+    {
+      "tool": "factory",
+      "tool_id": "GS-TOOL-FACTORY",
+      "source_version": "R1",
+      "hosted_path": "tools/jokelets/factory.html",
+      "description": "Browse exact production assets and preserve Wizard stages; selected assets open in the shared media composer.",
+      "insertion_contract": "shared/MEDIA_INSERT_CONTRACT.md"
     }
   ]
 }
-

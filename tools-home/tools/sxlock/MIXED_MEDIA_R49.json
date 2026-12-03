@@ -1,0 +1,62 @@
+{
+  "tool": "GS-TOOL-SXLOCK",
+  "release": "R49",
+  "date": "2026-12-03",
+  "status": "LOCAL_CANDIDATE_VALIDATED",
+  "base_and_rollback": "a975a2c6d618e707c4c02fa628071a35de11e312",
+  "branch": "gs-media-alignment-20261203",
+  "authorization": "Keyth directed audit and consistent image/video/sound Insert and editable timeline, with protected SxLock and existing mixing issues investigated.",
+  "changes": [
+    "Insert opens the existing mixed Toolbox at the paused frame; separate + Effect shortcut retained.",
+    "Combined named insertion list, count, full timeline lanes and previous/next navigation for audio and visual placements.",
+    "Explicit Sx-only selection-map opt-in: tap an item to edit, no map drag or empty-space seeking; visible rows support keyboard editing.",
+    "Mixed WAV decodes original soundtrack by packet timestamps, retaining edit-list priming and gaps."
+  ],
+  "demonstrated_defect": {
+    "fixture": "tests/make_fixtures.py: fixture_audio_offset.mp4",
+    "before_first_audio_seconds_left_channel": 0.0086875,
+    "timestamp_preserving_first_audio_seconds_left_channel": 0.9866875,
+    "displacement_ms": 978,
+    "corrected_wav_source_onset_difference_samples_ffmpeg_mono": 0
+  },
+  "preserved": [
+    "Original media and recording bytes",
+    "SxLock-1.0 schema and existing local project/media storage keys",
+    "Scribe history and recording/camera controls",
+    "Accepted compact right-hand transport dimensions",
+    "Default gains, cue/trim/loop/rate/fade schedules",
+    "New video insertion sound remains muted",
+    "Default MP4 export-engine.mjs and pinned vendors unchanged"
+  ],
+  "candidate_sha256": {
+    "index.html": "ef6b9b750f76dedc35ffb3983a352c1852a957094dfe8b6179347fdde666b871",
+    "sxlock.js": "f2e8766cc66a64642b31df5e29f39a8969a14e9f4adbc1100b7c49b8f7a8db82",
+    "toolbox.mjs": "19b186763ebea3308ca99f4a3539083982bf2ad11d9246c39b027c7e23137858",
+    "visual-placement.mjs": "2b86c0bf8a6107975ed872d651d4ba91566daea88e20a9ade2487f0b2101e573",
+    "player-view.mjs": "00dde756ec42c5653deedd6e92957046f48c84f73307cf05e220456a76c4f655"
+  },
+  "verification": {
+    "node_checks": {
+      "passed": 9,
+      "command": "node --test tools-home/tools/sxlock/mp4-duration.test.cjs tools-home/tools/sxlock/mix-cues.test.mjs tools-home/tools/sxlock/tests/audio-insertion.test.mjs"
+    },
+    "mixed_media_regression": "PASS real native mixed-WAV export with zero-sample source-onset difference, exact bed mute; image/video/audio Insert; corresponding native settings; direct timeline selection and combined navigation without seek.",
+    "media_regression": "PASS full engine matrix, cancellations, exact frame placement, native UI export/download, enabled/muted visual source sound in preview/WAV/video, mix cues/interrupted ramps/fades/project recovery.",
+    "independent_ffmpeg_measurements": "PASS encoded picture preservation; <=2-sample audio offset windows;44.1kHz; delayed audio; repeat exports; frame-rate conversion; color metadata.",
+    "library_playhead_regression": "PASS independent recording recovery/import/project switch/delete; first-play finite/unknown/infinite browser duration; phone layout/docking/Scribe; EOF; Toolbox media recovery; voice/camera capture and visual append.",
+    "test_runtime": "Disposable generated media in headless Chromium via /tmp/chromium, Playwright, no-zygote and single-process; localhost served in the same test process.",
+    "harness_corrections": [
+      "Explicit empty test project before the separate overlay fixture avoids inherited local recovery in minimal single-process Chromium.",
+      "Readiness awaited inside retryable Playwright predicate across reload.",
+      "Sound Scrubber selected-category total assertion accepts filtered count with the same1000-item catalog."
+    ]
+  },
+  "independent_review": "Separate independent_qc agent measured100/50/0% WAV, source delay, default byte-identical MP4 and selection/native-editor behavior; final review record is separate in tools-home/audits.",
+  "deployment": "Not claimed by this local receipt; consult parent integration commit, CI and Pages receipts.",
+  "limits": [
+    "No physical Android/iOS hardware test or subjective human listening approval.",
+    "No existing owner project or cloud media was modified.",
+    "No paid generation, provider upload, cloud backup, publication or schedule change.",
+    "AspectLock remains under its existing separate maintenance engineer/QC; no AspectLock files changed."
+  ]
+}

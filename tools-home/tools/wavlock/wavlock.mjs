@@ -1,3 +1,4 @@
+import {mountMediaInsert} from '../../shared/media-insert.mjs?v=1';
 import {formatFrameTime} from '../../shared/frame-stamp.mjs?v=1';
 import {mountPlayerScribe} from '../../shared/player-scribe.mjs?v=35';
 import {mountWaveform} from './waveform.mjs?v=1.8';
@@ -594,3 +595,11 @@ mountPlayerScribe($('scribeActions'), {
     return 'Note and clip range restored.';
   }
 });
+
+mountMediaInsert({host:document.querySelector('.audio-tool-nav'),pause:()=>{pause();stopApprovedPreview();},status,getChoices:()=>{
+ if(!currentSource?.file||!buffer)throw Error('Open an audio source first.');
+ const seconds=audio.currentTime||0,file=currentSource.file,name=currentSource.name,selection=range();
+ const checkpoint={schema:'GS-WavLock-Checkpoint-1',sourceId:currentSource.id,name,selection,cutName:nameField.value,seconds};
+ const options=[];if(selection){const selectedBuffer=buffer,time=Math.max(0,Math.min(selection.end-selection.start,seconds-selection.start)),selectedName=safeName(cutName())+'.wav';options.push({label:'Use selected WAV cut',description:'Uses the exact selected sample range through WavLock’s existing WAV encoder. Original and trim recipe stay intact.',source:()=>({blob:encodeWav(selectedBuffer,selection),name:selectedName,seconds:time,frame:Math.round(time*25),fps:25,checkpoint,origin:{tool:'WavLock',toolId:'GS-TOOL-WAVLOCK',release:'R1.9',sourceName:name,sourceKind:'rendered',note:'Selected WAV derivative; original range '+selection.start+'–'+selection.end+' seconds retained in checkpoint.'}})});}
+ options.push({label:'Use original sound',description:'Creates an independent portrait composition with this audio. WavLock trim marks remain here and in its checkpoint.',source:{blob:file,name,seconds,frame:Math.round(seconds*25),fps:25,checkpoint,origin:{tool:'WavLock',toolId:'GS-TOOL-WAVLOCK',release:'R1.9',sourceName:name,sourceKind:'original',note:'Original audio; precision trim and named cut retained separately.'}}});return options;
+}});

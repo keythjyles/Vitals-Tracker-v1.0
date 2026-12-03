@@ -1,5 +1,29 @@
 # Tools and media export audit
 
+## December 3, 2026 media insertion alignment
+
+Use the [full capability audit](audits/MEDIA_INSERT_AUDIT_20261203.md) and [shared Insert contract](shared/MEDIA_INSERT_CONTRACT.md). CapLock is the existing multipurpose compositor. SxLock retains its native mixer, recording and visual layers. Specialist **Insert media** actions carry the exact source, playhead and native checkpoint to the composition timeline; an original source is identified separately from a completed rendered treatment.
+
+| Surface | Candidate release | Insertion role |
+| --- | --- | --- |
+| CapLock | R39 | Image, video and sound placements; any media type can start a portrait composition |
+| SxLock | R49 | All-three Toolbox and timeline; timestamp-preserving mixed-WAV soundtrack |
+| CamLock | V1.8 | Camera performance plus explicit composition handoff |
+| Clipper | R19 | Native cuts plus source/prepared-output composition handoff |
+| FrameLock / AnchorLock | 1.4.12 | Native frame correction plus explicit media handoff |
+| MotionLock | 0.1.10 | Preserve unrendered motion plan with original-source handoff |
+| WavLock | R1.9 | Source/cut audio into composition |
+| Sound Scrubber | R14.16 | Explicit approved-sound use; approval itself does not insert |
+| Audio Cue Mixer | 2.7 | Loaded source and cue-plan handoff |
+| PreviewLock cloud | R35 | Exact reviewed source/playhead into composition |
+| Jokelet Assembly | R1 · GS-TOOL-JOKELET-ASSEMBLY | Selected source/current completed render handoff |
+| Media Library / Wizard | R1 · GS-TOOL-FACTORY | Selected exact asset handoff preserving production stages |
+| Tools directory | R6 · VT-TOOLS-HOME | Clear composition and mixer entry points |
+
+AspectLock's render repair remains with its existing engineer and independent reviewer. Its integration is a recorded maintenance dependency; this branch leaves its source and release untouched. GS Studio retains its existing project/phase adapter and storage model. Account, coordination, fax and other non-media utilities remain outside composition scope.
+
+Source, independent QC, CI and deployed acceptance are separate records. The dated audit and each affected tool's release receipt record the actual stopping state; candidate versions alone are not deployment evidence.
+
 ## Drive Manager R1
 
 [Drive Manager](tools/drive-manager/) is available from Vitals Tracker and the Tools directory. It uses the existing private Render backend for current Drive listings, full-file search, real folder paths, explicit move/rename/copy/upload controls, and restoration of original IDs from Trash. Google grants offline full-Drive access once; the encrypted browser session renews access without routine sign-in. [Connection, verification and rollback](tools/drive-manager/README.md). It does not reorganize files on load or change media editors.
