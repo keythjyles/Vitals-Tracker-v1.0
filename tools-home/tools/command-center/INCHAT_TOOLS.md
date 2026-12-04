@@ -16,8 +16,9 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 
 ### InChat MixLock R2
 
-- Private source kit: `InChat_MixLock_R2_Source_Kit.zip`; native file ID `libfile_fde3_f-03e7f0a616948191952c7d9c8479a598_9675f61bc11081918e656e6e56c81630`.
-- Kit SHA256: `ad383ac658e65d07d308a527dfa09819cbc8f0b930844ad0e99c95f1c1ca31c4`.
+- Private source kit: `InChat_MixLock_R2_Docs1_Source_Kit.zip`; native file ID `libfile_fde3_f-0a03895621e08191bfcddf2de19d6e0a_9675f61bc11081918e656e6e56c81630`.
+- Kit SHA256: `b9e7340ad460c45754c64b145453f0789527fa2611849550a92692ee68e2e107`.
+- Package documentation revision1 removes the older README copy/paste handoff; runtime code remains R2 and all11 other kit files are unchanged. The original R2 archive remains preserved. [Docs1 independent review](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/INCHAT_MIXLOCK_R2_DOCS1_QA.json).
 - Inputs: current project's isolated narration and score, project duration, exact start/end gain, transition start/duration or EOF, and source placement/trim. Retrieve source identities and prior processing from the saved project recipe.
 - General transition default: EOF, the end of the project/video. Explicit owner timing overrides it. Current Five Lessons remains narration75→85%, score18→23%, starting0s and reaching end levels40s; its55.4s reference excludes the replacement outro.
 - Outputs: actual in-chat audition and live applied-gain counters; source-bound settings blueprint; on explicit apply/render instruction, high-quality audio plus immutable source/recipe/output receipts.
