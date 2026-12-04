@@ -115,6 +115,7 @@ async function harness(){
   const addedLevels=[];
   // Both sine sources have constant amplitude; sampling across unrelated phase windows is stable.
   await start(3.2);
+  await page.waitForFunction(()=>{const v=document.querySelector('.sx-visual-item video');return v&&v.readyState>=2&&!v.paused&&!v.seeking&&Math.abs(v.currentTime-SxLock.currentTime())<.2;});
   for(const slider of [100,50,0]){await input('effectsBus',slider,'input');const value=await measure();addedLevels.push({slider,...value});}
   await pause();assert(addedLevels[0].mixed>.025,'Added sources were not actually audible');near(addedLevels[1].mixed/addedLevels[0].mixed,.5,.035);assert(addedLevels[2].mixed<.00001,'Added master0 leaked sound');
   log('Inserted-video sound and imported music share actual Added master across a cue',{addedLevels});
