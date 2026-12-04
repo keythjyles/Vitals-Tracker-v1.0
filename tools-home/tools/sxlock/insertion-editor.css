@@ -35,3 +35,17 @@
 .gs-insertion-header{grid-template-columns:18px minmax(0,1fr) auto auto}
 .gs-panel-grip{display:inline-grid;place-items:center;flex:0 0 18px;width:18px;min-height:28px;font-size:18px;color:#efcf8f;cursor:move;user-select:none}
 #effectSheet .sheet-head h2,#toolboxSheet .sheet-head h2{flex:1;min-width:0}
+/* R51: keep audition at the level being adjusted, with explicit time limits. */
+#mixerSection .mix-grid{grid-template-columns:1fr;gap:10px}
+#mixerSection .mix-grid label{display:block;margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+#mixerSection .mix-grid label>span{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+#mixerSection .mix-grid small{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+#mixerSection .mix-grid output{display:inline}
+#mixerSection .mix-grid .mix-live-level{display:block;font-size:14px}
+.sx-mix-transport{display:flex;gap:8px;justify-content:flex-end;position:sticky;top:0;background:var(--panel);z-index:2;padding:7px 0}
+.sx-mix-transport button{min-height:36px;font-size:15px}
+#mixerSection .sx-mix-help{font-size:14px;line-height:1.4;margin:6px 0}
+#effectSheet .sx-duration-hint,#visualSettings .sx-duration-hint{font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--ink);margin:7px 0;overflow-wrap:anywhere}
+.sx-level-preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sx-level-preview label{flex:1 1 155px;min-width:0}
+#effectSheet #effectVolumePlay{font-size:14px;min-height:36px}

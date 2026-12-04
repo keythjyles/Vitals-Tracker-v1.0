@@ -41,6 +41,15 @@ export function mixCurve(cues, channel, base) {
  return curve;
 }
 
+// Master attenuation applies after every cue, including a cue at frame zero.
+// A saved cueBase preserves the pre-cue level of projects made before R51.
+export function channelMixCurve(cues, channel, master, cueBase = 1) {
+ return mixCurve(cues, channel, cueBase).map(point => ({...point,
+  target:point.target * master,
+  ...(point.from === undefined ? {} : {from:point.from * master}),
+ }));
+}
+
 export function mixLevelAt(curve, time) {
  return rampLevel(curve.findLast(point => point.start <= time) || curve[0], time);
 }
@@ -105,8 +114,8 @@ export function mountMixCues({read, write, playhead, duration, fps, seek, editab
    const name = point(cue.start);
    const label = document.createElement('span');
    label.textContent = [name,
-    cue.bed === undefined ? '' : 'Video ' + cue.bed + '%',
-    cue.effects === undefined ? '' : 'Effects ' + cue.effects + '%',
+    cue.bed === undefined ? '' : 'Original video ' + cue.bed + '%',
+    cue.effects === undefined ? '' : 'Added sound ' + cue.effects + '%',
     span(cue.transition),
    ].filter(Boolean).join(' · ');
    const actions = document.createElement('div');
@@ -140,7 +149,7 @@ export function mountMixCues({read, write, playhead, duration, fps, seek, editab
    if (isLevel(levels[channel].valueAsNumber)) cue[channel] = levels[channel].valueAsNumber;
   }
   if (!channels.some(channel => cue[channel] !== undefined)) {
-   status.textContent = 'Set a Video audio or Effects level.';
+   status.textContent = 'Set an Original video or Added sound cue level.';
    return;
   }
   write(normalizeMixCues([...read().filter(item => item.id !== editing),cue]));

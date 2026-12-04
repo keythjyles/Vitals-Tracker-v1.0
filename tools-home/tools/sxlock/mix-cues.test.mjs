@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mixCurve, mixLevelAt, normalizeMixCues, scheduleMixGain} from './mix-cues.mjs';
+import {channelMixCurve, mixCurve, mixLevelAt, normalizeMixCues, scheduleMixGain} from './mix-cues.mjs';
 
 test('only a matching channel at the same position is replaced', () => {
  const cues = normalizeMixCues([
@@ -29,4 +29,13 @@ test('mix cues hold their target and interrupt a ramp at its current level', () 
  };
  scheduleMixGain(gain,bed,5,7);
  assert.deepEqual(events,[['set',.25,0],['ramp',.5,1],['set',.5,1],['ramp',.25,2]]);
+});
+
+// Legacy pre-cue baselines survive migration; master mute wins even after cues.
+test('channel master scales interrupted cues without changing the saved envelope', () => {
+ const cues=normalizeMixCues([{id:'a',start:1,transition:2,bed:100},{id:'b',start:2,transition:1,bed:25}]);
+ for(const base of [0,.5,1])for(const master of [0,.25,.5,1]){
+  const old=mixCurve(cues,'bed',base),curve=channelMixCurve(cues,'bed',master,base);
+  for(const t of [0,.5,1,1.5,2,2.5,3,4])assert.equal(mixLevelAt(curve,t),mixLevelAt(old,t)*master);
+ }
 });

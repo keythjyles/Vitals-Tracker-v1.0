@@ -1,5 +1,5 @@
 import {fitInsertionRate, mountInsertionSettings} from '../../shared/insertion-settings.mjs?v=1';
-import {fadeGainAt, mixClipAudio, mountClipAudio, savedFades, scheduleClipGain, validClipGain} from '../../shared/clip-audio.mjs?v=2';
+import {fadeGainAt, mixClipAudio, mountClipAudio, savedFades, scheduleClipGain, validClipGain} from '../../shared/clip-audio.mjs?v=3';
 import {scaledTarget} from '../caplock/focus-controls.mjs?v=25';
 import {hasSourceAudio, readSourceAudio} from '../caplock/source-audio.mjs?v=36';
 import {ALL_FORMATS, BlobSource, Input, VideoSampleSink} from './vendor/mediabunny-1.62.1-gs1.mjs';
@@ -23,7 +23,7 @@ function pictureRect(item, width, height, sourceWidth, sourceHeight) {
  return {x:shape.x/100*width-w/2, y:shape.y/100*height-h/2, w, h};
 }
 
-export function setupVisualPlacement({stage,video,playhead,duration,playing,fps,edit,pause,canEdit,canHear,connectAudio,changed,selected:onSelected=()=>{},fileById}) {
+export function setupVisualPlacement({stage,video,playhead,duration,videoDuration=duration,playing,fps,edit,pause,canEdit,canHear,connectAudio,changed,selected:onSelected=()=>{},fileById}) {
  const $ = id=>document.getElementById(id);
  const layer = document.createElement('div');
  layer.className = 'sx-visual-layer';
@@ -228,6 +228,11 @@ export function setupVisualPlacement({stage,video,playhead,duration,playing,fps,
   $('visualRate').disabled=!videoItem;$('visualOutMode').disabled=!videoItem;$('visualSourceTrim').hidden=!videoItem;
   $('visualSourceIn').value=item.sourceOffset||0;
   $('visualSourceOut').value=(item.sourceOffset||0)+(item.sourceDuration??item.duration);
+  const end=videoDuration(),source=item.sourceLength;
+  $('visualDurationHint').textContent='Video end: '+end.toFixed(3)+' s · F'+Math.ceil(end*fps()-EPS)+
+   (Number.isFinite(source)?' · Source length: '+source.toFixed(3)+' s':'')+
+   ' · Insertion OUT: '+(item.start+item.duration).toFixed(3)+' s.';
+  $('visualToVideoEnd').disabled=!(end>item.start);
   refreshClipAudio();
  }
  function openSettings(id) {
@@ -289,6 +294,18 @@ export function setupVisualPlacement({stage,video,playhead,duration,playing,fps,
   $('visualName').value=name;
  });
  $('visualGoIn').onclick=()=>{if(selected){pause();void edit(selected.start).then(sync);}};
+ $('visualToVideoEnd').onclick=()=>{
+  if(!selected)return;
+  pause();
+  changeSetting(item=>{
+   const span=videoDuration()-item.start;
+   if(!(span>0))throw Error('Place the insertion before the video ends.');
+   if(isVideo(fileById(item.fileId))){
+    const rate=rateOf(item),length=Math.min(span,item.duration);
+    item.sourceDuration=length*rate;item.duration=length;
+   }else item.duration=span;
+  });
+ };
  for(const [id,delta] of [['visualBack',-1],['visualForward',1]])$(id).onclick=()=>{
   pause();
   void edit((currentFrame()+delta)/fps()).then(sync);
@@ -373,8 +390,8 @@ export function setupVisualPlacement({stage,video,playhead,duration,playing,fps,
   }
   return {
    hasAudio:tracks.length>0,
-   place(context,from,to) {
-    for(const track of tracks)mixClipAudio(context,track.buffer,track,from,to);
+   place(context,from,to,destination=context.destination) {
+    for(const track of tracks)mixClipAudio(context,track.buffer,track,from,to,destination);
    },
   };
  }

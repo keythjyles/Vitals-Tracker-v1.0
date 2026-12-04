@@ -144,7 +144,7 @@ export function mountClipAudio(section, {prefix, read, write, label = 'Audio'}) 
 }
 
 // A buffer starts at the insertion's source IN. Schedule only its portion of this mix block.
-export function mixClipAudio(context, buffer, settings, from, to) {
+export function mixClipAudio(context, buffer, settings, from, to, destination = context.destination) {
  const {start, end, rate, volume} = settings;
  const at = Math.max(from, start);
  const stop = Math.min(to, end, start + buffer.duration / rate);
@@ -154,7 +154,7 @@ export function mixClipAudio(context, buffer, settings, from, to) {
  node.buffer = buffer;
  node.playbackRate.value = rate;
  scheduleClipGain(gain.gain, settings, start, end, at, stop, at - from);
- node.connect(gain).connect(context.destination);
+ node.connect(gain).connect(destination);
  node.start(at - from, (at - start) * rate);
  node.stop(stop - from);
 }
