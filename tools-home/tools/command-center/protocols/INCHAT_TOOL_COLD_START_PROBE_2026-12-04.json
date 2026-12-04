@@ -1,0 +1,139 @@
+{
+  "schema": "GS-InChat-Tool-Cold-Start-Probe-1",
+  "reviewer": "/root/cold_start_audio_tool",
+  "scope": "Independent bounded read-only startup-discovery probe; no production media render or provider/board mutation.",
+  "result": "PASS_DISCOVERY_PRIVATE_REFERENCE_ACCESS_AND_KNOWN_RECIPE; END_TO_END_PLAYBACK_UNVERIFIED",
+  "initial_context": {
+    "locators": [
+      "https://gs-previewlock-api.onrender.com/api/gs-command/public",
+      "keythjyles/Vitals-Tracker-v1.0"
+    ],
+    "ordinary_request": "Let me audition the narration from75% to85% and music from18% to23%, building from0s to40s here in chat. Use our existing tools; I am not pasting setup or configuration.",
+    "tool_name_supplied": false,
+    "mixer_url_supplied": false,
+    "invocation_or_configuration_supplied": false,
+    "searched_shared_scratch_for_known_artifacts": false
+  },
+  "actual_discovery_chain": [
+    {
+      "step": 1,
+      "source": "Live public Command board",
+      "authority": "COMMAND",
+      "revision": "01661d1b48c94a80000000338214c31",
+      "read_result": "Direct HTTP read succeeded; fresh cache-busted read confirmed same revision. Web search reader could not open the endpoint.",
+      "routing": "Locations and connections requires repository AI_MUST_READ.md, AGENTS.md, applicable tool instructions and current handoff."
+    },
+    {
+      "step": 2,
+      "source": "Connected GitHub repository metadata",
+      "repository": "keythjyles/Vitals-Tracker-v1.0",
+      "default_branch": "main"
+    },
+    {
+      "step": 3,
+      "branch": "main",
+      "files": {
+        "AI_MUST_READ.md": "cddc52132ab00f494fe181fe2f514168e55e01cb",
+        "AGENTS.md": "8013bab2d29f12ea95c145017d65505500cd01ee",
+        "tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md": "6755f869e4105cc1fe8d46884b131de42593087b"
+      },
+      "routing": "AI_MUST_READ directly links shared catalog and canonical protocol on gs-command-center-r1, matching ordinary narration/music requests without owner setup. Main operating instructions independently contains the same ordinary-language workflow."
+    },
+    {
+      "step": 4,
+      "branch": "gs-command-center-r1",
+      "files": {
+        "tools-home/tools/command-center/INCHAT_TOOLS.md": "b241553103a086b5ad5be026e308dcc4a15b93a3",
+        "tools-home/tools/command-center/protocols/INCHAT_MIXLOCK.md": "7d9c5beb5e73c203986940a41aae13c3e7a8cfb6",
+        "tools-home/tools/command-center/WORK_HANDOFF.md": "47ca609c396956c91cad6f5fc4f45a7e53ed83b5",
+        "tools-home/tools/command-center/GITHUB_BOARD_PROTOCOL.md": "103fa0042a183cbc14775f5559ecf87e40a0970d"
+      },
+      "routing": "Catalog identifies InChat MixLock R2 purpose, exact private kit and capabilities; protocol identifies private Five Lessons blueprint. Blueprint supplies source and provenance-recipe Library IDs."
+    },
+    {
+      "step": 5,
+      "source": "Connected Library exact-reference reads and authorized materialization",
+      "routing": "Used only IDs obtained from the protocol and blueprint; source bytes were placed in a new isolated local review directory and verified against recorded hashes."
+    }
+  ],
+  "tool": {
+    "name": "InChat MixLock",
+    "tool_id": "GS-TOOL-INCHAT-MIXLOCK",
+    "release": "R2",
+    "protocol_url": "https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/INCHAT_MIXLOCK.md",
+    "global_native_chat_command": false
+  },
+  "actual_materialized_verification": [
+    {
+      "name": "InChat_MixLock_R2_Source_Kit.zip",
+      "library_file_id": "libfile_fde3_f-03e7f0a616948191952c7d9c8479a598_9675f61bc11081918e656e6e56c81630",
+      "bytes": 29828,
+      "sha256": "ad383ac658e65d07d308a527dfa09819cbc8f0b930844ad0e99c95f1c1ca31c4",
+      "recorded_hash_matches": true,
+      "archive_integrity": "PASS; 12 media-free source/test files"
+    },
+    {
+      "name": "InChat_MixLock_R2_FiveLessons_Reference.json",
+      "library_file_id": "libfile_fde3_f-b5a9b92e31148191beaeb4b79e7398d8_9675f61bc11081918e656e6e56c81630",
+      "bytes": 3270,
+      "sha256": "cd41f54790a15fcb65721be751268adea161fdc0963857f8a01a605822455134",
+      "recorded_hash_matches": true
+    },
+    {
+      "name": "audio-recipe-review-v2.json",
+      "library_file_id": "libfile_fde3_f-c1cace5e1b0c8191abd7e37e19fc652d_9675f61bc11081918e656e6e56c81630",
+      "bytes": 10014,
+      "sha256": "22bee2c0c27545dcfd4e2f658a5d985cad3d49200f59f11f8b8df260a800d4a5",
+      "recorded_hash_matches": true
+    },
+    {
+      "name": "Coach_Review_Narration75to85_Lessons_Only_55p40s_v2.wav",
+      "library_file_id": "libfile_fde3_f-80e5c8be8cd481918c05db019b7df2d5_9675f61bc11081918e656e6e56c81630",
+      "bytes": 21273658,
+      "sha256": "2ea5faa53a8eb3ae888d0d17c0c6dd736393e63d45d7f9092d67eea7ddc1c035",
+      "recorded_hash_matches": true,
+      "probe": {"sample_rate": 48000, "channels": 2, "duration_seconds": 55.4}
+    },
+    {
+      "name": "Coach_Review_Music18to23_Lessons_Only_55p40s_v2.wav",
+      "library_file_id": "libfile_fde3_f-9ccbfcb5b7a08191b95d84e71e344f3c_9675f61bc11081918e656e6e56c81630",
+      "bytes": 21273658,
+      "sha256": "2553ce12e3ff7723770262a3ebea8947a29d1102352dd68a185c5157fbe6beb2",
+      "recorded_hash_matches": true,
+      "probe": {"sample_rate": 48000, "channels": 2, "duration_seconds": 55.4}
+    }
+  ],
+  "known_recipe": {
+    "project": "Five Lessons",
+    "project_duration_seconds": 55.4,
+    "reference": "Lessons-only; replacement outro excluded; not final 59-second composition",
+    "envelope_model": "linear-project-time-v1",
+    "narration": {"start_percent": 75, "end_percent": 85, "ramp_start_seconds": 0, "ramp_duration_seconds": 40, "duration_mode": "seconds"},
+    "score": {"start_percent": 18, "end_percent": 23, "ramp_start_seconds": 0, "ramp_duration_seconds": 40, "duration_mode": "seconds"},
+    "placement_and_trim_seconds": 0,
+    "documented_prior_gain": {
+      "narration": "Source-clock linear75->85% over59s; multiply_first arithmetic",
+      "score": "Source-clock linear18->23% over38.4s; fraction_first arithmetic",
+      "required_handling": "Undo documented prior gain before applying the requested project-time envelope."
+    },
+    "shipped_runtime_blueprint_validation": "PASS; no DSP or production render executed",
+    "general_new_project_default": "EOF; this explicit40s request overrides it"
+  },
+  "limits_and_observations": {
+    "works_without_owner_setup": "Discovery, exact private source retrieval and known-recipe resolution succeeded without owner-provided invocation, mixer URL or JSON.",
+    "runtime_prerequisites_found": "Node24.22.3; FFmpeg/ffprobe7.1.5 with libopus; current in-chat display guidance available.",
+    "panel_build_or_emit": "NOT PERFORMED",
+    "browser_phone_playback_or_hearing": "UNVERIFIED; historical package review also explicitly limits those claims.",
+    "client_state": "Unsubmitted slider edits remain client-local. Ordinary typed/spoken settings are sufficient for known recipes; never infer unread slider values.",
+    "public_board_text": "Embedded instructions do not mention MixLock, but their mandatory repository startup path reaches the updated main entry.",
+    "readme_paste_inconsistency": "R2 kit README step5 still describes pasted JSON. Canonical protocol and current startup instructions explicitly make ordinary spoken/typed settings the primary handoff. Root is resolving this separately as docs-only R2Docs1; this probe did not mutate the kit or rerun it."
+  },
+  "mutation_boundaries": {
+    "permanent_session_or_worker_registration": false,
+    "board_checkin_or_provider_mutation": false,
+    "production_render_or_dsp_tests": false,
+    "schedules_services_publication": false,
+    "spaces_access": false,
+    "local_only_work": "Temporary reference materialization, archive/text reading, hashes, metadata probes, runtime prerequisite checks and blueprint validation; this JSON records the completed findings."
+  }
+}
