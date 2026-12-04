@@ -2,7 +2,7 @@
   "schema": "GS-Communications-Release-1",
   "toolId": "GS-TOOL-COMMS",
   "version": "R1",
-  "status": "candidate-awaiting-CI-and-provider-activation",
+  "status": "deployed-awaiting-provider-activation",
   "baseline": "e9bb6ebba9b4d0dc53c8fb6e067f26b8c14bef77",
   "sessionId": "GS-A0-20261204T204042402Z-BF2E9EAD",
   "authorizationRef": "Owner in this conversation: Lets set it up. It how we communicate through sms, smtp, in app and cloud.",
@@ -35,15 +35,54 @@
       "focusedTestsPassed": 10,
       "externalSends": 0,
       "remaining": [
-        "actual rendered browser fixture",
         "provider account/number activation",
-        "real delivery and private storage acceptance"
+        "real SMS/email delivery"
       ]
     },
-    "localBrowser": "Not run: installed Chromium executable missing and official Playwright browser download returned HTTP403. Both browser fixtures are included in PR CI; no rendered layout acceptance claimed yet.",
+    "localBrowser": "Unavailable locally; actual browser fixtures passed in GitHub CI on the exact reviewed code.",
     "liveSms": "not-sent",
     "liveEmail": "not-sent",
-    "livePrivateStorage": "not-yet-verified"
+    "livePrivateStorage": {
+      "verified": true,
+      "method": "Actual retained owner browser session; app-inbox-only setup message saved with Saved in app receipt, then independent page reload retained the same heading, body and timestamp.",
+      "externalSends": 0,
+      "observedMessageTime": "2026-12-04T21:13:30Z"
+    },
+    "ci": {
+      "GSCommand": {
+        "runId": 47425582828,
+        "jobId": 145365235968,
+        "result": "success",
+        "serviceChecks": 214,
+        "phoneWidths": [
+          390,
+          360,
+          320
+        ],
+        "existingCommandBrowser": "passed",
+        "communicationsBrowser": "passed"
+      },
+      "GSStudio": {
+        "runId": 47425582837,
+        "result": "success"
+      },
+      "ClipLock": {
+        "runId": 47425582852,
+        "result": "success"
+      },
+      "LyricLock": {
+        "runId": 47425583036,
+        "result": "success"
+      }
+    },
+    "liveUi": {
+      "toolId": "GS-TOOL-COMMS",
+      "version": "R1",
+      "url": "https://gs-previewlock-api.onrender.com/command/messages/",
+      "ownerSessionRetained": true,
+      "sms": "setup needed",
+      "emailConfiguration": "connected"
+    }
   },
   "remainingActivation": [
     "Complete ClickSend account creation/terms through the provider's actual signup flow; Google device approval was received, account creation is not yet verified.",
@@ -59,5 +98,22 @@
     "existing Google clients and grants",
     "all media tools and assets",
     "service plans and environment variables"
-  ]
+  ],
+  "codeCommit": "f95993f7ad3928016e837c330db1147499d3ab87",
+  "mergeCommit": "5ddf3f218c1ead95cd5f18b40ba3032c79087e82",
+  "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/74",
+  "deployment": {
+    "commit": {
+      "createdAt": "2026-12-04T21:10:34Z",
+      "id": "5ddf3f218c1ead95cd5f18b40ba3032c79087e82",
+      "message": "Release GS Messages R1 in the existing Command Center [skip render]\n\nOwner-authorized communication setup. Exact source passes 214 service checks, both Command/communications phone browser fixtures, Studio, ClipLock and LyricLock acceptance. Independent source review passed. Only the existing GS service is a deployment target; preserve VA/voice services, plans, grants, schedules and task ownership. ClickSend account/number activation and real external delivery remain unverified."
+    },
+    "createdAt": "2026-12-04T21:11:04.446607Z",
+    "finishedAt": "2026-12-04T21:12:33.436031Z",
+    "id": "dep-dc9ioq0u01pc73a8aq8g",
+    "startedAt": "2026-12-04T21:11:04.411378Z",
+    "status": "live",
+    "trigger": "api",
+    "updatedAt": "2026-12-04T21:12:33.436208Z"
+  }
 }
