@@ -1,0 +1,44 @@
+{
+  "schema": "GS-Communications-Release-1",
+  "toolId": "GS-TOOL-COMMS",
+  "version": "R1.1",
+  "status": "reviewed-candidate-awaiting-CI",
+  "baseline": "f80edac3d8b6bc0615029c99807c091a1f91d665",
+  "previousRelease": "COMMUNICATIONS_R1.json",
+  "sessionId": "GS-A0-20261204T204042402Z-BF2E9EAD",
+  "authorizationRef": "Continue the owner-authorized communication setup and fix the independently reproduced R73 delivery-receipt race before SMS activation.",
+  "defectEvidence": [
+    "gs02-r73-comms-receipt-race-20261204T212820Z-commsowner",
+    "gs02-r73-fixture-20261204T213519Z-owner"
+  ],
+  "change": "Monotonic per-target send receipt merge, preserved conflicting provider-ID observations, returned durable merged state and unresolved-conflict UI recovery.",
+  "validation": {
+    "focusedTestsPassed": 13,
+    "serviceTestsPassed": 217,
+    "syntheticProvidersOnly": true,
+    "independentReview": {
+      "status": "passed-bounded-maintenance",
+      "reviewer": "/root/comms_review",
+      "exactHashesMatched": true,
+      "focusedTestsPassed": 13,
+      "additionalInterleavings": 7,
+      "actualUiScriptConflictChecks": "passed in isolated DOM",
+      "externalCalls": 0
+    },
+    "CI": "pending"
+  },
+  "sourceHashes": {
+    "tools-home/services/previewlock-api/gs-comms.mjs": "5d65ee6d2e08e9ac07d7b856aca1daa798867576ce9882381c98fba7173bf2b4",
+    "tools-home/services/previewlock-api/gs-comms.test.mjs": "72e5901e1798d9ffc279f19a6630d31f2e7aaebee51b3beadbb6703f778f55c2",
+    "tools-home/tools/command-center/communications.html": "053aca4f48e660b30c5d0262f3561dcfc22dc48ee18129794a40398424d18160",
+    "tools-home/tools/command-center/communications.mjs": "d4034288245a5de2fd20960f355ae696047de35a0d04111ca3c983a2c7a7d154"
+  },
+  "providerActivation": "No ClickSend signed-in session verified after expired signup handoff; fresh signup page prepared. No SMS/email test, purchase, subscription or provider account creation has occurred.",
+  "preserved": [
+    "schema1 encrypted journal and all existing message/receipt data",
+    "existing owner authentication and Google grants",
+    "worker identities, task ownership and schedules",
+    "existing services and plans",
+    "all media tools and assets"
+  ]
+}

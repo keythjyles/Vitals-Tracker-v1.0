@@ -49,6 +49,53 @@ test('a failed receipt save leaves a durable reservation that cannot resend', as
  assert.equal(sends, 1); assert.equal(retry.body.message.receipts.find(receipt => receipt.channel === 'sms').status, 'SENDING');
 });
 
+for (const result of ['accepted', 'uncertain']) test('concurrent delivered sync survives a later ' + result + ' send callback', async () => {
+ const store = memoryStore(); let sends = 0, started, finish;
+ const sending = new Promise(resolve => { started = resolve; }), response = new Promise(resolve => { finish = resolve; });
+ const {route} = createCommunications({...options(store), smsProvider: () => ({
+  async send() {
+   sends++; started(); await response;
+   if (result === 'uncertain') throw new SmsError('sms_delivery_unknown', true);
+   return {provider: 'clicksend', id: 'delivered-native-1', status: 'ACCEPTED'};
+  },
+  history: async () => ({messages: [{direction: 'out', from: '+18005551234', to: '+15551234567',
+   message_id: 'delivered-native-1', custom_string: outbound.id, body: outbound.text, status_code: '201'}], hasMore: false})
+ })});
+ const request = invoke(route, '/api/gs-comms/send', outbound); await sending;
+ assert.equal((await store.read()).data.messages[0].receipts.find(receipt => receipt.channel === 'sms').status, 'SENDING');
+ const sync = await invoke(route, '/api/gs-comms/sync', {}); assert.equal(sync.status, 200);
+ const verified = (await store.read()).data.messages[0].receipts.find(receipt => receipt.channel === 'sms');
+ assert.equal(verified.status, 'DELIVERED'); assert.equal(verified.id, 'delivered-native-1'); assert.equal(verified.providerStatusCode, '201');
+ finish(); const completed = await request, saved = (await store.read()).data.messages[0];
+ const receipt = saved.receipts.find(item => item.channel === 'sms');
+ assert.equal(completed.status, 200); assert.deepEqual(receipt, verified); assert.equal(receipt.error, undefined);
+ assert.deepEqual(completed.body.message, saved); assert.equal(saved.receipts.find(item => item.channel === 'inapp').status, 'SAVED');
+ const retry = await invoke(route, '/api/gs-comms/send', outbound);
+ assert.equal(retry.body.idempotent, true); assert.deepEqual(retry.body.message, saved); assert.equal(sends, 1);
+});
+
+test('different callback native IDs remain explicit conflict evidence without replacing verified delivery', async () => {
+ const store = memoryStore(); let sends = 0, started, finish;
+ const sending = new Promise(resolve => { started = resolve; }), response = new Promise(resolve => { finish = resolve; });
+ const {route} = createCommunications({...options(store), smsProvider: () => ({
+  async send() { sends++; started(); await response; return {provider: 'clicksend', id: 'different-native-2', status: 'ACCEPTED'}; },
+  history: async () => ({messages: [{direction: 'out', from: '+18005551234', to: '+15551234567',
+   message_id: 'verified-native-1', custom_string: outbound.id, body: outbound.text, status_code: '201'}], hasMore: false})
+ })});
+ const request = invoke(route, '/api/gs-comms/send', outbound); await sending;
+ await invoke(route, '/api/gs-comms/sync', {});
+ const verified = (await store.read()).data.messages[0].receipts.find(receipt => receipt.channel === 'sms');
+ finish(); const completed = await request, saved = (await store.read()).data.messages[0];
+ const receipt = saved.receipts.find(item => item.channel === 'sms');
+ assert.equal(receipt.id, verified.id); assert.equal(receipt.status, 'DELIVERED');
+ assert.equal(receipt.verifiedAt, verified.verifiedAt); assert.equal(receipt.providerStatusCode, '201');
+ assert.equal(receipt.error, 'provider_receipt_id_conflict'); assert.equal(receipt.receiptConflict.kind, 'provider_receipt_id_mismatch');
+ assert.deepEqual(receipt.receiptConflict.observations.map(item => [item.id, item.status]),
+  [['verified-native-1', 'DELIVERED'], ['different-native-2', 'ACCEPTED']]);
+ assert.deepEqual(completed.body.message, saved);
+ await invoke(route, '/api/gs-comms/send', outbound); assert.equal(sends, 1);
+});
+
 test('workers and unauthenticated callers cannot read contacts or send, and cloud events cannot invoke providers', async () => {
  const store = memoryStore(); let sends = 0;
  const {route} = createCommunications({...options(store), smsProvider: () => ({async send() { sends++; }})});
