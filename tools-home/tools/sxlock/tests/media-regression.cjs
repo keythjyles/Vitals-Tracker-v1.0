@@ -246,12 +246,22 @@ async function main(){
    await control(id).press('Tab');
   }
   await control('applyEffect').click();
+  // R51 master levels scale every cue. An explicit frame-zero cue keeps this
+  // existing interrupted-ramp fixture's original envelope (0 -> 100 -> 25).
+  await control('mixerSection').evaluate(section=>section.open=true);
+  await control('bed').evaluate(el=>{el.value=100;el.dispatchEvent(new Event('input',{bubbles:true}));});
+  await control('mixCuesSection').evaluate(section=>section.open=true);
+  await control('addMixCue').click();
+  await control('mixCuePosition').fill('0');
+  await control('mixCueTransition').fill('0');
+  await control('mixCueBed').fill('0');
+  await soundPage.getByRole('button',{name:'Save cue',exact:true}).click();
   const go=soundPage.getByRole('spinbutton',{name:'Go to seconds'});
   await go.fill('1');
   await soundPage.getByRole('button',{name:'Go to time'}).click();
   await soundPage.waitForFunction(()=>document.getElementById('clock').textContent.endsWith('F25'));
   await control('mixerSection').evaluate(section=>section.open=true);
-  await control('mixCuesSection').locator('summary').click();
+  await control('mixCuesSection').evaluate(section=>section.open=true);
   await control('addMixCue').click();
   assert.equal(await control('mixCuePosition').inputValue(),'25');
   await control('mixCueTransition').fill('50');
@@ -266,8 +276,8 @@ async function main(){
   await saveCue.click();
   await soundPage.getByRole('button',{name:'Go to cue at F50',exact:true}).click();
   await soundPage.waitForFunction(()=>document.getElementById('clock').textContent.endsWith('F50'));
-  assert.equal(await control('bedTimelineLevel').textContent(),'At playhead · 50%');
-  assert.equal(await control('effectsTimelineLevel').textContent(),'At playhead · 100%');
+  assert.equal(await control('bedTimelineLevel').textContent(),'Now · 50%');
+  assert.equal(await control('effectsTimelineLevel').textContent(),'Now · 100%');
   await save('exportWav','cue-mix.wav');
   await save('exportFx','cue-effects.wav');
   await save('exportVideo','cue-mix.mp4');
@@ -312,8 +322,8 @@ async function main(){
   await soundPage.waitForFunction(()=>window.SxLock);
   await soundPage.evaluate(()=>SxLock.ready);
   const restored=await soundPage.evaluate(()=>SxLock.snapshot());
-  assert.equal(restored.mixCues.length,2);
-  assert.deepEqual(restored.mixCues.map(({start,transition,bed,effects})=>[start,transition,bed,effects]),[[1,2,100,undefined],[2,1,25,50]]);
+  assert.equal(restored.mixCues.length,3);
+  assert.deepEqual(restored.mixCues.map(({start,transition,bed,effects})=>[start,transition,bed,effects]),[[0,0,0,undefined],[1,2,100,undefined],[2,1,25,50]]);
   assert.equal(restored.clips.find(clip=>clip.soundId==='cue-fixture').fadeIn,1);
   assert.equal(restored.clips.find(clip=>clip.soundId==='cue-fixture').fadeOut,1);
   await soundPage.close();
