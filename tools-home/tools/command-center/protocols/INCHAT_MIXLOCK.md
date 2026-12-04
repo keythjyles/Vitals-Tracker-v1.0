@@ -81,11 +81,13 @@ Record protocol location, kit identity/hash, exact panel hash, source identities
 
 For Five Lessons, retain the production order: approve B-roll and subtle per-scene KB first, then graphics, then score. Do not use this audio-panel task to change the picture, replace sources, generate music or run a new vidIQ report. No new vidIQ report until Keyth orders it.
 
-## Verified R2 package record
+## Verified R2 package · documentation revision1
 
-- Portable source package: `InChat_MixLock_R2_Source_Kit.zip`, 29,828 bytes, 12 media-free source/test files.
-- Package SHA256: `ad383ac658e65d07d308a527dfa09819cbc8f0b930844ad0e99c95f1c1ca31c4`.
-- Private package: [InChat_MixLock_R2_Source_Kit.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-03e7f0a616948191952c7d9c8479a598_9675f61bc11081918e656e6e56c81630&account_id=personal). Native ID: `libfile_fde3_f-03e7f0a616948191952c7d9c8479a598_9675f61bc11081918e656e6e56c81630`.
+The source package's README handoff was corrected without changing runtime R2. All11 other package files, the displayed panel and audio remain unchanged. [Docs1 independent review](INCHAT_MIXLOCK_R2_DOCS1_QA.json) and [exact package manifest](INCHAT_MIXLOCK_R2_DOCS1_MANIFEST.json) verify the documentation-only difference. The original R2 archive remains preserved at native file ID `libfile_fde3_f-03e7f0a616948191952c7d9c8479a598_9675f61bc11081918e656e6e56c81630`, SHA256 `ad383ac658e65d07d308a527dfa09819cbc8f0b930844ad0e99c95f1c1ca31c4`; the prior R2 code/renderer QA remains applicable.
+
+- Portable source package: `InChat_MixLock_R2_Docs1_Source_Kit.zip`, 29,959 bytes, 12 media-free source/test files.
+- Package SHA256: `b9e7340ad460c45754c64b145453f0789527fa2611849550a92692ee68e2e107`.
+- Private package: [InChat_MixLock_R2_Docs1_Source_Kit.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-0a03895621e08191bfcddf2de19d6e0a_9675f61bc11081918e656e6e56c81630&account_id=personal). Native ID: `libfile_fde3_f-0a03895621e08191bfcddf2de19d6e0a_9675f61bc11081918e656e6e56c81630`.
 - Exact displayed R2 panel: 792,773 bytes; SHA256 `772fd39b51e477a343ea89a85b1587a942456f1f49ad9a7b6cb9436f5754f336`.
 - Shared envelope/EOF helper SHA256: `d2767c263bc2da740ad327697c53ad90ba184b898e5507cd6566b7bddb0e2acb`.
 - Initial Five Lessons explicit40s blueprint: [InChat_MixLock_R2_FiveLessons_Reference.json](https://chatgpt.com/library?file_id=libfile_fde3_f-b5a9b92e31148191beaeb4b79e7398d8_9675f61bc11081918e656e6e56c81630&account_id=personal), SHA256 `cd41f54790a15fcb65721be751268adea161fdc0963857f8a01a605822455134`.
