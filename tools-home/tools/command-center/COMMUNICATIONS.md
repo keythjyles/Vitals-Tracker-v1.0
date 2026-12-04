@@ -1,5 +1,17 @@
 # GS Messages · GS-TOOL-COMMS · R1.1
 
+## Personal SMS setup checkpoint — December 4, 2026
+
+The owner clarified that this is personal messaging and that any working SMS method is acceptable. ClickSend's [account policy](https://help.clicksend.com/en/articles/42262-managing-your-account) excludes personal/non-business messaging, and its [self-service 10DLC path](https://help.clicksend.com/en/articles/86652-10dlc-self-service) requires a registered business and EIN. An SSN is not an EIN. Do not continue this path with invented business details or substitute an SSN in the EIN field. The earlier ClickSend API-access prompt is superseded by this eligibility finding, not an approval or refusal.
+
+The owner withdrew the proposed Vitals Tracker support contact change because it would not solve SMS access. PR76 was closed without merging; index.html was restored exactly to blob927d40cb6d0ea46e303e916bde5495465d74c801. A fresh live read confirmed the unchanged 12,432-byte Home with no added phone. Do not resume that contact publication.
+
+Textbelt's [direct SMS API](https://docs.textbelt.com/) offers the public key textbelt for one free SMS per day, without a new signup; free-key replies are unavailable. Its [compliance guidance](https://docs.textbelt.com/compliance) explicitly permits identifying a person as sender. This is the current bounded delivery-check candidate, not an established GS provider connection. Automatic approval review blocked the initial API validation request, classifying it as a live SMS without exact provider/message/send authorization; the command did not execute. One exact Textbelt SMS approval question is pending in the owner conversation under GS-COMMS-ACTIVATE-R1. Only the actual response to that question may authorize its send. Do not bypass the rejection or infer delivery.
+
+Twilio's [individual/hobbyist registration](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/quickstart) is another verified no-EIN route, but no account, number, carrier registration or charges have been created. It is not a selected or connected provider.
+
+The existing app inbox, GS email configuration and encrypted cloud journal remain. SMS/email-to-SMS and external cloud-to-SMS producers are not yet active. No SMS, provider purchase or recurring charge has occurred. Preserve message receipts and consent; add a real reviewed adapter before describing an alternative provider as integrated.
+
 ## R1.1 — preserve delivery evidence during an in-flight send
 
 GS002's independent deterministic review reproduced a concurrency defect in R1: a provider-history refresh could verify DELIVERED/native ID while a send callback was still pending; finalizing that callback then replaced the stronger saved receipt with older ACCEPTED or UNKNOWN data. R1.1 merges per recipient/channel/destination, retains stronger evidence and native IDs, records mismatching native IDs as an explicit conflict, and returns the durable merged result. Conflicting receipts retain the compose operation ID and a readable warning. The existing storage schema, contacts, connections and send authorization remain unchanged. Three deferred-provider regressions cover accepted, uncertain and conflicting-ID callbacks, each with exactly one send.
