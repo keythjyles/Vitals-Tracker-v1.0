@@ -1,0 +1,479 @@
+{
+  "schema": "GS-Independent-Review-1",
+  "tool": "SxLock R51 / Audio Mixer v2.8",
+  "status": "PASS_SOURCE_AND_RUNTIME",
+  "reviewer": "/root/independent_mixer_review (independent of application creator)",
+  "reviewedAt": "2026-12-04T02:30:36.344215+00:00",
+  "localCandidateCommit": "8c7ac8f876763164daa6d0e8f8ea271f9022d0bc",
+  "changedFileSha256": {
+    ".github/workflows/sxlock-media-regression.yml": "8096cbca2de90157008b2c3065f45e9a76aadf7fdd6713efbe153016ad203eb4",
+    "tools-home/GS_VIDEO_TOOLS_MASTER_PLAN.md": "fedbe95605695039f9d6b99eb113c455c2425249ae80939d7f23893ffad4f168",
+    "tools-home/TOOL_REGISTRY.md": "5402db597920e47d457bb1ef4bda441cf23a3bdca8f8386c248c5a043ecd8027",
+    "tools-home/shared/clip-audio.mjs": "32304aaea7410deb679eb33c0ce50819eb7609b2e9114129654d34f3115f20e1",
+    "tools-home/tools-manifest.json": "2cab86e1beb3b323f465e84154f7671859fc8d9263ce48d66bcf2218a35a08a0",
+    "tools-home/tools/GS_TOOL_REFINEMENT_INDEX.md": "4c127d53930af82ea0e3ca4844212ec8957556b6794cad6c5ad105ab90a16c11",
+    "tools-home/tools/mixer/index.html": "7b53fe25c3c385b4f34da85db19e23b01766600cef5355e034080f35e8922fa4",
+    "tools-home/tools/sxlock/AGENTS.md": "44fa30184cb211d8e816e49f180e78715b6f7e889c98a760418bb45578dde06f",
+    "tools-home/tools/sxlock/index.html": "11ff8aa8053f0858ddb286ba6d5a592b01c21ec2f3f33232b476272f26eaaa62",
+    "tools-home/tools/sxlock/insertion-editor.css": "38a5507854c32fd7ad583bd1296d6c5b7c63611419b2502317b7253e56092b55",
+    "tools-home/tools/sxlock/mix-cues.mjs": "cc8dccf9e911ace1006d18c84530b5026370d8c975ec78269c4f76029c652966",
+    "tools-home/tools/sxlock/mix-cues.test.mjs": "7dc78c28915ce5eac0fda8650bfeaf131cfc52284fd2c7c9adf7fca766aae5d4",
+    "tools-home/tools/sxlock/sxlock.js": "f26054d409438c4d48e2a033848fdd2e676252e63f124359ee11de2214050626",
+    "tools-home/tools/sxlock/tests/README.md": "9feaf3be5c50466a2374dd407f053b74528f16709fceb0c362f8dad1cc1b43a6",
+    "tools-home/tools/sxlock/tests/media-regression.cjs": "31d34ff1a40f3fe9a30e8dfd3848358baac28bdcf923184ad0ce57e649cd095b",
+    "tools-home/tools/sxlock/tests/mixer-controls-regression.cjs": "23f82d370f1c3e6fc577e3e2cdfe10069cc2d497789dfe6ca45ca2fecffb97c0",
+    "tools-home/tools/sxlock/visual-placement.mjs": "886b3e943fd53352c12280a8fc7b8033479994d527c08b7bb0c030a4e957a794",
+    "tools-home/tools/sxlock/tests/library-playhead.cjs": "b6a80ecd05a47c48cb76c27e4e24a160b70a66dbedf94e19f4412d4e65199220"
+  },
+  "sourceReadiness": {
+    "result": "PASS",
+    "openApplicationBlockingFindings": [],
+    "runtimeReadiness": "PASS for actual matching Chromium CI, generated fixtures and phone viewports."
+  },
+  "observedDefectsAndCorrections": [
+    {
+      "defect": "Absolute saved mix cues overrode the channel slider after the cue, even when slider=0.",
+      "baselineEvidence": "Shipped mixCurve with bed100 cue at1s produced level1 at2s for slider100,50,0; before cue it produced1,.5,0.",
+      "correction": "channelMixCurve scales every cue segment and initial baseline by the master; cueBase migration retains previous pre-cue values."
+    },
+    {
+      "defect": "Enabled insertion-video sound bypassed the Effects bus.",
+      "correction": "New projects route insertion video through Added master and cues. Legacy projects retain their old visual cue behavior in a separate internal visual route, while the new Added master scales every added source."
+    },
+    {
+      "defect": "Insertion timing required knowing an unseen video length and local audition was separated from volume.",
+      "correction": "Exact video/source/end seconds and same-speed video-end trim are explicit; native selection Play is beside insertion volume; Mixer has its own native Play control."
+    }
+  ],
+  "sourceReviewCoverage": [
+    "Master/cue curves, interrupted ramps, frame-zero cues, scheduler cancellation and mute.",
+    "Legacy zero/nonzero cue bases, no-cue projects, saved visual mode, initial normalizing masters and one-time migration.",
+    "Snapshot, portable/local recovery fields and new-project reset boundaries.",
+    "Native bed, imported sound, live-recording and enabled-video audio routes plus WAV/MP4 offline placement.",
+    "Exact source/bed end distinctions, independent trim, source selection and current playback rate.",
+    "Visible tool/release IDs, module cache versions, plain channel labels and existing protected numeric volume wrappers.",
+    "Shared clip-audio optional destination retains default consumer behavior; no shared player/recording/Scribe/vendor engine rewrite.",
+    "Separate Mixer native volume assignment, duration reporting, source-bound trim, local playback and recipe-only save."
+  ],
+  "independentLocalVerification": [
+    {
+      "result": "PASS",
+      "check": "14139 dense sampled algebra/scheduler comparisons",
+      "scope": "Both channels; legacy baselines0/.3/1; masters0/.2/.5/1; frame-zero, interrupted and instant cues. master1 matches legacy; master0 silent through every segment."
+    },
+    {
+      "result": "PASS",
+      "check": "7 existing/current Node cue and insertion tests",
+      "command": "node --test tools-home/tools/sxlock/mix-cues.test.mjs tools-home/tools/sxlock/tests/audio-insertion.test.mjs"
+    },
+    {
+      "result": "PASS",
+      "check": "Native regression and changed JS syntax; git diff --check"
+    },
+    {
+      "result": "NOT RUN",
+      "check": "Local native Chromium playback/export",
+      "reason": "/usr/bin/chromium wrapper targets absent /opt/codex/browsers/chromium binary; no browser installation or alternate browser access attempted."
+    }
+  ],
+  "nativeRegression": {
+    "path": "tools-home/tools/sxlock/tests/mixer-controls-regression.cjs",
+    "result": "PASS_ACTUAL_NATIVE_CI",
+    "coverage": [
+      "Actual AudioNode/Analyser PCM before/after a legacy cue, and moving masters100/50/0 during native playback.",
+      "6.080s video,10.000s source, exact5.080s trim from video start1s at unchanged1x.",
+      "320/390/430px protected-volume wrappers and actual reachable selection/mix buttons.",
+      "Imported audio and enabled-video master attenuation across a cue.",
+      "Native downloaded WAV100/50/0 and half-level MP4 independently decoded with FFmpeg.",
+      "Legacy visual480Hz remains unchanged across old effects cues, while imported733Hz follows its20-to50% old curve; new master mute controls both.",
+      "Portable/local reopen; full152-frame video; separate Mixer durations, same-speed trim and actual video.volume."
+    ],
+    "checksPassed": 8,
+    "report": {
+      "status": "PASS",
+      "hashes": {
+        "tools-home/tools/sxlock/index.html": "11ff8aa8053f0858ddb286ba6d5a592b01c21ec2f3f33232b476272f26eaaa62",
+        "tools-home/tools/sxlock/sxlock.js": "f26054d409438c4d48e2a033848fdd2e676252e63f124359ee11de2214050626",
+        "tools-home/tools/sxlock/mix-cues.mjs": "cc8dccf9e911ace1006d18c84530b5026370d8c975ec78269c4f76029c652966",
+        "tools-home/tools/sxlock/visual-placement.mjs": "886b3e943fd53352c12280a8fc7b8033479994d527c08b7bb0c030a4e957a794",
+        "tools-home/tools/sxlock/insertion-editor.css": "38a5507854c32fd7ad583bd1296d6c5b7c63611419b2502317b7253e56092b55",
+        "tools-home/shared/clip-audio.mjs": "32304aaea7410deb679eb33c0ce50819eb7609b2e9114129654d34f3115f20e1",
+        "tools-home/tools/mixer/index.html": "7b53fe25c3c385b4f34da85db19e23b01766600cef5355e034080f35e8922fa4"
+      },
+      "checks": [
+        {
+          "name": "Legacy portable project migrates once and preserves actual pre/post-cue bed PCM",
+          "legacyLevels": [
+            {
+              "time": 1.637672,
+              "raw": 0.04994594307930094,
+              "mixed": 0.00998918876776936,
+              "ratio": 0.2000000030414717
+            },
+            {
+              "time": 3.637665,
+              "raw": 0.05054838150506886,
+              "mixed": 0.040438705892431266,
+              "ratio": 0.8000000136181646
+            }
+          ]
+        },
+        {
+          "name": "Real master slider attenuates existing cue while playback continues, including mute",
+          "masterLevels": [
+            {
+              "slider": 100,
+              "time": 3.241333,
+              "raw": 0.051282952770158256,
+              "mixed": 0.041026362949194685,
+              "ratio": 0.8000000142945762
+            },
+            {
+              "slider": 50,
+              "time": 3.38,
+              "raw": 0.05075927551363196,
+              "mixed": 0.020303710532426012,
+              "ratio": 0.40000000644164485
+            },
+            {
+              "slider": 0,
+              "time": 3.531444,
+              "raw": 0.050593780853626175,
+              "mixed": 0,
+              "ratio": 0
+            }
+          ]
+        },
+        {
+          "name": "Known video/source/end seconds, exact same-speed trim and nearby selection playback on phone widths",
+          "layout": [
+            {
+              "width": 320,
+              "overflow": 0,
+              "rects": [
+                {
+                  "id": "effectVolume",
+                  "x": 17,
+                  "y": 470.6875,
+                  "width": 286,
+                  "height": 40
+                },
+                {
+                  "id": "effectVolumePlay",
+                  "x": 17,
+                  "y": 528.6875,
+                  "width": 127.796875,
+                  "height": 36
+                }
+              ]
+            },
+            {
+              "width": 390,
+              "overflow": 0,
+              "rects": [
+                {
+                  "id": "effectVolume",
+                  "x": 17,
+                  "y": 381.890625,
+                  "width": 220.203125,
+                  "height": 40
+                },
+                {
+                  "id": "effectVolumePlay",
+                  "x": 245.203125,
+                  "y": 375.484375,
+                  "width": 127.796875,
+                  "height": 36
+                }
+              ]
+            },
+            {
+              "width": 430,
+              "overflow": 0,
+              "rects": [
+                {
+                  "id": "effectVolume",
+                  "x": 17,
+                  "y": 398.890625,
+                  "width": 260.203125,
+                  "height": 40
+                },
+                {
+                  "id": "effectVolumePlay",
+                  "x": 285.203125,
+                  "y": 392.484375,
+                  "width": 127.796875,
+                  "height": 36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inserted-video sound and imported music share actual Added master across a cue",
+          "addedLevels": [
+            {
+              "slider": 100,
+              "time": 3.370667,
+              "raw": 0.05065528731577912,
+              "mixed": 0.06146998825148821,
+              "ratio": 1.2134959943725423
+            },
+            {
+              "slider": 50,
+              "time": 3.512,
+              "raw": 0.05077995346198126,
+              "mixed": 0.030479747070525295,
+              "ratio": 0.6002318827122469
+            },
+            {
+              "slider": 0,
+              "time": 3.659419,
+              "raw": 0.05052461071414737,
+              "mixed": 0,
+              "ratio": 0
+            }
+          ]
+        },
+        {
+          "name": "Mixer playback is visible and clickable while adjusting levels on320/390/430px",
+          "mixerLayout": [
+            {
+              "width": 320,
+              "box": {
+                "x": 102.109375,
+                "y": 86,
+                "width": 100.015625,
+                "height": 36
+              }
+            },
+            {
+              "width": 390,
+              "box": {
+                "x": 172.109375,
+                "y": 507,
+                "width": 100.015625,
+                "height": 36
+              }
+            },
+            {
+              "width": 430,
+              "box": {
+                "x": 212.109375,
+                "y": 527,
+                "width": 100.015625,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "name": "Legacy enabled-video audio keeps its old mix while the new master can mute every added source",
+          "legacyVisualLevels": [
+            {
+              "at": 1.3,
+              "overlay": 0.12494038114368476,
+              "music": 0.02414333875391097
+            },
+            {
+              "at": 3.3,
+              "overlay": 0.12490032636535406,
+              "music": 0.060145577931898654
+            }
+          ],
+          "legacyMute": {
+            "time": 3.241299,
+            "raw": 0.051282952770158256,
+            "mixed": 0,
+            "ratio": 0
+          }
+        },
+        {
+          "name": "Native WAV/MP4 use master levels before/after cues; portable and local reopen preserve levels",
+          "measurements": [
+            {
+              "from": 1.3,
+              "to": 1.8,
+              "full": 0.12256700824763524,
+              "half": 0.06127732578592926,
+              "silent": 0,
+              "video": 0.0612548916816528
+            },
+            {
+              "from": 3.3,
+              "to": 3.8,
+              "full": 0.06125170729182768,
+              "half": 0.030619659105982626,
+              "silent": 0,
+              "video": 0.030614647027015465
+            },
+            {
+              "from": 5.3,
+              "to": 5.8,
+              "full": 0.042413872702393725,
+              "half": 0.021199658702595194,
+              "silent": 0,
+              "video": 0.02118549699087501
+            }
+          ]
+        },
+        {
+          "name": "Separate Mixer exposes exact lengths, same-speed end trim, nearby playback and real video.volume"
+        }
+      ],
+      "errors": [],
+      "limits": [
+        "Synthetic public media and Chromium phone viewports only; no physical-phone or subjective listening claim.",
+        "No owner source, saved browser project, account or provider media is read or changed.",
+        "Unrelated online library discovery is stubbed empty.",
+        "Older R50 clients ignore R51 mixer cueBase/visualCues metadata. Reopening an R51-saved project in R50 can alter its sound; retain the pre-upgrade project for rollback."
+      ]
+    }
+  },
+  "requiredBeforeRuntimePass": "Satisfied: exact completed job logs and both JSON native reports independently inspected; all matching application hashes verified. Root retains deployment/live verification responsibility.",
+  "limits": [
+    "No physical Android device, microphone or subjective listening approval is claimed.",
+    "No owner media/project/cloud data was used for independent tests; fixtures are synthetic public media.",
+    "Older R50 clients ignore R51 mixer cueBase/visualCues metadata. Reopening a new R51-saved project in R50 may change its sound. Preserve the pre-upgrade project for rollback.",
+    "Creator CUA observations are separate; this independent runtime review relies on the exact completed native CI and measured audio/export data."
+  ],
+  "reviewedRemoteCandidate": "2f0b33fe1115a9bf24966b99d760c44de82af7fa",
+  "songTrimRegression": {
+    "result": "PASS_ACTUAL_NATIVE_CI",
+    "checksPassed": 15,
+    "report": {
+      "status": "PASS",
+      "hashes": {
+        "index.html": "11ff8aa8053f0858ddb286ba6d5a592b01c21ec2f3f33232b476272f26eaaa62",
+        "sxlock.js": "f26054d409438c4d48e2a033848fdd2e676252e63f124359ee11de2214050626",
+        "insertion-editor.css": "38a5507854c32fd7ad583bd1296d6c5b7c63611419b2502317b7253e56092b55"
+      },
+      "checks": [
+        {
+          "name": "New source defaults to natural EOF and unchanged 1x; trims visible"
+        },
+        {
+          "name": "Real source scrubber is visible and accepts pointer drag and keyboard seeking"
+        },
+        {
+          "name": "Immediate close/reopen preserves new draft and cancellation leaves timeline unchanged"
+        },
+        {
+          "name": "Selection audition uses trimmed source at 1x; pause/resume retains cursor",
+          "cursor": 4.272
+        },
+        {
+          "name": "Full-source seek previews final 0.05s/EOF and works with invalid draft trim without editing timeline"
+        },
+        {
+          "name": "Source mark controls, +/-0.1s, natural end and trim to original video end keep speed"
+        },
+        {
+          "name": "Loop audition remains inside selected source range"
+        },
+        {
+          "name": "Loop pause after a full source cycle resumes to original selection EOF",
+          "remaining": 0.3506666666666667
+        },
+        {
+          "name": "Selection fades follow actual audio time and resume at current position; switching mode keeps one live source",
+          "firstFade": {
+            "gain": 0.025986485183238983,
+            "elapsed": 0.040000000000000036,
+            "freshElapsed": 0.040000000000000036,
+            "level": 0.65
+          },
+          "laterFade": {
+            "gain": 0.1369197517633438,
+            "elapsed": 0.21066666666666656,
+            "freshElapsed": 0.21066666666666656,
+            "level": 0.65
+          },
+          "resumedFade": {
+            "gain": 0.18198642134666443,
+            "elapsed": 0.28000000000000025,
+            "freshElapsed": 0.040000000000000036,
+            "level": 0.65
+          }
+        },
+        {
+          "name": "Actual source settings fit 320/390/430px screens"
+        },
+        {
+          "name": "Same song inserts twice with independent source ranges, position and levels"
+        },
+        {
+          "name": "Portable project preserves natural EOF, independent trims and legacy selected span"
+        },
+        {
+          "name": "Native mixed WAV and MP4 handlers produced real downloadable outputs"
+        },
+        {
+          "name": "FFmpeg proves chosen song sections, 1x speed, 50/100% levels, silent boundaries and complete152-frame video",
+          "measurements": [
+            {
+              "file": "song-section-mixed.wav",
+              "samples": 291840,
+              "hz": [
+                660,
+                880,
+                330
+              ],
+              "halfLevel": 0.04241372713635167,
+              "fullLevel": 0.08484204561468238
+            },
+            {
+              "file": "song-section-mixed.mp4",
+              "samples": 291840,
+              "hz": [
+                658,
+                880,
+                328
+              ],
+              "halfLevel": 0.042389054874077146,
+              "fullLevel": 0.08484021399570005
+            }
+          ]
+        },
+        {
+          "name": "Local reload restores source binaries and natural settings; closing stops preview"
+        }
+      ],
+      "errors": [],
+      "limits": [
+        "Headless Chromium simulated phone viewports; no physical device or subjective listening approval",
+        "Synthetic public fixtures only; no owner media or cloud persistence modified",
+        "Unrelated GitHub directory discovery is stubbed empty in this focused acceptance"
+      ]
+    }
+  },
+  "runtimeVerification": {
+    "result": "PASS",
+    "repository": "keythjyles/Vitals-Tracker-v1.0",
+    "workflow": "SxLock media regression",
+    "trigger": "pull_request",
+    "runId": 47251485101,
+    "jobId": 144768044198,
+    "url": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/47251485101",
+    "observedConclusion": "success",
+    "jobLogIndependentlyRead": true,
+    "exactApplicationHashMatch": "All7 application hashes emitted by the actual native mixer report match the exact remote candidate bytes and independently reviewed local bytes.",
+    "existingRegressionMarkers": [
+      "214 Node tests passed; zero failed.",
+      "Engine matrix, cancellation, frame placement and UI export/download passed.",
+      "Visual insertion audio in preview, mixed WAV and finished video passed.",
+      "Cue seek, interrupted ramp, insertion fades, project recovery and decoded exports passed.",
+      "Player/layout/docking/pan/resize, phone module order/Scribe/reload, EOF/restart, Toolbox/voice recovery, visual append and camera capture passed.",
+      "Library recovery/import/project switch/delete/first-play seek passed.",
+      "Mixed WAV audio timestamp alignment passed with onset delta0 samples.",
+      "Mixed media Insert/timeline/native settings and all15 song-section checks passed.",
+      "Independent final exact-picture/audio-window/44.1kHz/offset/repeat/CFR measurement passed."
+    ],
+    "priorFailure": {
+      "runId": 47251061757,
+      "jobId": 144766592220,
+      "cause": "Stale test expected visible R50 while candidate correctly displayed R51. Corrected release expectation and inserted-video readiness wait only; application hashes unchanged."
+    }
+  },
+  "releaseReadiness": "READY_FOR_AUTHORIZED_STATIC_RELEASE; no redundant owner approval required. Successful source/runtime review is separate from actual live deployment."
+}
