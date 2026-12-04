@@ -1,0 +1,13 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A0-20261204T175555934Z-428A7E24",
+  "event": {
+    "id": "gs00-portrait-print16x20-native-limit-20261204-r1",
+    "type": "checkin",
+    "status": "PAUSED",
+    "text": "16x20 print-readiness check: current v4 is1122x1402 (~70ppi); built-in requested high-resolution attempt v5 also returned1122x1402, so resolution goal FAILED. No 300ppi master or print-ready guarantee claimed; goal4800x6000 actualpixels. Independent source-framing review underway. Dedicated precision enlargement discovered on connected free-plan image service, with most faithful mode identified; NO import, upscale, paidjob, email or print order submitted. Owner asked specific method-switch question, because built-in image editor guidance requires explicit request before alternative image editing.",
+    "nextAction": "On owner method selection, preserve exact source version/review hash and run a single dedicated enlargement at sufficient supported scale, then verify real dimensions, face fidelity and frame/mat crop safety; retain original/preview. If switching not authorized, do not print or mislabel preview as master.",
+    "blockers": "Print master: explicit alternate-upscaler method selection pending; built-in output insufficient. Email: prior exact recipient selection still pending."
+  }
+}
