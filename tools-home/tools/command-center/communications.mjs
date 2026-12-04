@@ -39,7 +39,8 @@ function renderMessages() {
    const line = document.createElement('p'); line.className = 'receipt';
    const status = {SAVED: 'Saved in app', SENDING: 'Unconfirmed — check before resending', ACCEPTED: 'Accepted by provider',
     DELIVERED: 'Delivered to handset', FAILED: 'Not delivered', UNKNOWN: 'Delivery unconfirmed — check before resending', REJECTED: 'Rejected by provider'}[receipt.status] || receipt.status;
-   line.textContent = [receipt.recipient, receipt.channel === 'smtp' ? 'email to text' : receipt.channel, status, receipt.error?.replaceAll('_', ' ')].filter(Boolean).join(' · '); card.append(line);
+   const detail = receipt.receiptConflict ? 'Delivery receipts disagree; check before resending' : receipt.error?.replaceAll('_', ' ');
+   line.textContent = [receipt.recipient, receipt.channel === 'smtp' ? 'email to text' : receipt.channel, status, detail].filter(Boolean).join(' · '); card.append(line);
   }
   root.append(card);
  }
@@ -70,7 +71,7 @@ async function run(action) {
   await load();
   if (pending) {
    const saved = state.messages.find(message => message.id === pending.id);
-   if (saved && !saved.receipts.some(receipt => ['UNKNOWN', 'SENDING'].includes(receipt.status))) {
+   if (saved && !saved.receipts.some(receipt => receipt.receiptConflict || ['UNKNOWN', 'SENDING'].includes(receipt.status))) {
     pending = null; $('#compose').elements.text.value = ''; targets();
    }
   }
@@ -115,7 +116,7 @@ $('#compose').addEventListener('submit', event => { event.preventDefault(); run(
   }
   throw error;
  }
- const uncertain = result.message.receipts.some(receipt => ['UNKNOWN', 'SENDING'].includes(receipt.status));
+ const uncertain = result.message.receipts.some(receipt => receipt.receiptConflict || ['UNKNOWN', 'SENDING'].includes(receipt.status));
  const rejected = result.message.receipts.some(receipt => receipt.status === 'REJECTED');
  if (!uncertain) { pending = null; fields.text.value = ''; }
  await load({settings: false});

@@ -1,8 +1,14 @@
-# GS Messages · GS-TOOL-COMMS · R1
+# GS Messages · GS-TOOL-COMMS · R1.1
+
+## R1.1 — preserve delivery evidence during an in-flight send
+
+GS002's independent deterministic review reproduced a concurrency defect in R1: a provider-history refresh could verify DELIVERED/native ID while a send callback was still pending; finalizing that callback then replaced the stronger saved receipt with older ACCEPTED or UNKNOWN data. R1.1 merges per recipient/channel/destination, retains stronger evidence and native IDs, records mismatching native IDs as an explicit conflict, and returns the durable merged result. Conflicting receipts retain the compose operation ID and a readable warning. The existing storage schema, contacts, connections and send authorization remain unchanged. Three deferred-provider regressions cover accepted, uncertain and conflicting-ID callbacks, each with exactly one send.
+
+R1.1 baseline: `f80edac3d8b6bc0615029c99807c091a1f91d665`. Preserve the encrypted communications file and all receipt/conflict evidence on rollback; R1 does not contain this correction, so do not resume live SMS on that baseline. Exact correction validation/deployment belongs in `COMMUNICATIONS_R1_1.json`; `COMMUNICATIONS_R1.json` retains the first release's history. Provider signup and number activation remain separate and unverified.
 
 Owner direction, December 4, 2026: set up communication through SMS, SMTP/email, in-app messages and cloud. This module extends the existing GS service and Command Center. It does not replace the board or change numbered owners, schedules, media tools, Google clients, grants or service plans.
 
-Source baseline and rollback: `e9bb6ebba9b4d0dc53c8fb6e067f26b8c14bef77`. Preserve the private communications file and original provider receipts during rollback. This release adds the GS Messages page and a navigation link; Command Center visible navigation revision is R8.2.
+Initial R1 source baseline: `e9bb6ebba9b4d0dc53c8fb6e067f26b8c14bef77`. Preserve the private communications file and original provider receipts during rollback. This release adds the GS Messages page and a navigation link; Command Center visible navigation revision is R8.2.
 
 ## Entry and channels
 

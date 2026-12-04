@@ -17,6 +17,43 @@ const safeView = (data, before = data.messages.length) => ({schema: data.schema,
   credentialsSaved: Boolean(data.sms.apiKey), verifiedAt: data.sms.verifiedAt || null},
  messages: data.messages.slice(Math.max(0, before - 100), before).reverse(), nextBefore: before > 100 ? before - 100 : null});
 
+const receiptTarget = receipt => stable([receipt.recipient, receipt.channel, receipt.destination]);
+const receiptStrength = {SENDING: 0, UNKNOWN: 1, REJECTED: 2, ACCEPTED: 3, FAILED: 4, DELIVERED: 5, SAVED: 5};
+function mergeSendReceipt(current, outcome) {
+ const idConflict = current.id && outcome.id && (current.id !== outcome.id ||
+  (current.provider && outcome.provider && current.provider !== outcome.provider));
+ if (idConflict) {
+  // A different native ID is different evidence, not a newer status for the existing ID.
+  const snapshot = receipt => {
+   const {receiptConflict, ...evidence} = structuredClone(receipt);
+   if (evidence.error === 'provider_receipt_id_conflict') delete evidence.error;
+   return evidence;
+  };
+  const observations = [...(current.receiptConflict?.observations || []), ...(outcome.receiptConflict?.observations || []),
+   snapshot(current), snapshot(outcome)];
+  const unique = new Map(observations.map(evidence => [stable(evidence), evidence]));
+  return {...current, receiptConflict: {kind: 'provider_receipt_id_mismatch', observations: [...unique.values()]},
+   error: 'provider_receipt_id_conflict'};
+ }
+ // Prefer the latest saved receipt at equal strength: sync may have added verified metadata.
+ const currentWins = (receiptStrength[current.status] ?? -1) >= (receiptStrength[outcome.status] ?? -1);
+ const strongest = currentWins ? current : outcome, weakest = currentWins ? outcome : current;
+ const merged = {...weakest, ...strongest};
+ if (['ACCEPTED', 'FAILED', 'DELIVERED', 'SAVED'].includes(strongest.status) && !strongest.error) delete merged.error;
+ return merged;
+}
+function mergeSendReceipts(current, outcomes) {
+ const remaining = new Map(outcomes.map(receipt => [receiptTarget(receipt), receipt]));
+ if (remaining.size !== outcomes.length) fail(409, 'message_receipt_conflict');
+ const merged = current.map(receipt => {
+  const key = receiptTarget(receipt), outcome = remaining.get(key);
+  if (!outcome) return receipt;
+  remaining.delete(key); return mergeSendReceipt(receipt, outcome);
+ });
+ if (remaining.size) fail(409, 'message_receipt_conflict');
+ return merged;
+}
+
 export function createCommunications({authenticate, getToken, gmail, env = process.env, request = fetch,
  store = createCommunicationsStore(getToken, {env, request}), smsProvider = settings => createClickSend(settings, request)} = {}) {
  let syncing = null, lastWebhook = 0;
@@ -138,7 +175,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     const before = url.searchParams.has('before') ? Number(url.searchParams.get('before')) : current.data.messages.length;
     if (!Number.isSafeInteger(before) || before < 0 || before > current.data.messages.length) fail(400, 'invalid_message_page');
     return json(res, 200, {...safeView(current.data, before), rev: current.rev, mailbox: GS_MAILBOX,
-     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1});
+     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.1});
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
@@ -219,14 +256,16 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
      Object.assign(receipt, {status: known && !error.uncertain ? 'REJECTED' : 'UNKNOWN', error: known ? error.message : 'delivery_unknown'});
     }
    }
+   let persisted;
    try {
-    await store.update(latest => {
+    persisted = await store.update(latest => {
      const saved = latest.messages.find(item => item.id === message.id);
      if (!saved || saved.fingerprint !== fingerprint) fail(409, 'message_receipt_conflict');
-     saved.receipts = receipts; return latest;
+     saved.receipts = mergeSendReceipts(saved.receipts, receipts); return latest;
     });
    } catch { return json(res, 502, {error: 'communications_receipt_not_persisted', message, retryAllowed: false}); }
-   return json(res, 200, {message, persisted: true, retryAllowed: false});
+   const saved = persisted.data.messages.find(item => item.id === message.id);
+   return json(res, 200, {message: saved, persisted: true, retryAllowed: false});
   } catch (error) {
    return json(res, error instanceof CommandError ? error.status : 502,
     {error: error instanceof CommandError || error instanceof SmsError ? error.message : 'communications_unavailable'});
