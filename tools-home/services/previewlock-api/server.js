@@ -7,6 +7,7 @@ import {handleCommandImport} from './gs-command-import.mjs';
 import {handleGsGmail} from './gs-gmail-route.mjs';
 import {createGsGmail} from './gs-gmail.mjs';
 import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
+import {createCommunications} from './gs-comms.mjs';
 import {createYouTubeAccess, createYouTubeStore, createYouTubeRoute} from './gs-youtube.mjs';
 import {handleJokeProject} from './joke-project.mjs';
 import {listAssets} from './asset-catalog.mjs';
@@ -35,6 +36,7 @@ const commandAuth=createCommandAuth();
 const githubBoardBridge=createGithubBoardBridge(token);
 const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials());
 const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
+const communications=createCommunications({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
 const youtubeAccess=createYouTubeAccess({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,
  clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
  expectedChannelId:process.env.GS_YOUTUBE_CHANNEL_ID||'UCxAxAQfCu8gnDzeRb1gPNcQ',store:createYouTubeStore(token),
@@ -59,6 +61,7 @@ const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url||'/',BASE);
  if(await commandAuth.route(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
+ if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
  if(await lyricLock.route(req,res,u))return;
  if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',lyricLockVersion:1,commandVersion:7,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});

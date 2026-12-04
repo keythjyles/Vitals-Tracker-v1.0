@@ -1,0 +1,63 @@
+{
+  "schema": "GS-Communications-Release-1",
+  "toolId": "GS-TOOL-COMMS",
+  "version": "R1",
+  "status": "candidate-awaiting-CI-and-provider-activation",
+  "baseline": "e9bb6ebba9b4d0dc53c8fb6e067f26b8c14bef77",
+  "sessionId": "GS-A0-20261204T204042402Z-BF2E9EAD",
+  "authorizationRef": "Owner in this conversation: Lets set it up. It how we communicate through sms, smtp, in app and cloud.",
+  "serviceId": "srv-dberk21srm7s73d4kqr0",
+  "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+  "entry": "https://gs-previewlock-api.onrender.com/command/messages/",
+  "sourceHashes": {
+    "gs-comms-clicksend.mjs": "d37cefb5fb214827a9deea98825d6df166e3a9f4c780acf5a8a66748ebe85486",
+    "gs-comms-store.mjs": "9e4a9d23c8663af1d446c97a2020c5992a0ecedc7725c6797fb481129537be16",
+    "gs-comms.mjs": "3c12b67fb5b37dee16d3f832b1d14dd9c57e7e2d92f538c4b412bb9dc57dec0e",
+    "server.js": "8cbac6f16308ddca45751d56f7445c5c4720dfda41a52b549c819970b6ba33a3",
+    "communications.html": "175dcfb35d23a0a59785ea0704b0273ba85b9c1366d3ef75601fb4348e7aed5c",
+    "communications.mjs": "332142997247a78b1d2b282d96571b829eff7e24c28bbd20e33f3203bfb04f7b",
+    "communications.css": "6aeaf6f1c77aeb63db48ae1fb9fb91005bbeaf2236d60dcca8edba25e06f42a1"
+  },
+  "verification": {
+    "serviceSuite": {
+      "passed": 214,
+      "failed": 0,
+      "fixtureProvidersOnly": true
+    },
+    "focusedCommunications": {
+      "passed": 10,
+      "failed": 0
+    },
+    "independentReview": {
+      "status": "passed-with-live-boundaries",
+      "reviewer": "/root/comms_review",
+      "exactHashesMatched": true,
+      "focusedTestsPassed": 10,
+      "externalSends": 0,
+      "remaining": [
+        "actual rendered browser fixture",
+        "provider account/number activation",
+        "real delivery and private storage acceptance"
+      ]
+    },
+    "localBrowser": "Not run: installed Chromium executable missing and official Playwright browser download returned HTTP403. Both browser fixtures are included in PR CI; no rendered layout acceptance claimed yet.",
+    "liveSms": "not-sent",
+    "liveEmail": "not-sent",
+    "livePrivateStorage": "not-yet-verified"
+  },
+  "remainingActivation": [
+    "Complete ClickSend account creation/terms through the provider's actual signup flow; Google device approval was received, account creation is not yet verified.",
+    "Connect the actual provider credentials privately, verify the recipient details/consent and sender approval, and configure allowed GS mailbox and inbound rule.",
+    "Any credit purchase or recurring number charge needs its exact current scope; no purchase or subscription has been made.",
+    "Run one explicitly scoped real notification and preserve actual provider and recipient-delivery evidence.",
+    "Connect individual external event producers under their current ownership and exact notification scope; R1 does not auto-enable cloud-to-SMS."
+  ],
+  "preserved": [
+    "existing board authority and private ledger",
+    "all original owners and schedules",
+    "separate VA and voice services",
+    "existing Google clients and grants",
+    "all media tools and assets",
+    "service plans and environment variables"
+  ]
+}
