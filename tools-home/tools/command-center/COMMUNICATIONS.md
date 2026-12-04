@@ -1,5 +1,13 @@
 # GS Messages · GS-TOOL-COMMS · R1.1
 
+## Provider eligibility — December 4, 2026
+
+The owner clarified that this is a personal project, not a registered business. ClickSend's [account policy](https://help.clicksend.com/en/articles/42262-managing-your-account) says personal/non-business messaging is not permitted; its [self-service 10DLC path](https://help.clicksend.com/en/articles/86652-10dlc-self-service) requires a registered business and EIN. Adding a project support phone does not establish eligibility. Keep the existing ClickSend adapter inactive for this personal use; do not submit invented business details, publish contacts as an eligibility workaround or treat signup as messaging activation. The earlier ClickSend API-access prompt is superseded by this eligibility finding, not an owner approval or refusal.
+
+Twilio's [individual/hobbyist route](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/quickstart) explicitly supports US/Canadian individuals without an EIN. It is a verified alternative, not a connected provider: no Twilio signup, paid upgrade, number purchase, carrier registration or SMS has been performed. Published pricing lists $4.50 brand registration plus $15 campaign vetting and $2/month campaign fees, with number, message, carrier and tax charges separate. Verify the current exact checkout and obtain the required spending scope before any charge. Reuse the existing GS app/email/cloud and original message journal; changing providers must preserve receipts and consent and requires an actual adapter.
+
+The owner separately requested their own mobile as the Vitals Tracker Home support contact. This is a factual contact change, not a representation that the project is a registered business. No health data or personal support email is added.
+
 ## R1.1 — preserve delivery evidence during an in-flight send
 
 GS002's independent deterministic review reproduced a concurrency defect in R1: a provider-history refresh could verify DELIVERED/native ID while a send callback was still pending; finalizing that callback then replaced the stronger saved receipt with older ACCEPTED or UNKNOWN data. R1.1 merges per recipient/channel/destination, retains stronger evidence and native IDs, records mismatching native IDs as an explicit conflict, and returns the durable merged result. Conflicting receipts retain the compose operation ID and a readable warning. The existing storage schema, contacts, connections and send authorization remain unchanged. Three deferred-provider regressions cover accepted, uncertain and conflicting-ID callbacks, each with exactly one send.
