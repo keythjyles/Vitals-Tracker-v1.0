@@ -2,7 +2,7 @@
   "schema": "GS-Communications-Release-1",
   "toolId": "GS-TOOL-COMMS",
   "version": "R1.1",
-  "status": "reviewed-candidate-awaiting-CI",
+  "status": "deployed-provider-activation-pending",
   "baseline": "f80edac3d8b6bc0615029c99807c091a1f91d665",
   "previousRelease": "COMMUNICATIONS_R1.json",
   "sessionId": "GS-A0-20261204T204042402Z-BF2E9EAD",
@@ -25,7 +25,38 @@
       "actualUiScriptConflictChecks": "passed in isolated DOM",
       "externalCalls": 0
     },
-    "CI": "pending"
+    "CI": {
+      "Command": {
+        "runId": 47443269886,
+        "result": "success",
+        "serviceChecks": 217,
+        "phoneWidths": [
+          390,
+          360,
+          320
+        ],
+        "bothBrowserFixtures": "passed"
+      },
+      "Studio": {
+        "runId": 47443269965,
+        "result": "success"
+      },
+      "ClipLock": {
+        "runId": 47443269892,
+        "result": "success"
+      },
+      "LyricLock": {
+        "runId": 47443269861,
+        "result": "success"
+      }
+    },
+    "liveOwnerPage": {
+      "version": "R1.1",
+      "sessionRetained": true,
+      "originalMessageRetained": true,
+      "originalAppReceipt": "Saved in app",
+      "newExternalSends": 0
+    }
   },
   "sourceHashes": {
     "tools-home/services/previewlock-api/gs-comms.mjs": "5d65ee6d2e08e9ac07d7b856aca1daa798867576ce9882381c98fba7173bf2b4",
@@ -40,5 +71,27 @@
     "worker identities, task ownership and schedules",
     "existing services and plans",
     "all media tools and assets"
-  ]
+  ],
+  "codeCommit": "690d0c150c0c83467769533a249f3defd6cf8ce8",
+  "mergeCommit": "5baf9e97b8875f30683f1c1999db807bb72712b8",
+  "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/75",
+  "deployment": {
+    "commit": {
+      "createdAt": "2026-12-04T23:03:42Z",
+      "id": "5baf9e97b8875f30683f1c1999db807bb72712b8",
+      "message": "Release GS Messages R1.1 receipt preservation [skip render]\n\nFix independently reproduced concurrent delivery-receipt overwrite before SMS activation. Exact source passes217 service checks,13 focused cases, both phone browser fixtures, Studio, ClipLock and LyricLock acceptance; independent source/UI/interleaving review passed. Preserve journal, provider uncertainty, contacts, grants, schedules, ownership and adjacent services. Target only existing GS service."
+    },
+    "createdAt": "2026-12-04T23:04:28.203472Z",
+    "finishedAt": "2026-12-04T23:05:40.055519Z",
+    "id": "dep-dc9kdv49v7es739gn97g",
+    "startedAt": "2026-12-04T23:04:28.173701Z",
+    "status": "live",
+    "trigger": "api",
+    "updatedAt": "2026-12-04T23:05:40.055796Z"
+  },
+  "signupRecovery": {
+    "observed": "Fresh target dashboard returned login; no signed-in account state verified. A fresh signup/step1 page is prepared without starting another expiring Google authorization.",
+    "ownerBoundary": "Secure browser new-account signup requires manual owner completion; setup authorization already retained.",
+    "url": "https://dashboard.clicksend.com/signup/step1"
+  }
 }
