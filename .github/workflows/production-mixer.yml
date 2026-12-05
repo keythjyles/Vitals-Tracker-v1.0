@@ -35,37 +35,3 @@ jobs:
           name: production-mixer-review
           path: /tmp/gs-mixer-v30-qc/
           retention-days: 14
-  baseline-cliplock:
-    name: Verify unchanged ClipLock baseline
-    if: github.ref == 'refs/heads/gs-mixer-manual-r29-20261205'
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: fbe939b9bb2d952ce5d080dc20ee433c8cd1a3f8
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-      - run: npm install --prefix /tmp/baseline-browser --no-audit --no-fund playwright@1.62.1
-      - run: node /tmp/baseline-browser/node_modules/playwright/cli.js install --with-deps chromium
-      - name: Compare pre-change production-route failure
-        run: |
-          node tools-home/tools/cliplock/tests/jokelet-browser.cjs > /tmp/cliplock-baseline.log 2>&1 && result=0 || result=$?
-          cat /tmp/cliplock-baseline.log
-          if [ "$result" -eq 0 ]; then
-            echo "Original baseline production route passed in this run."
-          elif rg -q 'loading an exported cut resumes its matching existing project' /tmp/cliplock-baseline.log; then
-            echo "Confirmed the same exported-cut identity failure on unchanged baseline fbe939b9."
-          else
-            exit "$result"
-          fi
-        env:
-          PLAYWRIGHT_MODULE: /tmp/baseline-browser/node_modules/playwright
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: unchanged-cliplock-baseline
-          path: /tmp/cliplock-baseline.log
-          retention-days: 14
