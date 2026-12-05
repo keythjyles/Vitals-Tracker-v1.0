@@ -1,3 +1,7 @@
+## December4,2026 — dedicated production Audio Mixer
+
+Extend the existing Mixer, preserving the protected SxLock player and engine. Automatic speech ducking starts OFF; manual passage reductions include silent narration gaps. Layer and channel masters remain independent of project-time progression. Reuse established gain/timestamp/export helpers for preview and final render, with portable source-bound recipes and same-browser crash recovery. See [Mixer v3 operation](tools/mixer/README.md) and exact review/release evidence. No new site, persistent worker, cloud service, paid processing or media release is implied.
+
 ## December 3, 2026 — SxLock song-section controls
 
 Owner requests Bent Nails as an underlay beneath five lessons, with flexible source start/end and direct selection playback without speed changes. SxLock R50 exposes native source seek, independent source IN/OUT, source/selection playback and optional natural source OUT in the sound settings card. Its Trim to video end uses the original video's end at the current rate. Source marks never move the timeline insertion. Explicit Fit and rate controls retain their existing purpose; ordinary underlays keep the current composition cutoff. Original source media, earlier projects and R49 timestamp-preserving mixer/renderer behavior are retained. See [SxLock operation](tools/sxlock/README.md) and [release evidence](tools/sxlock/SONG_SECTION_R50.json).

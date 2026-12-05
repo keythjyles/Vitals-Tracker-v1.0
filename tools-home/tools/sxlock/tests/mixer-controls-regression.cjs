@@ -153,15 +153,21 @@ async function harness(){
   await page.waitForFunction(()=>document.getElementById('recoveryStatus').textContent.startsWith('Saved locally'));await page.reload();await page.waitForFunction(()=>window.SxLock);await page.evaluate(()=>SxLock.ready);assert.equal((await page.evaluate(()=>SxLock.snapshot())).mixer.effects,50);assert.deepEqual((await page.evaluate(()=>SxLock.snapshot())).mixer.cueBase,{bed:1,effects:1});
   log('Native WAV/MP4 use master levels before/after cues; portable and local reopen preserve levels',{measurements});
 
-  // The small separate Mixer previews real media; it saves a recipe rather than rendering.
-  await page.goto(h.base+'/tools-home/tools/mixer/');await page.waitForFunction(()=>document.getElementById('file0'));
-  await control('videoFile').setInputFiles(path.join(data,'fixture_audio_offset.mp4'));await control('file0').setInputFiles(song);
-  await page.waitForFunction(()=>document.getElementById('limit0').textContent.includes('6.080 s')&&document.getElementById('limit0').textContent.includes('10.000 s'));
-  await input('start0',1,'input');await input('offset0',2,'input');await control('fit0').click();near(Number(await control('dur0').inputValue()),5.08);
-  await input('bed',40,'input');near(await control('video').evaluate(v=>v.volume),.4,.0001);await input('bed',0,'input');near(await control('video').evaluate(v=>v.volume),0,.0001);
-  for(const width of [320,390,430]){await page.setViewportSize({width,height:844});await control('vol0').scrollIntoViewIfNeeded();const a=await control('vol0').boundingBox(),b=await page.locator('[data-mix-play]').first().boundingBox();assert(a.x>=0&&a.x+a.width<=width+1&&b.x>=0&&b.x+b.width<=width+1);assert(Math.abs(b.y-a.y)<130,'Track play is far from volume');await page.locator('[data-mix-play]').first().click();await page.waitForFunction(()=>!document.getElementById('video').paused);await page.locator('[data-mix-play]').first().click();await page.waitForFunction(()=>document.getElementById('video').paused);}
-  assert.match(await control('clock').textContent(),/6\.080 s/);const settings=await page.evaluate(()=>window.toolsHubState());near(settings.tracks[0].duration,5.08);assert.equal(settings.version,'2.8');near(await page.evaluate(()=>tracks[0].a.playbackRate),1,.00001);
-  log('Separate Mixer exposes exact lengths, same-speed end trim, nearby playback and real video.volume');
+  // The existing dedicated Mixer uses the same source/mix helpers and now renders.
+  await page.goto(h.base+'/tools-home/tools/mixer/');await page.waitForFunction(()=>window.ProductionMixer);await page.evaluate(()=>ProductionMixer.ready);
+  await control('videoFile').setInputFiles(path.join(data,'fixture_audio_offset.mp4'));
+  await page.waitForFunction(()=>ProductionMixer.snapshot().tracks.some(t=>t.id==='bed'));
+  const trackIndex=await page.evaluate(()=>ProductionMixer.snapshot().tracks.findIndex(t=>t.id!=='bed'));
+  await control('file'+trackIndex).setInputFiles(song);
+  await page.waitForFunction(i=>document.getElementById('limit'+i).textContent.includes('6.080 s')&&document.getElementById('limit'+i).textContent.includes('10.000 s'),trackIndex);
+  await control('start'+trackIndex).evaluate(el=>el.closest('details').open=true);
+  await input('start'+trackIndex,1,'change');await input('offset'+trackIndex,2,'change');await control('fit'+trackIndex).click();
+  const settings=await page.evaluate(()=>toolsHubState()),track=settings.tracks[trackIndex];near(track.sourceOut-track.offset,5.08);near(track.rate,1);assert.equal(settings.version,'3.0');assert.equal(settings.automaticDucking.enabled,false);
+  await input('bed',40,'input');near((await page.evaluate(()=>toolsHubState())).tracks.find(t=>t.id==='bed').volume,40,.0001);
+  await input('bed',0,'input');near((await page.evaluate(()=>toolsHubState())).tracks.find(t=>t.id==='bed').volume,0,.0001);
+  for(const width of [320,390,430]){await page.setViewportSize({width,height:844});await control('vol'+trackIndex).scrollIntoViewIfNeeded();const a=await control('vol'+trackIndex).boundingBox(),play=control('vol'+trackIndex).locator('xpath=ancestor::div[contains(@class,"level-row")]').locator('[data-mix-play]'),b=await play.boundingBox();assert(a.x>=0&&a.x+a.width<=width+1&&b.x>=0&&b.x+b.width<=width+1);assert(Math.abs(b.y-a.y)<130,'Track play is far from volume');await play.click();await page.waitForFunction(()=>ProductionMixer.diagnostics().playing);await play.click();await page.waitForFunction(()=>!ProductionMixer.diagnostics().playing);}
+  assert.match(await control('clock').textContent(),/6\.080 s/);
+  log('Dedicated Mixer exposes exact lengths, same-speed end trim, nearby playback and source-bound manual masters');
   assert.deepEqual(h.errors,[]);const result={status:'PASS',hashes,checks,errors:h.errors,limits:['Synthetic public media and Chromium phone viewports only; no physical-phone or subjective listening claim.','No owner source, saved browser project, account or provider media is read or changed.','Unrelated online library discovery is stubbed empty.','Older R50 clients ignore R51 mixer cueBase/visualCues metadata. Reopening an R51-saved project in R50 can alter its sound; retain the pre-upgrade project for rollback.']};fs.writeFileSync(path.join(data,'mixer-controls-review.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
  }catch(error){fs.writeFileSync(path.join(data,'mixer-controls-failure.json'),JSON.stringify({error:error.stack,checks,errors:h.errors},null,2));await page.screenshot({path:path.join(data,'mixer-controls-failure.png')}).catch(()=>{});throw error;}
  finally{await h.close();}
