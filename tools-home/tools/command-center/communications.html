@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>GS Messages · GS-TOOL-COMMS · R1.1</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
-<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.1</small></div><a href="/command/">Command Center</a></header>
+<title>GS Messages · GS-TOOL-COMMS · R1.2</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
+<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.2</small></div><a href="/command/">Command Center</a></header>
 <p id="notice" role="status" aria-live="polite">Connecting…</p><a id="signin" href="/oauth/gs-command/start" hidden>Sign in with your existing Google connection</a>
 <main id="workspace" hidden>
 <div class="actions"><button id="refresh" type="button">Refresh</button><button id="sync" type="button">Get text and email replies</button></div>
@@ -13,15 +13,17 @@
 <fieldset><legend>Send through</legend><label class="check"><input type="checkbox" name="inapp" checked>App inbox</label><label class="check"><input type="checkbox" name="sms">Text message</label><label class="check"><input type="checkbox" name="email">Email</label><label class="check"><input type="checkbox" name="smtp">Email to text</label></fieldset>
 <label>Subject<input name="subject" value="GS message" maxlength="300" required></label><label>Message<textarea name="text" rows="4" maxlength="12000" required></textarea></label>
 <p id="segments" class="muted"></p><div class="actions"><button id="new-message" type="button">New message</button><button id="send">Send message</button></div></form></section>
-<details id="settings-panel"><summary>Connections and recipients</summary><p>Use the same ClickSend account for texts and email to text. U.S. sending requires an approved number. Saving these settings sends no messages.</p>
+<details id="settings-panel"><summary>Connections and recipients</summary><p>Choose your text provider below. Saving these settings sends no messages.</p>
 <form id="settings">
 <h3>Keyth</h3><label>Email<input name="keythEmail" type="email" autocomplete="email"></label><label>Mobile number<input name="keythPhone" type="tel" placeholder="+1…" autocomplete="tel"></label><label class="check"><input name="keythConsent" type="checkbox">Keyth agrees to receive texts at this number.</label>
 <h3>Timmy</h3><label>Email<input name="timmyEmail" type="email"></label><label>Mobile number<input name="timmyPhone" type="tel" placeholder="+1…"></label><label class="check"><input name="timmyConsent" type="checkbox">Timmy agrees to receive texts at this number.</label>
-<h3>ClickSend</h3><label>API username<input name="smsUsername" autocomplete="off"></label><label>API key<input name="smsApiKey" type="password" autocomplete="off" placeholder="Leave blank to keep the saved key"></label>
-<label>Registered sending number<input name="smsFrom" type="tel" placeholder="+1…"></label><label class="check"><input name="smsEnabled" type="checkbox">Enable text sending with this account and number.</label>
-<label class="check"><input name="smtpEnabled" type="checkbox">Email to text is enabled in ClickSend, with grill.sergeant.collection@gmail.com allowed to send.</label>
+<h3>Text provider</h3><label>SMS provider<select name="smsProvider"><option value="clicksend">ClickSend</option><option value="textbelt">Textbelt</option></select></label>
+<p id="provider-help" class="muted"></p>
+<label id="sms-username-field">API username<input name="smsUsername" autocomplete="off"></label><label>API key<input name="smsApiKey" type="password" autocomplete="off" placeholder="Leave blank to keep the saved key"></label>
+<label id="sms-from-field">Registered sending number<input name="smsFrom" type="tel" placeholder="+1…"></label><label class="check"><input name="smsEnabled" type="checkbox">Enable text sending with this provider.</label>
+<label id="smtp-setting-field" class="check"><input name="smtpEnabled" type="checkbox">Email to text is enabled in ClickSend, with grill.sergeant.collection@gmail.com allowed to send.</label>
 <button>Save connections</button></form>
-<p>Email replies can be sent to grill.sergeant.collection+gs00@gmail.com. Use ClickSend’s inbound URL rule to notify this app at <span id="webhook"></span>.</p>
+<p>Email replies can be sent to grill.sergeant.collection+gs00@gmail.com.</p><p id="sms-reply-help">Use ClickSend’s inbound URL rule to notify this app at <span id="webhook"></span>.</p>
 </details>
 <section aria-labelledby="inbox-title"><h2 id="inbox-title">Messages and receipts</h2><p class="muted">Refresh retrieves saved messages. Get replies checks the providers. Messages do not automatically wake a ChatGPT conversation.</p><div id="messages"></div><button id="older" type="button" hidden>Older saved messages</button></section>
 </main></body></html>
