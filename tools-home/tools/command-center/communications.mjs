@@ -72,10 +72,20 @@ function providerFields() {
  $('#smtp-setting-field').hidden = textbelt; form.smtpEnabled.disabled = textbelt;
  if (textbelt) form.smtpEnabled.checked = false;
 }
+function emailRepliesReady() {
+ return state?.sms.repliesConnected === true && state?.replyRouting?.relayConfigured === true && state?.emailConnected === true;
+}
+function replyExplanation() {
+ if (state.sms.provider !== 'textbelt') return 'Check replies retrieves messages and delivery receipts from your connected providers.';
+ if (emailRepliesReady()) return 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.';
+ if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding needs setup. Replies work on messages sent after this update.';
+ return 'SMS reply setup is needed. Check replies can still check delivery receipts and email replies.';
+}
 async function load({settings = true} = {}) {
  state = await api(); $('#workspace').hidden = false; $('#signin').hidden = true;
  $('#connections').textContent = 'SMS: ' + (state.sms.enabled && state.sms.credentialsSaved ? 'ready' : 'setup needed') +
-  ' · Email: ' + (state.emailConnected ? 'ready' : 'connection needed') + ' · App inbox: ready';
+  ' · Email: ' + (state.emailConnected ? 'ready' : 'connection needed') + ' · App inbox: ready' + (emailRepliesReady() ? ' · Replies: email' : '');
+ $('#reply-routing-help').textContent = replyExplanation();
  $('#webhook').textContent = location.origin + '/api/gs-comms/clicksend';
  const textbelt = state.sms.provider === 'textbelt', compose = $('#compose').elements;
  compose.smtp.disabled = textbelt; if (textbelt) compose.smtp.checked = false;
@@ -101,9 +111,12 @@ async function run(action) {
  }));
 $('#sync').addEventListener('click', () => run(async () => {
  const result = await api('/sync', {}); await load();
- notice(Object.values(result).some(value => value.error) ? 'Saved messages refreshed. A provider could not be checked.' : result.sms?.provider === 'textbelt' ?
-  (result.sms.receiptsUnconfirmed ? 'Some delivery receipts remain unconfirmed. Textbelt reply import is not connected.' : 'Delivery receipts and email replies checked. Textbelt reply import is not connected.') :
-  Object.values(result).some(value => value.hasMore) ? 'Recent replies retrieved. More provider history remains.' : 'Replies and receipts checked.');
+ if (Object.values(result).some(value => value?.error)) return notice('Saved messages refreshed. A provider could not be checked.');
+ const lines = [result.sms?.receiptsUnconfirmed ? 'Some delivery receipts remain unconfirmed.' : 'Replies and delivery receipts checked.'];
+ if (Object.values(result).some(value => value?.hasMore)) lines.push('More provider history remains.');
+ if (result.replyRelay?.unconfirmed) lines.push('Some forwarded replies remain unconfirmed; they will not be sent again automatically.');
+ if (state.sms.provider === 'textbelt') lines.push(replyExplanation());
+ notice(lines.join(' '));
 }));
 $('#older').addEventListener('click', () => run(async () => {
  const older = await api('?before=' + state.nextBefore), known = new Set(state.messages.map(message => message.id));

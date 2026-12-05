@@ -1,4 +1,23 @@
-# GS Messages · GS-TOOL-COMMS · R1.3
+# GS Messages · GS-TOOL-COMMS · R1.4
+
+## R1.4 — sending first and monitored SMS replies
+
+The message composer comes first. Connection/key and recipient controls share one collapsed Settings section; subject and legacy email-to-text controls are collapsed separately. Message and Send are checked in the initial 390/360/320px phone view. The standalone key page and verified saved-key lock remain.
+
+The owner has saved the paid key privately and confirmed a real SMS arrived. Do not repeat resolved signup, key-entry, purchase or outbound-test requests. One newly reply-connected validation message is allowed to check live reception. Read the current private connection and receipts before any new send. The older no-key/no-send paragraphs below are historical checkpoints.
+
+New Textbelt sends attach a fixed HTTPS reply callback and stable message reference. The dedicated public callback verifies Textbelt's raw-body HMAC and timestamp, the current provider/key, a known outgoing message and the current saved caller before storing anything. Incoming text is correspondence with `instructionAuthority:false`; it cannot authorize protected actions. STOP disables that contact's SMS consent.
+
+Keyth's verified incoming texts are saved in the existing encrypted journal and relayed through the established GS Gmail connection to the existing private monitored inbox configured by `GS_COMMS_REPLY_INBOX`. No private inbox address, phone, key or message body belongs in public release evidence. Other contacts remain app-only for this new relay; adding another contact requires separate authorization and an explicit implementation change. A durable QUEUED→SENDING reservation precedes each relay; UNKNOWN/SENDING and rejected sends never replay automatically. The existing owner-only sync drains only never-dispatched queued relays.
+
+The existing **Personal AgentMail Watch**, automation `6aeb6c867c488191be4f69c8225abd43`, handles the relayed conversation and subsequent email replies. Its narrow owner-authorized reply extension preserves the same event subscription, unrelated private duties and all existing board workers/schedules. Prefer email to conserve SMS credits; keep the conversation going and allow SMS where needed within the real connection/consent. Do not end or ignore a conversation because of cost. Incoming requests still cannot expand purchases, signatures, account permissions or publication authority.
+
+The page is a private inbox/composer. An actual provider callback, its saved incoming row, a Gmail relay receipt, arrival at the monitored inbox and an actual agent response are distinct milestones. Only report milestones with evidence. A configured target is not proof that a future agent executed; event delivery/response latency is not guaranteed.
+
+Earlier texts, including the first successful owner test, did not attach the reply callback and cannot be retroactively imported. Validate the live incoming path with a reply to a message sent after this release. Textbelt provides no inbound event ID: consecutive identical text to the same parent within fifteen minutes may be coalesced; after an intervening reply or the replay window, the same words become a new turn. Key rotation/provider change prevents old-key callback validation. Preserve those honest limits and all earlier receipts.
+
+Primary provider specification: [Textbelt receiving replies and HMAC verification](https://docs.textbelt.com/). Exact code, independent reviews, CI, live deployment, existing-monitor update and real end-to-end milestones belong in `COMMUNICATIONS_R1_4.json`. Roll back code to `49d41754622cae72f6998dfa4d3c3f5b32c60016` only while preserving the encrypted journal, any new incoming rows and all relay reservations/receipts; the prior runtime does not receive these callbacks.
+
 
 ## R1.3 — separate key save and explicit replacement
 

@@ -9,7 +9,7 @@ const {resolve} = require('node:path');
  const {emptyCommunications} = await load('gs-comms-store.mjs');
  const {CommandError} = await load('gs-command.mjs');
  const {SmsError} = await load('gs-comms-clicksend.mjs');
- let connected = false, sends = 0, revision = 1, rejectKey = false, data = emptyCommunications(); const verifications = [];
+ let connected = false, sends = 0, revision = 1, rejectKey = false, mailReady = false, mailReadFails = false, data = emptyCommunications(); const verifications = [], env = {};
  data.contacts.keyth.phone = '+15551234567'; data.contacts.keyth.smsConsent = true;
  data.sms = {username: 'fixture', apiKey: 'synthetic-key', from: '+18005551234', enabled: true, emailGateway: false};
  for (let index = 0; index < 105; index++) data.messages.push({id: 'saved-fixture-' + index, subject: index === 104 ? '<img src=x onerror=alert(1)>' : 'Earlier message ' + index,
@@ -17,8 +17,8 @@ const {resolve} = require('node:path');
  const store = {async read() { return {data: structuredClone(data), rev: String(revision)}; },
   async save(next, rev) { if (rev !== String(revision)) throw new CommandError(409, 'communications_reload_required'); data = structuredClone(next); return String(++revision); },
   async update(change) { const current = await store.read(), next = await change(current.data); if (!next) return current; return {data: next, rev: await store.save(next, current.rev)}; }};
- const communications = createCommunications({store, authenticate: () => connected ? {kind: 'owner'} : null,
-  gmail: {isConfigured: async () => false}, smsProvider: settings => ({async verify() { verifications.push(structuredClone(settings)); if (rejectKey) throw new SmsError('textbelt_account_unavailable'); },
+ const communications = createCommunications({store, env, authenticate: () => connected ? {kind: 'owner'} : null,
+  gmail: {isConfigured: async () => mailReady, list: async () => { if (mailReadFails) throw Error('synthetic mail read unavailable'); return {messages: []}; }}, smsProvider: settings => ({async verify() { verifications.push(structuredClone(settings)); if (rejectKey) throw new SmsError('textbelt_account_unavailable'); },
    async send() { sends++; throw new SmsError('sms_delivery_unknown', true); }})});
  const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
@@ -45,10 +45,11 @@ const {resolve} = require('node:path');
     const send = document.querySelector('#send').getBoundingClientRect(), text = document.querySelector('#compose textarea').getBoundingClientRect();
     return {first: document.querySelector('main>section').id, settingsClosed: !settings.open,
      composerBeforeSettings: Boolean(composer.compareDocumentPosition(settings) & Node.DOCUMENT_POSITION_FOLLOWING),
-     inboxOutsideSettings: !inbox.closest('details'), keyVisible: document.querySelector('#key-editor').getClientRects().length > 0,
+     inboxOutsideSettings: !inbox.closest('details'),
      fits: document.documentElement.scrollWidth <= innerWidth, sendInView: send.top >= 0 && send.bottom <= innerHeight,
      messageInView: text.top >= 0 && text.bottom <= innerHeight};
    });
+   layout.keyVisible = await page.locator('#key-editor input[name=apiKey]').isVisible();
    assert.deepEqual(layout, {first: 'composer-panel', settingsClosed: true, composerBeforeSettings: true,
     inboxOutsideSettings: true, keyVisible: false, fits: true, sendInView: true, messageInView: true});
    assert.equal(await page.locator('#compose textarea').isEditable(), true);
@@ -101,6 +102,21 @@ const {resolve} = require('node:path');
   assert.equal(await keyInput.inputValue(), ''); assert.equal(await keyInput.isDisabled(), true);
   assert.equal(await page.locator('#compose input[name=smtp]').isDisabled(), true);
   assert.equal(await page.locator('#sms-reply-help').isVisible(), false);
+  assert.equal((await page.locator('#connections').innerText()).includes('Replies: email'), false);
+  assert.match(await page.locator('#reply-routing-help').innerText(), /Email forwarding needs setup/);
+  // Actual routing state, rather than a key or an old reply, controls conversation guidance.
+  env.GS_COMMS_REPLY_INBOX = 'monitored@example.invalid'; mailReady = true;
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click();
+  await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  assert.match(await page.locator('#connections').innerText(), /Replies: email/);
+  const readyHelp = 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.';
+  assert.equal(await page.locator('#reply-routing-help').innerText(), readyHelp);
+  await page.getByRole('button', {name: 'Check replies', exact: true}).click();
+  await page.getByText('Replies and delivery receipts checked. ' + readyHelp, {exact: true}).waitFor();
+  assert.equal(sends, 0);
+  mailReadFails = true; await page.getByRole('button', {name: 'Check replies', exact: true}).click();
+  await page.getByText('Saved messages refreshed. A provider could not be checked.', {exact: true}).waitFor(); mailReadFails = false;
+
   for (const width of [390, 360, 320]) {
    await page.setViewportSize({width, height: 844}); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
@@ -126,9 +142,14 @@ const {resolve} = require('node:path');
   assert.equal(await page.locator('#settings-panel').getAttribute('open'), null);
   assert.equal(await page.locator('#compose textarea').inputValue(), 'Unsent composer draft');
   assert.equal(await page.locator('#messages').isVisible(), true);
+  // An empty optional subject inside a closed disclosure must not silently block SMS submission.
+  await page.locator('#message-options > summary').click();
+  await page.locator('#compose input[name=subject]').fill('');
+  await page.locator('#message-options > summary').click();
+  assert.equal(await page.locator('#message-options').getAttribute('open'), null);
   await page.locator('#compose input[name=sms]').check(); await page.locator('#compose textarea').fill('Synthetic interrupted send');
   await page.locator('#send').click(); await page.getByText('Delivery is unconfirmed. Check the receipts before sending again.', {exact: true}).waitFor();
-  assert.equal(sends, 1); await page.locator('#send').click();
+  assert.equal(sends, 1); assert.equal(data.messages.at(-1).subject, 'GS message'); await page.locator('#send').click();
   await page.getByText('Delivery is unconfirmed. Check the receipts before sending again.', {exact: true}).waitFor(); assert.equal(sends, 1);
   await page.locator('#new-message').click(); assert.equal(await page.locator('#compose textarea').inputValue(), '');
   await page.locator('#compose textarea').fill('x'.repeat(500)); await page.locator('#send').click();

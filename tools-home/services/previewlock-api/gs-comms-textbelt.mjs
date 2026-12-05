@@ -1,4 +1,5 @@
 import {SmsError} from './gs-comms-clicksend.mjs';
+import {TEXTBELT_REPLY_URL} from './gs-comms-inbound.mjs';
 
 const receiptId = /^[a-zA-Z0-9_-]{1,128}$/;
 export function createTextbelt(settings, request = fetch) {
@@ -29,12 +30,14 @@ export function createTextbelt(settings, request = fetch) {
     throw new SmsError('textbelt_account_unavailable');
    return true;
   },
-  async send(phone, text) {
-   const data = await call('/text', {phone, message: text, key, sender: 'Grill Sergeant'});
+  async send(phone, text, operationId) {
+   if (typeof operationId !== 'string' || !/^[a-zA-Z0-9_-]{16,80}$/.test(operationId)) throw new SmsError('invalid_sms_operation');
+   const data = await call('/text', {phone, message: text, key, sender: 'Grill Sergeant',
+    replyWebhookUrl: TEXTBELT_REPLY_URL, webhookData: operationId});
    if (data.success === false) throw new SmsError('textbelt_send_rejected');
    const id = typeof data.textId === 'string' || (Number.isSafeInteger(data.textId) && data.textId > 0) ? String(data.textId) : '';
    if (data.success !== true || !receiptId.test(id)) throw new SmsError('sms_delivery_unknown', true);
-   return {provider: 'textbelt', id, status: 'ACCEPTED'};
+   return {provider: 'textbelt', id, status: 'ACCEPTED', repliesEnabled: true};
   },
   async receipt(id) {
    if (!receiptId.test(id)) throw new SmsError('invalid_sms_receipt');

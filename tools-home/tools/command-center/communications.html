@@ -11,7 +11,7 @@
 <p id="destinations" class="muted"></p>
 <fieldset><legend>Send through</legend><label class="check"><input type="checkbox" name="inapp" checked>App inbox</label><label class="check"><input type="checkbox" name="sms">SMS</label><label class="check"><input type="checkbox" name="email">Email</label></fieldset>
 <label>Message<textarea name="text" rows="4" maxlength="12000" required></textarea></label>
-<details id="message-options"><summary>Subject and email-to-text</summary><label>Subject<input name="subject" value="GS message" maxlength="300" required></label><label class="check"><input type="checkbox" name="smtp">Email to text</label></details>
+<details id="message-options"><summary>Subject and email-to-text</summary><label>Subject<input name="subject" value="GS message" maxlength="300"></label><label class="check"><input type="checkbox" name="smtp">Email to text</label></details>
 <p id="segments" class="muted"></p><div class="actions"><button id="new-message" type="button">New message</button><button id="send">Send message</button></div></form></section>
 <details id="settings-panel"><summary>Settings</summary>
 <section aria-labelledby="key-title"><h2 id="key-title">SMS API key</h2><p><a href="/command/messages/key/">Open key page</a></p><p id="key-summary">Checking saved key…</p>
@@ -33,5 +33,5 @@
 <button>Save connections</button></form>
 <p>Email replies can be sent to grill.sergeant.collection+gs00@gmail.com.</p><p id="sms-reply-help">Use ClickSend’s inbound URL rule to notify this app at <span id="webhook"></span>.</p>
 </details>
-<section id="inbox-panel" aria-labelledby="inbox-title"><div class="inbox-toolbar"><h2 id="inbox-title">Messages and receipts</h2><div class="actions"><button id="refresh" type="button">Refresh</button><button id="sync" type="button">Check replies</button></div></div><p class="muted">Refresh loads saved messages. Check replies checks delivery and email replies. Messages do not automatically wake a ChatGPT conversation.</p><div id="messages"></div><button id="older" type="button" hidden>Older saved messages</button></section>
+<section id="inbox-panel" aria-labelledby="inbox-title"><div class="inbox-toolbar"><h2 id="inbox-title">Messages and receipts</h2><div class="actions"><button id="refresh" type="button">Refresh</button><button id="sync" type="button">Check replies</button></div></div><p id="reply-routing-help" class="muted">Refresh loads saved messages. Check replies checks delivery and email replies.</p><div id="messages"></div><button id="older" type="button" hidden>Older saved messages</button></section>
 </main></body></html>
