@@ -5,6 +5,7 @@ import {normalizeMail, GmailError, GS_MAILBOX} from './gs-gmail.mjs';
 import {createCommunicationsStore} from './gs-comms-store.mjs';
 import {createClickSend, SmsError, smsSegments} from './gs-comms-clicksend.mjs';
 import {createTextbelt} from './gs-comms-textbelt.mjs';
+import {createTextbeltInbound, replyInbox} from './gs-comms-inbound.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
 const messagePattern = /^[a-zA-Z0-9_-]{16,80}$/;
 const digest = value => createHash('sha256').update(stable(value)).digest('hex');
@@ -22,7 +23,8 @@ const providerName = sms => sms.provider || 'clicksend';
 const providerState = row => String(row.status_code) === '201' ? 'DELIVERED' : String(row.status_code) === '300' ? 'ACCEPTED' :
  String(row.status_code) === '301' || /^(failed|cancelled|cancelledafterreview|undelivered|rejected)$/i.test(row.status || '') ? 'FAILED' : 'ACCEPTED';
 const safeSms = sms => ({provider: providerName(sms), username: sms.username || '', from: sms.from || '', enabled: sms.enabled === true,
- emailGateway: sms.emailGateway === true, credentialsSaved: Boolean(sms.apiKey), verifiedAt: sms.verifiedAt || null});
+ emailGateway: sms.emailGateway === true, credentialsSaved: Boolean(sms.apiKey), verifiedAt: sms.verifiedAt || null,
+ repliesConnected: providerName(sms) === 'textbelt' && Boolean(sms.apiKey)});
 const safeView = (data, before = data.messages.length) => ({schema: data.schema, contacts: data.contacts, sms: safeSms(data.sms),
  messages: data.messages.slice(Math.max(0, before - 100), before).reverse(), nextBefore: before > 100 ? before - 100 : null});
 
@@ -63,10 +65,11 @@ function mergeSendReceipts(current, outcomes) {
  return merged;
 }
 
-export function createCommunications({authenticate, getToken, gmail, env = process.env, request = fetch,
+export function createCommunications({authenticate, getToken, gmail, env = process.env, request = fetch, clock = Date.now,
  store = createCommunicationsStore(getToken, {env, request}),
  smsProvider = settings => providerName(settings) === 'textbelt' ? createTextbelt(settings, request) : createClickSend(settings, request)} = {}) {
  let syncing = null, lastWebhook = 0;
+ const inbound = createTextbeltInbound({store, gmail, env, clock});
  async function syncTextbelt(current) {
   const sms = current.data.sms;
   if (!sms.apiKey) return {imported: 0, connected: false, provider: 'textbelt', repliesConnected: false};
@@ -92,7 +95,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    if (ordered.length > 20) { data.textbeltReceiptCursor = ordered[19]; changed = true; }
    return changed ? data : null;
   });
-  return {imported: 0, connected: true, provider: 'textbelt', repliesConnected: false,
+  return {imported: 0, connected: true, provider: 'textbelt', repliesConnected: true,
    receiptsChecked: updates.length, receiptsUnconfirmed: Math.min(20, ordered.length) - updates.length};
  }
  async function syncSms(requiredProvider = null) {
@@ -201,6 +204,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
   }
   if (!url.pathname.startsWith('/api/gs-comms')) return false;
   try {
+   if (url.pathname === '/api/gs-comms/textbelt-reply' && req.method === 'POST')
+    return json(res, 200, await inbound.receive(req));
    // The public callback is only a refresh hint. Its message content is never trusted or saved.
    if (url.pathname === '/api/gs-comms/clicksend' && req.method === 'POST') {
     if (Date.now() - lastWebhook < 15000) return json(res, 429, {error: 'refresh_rate_limited'});
@@ -220,7 +225,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     const before = url.searchParams.has('before') ? Number(url.searchParams.get('before')) : current.data.messages.length;
     if (!Number.isSafeInteger(before) || before < 0 || before > current.data.messages.length) fail(400, 'invalid_message_page');
     return json(res, 200, {...safeView(current.data, before), rev: current.rev, mailbox: GS_MAILBOX,
-     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.3});
+     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.4,
+     replyRouting: {mode: 'email-preferred', relayConfigured: Boolean(replyInbox(env)), monitorExecution: 'external-event-watch'}});
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
@@ -274,7 +280,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    }
    if (url.pathname === '/api/gs-comms/sync') {
     const results = {};
-    for (const [name, fn] of [['sms', syncSms], ['email', syncEmail]]) {
+    for (const [name, fn] of [['sms', syncSms], ['email', syncEmail], ['replyRelay', inbound.drainRelays]]) {
      try { results[name] = await fn(); } catch { results[name] = {error: name + '_sync_unavailable'}; }
     }
     return json(res, 200, results);
@@ -306,7 +312,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     if (channel === 'smtp' && (providerName(data.sms) !== 'clicksend' || !data.sms.emailGateway)) fail(409, 'email_to_sms_not_enabled');
     if (['smtp', 'email'].includes(channel) && !(await gmail.isConfigured())) fail(409, 'email_not_connected');
     receipts.push({recipient, channel, destination: channel === 'email' ? person.email : ['sms', 'smtp'].includes(channel) ? person.phone : person.name,
-     status: channel === 'inapp' ? 'SAVED' : 'SENDING', ...(channel === 'sms' ? {provider: providerName(data.sms)} : {})});
+     status: channel === 'inapp' ? 'SAVED' : 'SENDING', ...(channel === 'sms' ? {provider: providerName(data.sms),
+      ...(providerName(data.sms) === 'textbelt' ? {repliesEnabled: true} : {})} : {})});
    }
    const message = {id: input.id, ...payload, fingerprint, direction: url.pathname.endsWith('/events') ? 'cloud' : 'outgoing',
     at: at(), receipts, instructionAuthority: false};

@@ -230,17 +230,17 @@ test('Textbelt sends once with its documented body and preserves rejected versus
  let calls = 0;
  const provider = createTextbelt({apiKey: 'synthetic-paid-key'}, async (url, init) => {
   calls++; assert.equal(url, 'https://textbelt.com/text'); assert.equal(init.method, 'POST');
-  assert.deepEqual(JSON.parse(init.body), {phone: '+15551234567', message: 'Fixture', key: 'synthetic-paid-key', sender: 'Grill Sergeant'});
+  assert.deepEqual(JSON.parse(init.body), {phone: '+15551234567', message: 'Fixture', key: 'synthetic-paid-key', sender: 'Grill Sergeant', replyWebhookUrl: 'https://gs-previewlock-api.onrender.com/api/gs-comms/textbelt-reply', webhookData: 'stable-operation-id'});
   return new Response(JSON.stringify({success: true, textId: 123456, quotaRemaining: 49}));
  });
- assert.deepEqual(await provider.send('+15551234567', 'Fixture', 'stable-operation-id'), {provider: 'textbelt', id: '123456', status: 'ACCEPTED'});
+ assert.deepEqual(await provider.send('+15551234567', 'Fixture', 'stable-operation-id'), {provider: 'textbelt', id: '123456', status: 'ACCEPTED', repliesEnabled: true});
  assert.equal(calls, 1);
  for (const result of [{success: false, error: 'No credits'}, {success: true}, {success: true, textId: true}, {success: true, textId: 'bad/id'}]) {
   const p = createTextbelt({apiKey: 'synthetic-paid-key'}, async () => new Response(JSON.stringify(result)));
-  await assert.rejects(p.send('+15551234567', 'Fixture'), error => error instanceof SmsError && error.uncertain === (result.success !== false));
+  await assert.rejects(p.send('+15551234567', 'Fixture', 'stable-operation-id'), error => error instanceof SmsError && error.uncertain === (result.success !== false));
  }
  const timeout = createTextbelt({apiKey: 'synthetic-paid-key'}, async () => { throw Error('network URL and secret'); });
- await assert.rejects(timeout.send('+15551234567', 'Fixture'), error => error.uncertain && error.message === 'sms_delivery_unknown');
+ await assert.rejects(timeout.send('+15551234567', 'Fixture', 'stable-operation-id'), error => error.uncertain && error.message === 'sms_delivery_unknown');
 });
 
 test('Textbelt status reads retain carrier evidence without calling SENT or SENDING delivered', async () => {
@@ -295,7 +295,7 @@ test('legacy journals default to ClickSend while Textbelt sync checks only its o
  current = await store.read();
  const send = await invoke(route, '/api/gs-comms/send', {...outbound, rev: current.rev}); assert.equal(send.status, 200);
  const sync = await invoke(route, '/api/gs-comms/sync', {});
- assert.equal(sync.body.sms.repliesConnected, false); assert.equal(sync.body.sms.receiptsChecked, 1);
+ assert.equal(sync.body.sms.repliesConnected, true); assert.equal(sync.body.sms.receiptsChecked, 1);
  current = await store.read();
  let receipt = current.data.messages[1].receipts.find(item => item.channel === 'sms');
  assert.equal(receipt.status, 'UNKNOWN'); assert.equal(receipt.provider, 'textbelt'); assert.equal(receipt.id, '123456');
