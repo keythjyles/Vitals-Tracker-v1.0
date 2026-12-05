@@ -1,0 +1,37 @@
+name: Production mixer regression
+on:
+  push:
+    branches: [main, gs-mixer-manual-r29-20261205]
+    paths: ['tools-home/tools/mixer/**', '.github/workflows/production-mixer.yml']
+  pull_request:
+    paths: ['tools-home/tools/mixer/**', '.github/workflows/production-mixer.yml']
+permissions:
+  contents: read
+jobs:
+  mixer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tools-home/tools/mixer/tests/model.test.mjs
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: npm install --prefix /tmp/mixer-browser --no-audit --no-fund playwright@1.62.1
+      - run: node /tmp/mixer-browser/node_modules/playwright/cli.js install --with-deps chromium
+      - run: python3 tools-home/tools/mixer/tests/qc-fixtures.py /tmp/gs-mixer-v30-qc
+      - run: node tools-home/tools/mixer/tests/qc-production-mixer.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/mixer-browser/node_modules/playwright
+          QC_DATA: /tmp/gs-mixer-v30-qc
+      - name: Existing original-source media insertion contract
+        run: node tools-home/tools/jokelets/tests/media-insert-browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/mixer-browser/node_modules/playwright
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-mixer-review
+          path: /tmp/gs-mixer-v30-qc/
+          retention-days: 14

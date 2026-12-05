@@ -153,6 +153,10 @@ CapLock R16 now produces a captioned composite and opens the same single-joke pr
 ### Other tools or workflows
 - Read [AGENTS.md](AGENTS.md), then locate and read the tool's own README, manifest, production handoff, and source. If a required document is absent, record the gap in the relevant index before acting; do not invent a file or a policy.
 
+## Dedicated production mixing — owner standing preference
+
+Automatic speech-triggered ducking is OFF by default. Use fixed passage reductions that include narration pauses, independent layer/channel levels, project-time progression and adjustable transitions. Extend and use the existing [Audio Mixer](tools-home/tools/mixer/README.md) in Vitals Tracker for full production work; keep in-chat playback lightweight. Retrieve the latest saved project recipe directly, preserve unspecified levels/offsets/rate, and distinguish the old in-chat reference values from current production passes. Do not infer a new exact number from a qualitative complaint. See current Command instructions and exact mixer review/release receipts.
+
 ## Mandatory operating checklist
 - Identify task, source-of-truth index, active release, current branch, and user-approved baseline.
 - Record source file revisions and preserve a recoverable rollback before editing.

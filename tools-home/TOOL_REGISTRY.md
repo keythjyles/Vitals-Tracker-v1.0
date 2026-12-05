@@ -15,7 +15,7 @@ Use the [full capability audit](audits/MEDIA_INSERT_AUDIT_20261203.md) and [shar
 | MotionLock | 0.1.10 | Preserve unrendered motion plan with original-source handoff |
 | WavLock | R1.9 | Source/cut audio into composition |
 | Sound Scrubber | R14.16 | Explicit approved-sound use; approval itself does not insert |
-| Audio Cue Mixer | 2.7 | Loaded source and cue-plan handoff |
+| Audio Mixer | 3.0 | Manual levels, progression and rendered mix |
 | PreviewLock cloud | R35 | Exact reviewed source/playhead into composition |
 | Jokelet Assembly | R1 · GS-TOOL-JOKELET-ASSEMBLY | Selected source/current completed render handoff |
 | Media Library / Wizard | R1 · GS-TOOL-FACTORY | Selected exact asset handoff preserving production stages |
@@ -46,7 +46,7 @@ For ownership, shared controls and approval of system changes, read the [GS vide
 | [MotionLock 0.1.9](tools/motionlock/) | Mark hard cuts, Z levels, pans and B-roll events | Local video and canvas preview with a timed event plan and handoff. The tool records the motion recipe. | Reuse transport and time readout. Keep the motion timeline and Z/B-roll controls. Validate downstream application of the plan. |
 | [WavLock R1.8](tools/wavlock/) | Pinch the waveform, trim audio and manage saved cuts | Web Audio decode and PCM WAV encoding. The device saves cut ranges with their original source. Shared Scribe records time and clip names. | Check phone pinch/pan, sample boundaries, saved clips and shared Scribe history. |
 | [Sound Scrubber R14.12](tools/sound-scrubber/) | Find, audition, rename, approve and reject candidate sounds | Audio list and same-browser approval ledger. New approvals save to the existing Google Drive Sound Effects folder. WavLock and SxLock use the shared effects bridge. | Share file and status treatment where useful. Keep discovery and audition controls on the list. |
-| [Audio Cue Mixer 2.8](tools/mixer/) | Audition multiple timed audio tracks against a video and save cue settings | Native media tracks synchronized to the video during preview. Exports a JSON cue plan. | Keep accessible as a shortcut. Its HTML media synchronization is a preview method. |
+| [Audio Mixer 3.0](tools/mixer/) | Mix narration, score and effects with independent progression and fixed passage reductions | Shared gain scheduling for WebAudio preview and offline WAV/MP4. Automatic speech ducking starts OFF. | Preserve source files; same-browser recovery and portable recipes. See exact review receipts. |
 | [PreviewLock R34 cloud](tools/previewlock/cloud-test.html) | Review saved media, inspect frame/time and open editor handoffs | Authenticated PreviewLock backend indexes Dropbox and supplies playback URLs. The player displays the stored source or review copy. | Keep explicit source identity and existing direct-open URLs. Check decoded playback against source before attributing an export defect to the viewer. |
 | [GS Studio R2](tools/studio/) | Select a joke, manage project assets and move between native phases | Same-origin iframe adapters and revisioned checkpoints on the project manifest. Media rendering is delegated to the active editor. | Keep project binding, save acknowledgement and native per-tool controls. |
 | [JokeLab R5](tools/jokelab/) and Joke Reports | Develop exact wording and variants, view reports and open production projects | Joke catalogs, saved text and hash handoffs. The workbench passes the selected joke identity to Studio. | Keep report and seed links, joke identity and exact text. |

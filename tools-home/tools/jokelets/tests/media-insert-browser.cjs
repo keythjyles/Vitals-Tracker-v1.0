@@ -37,12 +37,15 @@ async function transfer(page,pick){
  const ordinary=await context.newPage();await ordinary.goto(base+'/tools-home/tools/caplock/');await ordinary.waitForFunction(()=>!!document.documentElement.dataset.caplockDraftKey);
  ordinaryDraftKey=await ordinary.evaluate(async()=>{const key=document.documentElement.dataset.caplockDraftKey,{createProject}=await import('/tools-home/tools/caplock/core.mjs');const existing=createProject();existing.protocol.text='Existing ordinary composition must survive specialist handoffs.';localStorage.setItem(key,JSON.stringify(existing));return key;});
  await ordinary.close();ordinaryDraftText=await page.evaluate(key=>localStorage.getItem(key),ordinaryDraftKey);assert.match(ordinaryDraftText,/Existing ordinary composition/);
- await page.locator('#videoFile').setInputFiles(video);await page.locator('#file0').setInputFiles(sound);await page.waitForFunction(()=>document.getElementById('video').readyState>=2);
- await page.evaluate(()=>{v.currentTime=.8;$('bed').value='65';$('vol0').value='35';$('start0').value='.2';$('offset0').value='.1';$('dur0').value='1.5';$('fi0').value='.3';$('fo0').value='.2';update();});
- await page.waitForFunction(()=>Math.abs(document.getElementById('video').currentTime-.8)<.001);
+ await page.evaluate(()=>ProductionMixer.ready);
+ await page.locator('#videoFile').setInputFiles(video);await page.waitForFunction(()=>ProductionMixer.snapshot().tracks.some(t=>t.id==='bed'));
+ const scoreIndex=await page.evaluate(()=>ProductionMixer.snapshot().tracks.findIndex(t=>t.id!=='bed'));
+ await page.locator('#file'+scoreIndex).setInputFiles(sound);await page.waitForFunction(()=>ProductionMixer.diagnostics().loaded.length===2);
+ await page.evaluate(async()=>{const r=ProductionMixer.snapshot();r.tracks.find(t=>t.id==='bed').volume=65;const tr=r.tracks.find(t=>t.id!=='bed');Object.assign(tr,{volume:35,startSeconds:.2,offset:.1,sourceOut:1.6,fadeIn:.3,fadeOut:.2});await ProductionMixer.applyRecipe(r);ProductionMixer.seek(.8);});
  await page.locator('#compositionInsert button').click();const mixer=await transfer(page,'Sound source · GS_INSERT_SOUND.wav');
- assert.equal(mixer.sha256,hash(sound));assert.equal(mixer.origin.toolId,'GS-TOOL-MIXER');assert.equal(mixer.origin.sourceKind,'original');assert.equal(mixer.seconds,.8);assert.equal(mixer.frame,20);assert.equal(mixer.checkpoint.videoVolume,65);assert.equal(mixer.checkpoint.tracks[0].volume,35);assert.equal(mixer.checkpoint.tracks[0].offset,.1);assert.equal(mixer.checkpoint.rendered,false);
- assert.equal(await page.locator('#vol0').inputValue(),'35');assert.equal(await page.locator('#bed').inputValue(),'65');results.tests.push('Mixer actual audio File/hash, captured .8s, native mix checkpoint and unchanged levels');
+ const track=mixer.checkpoint.tracks.find(t=>t.id!=='bed');
+ assert.equal(mixer.sha256,hash(sound));assert.equal(mixer.origin.toolId,'GS-TOOL-MIXER');assert.equal(mixer.origin.sourceKind,'original');assert.equal(mixer.seconds,.8);assert.equal(mixer.frame,20);assert.equal(mixer.checkpoint.videoVolume,65);assert.equal(track.volume,35);assert.equal(track.offset,.1);assert.equal(mixer.checkpoint.rendered,false);
+ assert.equal(await page.locator('#vol'+scoreIndex).inputValue(),'35');assert.equal(await page.locator('#bed').inputValue(),'65');results.tests.push('Mixer actual audio File/hash, captured .8s, native mix checkpoint and unchanged levels');
 
  await page.goto(base+'/tools-home/tools/jokelets/');await page.waitForFunction(()=>!document.getElementById('sync').textContent.includes('Opening'));
  await page.locator('#addJoke').setInputFiles(video);await page.locator('#uploadConfirm').click();await page.locator('#assetDialog').waitFor({state:'hidden'});

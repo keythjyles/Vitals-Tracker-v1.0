@@ -1,0 +1,51 @@
+{
+  "schema": "GS-Production-Mixer-Independent-Review-1",
+  "status": "CHANGES_REQUIRED",
+  "reviewer": "/root/mixer_independent_review",
+  "creator": "/root",
+  "candidateCommit": "3c98b6b8ab5a601dc1336b85dd591f940d97858a",
+  "runtimeEvidence": {
+    "workflowRun": 47471804662,
+    "job": 145521887395,
+    "environment": "GitHub Actions Chromium151, synthetic180x320@25fps, independent deterministic8s fixture"
+  },
+  "passed": [
+    "Automatic speech ducking OFF on fresh project",
+    "Independent narration/score/effects source connection",
+    "Actual offline progression samples and endpoint hold",
+    "Actual master scaling without progression edits",
+    "Actual live25% WebAudio gain",
+    "Fixed40% reduction including silent narration pauses",
+    "Actual passage attack/release samples",
+    "Explicit opt-in speech ducking and immediate OFF",
+    "Source IN/OUT, placement and2x speed in actual PCM",
+    "Source replacement preserves mix settings"
+  ],
+  "issues": [
+    {
+      "id": "QC-RECOVERY-01",
+      "severity": "HIGH",
+      "observed": "Immediate reload after successful source replacement recovers score volume100 instead of saved50.",
+      "source": "Actual CI assertion100!==50 at qc-production-mixer.cjs recovery stage.",
+      "fix": "Persist the completed recipe before replacement/settings operations report success; retain browser checkpoint semantics."
+    },
+    {
+      "id": "QC-CONCURRENT-01",
+      "severity": "HIGH",
+      "observed": "Source-level race: render can validate old state while applyRecipe is awaiting restore; overlapping source loads lack identity generation guards.",
+      "source": "Independent source inspection. Runtime race regression added but not yet run.",
+      "fix": "Reserve operations before first await; block render during restore; cancel or serialize stale source writes."
+    }
+  ],
+  "pending": [
+    "Fixed recovery/race candidate independent recheck",
+    "Phone320/390px actual interaction",
+    "Final MP4 packet/timing preservation and independently decoded audio",
+    "Final exact source hashes"
+  ],
+  "limits": [
+    "Local Chromium binary unavailable; disposable download failed network. No local browser pass claimed.",
+    "Hosted browser fixtures do not establish physical Android behavior or subjective musical/voice quality.",
+    "No owner production media, schedules, providers or spending changed."
+  ]
+}

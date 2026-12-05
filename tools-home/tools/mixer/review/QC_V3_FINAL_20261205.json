@@ -1,0 +1,262 @@
+{
+  "schema": "GS-Production-Mixer-Independent-Review-1",
+  "status": "PASS_SCOPED_MIXER_RELEASE",
+  "reviewer": "/root/mixer_independent_review",
+  "creator": "/root",
+  "signedAt": "2026-12-05T03:22:04.075Z",
+  "toolId": "GS-TOOL-MIXER",
+  "version": "3.0",
+  "candidateCommit": "cea6d6297b82ad3c782762b0d25aaf2e57b0fda2",
+  "runtimeEvidence": {
+    "workflowRun": 47472586652,
+    "job": 145524449052,
+    "jobStatus": "SUCCESS",
+    "artifactId": 15911968282,
+    "artifactSha256": "a8180b84da46fd6857def0fc820f73513cf3b552522ec60816ca0b6d3a31be2e",
+    "environment": "GitHub Actions Chromium151, synthetic180x320@25fps, deterministic8s media. Independent reviewer fetched and inspected completed actual job logs."
+  },
+  "hashes": {
+    "index.html": "69e8a05e85f7b660f90bc7bdfc816cd5c4b1c1cabb5ac6161b9ebf23b804560d",
+    "mixer.css": "0878bb72e5934da8819612d8593ad071f3a7cce219f409ac31cf770f651b02cb",
+    "production-mixer.mjs": "aa23d343c01b6c8dc042c46aa5c55a1eb771534636163a68cb992fbe0a322592",
+    "mix-model.mjs": "7244da69257f0d26903c1398742ca5f594b10e90b1a6c9cdc7dd06812c7e241a"
+  },
+  "checks": [
+    {
+      "name": "Fresh production mixer automatic speech ducking is OFF"
+    },
+    {
+      "name": "Independent narration/score/effects sources connected without changing original video"
+    },
+    {
+      "name": "Actual offline samples follow gradual progression and hold endpoint",
+      "measure": [
+        {
+          "t": 1,
+          "amp": 0.040775901961287844,
+          "expected": 0.0408
+        },
+        {
+          "t": 3,
+          "amp": 0.05676661886000299,
+          "expected": 0.05680000000000001
+        },
+        {
+          "t": 5,
+          "amp": 0.06396286787881132,
+          "expected": 0.064
+        }
+      ]
+    },
+    {
+      "name": "Independent score master scales actual samples while retaining progression"
+    },
+    {
+      "name": "Actual live WebAudio output matches requested25% score level",
+      "live": {
+        "rms": 0.028277675428841246,
+        "playing": {
+          "playing": true,
+          "busy": false,
+          "restoring": false,
+          "sourceLoading": 0,
+          "playhead": 3.213403,
+          "contextState": "running",
+          "loaded": [
+            "bed",
+            "voice",
+            "score",
+            "fx"
+          ],
+          "nodes": 1
+        }
+      }
+    },
+    {
+      "name": "Fixed40% passage reduction stays constant across narration pauses",
+      "passage": [
+        {
+          "t": 1.6,
+          "ratio": 0.6000000245542353,
+          "narrationSilent": false
+        },
+        {
+          "t": 2.5,
+          "ratio": 0.6000000239119786,
+          "narrationSilent": true
+        },
+        {
+          "t": 3.5,
+          "ratio": 0.6000000250605714,
+          "narrationSilent": true
+        },
+        {
+          "t": 4.5,
+          "ratio": 0.6000000247205444,
+          "narrationSilent": false
+        },
+        {
+          "t": 5.5,
+          "ratio": 0.6000000247205485,
+          "narrationSilent": false
+        }
+      ]
+    },
+    {
+      "name": "Manual passage attack/release give expected gradual transition samples"
+    },
+    {
+      "name": "Speech ducking works only after explicit opt-in and stops immediately when OFF"
+    },
+    {
+      "name": "Source IN/OUT, placement and2x speed map actual sound to1..2.5s"
+    },
+    {
+      "name": "Replacing score preserves exact mix progression and fixed passages"
+    },
+    {
+      "name": "Browser reload recovers recipe and actual replacement audio"
+    },
+    {
+      "name": "Phone320/390px controls fit and adjacent playback works",
+      "layout": [
+        {
+          "width": 320,
+          "box": {
+            "x": 24,
+            "y": 402.453125,
+            "width": 178.046875,
+            "height": 40
+          },
+          "pb": {
+            "x": 208.046875,
+            "y": 392.578125,
+            "width": 89.953125,
+            "height": 44
+          }
+        },
+        {
+          "width": 390,
+          "box": {
+            "x": 30,
+            "y": 267.921875,
+            "width": 227.796875,
+            "height": 40
+          },
+          "pb": {
+            "x": 263.796875,
+            "y": 258.046875,
+            "width": 98.203125,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restore/render and overlapping-source races cannot mix the wrong source",
+      "race": {
+        "renderBlocked": true,
+        "reason": "Wait for media loading, settings restore or rendering to finish.",
+        "first": {
+          "ok": true
+        },
+        "second": {
+          "ok": true
+        },
+        "finalFile": "newest-source.wav"
+      }
+    },
+    {
+      "name": "Final MP4 retains all200 encoded video packets and exact timing"
+    },
+    {
+      "name": "Final MP4 audio independently decodes to requested25% source gain"
+    },
+    {
+      "name": "New mix resets automatic ducking OFF and clears current audio connections while retaining archived sources"
+    }
+  ],
+  "applicationErrors": [],
+  "originalSourceInsert": {
+    "passed": 5,
+    "applicationErrors": [],
+    "checks": [
+      "Mixer transfers exact original audio file/hash at0.8s/F20, retains65% bed and35% added sound/0.1s source offset, original sourceKind and rendered=false checkpoint.",
+      "Assembly transfers selected exact source/hash and unrendered sequence while retaining approval.",
+      "Factory retains exact image source/hash and wizard selection.",
+      "Factory retains exact audio source/hash and wizard selection.",
+      "Factory fits within320px viewport."
+    ]
+  },
+  "sourceReview": {
+    "accepted": "Reused tested SxLock cue/fade definitions and export callback. Independent layer/channel masters multiply established progression; manual passage reduction remains steady through speech pauses. Optional speech ducking off on fresh/new mixes. Actual video packets preserved on supported H264 integer-CFR path.",
+    "protectedSourcesUnchanged": [
+      "tools-home/tools/sxlock/export-engine.mjs",
+      "tools-home/tools/sxlock/mix-cues.mjs",
+      "tools-home/shared/clip-audio.mjs",
+      "tools-home/tools/caplock/source-audio.mjs",
+      "tools-home/tools/sxlock/sxlock.js",
+      "tools-home/shared/player-shell.mjs"
+    ],
+    "remoteIdentity": "All final runtime SHA256 values printed by hosted QC match current local files. Final production-mixer Git blob7c369785f4fbbffff1207032da256ed9433a8370 independently matches exact cea6d629 GitHub file read."
+  },
+  "issueResolutions": [
+    {
+      "id": "QC-RECOVERY-01",
+      "result": "RESOLVED",
+      "evidence": "Immediate completed-operation reload now recovers actual replacement sound and exact saved50% setting. Completed operations await flush; immediate recipe checkpoint retained."
+    },
+    {
+      "id": "QC-CONCURRENT-01",
+      "result": "RESOLVED",
+      "evidence": "Actual runtime blocks render during restore. Delayed first replacement cannot overwrite latest source; finalFile newest-source.wav and actual811Hz samples verified."
+    },
+    {
+      "id": "QC-MEASUREMENT-01",
+      "result": "RESOLVED_TEST_ERROR",
+      "evidence": "Initial final-AAC assertion used FFmpeg -ac1 equal-power stereo downmix. Independent standalone experiment established sqrt2 scaling; explicit pan=mono|c0=c0 fixes measurement without changing gain expectation or production audio."
+    }
+  ],
+  "remainingBlockers": [],
+  "separateDiagnostics": {
+    "cliplock": "Latest exact-commit PR ClipLock47472590276 and push ClipLock47472586531 both SUCCESS; earlier failure is not unresolved. No ClipLock production-source change was required.",
+    "historicalBaselineHarness": "The first temporary pinned-baseline diagnostic lacked its local test server and rg command; that failed harness established no baseline conclusion. It is removed before release. No baseline proof is claimed or required for the current passing ClipLock result."
+  },
+  "limits": [
+    "No physical Android test, subjective listening or musical/voice quality acceptance. Synthetic WebAudio/PCM and encoded-media checks establish technical behavior only.",
+    "No browser preview in local execution environment; browser binary absent and disposable download network failed. Actual hosted Chromium tests supplied runtime evidence.",
+    "Browser recovery and portable recipe behavior do not establish durable cloud-save or cross-device source recovery.",
+    "This is exact source/runtime acceptance. Main merge, Pages deployment and live deployed-byte verification require their own evidence.",
+    "No owner production media, account settings, schedules, provider publishing, paid generation or spending changed by independent review."
+  ],
+  "regressionChecks": {
+    "evidence": "Independent reviewer fetched current exact-commit workflow results through connected GitHub.",
+    "candidateCommit": "cea6d6297b82ad3c782762b0d25aaf2e57b0fda2",
+    "pullRequestRuns": {
+      "Production mixer": {
+        "run": 47472590226,
+        "status": "SUCCESS"
+      },
+      "SxLock": {
+        "run": 47472590270,
+        "status": "SUCCESS"
+      },
+      "ClipLock": {
+        "run": 47472590276,
+        "status": "SUCCESS"
+      },
+      "CapLock": {
+        "run": 47472590252,
+        "status": "SUCCESS"
+      },
+      "Command": {
+        "run": 47472590254,
+        "status": "SUCCESS"
+      }
+    },
+    "pushClipLock": {
+      "run": 47472586531,
+      "status": "SUCCESS"
+    }
+  }
+}
