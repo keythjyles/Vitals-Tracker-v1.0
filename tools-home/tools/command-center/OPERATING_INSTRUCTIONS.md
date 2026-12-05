@@ -22,6 +22,14 @@ Use the existing repository and [Command Center](https://gs-previewlock-api.onre
 
 Flow browser access is verified for Keyth's designated Pro account. Read [Flow access and working notes](FLOW_ACCESS.md) for the exact account/project, secure sign-in route, observed 10-credit Lite generation settings, visual-edit and dialogue limits, and review/delivery requirements. Reuse the existing authenticated session for authorized work before asking Keyth to repeat sign-in; actual browser access and current paid-action scope still require verification.
 
+## Standing audio production preference and dedicated mixer
+
+Owner direction, December 4, 2026: **Automatic speech-triggered ducking OFF by default.** Automatic ducking remains an optional explicit opt-in feature. Lower a score by a fixed percentage over a selected passage, including narration pauses; allow project-time volume progression, independent layer/channel volume without rewriting that progression, and adjustable transition durations. Do not add word-by-word automatic pumping to a production mix.
+
+Use the existing [Vitals Tracker Audio Mixer](https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/mixer/) for the full mobile production controls, keeping in-chat playback lightweight. Its [current operation](../mixer/README.md) defines the implementation, recovery, source preservation and actual render limits. Read the project's latest saved source-bound recipe before substituting a score. A new score comparison changes only that score and retains the narration, effects, picture and exact saved mix. Preserve natural musical resolution; a technical duration/hash check does not establish an accepted ending.
+
+The general Five Lessons figures in the historical in-chat protocol below are not the latest production pass. R4 natural60.28s records narration45→75%, score+FX18→50%,0..40s then hold, with exact source offsets+0.023844/−0.023777s. Later project indexes may add fixed passage reductions or a tail; consult that current index before rendering and preserve unspecified settings. Never infer a new numeric level from a complaint that50% is too high.
+
 ## InChat MixLock — automatic discovery and exact audio settings
 
 **InChat MixLock · GS-TOOL-INCHAT-MIXLOCK · R2** is the existing in-chat tool for narration/score levels and volume transitions. Use it when Keyth asks in ordinary conversation to mix narration and music, change their levels, or audition a transition. No special invocation phrase, pasted prompt, URL, configuration or downloaded source kit is required from Keyth. The agent reads the [canonical protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/INCHAT_MIXLOCK.md), retrieves its private source kit and the project's existing audio through the connected files, and opens the actual mixer in the conversation.
