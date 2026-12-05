@@ -74,13 +74,13 @@ function providerFields() {
 }
 async function load({settings = true} = {}) {
  state = await api(); $('#workspace').hidden = false; $('#signin').hidden = true;
- $('#connections').textContent = 'App inbox: connected · Email: ' + (state.emailConnected ? 'connected' : 'connection needed') +
-  ' · SMS: ' + (state.sms.enabled && state.sms.credentialsSaved ? 'configured' : 'setup needed') + ' · Cloud events: authenticated';
+ $('#connections').textContent = 'SMS: ' + (state.sms.enabled && state.sms.credentialsSaved ? 'ready' : 'setup needed') +
+  ' · Email: ' + (state.emailConnected ? 'ready' : 'connection needed') + ' · App inbox: ready';
  $('#webhook').textContent = location.origin + '/api/gs-comms/clicksend';
  const textbelt = state.sms.provider === 'textbelt', compose = $('#compose').elements;
  compose.smtp.disabled = textbelt; if (textbelt) compose.smtp.checked = false;
  $('#sms-reply-help').hidden = textbelt;
- $('#sync').textContent = textbelt ? 'Check delivery receipts and email replies' : 'Get text and email replies';
+ $('#sync').textContent = 'Check replies';
  keyEditor.update(state); if (settings) renderSettings(); renderMessages(); targets();
 }
 async function run(action) {
@@ -119,6 +119,7 @@ $('#settings').addEventListener('submit', event => { event.preventDefault(); run
  }); });
 $('#compose').addEventListener('input', event => {
  const fields = $('#compose').elements;
+ if (event.target.name === 'email' && fields.email.checked) $('#message-options').open = true;
  if (event.target.name === 'sms' && fields.sms.checked) fields.smtp.checked = false;
  if (event.target.name === 'smtp' && fields.smtp.checked) fields.sms.checked = false;
  targets();

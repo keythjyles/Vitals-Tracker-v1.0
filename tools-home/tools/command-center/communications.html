@@ -1,11 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>GS Messages · GS-TOOL-COMMS · R1.3</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
-<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.3</small></div><a href="/command/">Command Center</a></header>
+<title>GS Messages · GS-TOOL-COMMS · R1.4</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
+<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.4</small></div><a href="/command/">Command Center</a></header>
 <p id="notice" role="status" aria-live="polite">Connecting…</p><a id="signin" href="/oauth/gs-command/start" hidden>Sign in with your existing Google connection</a>
 <main id="workspace" hidden>
-<div class="actions"><button id="refresh" type="button">Refresh</button><button id="sync" type="button">Get text and email replies</button></div>
 <p id="connections"></p>
+<section id="composer-panel" aria-labelledby="compose-title"><h2 id="compose-title">Send a message</h2>
+<form id="compose">
+<fieldset><legend>To</legend><label class="check"><input type="checkbox" name="keyth" checked>Keyth</label><label class="check"><input type="checkbox" name="timmy">Timmy</label></fieldset>
+<p id="destinations" class="muted"></p>
+<fieldset><legend>Send through</legend><label class="check"><input type="checkbox" name="inapp" checked>App inbox</label><label class="check"><input type="checkbox" name="sms">SMS</label><label class="check"><input type="checkbox" name="email">Email</label></fieldset>
+<label>Message<textarea name="text" rows="4" maxlength="12000" required></textarea></label>
+<details id="message-options"><summary>Subject and email-to-text</summary><label>Subject<input name="subject" value="GS message" maxlength="300" required></label><label class="check"><input type="checkbox" name="smtp">Email to text</label></details>
+<p id="segments" class="muted"></p><div class="actions"><button id="new-message" type="button">New message</button><button id="send">Send message</button></div></form></section>
+<details id="settings-panel"><summary>Settings</summary>
 <section aria-labelledby="key-title"><h2 id="key-title">SMS API key</h2><p><a href="/command/messages/key/">Open key page</a></p><p id="key-summary">Checking saved key…</p>
 <p id="key-status" role="status" aria-live="polite"></p>
 <form id="key-editor" autocomplete="off">
@@ -16,14 +24,7 @@
 <label class="check"><input name="keyEnabled" type="checkbox" checked>Enable text sending after saving.</label>
 <div class="actions"><button id="refresh-key" type="button">Refresh key status</button><button id="cancel-key" type="button" hidden>Cancel replacement</button><button id="replace-key" type="button" hidden>Replace key</button><button id="save-key" disabled>Save key and enable texts</button></div>
 </form><p class="muted">Saving verifies the key without sending a text. Your saved key stays hidden and is stored encrypted.</p></section>
-<section aria-labelledby="compose-title"><h2 id="compose-title">Send a message</h2>
-<form id="compose">
-<fieldset><legend>To</legend><label class="check"><input type="checkbox" name="keyth" checked>Keyth</label><label class="check"><input type="checkbox" name="timmy">Timmy</label></fieldset>
-<p id="destinations" class="muted"></p>
-<fieldset><legend>Send through</legend><label class="check"><input type="checkbox" name="inapp" checked>App inbox</label><label class="check"><input type="checkbox" name="sms">Text message</label><label class="check"><input type="checkbox" name="email">Email</label><label class="check"><input type="checkbox" name="smtp">Email to text</label></fieldset>
-<label>Subject<input name="subject" value="GS message" maxlength="300" required></label><label>Message<textarea name="text" rows="4" maxlength="12000" required></textarea></label>
-<p id="segments" class="muted"></p><div class="actions"><button id="new-message" type="button">New message</button><button id="send">Send message</button></div></form></section>
-<details id="settings-panel"><summary>Connections and recipients</summary><p>Save recipient details here. The API key has its own save control above; a contact error cannot block it.</p>
+<h2>Recipients</h2><p>Save recipient details here. The API key has its own save control; a contact error cannot block it.</p>
 <form id="settings">
 <h3>Keyth</h3><label>Email<input name="keythEmail" type="email" autocomplete="email"></label><label>Mobile number<input name="keythPhone" type="tel" placeholder="+1…" autocomplete="tel"></label><label class="check"><input name="keythConsent" type="checkbox">Keyth agrees to receive texts at this number.</label>
 <h3>Timmy</h3><label>Email<input name="timmyEmail" type="email"></label><label>Mobile number<input name="timmyPhone" type="tel" placeholder="+1…"></label><label class="check"><input name="timmyConsent" type="checkbox">Timmy agrees to receive texts at this number.</label>
@@ -32,5 +33,5 @@
 <button>Save connections</button></form>
 <p>Email replies can be sent to grill.sergeant.collection+gs00@gmail.com.</p><p id="sms-reply-help">Use ClickSend’s inbound URL rule to notify this app at <span id="webhook"></span>.</p>
 </details>
-<section aria-labelledby="inbox-title"><h2 id="inbox-title">Messages and receipts</h2><p class="muted">Refresh retrieves saved messages. Get replies checks the providers. Messages do not automatically wake a ChatGPT conversation.</p><div id="messages"></div><button id="older" type="button" hidden>Older saved messages</button></section>
+<section id="inbox-panel" aria-labelledby="inbox-title"><div class="inbox-toolbar"><h2 id="inbox-title">Messages and receipts</h2><div class="actions"><button id="refresh" type="button">Refresh</button><button id="sync" type="button">Check replies</button></div></div><p class="muted">Refresh loads saved messages. Check replies checks delivery and email replies. Messages do not automatically wake a ChatGPT conversation.</p><div id="messages"></div><button id="older" type="button" hidden>Older saved messages</button></section>
 </main></body></html>

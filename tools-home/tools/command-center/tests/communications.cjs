@@ -37,6 +37,23 @@ const {resolve} = require('node:path');
   await page.locator('#signin').waitFor({state: 'visible'}); assert.equal(await page.locator('#workspace').isVisible(), false);
   assert.equal(await page.locator('body').innerText().then(text => text.includes('+15551234567')), false);
   await page.locator('#signin').click(); await page.getByText('Messages ready.', {exact: true}).waitFor();
+  // Everyday sending comes first; setup stays closed until explicitly requested.
+  for (const width of [390, 360, 320]) {
+   await page.setViewportSize({width, height: 844});
+   const layout = await page.evaluate(() => {
+    const composer = document.querySelector('#composer-panel'), settings = document.querySelector('#settings-panel'), inbox = document.querySelector('#inbox-panel');
+    const send = document.querySelector('#send').getBoundingClientRect(), text = document.querySelector('#compose textarea').getBoundingClientRect();
+    return {first: document.querySelector('main>section').id, settingsClosed: !settings.open,
+     composerBeforeSettings: Boolean(composer.compareDocumentPosition(settings) & Node.DOCUMENT_POSITION_FOLLOWING),
+     inboxOutsideSettings: !inbox.closest('details'), keyVisible: document.querySelector('#key-editor').getClientRects().length > 0,
+     fits: document.documentElement.scrollWidth <= innerWidth, sendInView: send.top >= 0 && send.bottom <= innerHeight,
+     messageInView: text.top >= 0 && text.bottom <= innerHeight};
+   });
+   assert.deepEqual(layout, {first: 'composer-panel', settingsClosed: true, composerBeforeSettings: true,
+    inboxOutsideSettings: true, keyVisible: false, fits: true, sendInView: true, messageInView: true});
+   assert.equal(await page.locator('#compose textarea').isEditable(), true);
+  }
+  await page.locator('#compose textarea').fill('Unsent composer draft');
   assert.equal(await page.locator('#messages img').count(), 0); assert.equal(await page.locator('#messages article').count(), 100);
   await page.getByRole('button', {name: 'Older saved messages'}).click();
   await page.getByText('Older saved messages loaded.', {exact: true}).waitFor(); assert.equal(await page.locator('#messages article').count(), 105);
@@ -67,6 +84,7 @@ const {resolve} = require('node:path');
   assert.equal(await keyInput.inputValue(), ''); assert.equal(await keyInput.isDisabled(), true);
   assert.equal(await page.locator('input[name=timmyPhone]').inputValue(), 'not a phone');
   assert.equal(data.contacts.timmy.phone, ''); assert.equal(data.sms.enabled, true);
+  assert.equal(await page.locator('#compose textarea').inputValue(), 'Unsent composer draft');
   await page.getByRole('button', {name: 'Save connections', exact: true}).click();
   await page.getByText('Check Timmy’s mobile number, or leave it empty.', {exact: true}).waitFor();
   assert.equal(await keyInput.isDisabled(), true); assert.equal(verifications.length, 1);
@@ -104,6 +122,10 @@ const {resolve} = require('node:path');
   await keyPage.getByText('An API key is saved and locked. The key is never displayed.', {exact: true}).waitFor();
   assert.equal(await keyPage.locator('input[name=apiKey]').isDisabled(), true); assert.equal(await keyPage.locator('input[name=apiKey]').inputValue(), '');
   assert.equal(await keyPage.evaluate(() => localStorage.length + sessionStorage.length), 0); await keyPage.close();
+  await page.locator('#settings-panel > summary').click();
+  assert.equal(await page.locator('#settings-panel').getAttribute('open'), null);
+  assert.equal(await page.locator('#compose textarea').inputValue(), 'Unsent composer draft');
+  assert.equal(await page.locator('#messages').isVisible(), true);
   await page.locator('#compose input[name=sms]').check(); await page.locator('#compose textarea').fill('Synthetic interrupted send');
   await page.locator('#send').click(); await page.getByText('Delivery is unconfirmed. Check the receipts before sending again.', {exact: true}).waitFor();
   assert.equal(sends, 1); await page.locator('#send').click();
@@ -114,6 +136,6 @@ const {resolve} = require('node:path');
   await page.locator('#compose textarea').fill('Corrected synthetic send'); await page.locator('#send').click();
   await page.getByText('Delivery is unconfirmed. Check the receipts before sending again.', {exact: true}).waitFor(); assert.equal(sends, 2);
   assert.deepEqual(errors, []); assert.deepEqual(external, []);
-  console.log('PASS: 390/360/320px private inbox, escaped content, older-message access, separate key save with invalid contact, saved-key lock/replacement/cancel/reload, Textbelt provider draft isolation, ambiguous-send dedup, preflight correction; synthetic providers only');
+  console.log('PASS: 390/360/320px send-first composer in view, collapsed settings with retained draft, visible private inbox, escaped content, older-message access, separate key save with invalid contact, saved-key lock/replacement/cancel/reload, Textbelt provider draft isolation, ambiguous-send dedup, preflight correction; synthetic providers only');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
