@@ -1,0 +1,213 @@
+{
+  "schema": "GS-Communications-Release-1",
+  "version": "1.4",
+  "state": "LIVE_TWO_WAY_VERIFIED",
+  "sessionId": "GS-A0-20261204T204042402Z-BF2E9EAD",
+  "appUrl": "https://gs-previewlock-api.onrender.com/command/messages/",
+  "baseline": "49d41754622cae72f6998dfa4d3c3f5b32c60016",
+  "codeCommit": "090e3efd243433793001cb6685651a4815c63340",
+  "mergeCommit": "170d97e6c0d849d688f2ed9708524ae37fd66dbe",
+  "testedTree": "73bd40c132c39a568d3bea039f82e208bfa5c49f",
+  "pr": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/80",
+  "behavior": [
+    "Composer first; all connection and recipient settings collapsed",
+    "Separate key page and verified saved-key lock retained",
+    "Hidden optional subject cannot block SMS",
+    "Signed Textbelt callbacks bind a current key, known outbound reference and saved caller before private intake",
+    "Keyth-only email relay with durable reservation and no ambiguous send replay",
+    "Existing event-based mail watch gives conversational responses; email preferred while SMS stays available"
+  ],
+  "verification": {
+    "serviceChecks": 240,
+    "focusedChecks": 36,
+    "newInboundChecks": 13,
+    "phoneWidths": [
+      390,
+      360,
+      320
+    ],
+    "actualPrRuns": [
+      {
+        "id": 47486432440,
+        "name": "LyricLock independent acceptance",
+        "status": "completed",
+        "result": "success"
+      },
+      {
+        "id": 47486432415,
+        "name": "GS Command regression",
+        "status": "completed",
+        "result": "success"
+      },
+      {
+        "id": 47486432460,
+        "name": "GS Studio checks",
+        "status": "completed",
+        "result": "success"
+      },
+      {
+        "id": 47486432428,
+        "name": "ClipLock cutter checks",
+        "status": "completed",
+        "result": "success"
+      }
+    ],
+    "actualMainRuns": [
+      {
+        "id": 47486597953,
+        "name": "LyricLock independent acceptance",
+        "result": "success",
+        "status": "completed"
+      },
+      {
+        "id": 47486597938,
+        "name": "GS Studio checks",
+        "result": "success",
+        "status": "completed"
+      },
+      {
+        "id": 47486597975,
+        "name": "GS Command regression",
+        "result": "success",
+        "status": "completed"
+      },
+      {
+        "id": 47486597943,
+        "name": "ClipLock cutter checks",
+        "result": "success",
+        "status": "completed"
+      },
+      {
+        "id": 47486597361,
+        "name": "pages build and deployment",
+        "result": "success",
+        "status": "completed"
+      }
+    ],
+    "commandJob": 145569082675,
+    "independentReviews": {
+      "uiCreator": "/root/key_save_repair",
+      "backendCreator": "/root/textbelt_inbound",
+      "uiReviewer": "/root",
+      "backendAndProtocolReviewer": "/root/comms_inbound_review",
+      "backendReviewSha256": "13b0d31ec5c5329c3d5522a4d91a691af2bcd39ccaaaf757a822629af6f096c9",
+      "protocolReviewSha256": "d3823970f7b619e0ad5ad6b27fcf76a66eda05000c5690465a548878eae43f83",
+      "monitorAndConversationDraftReviewer": "/root/key_save_repair",
+      "monitorPrefixSha256": "3b20d67bb946d7eaa13e3ea94123c5bc19cf34f400b9cccd8a1128fb968818ff",
+      "conversationDraftSha256": "a605d618ffa752ba60a5ea0bf1c07efd12f97b4bd8e1a387e00e1d79cd70e646"
+    },
+    "correctedBeforeRelease": [
+      "Closed-details geometry fixture replaced with actual visibility check",
+      "Hidden required Subject removed and actual SMS default-subject path tested"
+    ],
+    "liveFrontendHashesVerified": 3
+  },
+  "deployment": {
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "deployId": "dep-dc9qgvnlk1mc7385l26g",
+    "status": "live",
+    "liveAt": "2026-12-05T06:02:25.404933Z",
+    "commit": "170d97e6c0d849d688f2ed9708524ae37fd66dbe",
+    "allThreeAutomaticCommitsIgnored": true,
+    "onlyGsRoutingEnvironmentMerged": true,
+    "privateRoutingValue": "Configured privately; not published",
+    "otherServicesDeployed": false
+  },
+  "monitor": {
+    "existingTaskId": "6aeb6c867c488191be4f69c8225abd43",
+    "title": "Personal AgentMail Watch",
+    "newAutomationCreated": false,
+    "newInboxCreated": false,
+    "schedulePreserved": "BEGIN:VEVENT\nX-UNSCHEDULED:1\nEND:VEVENT",
+    "enabledPreserved": true,
+    "triggersChanged": false,
+    "promptOnlyUpdateExactReadbackAt": "2026-12-05T06:11:51.571525Z",
+    "oldInstructionsRetained": true,
+    "concurrentLoopGuardAndHouseholdUpdatesPreserved": true,
+    "adapterNote": "The AgentMail-specific update wrapper did not own this legacy subscription; the existing general automation prompt-only update succeeded. Actual inbound events then woke the same existing task.",
+    "eventRunStartedAt": "2026-12-05T06:15:28.171404Z",
+    "laterEventRunStartedAt": "2026-12-05T06:18:49.586187Z",
+    "continuousExecutionClaimed": false
+  },
+  "actualMilestones": {
+    "paidKeySavedPrivately": true,
+    "priorOwnerSmsTestConfirmedByOwner": true,
+    "newReplyConnectedSmsAcceptedAt": "2026-12-05T06:13:20Z",
+    "privateInboundRepliesObserved": 3,
+    "firstActualInboundAt": "2026-12-05T06:14:30.840Z",
+    "secondActualInboundAt": "2026-12-05T06:15:12.193Z",
+    "firstRelayArrivedAt": "2026-12-05T06:14:38.850Z",
+    "relayEmailAuthentication": "SPF/DKIM/DMARC pass",
+    "automaticSmsReplySavedAndAcceptedAt": "2026-12-05T06:16:43Z",
+    "actualIncomingReplyBoundToAutomaticSmsAt": "2026-12-05T06:18:37.246Z",
+    "initialEmailArrivedInOwnerInbox": true,
+    "automaticEmailReplySentAt": "2026-12-05T06:17:50.804Z",
+    "ownerEmailFollowupObservedAt": "2026-12-05T06:19:22Z",
+    "roundTripSmsVerified": true,
+    "roundTripEmailVerified": true,
+    "privateBodiesPhonesKeysAndMessageIds": "Retained only in authenticated journal/provider records; omitted here"
+  },
+  "boundaries": [
+    "Old tests without reply callback cannot be retroactively imported",
+    "Only the current key/provider can verify callbacks; replacing it stops validation of old-key callbacks",
+    "Provider lacks inbound event IDs; consecutive identical text to the same parent within fifteen minutes can be coalesced",
+    "Relay acceptance, monitored-inbox arrival, event execution and an actual answer are separate milestones",
+    "Existing authentication/consent/approval rules still apply; correspondence cannot authorize protected actions",
+    "No guarantee of uninterrupted operation or fixed response latency"
+  ],
+  "purchasesByThisRun": 0,
+  "newServicesOrBoardWorkers": 0,
+  "sourceFiles": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms.mjs",
+      "sha256": "fa1630339976923218b4185d4ef6601be2ce2350d15a1842d65695dec6e0a16f",
+      "blob": "2b35a8f607526f7fede518e7b459fd51e7786dab"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms-textbelt.mjs",
+      "sha256": "9b4a89e40cd6ee98c725bd43b94da847b8366ad5718cacf98d8566e9e213fc43",
+      "blob": "37bb48629663a2c9b6f34afc79fb0844e110c017"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms.test.mjs",
+      "sha256": "4bf065e454d48673fdb09585a3dbd143e03bf6eef36c5e03b2a9687436893c3c",
+      "blob": "e53c0513bd0a3a56c154ff6ca1466c27efd48f66"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms-inbound.mjs",
+      "sha256": "ce3be0ccb9042661224ffccb359410490f7e079b947a2d47febd6e1230bb310a",
+      "blob": "d6ac60d07cf6a6d6b802150cc29766347a0569f4"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms-inbound.test.mjs",
+      "sha256": "9eb4e491d85bb2a853e5fc6cf4852ecd0df471bfbcc8dc526c281208e27de830",
+      "blob": "23608a354309cd7320ed3731c94a81aa51ebf9c6"
+    },
+    {
+      "path": "tools-home/tools/command-center/communications.html",
+      "sha256": "d3ab29a87254f0556a74adb4ed24bdee20a5c3fa8c89a4f07fb7d987716cd5bc",
+      "blob": "2dd0717a010e388c8e38d055ba372230236577bd"
+    },
+    {
+      "path": "tools-home/tools/command-center/communications.mjs",
+      "sha256": "1279787e1dad2620fd6c4cfb4eda3958a3867be4e1c500cba86bcc792d3d1cd8",
+      "blob": "1d8b56c066e2f5debf5a3cebbabfcdd7167374e9"
+    },
+    {
+      "path": "tools-home/tools/command-center/communications.css",
+      "sha256": "53bbaa08a80299650b085406fec680631da282f1581361ffcb2f9dba50316a88",
+      "blob": "5b528e190136177fc2b12c26b7eb2c852ba9e585"
+    },
+    {
+      "path": "tools-home/tools/command-center/tests/communications.cjs",
+      "sha256": "e9d17ef4ba299ab019b88d3f13a88fd3885c6d84698bb7fd476cfd5754672b7f",
+      "blob": "f7f1d56effd1802360fe93095531db29d9b96bfd"
+    },
+    {
+      "path": "tools-home/tools/command-center/COMMUNICATIONS.md",
+      "sha256": "cc212e8f3d9e81ff827dce31e0cfd73482eaaf046313eb8921348265b73b42bb",
+      "blob": "1dd6dae6b0d7150271b38b28d4b9a4884a46a745"
+    }
+  ]
+}
