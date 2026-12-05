@@ -1,0 +1,14 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A0-20261204T204042402Z-BF2E9EAD",
+  "event": {
+    "id": "gs00-comms-key-lock-contact-20261205-BF2E9EAD",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "text": "SIGNED GS-A0-20261204T204042402Z-BF2E9EAD | Owner has provider key and reports saved state unclear; directs saved key locked with explicit click to replace. New owner screenshot shows actual invalid contact error on R1.2, SMS setup needed. Current own retained authenticated page refreshed read-only; no successful SMS or new key-save receipt is visible. Investigating optional-contact validation and independent key-only save flow before any resend or key re-entry request. Preserve existing test1 authorization, budget, own identity and private data boundaries. No provider SMS or key readback performed.",
+    "nextAction": "Reconcile real saved key status, fix contact/key save UX, implement saved/locked replacement control and independent exact-version review, deploy GS-only. Resume exactly one test1 after connection confirmed.",
+    "blockers": "Existing key save is unconfirmed; investigate invalid contact error. Do not expose key or require shared-browser handoff.",
+    "supportOnly": true
+  }
+}
