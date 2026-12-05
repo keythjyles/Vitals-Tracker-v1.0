@@ -2,7 +2,7 @@
   "schema": "GS-Communications-Release-1",
   "version": "1.2",
   "toolId": "GS-TOOL-COMMS",
-  "state": "CANDIDATE",
+  "state": "LIVE_PROVIDER_PENDING",
   "baseline": "1cfbcd6380742de1911ecbf67c2badb55935fbb3",
   "branch": "gs-comms-textbelt-r12-20261204-bf2e9ead",
   "ownerSession": "GS-A0-20261204T204042402Z-BF2E9EAD",
@@ -27,7 +27,7 @@
       "failed": 0
     },
     "syntax": "passed",
-    "browser": "CI pending; local Chromium unavailable"
+    "browser": "Actual GitHub390/360/320px private-inbox/provider-switch/key-clear/dedup fixture passed, along with original owner/browser fixture; synthetic providers only."
   },
   "independentReview": {
     "state": "PASS",
@@ -57,10 +57,39 @@
     "apiKeyCreated": false
   },
   "release": {
-    "codeCommit": null,
-    "pullRequest": null,
-    "mergeCommit": null,
-    "deployment": null
+    "codeCommit": "23a4458d3594205315fee0e67d49a15b1c73c14c",
+    "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/77",
+    "mergeCommit": "b0dc89c45682e71f067b5b0dab366c18ec2fa562",
+    "prCI": {
+      "command": 47451642101,
+      "commandJob": 145454677084,
+      "studio": 47451641882,
+      "cliplock": 47451641858,
+      "lyriclock": 47451641888,
+      "result": "all4success"
+    },
+    "mainCI": {
+      "command": 47451975348,
+      "studio": 47451975298,
+      "cliplock": 47451975252,
+      "lyriclock": 47451975351,
+      "result": "all4success"
+    },
+    "deployment": {
+      "serviceId": "srv-dberk21srm7s73d4kqr0",
+      "id": "dep-dc9lbh3rjlhs73fdd4u0",
+      "status": "live",
+      "finishedAt": "2026-12-05T00:08:40.071276Z",
+      "onlyGS": true,
+      "allThreeServicesIgnoredAutomaticCommit": true
+    },
+    "liveVerification": {
+      "privateOwnerPage": "R1.2 Messages ready; original cloud setup message and Saved in app receipt retained after service replacement",
+      "textbeltForm": "Selected; username/sending-number fields hidden; no settings save, key creation or send",
+      "htmlSha256": "7367cce9627a4d17272c271c1bad6e0534fdd4f6e9f294fd6ace83061bddc551",
+      "scriptSha256": "975809f503cf7218002887a365a63f90ba6a9ab6b7b804bf644542239b7f5961",
+      "cssSha256": "6511a2cb0fd37730730948b87cb43ab4ee6d31db8b75e6ec60934f83ac31079e"
+    }
   },
   "boundaries": [
     "No paid request or external send as a deployment probe",
