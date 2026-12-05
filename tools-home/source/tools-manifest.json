@@ -75,14 +75,20 @@
     {
       "tool": "mixer",
       "source_file": "GS_FIRESIDE_WOLF_CUE_MIXER_v2.3_LIGHTWEIGHT.html",
-      "source_version": "2.7",
-      "source_sha256": "509a521f133eb36112419bca7ae20616124f41448f12de865daf1e0a3a8ad6a3",
+      "source_version": "3.0",
+      "source_sha256": "69e8a05e85f7b660f90bc7bdfc816cd5c4b1c1cabb5ac6161b9ebf23b804560d",
       "hub_revision": "hub.1",
       "source_preserved": "tool-sources/GS_FIRESIDE_WOLF_CUE_MIXER_v2.3_LIGHTWEIGHT.html",
       "hosted_path": "tools/mixer/index.html",
-      "changes": "Added common home, handoff-note import and Export to ChatGPT controls; tool editing logic retained.",
-      "verification": "Syntax and build checks; no phone browser/media render test.",
-      "description": "Audition timed audio tracks and open exact loaded media with its cue-plan checkpoint in the shared composer."
+      "changes": "Independent masters, timeline progression, fixed passage reductions, explicit optional speech ducking OFF, recovery and one-button WAV/MP4 render.",
+      "verification": "See tools/mixer/review/ for exact independent runtime and deployment receipts.",
+      "description": "Mix narration, score and effects while retaining progression; render with original picture packets.",
+      "runtime_files_sha256": {
+        "index.html": "69e8a05e85f7b660f90bc7bdfc816cd5c4b1c1cabb5ac6161b9ebf23b804560d",
+        "production-mixer.mjs": "d914cc87f4cb9699a8dc7a7d25999cbda6d873e5357b744c1fdd4fac5773717b",
+        "mix-model.mjs": "7244da69257f0d26903c1398742ca5f594b10e90b1a6c9cdc7dd06812c7e241a",
+        "mixer.css": "0878bb72e5934da8819612d8593ad071f3a7cce219f409ac31cf770f651b02cb"
+      }
     },
     {
       "tool": "sxlock",
