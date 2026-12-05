@@ -1,0 +1,12 @@
+{
+  "schema": "GS-Command-Request-1",
+  "sessionId": "GS-A0-20261205T034327405Z-513CE12C",
+  "event": {
+    "id": "version-desk-kb-r2-recenter-20261205T185021711Z",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "text": "Version Desk | Owner requests stronger, steadier camera push and centered face before scene2. Signed GS-A0-20261205T034327405Z-513CE12C. Actual owner: 'Needs a stronger, steadier push to get his face as centered as it can get before we cut to scene 2.' Rebuild R2 from unchanged original emailed HeyGen avatar SHAa914f5ff5f85b13dd7ed27619ff0723ba06c01ae8cc951b24a1cfd52466671ad and original alpha-titleR1 SHA3992ee5551cf0e7ceb4e5ed8af40e442aac9bbbf69b0d08b5e12a64af95b2638; preserve R1 candidate08ac37... separately, don't compound zoom on already-transformedR1. Keep graphic fullframe1, clear1s, original25fps/175pictureframes/7s plusAAC7.008s. R2 implementation audition: linear1.00→1.60 zoom fromframe25(t1s)to174(t6.96), twiceR1's absolute zoomprogression, and concurrent steady recenter of face point towardcanvascenter[540,960] instead ofholding offcenterR1anchor. Starting face reference[440,825] and endpointcrop preflight inspected before fullrender; numeric60% is implementation choice under requested stronger push, not verbatim owner-setting. Use higher subpixel processing for steadier movement; no initial framingjump or easingdelay aftertextclear. Originalaudio streamcopy, title timing/design and alloriginalfiles preserved. Scene2 is not being recut or claimed matched without its actual frame; this is opening endpoint composition for the existing cut. Fresh boardrev01661e76297e2a00000000338214c31 COMMAND, no directedmessages.",
+    "blockers": "R2 render and independent motion/framing review pending.",
+    "nextAction": "Render stronger linear zoom with recenter on the actual video, verify endpoint/continuity/audio, independently review and deliverR2 as current review candidate."
+  }
+}
