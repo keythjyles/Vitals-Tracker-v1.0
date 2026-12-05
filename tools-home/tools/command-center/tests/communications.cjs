@@ -9,7 +9,7 @@ const {resolve} = require('node:path');
  const {emptyCommunications} = await load('gs-comms-store.mjs');
  const {CommandError} = await load('gs-command.mjs');
  const {SmsError} = await load('gs-comms-clicksend.mjs');
- let connected = false, sends = 0, revision = 1, data = emptyCommunications(); const verifications = [];
+ let connected = false, sends = 0, revision = 1, rejectKey = false, data = emptyCommunications(); const verifications = [];
  data.contacts.keyth.phone = '+15551234567'; data.contacts.keyth.smsConsent = true;
  data.sms = {username: 'fixture', apiKey: 'synthetic-key', from: '+18005551234', enabled: true, emailGateway: false};
  for (let index = 0; index < 105; index++) data.messages.push({id: 'saved-fixture-' + index, subject: index === 104 ? '<img src=x onerror=alert(1)>' : 'Earlier message ' + index,
@@ -18,7 +18,7 @@ const {resolve} = require('node:path');
   async save(next, rev) { if (rev !== String(revision)) throw new CommandError(409, 'communications_reload_required'); data = structuredClone(next); return String(++revision); },
   async update(change) { const current = await store.read(), next = await change(current.data); if (!next) return current; return {data: next, rev: await store.save(next, current.rev)}; }};
  const communications = createCommunications({store, authenticate: () => connected ? {kind: 'owner'} : null,
-  gmail: {isConfigured: async () => false}, smsProvider: settings => ({async verify() { verifications.push(structuredClone(settings)); },
+  gmail: {isConfigured: async () => false}, smsProvider: settings => ({async verify() { verifications.push(structuredClone(settings)); if (rejectKey) throw new SmsError('textbelt_account_unavailable'); },
    async send() { sends++; throw new SmsError('sms_delivery_unknown', true); }})});
  const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
@@ -44,27 +44,66 @@ const {resolve} = require('node:path');
   for (const width of [390, 360, 320]) {
    await page.setViewportSize({width, height: 844}); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
-  await page.locator('input[name=smsApiKey]').fill('unsaved-clicksend-secret');
-  await page.locator('select[name=smsProvider]').selectOption('clicksend');
-  assert.equal(await page.locator('input[name=smsApiKey]').inputValue(), 'unsaved-clicksend-secret'); assert.equal(verifications.length, 0);
-  await page.locator('select[name=smsProvider]').selectOption('textbelt');
-  assert.equal(await page.locator('input[name=smsApiKey]').inputValue(), ''); assert.equal(verifications.length, 0);
-  await page.locator('input[name=smsApiKey]').fill('unsaved-textbelt-secret');
-  await page.locator('select[name=smsProvider]').selectOption('clicksend');
-  assert.equal(await page.locator('input[name=smsApiKey]').inputValue(), ''); assert.equal(verifications.length, 0);
-  await page.locator('select[name=smsProvider]').selectOption('textbelt');
-  assert.equal(await page.locator('#sms-username-field').isVisible(), false); assert.equal(await page.locator('#sms-from-field').isVisible(), false);
-  await page.locator('input[name=smsApiKey]').fill('synthetic-textbelt-key');
+  const keyInput = page.locator('#key-editor input[name=apiKey]');
+  assert.equal(await keyInput.isDisabled(), true); assert.match(await page.locator('#key-summary').innerText(), /^Saved and locked/);
+  await page.getByRole('button', {name: 'Replace key', exact: true}).click();
+  assert.equal(await keyInput.isDisabled(), false); assert.match(await page.locator('#key-summary').innerText(), /Editing replacement/);
+  await keyInput.fill('unsaved-clicksend-secret');
+  await page.locator('select[name=keyProvider]').selectOption('clicksend');
+  assert.equal(await keyInput.inputValue(), 'unsaved-clicksend-secret'); assert.equal(verifications.length, 0);
+  await page.locator('select[name=keyProvider]').selectOption('textbelt');
+  assert.equal(await keyInput.inputValue(), ''); assert.equal(verifications.length, 0);
+  await keyInput.fill('unsaved-textbelt-secret');
+  await page.locator('select[name=keyProvider]').selectOption('clicksend');
+  assert.equal(await keyInput.inputValue(), ''); assert.equal(verifications.length, 0);
+  await page.locator('select[name=keyProvider]').selectOption('textbelt');
+  assert.equal(await page.locator('#key-username-field').isVisible(), false); assert.equal(await page.locator('#key-from-field').isVisible(), false);
+  // A bad contact draft must not prevent the independent key save, or be discarded by it.
+  await page.locator('input[name=timmyPhone]').fill('not a phone'); await keyInput.fill('synthetic-textbelt-key');
+  await page.getByRole('button', {name: 'Save key and enable texts', exact: true}).click();
+  await page.getByText('API key saved and locked. No message was sent.', {exact: true}).waitFor();
+  assert.equal(verifications.length, 1); assert.equal(verifications[0].provider, 'textbelt');
+  assert.equal(verifications[0].username, ''); assert.equal(verifications[0].from, ''); assert.equal(sends, 0);
+  assert.equal(await keyInput.inputValue(), ''); assert.equal(await keyInput.isDisabled(), true);
+  assert.equal(await page.locator('input[name=timmyPhone]').inputValue(), 'not a phone');
+  assert.equal(data.contacts.timmy.phone, ''); assert.equal(data.sms.enabled, true);
+  await page.getByRole('button', {name: 'Save connections', exact: true}).click();
+  await page.getByText('Check Timmy’s mobile number, or leave it empty.', {exact: true}).waitFor();
+  assert.equal(await keyInput.isDisabled(), true); assert.equal(verifications.length, 1);
+  await page.locator('input[name=timmyPhone]').fill('');
   await page.getByRole('button', {name: 'Save connections', exact: true}).click();
   await page.getByText('Connections saved. No message was sent.', {exact: true}).waitFor();
-  assert.equal(verifications.length, 1); assert.equal(verifications[0].provider, 'textbelt');
-  assert.equal(verifications[0].username, ''); assert.equal(verifications[0].from, '');
-  assert.equal(await page.locator('input[name=smsApiKey]').inputValue(), '');
+  assert.equal(await keyInput.isDisabled(), true);
+  await page.getByRole('button', {name: 'Replace key', exact: true}).click(); await keyInput.fill('invalid-replacement-fixture'); rejectKey = true;
+  await page.getByRole('button', {name: 'Save key and enable texts', exact: true}).click();
+  await page.getByText('Textbelt could not verify this key. No saved key was changed.', {exact: true}).waitFor();
+  assert.equal(await keyInput.inputValue(), 'invalid-replacement-fixture'); assert.equal(await keyInput.isDisabled(), false);
+  assert.equal(data.sms.apiKey, 'synthetic-textbelt-key'); rejectKey = false;
+  await page.getByRole('button', {name: 'Cancel replacement', exact: true}).click();
+  assert.equal(await keyInput.inputValue(), ''); assert.equal(await keyInput.isDisabled(), true);
   assert.equal(await page.locator('#compose input[name=smtp]').isDisabled(), true);
   assert.equal(await page.locator('#sms-reply-help').isVisible(), false);
   for (const width of [390, 360, 320]) {
    await page.setViewportSize({width, height: 844}); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
+  // The direct key page reads only sanitized connection status and survives a real reload locked.
+  const keyPage = await context.newPage(), keyRequests = [];
+  keyPage.on('pageerror', error => errors.push(error.message));
+  keyPage.on('request', request => keyRequests.push(request.url()));
+  await keyPage.goto('http://127.0.0.1:' + server.address().port + '/command/messages/key/');
+  await keyPage.getByText('An API key is saved and locked. The key is never displayed.', {exact: true}).waitFor();
+  assert.equal(await keyPage.locator('input[name=apiKey]').isDisabled(), true);
+  assert.equal(await keyPage.locator('input[name=apiKey]').inputValue(), '');
+  assert.equal(keyRequests.some(url => /\/api\/gs-comms$/.test(url)), false);
+  assert.equal(keyRequests.some(url => url.includes('synthetic-textbelt-key')), false);
+  for (const width of [390, 360, 320]) {
+   await keyPage.setViewportSize({width, height: 844}); assert.equal(await keyPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
+  await keyPage.getByRole('button', {name: 'Replace key', exact: true}).click();
+  await keyPage.locator('input[name=apiKey]').fill('discard-on-reload-fixture'); await keyPage.reload();
+  await keyPage.getByText('An API key is saved and locked. The key is never displayed.', {exact: true}).waitFor();
+  assert.equal(await keyPage.locator('input[name=apiKey]').isDisabled(), true); assert.equal(await keyPage.locator('input[name=apiKey]').inputValue(), '');
+  assert.equal(await keyPage.evaluate(() => localStorage.length + sessionStorage.length), 0); await keyPage.close();
   await page.locator('#compose input[name=sms]').check(); await page.locator('#compose textarea').fill('Synthetic interrupted send');
   await page.locator('#send').click(); await page.getByText('Delivery is unconfirmed. Check the receipts before sending again.', {exact: true}).waitFor();
   assert.equal(sends, 1); await page.locator('#send').click();
@@ -75,6 +114,6 @@ const {resolve} = require('node:path');
   await page.locator('#compose textarea').fill('Corrected synthetic send'); await page.locator('#send').click();
   await page.getByText('Delivery is unconfirmed. Check the receipts before sending again.', {exact: true}).waitFor(); assert.equal(sends, 2);
   assert.deepEqual(errors, []); assert.deepEqual(external, []);
-  console.log('PASS: 390/360/320px private inbox, escaped content, older-message access, Textbelt private provider switch, ambiguous-send dedup, preflight correction; synthetic providers only');
+  console.log('PASS: 390/360/320px private inbox, escaped content, older-message access, separate key save with invalid contact, saved-key lock/replacement/cancel/reload, Textbelt provider draft isolation, ambiguous-send dedup, preflight correction; synthetic providers only');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
