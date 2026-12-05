@@ -5,6 +5,7 @@ import {createCommunications} from './gs-comms.mjs';
 import {emptyCommunications, createCommunicationsStore, COMMS_PATH} from './gs-comms-store.mjs';
 import {CommandError} from './gs-command.mjs';
 import {SmsError, createClickSend, smsSegments} from './gs-comms-clicksend.mjs';
+import {createTextbelt} from './gs-comms-textbelt.mjs';
 
 function memoryStore() {
  let data = emptyCommunications(), revision = 1;
@@ -207,4 +208,115 @@ test('all role-00 emails on each page are processed and older pages remain reach
  await store.save(current.data, current.rev);
  const newest = await invoke(route, '/api/gs-comms'); assert.equal(newest.body.messages.length, 100); assert.equal(newest.body.nextBefore, 50);
  const older = await invoke(route, '/api/gs-comms?before=50'); assert.equal(older.body.messages.length, 50); assert.equal(older.body.nextBefore, null);
+});
+
+test('Textbelt verifies paid credits without sending and rejects the unavailable public/test keys', async () => {
+ const requests = [];
+ const provider = createTextbelt({apiKey: 'paid-key/fixture'}, async (url, init) => {
+  requests.push({url, method: init.method}); assert.equal(init.redirect, 'error');
+  return new Response(JSON.stringify({success: true, quotaRemaining: 50}));
+ });
+ assert.equal(await provider.verify(), true);
+ assert.deepEqual(requests, [{url: 'https://textbelt.com/quota/paid-key%2Ffixture', method: 'GET'}]);
+ for (const key of ['textbelt', 'textbelt_test', 'paid-key_test']) {
+  await assert.rejects(createTextbelt({apiKey: key}, () => { throw Error('must not call provider'); }).verify(), /textbelt_paid_key_required/);
+ }
+ const rejected = createTextbelt({apiKey: 'sensitive-fixture-key'}, async () =>
+  new Response(JSON.stringify({success: false, error: 'echo sensitive-fixture-key'})));
+ await assert.rejects(rejected.verify(), error => error.message === 'textbelt_account_unavailable' && !error.message.includes('sensitive'));
+});
+
+test('Textbelt sends once with its documented body and preserves rejected versus uncertain outcomes', async () => {
+ let calls = 0;
+ const provider = createTextbelt({apiKey: 'synthetic-paid-key'}, async (url, init) => {
+  calls++; assert.equal(url, 'https://textbelt.com/text'); assert.equal(init.method, 'POST');
+  assert.deepEqual(JSON.parse(init.body), {phone: '+15551234567', message: 'Fixture', key: 'synthetic-paid-key', sender: 'Grill Sergeant'});
+  return new Response(JSON.stringify({success: true, textId: 123456, quotaRemaining: 49}));
+ });
+ assert.deepEqual(await provider.send('+15551234567', 'Fixture', 'stable-operation-id'), {provider: 'textbelt', id: '123456', status: 'ACCEPTED'});
+ assert.equal(calls, 1);
+ for (const result of [{success: false, error: 'No credits'}, {success: true}, {success: true, textId: true}, {success: true, textId: 'bad/id'}]) {
+  const p = createTextbelt({apiKey: 'synthetic-paid-key'}, async () => new Response(JSON.stringify(result)));
+  await assert.rejects(p.send('+15551234567', 'Fixture'), error => error instanceof SmsError && error.uncertain === (result.success !== false));
+ }
+ const timeout = createTextbelt({apiKey: 'synthetic-paid-key'}, async () => { throw Error('network URL and secret'); });
+ await assert.rejects(timeout.send('+15551234567', 'Fixture'), error => error.uncertain && error.message === 'sms_delivery_unknown');
+});
+
+test('Textbelt status reads retain carrier evidence without calling SENT or SENDING delivered', async () => {
+ const mapping = {DELIVERED: 'DELIVERED', SENT: 'ACCEPTED', SENDING: 'ACCEPTED', FAILED: 'FAILED', UNKNOWN: 'UNKNOWN'};
+ for (const [native, status] of Object.entries(mapping)) {
+  const provider = createTextbelt({apiKey: 'synthetic-paid-key'}, async (url, init) => {
+   assert.equal(url, 'https://textbelt.com/status/123456'); assert.equal(init.method, 'GET');
+   return new Response(JSON.stringify({status: native}));
+  });
+  assert.deepEqual(await provider.receipt('123456'), {message_id: '123456', status, providerStatusCode: native});
+ }
+});
+
+test('provider changes require a matching new key and cannot forward a saved secret to the other provider', async () => {
+ const store = memoryStore(), verified = [];
+ const {route} = createCommunications({...options(store), smsProvider: sms => ({verify: async () => verified.push(structuredClone(sms))})});
+ let current = await store.read();
+ const body = {rev: current.rev, contacts: current.data.contacts, sms: {provider: 'textbelt', enabled: true}};
+ const blocked = await invoke(route, '/api/gs-comms/settings', body);
+ assert.equal(blocked.status, 400); assert.equal(blocked.body.error, 'new_account_key_required'); assert.deepEqual(verified, []);
+ assert.equal((await store.read()).data.sms.apiKey, 'fixture-private-key');
+ const gateway = await invoke(route, '/api/gs-comms/settings', {...body, sms: {...body.sms, apiKey: 'new-paid-fixture', emailGateway: true}});
+ assert.equal(gateway.body.error, 'email_to_sms_requires_clicksend'); assert.deepEqual(verified, []);
+ const saved = await invoke(route, '/api/gs-comms/settings', {...body, sms: {...body.sms, apiKey: 'new-paid-fixture'}});
+ assert.equal(saved.status, 200); assert.equal(verified.length, 1);
+ assert.deepEqual(verified[0], {provider: 'textbelt', username: '', apiKey: 'new-paid-fixture', from: ''});
+ const view = await invoke(route, '/api/gs-comms');
+ assert.equal(view.body.sms.provider, 'textbelt'); assert.equal(view.body.sms.credentialsSaved, true);
+ assert.equal(JSON.stringify(view.body).includes('new-paid-fixture'), false);
+ current = await store.read();
+ const reverse = await invoke(route, '/api/gs-comms/settings', {rev: current.rev, contacts: current.data.contacts,
+  sms: {provider: 'clicksend', username: 'fixture', from: '+18005551234', enabled: true}});
+ assert.equal(reverse.body.error, 'new_account_key_required'); assert.equal(verified.length, 1);
+});
+
+test('legacy journals default to ClickSend while Textbelt sync checks only its own retained native IDs', async () => {
+ const store = memoryStore();
+ const legacy = await invoke(createCommunications(options(store)).route, '/api/gs-comms');
+ assert.equal(legacy.body.sms.provider, 'clicksend');
+ let current = await store.read();
+ current.data.sms = {provider: 'textbelt', apiKey: 'paid-fixture', username: '', from: '', enabled: true, emailGateway: false};
+ current.data.messages.push({id: 'old-clicksend-message', receipts: [{recipient: 'keyth', channel: 'sms', destination: '+15551234567',
+  provider: 'clicksend', id: 'old-native-id', status: 'ACCEPTED'}]});
+ await store.save(current.data, current.rev);
+ let sends = 0, reads = 0, native = 'UNKNOWN';
+ const {route} = createCommunications({...options(store), smsProvider: sms => {
+  assert.equal(sms.provider, 'textbelt');
+  return {send: async () => { sends++; return {provider: 'textbelt', id: '123456', status: 'ACCEPTED'}; },
+   history: () => { throw Error('Textbelt must not fetch history'); },
+   receipt: async id => { reads++; assert.equal(id, '123456'); return {message_id: id, status: native, providerStatusCode: native}; }};
+ }});
+ current = await store.read();
+ const send = await invoke(route, '/api/gs-comms/send', {...outbound, rev: current.rev}); assert.equal(send.status, 200);
+ const sync = await invoke(route, '/api/gs-comms/sync', {});
+ assert.equal(sync.body.sms.repliesConnected, false); assert.equal(sync.body.sms.receiptsChecked, 1);
+ current = await store.read();
+ let receipt = current.data.messages[1].receipts.find(item => item.channel === 'sms');
+ assert.equal(receipt.status, 'UNKNOWN'); assert.equal(receipt.provider, 'textbelt'); assert.equal(receipt.id, '123456');
+ assert.equal(current.data.messages[0].receipts[0].status, 'ACCEPTED');
+ native = 'DELIVERED'; await invoke(route, '/api/gs-comms/sync', {});
+ current = await store.read(); receipt = current.data.messages[1].receipts.find(item => item.channel === 'sms');
+ assert.equal(receipt.status, 'DELIVERED'); assert.equal(receipt.providerStatusCode, 'DELIVERED');
+ await invoke(route, '/api/gs-comms/send', {...outbound, rev: current.rev}); assert.equal(sends, 1);
+ const before = reads; await invoke(route, '/api/gs-comms/clicksend', {body: 'untrusted'}, null); assert.equal(reads, before);
+ const smtp = await invoke(route, '/api/gs-comms/send', {...outbound, id: 'smtp-must-not-use-textbelt', channels: ['smtp'], rev: current.rev});
+ assert.equal(smtp.status, 409); assert.equal(smtp.body.error, 'email_to_sms_not_enabled');
+});
+
+test('Textbelt send timeout retains its provider namespace and cannot resend after restart', async () => {
+ const store = memoryStore(); let current = await store.read(), sends = 0;
+ current.data.sms = {provider: 'textbelt', apiKey: 'paid-fixture', username: '', from: '', enabled: true, emailGateway: false};
+ await store.save(current.data, current.rev); current = await store.read();
+ const settings = {...options(store), smsProvider: () => ({send: async () => { sends++; throw new SmsError('sms_delivery_unknown', true); }})};
+ const first = await invoke(createCommunications(settings).route, '/api/gs-comms/send', {...outbound, rev: current.rev});
+ const receipt = first.body.message.receipts.find(item => item.channel === 'sms');
+ assert.equal(receipt.provider, 'textbelt'); assert.equal(receipt.status, 'UNKNOWN');
+ const replay = await invoke(createCommunications(settings).route, '/api/gs-comms/send', {...outbound, rev: current.rev});
+ assert.equal(replay.body.idempotent, true); assert.equal(sends, 1);
 });

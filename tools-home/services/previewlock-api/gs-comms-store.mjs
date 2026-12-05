@@ -6,7 +6,7 @@ const aad = Buffer.from('GS communications R1');
 export const emptyCommunications = () => ({schema: 1, contacts: {
  keyth: {name: 'Keyth', email: 'kjiles71@gmail.com', phone: '', smsConsent: false},
  timmy: {name: 'Timmy', email: '', phone: '', smsConsent: false}
-}, sms: {username: '', apiKey: '', from: '', enabled: false, emailGateway: false}, messages: []});
+}, sms: {provider: 'clicksend', username: '', apiKey: '', from: '', enabled: false, emailGateway: false}, messages: []});
 
 export function createCommunicationsStore(getToken, {env = process.env, request = fetch} = {}) {
  const secret = env.GS_COMMAND_SESSION_KEY || env.PREVIEWLOCK_SETUP_KEY;

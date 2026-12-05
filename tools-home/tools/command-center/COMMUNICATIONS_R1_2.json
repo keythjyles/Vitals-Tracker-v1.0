@@ -1,0 +1,73 @@
+{
+  "schema": "GS-Communications-Release-1",
+  "version": "1.2",
+  "toolId": "GS-TOOL-COMMS",
+  "state": "CANDIDATE",
+  "baseline": "1cfbcd6380742de1911ecbf67c2badb55935fbb3",
+  "branch": "gs-comms-textbelt-r12-20261204-bf2e9ead",
+  "ownerSession": "GS-A0-20261204T204042402Z-BF2E9EAD",
+  "scope": "Outbound Textbelt SMS and per-message receipt lookup in existing GS Messages; no business signup, contact-page change, SMTP listener or Textbelt reply import.",
+  "sourceHashes": {
+    "tools-home/services/previewlock-api/gs-comms-textbelt.mjs": "9837769e094951172e0f1a4b1f7576565962fcfa91e7484b09fdbcb9d1d72574",
+    "tools-home/services/previewlock-api/gs-comms.mjs": "55c99e72f44a61dbb33f021c59cef6caabb7b310a2f41b70495cd04db11e482c",
+    "tools-home/services/previewlock-api/gs-comms-store.mjs": "5c3191cfebbbee7201025ee2691fe3c4ed762fecb031362f73aa4c6c877738be",
+    "tools-home/services/previewlock-api/gs-comms.test.mjs": "318dc4c229f1f078d636387772ceeeeecc6c46f7bae7ad4bde56e358b1b778de",
+    "tools-home/tools/command-center/communications.html": "7367cce9627a4d17272c271c1bad6e0534fdd4f6e9f294fd6ace83061bddc551",
+    "tools-home/tools/command-center/communications.mjs": "975809f503cf7218002887a365a63f90ba6a9ab6b7b804bf644542239b7f5961",
+    "tools-home/tools/command-center/communications.css": "6511a2cb0fd37730730948b87cb43ab4ee6d31db8b75e6ec60934f83ac31079e",
+    "tools-home/tools/command-center/tests/communications.cjs": "9e398cfcb3b36eaf0bd2775cfb10873f3e051281a86e063a45514d185bf54991"
+  },
+  "localValidation": {
+    "fullService": {
+      "passed": 223,
+      "failed": 0
+    },
+    "focusedCommunications": {
+      "passed": 19,
+      "failed": 0
+    },
+    "syntax": "passed",
+    "browser": "CI pending; local Chromium unavailable"
+  },
+  "independentReview": {
+    "state": "PASS",
+    "reviewer": "/root/vitals_support_review",
+    "verification": "All eight exact source hashes checked; independent19/19 focused service checks and syntax passed. Corrected cross-provider draft-key handling rechecked.",
+    "browser": "Actual phone-width execution still required in CI; no actual delivery or payment claimed."
+  },
+  "activation": {
+    "state": "PENDING_PAID_KEY",
+    "freeAttempt": {
+      "attempts": 1,
+      "result": "REJECTED",
+      "httpStatus": 200,
+      "error": "Sorry, free SMS are disabled for this country due to abuse.",
+      "textId": null,
+      "smsSent": false
+    },
+    "quote": {
+      "provider": "Textbelt",
+      "currency": "USD",
+      "price": 3,
+      "credits": 50,
+      "region": "US/Canada",
+      "billing": "one-time",
+      "paid": false
+    },
+    "apiKeyCreated": false
+  },
+  "release": {
+    "codeCommit": null,
+    "pullRequest": null,
+    "mergeCommit": null,
+    "deployment": null
+  },
+  "boundaries": [
+    "No paid request or external send as a deployment probe",
+    "Existing private journal, consent and R1.1 durable send/monotonic receipt protections retained",
+    "Provider change requires a matching new key; old provider secrets are not reused across hosts",
+    "Each receipt keeps its original provider namespace",
+    "No external cloud producer, schedule, service, Gmail grant or other Render runtime changed"
+  ],
+  "rollback": "Retain encrypted communications journal and receipt evidence. R1.1 has no Textbelt adapter; do not activate a saved Textbelt configuration with it."
+}
