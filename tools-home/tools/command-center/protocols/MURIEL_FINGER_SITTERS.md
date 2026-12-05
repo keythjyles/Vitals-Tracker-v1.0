@@ -1,5 +1,5 @@
 # Muriel Finger Sitters — project instructions
-Version 1.1 · Owner direction: December 4, 2026 · Status: active operational routing
+Version 1.2 · Owner direction: December 4, 2026 · Status: active operational routing
 
 ## Purpose and management
 Keep this dedicated project focused on the existing caregiver work-submission process. The assistant owns intake, preparation, arithmetic, document records, deadline protection, authorized submission, delivery checks and follow-through. GS00 is the management and escalation role. Keyth remains the owner and decision-maker; do not make him manage routine administration or relay work between chats. Preserve the dedicated project's existing approvals, records, worker identities and schedules.
@@ -64,3 +64,29 @@ Owner direction: save this working process for reuse each week; always notify Ti
 Standing weekly submission and notification directions are authorization within their recorded scope; do not ask a fresh generic permission question for routine covered work. If an actual platform review rejects an action, save the exact rejection and reconcile its outcome. A saved authorization cannot bypass the platform; any necessary scoped owner reply is recorded once and reused within that scope, with no repeat after it arrives. Keep unrelated access, signature, spending and recipient boundaries.
 
 The December 4 completed attempt is preserved in the private weekly record with actual carrier success, the same-PDF backup Sent receipt, live page balance and source hash. Those historical receipts establish the working method, not automatic approval of a different packet or destination.
+
+## Escalation and responsive household support — December 5, 2026
+Current owner direction supersedes old selective check windows and old no-reply assumptions for this household scope. Use America/Chicago. Read the latest PRIVATE alert policy and weekly checkpoint for recipients, consent, source facts, operation IDs and live transport readiness; never publish those private details here.
+
+| When | If the intended service-week packet is still unsubmitted |
+| --- | --- |
+| Friday noon | Email reminder |
+| Friday 4 p.m. | Text escalation |
+| Saturday noon | Follow-up email |
+| Saturday 4 p.m. | One text per intended recipient; explicit owner choice |
+| Sunday noon and 2 p.m. | One email at each time |
+| Sunday 5 p.m. | Text escalation |
+| Monday 7 a.m. | Prepare the immediately preceding Monday–Friday service-week packet |
+| Monday 8 a.m. | Submit that preceding week's available factual packet via the established fax AND email routes, with exact copies to both household contacts and the note “Submitted by household management — unreviewed” |
+
+Daily while usable handwriting/signature samples remain missing: email at 1 p.m. and text at 4 p.m. Ask only for missing usable samples, accept a clear phone photo, stop when received, and combine coincident text purposes into one message per recipient. Protect the original form-creation hold outside this newly authorized minimal ordinary administrative fallback.
+
+Unknown senders are verified through an already trusted household channel before private disclosure. The owner expressly selected this method; do not request DOB or SSN-last-four challenges or use a stranger's newly supplied verification destination. Monitor actual incoming email/SMS from either known contact, read the real message and reply helpfully under the standing routine/informational scope. Prefer email for longer exchanges while keeping the conversation open.
+
+“Nothing is a failure point, only an escalation”: missing facts, unavailable delivery routes or rejected operations leave an open task, a saved next action and a concise escalation through a working channel. Continue independent authorized work. Preserve uncertainty and duplicate guards, truthful source facts, actual signature consent and mandatory platform permissions. Never invent care/mileage, impersonate an employee signature, call an unsent text delivered or relabel an administrative unreviewed notice as payroll certification.
+
+The existing weekly worker is extended to hourly checks every day so the named daily slots can run. Existing intake/event/hourly watches and coordinator retain their identities and unrelated schedules. Only the weekly owner sends scheduled reminders; intake handles real replies and deduplicates, and the coordinator manages actual escalation. No additional worker/service is created.
+
+A completed intended-week submission suppresses its reminders; receipt/agency acknowledgment/payment follow-through remains separate. Monday always means the immediately preceding service week, never the week beginning that Monday. Do not reopen the acknowledged November 30–December 4 packet. Reconcile current receipts and do not replay all old reminder slots after an interruption.
+
+SMS contact configuration, a paid key, real outbound delivery, signed reply reception and actual agent continuation are distinct observed steps. Reuse the current communications owner and engine. If a required SMS or reply route is unavailable, preserve the exact operation/dependency, send the appropriate email escalation and continue repair; do not claim the whole two-way system is live from instructions alone.
