@@ -320,3 +320,63 @@ test('Textbelt send timeout retains its provider namespace and cannot resend aft
  const replay = await invoke(createCommunications(settings).route, '/api/gs-comms/send', {...outbound, rev: current.rev});
  assert.equal(replay.body.idempotent, true); assert.equal(sends, 1);
 });
+
+test('key-only save verifies and locks sanitized state without reading or changing contact drafts or sending', async () => {
+ const store = memoryStore(), before = await store.read(); let verifies = 0, sends = 0;
+ const {route} = createCommunications({...options(store), smsProvider: config => ({
+  async verify() { verifies++; assert.equal(config.provider, 'textbelt'); assert.equal(config.apiKey, 'paid-fixture-key'); },
+  async send() { sends++; }
+ })});
+ const result = await invoke(route, '/api/gs-comms/key', {rev: before.rev, provider: 'textbelt', apiKey: 'paid-fixture-key', replace: true,
+  contacts: {keyth: {phone: 'invalid contact draft'}}});
+ assert.equal(result.status, 200); assert.equal(result.body.saved, true); assert.equal(result.body.sms.enabled, true);
+ assert.equal(result.body.sms.credentialsSaved, true); assert.ok(result.body.sms.verifiedAt);
+ assert.equal(JSON.stringify(result.body).includes('paid-fixture-key'), false); assert.equal(verifies, 1); assert.equal(sends, 0);
+ const saved = await store.read(); assert.deepEqual(saved.data.contacts, before.data.contacts); assert.deepEqual(saved.data.messages, before.data.messages);
+ const keyView = await invoke(createCommunications(options(store)).route, '/api/gs-comms/key');
+ assert.deepEqual(Object.keys(keyView.body).sort(), ['rev', 'sms']); assert.equal(keyView.body.sms.credentialsSaved, true);
+ assert.equal(JSON.stringify(keyView.body).includes('paid-fixture-key'), false); assert.equal(keyView.body.sms.verifiedAt, result.body.sms.verifiedAt);
+});
+
+test('key access is owner-only and replacement requires an explicit unlocked request', async () => {
+ const store = memoryStore(); let verifies = 0;
+ const {route} = createCommunications({...options(store), smsProvider: () => ({async verify() { verifies++; }})});
+ const replacement = {rev: '1', provider: 'textbelt', apiKey: 'replacement-fixture'};
+ for (const [actor, code] of [[null, 401], [{kind: 'worker', scopes: ['command.write', 'mail.send']}, 403]]) {
+  assert.equal((await invoke(route, '/api/gs-comms/key', undefined, actor)).status, code);
+  assert.equal((await invoke(route, '/api/gs-comms/key', {...replacement, replace: true}, actor)).status, code);
+ }
+ const guarded = await invoke(route, '/api/gs-comms/key', replacement);
+ assert.equal(guarded.status, 409); assert.equal(guarded.body.error, 'key_replace_required');
+ assert.equal(verifies, 0); assert.equal((await store.read()).data.sms.apiKey, 'fixture-private-key');
+});
+
+test('failed or stale key verification retains the saved key and concurrent messages', async () => {
+ const store = memoryStore(), before = await store.read();
+ let reject = true;
+ const {route} = createCommunications({...options(store), smsProvider: () => ({async verify() {
+  if (reject) throw new SmsError('textbelt_account_unavailable');
+  await store.update(data => { data.messages.push({id: 'concurrent-message', text: 'Preserve this saved message'}); return data; });
+ }})});
+ const replacement = {rev: '1', provider: 'textbelt', apiKey: 'replacement-fixture', replace: true};
+ const denied = await invoke(route, '/api/gs-comms/key', replacement);
+ assert.notEqual(denied.status, 200); assert.deepEqual(await store.read(), before);
+ reject = false;
+ const stale = await invoke(route, '/api/gs-comms/key', replacement);
+ assert.equal(stale.status, 409); assert.equal(stale.body.error, 'communications_reload_required');
+ const saved = await store.read(); assert.equal(saved.data.sms.apiKey, before.data.sms.apiKey);
+ assert.deepEqual(saved.data.contacts, before.data.contacts); assert.equal(saved.data.messages[0].id, 'concurrent-message');
+});
+
+test('contact display numbers normalize safely and errors identify the exact recipient field', async () => {
+ const store = memoryStore(), {route} = createCommunications(options(store));
+ const {data} = await store.read(), sms = {...data.sms}; delete sms.apiKey;
+ const contacts = structuredClone(data.contacts); contacts.keyth.phone = '(555) 234-5678'; contacts.timmy = {email: '', phone: '', smsConsent: false};
+ let result = await invoke(route, '/api/gs-comms/settings', {rev: '1', contacts, sms}); assert.equal(result.status, 200);
+ assert.equal((await store.read()).data.contacts.keyth.phone, '+15552345678');
+ contacts.timmy.phone = 'Call 555-234-5678';
+ result = await invoke(route, '/api/gs-comms/settings', {rev: '2', contacts, sms}); assert.equal(result.body.error, 'timmy_phone_invalid');
+ contacts.timmy.phone = ''; contacts.keyth.email = 'not-an-email';
+ result = await invoke(route, '/api/gs-comms/settings', {rev: '2', contacts, sms}); assert.equal(result.body.error, 'keyth_email_invalid');
+ assert.equal((await store.read()).data.sms.apiKey, data.sms.apiKey);
+});

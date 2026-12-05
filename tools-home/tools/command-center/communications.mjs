@@ -1,6 +1,12 @@
+import {createKeyEditor} from './key.mjs';
 const $ = selector => document.querySelector(selector);
 const notice = text => { $('#notice').textContent = text; };
-let state = null, pending = null, busy = false, settingsProvider = null;
+let state = null, pending = null, busy = false;
+const keyEditor = createKeyEditor({onSaved: async () => {
+ await load({settings: false}); const fields = $('#settings').elements;
+ fields.smsEnabled.checked = state.sms.enabled; fields.smtpEnabled.checked = state.sms.emailGateway; providerFields();
+ notice('API key saved and locked. No message was sent.');
+}});
 async function api(path = '', body) {
  const response = await fetch('/api/gs-comms' + path, {method: body ? 'POST' : 'GET', credentials: 'same-origin',
   headers: body ? {'content-type': 'application/json', 'x-gs-command': '1'} : {}, ...(body ? {body: JSON.stringify(body)} : {})});
@@ -12,6 +18,10 @@ async function api(path = '', body) {
  return result;
 }
 const errorMessage = error => ({communications_reload_required: 'Messages changed. Refresh before sending again.',
+ keyth_email_invalid: 'Check Keyth’s email address in Connections. The API key has its own save control.',
+ timmy_email_invalid: 'Check Timmy’s email address in Connections, or leave it empty.',
+ keyth_phone_invalid: 'Check Keyth’s mobile number. Use 10 U.S. digits or include the country code.',
+ timmy_phone_invalid: 'Check Timmy’s mobile number, or leave it empty.',
  recipient_sms_consent_required: 'Save the recipient’s mobile number and texting consent first.',
  sms_not_enabled: 'Connect your SMS provider and enable text sending first.',
  new_account_key_required: 'Enter the matching API key when changing providers or accounts.',
@@ -54,20 +64,13 @@ function renderSettings() {
  for (const id of ['keyth', 'timmy']) {
   form[id + 'Email'].value = state.contacts[id].email; form[id + 'Phone'].value = state.contacts[id].phone; form[id + 'Consent'].checked = state.contacts[id].smsConsent;
  }
- form.smsProvider.value = state.sms.provider || 'clicksend';
- settingsProvider = form.smsProvider.value;
- form.smsUsername.value = state.sms.username; form.smsApiKey.value = ''; form.smsFrom.value = state.sms.from;
  form.smsEnabled.checked = state.sms.enabled; form.smtpEnabled.checked = state.sms.emailGateway;
  providerFields();
 }
 function providerFields() {
- const form = $('#settings').elements, textbelt = form.smsProvider.value === 'textbelt';
- $('#sms-username-field').hidden = textbelt; $('#sms-from-field').hidden = textbelt; $('#smtp-setting-field').hidden = textbelt;
- form.smtpEnabled.disabled = textbelt;
+ const form = $('#settings').elements, textbelt = state.sms.provider === 'textbelt';
+ $('#smtp-setting-field').hidden = textbelt; form.smtpEnabled.disabled = textbelt;
  if (textbelt) form.smtpEnabled.checked = false;
- form.smsApiKey.placeholder = form.smsProvider.value === (state?.sms.provider || 'clicksend') ? 'Leave blank to keep the saved key' : 'Enter this provider’s API key';
- $('#provider-help').textContent = textbelt ? 'Textbelt uses prepaid SMS credits and its own sending numbers. No new business number is needed here. Text reply import is not connected.' :
-  'ClickSend supports business messaging and requires an approved U.S. sending number. Email to text uses the same account.';
 }
 async function load({settings = true} = {}) {
  state = await api(); $('#workspace').hidden = false; $('#signin').hidden = true;
@@ -78,11 +81,11 @@ async function load({settings = true} = {}) {
  compose.smtp.disabled = textbelt; if (textbelt) compose.smtp.checked = false;
  $('#sms-reply-help').hidden = textbelt;
  $('#sync').textContent = textbelt ? 'Check delivery receipts and email replies' : 'Get text and email replies';
- if (settings) renderSettings(); renderMessages(); targets();
+ keyEditor.update(state); if (settings) renderSettings(); renderMessages(); targets();
 }
 async function run(action) {
  if (busy) return; busy = true;
- const buttons = [...document.querySelectorAll('button')]; buttons.forEach(button => { button.disabled = true; });
+ const buttons = [...document.querySelectorAll('button')].filter(button => !button.closest('#key-editor')); buttons.forEach(button => { button.disabled = true; });
  try { await action(); } catch (error) { notice(errorMessage(error)); }
  finally { busy = false; buttons.forEach(button => { button.disabled = false; }); }
 }
@@ -110,16 +113,10 @@ $('#older').addEventListener('click', () => run(async () => {
 $('#settings').addEventListener('submit', event => { event.preventDefault(); run(async () => {
  const fields = event.target.elements, contacts = {};
  for (const id of ['keyth', 'timmy']) contacts[id] = {email: fields[id + 'Email'].value, phone: fields[id + 'Phone'].value, smsConsent: fields[id + 'Consent'].checked};
- await api('/settings', {rev: state.rev, contacts, sms: {provider: fields.smsProvider.value, username: fields.smsUsername.value, apiKey: fields.smsApiKey.value,
-  from: fields.smsFrom.value, enabled: fields.smsEnabled.checked, emailGateway: fields.smtpEnabled.checked}});
- fields.smsApiKey.value = ''; await load(); notice('Connections saved. No message was sent.');
+ await api('/settings', {rev: state.rev, contacts, sms: {provider: state.sms.provider, username: state.sms.username,
+  from: state.sms.from, enabled: fields.smsEnabled.checked, emailGateway: fields.smtpEnabled.checked}});
+ await load(); notice('Connections saved. No message was sent.');
  }); });
-$('#settings').elements.smsProvider.addEventListener('change', () => {
- // A typed key belongs to the provider selected when it was entered; never carry it to another host.
- const fields = $('#settings').elements;
- if (fields.smsProvider.value !== settingsProvider) fields.smsApiKey.value = '';
- settingsProvider = fields.smsProvider.value; providerFields();
-});
 $('#compose').addEventListener('input', event => {
  const fields = $('#compose').elements;
  if (event.target.name === 'sms' && fields.sms.checked) fields.smtp.checked = false;

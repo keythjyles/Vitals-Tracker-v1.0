@@ -10,13 +10,20 @@ const messagePattern = /^[a-zA-Z0-9_-]{16,80}$/;
 const digest = value => createHash('sha256').update(stable(value)).digest('hex');
 const at = () => new Date().toISOString();
 const cleanPhone = value => String(value || '').replace(/[\s().-]/g, '');
+function contactPhone(value) {
+ const phone = cleanPhone(value);
+ // This personal U.S. app also accepts the ordinary 10-digit display form.
+ if (/^[2-9][0-9]{2}[2-9][0-9]{6}$/.test(phone)) return '+1' + phone;
+ if (/^1[2-9][0-9]{2}[2-9][0-9]{6}$/.test(phone)) return '+' + phone;
+ return phone;
+}
 const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$/;
 const providerName = sms => sms.provider || 'clicksend';
 const providerState = row => String(row.status_code) === '201' ? 'DELIVERED' : String(row.status_code) === '300' ? 'ACCEPTED' :
  String(row.status_code) === '301' || /^(failed|cancelled|cancelledafterreview|undelivered|rejected)$/i.test(row.status || '') ? 'FAILED' : 'ACCEPTED';
-const safeView = (data, before = data.messages.length) => ({schema: data.schema, contacts: data.contacts,
- sms: {provider: providerName(data.sms), username: data.sms.username, from: data.sms.from, enabled: data.sms.enabled, emailGateway: data.sms.emailGateway,
-  credentialsSaved: Boolean(data.sms.apiKey), verifiedAt: data.sms.verifiedAt || null},
+const safeSms = sms => ({provider: providerName(sms), username: sms.username || '', from: sms.from || '', enabled: sms.enabled === true,
+ emailGateway: sms.emailGateway === true, credentialsSaved: Boolean(sms.apiKey), verifiedAt: sms.verifiedAt || null});
+const safeView = (data, before = data.messages.length) => ({schema: data.schema, contacts: data.contacts, sms: safeSms(data.sms),
  messages: data.messages.slice(Math.max(0, before - 100), before).reverse(), nextBefore: before > 100 ? before - 100 : null});
 
 const receiptTarget = receipt => stable([receipt.recipient, receipt.channel, receipt.destination]);
@@ -183,7 +190,9 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
  async function route(req, res, url) {
   const files = {'/command/messages/': ['communications.html', 'text/html; charset=utf-8'],
    '/command/messages/app.mjs': ['communications.mjs', 'text/javascript; charset=utf-8'],
-   '/command/messages/style.css': ['communications.css', 'text/css; charset=utf-8']};
+   '/command/messages/style.css': ['communications.css', 'text/css; charset=utf-8'],
+   '/command/messages/key/': ['communications-key.html', 'text/html; charset=utf-8'],
+   '/command/messages/key.mjs': ['communications-key.mjs', 'text/javascript; charset=utf-8']};
   if (Object.hasOwn(files, url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
    const [name, type] = files[url.pathname], body = await readFile(new URL('../../tools/command-center/' + name, import.meta.url));
    res.writeHead(200, {'content-type': type, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff',
@@ -203,22 +212,47 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    const actor = authenticate?.(req);
    if (!actor) return json(res, 401, {error: 'unauthorized'});
    if (actor.kind !== 'owner') return json(res, 403, {error: 'owner_communications_required'});
+   if (url.pathname === '/api/gs-comms/key' && req.method === 'GET') {
+    const current = await store.read(); return json(res, 200, {sms: safeSms(current.data.sms), rev: current.rev});
+   }
    if (url.pathname === '/api/gs-comms' && req.method === 'GET') {
     const current = await store.read();
     const before = url.searchParams.has('before') ? Number(url.searchParams.get('before')) : current.data.messages.length;
     if (!Number.isSafeInteger(before) || before < 0 || before > current.data.messages.length) fail(400, 'invalid_message_page');
     return json(res, 200, {...safeView(current.data, before), rev: current.rev, mailbox: GS_MAILBOX,
-     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.2});
+     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.3});
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
+   if (url.pathname === '/api/gs-comms/key') {
+    const current = await store.read(); if (input.rev !== current.rev) fail(409, 'communications_reload_required');
+    const data = structuredClone(current.data), selectedProvider = input.provider;
+    if (!['clicksend', 'textbelt'].includes(selectedProvider)) fail(400, 'invalid_sms_provider');
+    if (data.sms.apiKey && input.replace !== true) fail(409, 'key_replace_required');
+    if (typeof input.apiKey !== 'string' || !input.apiKey.trim() || input.apiKey.length > 512 || /[\r\n\0]/.test(input.apiKey)) fail(400, 'invalid_sms_credentials');
+    const apiKey = input.apiKey.trim(), sameProvider = selectedProvider === providerName(data.sms);
+    const username = selectedProvider === 'textbelt' ? '' : String(input.username ?? (sameProvider ? data.sms.username : '')).trim();
+    const from = selectedProvider === 'textbelt' ? '' : contactPhone(input.from ?? (sameProvider ? data.sms.from : ''));
+    if (username.length > 254 || /[\r\n:]/.test(username)) fail(400, 'invalid_sms_credentials');
+    if (selectedProvider === 'clicksend' && !username) fail(400, 'sms_credentials_required');
+    if (from && !phonePattern.test(from)) fail(400, 'invalid_sender_number');
+    if (selectedProvider === 'clicksend' && input.enabled !== false && !from) fail(400, 'sender_number_required');
+    try { await smsProvider({provider: selectedProvider, username, apiKey, from}).verify(); }
+    catch (error) { if (error instanceof SmsError) fail(400, error.message); throw error; }
+    data.sms = {...data.sms, provider: selectedProvider, username, apiKey, from,
+     enabled: input.enabled !== false, emailGateway: sameProvider && selectedProvider === 'clicksend' && data.sms.emailGateway === true,
+     verifiedAt: at()};
+    const rev = await store.save(data, current.rev);
+    return json(res, 200, {saved: true, rev, sms: safeSms(data.sms)});
+   }
    if (url.pathname === '/api/gs-comms/settings') {
     const current = await store.read(); if (input.rev !== current.rev) fail(409, 'communications_reload_required');
     const data = structuredClone(current.data);
     for (const id of ['keyth', 'timmy']) {
      const person = input.contacts?.[id]; if (!person) fail(400, 'contacts_required');
-     const email = String(person.email || '').trim().toLowerCase(), phone = cleanPhone(person.phone);
-     if ((email && !emailPattern.test(email)) || email.length > 254 || (phone && !phonePattern.test(phone))) fail(400, 'invalid_contact');
+     const email = String(person.email || '').trim().toLowerCase(), phone = contactPhone(person.phone);
+     if ((email && !emailPattern.test(email)) || email.length > 254) fail(400, id + '_email_invalid');
+     if (phone && !phonePattern.test(phone)) fail(400, id + '_phone_invalid');
      data.contacts[id] = {name: id === 'keyth' ? 'Keyth' : 'Timmy', email, phone, smsConsent: person.smsConsent === true && Boolean(phone)};
     }
     if (data.contacts.keyth.phone && data.contacts.keyth.phone === data.contacts.timmy.phone) fail(400, 'duplicate_phone');

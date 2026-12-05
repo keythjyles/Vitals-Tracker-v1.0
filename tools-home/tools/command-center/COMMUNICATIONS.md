@@ -1,4 +1,19 @@
-# GS Messages · GS-TOOL-COMMS · R1.2
+# GS Messages · GS-TOOL-COMMS · R1.3
+
+## R1.3 — separate key save and explicit replacement
+
+Open [the API key page](https://gs-previewlock-api.onrender.com/command/messages/key/) directly, or use the API key card above the message composer. Both reuse the existing owner session. A contact form is not part of key saving. A signed-out browser still requires the existing owner sign-in; no anonymous credential write or new access grant is introduced.
+
+A confirmed save clears the password input, displays **Saved and locked**, and disables key editing. **Replace key** explicitly unlocks an empty replacement field; **Cancel replacement** discards that draft and keeps the saved connection. Refresh/reopen reads the actual saved credentials flag and verification time. The app never retrieves or displays the saved secret. Failed replacement verification or a stale revision preserves the previous cloud configuration; it is not reported as a successful replacement.
+
+The key-only API checks the selected provider with a read-only account/quota request, saves through the existing encrypted cloud journal and exact revision readback, and returns only sanitized status. **Save key and enable texts** enables the verified connection without sending a message. Existing contacts, consent, messages and receipts are preserved. An accepted key is not proof of funded credits, a sent SMS or handset delivery.
+
+- `GET /api/gs-comms/key`: owner-only provider status, credentials-saved flag, verification time and revision; no message bodies, contacts or raw key.
+- `POST /api/gs-comms/key`: owner-only current-revision key update; an existing key requires an explicit replacement intent.
+- Normal U.S. 10/11-digit phone display forms are normalized when saving contacts. Invalid contacts identify the recipient and affected field instead of the generic “invalid contact.”
+
+R1.3 baseline/rollback is main `f9d58d46b08e83985993c1620465fc4cded8e2f6`. Preserve the encrypted journal and all send/receipt evidence on rollback. Release evidence is in `COMMUNICATIONS_R1_3.json`. Resume an already authorized SMS only after checking the current private connection and existing receipts; never treat a key save as a send or automatically resend an uncertain operation.
+
 
 ## Personal SMS setup checkpoint — December 4, 2026
 
