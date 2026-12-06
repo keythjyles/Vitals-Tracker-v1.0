@@ -1,0 +1,136 @@
+{
+  "schema": "GS-Production-System-QA-1",
+  "reviewer": "/root/system_review",
+  "independentOf": [
+    "/root",
+    "/root/batch_platform"
+  ],
+  "reviewedAt": "2026-12-06T17:51:24.999222+00:00",
+  "verdict": "READY_FOR_DEPLOYMENT",
+  "scope": "Exact runtime source and local production switch/gate fixtures. This is software readiness; live worker coordination, live deployment and five actual creative passes are separate acceptance evidence.",
+  "baseCommit": "4b5d989d1b6ef3ed53519cbfe2b2949e51ac621b",
+  "files": {
+    "tools-home/services/previewlock-api/gs-production.mjs": {
+      "sha256": "710c8ae78031336f5b6d42804efe482af9dd0ed4782469ebadd99c844e83967c",
+      "bytes": 21423
+    },
+    "tools-home/services/previewlock-api/gs-command.mjs": {
+      "sha256": "c00e27af3d8e9b84128a7b1011f8a036bd097e4c80f2a406f2d0c5f5feb82f3c",
+      "bytes": 14979
+    },
+    "tools-home/services/previewlock-api/gs-command-github.mjs": {
+      "sha256": "84851f32e5bdf2522d6bb03df15aab113e34986c11a1a6f3b0525a5971e230ac",
+      "bytes": 10854
+    },
+    "tools-home/tools/command-center/app.mjs": {
+      "sha256": "9bd7fb6de394b71d9442d6bae06da773e78939c39d410a7161e473bbab210cd4",
+      "bytes": 34401
+    },
+    "tools-home/tools/command-center/index.html": {
+      "sha256": "98a3115eaf724880043ab7b33e85a2e62b0d0aabb44a4c1fcc5e4c9c43866894",
+      "bytes": 6885
+    },
+    "tools-home/tools/command-center/style.css": {
+      "sha256": "b9103f780a8124ab2dd49098de9ecdba2c500fc75dd7fbe949dba496473adab2",
+      "bytes": 2636
+    },
+    "tools-home/tools/command-center/production/TEMPLATES.json": {
+      "sha256": "7ee19cdecf46720eb5af442b23cf63a1676062bbfff3c334ec991630f1ac0b71",
+      "bytes": 4217
+    },
+    "tools-home/tools/command-center/production/PROTOCOL.md": {
+      "sha256": "a7784bc83b70ee1c3d79432f8a22b2275c4ed1b161a185c8cd038c8bbfc5fc5b",
+      "bytes": 10010
+    },
+    "tools-home/services/previewlock-api/gs-production.test.mjs": {
+      "sha256": "d8ecba08544ce7272aa7aa8422bd68671c7ccea45b323ef7c75ea2e30525db3e",
+      "bytes": 19280
+    },
+    "tools-home/tools/command-center/tests/production-browser.cjs": {
+      "sha256": "21a3214fe9fa0458032181126c5ae77d982abeb30df05c50f8b6b5cebdb8ed21",
+      "bytes": 7653
+    }
+  },
+  "independentlyExecuted": [
+    {
+      "command": "node --test tools-home/services/previewlock-api/gs-production.test.mjs",
+      "result": "PASS",
+      "tests": 16,
+      "coverage": [
+        "exactly five jobs",
+        "stable event/batch replay",
+        "existing numbered ownership retained",
+        "role and assigned reviewer bounds",
+        "self review and spoofed reviewer rejection",
+        "complete stages and four platform packages",
+        "85 weighted and every force >=7",
+        "timestamped evidence and second-by-second review coverage",
+        "unresolved material defects and honest review limits prevent pass",
+        "changed media/cover/source/recipe/metadata invalidates prior review",
+        "original source-bound music and automatic ducking off",
+        "verified delivery contract and codec/crop/full-decode requirements",
+        "zero new-generation budget",
+        "bottleneck explicit verified resolution and multiple open keys",
+        "metrics unknown fields/time provenance",
+        "existing GitHub OIDC support identity and HTTP CAS routes"
+      ]
+    },
+    {
+      "command": "PLAYWRIGHT_MODULE=/tmp/gs-five-review-browser/node_modules/playwright CHROMIUM_PATH=/tmp/chromium node tools-home/tools/command-center/tests/production-browser.cjs",
+      "result": "PASS",
+      "browser": "Chromium158 via npm @sparticuz/chromium; Playwright1.62.1",
+      "coverage": [
+        "real Chromium owner button click creates exactly five units",
+        "signed-out button disabled and public read-only progress",
+        "stale CAS retains exact idempotent intent",
+        "synchronous double-click starts one batch",
+        "accepted POST acknowledgement discarded by route before browser receipt, then exact same-event retry",
+        "accepted but unacknowledged start reconciles across page reload from current board",
+        "sessionStorage pending intent is cleared only after verified current batch readback",
+        "unchanged existing task owners",
+        "inert untrusted text",
+        "no horizontal overflow at320/360/390px"
+      ]
+    },
+    {
+      "command": "node --check app.mjs; node --check tests/production-browser.cjs; git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SYSTEM-01",
+      "severity": "material",
+      "issue": "Pending start intent existed only in memory; uncertain acknowledgement plus reload could create a replacement batch.",
+      "resolution": "Creator persists explicit eventID/batchID in sessionStorage, reconciles saved batch on refresh/reload, and retries same event while unresolved.",
+      "independentlyRechecked": true
+    },
+    {
+      "id": "SYSTEM-02",
+      "severity": "material",
+      "issue": "OPEN bottleneck could be cleared by same-stage checkpoint or replacement artifact without verified resolution.",
+      "resolution": "Creator derives active blockers from latest event per unit/key; only explicit matching RESOLVED with verificationRef clears each key.",
+      "independentlyRechecked": true
+    },
+    {
+      "id": "SYSTEM-03",
+      "severity": "minor",
+      "issue": "UI displayed requested PASS when computed threshold/coverage result was false.",
+      "resolution": "Creator displays computed review.passed as PASS/FIX.",
+      "independentlyRechecked": true
+    }
+  ],
+  "unresolvedSoftwareDefects": [],
+  "limits": [
+    "Synthetic in-memory storage/provider fixtures do not establish live provider/account or durable cloud acceptance.",
+    "No permanent worker or scheduled run executed by this reviewer.",
+    "Five finished creative outputs and audio/crop artistic review belong to the separate media reviewer.",
+    "Physical Android/iOS and assistive technology acceptance not performed.",
+    "Browser CDN download was unavailable; verified local npm-bundled Chromium was used instead."
+  ],
+  "testHarnessCorrections": [
+    "Fixture request capture consumes and replays the stream; it does not race the reducer body reader.",
+    "Lost acknowledgement injected after actual route.fetch save, avoiding transparent browser TCP retry.",
+    "Wait for Refresh completion before asserting retry behavior; enabled start control alone does not establish fresh revision."
+  ]
+}

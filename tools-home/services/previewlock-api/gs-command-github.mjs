@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {applyEvent,emptyLedger,createCommandStore,validateLedger,CommandError,fail,readJson,json,SESSION_ID,ROLES} from './gs-command.mjs';
 import {importBoard} from './gs-command-import.mjs';
 import {verifyCommandGithubIdentity,REPOSITORY} from './gs-command-github-identity.mjs';
+import {PRODUCTION_EVENTS, productionView} from './gs-production.mjs';
 export const HELPERS=Object.freeze({
  coordinator:{role:'00',id:'6b0d936a65a48191bdf9d232a41e426e'},
  pighead:{role:'01',id:'Automation_19fd9f1312908191a14b818e3cc64da7'},
@@ -14,7 +15,7 @@ export const HELPERS=Object.freeze({
 export const REQUEST_ROOT='tools-home/tools/command-center/requests/';
 export const LEGACY='https://chatgpt.com/space/page_7956e682ca0c8191a1bd33ca5299464c';
 export const COMMAND='https://gs-previewlock-api.onrender.com/command/';
-const allowed=new Set(['register','checkin','message','acknowledge','handoff','assign','retire']);
+const allowed=new Set(['register','checkin','message','acknowledge','handoff','assign','retire',...PRODUCTION_EVENTS]);
 const own=(o,k)=>Object.hasOwn(o,k);
 const clean=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj[k]!==undefined).map(k=>[k,structuredClone(obj[k])]));
 export function publicBoard(state,rev,instructions=''){
@@ -29,7 +30,7 @@ export function publicBoard(state,rev,instructions=''){
  const sessions=Object.fromEntries(Object.entries(state.sessions).map(([id,s])=>[id,{...clean(s,['id','role','workerType','label','status','lastCheckin','summary','blockers','nextAction']),
   ...(s.workerType==='scheduled'?{automationId:s.sessionRef}:{})}]));
  const receipts=state.events.filter(e=>e.receipt?.kind==='github-oidc').slice(-200).map(e=>({eventId:e.id,type:e.input.type,actor:e.actor,at:e.at,...e.receipt}));
- return {schema:2,rev,authority:state.authority||{state:'LEGACY',url:LEGACY},sessions,tasks,events,receipts,instructions,
+ return {schema:2,rev,authority:state.authority||{state:'LEGACY',url:LEGACY},sessions,tasks,events,receipts,instructions,production:productionView(state),
   history:{sourceBlocks:state.imports?.[0]?.snapshot?.content?.blocks?.length||0,retained:true},
   access:{writeProtocol:'github-oidc',requests:REQUEST_ROOT,branch:'gs-command-center-r1',helpers:HELPERS}};
 }
@@ -45,7 +46,8 @@ function principalFor(state,slug,input){
  if(own(HELPERS,slug)){
   const h=HELPERS[slug];if(input.automationId!==h.id)fail(403,'automation_mismatch');
   role=h.role;type='scheduled';ref=h.id;
-  if(!['register','checkin','message','acknowledge'].includes(event.type))fail(403,'support_only_worker');
+  if(!['register','checkin','message','acknowledge',...PRODUCTION_EVENTS.filter(t=>!['production_start','production_reviewer'].includes(t))].includes(event.type))fail(403,'support_only_worker');
+  if(PRODUCTION_EVENTS.includes(event.type)&&event.supportOnly!==true)fail(403,'support_only_worker');
  }else if(slug==='chat'){
   const s=state.sessions[input.sessionId];
   if(s){role=s.role;type=s.workerType;ref=s.sessionRef;}

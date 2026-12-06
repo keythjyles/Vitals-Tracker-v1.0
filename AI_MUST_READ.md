@@ -1,3 +1,7 @@
+## Autonomous five-unit production
+
+For ordinary requests to produce a content batch, operate the existing Command Center's **Produce 5** workflow. Read [its canonical protocol](tools-home/tools/command-center/production/PROTOCOL.md), actual live production queue and reusable templates. Complete five independently verified postable packages; a specification or five renders alone is incomplete. Preserve existing worker identities/schedules/owners, source assets, exact publication scope and spending holds.
+
 ## Discover shared in-chat tools
 
 Before selecting a workflow, read the [shared in-chat tools catalog](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/INCHAT_TOOLS.md). Match ordinary user requests to the available tools and retrieve their protocols, private code packages and project files yourself. Keyth does not need to know tool names or paste setup instructions. Future tools are registered in that catalog and follow the same discovery path.

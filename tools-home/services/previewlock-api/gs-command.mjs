@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {PRODUCTION_EVENTS, ProductionError, validateProductionState, applyProductionEvent} from './gs-production.mjs';
 export {principal} from './gs-command-auth.mjs';
 
 export const COMMAND_ROOT = '/Grill Sergeant/Command Center';
@@ -59,6 +60,7 @@ export function validateLedger(state) {
   if (!EVENT_ID.test(event.id || '') || ids.has(event.id) || typeof event.actor !== 'string' || !object(event.input)) fail(502, 'invalid_storage');
   ids.add(event.id);
  }
+ try { validateProductionState(state.production); } catch (e) { if (e instanceof ProductionError) fail(e.status, e.message); throw e; }
  return state;
 }
 export function applyEvent(state, event, actor, now = new Date().toISOString()) {
@@ -91,7 +93,9 @@ export function applyEvent(state, event, actor, now = new Date().toISOString()) 
    const self = activeSession(next, who);
    if (self.role !== actor.role || self.workerType !== actor.workerType) fail(403, 'identity_mismatch');
   }
-  if (event.type === 'assign') {
+  if (PRODUCTION_EVENTS.includes(event.type)) {
+   try { applyProductionEvent(next, event, actor, now); } catch (e) { if (e instanceof ProductionError) fail(e.status, e.message); throw e; }
+  } else if (event.type === 'assign') {
    const task = taskId(event.task), target = activeSession(next, event.ownerId);
    if (target.workerType !== 'chat') fail(403, 'support_only_worker');
    if (/^GS-00[1-5]$/.test(task) && target.role !== '0' + task.at(-1)) fail(403, 'task_role_mismatch');

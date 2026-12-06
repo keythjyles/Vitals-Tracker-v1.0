@@ -5,6 +5,11 @@ const roles = ['Command', 'Pighead Production', 'Engineering', 'Distribution', '
 const node = (tag, value, className) => { const n = document.createElement(tag); n.textContent = value; if (className) n.className = className; return n; };
 let revision = null, ledger = null, pageToken = null, authorized = null, preparedImport = null;
 let youtubePlan = null, youtubeOperation = null, youtubeEpoch = 0;
+let productionStarting = false, pendingProductionStart = readPendingProduction();
+function readPendingProduction(){
+ try{const p=JSON.parse(sessionStorage.getItem('gs-production-pending')||'null');return p?.type==='production_start'&&/^gs-production-[a-f0-9-]{36}$/.test(p.id||'')&&/^gs-batch-[a-f0-9-]{36}$/.test(p.batchId||'')?p:null;}catch{return null;}
+}
+function persistPendingProduction(){try{if(pendingProductionStart)sessionStorage.setItem('gs-production-pending',JSON.stringify(pendingProductionStart));else sessionStorage.removeItem('gs-production-pending');}catch{}}
 const pendingEvents = new Map();
 const notice = $('#notice');
 async function api(path, data) {
@@ -17,6 +22,7 @@ async function api(path, data) {
 function clear() {
  $('#public-board').hidden = true;
  revision = null; ledger = null; authorized = null; $('#workspace').hidden = true; $('#signout').hidden = true;
+ $('#production-start').disabled = true;
  for (const id of ['#agents', '#tasks', '#messages', '#decisions', '#mail-list', '#youtube-inventory']) $(id).replaceChildren();
  $('#mail-body').textContent = ''; $('#mail-body').hidden = true; $('#mail-send').hidden = true;
  $('#compose').reset(); $('#message').reset(); $('#signin').hidden = false;
@@ -29,6 +35,7 @@ const describe = session => 'GS ' + session.role + ' · ' + session.label + ' ·
 function render(data) {
  $('#public-board').hidden = true;
  ledger = data.ledger; revision = data.rev;
+ renderProduction(ledger.production, ledger.sessions, true);
  $('#import-panel').hidden = Object.keys(ledger.sessions).length > 0 || ledger.events.length > 0 || ledger.imports.length > 0;
  $('#import-notice')?.remove();
  if (ledger.imports.length) { const imported = node('p', ledger.authority?.state === 'COMMAND' ? 'This is the canonical operations board. Original history is retained.' : 'Imported source history is retained. The existing board remains authoritative until GS 00 confirms cutover.', 'muted'); imported.id = 'import-notice'; $('#workspace').prepend(imported); }
@@ -81,6 +88,7 @@ function appendBoardText(parent,value){
 }
 
 function renderPublic(data) {
+ renderProduction(data.production, data.sessions, false);
  $('#public-status').textContent = data.authority?.state === 'COMMAND' ? 'Current operations board. Check-ins show the latest saved reports.' : 'Migration checks are in progress. The existing board remains active.';
  $('#public-instructions').textContent = data.instructions || '';
  for (const id of ['#public-agents','#public-tasks','#public-messages']) $(id).replaceChildren();
@@ -100,6 +108,50 @@ function renderPublic(data) {
  $('#public-board').hidden=false;
 }
 
+const productionStages = {research:'Audience and concept',script:'Script and hook',assets:'Existing assets',method:'Production method',narration_visuals:'Narration and visuals',assembly_mix:'Assembly and mix',graphics:'Graphics and cover',packaging:'Platform packages',review:'Independent review',postable:'Ready to post'};
+function productionLink(parent, label, url) {
+ try { const u = new URL(url); if (u.protocol !== 'https:') return; const link=node('a',label);link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';parent.append(link); } catch {}
+}
+function renderProduction(production, sessions, connected) {
+ const reconciled=pendingProductionStart&&production?.batches?.[pendingProductionStart.batchId];
+ if(reconciled){pendingProductionStart=null;persistPendingProduction();}
+ $('#production-start').disabled = !connected || productionStarting;
+ $('#production-start').textContent=pendingProductionStart?'Retry same batch':'Produce 5';
+ const batches = Object.values(production?.batches || {}).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+ $('#production-notice').textContent = connected ? 'One batch creates five jobs for the existing workers. Reuse assets first; new generation budget $0. A finished batch needs five independent passes.' : 'Sign in to start a batch. Saved progress is visible below.';
+ if(connected&&pendingProductionStart)$('#production-notice').textContent='A previous batch save is unverified. Retry preserves that exact batch; refresh reconciles any saved result.';
+ if(connected&&reconciled)$('#production-notice').textContent='Previous batch save verified from the current board. Its five jobs are shown below.';
+ const list=$('#production-batches');list.replaceChildren();
+ if (!batches.length) { list.append(node('p','No production batch saved yet.','muted'));return; }
+ for(const batch of batches) {
+  const units=Array.isArray(batch.units)?batch.units:Object.values(batch.units||{});
+  const ready=units.filter(u=>u.status==='POSTABLE').length;
+  const card=node('article','','production-batch');
+  card.append(node('strong',ready+' / 5 ready · '+(batch.status||'QUEUED')),node('small',batch.id+' · '+new Date(batch.createdAt).toLocaleString()));
+  if(batch.brief)card.append(node('p',batch.brief));
+  const costs=units.map(u=>u.costs?.generationUsd).filter(Number.isFinite);
+  card.append(node('p','New generation: '+(costs.length?'$'+costs.reduce((a,b)=>a+b,0).toFixed(2):'not incurred')+' · Work usage: '+(units.some(u=>Number.isFinite(u.costs?.workUsage))?'see unit records':'not exposed'),'muted'));
+  for(const unit of units){
+   const detail=node('details','','production-unit');detail.append(node('summary',unit.title+' · '+unit.status));
+   detail.append(node('p','Next: '+(unit.nextAction||productionStages[unit.stage]||unit.stage||'Audience and concept')));
+   if(unit.blocker?.reason)detail.append(node('p',unit.blocker.reason,'stale'));
+   detail.append(node('small','Owner: '+(sessions?.[unit.ownerId]?.label||unit.ownerId||'Unassigned')));
+   const links=node('p','','production-links');productionLink(links,'Watch video',unit.artifact?.media?.url);productionLink(links,'View cover',unit.artifact?.cover?.url);if(links.children.length)detail.append(links);
+   if(unit.review){
+    detail.append(node('p','Independent review: '+(unit.review.passed?'PASS':'FIX')+(Number.isFinite(unit.review.weightedScore)?' · '+unit.review.weightedScore+'/100':'')));
+    const table=node('table','');const head=node('tr','');head.append(node('th','Force'),node('th','Score'));table.append(head);
+    for(const force of ['Stop','Gap','Momentum','Feeling','Reach']){const row=node('tr','');row.append(node('td',force),node('td',String(unit.review.forces?.[force]?.score??'—')+'/10'));table.append(row);}detail.append(table);
+    if(unit.review.sendScenario)detail.append(node('p',unit.review.sendScenario.sender+' → '+unit.review.sendScenario.recipient+': '+unit.review.sendScenario.reason));
+    if(unit.review.limits?.length)detail.append(node('p','Review limits: '+unit.review.limits.join('; '),'muted'));
+   }
+   for(const defect of unit.defects||unit.review?.defects||[])if(!defect.resolved)detail.append(node('p',defect.severity+' · '+(defect.start??'')+'s · '+defect.issue+' → '+defect.fix));
+   if(unit.artifact?.packages){const packs=node('details','');packs.append(node('summary','Distribution packages'));for(const [platform,pkg]of Object.entries(unit.artifact.packages)){packs.append(node('h3',platform),node('strong',pkg.title),node('p',pkg.description),node('p',(pkg.hashtags||[]).join(' ')),node('p','CTA: '+pkg.cta));if(pkg.pinnedComment)packs.append(node('p','Pinned comment: '+pkg.pinnedComment));}detail.append(packs);}
+   card.append(detail);
+  }
+  list.append(card);
+ }
+}
+
 async function refresh() {
  $('#refresh').disabled = true;
  try {
@@ -117,6 +169,14 @@ async function saveEvent(event) {
  try { await api('/api/gs-command', {rev: revision, event: {id: pendingEvents.get(signature), ...event}}); pendingEvents.delete(signature); await refresh(); return true; }
  catch (error) { notice.textContent = error.status === 409 ? 'The board changed. Refresh before saving again.' : 'Change was not verified: ' + error.message; return false; }
 }
+$('#production-start').addEventListener('click', async () => {
+ if(productionStarting||!ledger)return;
+ productionStarting=true;$('#production-start').disabled=true;
+ if(!pendingProductionStart){pendingProductionStart={id:'gs-production-'+crypto.randomUUID(),type:'production_start',batchId:'gs-batch-'+crypto.randomUUID(),authorizationRef:'Authenticated owner clicked Produce 5 in GS Command Center under the Autonomous Five-Unit Production directive of December 6, 2026.',brief:$('#production-brief').value.trim()};persistPendingProduction();}
+ $('#production-notice').textContent='Saving five production jobs…';
+ try{if(await saveEvent(pendingProductionStart)){pendingProductionStart=null;persistPendingProduction();$('#production-brief').value='';$('#production-notice').textContent='Five jobs saved and read back. The existing workers continue from this checkpoint.';}else $('#production-notice').textContent='Batch save is unverified. Refresh, then retry this same batch; its identity is retained.';}
+ finally{productionStarting=false;$('#production-start').disabled=!ledger;}
+});
 $('#refresh').addEventListener('click', refresh);
 $('#signout').addEventListener('click', async () => { try { await api('/api/gs-command/logout', {}); clear(); notice.textContent = 'Signed out.'; } catch { notice.textContent = 'Sign-out could not be verified.'; } });
 $('#message').addEventListener('submit', async event => {
