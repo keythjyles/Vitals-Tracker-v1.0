@@ -1,0 +1,123 @@
+{
+  "tool_id": "GS-TOOL-OVERLAY-STUDIO",
+  "release": "R2",
+  "owner_scope": "Tighten Overlay Studio with per-line timing popup, preview speed, one/double25 frame steps, unlockable draggable/resizable overlay and video bed, grid/free placement, X/Y, shadows, title/list toggles, variable row count, collapsible sections and shared Scribe.",
+  "session_id": "GS-A0-20261206T145624647Z-9E0D00CC",
+  "base_commit": "04ce7c5aa70b0f5b8758debe358abaefabea453c",
+  "runtime_hashes": {
+    "index.html": "42902cdcc422dba2fe7564789f896b97256ed1de0b9d3b8234a77039b2a18dc0",
+    "model.mjs": "443aabf36c4a7684fd93dd8366894be426216fd750e128ddb56a50bb2276294c",
+    "render.mjs": "5079817030444e389dc347d3caeb29cf8d2eeef0733c26078ffa02ef9082ef64",
+    "studio.mjs": "73f077654f3587e18a4e8f10d1ce5ae5488f670c65af6c407c9533f0becaa21f",
+    "editor.css": "29bfcdc6b820b669450d49e6b9329a89645365dbac22290addd350fe62895b1d",
+    "studio.css": "4b8ca480b8fcffbcc5ed1401d1b4e8a86e62a5d25a5819608c05c1d90a016e74"
+  },
+  "upstream_sha256": "c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37",
+  "checks": {
+    "model_tests": "PASS8/8",
+    "actual_exports": {
+      "passed": true,
+      "viewportWidths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "encodedFrames": 129,
+      "duration": "5.160000",
+      "firstAlphaSum": 12129728,
+      "lastAlphaSum": 404,
+      "maxLastAlpha": 1,
+      "alphaCodec": "libvpx-vp9",
+      "checks": [
+        "frame-one title",
+        "actual PNG",
+        "actual WebM decoded alpha",
+        "last clear frame",
+        "recipe roundtrip",
+        "invalid recipe content",
+        "encoder failure cleanup",
+        "unsupported-codec recovery",
+        "cancel recovery",
+        "phone controls",
+        "phone-visible identity"
+      ]
+    },
+    "interactions": {
+      "passed": true,
+      "viewportWidths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "fixture": "/tmp/overlay-r2-review-bed.mp4",
+      "checks": [
+        "real portrait bed12s",
+        "go-to-frame200",
+        "popup pause and0.5x",
+        "single anddouble25",
+        "unordered cues andindependent reveal17frames",
+        "1–20 list retention",
+        "title/list toggles",
+        "alloff error cleanup",
+        "collapse preserves settings",
+        "grid/free numeric",
+        "overlaydrag/resize",
+        "beddrag independent",
+        "locks",
+        "source-bound Scribe/history",
+        "recovery/reconnect",
+        "decimal seconds and snapped fractional sizes stay editable",
+        "actual title-only and list-only transparent PNG exclude loaded bed"
+      ]
+    },
+    "independent_review": {
+      "status": "READY",
+      "reviewer": "/root/overlay_review",
+      "file": "INDEPENDENT_REVIEW_R2.md",
+      "sha256": "d6aa34ea4ba27401a13a79599426e206844f3ae1f6cc3df85284645df4a67f54",
+      "scope": "Exact six-runtime manifest; independent real-video interaction, touch, shadow-pixel, artifact/alpha and default-presentation review. No unresolved blocking findings."
+    },
+    "ci": {
+      "status": "PENDING",
+      "reason": "Branch and pull request checks will run on the committed candidate."
+    },
+    "live_deployment": {
+      "status": "PENDING",
+      "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/"
+    }
+  },
+  "reviewed_video": {
+    "sha256": "8c2341203ec5bfa5c9f0d44e55c9a904b2ab2d87a6d3a0a625bada4535b35b4c",
+    "bytes": 2303058,
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "frames": 129,
+    "duration": 5.16,
+    "last_alpha_max": 1,
+    "last_alpha_mean": 0.00019483024691358024
+  },
+  "compatibility": {
+    "recipe": "GS-Overlay-Studio-2; validated GS-Overlay-Studio-1 migration preserves R1 typography, timeline and centered left edge",
+    "recovery": "Separate R2 key reads and preserves R1 recovery; bed original requires reconnect",
+    "encoder": "Existing pinned Mediabunny unchanged",
+    "shared_imports": [
+      "frame-stamp.mjs?v=2",
+      "player-scribe.mjs?v=34",
+      "media-insert.mjs"
+    ]
+  },
+  "limits": [
+    "Physical Android/iOS/Safari operation not verified by desktop browser automation.",
+    "No direct listening or authenticated Scribe cloud-sync verification claimed.",
+    "Bed source reference is file metadata, not video bytes or a cryptographic identity; reconnect the intended original.",
+    "Bed and soundtrack are preview-only, excluded from graphics exports.",
+    "Browser recovery and CapLock staging are local, not verified cloud saves.",
+    "VP9/WebCodecs availability varies; PNG remains available."
+  ],
+  "production_media_changed": false,
+  "protected_engines_changed": false,
+  "new_workers_or_schedules": false
+}

@@ -23,10 +23,11 @@ jobs:
           python3 -m http.server 8768 --bind 127.0.0.1 >/tmp/overlay-server.log 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:8768/tools-home/tools/overlay-studio/ >/dev/null
           node tools-home/tools/overlay-studio/tests/browser.cjs
+          node tools-home/tools/overlay-studio/tests/interactions.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/overlay-browser/node_modules/playwright
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: overlay-studio-r1-proof
-          path: /tmp/gs-overlay-studio-r1
+          name: overlay-studio-r2-proof
+          path: /tmp/gs-overlay-studio-r2

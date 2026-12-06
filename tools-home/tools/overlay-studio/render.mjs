@@ -1,5 +1,5 @@
-import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLineSegments} from "./model.mjs";
-      function drawSlantedBrushBox(ctx, x, y, w, h, revealProgress = 1) {
+import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLineSegments} from "./model.mjs?v=2";
+      function drawSlantedBrushBox(ctx, x, y, w, h, revealProgress = 1, state) {
         if (revealProgress <= 0) return;
 
         ctx.save();
@@ -13,10 +13,7 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
 
         // Main warm yellow brush fill (#F4CD2A)
         ctx.fillStyle = '#F4CD2A';
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetX = 3;
-        ctx.shadowOffsetY = 4;
+        applyShadow(ctx,state,0.625);
 
         ctx.beginPath();
         ctx.moveTo(x + skew - 4, y + 2);
@@ -43,16 +40,13 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
       /**
        * Draw bold condensed italic text with crisp dark outline & drop shadow
        */
-      function drawStyledText(ctx, text, x, y, fillColor, strokeWidth = 7) {
+      function drawStyledText(ctx, text, x, y, fillColor, strokeWidth = 7, state) {
         ctx.save();
         ctx.lineJoin = 'round';
         ctx.miterLimit = 2;
 
         // Drop shadow pass
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.88)';
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetX = 3;
-        ctx.shadowOffsetY = 4;
+        applyShadow(ctx,state);
 
         ctx.strokeStyle = '#0D0E12';
         ctx.lineWidth = strokeWidth;
@@ -115,7 +109,7 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
         ctx.globalAlpha = groupAlpha;
 
         // Anchor origin at left-aligned list block
-        const baseLeftX = (1080 - 820 * groupScale) / 2;
+        const baseLeftX = state.posX;
         const baseTopY = state.posY;
 
         ctx.translate(baseLeftX + groupOffsetX, baseTopY + groupOffsetY);
@@ -125,7 +119,7 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
         // 1. RENDER ANIMATED TITLE DIRECTLY ABOVE THE LIST
         // ============================================================
         const titleRaw = state.titleInAnim === 'instant' ? 1 : clamp01(t / state.titleInDur);
-        if (titleRaw > 0) {
+        if (state.titleEnabled && titleRaw > 0) {
           const titleEase = easeOutCubic(titleRaw);
           ctx.save();
           ctx.globalAlpha *= state.titleInAnim === 'wipeRight' ? 1 : titleEase;
@@ -152,8 +146,8 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
             ctx.save();if(width>820)ctx.scale(820/width,1);
             const cut = state.titleAccentLastWord && idx===lines.length-1 ? text.lastIndexOf(' ') : -1;
             const prefix=cut<0?'':text.slice(0,cut+1),last=cut<0?text:text.slice(cut+1);
-            if(prefix) drawStyledText(ctx,prefix,0,y,'#FFFFFF',6);
-            drawStyledText(ctx,last,ctx.measureText(prefix).width,y,state.titleAccentLastWord && idx===lines.length-1?'#F5D033':'#FFFFFF',6);
+            if(prefix) drawStyledText(ctx,prefix,0,y,'#FFFFFF',6,state);
+            drawStyledText(ctx,last,ctx.measureText(prefix).width,y,state.titleAccentLastWord && idx===lines.length-1?'#F5D033':'#FFFFFF',6,state);
             ctx.restore();
           });
           ctx.restore();
@@ -165,9 +159,9 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
         const listStartY = 82;
         const rowSpacing = 112;
 
-        state.items.forEach((rawItem, idx) => {
-          const itemStartTime = m.listStart + idx * state.itemStagger;
-          const itemRaw = clamp01((t - itemStartTime) / state.itemAnimDur);
+        state.items.slice(0,state.listEnabled?state.itemCount:0).forEach((rawItem, idx) => {
+          const itemStartTime = m.cues[idx];
+          const itemRaw = clamp01((t - itemStartTime) / m.reveals[idx]);
           if (itemRaw <= 0) return;
 
           const ease = easeOutCubic(itemRaw);
@@ -191,7 +185,7 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
           ctx.font = 'italic 900 72px "Barlow Condensed", "Oswald", sans-serif';
           ctx.textBaseline = 'alphabetic';
           const numText = `${idx + 1}.`;
-          drawStyledText(ctx, numText, 0, 0, '#FFFFFF', 8);
+          drawStyledText(ctx, numText, 0, 0, '#FFFFFF', 8,state);
 
           let cursorX = ctx.measureText(numText).width + 22;
 
@@ -210,13 +204,13 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
 
               // Brush box wipes across slightly after text begins entering
               const brushProgress = clamp01((itemRaw - 0.12) / 0.88);
-              drawSlantedBrushBox(ctx, boxX, boxY, boxW, boxH, easeOutCubic(brushProgress));
+              drawSlantedBrushBox(ctx, boxX, boxY, boxW, boxH, easeOutCubic(brushProgress),state);
 
               // Crisp white text with bold dark outline inside the yellow highlight box
-              drawStyledText(ctx, seg.text, cursorX + padX - 4, 0, '#FFFFFF', 7.5);
+              drawStyledText(ctx, seg.text, cursorX + padX - 4, 0, '#FFFFFF', 7.5,state);
               cursorX += boxW + 8;
             } else {
-              drawStyledText(ctx, seg.text, cursorX, 0, '#FFFFFF', 7.5);
+              drawStyledText(ctx, seg.text, cursorX, 0, '#FFFFFF', 7.5,state);
               cursorX += segWidth;
             }
           });
@@ -227,3 +221,14 @@ import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLin
         ctx.restore();
       }
 
+
+function applyShadow(ctx,s,multiplier=1){
+ ctx.shadowColor=`rgba(0,0,0,${s.shadowEnabled?s.shadowOpacity/100*multiplier:0})`;
+ ctx.shadowBlur=s.shadowBlur;ctx.shadowOffsetX=s.shadowX;ctx.shadowOffsetY=s.shadowY;
+}
+export function overlayBounds(ctx,s){
+ ctx.save();ctx.font=`italic 800 ${s.titleSize}px "Barlow Condensed"`;
+ let lines=1,line='';for(const word of s.titleText.trim().toUpperCase().split(/\s+/)){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>820){lines++;line=word;}else line=next;}ctx.restore();
+ const top=s.titleEnabled?-s.titleSize*(1.06*(lines-1)+0.85):8,bottom=s.listEnabled?82+(s.itemCount-1)*112+20:20;
+ return {x:s.posX,y:s.posY+top*s.blockScale,width:820*s.blockScale,height:(bottom-top)*s.blockScale,top,bottom};
+}

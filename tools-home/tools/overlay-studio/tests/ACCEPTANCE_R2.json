@@ -1,0 +1,57 @@
+{
+  "exports": {
+    "passed": true,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "encodedFrames": 129,
+    "duration": "5.160000",
+    "firstAlphaSum": 12129728,
+    "lastAlphaSum": 404,
+    "maxLastAlpha": 1,
+    "alphaCodec": "libvpx-vp9",
+    "checks": [
+      "frame-one title",
+      "actual PNG",
+      "actual WebM decoded alpha",
+      "last clear frame",
+      "recipe roundtrip",
+      "invalid recipe content",
+      "encoder failure cleanup",
+      "unsupported-codec recovery",
+      "cancel recovery",
+      "phone controls",
+      "phone-visible identity"
+    ]
+  },
+  "interactions": {
+    "passed": true,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "fixture": "/tmp/overlay-r2-review-bed.mp4",
+    "checks": [
+      "real portrait bed12s",
+      "go-to-frame200",
+      "popup pause and0.5x",
+      "single anddouble25",
+      "unordered cues andindependent reveal17frames",
+      "1–20 list retention",
+      "title/list toggles",
+      "alloff error cleanup",
+      "collapse preserves settings",
+      "grid/free numeric",
+      "overlaydrag/resize",
+      "beddrag independent",
+      "locks",
+      "source-bound Scribe/history",
+      "recovery/reconnect"
+    ]
+  }
+}
