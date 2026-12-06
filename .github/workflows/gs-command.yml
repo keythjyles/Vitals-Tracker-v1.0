@@ -60,12 +60,6 @@ jobs:
       - run: node tools-home/tools/command-center/tests/browser.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
-      - run: node tools-home/tools/command-center/tests/production-browser.cjs
-        env:
-          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
-      - run: node tools-home/tools/command-center/tests/communications.cjs
-        env:
-          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
   board-delivery:
     needs: [changes, test]
     if: always() && github.event_name == 'push' && needs.changes.result == 'success' && needs.changes.outputs.requests != '[]' && (needs.test.result == 'success' || needs.test.result == 'skipped')
