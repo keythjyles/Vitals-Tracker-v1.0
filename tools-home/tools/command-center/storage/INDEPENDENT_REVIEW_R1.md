@@ -13,12 +13,12 @@ This review covers the runtime, deterministic classification and cleanup engine,
 - Dropbox cleanup rechecks distinct final B and source A/C objects and the exact target ID, revision, size and content hash. Durable intent precedes its conditional recoverable deletion.
 - Unknown delivery is reconciled before any same-object retry, including new event IDs. Persisted per-file receipts survive a lost final-operation save. Completed scans explicitly hold absent files.
 - Public search contains only curated GS metadata. Private catalog ingestion binds Dropbox file ID, immutable revision, allowlisted incoming path, compressed bytes/hash and bounded gzip expansion. It accepts no arbitrary URL.
-- Completion enqueues review in the same Command save. POSTABLE is classification-only and deduplicates on exact finished-artifact fingerprints. Existing jobs accept evidenced progress and completion without changing project/asset authority.
+- Completion enqueues review in the same Command save. POSTABLE is classification-only and deduplicates on exact finished-artifact fingerprints. Existing jobs accept evidenced progress and completion without changing project/asset authority. A completed private project manifest also enqueues its review immediately; a live OPEN board status overrides it.
 - Unknown measurements remain null. Recoverable removals, verified reclaimed bytes and actual unmeasured quota changes remain distinct. Existing numbered owners, worker identities and six schedules are retained; the one owner-requested storage helper has narrow storage scope.
 
 ## Verification results
 
-- **86/86** targeted integrated Node checks passed, covering storage engine/runtime/bridge and existing Command/GitHub/five-unit production behavior.
+- **87/87** targeted integrated Node checks passed, covering storage engine/runtime/bridge and existing Command/GitHub/five-unit production behavior.
 - **19/19** Python checks passed: private-scope/completeness collector behavior and18 local quarantine safety/recovery cases.
 - Existing Command browser regression passed: 390/360px entry, stale-draft retry, inert mail, guarded import, exact YouTube authorize/apply/read-only reconciliation and OAuth callback failure handling; synthetic providers only.
 - Independent actual Chromium storage fixture passed at320,360,390,768 and1440px without horizontal overflow, script errors or external requests. 53 records paginated50+3; filename, category and exact-hash filters returned known rows. HTML-like names remained inert; retained finals stayed searchable.
@@ -53,7 +53,7 @@ The reviewer performed no live provider mutation, cleanup, media generation, sch
 
 | File | SHA256 |
 |---|---|
-| .github/workflows/gs-command.yml | 28c1d9858dfb72d908b5e4ab92d18f9825b2f8596734fbd34dd61c9b6663d469 |
+| .github/workflows/gs-command.yml | dd0698607d7a9fe1d3ad7a60855be17d5ea514f5e281363e068c3e71450f9163 |
 | tools-home/services/previewlock-api/github-board-job.mjs | 9671f6bb5d2f00028b9a5522ea90abf0dccfa7b1d6aba1ae1cfef78a17e9ed16 |
 | tools-home/services/previewlock-api/gs-command-github.mjs | 90698d31876b56793e45fe781cee40d1b9103a61710b75dc7a7aa3ce47ae3150 |
 | tools-home/services/previewlock-api/gs-command-github.test.mjs | c30e8ee740b7652f8a3505f1c9c62bbb1fd815b85e21ee02503fe3b66cc7f6de |
@@ -62,8 +62,8 @@ The reviewer performed no live provider mutation, cleanup, media generation, sch
 | tools-home/services/previewlock-api/storage-bridge.test.mjs | 30aa5364f500c4b6a2e538c75aa3fdd56faf2fb4c670275fc51c766fb87132e8 |
 | tools-home/services/previewlock-api/storage-lifecycle.mjs | d89356b9c1d375ca19298e35f79f72dbfa1e94bddfd2bb0e45ff48361303d1d7 |
 | tools-home/services/previewlock-api/storage-lifecycle.test.mjs | fbbae6567dda550b1e18275950a0493ca94ed1665bf69c06fd76577a2c4750d5 |
-| tools-home/services/previewlock-api/storage-runtime.mjs | 930ef71480ff402040fa267acd6ec191fbdd35a73ce85eeba4dab40e703ce9d5 |
-| tools-home/services/previewlock-api/storage-runtime.test.mjs | c33d4639de2204370b45a5738098195a260e33c6ca61a4594f5d95a8b6b36d9e |
+| tools-home/services/previewlock-api/storage-runtime.mjs | b44dcef37d36c45c6b19bbc65448f7fa6fd371da14903776a78507a844463992 |
+| tools-home/services/previewlock-api/storage-runtime.test.mjs | 47902452b585b586ce2b83a12ce6f6e7cc5c23aaecca7118d9cbc0a833ec21f4 |
 | tools-home/tools/command-center/GITHUB_BOARD_PROTOCOL.md | f4ff33990d5e612ed1f83cdd44ac31b6b07f0cd4fd9df9e2da11ee77a249b50d |
 | tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md | 02b1887af2218e8213f1b0c78c212cb14c247cc6f830811150620163e70c3201 |
 | tools-home/tools/command-center/app.mjs | 273679da0af83640dc51bc09d76e8194ad89451c0a97a821417a5b938de3baeb |
