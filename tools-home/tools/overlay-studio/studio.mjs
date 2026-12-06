@@ -52,64 +52,61 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,Math.max(0,ms)));
 async function verifyAlpha(blob,snapshot){
   const video=document.createElement('video'),url=URL.createObjectURL(blob);video.muted=true;video.playsInline=true;video.preload='auto';
   const event=(name,action)=>new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>{cleanup();reject(Error('Could not verify the recorded video. Try PNG or chroma export.'));},12000);
+    const timer=setTimeout(()=>{cleanup();reject(Error('Could not verify the exported video. Try PNG or chroma export.'));},12000);
     const cleanup=()=>{clearTimeout(timer);video.removeEventListener(name,ok);video.removeEventListener('error',bad);};
-    const ok=()=>{cleanup();resolve();},bad=()=>{cleanup();reject(Error('This browser could not decode its recording. Try PNG or chroma export.'));};
+    const ok=()=>{cleanup();resolve();},bad=()=>{cleanup();reject(Error('This browser could not decode its export. Try PNG or chroma export.'));};
     video.addEventListener(name,ok,{once:true});video.addEventListener('error',bad,{once:true});action();
   });
   try{
     await event('loadeddata',()=>{video.src=url;video.load();});
     const m=getTimelineMetrics(snapshot),seek=(m.listCompleteTime+m.exitStartTime)/2;
+    if(!Number.isFinite(video.duration)||Math.abs(video.duration-m.totalDuration)>0.002)throw Error('The encoded duration did not match this recipe. Use PNG in this browser.');
     await event('seeked',()=>video.currentTime=seek);
     const probe=document.createElement('canvas');probe.width=1080;probe.height=1920;const p=probe.getContext('2d',{willReadFrequently:true});p.clearRect(0,0,1080,1920);p.drawImage(video,0,0);
     const pixels=p.getImageData(0,0,1080,1920).data;let clear=0,opaque=0;
     for(let i=3;i<pixels.length;i+=16){if(pixels[i]===0)clear++;if(pixels[i]===255)opaque++;}
-    if(clear<50000||opaque<100)throw Error('This browser recorded an opaque video. Choose PNG or a chroma background for this browser.');
-    return {clearSamples:clear,opaqueSamples:opaque};
+    if(clear<50000||opaque<100)throw Error('This browser exported an opaque video. Choose PNG or a chroma background for this browser.');
+    await event('seeked',()=>video.currentTime=m.totalDuration-0.5/FPS);
+    p.clearRect(0,0,1080,1920);p.drawImage(video,0,0);
+    const end=p.getImageData(0,0,1080,1920).data;let lastMax=0,lastSum=0;
+    for(let i=3;i<end.length;i+=4){lastMax=Math.max(lastMax,end[i]);lastSum+=end[i];}
+    if(lastMax>4||lastSum/(1080*1920)>0.01)throw Error('The exported overlay did not finish clear. Use PNG in this browser.');
+    return {clearSamples:clear,opaqueSamples:opaque,lastMax,lastMean:lastSum/(1080*1920),duration:video.duration};
   }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url);}
 }
 async function exportWebM(){
   if(exporting)return;
-  let recorder,stream;const wasPlaying=playing;cancelled=false;
-  currentOutput=null;
+  let output,source,finished=false;const wasPlaying=playing;cancelled=false;currentOutput=null;
   try{
     const snapshot=fromRecipe(toRecipe(settings)),m=getTimelineMetrics(snapshot);
-    if(!globalThis.MediaRecorder||!canvas.captureStream)throw Error('Video recording is unavailable here. Export PNG in this browser.');
-    const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8'].find(type=>MediaRecorder.isTypeSupported(type));
-    if(!mime)throw Error('WebM recording is unavailable here. Export PNG in this browser.');
+    if(!globalThis.VideoEncoder)throw Error('Video encoding is unavailable here. Export PNG in this browser.');
     lock(true);setPlaying(false);await fontsReady();
-    renderFrame(ctx,snapshot,0,snapshot.exportBgMode); // Exact frame one precedes capture and recorder.start.
-    stream=canvas.captureStream(FPS);
-    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000});
-    const chunks=[];let recorderError=null;
-    recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
-    const stopped=new Promise(resolve=>recorder.addEventListener('stop',resolve,{once:true}));
-    recorder.onerror=e=>{recorderError=e.error||Error('Video recording failed.');};
-    recorder.start();stream.getVideoTracks()[0]?.requestFrame?.();const start=performance.now();
-    for(let frame=1;frame<m.frameCount;frame++){
-      await wait(start+frame*1000/FPS-performance.now());
+    // Reuse the existing pinned encoder unchanged; explicit timestamps avoid live-capture drift.
+    const {Output,BufferTarget,CanvasSource,WebMOutputFormat}=await import('../sxlock/vendor/mediabunny-1.62.1-gs1.mjs');
+    const target=new BufferTarget();
+    output=new Output({format:new WebMOutputFormat(),target});
+    source=new CanvasSource(canvas,{codec:'vp9',bitrate:12000000,alpha:snapshot.exportBgMode==='transparent'?'keep':'discard',latencyMode:'quality',keyFrameInterval:1});
+    output.addVideoTrack(source,{frameRate:FPS});await output.start();
+    for(let frame=0;frame<m.frameCount;frame++){
       if(cancelled)throw Error('Export cancelled. Your recipe is unchanged.');
-      if(document.hidden)throw Error('The tab was hidden. Keep it visible and export again.');
-      if(recorderError)throw recorderError;
       time=frame/FPS;renderFrame(ctx,snapshot,time,snapshot.exportBgMode);
-      if(time>=m.animationEnd)stream.getVideoTracks()[0]?.requestFrame?.();
-      $('recordingProgressText').textContent=`${time.toFixed(2)}s / ${m.totalDuration.toFixed(2)}s`;
+      await source.add(time,1/FPS);
+      $('recordingProgressText').textContent=`Frame ${frame+1} / ${m.frameCount} · ${time.toFixed(2)}s`;
+      if(frame%4===0)await wait(0); // Let phone controls and cancellation run between batches.
     }
-    await wait(start+m.totalDuration*1000-performance.now());
-    recorder.stop();await stopped;
-    if(recorderError)throw recorderError;
-    const blob=new Blob(chunks,{type:mime});if(!blob.size)throw Error('The video recording was empty.');
-    $('recordingProgressText').textContent='Checking transparency…';
+    source.close();await output.finalize();finished=true;
     if(cancelled)throw Error('Export cancelled. Your recipe is unchanged.');
+    const blob=new Blob([target.buffer],{type:'video/webm'});if(!blob.size)throw Error('The video export was empty.');
+    $('recordingProgressText').textContent='Checking transparency…';
     const alpha=snapshot.exportBgMode==='transparent'?await verifyAlpha(blob,snapshot):null;
     if(cancelled)throw Error('Export cancelled. Your recipe is unchanged.');
     const suffix=snapshot.exportBgMode==='transparent'?'alpha':snapshot.exportBgMode;
-    currentOutput={blob,mime,name:`5-life-lessons-${suffix}-1080x1920.webm`,recipe:toRecipe(snapshot),alpha};
+    currentOutput={blob,mime:'video/webm',name:`5-life-lessons-${suffix}-1080x1920.webm`,recipe:toRecipe(snapshot),alpha};
     download(blob,currentOutput.name);status(alpha?'WebM downloaded. Decoded transparency verified in this browser.':'Chroma WebM downloaded.');
   }catch(e){status(e.message||'Export failed. Your recipe is unchanged.');}
   finally{
-    try{if(recorder&&recorder.state!=='inactive')recorder.stop();}catch{}
-    stream?.getTracks().forEach(track=>track.stop());lock(false);time=0;setPlaying(wasPlaying);paint();
+    if(output&&!finished)try{await output.cancel();}catch{}
+    lock(false);time=0;setPlaying(wasPlaying);paint();
   }
 }
 $('btnCancelExport').onclick=()=>{cancelled=true;};

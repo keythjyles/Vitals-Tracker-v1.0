@@ -5,33 +5,35 @@
   "base_commit": "d16287c19278d443e3e483e10b90d5a3641167a4",
   "upstream_sha256": "c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37",
   "checks": {
-    "model_tests": "PASS 4/4",
-    "browser_exports": "PASS independent actual PNG / VP9 bytes, canvas/group animation, recipes, failure cleanup, same-browser staging,320/390/768 phone layouts",
-    "independent_review": "PASS; INDEPENDENT_REVIEW_R1.md sha256 78df0d042c183ca524a710d3c028feedfbc61493281bab477907e37edc57f7cb",
+    "model_tests": "PASS4/4",
+    "browser_exports": "PASS all129 frames at25fps, exactly5.160000s; PNG/VP9 alpha, first/final frame, recipes, encoder cleanup/unsupported/cancel and phone layouts",
+    "independent_review": "PASS; INDEPENDENT_REVIEW_R1.md SHA256 fa83c02702956531c9cf8017e65d18789fa7955f7b0260ac6f8c1fc366f93ed5",
     "live_deployment": "NOT DEPLOYED",
     "phone_identity_recheck": "PASS320/390; identity visible after correction",
-    "ci": "Corrected passthrough alpha decoder test awaiting final run"
+    "ci": "PENDING final timestamped-encoder CI"
   },
   "limits": [
-    "Native real-time MediaRecorder export requests 25fps; scheduling and timing vary by browser.",
-    "Per-file decoded alpha verification is required before transparent WebM download.",
+    "Browser WebCodecs VP9 encoding/decoding support is required for WebM; transparent PNG is independent.",
+    "Every transparent WebM is decoded and its duration, held alpha and clear ending verified before download.",
     "Browser recovery and Insert media staging are device-local, not cloud save."
   ],
   "production_changes": false,
   "evidence": "tests/REVIEWER_ACCEPTANCE_R1.json",
   "runtime_hashes": {
-    "index.html": "4f3c0c4f526d1b3b562b33a42ab5febcf4adfee88a360440a2813b98d5d1b7e8",
-    "model.mjs": "3c133ad263a1ff5d1453428b626f574e61da782b5148c93190a25183f74a30b5",
+    "index.html": "09d8be823a092a3acc8260b85c27aac7e75ae163171b60221655e340285e1cab",
+    "model.mjs": "de428f5b6071fe2a0e7438ba48e84d1264f8759ee1e8796a1d81c0c4bb841178",
     "render.mjs": "f8fc944f385f6609ffd9f4b79b35b329b9031116d832d366b3b79dbc2f4b4531",
-    "studio.mjs": "8ce760f8c81a94425cf77efe593460ee1ed5037a83193c3ba2f122f72668e4ce",
+    "studio.mjs": "5a475f06d0a6191498631773e837e53b57e6f4b38be2055a5dc25af5b4238f43",
     "studio.css": "4b8ca480b8fcffbcc5ed1401d1b4e8a86e62a5d25a5819608c05c1d90a016e74"
   },
   "reviewed_video": {
-    "sha256": "16175ec4230569831a00e18aaa6353765e6c9cbad04cc2ea364445069a7ae97b",
-    "duration": 5.054307,
-    "native_frames": 109,
-    "recipe_duration": 5.08,
-    "vp9_last_alpha_max": 3,
-    "vp9_last_alpha_mean": 0.0008728780864197531
-  }
+    "sha256": "5bed09a2ff11c349ba9ddf8561ddf967fa7951e59bbf50b9933d6bb9d383cbd4",
+    "duration": 5.16,
+    "encoded_frames": 129,
+    "fps": 25,
+    "timestamps": "All frameIndex/25 from0.00 to5.12 independently verified",
+    "vp9_last_alpha_max": 2,
+    "vp9_last_alpha_mean": 0.0001779513888888889
+  },
+  "agent_operator": "Keyth provides directions; agents retrieve saved project recipe and operate the tool. See README and existing Command tools catalog."
 }
