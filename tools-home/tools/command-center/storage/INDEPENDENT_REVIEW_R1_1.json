@@ -1,0 +1,122 @@
+{
+  "schema": "GS-Storage-Independent-R11-Acceptance-1",
+  "reviewedAt": "2026-12-06T19:49:15.805939+00:00",
+  "readiness": "READY",
+  "release": "GS Storage R1.1 / Command R10.1",
+  "scope": "Four-file reporting correction plus live deployed static/source identity, actual storage data, persisted worker checkpoint and phone-width UI/search using exact live bytes and live read-only API.",
+  "source": {
+    "reviewedAt": "2026-12-06T19:28:33.836410+00:00",
+    "release": "StorageR1.1/CommandR10.1",
+    "status": "READY",
+    "targetedTests": 48,
+    "files": {
+      "tools-home/services/previewlock-api/storage-lifecycle.mjs": "89e11b04b20a41c1e67ff2594ed634b802ac05f014cb412e793d3f2461ae6847",
+      "tools-home/services/previewlock-api/storage-lifecycle.test.mjs": "6293401c9bbd8fbda067e837a123c442abd56cf29af6af1f84ab95442960670d",
+      "tools-home/services/previewlock-api/server.js": "aef30a6a27876daebf486abec2712b6d6eef789a8ebd65b8276ec222c2afc7c5",
+      "tools-home/tools/command-center/index.html": "898078dcf42e980a69f7b1c0025131d2afea052516465454e5fa4b20482c5056"
+    }
+  },
+  "liveDeploymentReference": {
+    "service": "gs-previewlock-api",
+    "deployId": "dep-dcarh28m7kps7399vibg",
+    "commit": "b71fa52aaf3965304da14abe28d1383d052ba26e",
+    "providerReceiptSource": "Actual Render receipt supplied by parent; independent live health/static bytes and behavior verified here."
+  },
+  "checks": {
+    "engineRuntimeTests": 48,
+    "engineRuntimeStatus": "PASS",
+    "actualStateFixture": {
+      "status": "PASS",
+      "sourceStorageRev": "01661fc0c24badf0000000338214c31",
+      "scope": "Two actual live quarantined asset records and their published transaction receipts, supplemented with independently verified local allocation receipt because public projection omits reclamationReceiptRef. Corrected engine applies authoritative current-plan false flags. No provider mutation.",
+      "totals": {
+        "cleanupCandidates": 0,
+        "recoverableStorageBytes": 0,
+        "quarantinedAssets": 2,
+        "verifiedReclaimedBytes": 11268096
+      }
+    },
+    "liveStatus": "PASS",
+    "health": {
+      "status": "ok",
+      "commandVersion": 10.1,
+      "storageLifecycleVersion": 1.1
+    },
+    "staticHashes": [
+      {
+        "path": "tools-home/tools/command-center/index.html",
+        "sha256": "898078dcf42e980a69f7b1c0025131d2afea052516465454e5fa4b20482c5056",
+        "match": true
+      },
+      {
+        "path": "tools-home/tools/command-center/app.mjs",
+        "sha256": "273679da0af83640dc51bc09d76e8194ad89451c0a97a821417a5b938de3baeb",
+        "match": true
+      },
+      {
+        "path": "tools-home/tools/command-center/style.css",
+        "sha256": "6aeb8bd3bb3fa7c1ea1f34187d1e1fbee94ac12d71b3dc743d8118043e9694be",
+        "match": true
+      }
+    ],
+    "widths": [
+      {
+        "width": 320,
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 360,
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 768,
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 1440,
+        "noHorizontalOverflow": true
+      }
+    ],
+    "pageErrors": [],
+    "unexpectedWrites": [],
+    "searchableIndexRecords": 6711,
+    "retainedSourceMatches": 3,
+    "exactQuarantineHashMatches": 1,
+    "workerCheckpoint": {
+      "id": "GS-A0-20261206T192519252Z-BZS2N9C6",
+      "status": "PAUSED",
+      "lastCheckin": "2026-12-06T19:41:19.832Z",
+      "automationId": "Automation_69a3147511408191a0cc3b00a5c89c2c"
+    },
+    "actualTotals": {
+      "totalIndexedFiles": 42875,
+      "indexedBytes": null,
+      "knownIndexedBytes": 172664498493,
+      "cleanupCandidates": 0,
+      "recoverableStorageBytes": 0,
+      "storageReclaimedBytes": 11268096,
+      "quarantinedAssets": 2,
+      "permanentAssetsPreserved": 1242,
+      "unresolvedClassificationIssues": 2669,
+      "crossProviderDuplicateGroups": 16,
+      "verifiedReclaimedBytes": 11268096,
+      "actualReclaimedBytes": null
+    }
+  },
+  "browserMode": "Exact live static bytes and live API rendered through a GET-only TLS-verified local relay. Direct execution-browser navigation was blocked by the execution proxy certificate trust; TLS checks were not disabled.",
+  "capabilityLimits": [
+    "Execution-browser direct TLS navigation was blocked by the execution proxy certificate trust. Exact hash-verified live static bytes and live API responses were rendered through a GET-only TLS-verified local relay. TLS validation was not disabled.",
+    "No authentication, provider mutation, cleanup, publishing or schedule changes were performed by this reviewer.",
+    "Physical Android/iOS/Safari acceptance is not claimed."
+  ],
+  "evidenceFiles": {
+    "storage_review_r11_hashes.json": "506d778543980aa6aa6f01e7f51774d9eabba44e49462a6d78d806891ea2e814",
+    "storage_review_r11_fixture_result.json": "c7a6a51046a91d9d365c8448449f065706ff6b7531262d7a00361177ae1c6736",
+    "storage_review_live_r11_result.json": "362a684765d3b003c95c0a29c49ab094ee7abf9bb0f495f301f16b8fbf509f81",
+    "storage_review_live_r11_mobile.png": "7aeac3bfa31c9cffc02e6508cd145e09595cd8d39829456689903fbaa6e3996d"
+  }
+}
