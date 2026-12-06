@@ -155,3 +155,7 @@ December 3, 2026 acceptance: shared media insertion is deployed and independentl
 - Owner-supplied Gemini source is preserved in `tools/overlay-studio/upstream.html`.
 - Transparent 1080×1920 PNG / animated WebM; independent heading size, frame-one visibility, 1–20-item lists, independent frame cues, real video-bed preview, locked grid/free placement and resize, shadows, collapsible sections, shared Scribe, unified group exit, R1-compatible recipes and existing CapLock Insert media handoff.
 - See `tools/overlay-studio/README.md` and `RELEASE_R2.json` for exact checks and limitations. No protected player, mixer or compositor modified.
+
+## December6,2026 — Thumbnail Studio R1
+
+[Thumbnail Studio](tools/thumbnail-studio/) is the standalone still-image thumbnail/cover editor. Independent text, image and shape layers; grid/free placement; opacity; full-resolution PNG/JPG; portable embedded-original project and same-browser recovery. Large sticky phone preview, Clean/Expand view and small/centered crop checks implement the owner viewing requirement. Existing video/audio engines remain unchanged. See [operation](tools/thumbnail-studio/README.md), exact independent review and release evidence.

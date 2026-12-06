@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {freshProject,newLayer,validateProject,changeAspect} from '../model.mjs';
+const example=()=>({...freshProject(),assets:{}});
+test('portable blank project validates without changing the caller',()=>{const p=example(),before=JSON.stringify(p);const r=validateProject(p);assert.equal(JSON.stringify(p),before);assert.equal(r.project.aspect,'9:16');assert.deepEqual(r.assets,{});});
+test('unknown versions and missing original image reject instead of partially replacing an edit',()=>{assert.throws(()=>validateProject({...example(),version:9}));const p=example();p.photo='missing-original';assert.throws(()=>validateProject(p),/original image/);});
+test('nonfinite geometry and duplicate layer IDs are rejected',()=>{const p=example(),l=newLayer('text',p);p.layers=[l,{...l}];assert.throws(()=>validateProject(p),/ID/);p.layers=[{...l,x:Infinity}];assert.throws(()=>validateProject(p),/geometry/);});
+test('image assets remain bound to their original data and only referenced assets are exported',()=>{const p=example();p.photo='photo';p.assets.photo={name:'original.png',src:'data:image/png;base64,AAAA',sha256:'abc'};p.assets.unused={name:'unused'};const r=validateProject(p);assert.deepEqual(r.assets.photo,p.assets.photo);assert.equal(r.assets.unused,undefined);assert.throws(()=>validateProject({...p,assets:{photo:{...p.assets.photo,src:'https://example.com/photo.png'}}}),/original image/);});
+test('aspect round trip retains all layer types and independent style values',()=>{const p=example();p.layers=['text','shape','image'].map(t=>newLayer(t,p));const before=structuredClone(p.layers);changeAspect(p,'16:9');changeAspect(p,'9:16');p.layers.forEach((l,i)=>{for(const key of ['x','y','width','height'])assert.ok(Math.abs(l[key]-before[i][key])<1e-7);assert.equal(l.opacity,before[i].opacity);});});
+test('text remains literal data rather than executable markup',()=>{const p=example();p.layers=[{...newLayer('text',p),text:'<img src=x onerror=alert(1)>\nSECOND LINE'}];assert.equal(validateProject(p).project.layers[0].text,p.layers[0].text);});

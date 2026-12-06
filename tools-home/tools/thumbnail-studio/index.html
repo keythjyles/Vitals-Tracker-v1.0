@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101216">
+  <title>Thumbnail Studio · GS-TOOL-THUMBNAIL-STUDIO · R1</title>
+  <link rel="stylesheet" href="./studio.css?v=R1">
+  <script type="module" src="./studio.mjs?v=R1"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><a href="../../" aria-label="All tools">‹</a><div><h1>Thumbnail Studio</h1><p>GS-TOOL-THUMBNAIL-STUDIO · R1</p></div></div>
+    <div class="header-actions"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button><button id="saveProject">Save project</button><label class="button quiet">Open project<input id="projectFile" type="file" accept=".json,application/json" hidden></label></div>
+  </header>
+  <main class="workspace">
+    <section class="preview-column" aria-label="Thumbnail preview">
+      <div class="preview-toolbar"><div class="segmented"><button id="editView" class="active">Edit</button><button id="cleanView">Clean view</button></div><div><button id="reviewBtn">Check crops</button><button id="focusBtn" aria-pressed="false">Expand view</button></div></div>
+      <div id="stage" class="stage">
+        <div id="canvasWrap"><canvas id="canvas" tabindex="0" aria-label="Thumbnail canvas. Select and drag a layer, or use its position controls."></canvas></div>
+        <button id="emptyImport" class="empty-import"><span class="import-symbol">＋</span><strong>Start with a photo</strong><span>Choose an image, drop it here, or paste</span></button>
+        <div id="dropHint" hidden>Drop a photo here</div>
+      </div>
+      <div class="preview-footer"><span id="dimensions">1080 × 1920</span><span id="selectionHint">Select a layer to move it</span><button id="fitView">Fit view</button></div>
+      <div class="action-bar"><label class="button primary">Import photo<input id="photoFile" type="file" accept="image/*" hidden></label><button id="addText">＋ Text</button><label class="button">＋ Graphic<input id="graphicFile" type="file" accept="image/*" hidden></label><button id="addShape">＋ Shape</button></div>
+      <p class="status" id="status" role="status" aria-live="polite">Choose a photo to begin. Each text line can have its own style.</p>
+    </section>
+    <aside id="inspector" aria-label="Thumbnail controls">
+      <details open><summary>Canvas & viewing</summary><div class="panel">
+        <label class="field">Format<select id="aspect"><option value="9:16">Portrait · 1080 × 1920</option><option value="16:9">Landscape · 1920 × 1080</option><option value="1:1">Square · 1080 × 1080</option><option value="4:5">Feed portrait · 1080 × 1350</option></select></label>
+        <div class="two-col"><label class="check"><input id="snap" type="checkbox" checked> Snap to grid</label><label class="check"><input id="grid" type="checkbox"> Show grid</label></div>
+        <div class="two-col"><label class="field">Grid spacing (px)<input id="gridSize" type="number" min="5" max="240" step="5" value="60"></label><label class="field">Canvas color<input id="canvasColor" type="color" value="#171b23"></label></div>
+        <label class="check"><input id="safe" type="checkbox"> Show 5% edge guides</label>
+        <p class="help">Guides are only for editing. Check crops shows centered square and 4:5 crops.</p>
+      </div></details>
+      <details open><summary>Layers <span id="layerCount" class="count">0</span></summary><div class="panel"><div id="layers" class="layer-list" aria-label="Layers, top to bottom"></div><div class="row"><button id="duplicate">Duplicate</button><button id="delete">Delete</button></div></div></details>
+      <details id="selectedPanel" open><summary>Selected layer <span id="selectedType" class="count"></span></summary><div class="panel">
+        <p id="noSelection" class="help">Tap a layer in the list or on the picture.</p>
+        <fieldset id="layerFields" disabled>
+          <label class="field">Layer name<input id="layerName" data-prop="name" type="text" maxlength="100"></label>
+          <div id="textFields">
+            <label class="field">Text <textarea id="text" data-prop="text" rows="3" maxlength="1000" placeholder="Write your headline"></textarea></label>
+            <label class="field">Headline font<select id="font" data-prop="font"><option value="Anton">Anton · bold headline</option><option value="Bebas Neue">Bebas Neue · tall condensed</option><option value="Barlow Condensed">Barlow · heavy italic</option><option value="Arial Black">Arial Black · block</option><option value="Georgia">Georgia · classic serif</option></select></label>
+            <div class="two-col"><label class="field">Text color<input id="textColor" data-prop="color" type="color"></label><label class="field">Alignment<select id="align" data-prop="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label></div>
+            <div id="textNumbers"></div>
+            <div class="two-col"><label class="check"><input id="italic" data-prop="italic" type="checkbox"> Italic</label><label class="check"><input id="uppercase" data-prop="uppercase" type="checkbox"> Uppercase</label></div>
+            <div class="two-col"><label class="field">Outline color<input id="strokeColor" data-prop="strokeColor" type="color"></label><label class="field">Shadow color<input id="shadowColor" data-prop="shadowColor" type="color"></label></div>
+            <div id="effectsNumbers"></div>
+          </div>
+          <div id="shapeFields" hidden><label class="field">Shape<select id="shape" data-prop="shape"><option value="box">Box</option><option value="slant">Slanted banner</option><option value="gradient">Gradient scrim</option><option value="pill">Rounded badge</option><option value="ellipse">Circle / oval</option></select></label><div class="two-col"><label class="field">Fill color<input id="fill" data-prop="fill" type="color"></label><label class="field">Border color<input id="borderColor" data-prop="borderColor" type="color"></label></div><div id="shapeNumbers"></div></div>
+          <div id="imageFields" hidden><label class="check"><input id="keepRatio" data-prop="keepRatio" type="checkbox"> Keep image proportions</label><p class="help">Imported graphics keep their transparency.</p></div>
+          <div id="geometryNumbers"></div>
+          <div class="two-col"><label class="field">X · center (px)<input id="x" data-prop="x" type="number" step="1"></label><label class="field">Y · center (px)<input id="y" data-prop="y" type="number" step="1"></label></div>
+          <div class="align-grid"><button data-align="left">Left</button><button data-align="center">Center</button><button data-align="right">Right</button><button data-align="top">Top</button><button data-align="middle">Middle</button><button data-align="bottom">Bottom</button></div>
+          <div class="nudge-grid" aria-label="Nudge layer"><button data-nudge="-1,0" aria-label="Move left">←</button><button data-nudge="0,-1" aria-label="Move up">↑</button><button data-nudge="0,1" aria-label="Move down">↓</button><button data-nudge="1,0" aria-label="Move right">→</button><select id="nudgeStep" aria-label="Nudge distance"><option value="1">1 px</option><option value="5">5 px</option><option value="10">10 px</option><option value="25">25 px</option></select></div>
+        </fieldset>
+      </div></details>
+      <details id="photoPanel"><summary>Photo framing & tone</summary><div class="panel"><p id="photoName" class="help">No photo imported</p><label class="check"><input id="panPhoto" type="checkbox"> Drag photo to reframe</label><div id="photoNumbers"></div><button id="resetPhoto">Reset photo framing & tone</button></div></details>
+      <details open><summary>Export & project</summary><div class="panel">
+        <label class="field">Name<input id="projectName" type="text" value="My thumbnail" maxlength="100"></label>
+        <div class="row export-row"><button id="exportPng" class="primary">Save PNG</button><button id="exportJpg">Save JPG</button></div>
+        <p class="help">Full resolution. Clean image only; guides and handles are excluded.</p>
+        <p id="recoveryStatus" class="help">Project recovery is saved in this browser.</p><button id="newProject">New blank project</button>
+      </div></details>
+    </aside>
+  </main>
+  <dialog id="reviewDialog" aria-labelledby="reviewTitle"><div class="dialog-heading"><div><h2 id="reviewTitle">How it reads at a glance</h2><p>Small preview and centered crops</p></div><button id="closeReview">Close</button></div><div class="review-full"><img id="reviewFull" alt="Clean full thumbnail"></div><div id="cropPreviews" class="crop-previews"></div><p class="help">Actual platform framing can vary. Keep key words and faces inside the intended crop.</p></dialog>
+</body>
+</html>
