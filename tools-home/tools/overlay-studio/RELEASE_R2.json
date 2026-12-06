@@ -80,12 +80,62 @@
       "scope": "Exact six-runtime manifest; independent real-video interaction, touch, shadow-pixel, artifact/alpha and default-presentation review. No unresolved blocking findings."
     },
     "ci": {
-      "status": "PENDING",
-      "reason": "Branch and pull request checks will run on the committed candidate."
+      "status": "PASS",
+      "pull_request": 82,
+      "branch_runs": {
+        "overlay": 47665592191,
+        "caplock": 47665592262
+      },
+      "pr_runs": {
+        "overlay": 47665609605,
+        "caplock": 47665609607,
+        "command": 47665609644
+      },
+      "main_runs": {
+        "overlay": 47665892285,
+        "caplock": 47665892291,
+        "command": 47665892340
+      }
     },
     "live_deployment": {
-      "status": "PENDING",
-      "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/"
+      "status": "PASS",
+      "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/?release=R2",
+      "pages_run": 47665891253,
+      "all_six_runtime_hashes_match_independent_review": true,
+      "runtime_hash_readback": [
+        {
+          "file": "index.html",
+          "matches_reviewed": true,
+          "sha256": "42902cdcc422dba2fe7564789f896b97256ed1de0b9d3b8234a77039b2a18dc0"
+        },
+        {
+          "file": "model.mjs",
+          "matches_reviewed": true,
+          "sha256": "443aabf36c4a7684fd93dd8366894be426216fd750e128ddb56a50bb2276294c"
+        },
+        {
+          "file": "render.mjs",
+          "matches_reviewed": true,
+          "sha256": "5079817030444e389dc347d3caeb29cf8d2eeef0733c26078ffa02ef9082ef64"
+        },
+        {
+          "file": "studio.mjs",
+          "matches_reviewed": true,
+          "sha256": "73f077654f3587e18a4e8f10d1ce5ae5488f670c65af6c407c9533f0becaa21f"
+        },
+        {
+          "file": "editor.css",
+          "matches_reviewed": true,
+          "sha256": "29bfcdc6b820b669450d49e6b9329a89645365dbac22290addd350fe62895b1d"
+        },
+        {
+          "file": "studio.css",
+          "matches_reviewed": true,
+          "sha256": "4b8ca480b8fcffbcc5ed1401d1b4e8a86e62a5d25a5819608c05c1d90a016e74"
+        }
+      ],
+      "browser": "Live hostedR2 title and controls initialized; popup marked F25 and paused, integer cue editing persisted, original stagger restored to5.16s; actual completed WebM download with decoded-transparency verification; returned toF0; tab marked as deliverable.",
+      "actual_download": "Completed live browser download, graphics-only WebM; internal duration/held-alpha/clear-ending checks succeeded."
     }
   },
   "reviewed_video": {
@@ -119,5 +169,16 @@
   ],
   "production_media_changed": false,
   "protected_engines_changed": false,
-  "new_workers_or_schedules": false
+  "new_workers_or_schedules": false,
+  "implementation_commit": "5546003bed8bfe6c7d98785df36bf942f5bf2601",
+  "merge_commit": "c0bd977fded8d97a77db68ce27a8bd3c24c273c1",
+  "agent_discovery": {
+    "branch": "gs-command-center-r1",
+    "protocol": "tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md",
+    "protocol_commit": "eb8f82f516e3858b1d87770c600d22c040369dd1",
+    "catalog": "tools-home/tools/command-center/INCHAT_TOOLS.md",
+    "catalog_commit": "58a867ee3802feb3f41a76808d486d338b31d1c6",
+    "readback": "Exact protocol and catalog replacement bytes independently read back and verified"
+  }
 }
+
