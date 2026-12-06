@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R1</title>
+  <link rel="stylesheet" href="./studio.css?v=1">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0d12;
+      color: #f3f4f6;
+    }
+
+    /* Classic transparency checkerboard pattern */
+    .checkerboard {
+      background-color: #181a20;
+      background-image:
+        linear-gradient(45deg, #232732 25%, transparent 25%),
+        linear-gradient(-45deg, #232732 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #232732 75%),
+        linear-gradient(-45deg, transparent 75%, #232732 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    /* Simulated moody vertical video reference backdrop for alignment testing */
+    .ref-backdrop {
+      background:
+        radial-gradient(circle at 28% 36%, rgba(168, 128, 88, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 75% 33%, rgba(154, 118, 86, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 50% 25%, rgba(145, 165, 175, 0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #3c464d 0%, #2a241e 38%, #161412 72%, #0c0b0a 100%);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #11131a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b3040;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d445a;
+    }
+
+    /* Range slider styling */
+    input[type="range"] {
+      accent-color: #f4cd2a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:min-h-screen selection:bg-yellow-400 selection:text-black">
+
+  <!-- Top Studio Header -->
+  <header class="border-b border-slate-800/90 bg-[#10131a] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-yellow-400/15 border border-yellow-400/40 flex items-center justify-center text-yellow-300 font-black italic text-lg shadow-inner">
+        5L
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">Overlay Studio</h1>
+          <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            Transparent graphics
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 hidden sm:block">GS-TOOL-OVERLAY-STUDIO · R1 · 1080×1920 · 25 fps</p>
+      </div>
+    </div>
+
+    <nav class="tool-nav" aria-label="Tools"><a href="../../">All tools</a><a href="../caplock/">CapLock</a></nav>
+    <!-- Primary Export Actions -->
+    <div class="export-actions flex items-center gap-2 flex-wrap">
+      <button id="btnExportPng" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-xs font-semibold text-slate-200 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        <span>Full List PNG</span>
+      </button>
+
+      <button id="btnExportWebm" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.99] text-xs font-bold text-slate-950 shadow-lg shadow-yellow-400/20 transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 002 2z"/>
+        </svg>
+        <span id="exportBtnLabel">Export .WEBM</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="recipe-toolbar">
+    <button id="btnSaveRecipe" type="button">Save recipe</button>
+    <button id="btnOpenRecipe" type="button">Open recipe</button>
+    <input id="recipeFile" type="file" accept="application/json,.json" hidden>
+    <span id="insertMediaHost"></span>
+    <span id="recipeStatus" role="status">Recipes download as JSON. Browser recovery stays on this device.</span>
+  </div>
+  <!-- Main Workspace -->
+  <div class="workspace flex-1 flex flex-col lg:flex-row">
+
+    <!-- Left Controls Sidebar -->
+    <aside id="controls" class="w-full lg:w-[430px] xl:w-[460px] bg-[#10131a] border-b lg:border-b-0 lg:border-r border-slate-800/90 overflow-y-auto p-4 space-y-4 shrink-0">
+
+      <!-- Section 1: Animated Title Over List -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-yellow-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+            1. Title above the list
+          </h2>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+            <input id="titleAccentToggle" type="checkbox" checked class="rounded border-slate-600 bg-slate-800 text-yellow-400 focus:ring-0">
+            <span>Highlight Last Word</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-slate-400 mb-1">Title Text</label>
+          <input id="titleInput" type="text" value="5 LIFE LESSONS FROM DAD"
+            class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-slate-700 focus:border-yellow-400 focus:outline-none text-sm font-bold tracking-wide text-white uppercase" />
+        </div>
+
+        <div>
+          <label for="titleSize" class="block text-[11px] font-medium text-slate-400 mb-1">Title size (<span id="lblTitleSize">88</span> px)</label>
+          <input id="titleSize" type="range" min="44" max="132" step="2" value="88" class="w-full cursor-pointer">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Title Entrance</label>
+            <select id="titleInAnim" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+              <option value="instant" selected>Visible from frame 1</option>
+              <option value="slideUp">Slide Up + Fade</option>
+              <option value="wipeRight">Wipe Left → Right</option>
+              <option value="popScale">Punch Scale + Fade</option>
+              <option value="fade">Smooth Fade In</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Title In Duration (<span id="lblTitleInDur">0.45</span>s)</label>
+            <input id="titleInDur" type="range" min="0.2" max="1.2" step="0.05" value="0.45" class="w-full mt-2 cursor-pointer" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 5-Item List Content -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            2. Numbered List & Yellow Highlights
+          </h2>
+          <button id="btnResetDefaults" class="text-[11px] text-slate-400 hover:text-white underline cursor-pointer">
+            Reset Text
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Wrap the emphasized keyword in <code class="px-1 py-0.5 rounded bg-slate-800 text-yellow-300">[BRACKETS]</code> to give it the slanted yellow marker brush box.
+        </p>
+
+        <div id="listInputsContainer" class="space-y-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Section 3: Choreography & Unified Exit Timing -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          3. Timing & Unified Group Exit
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Item Stagger (<span id="lblStagger">0.55</span>s)</label>
+            <input id="itemStagger" type="range" min="0.25" max="1.5" step="0.05" value="0.55" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Item Reveal Speed (<span id="lblItemDur">0.38</span>s)</label>
+            <input id="itemAnimDur" type="range" min="0.2" max="0.9" step="0.02" value="0.38" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Hold Full List (<span id="lblHoldDur">1.80</span>s)</label>
+            <input id="holdDuration" type="range" min="0.5" max="5.0" step="0.1" value="1.8" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Unified Exit Speed (<span id="lblExitDur">0.50</span>s)</label>
+            <input id="exitDuration" type="range" min="0.25" max="1.2" step="0.05" value="0.5" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-slate-400 mb-1">Unified Exit Animation (Title + All 5 Items Together)</label>
+          <select id="groupExitAnim" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+            <option value="slideDownFade" selected>Unified Slide Down + Fade Out</option>
+            <option value="slideLeftFade">Unified Slide Left + Fade Out</option>
+            <option value="scaleDownFade">Unified Shrink + Fade Out</option>
+            <option value="fadeOnly">Unified Pure Fade Out</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section 4: Layout Position & Export Matte -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+          4. Vertical Position & Alpha Mode
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Vertical Y Offset (<span id="lblYOffset">920</span>px)</label>
+            <input id="posY" type="range" min="450" max="1250" step="10" value="920" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Scale (<span id="lblScale">100</span>%)</label>
+            <input id="blockScale" type="range" min="75" max="125" step="1" value="100" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Preview Backdrop</label>
+            <select id="previewBgMode" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+              <option value="checker" selected>Checkerboard (Alpha)</option>
+              <option value="reference">Simulated Video Scene</option>
+              <option value="dark">Solid Dark Matte</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Export Background</label>
+            <select id="exportBgMode" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+              <option value="transparent" selected>True Transparent (Alpha)</option>
+              <option value="greenscreen">Chroma Green (#00FF00)</option>
+              <option value="bluescreen">Chroma Blue (#0000FF)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Right Preview & Timeline Stage -->
+    <main id="preview" class="flex-1 flex flex-col bg-[#0b0d12] relative">
+
+      <!-- Canvas Viewport Container -->
+      <div class="flex-1 flex items-center justify-center p-4 sm:p-6 overflow-hidden relative">
+        <!-- 9:16 Aspect Ratio Frame -->
+        <div id="canvasWrapper" class="relative aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-slate-700/80 checkerboard flex items-center justify-center">
+          <!-- Optional simulated reference header to show spatial clearance -->
+          <div id="refTopHeader" class="hidden absolute top-[8%] inset-x-0 pointer-events-none flex flex-col items-center select-none opacity-65">
+            <div class="text-white font-black italic text-3xl sm:text-4xl tracking-tight drop-shadow-[0_3px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Barlow Condensed', sans-serif;">DADS</div>
+            <div class="text-white font-black italic text-xl sm:text-2xl tracking-tight drop-shadow-[0_3px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Barlow Condensed', sans-serif;">
+              FOLLOW FOR <span class="text-yellow-300">MORE</span>
+            </div>
+            <span class="mt-1 px-2 py-0.5 rounded bg-black/50 text-[10px] text-slate-300">Safe-zone reference guide (not exported)</span>
+          </div>
+
+          <!-- Actual 1080x1920 Render Canvas -->
+          <canvas id="overlayCanvas" width="1080" height="1920" class="w-full h-full object-contain block"></canvas>
+
+          <!-- Recording / Rendering Overlay Badge -->
+          <div id="recordingOverlay" class="hidden absolute inset-0 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-30">
+            <div class="w-12 h-12 rounded-full border-4 border-yellow-400 border-t-transparent animate-spin mb-4"></div>
+            <p class="text-base font-bold text-white mb-1">Rendering 1080×1920 overlay…</p>
+            <button id="btnCancelExport" type="button" class="cancel-export">Cancel export</button>
+            <p id="recordingProgressText" class="text-xs text-yellow-300 font-mono">0.00s / 0.00s</p>
+            <p class="text-[11px] text-slate-400 mt-3 max-w-xs">Keep this tab visible while recording. Transparency is checked before download.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Transport & Timeline Scrubber -->
+      <div class="bg-[#10131a] border-t border-slate-800/90 px-4 py-3 shrink-0">
+        <div class="max-w-4xl mx-auto flex flex-col gap-2">
+          <!-- Timeline Phase Indicator Bar -->
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex" id="phaseBar">
+            <div id="barTitleIn" class="bg-yellow-400 h-full transition-all" title="Title Entrance"></div>
+            <div id="barListBuild" class="bg-sky-400 h-full transition-all" title="5-Item Staggered Reveal"></div>
+            <div id="barHold" class="bg-slate-500 h-full transition-all" title="Hold Full List"></div>
+            <div id="barGroupExit" class="bg-emerald-400 h-full transition-all" title="Unified Group Exit"></div>
+          </div>
+
+          <!-- Scrubber + Buttons -->
+          <div class="flex items-center gap-3">
+            <button id="btnPlayPause" class="w-9 h-9 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 flex items-center justify-center transition shrink-0 cursor-pointer" title="Play / Pause">
+              <svg id="iconPause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+              </svg>
+              <svg id="iconPlay" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+
+            <button id="btnRestart" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center transition shrink-0 cursor-pointer" title="Restart">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+
+            <input id="timelineScrubber" type="range" min="0" max="5" step="0.01" value="0" class="flex-1 cursor-pointer" />
+
+            <div class="text-xs font-mono text-slate-300 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-800 shrink-0">
+              <span id="timeCurrent">0.00</span>s / <span id="timeTotal">5.00</span>s
+            </div>
+          </div>
+
+          <!-- Phase Legend -->
+          <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
+            <div class="flex items-center gap-4">
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-yellow-400 inline-block"></i>Title In</span>
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-sky-400 inline-block"></i>List 1–5 Build</span>
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-slate-500 inline-block"></i>Hold</span>
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></i>Unified Exit</span>
+            </div>
+            <div id="statusToast" role="status" aria-live="polite" class="text-emerald-400 font-medium"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="./studio.mjs?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Life Lessons — Transparent Overlay Studio (1080×1920)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts matching the bold condensed italicized typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0d12;
+      color: #f3f4f6;
+    }
+
+    /* Classic transparency checkerboard pattern */
+    .checkerboard {
+      background-color: #181a20;
+      background-image:
+        linear-gradient(45deg, #232732 25%, transparent 25%),
+        linear-gradient(-45deg, #232732 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #232732 75%),
+        linear-gradient(-45deg, transparent 75%, #232732 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    /* Simulated moody vertical video reference backdrop for alignment testing */
+    .ref-backdrop {
+      background:
+        radial-gradient(circle at 28% 36%, rgba(168, 128, 88, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 75% 33%, rgba(154, 118, 86, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 50% 25%, rgba(145, 165, 175, 0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #3c464d 0%, #2a241e 38%, #161412 72%, #0c0b0a 100%);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #11131a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b3040;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d445a;
+    }
+
+    /* Range slider styling */
+    input[type="range"] {
+      accent-color: #f4cd2a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:h-screen lg:overflow-hidden selection:bg-yellow-400 selection:text-black">
+
+  <!-- Top Studio Header -->
+  <header class="border-b border-slate-800/90 bg-[#10131a] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-yellow-400/15 border border-yellow-400/40 flex items-center justify-center text-yellow-300 font-black italic text-lg shadow-inner">
+        5L
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">Transparent List Overlay Studio</h1>
+          <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            1080×1920 Alpha
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 hidden sm:block">Animated Title + 5-Item Highlight Reveal + Unified Group Exit</p>
+      </div>
+    </div>
+
+    <!-- Primary Export Actions -->
+    <div class="flex items-center gap-2 flex-wrap">
+      <button id="btnExportPng" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-xs font-semibold text-slate-200 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        <span>Full Frame PNG</span>
+      </button>
+
+      <button id="btnExportWebm" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.99] text-xs font-bold text-slate-950 shadow-lg shadow-yellow-400/20 transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 002 2z"/>
+        </svg>
+        <span id="exportBtnLabel">Export Transparent .WEBM</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- Left Controls Sidebar -->
+    <aside class="w-full lg:w-[430px] xl:w-[460px] bg-[#10131a] border-b lg:border-b-0 lg:border-r border-slate-800/90 overflow-y-auto p-4 space-y-4 shrink-0">
+
+      <!-- Section 1: Animated Title Over List -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-yellow-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+            1. Title Header (Enters First, Exits With List)
+          </h2>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+            <input id="titleAccentToggle" type="checkbox" checked class="rounded border-slate-600 bg-slate-800 text-yellow-400 focus:ring-0">
+            <span>Highlight Last Word</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-slate-400 mb-1">Title Text</label>
+          <input id="titleInput" type="text" value="5 LIFE LESSONS SON:"
+            class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-slate-700 focus:border-yellow-400 focus:outline-none text-sm font-bold tracking-wide text-white uppercase" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Title Entrance</label>
+            <select id="titleInAnim" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+              <option value="slideUp" selected>Slide Up + Fade</option>
+              <option value="wipeRight">Wipe Left → Right</option>
+              <option value="popScale">Punch Scale + Fade</option>
+              <option value="fade">Smooth Fade In</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Title In Duration (<span id="lblTitleInDur">0.45</span>s)</label>
+            <input id="titleInDur" type="range" min="0.2" max="1.2" step="0.05" value="0.45" class="w-full mt-2 cursor-pointer" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 5-Item List Content -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            2. Numbered List & Yellow Highlights
+          </h2>
+          <button id="btnResetDefaults" class="text-[11px] text-slate-400 hover:text-white underline cursor-pointer">
+            Reset Text
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Wrap the emphasized keyword in <code class="px-1 py-0.5 rounded bg-slate-800 text-yellow-300">[BRACKETS]</code> to give it the slanted yellow marker brush box.
+        </p>
+
+        <div id="listInputsContainer" class="space-y-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Section 3: Choreography & Unified Exit Timing -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          3. Timing & Unified Group Exit
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Item Stagger (<span id="lblStagger">0.55</span>s)</label>
+            <input id="itemStagger" type="range" min="0.25" max="1.5" step="0.05" value="0.55" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Item Reveal Speed (<span id="lblItemDur">0.38</span>s)</label>
+            <input id="itemAnimDur" type="range" min="0.2" max="0.9" step="0.02" value="0.38" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Hold Full List (<span id="lblHoldDur">1.80</span>s)</label>
+            <input id="holdDuration" type="range" min="0.5" max="5.0" step="0.1" value="1.8" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Unified Exit Speed (<span id="lblExitDur">0.50</span>s)</label>
+            <input id="exitDuration" type="range" min="0.25" max="1.2" step="0.05" value="0.5" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-slate-400 mb-1">Unified Exit Animation (Title + All 5 Items Together)</label>
+          <select id="groupExitAnim" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+            <option value="slideDownFade" selected>Unified Slide Down + Fade Out</option>
+            <option value="slideLeftFade">Unified Slide Left + Fade Out</option>
+            <option value="scaleDownFade">Unified Shrink + Fade Out</option>
+            <option value="fadeOnly">Unified Pure Fade Out</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section 4: Layout Position & Export Matte -->
+      <section class="bg-[#161a24] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+          4. Vertical Position & Alpha Mode
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Vertical Y Offset (<span id="lblYOffset">920</span>px)</label>
+            <input id="posY" type="range" min="450" max="1250" step="10" value="920" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Scale (<span id="lblScale">100</span>%)</label>
+            <input id="blockScale" type="range" min="75" max="125" step="1" value="100" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Preview Backdrop</label>
+            <select id="previewBgMode" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+              <option value="checker" selected>Checkerboard (Alpha)</option>
+              <option value="reference">Simulated Video Scene</option>
+              <option value="dark">Solid Dark Matte</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Export Background</label>
+            <select id="exportBgMode" class="w-full px-2.5 py-2 rounded-xl bg-[#0d1017] border border-slate-700 text-xs text-slate-200 focus:border-yellow-400 focus:outline-none">
+              <option value="transparent" selected>True Transparent (Alpha)</option>
+              <option value="greenscreen">Chroma Green (#00FF00)</option>
+              <option value="bluescreen">Chroma Blue (#0000FF)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Right Preview & Timeline Stage -->
+    <main class="flex-1 flex flex-col bg-[#0b0d12] overflow-hidden relative">
+
+      <!-- Canvas Viewport Container -->
+      <div class="flex-1 flex items-center justify-center p-4 sm:p-6 overflow-hidden relative">
+        <!-- 9:16 Aspect Ratio Frame -->
+        <div id="canvasWrapper" class="relative h-full max-h-[74vh] lg:max-h-[78vh] aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-slate-700/80 checkerboard flex items-center justify-center">
+          <!-- Optional simulated reference header to show spatial clearance -->
+          <div id="refTopHeader" class="hidden absolute top-[8%] inset-x-0 pointer-events-none flex flex-col items-center select-none opacity-65">
+            <div class="text-white font-black italic text-3xl sm:text-4xl tracking-tight drop-shadow-[0_3px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Barlow Condensed', sans-serif;">DADS</div>
+            <div class="text-white font-black italic text-xl sm:text-2xl tracking-tight drop-shadow-[0_3px_3px_rgba(0,0,0,0.95)]" style="font-family: 'Barlow Condensed', sans-serif;">
+              FOLLOW FOR <span class="text-yellow-300">MORE</span>
+            </div>
+            <span class="mt-1 px-2 py-0.5 rounded bg-black/50 text-[10px] text-slate-300">Safe-zone reference guide (not exported)</span>
+          </div>
+
+          <!-- Actual 1080x1920 Render Canvas -->
+          <canvas id="overlayCanvas" width="1080" height="1920" class="w-full h-full object-contain block"></canvas>
+
+          <!-- Recording / Rendering Overlay Badge -->
+          <div id="recordingOverlay" class="hidden absolute inset-0 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-30">
+            <div class="w-12 h-12 rounded-full border-4 border-yellow-400 border-t-transparent animate-spin mb-4"></div>
+            <p class="text-base font-bold text-white mb-1">Rendering 1080×1920 Transparent Video…</p>
+            <p id="recordingProgressText" class="text-xs text-yellow-300 font-mono">0.00s / 0.00s</p>
+            <p class="text-[11px] text-slate-400 mt-3 max-w-xs">Keep this tab visible while the real-time alpha stream encodes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Transport & Timeline Scrubber -->
+      <div class="bg-[#10131a] border-t border-slate-800/90 px-4 py-3 shrink-0">
+        <div class="max-w-4xl mx-auto flex flex-col gap-2">
+          <!-- Timeline Phase Indicator Bar -->
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex" id="phaseBar">
+            <div id="barTitleIn" class="bg-yellow-400 h-full transition-all" title="Title Entrance"></div>
+            <div id="barListBuild" class="bg-sky-400 h-full transition-all" title="5-Item Staggered Reveal"></div>
+            <div id="barHold" class="bg-slate-500 h-full transition-all" title="Hold Full List"></div>
+            <div id="barGroupExit" class="bg-emerald-400 h-full transition-all" title="Unified Group Exit"></div>
+          </div>
+
+          <!-- Scrubber + Buttons -->
+          <div class="flex items-center gap-3">
+            <button id="btnPlayPause" class="w-9 h-9 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 flex items-center justify-center transition shrink-0 cursor-pointer" title="Play / Pause">
+              <svg id="iconPause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+              </svg>
+              <svg id="iconPlay" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+
+            <button id="btnRestart" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center transition shrink-0 cursor-pointer" title="Restart">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+
+            <input id="timelineScrubber" type="range" min="0" max="5" step="0.01" value="0" class="flex-1 cursor-pointer" />
+
+            <div class="text-xs font-mono text-slate-300 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-800 shrink-0">
+              <span id="timeCurrent">0.00</span>s / <span id="timeTotal">5.00</span>s
+            </div>
+          </div>
+
+          <!-- Phase Legend -->
+          <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
+            <div class="flex items-center gap-4">
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-yellow-400 inline-block"></i>Title In</span>
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-sky-400 inline-block"></i>List 1–5 Build</span>
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-slate-500 inline-block"></i>Hold</span>
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></i>Unified Exit</span>
+            </div>
+            <div id="statusToast" class="text-emerald-400 font-medium"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    /**
+     * 5 Life Lessons Transparent Overlay Generator
+     * Renders 1080x1920 alpha-channel graphics with synchronized entrance and unified exit.
+     */
+    (function () {
+      const canvas = document.getElementById('overlayCanvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+
+      // Default list items matching the uploaded screenshot
+      const DEFAULT_ITEMS = [
+        'KEEP YOUR [WORD]',
+        "CRUELTY ISN'T [STRENGTH]",
+        'ASK FOR [HELP]',
+        'OWN YOUR [MISTAKES]',
+        'MY LOVE IS [UNCONDITIONAL]'
+      ];
+
+      // Application State
+      const state = {
+        titleText: '5 LIFE LESSONS SON:',
+        titleAccentLastWord: true,
+        titleInAnim: 'slideUp',
+        titleInDur: 0.45,
+        items: [...DEFAULT_ITEMS],
+        itemStagger: 0.55,
+        itemAnimDur: 0.38,
+        holdDuration: 1.80,
+        exitDuration: 0.50,
+        groupExitAnim: 'slideDownFade',
+        posY: 920,
+        blockScale: 1.0,
+        previewBgMode: 'checker',
+        exportBgMode: 'transparent',
+        currentTime: 0,
+        isPlaying: true,
+        isExporting: false,
+        lastFrameTs: performance.now()
+      };
+
+      // DOM References
+      const els = {
+        titleInput: document.getElementById('titleInput'),
+        titleAccentToggle: document.getElementById('titleAccentToggle'),
+        titleInAnim: document.getElementById('titleInAnim'),
+        titleInDur: document.getElementById('titleInDur'),
+        lblTitleInDur: document.getElementById('lblTitleInDur'),
+        listInputsContainer: document.getElementById('listInputsContainer'),
+        btnResetDefaults: document.getElementById('btnResetDefaults'),
+        itemStagger: document.getElementById('itemStagger'),
+        lblStagger: document.getElementById('lblStagger'),
+        itemAnimDur: document.getElementById('itemAnimDur'),
+        lblItemDur: document.getElementById('lblItemDur'),
+        holdDuration: document.getElementById('holdDuration'),
+        lblHoldDur: document.getElementById('lblHoldDur'),
+        exitDuration: document.getElementById('exitDuration'),
+        lblExitDur: document.getElementById('lblExitDur'),
+        groupExitAnim: document.getElementById('groupExitAnim'),
+        posY: document.getElementById('posY'),
+        lblYOffset: document.getElementById('lblYOffset'),
+        blockScale: document.getElementById('blockScale'),
+        lblScale: document.getElementById('lblScale'),
+        previewBgMode: document.getElementById('previewBgMode'),
+        exportBgMode: document.getElementById('exportBgMode'),
+        canvasWrapper: document.getElementById('canvasWrapper'),
+        refTopHeader: document.getElementById('refTopHeader'),
+        btnPlayPause: document.getElementById('btnPlayPause'),
+        iconPlay: document.getElementById('iconPlay'),
+        iconPause: document.getElementById('iconPause'),
+        btnRestart: document.getElementById('btnRestart'),
+        timelineScrubber: document.getElementById('timelineScrubber'),
+        timeCurrent: document.getElementById('timeCurrent'),
+        timeTotal: document.getElementById('timeTotal'),
+        barTitleIn: document.getElementById('barTitleIn'),
+        barListBuild: document.getElementById('barListBuild'),
+        barHold: document.getElementById('barHold'),
+        barGroupExit: document.getElementById('barGroupExit'),
+        btnExportPng: document.getElementById('btnExportPng'),
+        btnExportWebm: document.getElementById('btnExportWebm'),
+        exportBtnLabel: document.getElementById('exportBtnLabel'),
+        recordingOverlay: document.getElementById('recordingOverlay'),
+        recordingProgressText: document.getElementById('recordingProgressText'),
+        statusToast: document.getElementById('statusToast')
+      };
+
+      // Easing Helpers
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const easeOutBack = (t) => {
+        const c1 = 1.45;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      };
+      const easeInCubic = (t) => t * t * t;
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+      // Compute timeline phase boundaries
+      function getTimelineMetrics() {
+        const titleStart = 0.0;
+        const titleEnd = state.titleInDur;
+        // First item begins just as title settles
+        const listStart = Math.max(0.15, state.titleInDur * 0.72);
+        const lastItemStart = listStart + (state.items.length - 1) * state.itemStagger;
+        const listCompleteTime = lastItemStart + state.itemAnimDur;
+        const exitStartTime = listCompleteTime + state.holdDuration;
+        const totalDuration = exitStartTime + state.exitDuration;
+
+        return {
+          titleStart,
+          titleEnd,
+          listStart,
+          listCompleteTime,
+          exitStartTime,
+          totalDuration
+        };
+      }
+
+      // Update timeline UI bars & scrubber range
+      function syncTimelineUI() {
+        const m = getTimelineMetrics();
+        els.timelineScrubber.max = m.totalDuration.toFixed(2);
+        els.timeTotal.textContent = m.totalDuration.toFixed(2);
+
+        const pTitle = (m.listStart / m.totalDuration) * 100;
+        const pList = ((m.listCompleteTime - m.listStart) / m.totalDuration) * 100;
+        const pHold = ((m.exitStartTime - m.listCompleteTime) / m.totalDuration) * 100;
+        const pExit = ((m.totalDuration - m.exitStartTime) / m.totalDuration) * 100;
+
+        els.barTitleIn.style.width = `${pTitle}%`;
+        els.barListBuild.style.width = `${pList}%`;
+        els.barHold.style.width = `${pHold}%`;
+        els.barGroupExit.style.width = `${pExit}%`;
+      }
+
+      // Build editable inputs for the 5 items
+      function renderItemInputs() {
+        els.listInputsContainer.innerHTML = '';
+        state.items.forEach((val, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2';
+
+          const badge = document.createElement('span');
+          badge.className = 'w-6 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold italic text-xs flex items-center justify-center shrink-0 border border-slate-700';
+          badge.textContent = `${idx + 1}.`;
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.value = val;
+          input.className = 'flex-1 px-3 py-1.5 rounded-xl bg-[#0d1017] border border-slate-700 focus:border-yellow-400 focus:outline-none text-xs font-semibold tracking-wide text-white uppercase';
+          input.addEventListener('input', (e) => {
+            state.items[idx] = e.target.value;
+          });
+
+          row.appendChild(badge);
+          row.appendChild(input);
+          els.listInputsContainer.appendChild(row);
+        });
+      }
+
+      // Parse an item string into normal segment and [HIGHLIGHTED] segment
+      function parseLineSegments(rawText) {
+        const upper = (rawText || '').toUpperCase();
+        const match = upper.match(/^(.*?)\[(.*?)\](.*)$/);
+        if (!match) {
+          return [{ text: upper, highlight: false }];
+        }
+        const segments = [];
+        if (match[1]) segments.push({ text: match[1], highlight: false });
+        if (match[2]) segments.push({ text: match[2], highlight: true });
+        if (match[3]) segments.push({ text: match[3], highlight: false });
+        return segments;
+      }
+
+      /**
+       * Draw a hand-brushed slanted yellow marker rectangle behind highlighted words
+       * matching the warm yellow highlighter stroke from the reference screenshot.
+       */
+      function drawSlantedBrushBox(ctx, x, y, w, h, revealProgress = 1) {
+        if (revealProgress <= 0) return;
+
+        ctx.save();
+        const skew = 13; // italic slant offset matching ~14deg italic text
+        const drawW = w * revealProgress;
+
+        // Clip horizontally for smooth brush wipe reveal
+        ctx.beginPath();
+        ctx.rect(x - 24, y - 16, drawW + 48, h + 32);
+        ctx.clip();
+
+        // Main warm yellow brush fill (#F4CD2A)
+        ctx.fillStyle = '#F4CD2A';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetX = 3;
+        ctx.shadowOffsetY = 4;
+
+        ctx.beginPath();
+        ctx.moveTo(x + skew - 4, y + 2);
+        ctx.lineTo(x + w + skew + 6, y - 1);
+        ctx.lineTo(x + w - skew + 4, y + h + 2);
+        ctx.lineTo(x - skew - 6, y + h - 1);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle secondary marker stroke edge for organic marker texture
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#E5B812';
+        ctx.beginPath();
+        ctx.moveTo(x - skew - 4, y + h - 6);
+        ctx.lineTo(x + w - skew + 3, y + h - 4);
+        ctx.lineTo(x + w - skew + 1, y + h + 3);
+        ctx.lineTo(x - skew - 6, y + h + 1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      /**
+       * Draw bold condensed italic text with crisp dark outline & drop shadow
+       */
+      function drawStyledText(ctx, text, x, y, fillColor, strokeWidth = 7) {
+        ctx.save();
+        ctx.lineJoin = 'round';
+        ctx.miterLimit = 2;
+
+        // Drop shadow pass
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.88)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetX = 3;
+        ctx.shadowOffsetY = 4;
+
+        ctx.strokeStyle = '#0D0E12';
+        ctx.lineWidth = strokeWidth;
+        ctx.strokeText(text, x, y);
+
+        // Crisp fill pass without shadow blur on top
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = fillColor;
+        ctx.fillText(text, x, y);
+        ctx.restore();
+      }
+
+      /**
+       * Core Frame Renderer (1080 x 1920)
+       */
+      function renderFrame(t, forceBackground = null) {
+        const W = canvas.width;
+        const H = canvas.height;
+        const m = getTimelineMetrics();
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Optional chroma key fill during export
+        if (forceBackground === 'greenscreen') {
+          ctx.fillStyle = '#00FF00';
+          ctx.fillRect(0, 0, W, H);
+        } else if (forceBackground === 'bluescreen') {
+          ctx.fillStyle = '#0000FF';
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Compute Unified Group Exit transform (applies to Title + ALL 5 List Items together!)
+        let groupAlpha = 1;
+        let groupOffsetX = 0;
+        let groupOffsetY = 0;
+        let groupScale = state.blockScale;
+
+        if (t >= m.exitStartTime) {
+          const exitRaw = clamp01((t - m.exitStartTime) / state.exitDuration);
+          const exitEase = easeInCubic(exitRaw);
+
+          if (state.groupExitAnim === 'slideDownFade') {
+            groupAlpha = 1 - exitEase;
+            groupOffsetY = exitEase * 120;
+          } else if (state.groupExitAnim === 'slideLeftFade') {
+            groupAlpha = 1 - exitEase;
+            groupOffsetX = -exitEase * 180;
+          } else if (state.groupExitAnim === 'scaleDownFade') {
+            groupAlpha = 1 - exitEase;
+            groupScale = state.blockScale * (1 - exitEase * 0.14);
+          } else {
+            // fadeOnly
+            groupAlpha = 1 - exitEase;
+          }
+        }
+
+        if (groupAlpha <= 0.001) return;
+
+        ctx.save();
+        ctx.globalAlpha = groupAlpha;
+
+        // Anchor origin at left-aligned list block
+        const baseLeftX = 135;
+        const baseTopY = state.posY;
+
+        ctx.translate(baseLeftX + groupOffsetX, baseTopY + groupOffsetY);
+        ctx.scale(groupScale, groupScale);
+
+        // ============================================================
+        // 1. RENDER ANIMATED TITLE DIRECTLY ABOVE THE LIST
+        // ============================================================
+        const titleRaw = clamp01((t - m.titleStart) / state.titleInDur);
+        if (titleRaw > 0) {
+          const titleEase = easeOutCubic(titleRaw);
+          let tAlpha = titleEase;
+          let tX = 0;
+          let tY = 0;
+          let tScale = 1;
+
+          if (state.titleInAnim === 'slideUp') {
+            tY = (1 - titleEase) * 38;
+          } else if (state.titleInAnim === 'popScale') {
+            const back = easeOutBack(titleRaw);
+            tScale = 0.82 + 0.18 * back;
+          } else if (state.titleInAnim === 'wipeRight') {
+            tAlpha = 1;
+          }
+
+          ctx.save();
+          ctx.globalAlpha *= tAlpha;
+          ctx.translate(tX, tY);
+          ctx.scale(tScale, tScale);
+
+          if (state.titleInAnim === 'wipeRight') {
+            ctx.beginPath();
+            ctx.rect(-30, -80, 920 * titleEase, 110);
+            ctx.clip();
+          }
+
+          const titleStr = (state.titleText || '').toUpperCase().trim();
+          ctx.font = 'italic 800 44px "Barlow Condensed", "Oswald", sans-serif';
+          ctx.textBaseline = 'alphabetic';
+
+          if (state.titleAccentLastWord && titleStr.includes(' ')) {
+            const lastSpaceIdx = titleStr.lastIndexOf(' ');
+            const prefix = titleStr.slice(0, lastSpaceIdx + 1);
+            const lastWord = titleStr.slice(lastSpaceIdx + 1);
+
+            drawStyledText(ctx, prefix, 0, 0, '#FFFFFF', 6);
+            const prefixWidth = ctx.measureText(prefix).width;
+            drawStyledText(ctx, lastWord, prefixWidth, 0, '#F5D033', 6);
+          } else {
+            drawStyledText(ctx, titleStr, 0, 0, '#FFFFFF', 6);
+          }
+
+          ctx.restore();
+        }
+
+        // ============================================================
+        // 2. RENDER STAGGERED 5-ITEM NUMBERED LIST
+        // ============================================================
+        const listStartY = 82;
+        const rowSpacing = 112;
+
+        state.items.forEach((rawItem, idx) => {
+          const itemStartTime = m.listStart + idx * state.itemStagger;
+          const itemRaw = clamp01((t - itemStartTime) / state.itemAnimDur);
+          if (itemRaw <= 0) return;
+
+          const ease = easeOutCubic(itemRaw);
+          const pop = easeOutBack(itemRaw);
+          const rowY = listStartY + idx * rowSpacing;
+
+          ctx.save();
+          ctx.globalAlpha *= ease;
+          // Subtle punchy slide-in from left + settle
+          const slideX = (1 - pop) * -36;
+          ctx.translate(slideX, rowY);
+
+          // Draw Number ("1.", "2.", etc.)
+          ctx.font = 'italic 900 72px "Barlow Condensed", "Oswald", sans-serif';
+          ctx.textBaseline = 'alphabetic';
+          const numText = `${idx + 1}.`;
+          drawStyledText(ctx, numText, 0, 0, '#FFFFFF', 8);
+
+          let cursorX = ctx.measureText(numText).width + 22;
+
+          // Draw Text & Highlighted Keyword Box
+          ctx.font = 'italic 800 64px "Barlow Condensed", "Oswald", sans-serif';
+          const segments = parseLineSegments(rawItem);
+
+          segments.forEach((seg) => {
+            if (!seg.text) return;
+            const segWidth = ctx.measureText(seg.text).width;
+
+            if (seg.highlight) {
+              const padX = 16;
+              const boxX = cursorX - 4;
+              const boxY = -54;
+              const boxW = segWidth + padX * 2;
+              const boxH = 66;
+
+              // Brush box wipes across slightly after text begins entering
+              const brushProgress = clamp01((itemRaw - 0.12) / 0.88);
+              drawSlantedBrushBox(ctx, boxX, boxY, boxW, boxH, easeOutCubic(brushProgress));
+
+              // Crisp white text with bold dark outline inside the yellow highlight box
+              drawStyledText(ctx, seg.text, cursorX + padX - 4, 0, '#FFFFFF', 7.5);
+              cursorX += boxW + 8;
+            } else {
+              drawStyledText(ctx, seg.text, cursorX, 0, '#FFFFFF', 7.5);
+              cursorX += segWidth;
+            }
+          });
+
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      // Main Animation Loop
+      function tick(now) {
+        const dt = (now - state.lastFrameTs) / 1000;
+        state.lastFrameTs = now;
+
+        if (state.isPlaying && !state.isExporting) {
+          const m = getTimelineMetrics();
+          state.currentTime += dt;
+          if (state.currentTime > m.totalDuration) {
+            state.currentTime = 0; // Loop smoothly
+          }
+          els.timelineScrubber.value = state.currentTime.toFixed(2);
+          els.timeCurrent.textContent = state.currentTime.toFixed(2);
+        }
+
+        if (!state.isExporting) {
+          renderFrame(state.currentTime, null);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // Helper: Show brief status toast
+      function showToast(msg) {
+        els.statusToast.textContent = msg;
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.statusToast.textContent = '';
+        }, 3500);
+      }
+
+      // Export Static Full-List Transparent PNG
+      function exportTransparentPNG() {
+        const m = getTimelineMetrics();
+        // Jump to midpoint of hold phase so title and all 5 items are 100% crisp
+        const fullFrameTime = (m.listCompleteTime + m.exitStartTime) * 0.5;
+        renderFrame(fullFrameTime, state.exportBgMode);
+
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = '5-life-lessons-son-overlay.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded 1080×1920 PNG!');
+        }, 'image/png');
+      }
+
+      // Export Real-Time 1080x1920 Transparent WebM Video
+      async function exportTransparentWebM() {
+        if (state.isExporting) return;
+
+        // Detect best alpha-capable MIME type
+        const mimeCandidates = [
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm'
+        ];
+        const mimeType = mimeCandidates.find((type) => MediaRecorder.isTypeSupported(type));
+
+        if (!mimeType) {
+          showToast('WebM recording is not supported in this browser.');
+          return;
+        }
+
+        state.isExporting = true;
+        state.isPlaying = false;
+        els.recordingOverlay.classList.remove('hidden');
+        els.btnExportWebm.disabled = true;
+
+        const fps = 30;
+        const stream = canvas.captureStream(fps);
+        const recorder = new MediaRecorder(stream, {
+          mimeType,
+          videoBitsPerSecond: 12_000_000 // High bitrate for crisp text edges
+        });
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          const suffix = state.exportBgMode === 'transparent' ? 'alpha' : state.exportBgMode;
+          a.download = `5-life-lessons-son-${suffix}-1080x1920.webm`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+
+          state.isExporting = false;
+          state.isPlaying = true;
+          state.lastFrameTs = performance.now();
+          els.recordingOverlay.classList.add('hidden');
+          els.btnExportWebm.disabled = false;
+          showToast('Transparent .WEBM exported!');
+        };
+
+        const m = getTimelineMetrics();
+        const totalDuration = m.totalDuration;
+        const startPerf = performance.now();
+
+        recorder.start();
+
+        function recordStep(now) {
+          const elapsed = (now - startPerf) / 1000;
+          const clampedTime = Math.min(elapsed, totalDuration);
+
+          state.currentTime = clampedTime;
+          els.timelineScrubber.value = clampedTime.toFixed(2);
+          els.timeCurrent.textContent = clampedTime.toFixed(2);
+          els.recordingProgressText.textContent = `${clampedTime.toFixed(2)}s / ${totalDuration.toFixed(2)}s`;
+
+          renderFrame(clampedTime, state.exportBgMode);
+
+          if (elapsed < totalDuration + 0.08) {
+            requestAnimationFrame(recordStep);
+          } else {
+            recorder.stop();
+          }
+        }
+
+        requestAnimationFrame(recordStep);
+      }
+
+      // Bind UI Event Listeners
+      function bindEvents() {
+        els.titleInput.addEventListener('input', (e) => {
+          state.titleText = e.target.value;
+        });
+
+        els.titleAccentToggle.addEventListener('change', (e) => {
+          state.titleAccentLastWord = e.target.checked;
+        });
+
+        els.titleInAnim.addEventListener('change', (e) => {
+          state.titleInAnim = e.target.value;
+        });
+
+        els.titleInDur.addEventListener('input', (e) => {
+          state.titleInDur = parseFloat(e.target.value);
+          els.lblTitleInDur.textContent = state.titleInDur.toFixed(2);
+          syncTimelineUI();
+        });
+
+        els.itemStagger.addEventListener('input', (e) => {
+          state.itemStagger = parseFloat(e.target.value);
+          els.lblStagger.textContent = state.itemStagger.toFixed(2);
+          syncTimelineUI();
+        });
+
+        els.itemAnimDur.addEventListener('input', (e) => {
+          state.itemAnimDur = parseFloat(e.target.value);
+          els.lblItemDur.textContent = state.itemAnimDur.toFixed(2);
+          syncTimelineUI();
+        });
+
+        els.holdDuration.addEventListener('input', (e) => {
+          state.holdDuration = parseFloat(e.target.value);
+          els.lblHoldDur.textContent = state.holdDuration.toFixed(2);
+          syncTimelineUI();
+        });
+
+        els.exitDuration.addEventListener('input', (e) => {
+          state.exitDuration = parseFloat(e.target.value);
+          els.lblExitDur.textContent = state.exitDuration.toFixed(2);
+          syncTimelineUI();
+        });
+
+        els.groupExitAnim.addEventListener('change', (e) => {
+          state.groupExitAnim = e.target.value;
+        });
+
+        els.posY.addEventListener('input', (e) => {
+          state.posY = parseInt(e.target.value, 10);
+          els.lblYOffset.textContent = state.posY;
+        });
+
+        els.blockScale.addEventListener('input', (e) => {
+          const pct = parseInt(e.target.value, 10);
+          state.blockScale = pct / 100;
+          els.lblScale.textContent = pct;
+        });
+
+        els.previewBgMode.addEventListener('change', (e) => {
+          state.previewBgMode = e.target.value;
+          els.canvasWrapper.classList.remove('checkerboard', 'ref-backdrop', 'bg-neutral-950');
+          els.refTopHeader.classList.add('hidden');
+
+          if (state.previewBgMode === 'checker') {
+            els.canvasWrapper.classList.add('checkerboard');
+          } else if (state.previewBgMode === 'reference') {
+            els.canvasWrapper.classList.add('ref-backdrop');
+            els.refTopHeader.classList.remove('hidden');
+          } else {
+            els.canvasWrapper.classList.add('bg-neutral-950');
+          }
+        });
+
+        els.exportBgMode.addEventListener('change', (e) => {
+          state.exportBgMode = e.target.value;
+        });
+
+        els.btnResetDefaults.addEventListener('click', () => {
+          state.titleText = '5 LIFE LESSONS SON:';
+          state.items = [...DEFAULT_ITEMS];
+          els.titleInput.value = state.titleText;
+          renderItemInputs();
+          showToast('Restored default text');
+        });
+
+        els.btnPlayPause.addEventListener('click', () => {
+          state.isPlaying = !state.isPlaying;
+          state.lastFrameTs = performance.now();
+          els.iconPause.classList.toggle('hidden', !state.isPlaying);
+          els.iconPlay.classList.toggle('hidden', state.isPlaying);
+        });
+
+        els.btnRestart.addEventListener('click', () => {
+          state.currentTime = 0;
+          state.isPlaying = true;
+          state.lastFrameTs = performance.now();
+          els.iconPause.classList.remove('hidden');
+          els.iconPlay.classList.add('hidden');
+        });
+
+        els.timelineScrubber.addEventListener('input', (e) => {
+          state.isPlaying = false;
+          els.iconPause.classList.add('hidden');
+          els.iconPlay.classList.remove('hidden');
+          state.currentTime = parseFloat(e.target.value);
+          els.timeCurrent.textContent = state.currentTime.toFixed(2);
+        });
+
+        els.btnExportPng.addEventListener('click', exportTransparentPNG);
+        els.btnExportWebm.addEventListener('click', exportTransparentWebM);
+      }
+
+      // Initialize App after fonts load
+      window.addEventListener('load', async () => {
+        try {
+          await document.fonts.ready;
+        } catch (_) {}
+        renderItemInputs();
+        bindEvents();
+        syncTimelineUI();
+        state.lastFrameTs = performance.now();
+        requestAnimationFrame(tick);
+      });
+    })();
+  </script>
+</body>
+</html>

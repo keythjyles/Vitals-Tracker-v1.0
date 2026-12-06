@@ -1,0 +1,19 @@
+{
+  "tool_id": "GS-TOOL-OVERLAY-STUDIO",
+  "release": "R1",
+  "owner_scope": "Add the supplied transparent list overlay tool to Vitals Tracker tools if it works. No production video render or media publication.",
+  "base_commit": "d16287c19278d443e3e483e10b90d5a3641167a4",
+  "upstream_sha256": "c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37",
+  "checks": {
+    "model_tests": "PASS 4/4",
+    "browser_exports": "PENDING",
+    "independent_review": "IN PROGRESS",
+    "live_deployment": "NOT DEPLOYED"
+  },
+  "limits": [
+    "Native real-time MediaRecorder export requests 25fps; scheduling and timing vary by browser.",
+    "Per-file decoded alpha verification is required before transparent WebM download.",
+    "Browser recovery and Insert media staging are device-local, not cloud save."
+  ],
+  "production_changes": false
+}

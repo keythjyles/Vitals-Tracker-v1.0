@@ -1,0 +1,32 @@
+name: Overlay Studio checks
+on:
+  push:
+    paths: ['tools-home/tools/overlay-studio/**','.github/workflows/overlay-studio-checks.yml']
+  pull_request:
+    paths: ['tools-home/tools/overlay-studio/**','.github/workflows/overlay-studio-checks.yml']
+permissions:
+  contents: read
+jobs:
+  overlay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: npm install --prefix /tmp/overlay-browser --no-audit --no-fund playwright@1.62.1
+      - run: node /tmp/overlay-browser/node_modules/playwright/cli.js install --with-deps chromium
+      - run: node --test tools-home/tools/overlay-studio/tests/model.test.mjs
+      - run: |
+          python3 -m http.server 8768 --bind 127.0.0.1 >/tmp/overlay-server.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:8768/tools-home/tools/overlay-studio/ >/dev/null
+          node tools-home/tools/overlay-studio/tests/browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/overlay-browser/node_modules/playwright
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overlay-studio-r1-proof
+          path: /tmp/gs-overlay-studio-r1
