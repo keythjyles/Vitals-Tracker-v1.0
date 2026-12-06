@@ -1,6 +1,6 @@
 # Shared in-chat tools
 
-Schema: GS-InChat-Tools-1 · Updated December 4, 2026
+Schema: GS-InChat-Tools-1 · Updated December 6, 2026
 
 ## Startup discovery
 
@@ -26,6 +26,21 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 - Current boundary: unsubmitted R2 slider edits remain client-local. Do not claim to read them automatically. If changed values are genuinely missing, ask for them in ordinary words, never a copied configuration. Optional Copy controls remain optional.
 - Verification: independent source/schema/float-audio numerical and explicit interface mock checks passed. Actual browser/physical-phone playback remains unverified under the creation environment's browser restriction. No production mix is implied by opening this tool.
 - Retrieve the exact private kit using the connected file tools and their materialization guidance. Compressed audio embedded in an audition is never the high-quality render source.
+
+## Hosted agent production tools
+
+| Tool | Use for ordinary requests about | Protocol | Required capabilities |
+| --- | --- | --- | --- |
+| Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R1 | Reusable five-lesson overlays, a heading above a list, yellow highlights, frame-one title and shared list exit | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
+
+### Overlay Studio R1
+
+- **The agent operates it.** Keyth gives ordinary directions; the agent retrieves the current project recipe, sets it, exports and checks the actual media. Do not hand Keyth the controls or require copied JSON, manual file hunting or setup.
+- Source package: `keythjyles/Vitals-Tracker-v1.0`, merged commit `1c55d7dee30cde9a82cd6b1c554d234efe5bc805`, directory `tools-home/tools/overlay-studio/`. Both Tools manifests link the operator guide and release evidence. Verbatim supplied source SHA256: `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`; exact runtime/output hashes are in RELEASE_R1.json and independent review.
+- Inputs: saved `GS-Overlay-Studio-1` recipe, title, five bracket-highlighted lessons, independent heading size, entrance, uniform reveal stagger, hold, shared exit and placement. Preserve unspecified project settings; starter preset is a template, not production timing approval.
+- Outputs: actual1080×1920 transparent full-list PNG,25fps VP9 alpha WebM, portable recipe and existing CapLock Insert media checkpoint. Frame-based export uses the existing unchanged pinned encoder. Each transparent export checks decoded alpha, duration and clear ending.
+- Independent actual-output review verified129 exact frame timestamps at25fps /5.16s, unchanged PNG, first/last frames, recipes and encoder failure/unsupported/cancel recovery. All final PR81 checks passed. Physical Android/Safari and downstream CapLock rendering remain separate verification limits. Tool integration does not render/approve a production video by itself.
+- This is an agent-operated hosted tool. No global native ChatGPT invocation or automatic client-state bridge is claimed. Browser-local recovery/staging is not cloud backup; save through established project storage and record receipts.
 
 ## Registering the next in-chat tool
 
