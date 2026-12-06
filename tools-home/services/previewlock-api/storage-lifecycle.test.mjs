@@ -261,3 +261,8 @@ test('a metrics-only batch update cannot create another review for the same fini
  const changed={...batch,units:[{id:'u1',fingerprint:'changed-artifact'},{id:'u2',fingerprint:'exact-artifact-two'}]};
  assert.equal(reconcileCompletions({production:{batches:{batch:changed}},previousJobs:first.jobs,now:NOW}).created.length,1);
 });
+
+test('quarantined assets and an authoritative failed current plan cannot remain cleanup candidates',()=>{
+ const assets=[asset({assetId:'removed',providerId:'id:removed',state:'QUARANTINED',retentionStatus:'ELIGIBLE',cleanupEligible:true}),asset({assetId:'held',providerId:'id:held',retentionStatus:'ELIGIBLE',cleanupEligible:false})];
+ const measured=summarizeStorage({assets,now:NOW});assert.equal(measured.providers.dropbox.cleanupCandidates,0);assert.equal(measured.providers.dropbox.recoverableStorageBytes,0);
+});
