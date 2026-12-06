@@ -1,0 +1,31 @@
+{
+  "schema": "GS-Command-Request-1",
+  "operation": "storage",
+  "sessionId": "GS-A0-20261206T182651299Z-XCSXGF7M",
+  "event": {
+    "id": "storage-local-quarantine-receipt-20261206-xcsxgf7m",
+    "type": "message",
+    "text": "Record independently verified actual net local storage reclamation with durably saved lossless quarantine and exact recovery hashes."
+  },
+  "storage": {
+    "action": "record_external_transaction",
+    "data": {
+      "transaction": {
+        "id": "storage-local-compressed-20261206-16490",
+        "assetId": "scratch:471c49f47b4125d5c27b0100",
+        "provider": "scratch",
+        "action": "QUARANTINE",
+        "status": "COMPLETED",
+        "verified": true,
+        "sizeBytes": 12542636,
+        "receiptRef": "Exact GS-Local-Quarantine-Receipt-1 storage-local-20261206-16490-01; independently verified original absent and stream-restored SHA256 880c4a62f1660b1e1cfee57ea74b88dab502bf4c6dfa34bb351bbb348e9c0b61; archive libfile_fde3_f-0e3868e3cc448191aadad6de0b10e9a2_9675f61bc11081918e656e6e56c81630",
+        "at": "2026-12-06T19:02:03.128142+00:00",
+        "reclamationVerified": true,
+        "actualReclaimedBytes": 11268096,
+        "reclamationReceiptRef": "Original st_blocks*512 minus allocated blocks of transaction directory and its regular files, including archive, manifest/stage, journal and receipt. Shared machine quota delta is not used.; original allocated 12546048 minus transaction allocated 1277952; independent 16-check actual quarantine proof storage_review_actual_quarantine.json",
+        "recoveryUntil": "2027-01-06T18:55:20.404420+00:00",
+        "archiveSha256": "310807d6c2d716f4df20e4e7b34dc2f57ee2513212daf36e0274225e42a289e2"
+      }
+    }
+  }
+}
