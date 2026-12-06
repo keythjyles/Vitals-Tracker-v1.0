@@ -35,6 +35,7 @@ const describe = session => 'GS ' + session.role + ' · ' + session.label + ' ·
 function render(data) {
  $('#public-board').hidden = true;
  ledger = data.ledger; revision = data.rev;
+ renderStorage(data.storage, ledger.storageJobs);
  renderProduction(ledger.production, ledger.sessions, true);
  $('#import-panel').hidden = Object.keys(ledger.sessions).length > 0 || ledger.events.length > 0 || ledger.imports.length > 0;
  $('#import-notice')?.remove();
@@ -88,6 +89,7 @@ function appendBoardText(parent,value){
 }
 
 function renderPublic(data) {
+ renderStorage(data.storage, data.storageJobs);
  renderProduction(data.production, data.sessions, false);
  $('#public-status').textContent = data.authority?.state === 'COMMAND' ? 'Current operations board. Check-ins show the latest saved reports.' : 'Migration checks are in progress. The existing board remains active.';
  $('#public-instructions').textContent = data.instructions || '';
@@ -107,6 +109,46 @@ function renderPublic(data) {
  }
  $('#public-board').hidden=false;
 }
+
+const storageBytes = v => {if(typeof v!=='number'||!Number.isFinite(v))return 'Unknown';const i=v>0?Math.min(4,Math.floor(Math.log10(v)/3)):0;return new Intl.NumberFormat(undefined,{maximumFractionDigits:2}).format(v/1000**i)+' '+['B','KB','MB','GB','TB'][i];};
+let storageOffset=0, storageBusy=false, storageQuery=null;
+function storageTable(parent, rows){const table=node('table','');for(const [label,value] of rows){const row=node('tr','');row.append(node('th',label),node('td',value));table.append(row);}parent.append(table);}
+function renderStorage(data, queued=[]){
+ const providers=data?.summary?.providers || data?.providers || {};
+ $('#storage-providers').replaceChildren();$('#storage-jobs').replaceChildren();$('#storage-trends').replaceChildren();
+ if(!data || data.status==='UNAVAILABLE'){$('#storage-notice').textContent='Storage measurements are unavailable. Existing assets remain retained.';return;}
+ $('#storage-notice').textContent=(data.updatedAt||data.summary?.at?'Measured '+new Date(data.updatedAt||data.summary.at).toLocaleString()+'. ':'')+'Reclaimed space and recoverable removals are recorded separately. Verified cumulative reclaimed: '+storageBytes(data.totals?.verifiedReclaimedBytes??data.totals?.storageReclaimedBytes)+'.';
+ const select=$('#storage-search select[name=provider]'),selected=select.value;select.replaceChildren(node('option','All providers'));select.firstChild.value='';
+ for(const [id,p] of Object.entries(providers)){
+  const option=node('option',p.label||id);option.value=id;select.append(option);
+  const card=node('article','');card.append(node('strong',p.label||id));
+  storageTable(card,[['Total storage used',storageBytes(p.totalStorageUsedBytes)],['Available capacity',storageBytes(p.availableCapacityBytes)],['Utilized',typeof p.percentageUtilized==='number'?p.percentageUtilized.toFixed(1)+'%':'Unknown'],[['descript','heygen'].includes(id)?'Indexed resource records':'Indexed files',String(p.totalIndexedFiles??p.indexedFiles??'Unknown')],['Known indexed bytes',storageBytes(p.knownIndexedBytes)],['Files with unmeasured size',String(p.unknownSizeFiles??'Unknown')],['Exact duplicates identified',String(p.duplicateFilesIdentified??'Unknown')],['Cleanup candidates',String(p.cleanupCandidates??'Unknown')],['Recoverable candidates',storageBytes(p.recoverableStorageBytes)],['Space reclaimed',storageBytes(p.actualReclaimedBytes)],['Quarantined assets',String(p.quarantinedAssets??'Unknown')],['Permanent assets verified',String(p.permanentAssetsPreserved??'Unknown')],['Unclassified issues',String(p.unresolvedClassificationIssues??'Unknown')]]);
+  if(p.indexComplete!==undefined)card.append(node('p',p.indexComplete?'Accessible listing complete.':'Listing is incomplete.','muted'));
+  if(p.accessGap||p.scope)card.append(node('p',p.accessGap||p.scope,'muted'));$('#storage-providers').append(card);
+ }
+ if([...select.options].some(o=>o.value===selected))select.value=selected;
+ const p=data.policy||{};$('#storage-policy').textContent='Permanent, final and reusable assets are retained. Intermediate renders: '+(p.intermediateDays??7)+' days after verified completion. Disposable tests: '+(p.disposableHours??48)+' hours after verified classification and dependencies. Recoverable quarantine: '+(p.quarantineDays??30)+' days where supported. Unclassified assets remain held. Routine eligible rerenders are already authorized.';
+ const queuedJobs=Array.isArray(queued)?queued:Object.values(queued||{});
+ const jobs=[...new Map([...queuedJobs,...(data.boardCompletionJobs||[]),...(data.jobs||[])].map(j=>[j.id,j])).values()];
+ for(const j of jobs.slice(-15).reverse()){const row=node('p',(j.projectId||j.sourceId||j.id)+' · '+(j.status||'REVIEW_PENDING'));$('#storage-jobs').append(row);}
+ if(!jobs.length)$('#storage-jobs').append(node('p','No new completion reviews queued.','muted'));
+ for(const t of (data.trends||data.trend||[]).slice(-12).reverse())$('#storage-trends').append(node('p',new Date(t.at||t.observedAt).toLocaleString()+' · indexed '+storageBytes(t.indexedBytes??t.totalIndexedBytes)+' · reclaimed '+storageBytes(t.actualReclaimedBytes)));
+ if(!$('#storage-trends').children.length)$('#storage-trends').append(node('p','Trends begin with the first measured baseline.','muted'));
+}
+async function searchStorage(more=false){
+ if(storageBusy)return;storageBusy=true;$('#storage-more').disabled=true;
+ if(!more){storageOffset=0;storageQuery=new URLSearchParams(new FormData($('#storage-search')));$('#storage-assets').replaceChildren();}
+ const params=new URLSearchParams(storageQuery);params.set('limit','50');params.set('offset',String(storageOffset));
+ $('#storage-results-notice').textContent='Searching the measured asset index…';
+ try{const result=await api('/api/gs-command/storage/assets?'+params);const assets=result.assets||result.items||[];
+  for(const a of assets){const card=node('article','');card.append(node('strong',a.name||a.filename||a.assetId),node('p',(a.provider||'')+' · '+(a.category||'E')+' · '+storageBytes(a.sizeBytes)),node('small',a.assetId||''));
+   const location=node('p','');const url=a.url||a.locationUrl||a.location;if(/^https:\/\//.test(url||''))productionLink(location,'Open asset',url);else location.textContent=String(url||'');card.append(location);
+   if(a.projectIds?.length)card.append(node('p','Projects: '+a.projectIds.join(', ')));if(a.hash)card.append(node('small',a.hash.algorithm+': '+a.hash.value));$('#storage-assets').append(card);}
+  storageOffset+=assets.length;$('#storage-results-notice').textContent=String(result.total??storageOffset)+' matching indexed assets. Unclassified files are retained.';$('#storage-more').hidden=!(result.hasMore??result.has_more??(typeof result.total==='number'&&storageOffset<result.total));
+ }catch{$('#storage-results-notice').textContent='Asset search is unavailable. Try again after the next inventory update.';$('#storage-more').hidden=true;}
+ finally{storageBusy=false;$('#storage-more').disabled=false;}
+}
+$('#storage-search').addEventListener('submit',e=>{e.preventDefault();searchStorage(false);});$('#storage-more').addEventListener('click',()=>searchStorage(true));
 
 const productionStages = {research:'Audience and concept',script:'Script and hook',assets:'Existing assets',method:'Production method',narration_visuals:'Narration and visuals',assembly_mix:'Assembly and mix',graphics:'Graphics and cover',packaging:'Platform packages',review:'Independent review',postable:'Ready to post'};
 function productionLink(parent, label, url) {

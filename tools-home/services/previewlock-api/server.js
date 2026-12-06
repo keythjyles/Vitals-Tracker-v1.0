@@ -2,6 +2,7 @@
 import http from 'node:http';
 import {handleCommand} from './gs-command.mjs';
 import {createGithubBoardBridge} from './gs-command-github.mjs';
+import {createStorageRuntime} from './storage-runtime.mjs';
 import {createCommandAuth} from './gs-command-auth.mjs';
 import {handleCommandImport} from './gs-command-import.mjs';
 import {handleGsGmail} from './gs-gmail-route.mjs';
@@ -33,7 +34,8 @@ const SECRET=process.env.DROPBOX_APP_SECRET||'';
 const REFRESH=process.env.DROPBOX_REFRESH_TOKEN||'';
 const ADMIN=process.env.PREVIEWLOCK_SETUP_KEY||'';
 const commandAuth=createCommandAuth();
-const githubBoardBridge=createGithubBoardBridge(token);
+const storageRuntime=createStorageRuntime(token);
+const githubBoardBridge=createGithubBoardBridge(token,{storageRuntime});
 const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials());
 const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
 const communications=createCommunications({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
@@ -64,7 +66,7 @@ const server=http.createServer(async(req,res)=>{
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
  if(await lyricLock.route(req,res,u))return;
- if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',lyricLockVersion:1,commandVersion:7,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
+ if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',lyricLockVersion:1,commandVersion:10,storageLifecycleVersion:1,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
  if(await driveManager.route(req,res,u))return;
  if(await scribe.route(req,res,u))return;
  if(await audioDrive.route(req,res,u))return;
@@ -102,7 +104,7 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='OPTIONS'){res.writeHead(204,{'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,x-asset-name,x-audio-id,x-audio-name,x-audio-info,x-audio-sha256','access-control-allow-methods':'GET,POST,OPTIONS'});return res.end()}
  if(await githubBoardBridge(req,res,u))return;
  if(await handleCommandImport(req,res,u,token,{authenticate:commandAuth.authenticate}))return;
- if(await handleCommand(req,res,u,token,{authenticate:commandAuth.authenticate}))return;
+ if(await handleCommand(req,res,u,token,{authenticate:commandAuth.authenticate,storageRuntime}))return;
  if(await handleGsGmail(req,res,u,{authenticate:commandAuth.authenticate,getToken:token,gmail:gsMailbox}))return;
  // FG-01 uses the private Drive master and a separately authenticated test operator.
  if(u.pathname==='/api/fieldguide/fg01'){

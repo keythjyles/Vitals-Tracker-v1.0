@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {PRODUCTION_EVENTS, ProductionError, validateProductionState, applyProductionEvent} from './gs-production.mjs';
+import {reconcileCompletions} from './storage-lifecycle.mjs';
 export {principal} from './gs-command-auth.mjs';
 
 export const COMMAND_ROOT = '/Grill Sergeant/Command Center';
@@ -142,6 +143,9 @@ export function applyEvent(state, event, actor, now = new Date().toISOString()) 
    if (!['PENDING', 'APPROVED', 'DECLINED', 'RESOLVED'].includes(event.status)) fail(400, 'invalid_decision');
   } else fail(400, 'invalid_event_type');
  }
+ // Completion creates a durable storage-review job in the same transaction.
+ // Review jobs do not authorize removal or mark preservation as verified.
+ next.storageJobs = reconcileCompletions({production:next.production, tasks:next.tasks, previousJobs:next.storageJobs || [], now}).jobs;
  next.events.push({id: event.id, actor: who, at: now, input: structuredClone(event)});
  return validateLedger(next);
 }
@@ -215,7 +219,11 @@ export async function handleCommand(req, res, u, getToken, options = {}) {
    const self = activeSession(ledger, actor.sessionId);
    if (self.role !== actor.role || self.workerType !== actor.workerType) fail(403, 'identity_mismatch');
   }
-  if (req.method === 'GET') return json(res, 200, {ledger: commandView(ledger, actor), rev, actor});
+  if (req.method === 'GET') {
+   let storage;
+   if(options.storageRuntime){try{storage=await options.storageRuntime.snapshot(ledger);}catch{storage={status:'UNAVAILABLE',error:'storage_snapshot_unavailable'};}}
+   return json(res, 200, {ledger: commandView(ledger, actor), rev, actor, ...(storage?{storage}:{})});
+  }
   const body = await readJson(req), next = applyEvent(ledger, body.event, actor);
   if (next === ledger) return json(res, 200, {rev, persisted: true, idempotent: true});
   if (!own(body, 'rev') || body.rev !== rev) fail(409, 'reload_required');

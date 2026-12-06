@@ -10,7 +10,7 @@ if(typeof identity!=='string')throw Error('GitHub identity missing');
 const receipts=[];
 let failed=false;
 for(const path of paths){
- if(!/^tools-home\/tools\/command-center\/requests\/(command|chat|coordinator|pighead|engineering|distribution|turkey|analytics)\/[A-Za-z0-9_-]{16,100}\.json$/.test(path))throw Error('Invalid board request path');
+ if(!/^tools-home\/tools\/command-center\/requests\/(command|chat|coordinator|pighead|engineering|distribution|turkey|analytics|storage)\/[A-Za-z0-9_-]{16,100}\.json$/.test(path))throw Error('Invalid board request path');
  let result;
  for(let attempt=0;attempt<3;attempt++){
   const snapshot=await fetch(base+'/api/gs-command/public?at='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(90000)});
@@ -21,13 +21,13 @@ for(const path of paths){
   const data=await response.json().catch(()=>({error:'invalid_service_response'}));
   if(response.status===409&&data.error==='reload_required')continue;
   result={path,ok:response.ok&&data.persisted===true,status:response.status,
-   ...Object.fromEntries(['persisted','idempotent','rev','eventId','operation','actor','sourceCommit','error'].filter(k=>data[k]!==undefined).map(k=>[k,data[k]]))};
+   ...Object.fromEntries(['persisted','idempotent','rev','storageRev','eventId','operation','actor','sourceCommit','error','receipt'].filter(k=>data[k]!==undefined).map(k=>[k,data[k]]))};
   if(result.ok&&data.operation==='read'&&data.boardSnapshot){
    console.log(JSON.stringify({type:'GS-Command-Public-Read-1',path,eventId:data.eventId,board:data.boardSnapshot}));
   }else if(result.ok&&data.eventId){
    const readback=await fetch(base+'/api/gs-command/public?verify='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(90000)});
    const snapshot=readback.ok?await readback.json():null;
-   result.readbackVerified=Boolean(snapshot&&(data.operation==='initialize'?snapshot.history.sourceBlocks>0:data.operation==='finalize'?snapshot.authority.state==='COMMAND':snapshot.receipts.some(r=>r.eventId===data.eventId)));
+   result.readbackVerified=Boolean(snapshot&&(data.operation==='initialize'?snapshot.history.sourceBlocks>0:data.operation==='finalize'?snapshot.authority.state==='COMMAND':data.operation==='storage'?snapshot.storage?.receiptIds?.includes(data.eventId):snapshot.receipts.some(r=>r.eventId===data.eventId)));
    if(!result.readbackVerified){result.ok=false;result.error='independent_readback_failed';}
    if(snapshot&&data.actor&&snapshot.sessions[data.actor])result.savedSession=snapshot.sessions[data.actor];
   }
