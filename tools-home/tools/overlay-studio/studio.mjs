@@ -1,5 +1,5 @@
-import {IDENTITY,FPS,DEFAULTS,MAX_ITEMS,freshSettings,getTimelineMetrics,toRecipe,fromRecipe,setItemCount,snap} from './model.mjs?v=2';
-import {renderFrame,overlayBounds} from './render.mjs?v=2';
+import {IDENTITY,FPS,DEFAULTS,MAX_ITEMS,freshSettings,getTimelineMetrics,toRecipe,fromRecipe,setItemCount,snap} from './model.mjs?v=3';
+import {renderFrame,overlayBounds} from './render.mjs?v=3';
 import {mountMediaInsert} from '../../shared/media-insert.mjs';
 import {frameStepControl,writeFrameClock} from '../../shared/frame-stamp.mjs?v=2';
 import {mountPlayerScribe} from '../../shared/player-scribe.mjs?v=34';
@@ -73,7 +73,7 @@ async function fontsReady(){
 }
 function lock(value){
   exporting=value;$('recordingOverlay').classList.toggle('hidden',!value);
-  document.querySelectorAll('#controls input,#controls select,#controls button,.player-top button,.player-transport button,.player-transport input,.player-transport select,#recipeFile').forEach(el=>el.disabled=value);
+  document.querySelectorAll('#btnUserGuide,#controls input,#controls select,#controls button,.player-top button,.player-transport button,.player-transport input,.player-transport select,#recipeFile').forEach(el=>el.disabled=value);
   if(!value)sync();
 }
 function exportSnapshot(){if(!settings.titleEnabled&&!settings.listEnabled)throw Error('Enable a title or list before exporting.');return fromRecipe(toRecipe(settings));}
@@ -142,6 +142,9 @@ async function exportWebM(){
     lock(false);time=wasTime;if(bedURL)video.currentTime=Math.min(time,loadedSource.duration-0.001);setPlaying(wasPlaying);paint();
   }
 }
+$('btnUserGuide').onclick=()=>{if(exporting)return;setPlaying(false);const frame=$('userGuideFrame');if(!frame.getAttribute('src'))frame.src=frame.dataset.guideSrc;$('userGuideDialog').showModal();};
+$('closeUserGuide').onclick=()=>$('userGuideDialog').close();
+$('userGuideFrame').addEventListener('load',()=>{$('userGuideFrame').contentDocument?.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('userGuideDialog').open){event.preventDefault();$('userGuideDialog').close();}});});
 $('btnCancelExport').onclick=()=>{cancelled=true;};$('btnExportPng').onclick=exportPNG;$('btnExportWebm').onclick=exportWebM;
 $('btnSaveRecipe').onclick=()=>{try{download(new Blob([JSON.stringify(toRecipe(settings),null,2)+'\n'],{type:'application/json'}),'overlay-studio-r2-recipe.json');status('Portable recipe downloaded. Reconnect its original bed video on another device.');}catch(e){status(e.message);}};
 $('btnOpenRecipe').onclick=()=>$('recipeFile').click();

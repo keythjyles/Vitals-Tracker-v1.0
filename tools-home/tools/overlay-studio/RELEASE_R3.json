@@ -1,0 +1,77 @@
+{
+  "tool_id": "GS-TOOL-OVERLAY-STUDIO",
+  "release": "R3",
+  "owner_scope": "Add a full user guide to the tool.",
+  "session_id": "GS-A0-20261206T145624647Z-9E0D00CC",
+  "base_commit": "4b5d989d1b6ef3ed53519cbfe2b2949e51ac621b",
+  "changes": [
+    "Header User guide button opens a native dialog with the complete same-origin guide.",
+    "Guide opening pauses preview; close/Escape preserves recipe, playhead and connected bed.",
+    "Standalone full-page reading/printing link; 18 source-accurate sections, contents, worked timing example, troubleshooting and limits.",
+    "Release/cache identifiers R3; R2 recipe format and recovery keys retained."
+  ],
+  "runtime_hashes": {
+    "index.html": "21da9ca3c0673ad5f1bdc857dd08e867ff7384c233ea370b6ddd9dba1aa7c534",
+    "model.mjs": "af20da21e83828b08d19027bcf8c6ccdbbd95887979967a917dc94ab8b892bd7",
+    "render.mjs": "7057ece8087ca9c477edf4b9e27acee6c72562f9e3a16120523157c8f5c29e48",
+    "studio.mjs": "eb03cd4491901f804ca2d2b1587cce6a1ae6bcbeb362cad22f2000c6dd72e2b6",
+    "editor.css": "1a0f770c61a2da3318ed71020020885f2558c70ca9a8ef1eec10090d4e51a912",
+    "studio.css": "4b8ca480b8fcffbcc5ed1401d1b4e8a86e62a5d25a5819608c05c1d90a016e74",
+    "guide.html": "242e770594c3288f89c7104d10d2c7da944e4dabc51cf605703493109a75fd6e",
+    "guide.css": "a95483a4df43f3597c28b4c00d5c8980f162c7500c8bb387f29f8db79f55ed82"
+  },
+  "checks": {
+    "syntax_and_anchor_validation": "PASS; node --check and20internalanchors with uniqueIDs.",
+    "independent_review": {
+      "status": "READY",
+      "reviewer": "/root/overlay_review",
+      "file": "INDEPENDENT_REVIEW_R3.md",
+      "sha256": "1fbf5d53529d2fde6f14a8e623e7c7fe6c5a6eb422a0f874f1dd16ccc2894f7a"
+    },
+    "focused_browser_review": {
+      "passed": true,
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "sections": 18,
+      "checks": [
+        "lazy same-origin iframe",
+        "table of contents anchors",
+        "no page overflow",
+        "18px guide type",
+        "Close focus return",
+        "Escape insideiframe",
+        "recipe retained",
+        "paused playhead retained",
+        "loadedbed retained",
+        "playbackpaused",
+        "standalone tab"
+      ]
+    },
+    "ci": {
+      "status": "PENDING"
+    },
+    "live_deployment": {
+      "status": "PENDING",
+      "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/?release=R3",
+      "guide": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/guide.html"
+    }
+  },
+  "rendering_changes": "Only release identity and module cache imports; no renderer/timing/encoder logic changes. R2 detailed output evidence is preserved in RELEASE_R2.json. Existing CI export/interaction regression runs on the R3 candidate.",
+  "compatibility": {
+    "recipe_schema": "GS-Overlay-Studio-2",
+    "recovery_keys": "Existing R2 and legacy R1 recovery retained",
+    "shared_modules": "Unchanged",
+    "original_source_sha256": "c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37"
+  },
+  "limits": [
+    "Phone checks are browser viewport emulation, not physical Android/iOS acceptance.",
+    "Independent review covered guide accuracy/access and editor-state retention; it did not rerun the full media export suite locally.",
+    "R2 browser recovery/staging and Scribe cloud-sync limits remain."
+  ],
+  "production_media_changed": false,
+  "new_workers_or_schedules": false
+}

@@ -149,12 +149,13 @@ Source: `tools-home/tools/cliplock/`. Intended live path: https://keythjyles.git
 
 December 3, 2026 acceptance: shared media insertion is deployed and independently verified. CapLock R39, SxLock R49 and the specialist handoffs are preserved from PR67; final AspectLock R43 is deployed at `0d24a37b4658d3c62ae4851ed24088f6c0e4f2c5` through Pages47162074554. Exact checks, live receipts and limitations: [integrated release](audits/MEDIA_INSERT_RELEASE_20261203.json).
 
-## Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R2
+## Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R3
 
 - Entry: `tools/overlay-studio/`; visible under Video editing in Tools Home R8.
 - Owner-supplied Gemini source is preserved in `tools/overlay-studio/upstream.html`.
 - Transparent 1080×1920 PNG / animated WebM; independent heading size, frame-one visibility, 1–20-item lists, independent frame cues, real video-bed preview, locked grid/free placement and resize, shadows, collapsible sections, shared Scribe, unified group exit, R1-compatible recipes and existing CapLock Insert media handoff.
-- See `tools/overlay-studio/README.md` and `RELEASE_R2.json` for exact checks and limitations. No protected player, mixer or compositor modified.
+- Full User guide opens over the editor without disconnecting its bed; standalone reader: `tools/overlay-studio/guide.html`.
+- See `tools/overlay-studio/README.md` and `RELEASE_R3.json` for exact checks and limitations. No protected player, mixer or compositor modified.
 
 ## December6,2026 — Thumbnail Studio R1
 

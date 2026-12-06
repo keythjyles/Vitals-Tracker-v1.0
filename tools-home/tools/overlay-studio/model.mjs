@@ -1,4 +1,4 @@
-export const IDENTITY={name:'Overlay Studio',toolId:'GS-TOOL-OVERLAY-STUDIO',release:'R2'};
+export const IDENTITY={name:'Overlay Studio',toolId:'GS-TOOL-OVERLAY-STUDIO',release:'R3'};
 export const FPS=25,MAX_ITEMS=20,RECIPE_SCHEMA='GS-Overlay-Studio-2';
 export const DEFAULTS=Object.freeze({
  titleText:'5 LIFE LESSONS FROM DAD',titleAccentLastWord:true,titleEnabled:true,listEnabled:true,

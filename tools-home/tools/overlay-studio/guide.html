@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlay Studio User Guide · GS-TOOL-OVERLAY-STUDIO · R3</title>
+<link rel="stylesheet" href="./guide.css?v=3">
+</head>
+<body>
+<a class="skip-link" href="#guide-content">Skip to the guide</a>
+<header class="guide-header" id="top">
+ <p class="eyebrow">Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R3</p>
+ <h1>User guide</h1>
+ <p>Create a title, an animated numbered list, or both. Use your video to place the graphics and mark their timing, then export the graphics for your final edit.</p>
+ <p class="reading-help">Read this guide inside the editor, or use <strong>Open full page</strong> for a separate reading tab. Close the guide to return to the same edit. Opening the in-tool guide pauses playback.</p>
+</header>
+<main id="guide-content">
+<nav class="contents" aria-label="Guide contents">
+<h2>Find what you need</h2>
+<ol>
+ <li><a href="#quick-start">Make your first overlay</a></li><li><a href="#workspace">Find the controls</a></li>
+ <li><a href="#video-bed">Load and reconnect a video bed</a></li><li><a href="#title">Set the title</a></li>
+ <li><a href="#list">Write and highlight the list</a></li><li><a href="#playback">Playback and frame navigation</a></li>
+ <li><a href="#timing">Time each line to the video</a></li><li><a href="#hold-exit">Set the hold and shared exit</a></li>
+ <li><a href="#position">Move, resize and lock layers</a></li><li><a href="#shadow">Adjust shadows</a></li>
+ <li><a href="#scribe">Take frame notes with Scribe</a></li><li><a href="#export">Export PNG or WebM</a></li>
+ <li><a href="#caplock">Use the overlay in CapLock</a></li><li><a href="#save-recover">Save, reopen and recover</a></li>
+ <li><a href="#worked-example">Try a complete timing example</a></li><li><a href="#troubleshooting">Solve common problems</a></li>
+ <li><a href="#reference">Check control limits and defaults</a></li><li><a href="#agent-use">Give an agent instructions</a></li>
+</ol>
+<p>To search the guide, use your browser’s <strong>Find in page</strong>, or Ctrl+F / Command+F on a computer. You can print or save the full page as a PDF through your browser.</p>
+</nav>
+
+<section id="quick-start">
+<h2>1. Make your first overlay</h2>
+<ol>
+ <li>Select <strong>Load video bed</strong> above the preview and choose the original video. This lets you hear and see where each line belongs. You can also work without a bed.</li>
+ <li>Open <strong>Title</strong>. Turn <strong>Include title</strong> on or off. Enter your heading, choose its size and entrance, and decide whether to highlight its last word.</li>
+ <li>Open <strong>Numbered list</strong>. Turn <strong>Include list</strong> on or off, choose the number of items, and enter each line. Put one emphasized word or phrase in square brackets: <code>KEEP YOUR [WORD]</code>.</li>
+ <li>Use <strong>Position &amp; size</strong> to select the overlay, uncheck <strong>Lock overlay</strong>, and place it. Use <strong>Fit overlay</strong> if a long list extends beyond the portrait. Relock it when finished.</li>
+ <li>Choose <strong>Line cues</strong> to set each line against the video. Press <strong>Play</strong>; tap the line’s <strong>Mark here</strong> button at its cue. Playback pauses. Adjust its start and reveal frames, then press <strong>Play</strong> to continue.</li>
+ <li>Open <strong>Timing</strong> to set how long the completed layout stays visible and how it exits. Adjust <strong>Shadow</strong> for readability against your footage.</li>
+ <li>Watch from <strong>Start</strong> through the final exit. Check wording, faces, frame cues and readability at the size people will actually watch.</li>
+ <li>In <strong>Export &amp; recovery</strong>, choose <strong>Transparent</strong> and export <strong>Full layout PNG</strong> for a still, or <strong>Export .WEBM</strong> for the animation. Keep the tab open during encoding.</li>
+ <li>Use <strong>Save recipe</strong> to keep the editable settings. Keep the original bed file too. After export, use <strong>Insert media → Insert current overlay</strong> to continue in CapLock.</li>
+</ol>
+<p class="callout">The exported file contains the graphics. The video bed and its soundtrack stay out of PNG and WebM exports. Assemble the final video in your compositor.</p>
+</section>
+
+<section id="workspace">
+<h2>2. Find the controls</h2>
+<p>The preview and transport sit above the settings on a phone and beside them on a wider screen. On a phone, scroll back to the preview after changing a setting to see the result. The tool name, ID and release remain at the top.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Load video bed</td><td>Choose the reference video. Its filename appears above the preview.</td></tr>
+<tr><td>Preview and frame clock</td><td>Show the portrait composition and the current 25 fps frame/time.</td></tr>
+<tr><td>Title / Numbered list</td><td>Choose which graphics appear and edit their wording.</td></tr>
+<tr><td>Timing / Line cues</td><td>Use even staggering or independent reveal cues, then set the full-layout hold and exit.</td></tr>
+<tr><td>Position &amp; size / Video bed / Shadow</td><td>Frame the two layers, choose reference playback options and control readability.</td></tr>
+<tr><td>Scribe</td><td>Write notes, stamp frame references and open note history.</td></tr>
+<tr><td>Export &amp; recovery</td><td>Export graphics, download/open a recipe and hand a current export to CapLock.</td></tr>
+<tr><td>Agent instructions</td><td>Explain how a GS agent should retrieve project settings and operate the tool.</td></tr>
+</tbody></table></div>
+<p>Tap a section heading to open or close it. <strong>Collapse sections</strong> and <strong>Expand sections</strong> affect every settings section. Closing a section preserves its settings and does not turn its graphics off. Use the <strong>Include title</strong> and <strong>Include list</strong> checkboxes for that. Open/closed section choices recover in the same browser.</p>
+</section>
+
+<section id="video-bed">
+<h2>3. Load and reconnect a video bed</h2>
+<p>A <strong>video bed</strong> is the footage underneath your graphics while you work. Choose it with <strong>Load video bed</strong>, or <strong>Video bed → Load / reconnect video bed</strong>. The status gives its filename, dimensions and duration.</p>
+<ul>
+ <li><strong>Mute bed preview</strong> turns the reference sound off. Uncheck it to hear the bed again. It does not add or remove sound from an overlay export; those exports have no sound.</li>
+ <li><strong>Remove bed</strong> disconnects the reference video and keeps your overlay wording, cues and placement.</li>
+ <li><strong>Backdrop without a bed</strong> offers a transparency checkerboard, a simulated scene reference or dark background. These are viewing aids; choose an export background separately.</li>
+ <li>The preview lasts for the longer of the bed and overlay. When the bed ends before the graphics, its last picture holds while the remaining graphics continue. Its audio ends naturally.</li>
+</ul>
+<p>When reconnecting, select the same original file. A matching filename, size and last-modified value restores the saved bed framing. A different file keeps the overlay edit but resets bed framing to centered <strong>Fit bed</strong>. The file reference is not a verification of the video’s contents.</p>
+<p>After reload or on another device, the recipe can name the video but cannot reopen its bytes by itself. Use the reconnect button and choose the intended original.</p>
+</section>
+
+<section id="title">
+<h2>4. Set the title</h2>
+<p>Turn on <strong>Include title</strong> to show the heading. Enter up to 100 characters in <strong>Title text</strong>. It renders in uppercase and wraps within the overlay block.</p>
+<ul>
+ <li><strong>Highlight last word</strong> colors the final word yellow. It does not use the list’s bracket syntax.</li>
+ <li><strong>Title size</strong> changes only the heading’s type size.</li>
+ <li><strong>Entrance</strong> offers immediate visibility, slide up with fade, a left-to-right wipe, scale with fade, or fade.</li>
+ <li><strong>Entrance seconds</strong> sets the animated entrance duration. It is disabled when the title is immediately visible.</li>
+</ul>
+<p><strong>Visible from frame 1</strong> means visible immediately at the first image, whose clock reads <strong>F0 / 0.00s</strong>. Changing an animated title entrance can also shift the automatic stagger’s starting time.</p>
+<p>To export only a title, keep <strong>Include title</strong> on and turn <strong>Include list</strong> off. Turning the title off preserves its text. Title and list share the overlay’s position, scale and exit; they are not separately draggable layers.</p>
+</section>
+
+<section id="list">
+<h2>5. Write and highlight the list</h2>
+<p>Turn on <strong>Include list</strong>, then choose <strong>Number of items</strong> from 1 to 20. Each visible row accepts up to 120 characters. Numbering is automatic.</p>
+<p>Use one bracketed word or phrase per row: <code>ASK FOR [HELP]</code> or <code>MY LOVE IS [UNCONDITIONAL]</code>. The bracketed part receives the yellow marker panel; the brackets themselves disappear. The current design supports one highlighted group per line. A line without brackets stays plain.</p>
+<p>Reducing the count hides later rows; increasing it restores their text and cue values. Hidden rows do not render or extend the current animation. Before increasing the count for an export, check the restored rows and their timing.</p>
+<p><strong>Reset text</strong> restores the default title and first five lesson wordings. It keeps the chosen row count, timing and placement; extra rows beyond five stay as written. It is not a whole-project reset or Undo. Save a recipe before using it if you want your current wording back later.</p>
+<p>For a list-only graphic, turn <strong>Include title</strong> off. Both checkboxes may be off while inspecting the bed, but export requires at least one enabled section. The font family, white lettering, yellow highlights and list type sizes are part of the current design; there is no separate font/color picker or per-row text-size control.</p>
+</section>
+
+<section id="playback">
+<h2>6. Playback and frame navigation</h2>
+<p>The clock uses <strong>25 composition frames per second</strong>, even if the source video was recorded at another rate. Frame numbers start at zero. One frame is 0.04 seconds; 25 frames are one second.</p>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Result</th></tr></thead><tbody>
+<tr><td>Start</td><td>Pause on F0. It does not start playback.</td></tr>
+<tr><td>Play / Pause</td><td>Resume or stop at the current position. Play at the end restarts from the beginning.</td></tr>
+<tr><td>−1 / +1</td><td>A single tap moves one frame and pauses. A double tap moves 25 frames from the frame where that double-tap began.</td></tr>
+<tr><td>−25 / +25</td><td>Move one second backward or forward and pause.</td></tr>
+<tr><td>Go to frame, then Go</td><td>Jump to a whole frame number. Navigation clamps to the available preview range.</td></tr>
+<tr><td>Timeline</td><td>Scrub the composition in frame-sized steps and pause.</td></tr>
+<tr><td>Speed</td><td>Preview at 0.25×, 0.5×, 0.75×, 1×, 1.5× or 2×.</td></tr>
+</tbody></table></div>
+<p>The popup has its own copies of the playback controls. Both sets use the same playhead. <strong>Speed is for preview only.</strong> Playing at half speed gives you more time to press a cue button; it does not slow the exported animation or alter its saved cue frames.</p>
+</section>
+
+<section id="timing">
+<h2>7. Time each line to the video</h2>
+<h3>Use even spacing</h3>
+<p>In <strong>Timing → Reveal timing</strong>, choose <strong>Even stagger</strong>. <strong>Stagger seconds</strong> is the gap between line starts; <strong>Reveal seconds</strong> is how long each line takes to enter. Reveals can overlap when the gap is shorter than the reveal duration.</p>
+<h3>Mark individual cues</h3>
+<ol>
+ <li>Choose <strong>Line cues</strong> beside the player, or <strong>Open line timing</strong> in Timing. The popup pauses playback and switches to <strong>Individual line cues</strong>.</li>
+ <li>Use a slower <strong>Playback speed</strong> if needed, then press <strong>Play</strong>.</li>
+ <li>At the moment a line should begin, tap that line’s <strong>Mark here</strong> button. Its <strong>Start frame</strong> takes the current frame number and playback pauses.</li>
+ <li>Type an exact <strong>Start frame</strong> to refine it. Use <strong>Reveal frames</strong> for that line’s entrance length. For example, 10 frames means 0.40 seconds.</li>
+ <li>Use the line’s <strong>Go</strong> button to inspect its saved cue. Use ±1 for fine adjustment or ±25 for a larger move. Navigating does not change the cue until you mark it or type a new value.</li>
+ <li>Press <strong>Play</strong> to resume. Repeat for every visible line, then choose <strong>Done</strong> to close the popup. Closing pauses at the current position.</li>
+</ol>
+<p>Set every visible line you intend to use. A line you have not marked retains its existing or default cue. Lines may start out of order or together; their list positions and numbering stay fixed. The completed-layout hold begins only after all enabled reveals have finished.</p>
+<p class="callout">When you first switch from Even stagger to Individual line cues, the tool rounds the current stagger timings into whole frames. Reopening the popup while already in Individual line cues preserves your cues. Switching to Even stagger and then back creates cues from the stagger again. Save a recipe before changing modes if you need to preserve custom timing.</p>
+</section>
+
+<section id="hold-exit">
+<h2>8. Set the hold and shared exit</h2>
+<p><strong>Full layout hold · seconds</strong> is the reading time after the latest enabled reveal finishes. For a title-only graphic, it follows the title entrance. A longer hold keeps the complete graphic on screen longer.</p>
+<p><strong>Exit seconds</strong> controls how long the ending animation takes. <strong>Shared exit</strong> chooses slide down with fade, slide left with fade, shrink with fade, or fade. The title and all enabled list items exit together. There are no per-line exit controls.</p>
+<p>The WebM includes the entrance, list build, full hold, shared exit and three clear frames afterward. The colored phase strip helps distinguish those portions. A long reference bed does not automatically extend the overlay’s hold or export length.</p>
+</section>
+
+<section id="position">
+<h2>9. Move, resize and lock layers</h2>
+<ol>
+ <li>Open <strong>Position &amp; size</strong> and choose <strong>Edit layer → Overlay</strong> or <strong>Video bed</strong>.</li>
+ <li>Uncheck the corresponding lock. The selected layer’s outline and resize handle become available. A bed must be loaded before you can edit its geometry.</li>
+ <li>Drag the preview to move the selected layer. Drag its corner handle to resize it proportionally. You can also type X/Y/Size values or use the arrow buttons.</li>
+ <li>Relock the layer when finished to prevent accidental geometry changes.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>How to read it</th></tr></thead><tbody>
+<tr><td>Overlay X</td><td>Left edge of the layout block, in output pixels. Positive changes move right.</td></tr>
+<tr><td>Overlay Y</td><td>The title baseline anchor, in output pixels. Positive changes move down. The same anchor remains when the title is disabled.</td></tr>
+<tr><td>Overlay Size</td><td>Whole-block scale. At 100%, the layout block is 820 pixels wide. Title and list scale together.</td></tr>
+<tr><td>Bed X / Y</td><td>The center of the bed picture. The center of the portrait is X540/Y960.</td></tr>
+<tr><td>Bed Size</td><td>Scale relative to the video’s centered fit inside the portrait. It preserves the original picture proportions.</td></tr>
+</tbody></table></div>
+<p>Coordinates refer to the <strong>1080×1920 output</strong>, not the small phone preview. Material beyond the portrait border is clipped. If a handle has moved outside the visible portrait, use the numerical Size fields or a Fit button to bring the layer back.</p>
+<h3>Grid and free placement</h3>
+<p><strong>Snap to grid</strong> starts on, with <strong>Grid spacing</strong> at 20 pixels. Moves and size changes snap to that spacing; arrow nudges use one grid step. Turn snapping off for free placement and one-pixel arrow nudges. Snapping can slightly change a typed position or percentage; read the value shown after it is applied.</p>
+<h3>Fit and center controls</h3>
+<ul>
+ <li><strong>Fit overlay</strong> resizes and places the whole enabled layout inside the portrait with margins. It is useful for long lists. Check that the resulting lettering is still readable on a phone.</li>
+ <li><strong>Center X</strong> centers the overlay block horizontally, subject to the current grid. It does not change vertical placement.</li>
+ <li><strong>Fit bed</strong> centers the complete reference picture inside the portrait. A wider source can leave space above or below.</li>
+ <li><strong>Fill portrait</strong> enlarges and centers the reference picture to cover the portrait. Edges may be cropped.</li>
+</ul>
+<p>Changing bed framing here is a reference choice. The overlay handoff does not send a newly framed bed movie. Match that framing in your final compositor if you want the same relationship between picture and graphics.</p>
+</section>
+
+<section id="shadow">
+<h2>10. Adjust shadows</h2>
+<p>Open <strong>Shadow</strong> and choose <strong>Enable shadow</strong>. <strong>Intensity</strong> changes darkness, <strong>Feather</strong> changes blur, and <strong>Horizontal offset</strong>/<strong>Vertical offset</strong> place the shadow relative to the lettering and highlight panels.</p>
+<p>Positive horizontal offset moves right; positive vertical offset moves down. Turning the shadow off leaves the crisp text outline in place. Shadow settings affect both preview and exported graphics. Inspect against bright and dark moments in the actual bed before choosing a setting.</p>
+</section>
+
+<section id="scribe">
+<h2>11. Take frame notes with Scribe</h2>
+<p>Choose <strong>Scribe</strong> beside the player, or open the Scribe settings section. Opening it pauses playback. Write a note such as “move the list above his hand,” then use the controls underneath.</p>
+<ul>
+ <li><strong>Mark frame</strong> pauses and inserts the current frame/time/fps at the note cursor. With a bed connected, notes are associated with its filename and file reference.</li>
+ <li><strong>Copy</strong> copies the note. If browser clipboard access fails, the text is selected for manual copying.</li>
+ <li><strong>Clear</strong> keeps the current note in History before clearing the writing box. Read the status if a local save fails.</li>
+ <li><strong>History</strong> opens saved notes. <strong>Restore</strong> brings a note back into the writing box; use its written F-number with <strong>Go to frame</strong> when you want to inspect that moment.</li>
+</ul>
+<p>Local notes and existing shared-history sync have separate status. If History offers <strong>Sync now</strong> or <strong>Sign in with Google</strong>, those concern shared note history. Reading this guide, editing graphics and local export do not require that sign-in. A local note does not prove a cloud copy was saved.</p>
+</section>
+
+<section id="export">
+<h2>12. Export PNG or WebM</h2>
+<p>Open <strong>Export &amp; recovery</strong>, choose the background, then choose the output.</p>
+<div class="table-wrap"><table><thead><tr><th>Choice</th><th>What the file contains</th></tr></thead><tbody>
+<tr><td>Full layout PNG</td><td>A still image of the fully assembled held layout, regardless of the current playhead. Useful as a static overlay or design reference.</td></tr>
+<tr><td>Export .WEBM</td><td>The timed animation, rendered at 25 fps. Transparent export checks decoded transparency, duration and the clear ending before downloading.</td></tr>
+<tr><td>Transparent</td><td>A see-through background, also called alpha. The checkerboard itself is not included.</td></tr>
+<tr><td>Green screen / Blue screen</td><td>A solid chroma background to remove with a key in another editor. These WebM choices still require a working video encoder.</td></tr>
+</tbody></table></div>
+<ol>
+ <li>Check that at least one section is enabled and all visible required text is filled.</li>
+ <li>Press the export button and keep the tab open. During WebM export the tool shows frame progress, then checks the file.</li>
+ <li>Use <strong>Cancel export</strong> if needed. Cancellation keeps your settings. After a completed or cancelled render, controls and the earlier preview position are restored.</li>
+ <li>Find the resulting PNG or WebM in the browser’s download location. Repeated downloads may receive a filename suffix from the browser.</li>
+</ol>
+<p>All output is <strong>1080×1920</strong>. PNG is a still; WebM is a graphics-only video with no sound. The preview bed, bed soundtrack, editing grid and layer outlines stay out of the output. Preview Speed does not change export speed.</p>
+<p>If WebM encoding or verification is unavailable in this browser, use PNG or a browser that supports the required encoding. Choosing green/blue cannot fix a completely missing encoder. After editing the graphics, make a fresh export before inserting it elsewhere.</p>
+</section>
+
+<section id="caplock">
+<h2>13. Use the overlay in CapLock</h2>
+<ol>
+ <li>Make a current PNG or WebM export.</li>
+ <li>Choose <strong>Insert media</strong> under Export &amp; recovery, then <strong>Insert current overlay</strong>.</li>
+ <li>CapLock opens in another tab with the completed graphics and their settings reference. Overlay Studio stays open.</li>
+ <li>Use the intended video bed in the final composition, verify the overlay’s placement and timing, and export the finished video there.</li>
+</ol>
+<p>The handoff starts at frame 0, preserving this overlay’s internal timeline. Inserting it later in a final composition shifts the entire animation later; account for that when you mark cues against a bed. The handoff uses the same browser/profile and temporary local staging. It is not an upload of your bed or a cloud project save.</p>
+<p>If the browser blocks the new tab, use the offered <strong>Open Insert media</strong> link. If the tool asks for a fresh export, the current settings have changed since the previous one. Export again, then repeat the handoff.</p>
+</section>
+
+<section id="save-recover">
+<h2>14. Save, reopen and recover</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>What it preserves</th></tr></thead><tbody>
+<tr><td>Automatic browser recovery</td><td>Valid wording, enabled rows, cues, styling and geometry on this browser/profile. Section disclosure choices recover separately.</td></tr>
+<tr><td>Save recipe</td><td>A downloadable editable settings file, including the bed file reference. Give each important version its own descriptive filename after download.</td></tr>
+<tr><td>Open recipe</td><td>Validates a saved file before replacing the current treatment. A successful open pauses and returns to frame 0.</td></tr>
+<tr><td>PNG / WebM download</td><td>The rendered graphics. It does not replace the editable recipe.</td></tr>
+<tr><td>Original bed file</td><td>The actual reference video. Keep it separately so you can reconnect and reproduce the placement.</td></tr>
+</tbody></table></div>
+<p>A recipe contains <strong>settings and a file reference</strong>, not the video bytes. Keep the recipe, original source and useful exports together through your normal project storage. Browser data can be cleared or unavailable in private browsing; save a portable recipe before closing important work.</p>
+<p>The current recipe format is <code>GS-Overlay-Studio-2</code>. The tool’s R3 release keeps that format and accepts earlier R1 recipes. Opening an older recipe preserves its prior layout and timing. Preview speed, bed mute, the current playhead, notes and open sections are not part of the production recipe; Scribe and section recovery have their own local records.</p>
+<p>If a recovery message says it could not save, check for an empty enabled title/list row or an invalid value, correct it, then save a recipe. There is no general Undo/Redo or complete-project Reset control in this release. Use saved recipe versions to return to an earlier treatment. Opening a guide does not change the recipe.</p>
+</section>
+
+<section id="worked-example">
+<h2>15. Try a complete timing example</h2>
+<p>This optional exercise makes three lines enter at one, three and five seconds. Use any reference video at least eight seconds long.</p>
+<ol>
+ <li>Enable the title and list, choose 3 items, and give the title <strong>Visible from frame 1</strong>.</li>
+ <li>Open Line cues and enter the values below. Each reveal lasts 10 frames, or 0.40 seconds.</li>
+ <li>Close the popup. Set <strong>Full layout hold</strong> to 2.00 seconds and <strong>Exit seconds</strong> to 0.60 seconds.</li>
+ <li>Play from Start, then export a transparent WebM.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>Line</th><th>Start frame</th><th>Start time</th><th>Reveal frames</th></tr></thead><tbody>
+<tr><td>1</td><td>25</td><td>1.00s</td><td>10</td></tr><tr><td>2</td><td>75</td><td>3.00s</td><td>10</td></tr><tr><td>3</td><td>125</td><td>5.00s</td><td>10</td></tr>
+</tbody></table></div>
+<p>The last reveal finishes at 5.40s. The full layout holds to 7.40s, exits by 8.00s, then ends with three clear frames. The exported WebM is <strong>8.12 seconds / 203 frames</strong>. With a 12-second bed, the preview still shows a 12-second total because that total includes the reference bed.</p>
+<p>For another cue, calculate <strong>frame = seconds × 25</strong>, rounded to a whole frame. For example, 2.40 seconds is F60. Use frame numbers when you need exact placement.</p>
+</section>
+
+<section id="troubleshooting">
+<h2>16. Solve common problems</h2>
+<dl>
+ <dt>I cannot move or resize a layer.</dt><dd>Choose the correct Edit layer and uncheck its lock. Load a bed before editing bed geometry. If the handle is outside the portrait, use numerical Size or Fit to bring it back.</dd>
+ <dt>My typed position or size changes slightly.</dt><dd>Snap to grid is on. Use the shown applied value, reduce Grid spacing, or turn snapping off for free placement.</dd>
+ <dt>The title or list disappeared.</dt><dd>Check its Include checkbox, the current frame and the shared exit time. Try Start and inspect a held frame. Check X/Y/Size; Fit overlay can bring off-screen graphics back.</dd>
+ <dt>Some lines appear before I mark them.</dt><dd>Unmarked lines keep existing/default cues. Set the start for every visible row in Individual line cues.</dd>
+ <dt>The timing I entered is different after changing modes.</dt><dd>Switching from stagger into individual timing rebuilds frame cues from the current stagger. Open your saved recipe to recover an earlier custom treatment.</dd>
+ <dt>I do not hear the bed.</dt><dd>Check Mute bed preview, device volume and the source’s sound. Press Play after loading. The overlay exports themselves have no soundtrack.</dd>
+ <dt>My video is missing after reload.</dt><dd>Reconnect the same original file. The recovery record and recipe refer to it but do not contain its bytes.</dd>
+ <dt>The list is too long or lettering is too small.</dt><dd>Unlock the overlay and use Fit overlay, then inspect phone readability. Reduce the item count or shorten wording if fitting the whole group makes it too small.</dd>
+ <dt>My PNG shows all the lines instead of the current frame.</dt><dd>Full layout PNG deliberately renders the complete held layout. Export WebM to preserve the animation.</dd>
+ <dt>The export ends before the bed.</dt><dd>The WebM follows enabled reveal, hold and exit timing. Increase Full layout hold or move the final cues if a longer graphic is intended.</dd>
+ <dt>A transparent WebM looks black in another player.</dt><dd>Some players display transparent areas against black. Check it above a colored/video layer in an editor that supports WebM transparency. If that editor cannot use alpha, use PNG or a chroma export.</dd>
+ <dt>WebM export fails or cannot verify transparency.</dt><dd>Read the status, keep settings intact, and use PNG or a compatible encoding browser. A green/blue background still needs video encoding support. Do not treat a failed verification as a valid transparent export.</dd>
+ <dt>Insert current overlay is unavailable or asks for another export.</dt><dd>Export first. Any change to the treatment can invalidate the previous output; export the current version again.</dd>
+ <dt>Save recipe fails or recovery is not saved.</dt><dd>Fill all enabled text rows and use values within the field limits. Browser storage may also be unavailable; keep the tab open while you save a portable copy or copy important wording/notes.</dd>
+ <dt>Scribe asks me to sign in.</dt><dd>Shared note history uses the existing authenticated connection. Local notes and the graphics editor remain separate. Read the sync status before assuming notes are shared.</dd>
+ <dt>I see an older version of the tool.</dt><dd>Save the recipe before refreshing important work. Check the release beside the tool name. Reload the page; reconnect the original bed if needed.</dd>
+</dl>
+</section>
+
+<section id="reference">
+<h2>17. Control limits and defaults</h2>
+<p>Numbers in geometry and shadow controls refer to output pixels. Defaults describe a new starter, not your recovered project.</p>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Range</th><th>Starter</th></tr></thead><tbody>
+<tr><td>Title text / each list row</td><td>100 / 120 characters</td><td>Five life lessons wording</td></tr>
+<tr><td>Visible list items</td><td>1–20</td><td>5</td></tr>
+<tr><td>Title size / animated entrance</td><td>44–132px / 0.20–1.20s</td><td>88px / immediately visible</td></tr>
+<tr><td>Stagger / shared row reveal</td><td>0.04–10s / 0.04–5s</td><td>0.55s / 0.38s</td></tr>
+<tr><td>Individual start / reveal</td><td>0–90,000 whole frames / 1–250 frames</td><td>Copied from stagger when entering manual mode</td></tr>
+<tr><td>Full layout hold / exit</td><td>0.04–3,600s / 0.04–10s</td><td>1.80s / 0.50s</td></tr>
+<tr><td>Overlay X / Y</td><td>−2,160…2,160 / −1,920…3,840px</td><td>130 / 920px</td></tr>
+<tr><td>Overlay / bed Size</td><td>10–300% / 10–1,000%</td><td>100% / 100%</td></tr>
+<tr><td>Bed X / Y</td><td>−2,160…3,240 / −3,840…5,760px</td><td>540 / 960px</td></tr>
+<tr><td>Locks / grid</td><td>Each layer / 5–100px spacing</td><td>Both locked / snapping on, 20px</td></tr>
+<tr><td>Shadow intensity / feather</td><td>0–100% / 0–100px</td><td>88% / 8px, enabled</td></tr>
+<tr><td>Shadow X / Y</td><td>−100…100px each</td><td>3 / 4px</td></tr>
+<tr><td>Preview speed</td><td>0.25×, 0.5×, 0.75×, 1×, 1.5×, 2×</td><td>1×</td></tr>
+<tr><td>Output</td><td>Portrait 1080×1920; animated WebM at 25 fps</td><td>Transparent background</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="agent-use">
+<h2>18. Give an agent instructions</h2>
+<p>You can give ordinary directions and let the agent operate the tool. For example: “Use this bed. Keep the title visible immediately, show the three lines at F25, F75 and F125, hold the full list for two seconds, fade for 0.60 seconds, and use a stronger shadow.” You do not need to hand the agent a recipe or run the controls yourself.</p>
+<p>The agent should retrieve the current project and saved treatment, apply your directions, preserve unspecified values, inspect the actual export and final composition, and save the current settings and delivery record. The agent should use the actual project’s cue times instead of treating the starter as approved production timing.</p>
+<details><summary>Agent and technical reference</summary>
+<p>Tool ID: <code>GS-TOOL-OVERLAY-STUDIO</code>. R3 adds this guide and its in-editor access. It retains the R2 settings schema and rendering workflow. Read <a href="./README.md" target="_blank" rel="noopener">the operation reference</a> for the renderer, source provenance and release evidence.</p>
+<p>Private project files, source/recipe retrieval and durable project saving use the established connected workflow. Reading a recipe or browser-local change is not proof of automatic client-state capture, cloud backup or a finished production release.</p>
+</details>
+</section>
+<footer><p>Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R3</p><p><a href="#top">Back to contents</a> · Close the guide to return to your edit. If this is a separate tab, switch back to your original Overlay Studio tab.</p></footer>
+</main>
+</body></html>
