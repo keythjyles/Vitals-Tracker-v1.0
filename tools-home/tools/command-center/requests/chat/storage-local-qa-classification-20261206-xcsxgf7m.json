@@ -1,0 +1,67 @@
+{
+  "schema": "GS-Command-Request-1",
+  "operation": "storage",
+  "sessionId": "GS-A0-20261206T182651299Z-XCSXGF7M",
+  "event": {
+    "id": "storage-local-qa-classification-20261206-xcsxgf7m",
+    "type": "message",
+    "text": "Save verified expired local QA classification and preservation/dependency evidence before journaling its exact completed quarantine."
+  },
+  "storage": {
+    "action": "ingest",
+    "data": {
+      "assets": [
+        {
+          "provider": "scratch",
+          "providerId": "/workspace/scratch/REGRESSION_TEST_16490.wav",
+          "location": "/workspace/scratch/REGRESSION_TEST_16490.wav",
+          "name": "REGRESSION_TEST_16490.wav",
+          "sizeBytes": 12542636,
+          "modifiedAt": "2026-10-27T20:21:27.077976+00:00",
+          "extension": ".wav",
+          "kind": "audio",
+          "workspace": "/workspace/scratch",
+          "category": "D",
+          "classificationVerified": true,
+          "scope": "GS",
+          "protected": false,
+          "activeWorkspaceReferenced": false,
+          "retentionStatus": "ELIGIBLE",
+          "cleanupEligible": false,
+          "active": false,
+          "assetId": "scratch:471c49f47b4125d5c27b0100",
+          "projectIds": [
+            "gs-sxlock-r26-qa-20261028"
+          ],
+          "dependencies": [],
+          "dependenciesVerified": true,
+          "observedAt": "2026-12-06T18:54:22.725499+00:00",
+          "classificationEvidence": "Actual retained sxlock-regression.json explicitly identifies temporary QA render; exact localquarantine receipt and independent streamrestore hash checks saved.",
+          "temporaryKind": "test-mix",
+          "classifiedAt": "2026-10-27T20:21:27.077976+00:00",
+          "dependencyVerifiedAt": "2026-12-06T19:20:30.138881+00:00",
+          "hash": {
+            "algorithm": "sha256",
+            "value": "880c4a62f1660b1e1cfee57ea74b88dab502bf4c6dfa34bb351bbb348e9c0b61",
+            "verified": true
+          }
+        }
+      ],
+      "projects": [
+        {
+          "id": "gs-sxlock-r26-qa-20261028",
+          "scope": "GS",
+          "status": "COMPLETE",
+          "completionVerified": true,
+          "completedAt": "2026-10-28T15:45:37.824785Z",
+          "completionReceiptRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/10",
+          "publicationRequired": false,
+          "finalPreservationVerified": true,
+          "finalPreservationReceipt": "GitHub PR10 merge91c2b76de02f6a79995f4ebe4d37243331f654c6 and Pages40718339903, current findings v1 preserved",
+          "sourcePreservationVerified": true,
+          "sourcePreservationReceipt": "Current native stableIDs libfile_113165013dd88191a2cd72fb98c290cb and libfile_fde3_f-6f31a5f038c081919933656d7f5d481e_9675f61bc11081918e656e6e56c81630,22615107B each, Oct28modified"
+        }
+      ]
+    }
+  }
+}
