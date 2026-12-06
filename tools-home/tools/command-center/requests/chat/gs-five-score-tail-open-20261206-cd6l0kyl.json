@@ -1,0 +1,19 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A0-20261206T173449109Z-CD6L0KYL",
+  "event": {
+    "batchId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1",
+    "type": "production_bottleneck",
+    "key": "score-tail-r1-r2",
+    "unitId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1-1",
+    "category": "audio",
+    "attempts": 1,
+    "toolRef": "Existing FFmpeg packet-copy remux, original source-bound score and PCM endpoint verifier",
+    "problem": "Historical R1 score-tail defect: energetic audio until the final~10ms. Import actual correction history; this is not a new defect or a claim of completed subjective listening.",
+    "measurement": "R2 original-score tail at fixed50%, native speed/pitch: last1s about-53.9dBFS and last200ms about-62.3dBFS; every encoded picture packet preserved. All5 corrections took5.609s and zero new generations.",
+    "nextAction": "Verify the retained correction ledger and source/output identities; complete separate subjective AV review when its actual access requirement is cleared.",
+    "id": "gs-five-score-tail-open-20261206-cd6l0kyl",
+    "status": "OPEN"
+  }
+}
