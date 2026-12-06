@@ -1,54 +1,47 @@
-# Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R1
+# Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R2
 
-Create a reusable transparent title and five-item numbered list, then insert the finished overlay into the existing CapLock timeline. Open **Vitals Tracker → Tools → Video editing → Overlay Studio** (`/tools-home/tools/overlay-studio/`). This is a static browser tool; it makes no paid generation calls and does not change a production video by itself.
+Create transparent titles and numbered lists against a real video bed. Open **Vitals Tracker → Tools → Video editing → Overlay Studio**, `/tools-home/tools/overlay-studio/`. The tool uses the existing local frame encoder and shared Scribe; it makes no paid generation calls.
 
-## Agent operation
+## Operation
 
-**Operator: the GS agent. Keyth gives ordinary-language directions; the agent runs the tool.** Do not make the owner operate sliders, export files or copy JSON as a handoff. Future sessions discover this tool by `GS-TOOL-OVERLAY-STUDIO` in both Tools manifests and the Command handoff.
+**GS agents operate the tool from Keyth's ordinary-language directions.** Retrieve the current project source, latest saved recipe and owner instructions directly. Preserve unspecified values and prior versions. The controls also support direct phone use; Keyth need not copy JSON, manage files or operate sliders to instruct an agent.
 
-- Retrieve the current project's verified source, exact saved recipe and latest owner directions. A reusable starter is `presets/five-life-lessons.json`; its timings are a template, not approval for a production cut.
-- Translate the requested text, heading size, placement and timing into that recipe using `model.mjs` (`toRecipe` / `fromRecipe`), preserving unspecified settings. Import it through Open recipe, export and independently review the actual output. A saved recipe enables the same treatment when video is replaced.
-- The rendering entry point is `renderFrame(ctx, settings, seconds, background)` from `render.mjs`; the browser tool exports all explicitly timestamped frames through the existing pinned Mediabunny library. Use the visible tool with the supported browser controls for an agent-operated export.
-- Insert the completed current overlay through the existing CapLock handoff, or assemble with the established production renderer. Match the saved project's narration/graphic cues, original color and source footage. Review the exact resulting media before presentation. A tool test is not a new production-video approval.
-- Save the actual export, source recipe, hashes and project index through the established project storage workflow; record exact receipts on Command. Browser recovery alone is not preservation. No paid generation is needed to make these graphics.
+- **Title / Numbered list:** independent Include checkboxes support title-only, list-only or both. Choose 1–20 visible rows. Reducing the count hides rows without deleting their wording or individual cues. Put highlighted words in `[brackets]`. Both sections may be disabled for bed inspection; export then asks for at least one enabled section.
+- **Individual line timing:** open Line cues. A popup retains its own bed/overlay preview, speed selector, current frame, Play/Pause, ±1, ±25 and numeric frame navigation. Tap a line to stamp the displayed composition frame and pause playback. Adjust its start/reveal frames, then Play to continue. Cues may be out of order; the full-layout hold starts after the last enabled line finishes. Even stagger remains available. Switching to individual timing initially copies the stagger into frame cues; reopening the popup preserves them.
+- **Frame navigation:** composition cadence is 25 fps. A single step moves one frame; a double tap moves 25 from the original starting frame. Dedicated ±25 buttons and Go to frame provide the same access. Start pauses at frame 0. Playback speed changes only the preview, never saved cues or exported duration.
+- **Position & size:** choose Overlay or Video bed and unlock that layer. Drag the preview or its outlined bounds, resize with the corner handle, use arrow nudges, or type exact X/Y/size. Grid snapping defaults on; turn it off for freeform placement. Coordinates use 1080×1920 output pixels. Overlay X is the left edge and Y the title baseline; bed X/Y are its center. Size preserves proportions. Fit overlay, Center X, Fit bed and Fill portrait are explicit actions. The portrait clips the preview exactly at the output border. Locks apply to drag, resize and numerical transforms.
+- **Video bed:** load/reconnect the original device video. It provides picture and sound during cue work and is never included in PNG/WebM overlay exports. Preview duration covers the longer of the bed and overlay. At bed EOF the final picture holds while any remaining overlay continues. The bed's original file is not rewritten. A recipe saves its name/size/last-modified/dimensions/duration reference, not video bytes or a cryptographic media match; reconnect the intended original after reload.
+- **Shadow:** enable/disable, intensity, feather and horizontal/vertical offset apply consistently to text and highlight panels in preview and exports. Crisp outlines remain independent of shadow.
+- **Sections / Scribe:** each settings panel collapses independently; Collapse/Expand sections controls all panels. Open sections are recovered separately from the production recipe. Scribe reuses the existing shared source-bound notes, Clear/Copy/Mark frame and History behavior. Mark frame pauses and captures the current composition frame/time. Existing local-history and authenticated cloud-sync rules remain unchanged; local notes do not prove cloud sync.
 
-## Tool controls (operated by the agent)
+## Export and recovery
 
-1. Set the title, its separate size and entrance. **Visible from frame 1** is the default. The default title is **5 LIFE LESSONS FROM DAD**, with DAD accented yellow. Long headings wrap above the list; oversized single words fit the block width.
-2. Edit the five lessons. Brackets mark each yellow highlight, for example `KEEP YOUR [WORD]`. Preview the animation or drag the time slider. Each item reveals in order; the title and all items share one exit transform and fade.
-3. Adjust reveal stagger, full-list hold, exit duration, position and scale. Preview backdrops and the optional CTA guide are alignment aids only, never exported.
-4. **Full List PNG** downloads the completed, held layout at 1080×1920. **Export .WEBM** encodes every animation frame at 25 fps using the existing pinned frame encoder. Keep the tab open. In transparent mode, the completed video is decoded, its duration checked, and both held transparency and the clear ending verified before download; a codec label alone is insufficient. If this browser cannot encode VP9, use PNG; green/blue backgrounds are also available for compatible encoders.
-5. **Save recipe** downloads portable JSON containing text, appearance, layout, timing, 1080×1920 geometry and 25-fps target. **Open recipe** validates the entire file before replacing current settings. Browser recovery is device-local; a download or local recovery is not a verified cloud save. Preserve exported media and recipes using the existing Drive Manager workflow.
-6. After export, **Insert media → Insert current overlay** hands the exact current exported bytes plus recipe to the existing shared CapLock composition timeline at frame 0. Edits invalidate the old output; export again before insertion. Source editor remains open. Insertion uses the existing same-browser staging contract, not cloud storage.
+**Full layout PNG** renders the complete held arrangement at 1080×1920. **Export .WEBM** renders explicitly timestamped frames through the unchanged pinned `sxlock/vendor/mediabunny-1.62.1-gs1.mjs` encoder, VP9 alpha and 25 fps. Transparent WebM is decoded before download to check duration, held transparency and clear final frames. Three complete clear frames follow the exit. Codec support varies; transparent PNG and green/blue chroma backgrounds remain available. Export cancellation/failure restores controls and the playhead. The video bed and its soundtrack are excluded from exports.
 
-## Scope and limits
+Save/Open recipe uses `GS-Overlay-Studio-2`; the frame remains 1080×1920/25 fps. R1 recipes migrate with their exact prior layout, centered left edge, timing and typography; the R1 browser recovery key remains readable and is not deleted. R2 keeps its recovery under a separate key. Browser recovery is device-local. A downloaded recipe or export is not a verified cloud save. Preserve production media, recipe, hashes, project index and actual storage receipts through the established project workflow.
 
-- Five rows are fixed in R1; all five wordings and bracket highlights are editable.
-- Typography is the supplied bold condensed italic Barlow Condensed style, bundled locally under OFL. The heading defaults to 88 px versus 64 px list lettering; it has independent sizing. Rows fit the block width.
-- Video export renders explicit frame timestamps and durations through the existing unchanged `sxlock/vendor/mediabunny-1.62.1-gs1.mjs` encoder. It uses VP9/WebM with alpha side data, 25 fps, and waits for encoding to finalize. This avoids live-recording frame drops or clock drift. Inspect finished media before production use; device codec support still varies.
-- Three clear frames are encoded after the shared exit. The title is already visible at timestamp 0 in the default entrance mode.
-- WebCodecs VP9 support varies by browser. Transparent PNG remains available where Canvas works; chroma WebM is offered when encoding works without alpha. Exports restore controls and cancel the encoder/output after failure or cancellation.
-- No new server, login, service, worker, compositor or protected shared engine is introduced. Current production media, color and narration remain independent of this tool.
+**Insert media → Insert current overlay** uses the existing CapLock same-browser handoff with current exported bytes, R2 origin and native recipe. Edits invalidate stale output. The bed is a reference, not an implicitly added composition layer. Review the exact exported graphics and their final source-bound composition independently before presentation or an already-authorized release.
 
-## Provenance and development
+## Agent interface
 
-`upstream.html` is the complete owner-supplied Gemini source, preserved unchanged. SHA256: `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`. Production files are `index.html`, `studio.mjs`, `model.mjs`, `render.mjs`, `studio.css` and the bundled fonts. No Gemini wrapper, Tailwind CDN or Google Fonts request is required at runtime.
+Read `model.mjs` for defaults, `validateSettings`, `toRecipe`, `fromRecipe`, `setItemCount` and `getTimelineMetrics`. The renderer is `renderFrame(ctx, settings, seconds, background)` in `render.mjs`; `overlayBounds` provides stable editing bounds. `titleEnabled`/`listEnabled` govern sections; `itemCount` selects visible rows from preserved `items`. Manual `cueFrames`/`revealFrames` use whole 25 fps composition frames and match stored item-array length. In stagger mode the existing seconds-based controls apply. Shadow/geometry settings are shared by export and preview. Preview speed is deliberately outside the production recipe.
 
-CSS build (pinned Tailwind, run from this directory):
+The bundled five-lessons preset remains an R1 template and migrates automatically. Its 5.16s duration is a starter, not approval for a production video's cues. No social publication, paid generation, protected-engine edit, persistent worker or new service is implied by using this tool.
 
-```sh
-npx --yes --package=tailwindcss@3.4.17 tailwindcss -i tailwind.input.css -o studio.css --content index.html --minify
-```
+## Validation and provenance
 
-Focused checks from repository root:
+`upstream.html` preserves the complete supplied source, SHA256 `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`. Fonts remain locally bundled under OFL. R1 evidence remains in `RELEASE_R1.json` and `INDEPENDENT_REVIEW_R1.md`; R2 exact checks, hashes, independent review, deployment and limitations are in `RELEASE_R2.json` and `INDEPENDENT_REVIEW_R2.md`.
+
+From repository root:
 
 ```sh
 node --test tools-home/tools/overlay-studio/tests/model.test.mjs
 python3 -m http.server 8768 --bind 127.0.0.1
-# In a second shell; Playwright + Chromium + ffmpeg/libvpx-vp9 must be installed:
+# Same execution environment; Playwright, Chromium and ffmpeg/libvpx-vp9 required:
 node tools-home/tools/overlay-studio/tests/browser.cjs
+node tools-home/tools/overlay-studio/tests/interactions.cjs
 ```
 
-`PLAYWRIGHT_MODULE`, `REVIEW_CHROMIUM`, `OVERLAY_TEST_BASE` and `OVERLAY_TEST_OUT` override test dependency/browser/server/output locations. CI runs these checks and retains actual PNG/WebM, decoded-alpha evidence and phone screenshots. `RELEASE_R1.json` records exact test/review/deployment status; a code commit is not a live deployment receipt.
+`PLAYWRIGHT_MODULE`, `REVIEW_CHROMIUM`, `OVERLAY_TEST_BASE` and `OVERLAY_TEST_OUT` override dependencies/server/artifacts. CI retains actual PNG/WebM, decoded-alpha evidence and phone screenshots. Physical Android/iOS/Safari use, actual listening and authenticated cloud Scribe sync are separate from browser automation. No protected shared player, SxLock engine, AspectLock engine, server or provider account is changed.
 
-Base/rollback: `d16287c19278d443e3e483e10b90d5a3641167a4`. Revert only this scoped change through the existing GitHub workflow; do not roll unrelated main updates back. All release commit messages must include `[skip render]` to preserve unrelated Render services.
+Base/rollback: `04ce7c5aa70b0f5b8758debe358abaefabea453c`. Revert only R2's scoped files; preserve R1 originals, source media, both recipe versions and recovery keys. Every commit includes `[skip render]` to protect unrelated Render services.

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const base=process.env.OVERLAY_TEST_BASE||'http://127.0.0.1:8768';
-const out=process.env.OVERLAY_TEST_OUT||'/tmp/gs-overlay-studio-r1';
+const out=process.env.OVERLAY_TEST_OUT||'/tmp/gs-overlay-studio-r2';
 (async()=>{
  await fs.mkdir(out,{recursive:true});
  const browser=await chromium.launch({headless:true,...(process.env.REVIEW_CHROMIUM?{executablePath:process.env.REVIEW_CHROMIUM}:{}),args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
@@ -12,12 +12,12 @@ const out=process.env.OVERLAY_TEST_OUT||'/tmp/gs-overlay-studio-r1';
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const url=base+'/tools-home/tools/overlay-studio/';
  try{
-  await page.goto(url);await page.waitForSelector('body[data-ready="true"]');
+  await page.goto(url);await page.waitForSelector('body[data-ready="true"]');await page.locator('#expandAll').click();
   await page.locator('#btnPlayPause').click();
   await page.locator('#timelineScrubber').evaluate(el=>{el.value=0;el.dispatchEvent(new Event('input',{bubbles:true}));});
-  const pixels=await page.locator('canvas').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let opaque=0,clear=0;for(let i=3;i<d.length;i+=4){if(d[i]===255)opaque++;if(d[i]===0)clear++;}return {opaque,clear};});
+  const pixels=await page.locator('#overlayCanvas').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let opaque=0,clear=0;for(let i=3;i<d.length;i+=4){if(d[i]===255)opaque++;if(d[i]===0)clear++;}return {opaque,clear};});
   assert.ok(pixels.opaque>1000,'frame one contains the heading');assert.ok(pixels.clear>1000000,'frame one background is transparent');
-  await page.locator('canvas').screenshot({path:path.join(out,'frame-one.png')});
+  await page.locator('#overlayCanvas').screenshot({path:path.join(out,'frame-one.png')});
   const endAlpha=await page.locator('#timelineScrubber').evaluate(el=>{el.value=el.max;el.dispatchEvent(new Event('input',{bubbles:true}));const c=document.getElementById('overlayCanvas'),d=c.getContext('2d').getImageData(0,0,1080,1920).data;let sum=0;for(let i=3;i<d.length;i+=4)sum+=d[i];return sum;});assert.equal(endAlpha,0,'canvas group exit ends exactly clear');
   let download=page.waitForEvent('download',{timeout:120000});await page.locator('#btnExportPng').click();await (await download).saveAs(path.join(out,'full-list.png'));
   assert.match(await page.locator('#statusToast').textContent(),/PNG downloaded/);
@@ -40,9 +40,9 @@ const out=process.env.OVERLAY_TEST_OUT||'/tmp/gs-overlay-studio-r1';
   await page.locator('#btnExportWebm').click();await page.waitForFunction(()=>document.getElementById('statusToast').textContent.includes('forced encoder failure'));assert.ok(await page.locator('#btnExportWebm').isEnabled());assert.ok(await page.locator('#titleInput').isEnabled());
   await page.evaluate(()=>{globalThis.VideoEncoder=undefined;});
   await page.locator('#btnExportWebm').click();assert.match(await page.locator('#statusToast').textContent(),/Video encoding is unavailable/);assert.ok(await page.locator('#btnExportWebm').isEnabled());
-  await page.reload();await page.waitForSelector('body[data-ready="true"]');await page.locator('#btnExportWebm').click();await page.locator('#btnCancelExport').click();await page.waitForFunction(()=>document.getElementById('statusToast').textContent.includes('Export cancelled'));assert.ok(await page.locator('#titleInput').isEnabled());
+  await page.reload();await page.waitForSelector('body[data-ready="true"]');await page.locator('#expandAll').click();await page.locator('#btnExportWebm').click();await page.locator('#btnCancelExport').click();await page.waitForFunction(()=>document.getElementById('statusToast').textContent.includes('Export cancelled'));assert.ok(await page.locator('#titleInput').isEnabled());
   for(const width of [320,390,768]){
-   await page.setViewportSize({width,height:844});await page.reload();await page.waitForSelector('body[data-ready="true"]');
+   await page.setViewportSize({width,height:844});await page.reload();await page.waitForSelector('body[data-ready="true"]');await page.locator('#expandAll').click();
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`no overflow at ${width}px`);
    const title=page.locator('#titleInput');await title.scrollIntoViewIfNeeded();assert.ok(await title.isVisible());assert.ok((await title.boundingBox()).height>=44);assert.ok(await page.locator('#toolIdentity').isVisible(),'tool identity visible on phones');
    const size=page.locator('#titleSize');await size.scrollIntoViewIfNeeded();assert.ok(await size.isVisible());
