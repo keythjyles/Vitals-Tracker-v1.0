@@ -1,0 +1,23 @@
+{
+  "schema": "GS-Production-Templates-1",
+  "priorities": ["fatherhood", "father-son relationships", "encouragement", "challenge fathers", "challenge sons", "life lessons", "emotional storytelling", "comedy and dad jokes"],
+  "deferred": {"topic": "VA educational videos", "action": "Preserve existing books, chapters, scripts and supporting assets for later production."},
+  "batch": {"units": 5, "generationUsd": 0, "producerRole": "04", "independentReview": true, "automaticDucking": false},
+  "formats": [
+    {"id": "one-scene-turn", "method": "Reuse a complete existing short scene with a separate deterministic text layer and original music.", "beats": ["Visible action and a specific unresolved hook on frame one", "A turn that changes the meaning of the action", "A complete emotional or practical payoff"], "durationGuidance": "Use the shortest complete natural scene. Keep each text cue readable at actual phone size; expand or simplify instead of rushing.", "inputs": ["exact clean footage/hash", "source-bound original score", "integer frame cues", "separate alpha text layer"], "avoid": ["recap lists that reveal every payoff immediately", "unrelated generic end cards", "repeated generation to move or retime text"]},
+    {"id": "voice-and-proof", "method": "Reuse an approved recorded voice and matching existing footage; generate only genuinely missing components within a separately recorded current cap.", "beats": ["First spoken words challenge a specific father or son", "Show a concrete choice or consequence", "Resolve the promise with a meaningful final line"], "inputs": ["current approved voice source/hash", "matching footage", "independent audio layers", "source-bound fixed mix recipe"], "avoid": ["unmatched lip movements", "a lesson spoken before there is any reason to wait", "cropping away musical resolution"]},
+    {"id": "joke-and-reaction", "method": "Reuse an eligible complete joke performance and a fitting approved reaction; add deliberate original sound and packaging.", "beats": ["Setup begins on frame one", "One economical comic misdirection", "Uncrowded punchline and reaction"], "inputs": ["canonical joke/source reservation", "complete approved performance", "approved reaction", "ambient/effects and captions as needed"], "avoid": ["publishing an unfinished clean jokelet", "new paid attempts without exact scoped authority", "mirroring speaking footage or visible lettering"]}
+  ],
+  "flowPrompt": {
+    "template": "Create one complete portrait 9:16 short scene: {specific action}. Start with {visible hook} on the first frame. Build through {observable turn} and finish with {complete payoff}. Preserve {approved character reference}. Natural physical motion, coherent hands and faces, no baked typography, no brand carousel. Keep the clean original; text, exact timing and final mix are separate layers.",
+    "use": "Only after asset reuse cannot deliver the selected concept and the actual model/output count/live credit cost fits existing exact authorization. Native text, music or dialogue is not a substitute for deterministic finishing. Save the actual prompt, model, charge and output hashes."
+  },
+  "packaging": {
+    "platforms": ["youtube", "instagram", "tiktok", "facebook"],
+    "required": ["intentional mobile cover", "opening frame", "title", "watch-earning description without payoff spoiler", "relevant hashtags", "specific CTA", "platform presentation"],
+    "pinnedComment": "Use when it starts a relevant conversation or supports the intended share. Omit when it adds nothing.",
+    "geography": "Use Pensacola only when the scene, community or audience actually supports that connection; never add unrelated local tags.",
+    "shareTest": "Name a concrete sender, concrete recipient and specific emotional or practical reason to send this exact video."
+  },
+  "review": {"weights": {"Stop": 0.25, "Gap": 0.20, "Momentum": 0.20, "Feeling": 0.20, "Reach": 0.15}, "minimumWeightedScore": 85, "minimumForceScore": 7, "unresolvedMaterialDefects": 0, "evidence": "Timestamped observations of the exact complete export, small cover and actual intended crops, plus the actual metadata. Separate observation, judgment and performance hypothesis."}
+}
