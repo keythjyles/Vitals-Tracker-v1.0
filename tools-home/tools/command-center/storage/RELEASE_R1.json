@@ -1,23 +1,56 @@
 {
   "schema": "GS-Storage-Release-1",
-  "version": "R1",
-  "commandVersion": "R10",
+  "version": "R1.1",
+  "commandVersion": "R10.1",
   "ownerAuthorization": "Keyth direct GS COMMAND HANDOFF Storage Management & Asset Lifecycle Agent; Dec6 clarification obvious rerenders require no individual cleanupapproval",
   "implementationSession": "GS-A0-20261206T182651299Z-XCSXGF7M",
   "scheduledAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-  "workerStatus": "CREATED_SCHEDULED_ACTUAL_REGISTRATION_PENDING",
+  "workerStatus": "REGISTERED_ENABLED_FIRST_INLINE_EXECUTION_VERIFIED",
   "cadence": "Hourly at minute07 America/Chicago",
   "sourceBase": "a08a7fe1b40324eeb856218ed3b25db945adb176",
   "verification": {
-    "nodeServiceTests": 308,
+    "nodeServiceTests": 309,
     "nodeServiceStatus": "PASS",
     "pythonTests": 19,
     "pythonStatus": "PASS",
-    "independentReview": "READY implementation; extension reviewed separately before localremoval",
+    "independentReview": "READY: initial implementation and local recovery reviewed before removal; R1.1 reporting correction and actual deployed phone-width UI/search independently accepted.",
     "browser": "Independent actual Chromium320/360/390/768/1440;53rowpaging/filter/hashsearch/inertname/completionqueue/unknownTrashreclamation; existingCommandregressionPASS",
-    "liveDeployment": "PENDING",
-    "providerIngest": "PENDING",
-    "actualProviderCleanup": "Native22,600,083Bengineeringtest confirmedFilemovedtotrash;quotaunknown",
+    "liveDeployment": {
+      "service": "srv-dberk21srm7s73d4kqr0",
+      "workspace": "tea-d6rno2aa214c73bjm3ag",
+      "deployId": "dep-dcarh28m7kps7399vibg",
+      "commit": "b71fa52aaf3965304da14abe28d1383d052ba26e",
+      "status": "LIVE",
+      "finishedAt": "2026-12-06T19:34:34.759647Z",
+      "health": {
+        "commandVersion": 10.1,
+        "storageLifecycleVersion": 1.1
+      }
+    },
+    "providerIngest": {
+      "status": "PERSISTED_INDEPENDENT_READBACK_VERIFIED",
+      "eventId": "storage-import-baseline-20261206-xcsxgf7m",
+      "commit": "1d03ea232096e573b41552e16a322b8ee81a70a0",
+      "runId": 47690585984,
+      "jobId": 146211943994,
+      "initialCuratedGsRecords": 6705,
+      "providerCount": 8,
+      "catalogFileId": "id:lnTiunUsDy8AAAAAAAAL5g",
+      "catalogRev": "01661fbcc92d3880000000338214c31",
+      "catalogSha256": "e356d7361b57b83d5bc5f1740a770a67428abfb04fb1d1d880bc49fb44e7d880"
+    },
+    "actualProviderCleanup": {
+      "provider": "library",
+      "action": "RECOVERABLE_TRASH",
+      "assetId": "library:458c180c5a91f3e86a23e045",
+      "libraryFileId": "libfile_1a117f0a373881918f08ad9cfbaa9b0e",
+      "sizeBytes": 22600083,
+      "providerOutcome": "File moved to trash; per-operation status succeeded",
+      "providerMutationTime": null,
+      "providerMutationTimeBasis": "Not returned. Historical journal at18:39:12Z is only an approximate observation marker; it is not verified native time and must not control retention.",
+      "actualQuotaReclaimedBytes": null,
+      "transactionEvent": "storage-native-trash-receipt-20261206-xcsxgf7m"
+    },
     "actualLocalReclamation": {
       "netAllocatedBytes": 11268096,
       "originalAllocatedBytes": 12546048,
@@ -31,23 +64,125 @@
     "privateIndex": "/Grill Sergeant/Storage Management/index.json",
     "incomingCatalog": "/Grill Sergeant/Storage Management/incoming/catalog-20261206-r2.json.gz",
     "catalogSha256": "e356d7361b57b83d5bc5f1740a770a67428abfb04fb1d1d880bc49fb44e7d880",
-    "indexedGsCatalogRows": 6705
+    "indexedGsCatalogRows": 6711,
+    "worker": {
+      "sessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+      "automationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "registrationEvent": "storage-worker-register-20261206t192519252z-bzs2n9c6",
+      "registrationCommit": "393affbe3df95ad486fd08613ccdecb8e497f728",
+      "registrationRun": 47691345759,
+      "firstCheckinEvent": "storage-worker-first-checkin-20261206-bzs2n9c6",
+      "firstCheckinCommit": "0ee13c511c6651aa5bf6c2eb230929257563432f",
+      "firstCheckinRun": 47691518687,
+      "ownStorageOperation": "storage-worker-dropbox-scan-20261206-bzs2n9c6",
+      "ownOperationCommitted": true,
+      "ownOperationTransportRun": 47691689659,
+      "ownOperationTransportOutcome": "HTTP60sTIMEOUT; exact operation independently verified saved in storage.receiptIds; no retry",
+      "finalCheckinEvent": "storage-worker-activation-final-20261206-bzs2n9c6",
+      "enabled": true,
+      "nextRun": "2026-12-06T14:07:00-06:00",
+      "finalCheckinSavedAt": "2026-12-06T19:41:19.832Z",
+      "finalCheckinStatus": "PAUSED between scheduled runs; automation remains enabled",
+      "futureRunObserved": false
+    },
+    "currentObservedStatistics": {
+      "providerCount": 8,
+      "gsIndexedAssetRecords": 6711,
+      "allIndexedRecordsIncludingMediaResources": 42875,
+      "knownIndexedLogicalBytes": 172664498493,
+      "actualAggregateQuotaReclaimedBytes": null,
+      "verifiedNetLocalAllocatedBytesReclaimed": 11268096,
+      "quarantinedAssets": 2,
+      "remainingCleanupCandidates": 0,
+      "unresolvedGsClassifications": 2669,
+      "dropboxFullScan": {
+        "files": 2307,
+        "knownListedBytes": 744844291,
+        "indexComplete": true,
+        "exactHashDuplicateCopies": 50,
+        "grossDuplicateBytesHeld": 85095594,
+        "accountQuotaUsedBytes": null,
+        "accountCapacityBytes": null
+      },
+      "scope": "Logical indexed bytes include intentional copies. Media-service entries are resources, not proved physical files. Unknown quota remains null.",
+      "readbackVerifiedAt": "2026-12-06T19:47:06.817161+00:00",
+      "indexUpdatedAt": "2026-12-06T19:34:55.631Z",
+      "providerObservationTimes": {
+        "library": "2026-12-06T18:30:59.212948+00:00",
+        "dropbox": "2026-12-06T19:30:02.897Z",
+        "google_drive": "2026-12-06T18:41:41.711041+00:00",
+        "scratch": "2026-12-06T18:36:14.458900+00:00",
+        "github": "2026-12-06T18:54:22.725499+00:00",
+        "render": "2026-12-06T18:54:22.725499+00:00",
+        "descript": "2026-12-06T18:52:04.199819+00:00",
+        "heygen": "2026-12-06T18:52:04.199819+00:00"
+      }
+    },
+    "ci": {
+      "pr87": {
+        "head": "d00b76d02dd857ce87e9c1d154be661eddf269c0",
+        "merge": "7d035a65d176f4157a1f920409a295908acaa009",
+        "checks": "GS Command, Studio, ClipLock, LyricLock PASS"
+      },
+      "pr88": {
+        "head": "42eee90a0cdb75241512b7ecd30e51d674676ecf",
+        "merge": "b71fa52aaf3965304da14abe28d1383d052ba26e",
+        "checks": "GS Command, Studio, ClipLock, LyricLock PASS"
+      },
+      "transportBranchFix": {
+        "commit": "48006ff36d198a6572aed054e926208f74305106",
+        "run": 47690728624,
+        "status": "PASS; preserved transport-branch existing checks, storage namespace enabled"
+      }
+    },
+    "livePhoneReview": {
+      "status": "PASS",
+      "independentReadiness": "READY",
+      "reviewedAt": "2026-12-06T19:49:15.805939+00:00",
+      "receipt": "tools-home/tools/command-center/storage/INDEPENDENT_REVIEW_R1_1.json",
+      "receiptSha256": "a2d8d71a87795316992651faf62d19ff1b3752adb717f0a492ed2ceac2210f99",
+      "widths": [
+        320,
+        360,
+        390,
+        768,
+        1440
+      ],
+      "staticSourceHashesMatch": true,
+      "searchableGsRecords": 6711,
+      "sourceSearchMatches": 3,
+      "exactQuarantineHashMatches": 1,
+      "scriptErrors": 0,
+      "unexpectedWrites": 0,
+      "browserMode": "Exact live static bytes and live API rendered through a GET-only TLS-verified local relay. Direct execution-browser navigation was blocked by the execution proxy certificate trust; TLS checks were not disabled.",
+      "capabilityLimits": [
+        "Execution-browser direct TLS navigation was blocked by the execution proxy certificate trust. Exact hash-verified live static bytes and live API responses were rendered through a GET-only TLS-verified local relay. TLS validation was not disabled.",
+        "No authentication, provider mutation, cleanup, publishing or schedule changes were performed by this reviewer.",
+        "Physical Android/iOS/Safari acceptance is not claimed."
+      ]
+    }
   },
   "preserved": [
-    "Originalproductionmedia",
-    "Finalsandrequiredplatformvariants",
-    "Reusablefootage/stems/voices",
-    "Existingnumberedtaskownersandsixworkerschedules",
-    "Commandledgerhistory/privategrants",
-    "Protectedpersonal/legal/medical/family/financialrecords"
+    "Original production media",
+    "Finals and required platform variants",
+    "Reusable footage, stems and voices",
+    "Existing numbered task owners and six worker schedules",
+    "Command ledger history and private grants",
+    "Protected personal, legal, medical, family and financial records"
   ],
   "limitations": [
-    "Cloudquotaunexposedwhereunknown;listedlogicalbytesarenotproviderusage",
-    "ProviderTrash!=verifiedphysicalreclamation",
-    "HistoricalApprovedMastersDrivefolder404bothaccounts",
-    "IncompleteCH03oldrendersheld",
-    "Unprojected/uploadedassetlibrariesandRenderfilesystemnotexhaustivelyenumerated"
+    "Unknown cloud quota remains null; listed logical bytes are not provider usage",
+    "Files moved to provider Trash are not counted as verified physical reclamation",
+    "Historical Approved Masters Drive folder returns 404 for both accounts; alternate preservation must be verified before any related cleanup",
+    "Incomplete CH03 renders remain on hold",
+    "Unprojected or uploaded asset libraries and the Render filesystem were not exhaustively enumerated"
   ],
-  "rollback": "Revertcodeonly;preservepopulatedprivateindex,transactions,quarantinearchivesandoriginals",
-  "privateBaselineLibraryFileId": "libfile_fde3_f-f558b6a5849881919a44621392e8a7fc_9675f61bc11081918e656e6e56c81630"
+  "rollback": "Revert code only; preserve the populated private index, transactions, quarantine archives and originals.",
+  "privateBaselineLibraryFileId": "libfile_fde3_f-f558b6a5849881919a44621392e8a7fc_9675f61bc11081918e656e6e56c81630",
+  "scheduledSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+  "scheduleEnabled": true,
+  "nextScheduledRun": "2026-12-06T14:07:00-06:00",
+  "firstRunMode": "Saved automation prompt executed once inline by automations.run_now; future unattended hourly executions are enabled, not claimed as already observed.",
+  "sourceCommit": "b71fa52aaf3965304da14abe28d1383d052ba26e",
+  "gs00OversightMessage": "storage-gs00-oversight-handoff-20261206-xcsxgf7m"
 }
