@@ -2,10 +2,6 @@
 
 Schema: GS-InChat-Tools-1 · Updated December 6, 2026
 
-## Autonomous five-unit production
-
-**Command Center · Produce 5 · GS-PRODUCTION-1** starts five durable jobs in the existing board and enforces Five Forces, independent exact-video/cover/metadata review, source-bound finishing and four-platform packages. For ordinary requests to produce a batch, retrieve [the canonical protocol](production/PROTOCOL.md), current `production.work` and reusable templates. The agent operates the switch and obtains project files itself. Existing workers/identities/schedules/permissions are retained; a saved queue entry is not execution or continuous work. Current deployed implementation: [69700dd](https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/69700dd0d89c2a42b474a06b845821e1d18fa76e).
-
 ## Startup discovery
 
 Every GS Work chat reads this catalog when choosing how to perform a request, following the existing live Command board → mandatory repository startup documents → this catalog path. Match the user's ordinary request to a tool's purpose. Keyth does not need to remember or name a tool, paste an invocation, carry a URL, copy JSON or download a source kit. The agent retrieves the current protocol, private code package, project assets and saved parameters through its connected capabilities.
@@ -33,22 +29,23 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 
 ## Hosted agent production tools
 
+The existing **Command Center · Produce 5 · GS-PRODUCTION-1** initiates five durable jobs and enforces the Five Forces, independent exact-version review and complete distribution packages. Ordinary requests to make a batch use [its protocol](production/PROTOCOL.md), current queue and templates. Requires the authenticated Command writer, reusable media, execution/file delivery and actual independent review. Existing workers consume saved work on their existing runs; a queue entry does not establish execution or continuous activity.
+
 | Tool | Use for ordinary requests about | Protocol | Required capabilities |
 | --- | --- | --- | --- |
-| Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R3 | Title-only/list-only graphics, 1–20 rows, individual frame cues against a video bed, grid/free placement, shadows and Scribe | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
+| Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R2 | Title-only/list-only graphics, 1–20 rows, individual frame cues against a video bed, grid/free placement, shadows and Scribe | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
 
 | Thumbnail Studio · GS-TOOL-THUMBNAIL-STUDIO · R1 | Photo thumbnails/covers, independent multiline headlines and graphics, grid/free placement, opacity and large clean/crop viewing | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/THUMBNAIL_STUDIO.md) | Connected source/project files, supported browser/execution, actual output inspection and project saving |
 
-### Overlay Studio R3
+### Overlay Studio R2
 
 - **The agent operates it.** Keyth gives ordinary directions; retrieve the current project/recipe, set it, export and review the actual result. Page controls and instructions support this work; Keyth need not copy JSON or hunt files.
-- Source package: `keythjyles/Vitals-Tracker-v1.0`, R3 implementation `be01a6408d055a86543d0e04224649381ca9ab92`, directory `tools-home/tools/overlay-studio/`. Both Tools manifests link the operator guide and RELEASE_R3.json; exact reviewed runtime/guide hashes and independent review are preserved there. Supplied source stays unchanged, SHA256 `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`.
-- Complete user guide: header **User guide** opens an18-section pausing reader while retaining the edit/bed. Standalone reading/printing: https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/guide.html . Includes full controls, a203-frame/8.12s exercise, recovery and troubleshooting. R3 guide/access independently reviewed at320/390/768/1440px, including focus/Escape and actual-bed retention; R2 recipe/media behavior is preserved.
+- Source package: `keythjyles/Vitals-Tracker-v1.0`, R2 implementation `5546003bed8bfe6c7d98785df36bf942f5bf2601`, directory `tools-home/tools/overlay-studio/`. Both Tools manifests link the operator guide and RELEASE_R2.json; exact six-runtime hashes and independent review are preserved there. Supplied source stays unchanged, SHA256 `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`.
 - Inputs: `GS-Overlay-Studio-2` recipe (R1 migrates), independent title/list switches, 1–20 preserved rows, integer individual cue/reveal frames or stagger, hold/exit, locked X/Y/size with grid/free drag and resize, and shadows. Preview speed and panel disclosure state are separate.
 - Line-cue popup retains bed/overlay preview, speed, frame clock, Play/Pause, single1/double25, dedicated±25 and numeric navigation. Tap a line to mark the frame and pause; adjust its reveal then Play resumes.
 - The real video bed and soundtrack are timing references, excluded from exports. Recipe stores a file metadata reference, not media bytes/hash; reconnect the intended original. Shared Scribe keeps actual-frame/source notes, local history and existing authenticated sync behavior.
 - Outputs: actual1080×1920 transparent full-layout PNG,25fps VP9 alpha WebM, portable recipe and existing CapLock staging. Same unchanged pinned frame encoder; decoded alpha/duration/clear ending checked before download. Both-disabled export asks for an enabled section.
-- Independent exact-runtime interaction/output review READY; actual129frames/5.16s and real12sbed workflow checked at320/390/768/1440px, including touch double25, title/list PNG bed exclusion, geometry, shadows, Scribe and recovery. Current release/CI/Pages receipts: RELEASE_R3.json; R2 media-output evidence is retained. Physical phones/Safari, authenticated Scribe sync, direct listening and downstream production rendering remain separate evidence.
+- Independent exact-runtime interaction/output review READY; actual129frames/5.16s and real12sbed workflow checked at320/390/768/1440px, including touch double25, title/list PNG bed exclusion, geometry, shadows, Scribe and recovery. Current release/CI/Pages receipts: RELEASE_R2.json. Physical phones/Safari, authenticated Scribe sync, direct listening and downstream production rendering remain separate evidence.
 - Hosted agent-operated tool, with no invented global command or automatic client-state bridge. Browser-local recovery/staging is not cloud backup; preserve actual project artifacts and receipts through the established destinations.
 
 ### Thumbnail Studio R1
@@ -67,3 +64,8 @@ Each entry must contain a stable tool ID and release version, purpose and ordina
 The protocol must tell a new chat how to resolve the user's project and retrieve files itself; accept exact conversational instructions directly; save a reproducible blueprint and immutable receipts; and state any real client-state/submission boundary. A tool must not turn Keyth into the integration operator by requiring pasted setup, credentials, URLs or JSON. Ask only for genuinely missing user choices in ordinary language. Use supported host submission where available and verified; never invent it.
 
 The creator and an independent reviewer check the exact version before it is listed as available within the stated scope. Preserve sources and prior releases. New chats discover future tools by reading the updated catalog; individual chats do not need new copied instructions for each tool.
+
+
+## Asset reuse and storage lifecycle
+
+**GS Storage Management · GS-TOOL-STORAGE · R1** is operated under GS00. Before generating footage, voices, music or graphics, search the [current asset index](https://gs-previewlock-api.onrender.com/api/gs-command/storage/assets) or the Storage & asset library panel in the same [Command Center](https://gs-previewlock-api.onrender.com/command/). Read the [canonical protocol](storage/PROTOCOL.md) for searchable exact provider references, A–E classification, existing-source reuse, completion-triggered reviews, retention, reversible cleanup and actual measured receipts. Keyth need not paste setup or manage individual rerenders. Unknown ownership/dependencies remain held; no permanent purge or personal/conversation deletion. Required original and intentional backup copies remain preserved.

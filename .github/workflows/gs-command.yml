@@ -36,7 +36,7 @@ jobs:
               const {data}=await github.rest.repos.compareCommitsWithBasehead({...context.repo,basehead:before+'...'+context.sha,per_page:100});
               files=data.files||[];
             }
-            const pattern=/^tools-home\/tools\/command-center\/requests\/(command|chat|coordinator|pighead|engineering|distribution|turkey|analytics)\/[A-Za-z0-9_-]{16,100}\.json$/;
+            const pattern=/^tools-home\/tools\/command-center\/requests\/(command|chat|coordinator|pighead|engineering|distribution|turkey|analytics|storage)\/[A-Za-z0-9_-]{16,100}\.json$/;
             const requests=context.eventName==='push'?files.filter(f=>f.status!=='removed'&&pattern.test(f.filename)).map(f=>f.filename):[];
             const test=context.eventName!=='push'||!files.length||files.length>=300||files.some(f=>!pattern.test(f.filename));
             core.setOutput('test',String(test));
@@ -58,6 +58,12 @@ jobs:
       - run: npm install --prefix /tmp/gs-command-browser --no-audit --no-fund playwright@1.62.1
       - run: node /tmp/gs-command-browser/node_modules/playwright/cli.js install --with-deps chromium
       - run: node tools-home/tools/command-center/tests/browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+      - run: node tools-home/tools/command-center/tests/production-browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+      - run: node tools-home/tools/command-center/tests/communications.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
   board-delivery:
