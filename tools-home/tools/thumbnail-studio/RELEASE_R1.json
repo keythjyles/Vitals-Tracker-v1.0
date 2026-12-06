@@ -4,7 +4,7 @@
   "owner_request": "Complete image thumbnail editor from supplied Gemini fragment; optimized for viewing.",
   "session": "GS-A0-20261206T165532590Z-28C1CDE7",
   "baseRollback": "ada9968e3b4b0f608f11a499eeaed5fc9158a698",
-  "status": "independently_reviewed_pending_CI_and_deployment",
+  "status": "deployed_and_live_verified",
   "runtimeHashes": {
     "index.html": "4065e5aa1c8d2a2fad8d64478a82ee8f84e06459d833ed34b78ef7381e92b87e",
     "studio.css": "bb1f166f2b6af4f30c855d1f94bd143de74234587651e5c3a8c525549d5e734d",
@@ -28,10 +28,64 @@
     "Physical Android/iOS and Safari not tested."
   ],
   "ci": {
-    "status": "pending"
+    "thumbnailPush": {
+      "runId": 47677609531,
+      "result": "success"
+    },
+    "thumbnailPR": {
+      "runId": 47677613876,
+      "result": "success"
+    },
+    "commandPR": {
+      "runId": 47677613927,
+      "result": "success"
+    },
+    "caplockPR": {
+      "runId": 47677614070,
+      "result": "success"
+    },
+    "thumbnailMain": {
+      "runId": 47677905379,
+      "result": "success"
+    },
+    "commandMain": {
+      "runId": 47677905467,
+      "result": "success"
+    },
+    "caplockMain": {
+      "runId": 47677905370,
+      "result": "success"
+    }
   },
   "deployment": {
-    "status": "pending"
+    "status": "success",
+    "pagesRun": 47677904901,
+    "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/thumbnail-studio/?release=R1",
+    "runtimeReadback": "All7 runtime/font files match independently reviewed local SHA256s; Tools R9 entry is live.",
+    "liveBrowser": "Cloud Chrome tab69 initialized real hosted modules/fonts, edited multiline Anton headline, toggled expanded/clean view with retained tool identity, completed actual PNG download and displayed full/small/square/4:5 crop previews. Left a blank editor ready for import.",
+    "liveDownload": "/opt/codex/downloads/3538e2dc-c762-4500-a6d1-8ac7d4a1aa57/36844036-9fe2-4493-99ae-9581639dcd79",
+    "executorLiveBrowserLimit": "Direct executor Chrome had proxy/TLS environment errors; no certificate bypass. Supported cloud browser completed actual live interaction."
   },
-  "preservation": "New isolated static tool and catalog entries. Existing media, protected engines, services, schedules and task owners unchanged."
+  "preservation": "New isolated static editor and catalog entries; media, protected engines, task owners and schedules preserved. Unintended existing-service auto-deploy incident separately recorded; no source/config edits or new service.",
+  "implementationCommit": "8454958b347e159a28cf7a49c49e2e7d4b3f4903",
+  "reviewCommit": "51302fbf63b49bd01b9415b74db52334b170af80",
+  "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/83",
+  "mergeCommit": "df129c277aca99aed5e528f542e15c753a119953",
+  "operationProtocol": {
+    "path": "tools-home/tools/command-center/protocols/THUMBNAIL_STUDIO.md",
+    "branch": "gs-command-center-r1",
+    "commit": "aa7b86a1e2fa1716116c6c464e021db63d2c9d91",
+    "catalogCommit": "504ac20d0c6705ea9743f071da78b84d4b3b6e6a"
+  },
+  "serviceDeploymentIncident": {
+    "cause": "Default connected merge omitted [skip render] from generated merge message, despite source commits retaining it. Merge accidentally triggered existing service auto-deploys.",
+    "gsDeploy": "dep-dcapftkipgvc73am2bkg",
+    "gsResult": "live, finished2026-12-06T17:15:39.044638Z; healthok and public COMMAND board retained65sessions/240sourceblocks/ownACTIVEcheckpoint after deployment.",
+    "lexDeploy": "dep-dcapftkipgvc73am2bu0",
+    "lexResult": "provider deploy_ended succeeded2026-12-06T17:15:36.323816Z",
+    "voiceObserved": "Latest inspected events remain commit_ignored; no new voice deploy observed.",
+    "codeScope": "No service source/configuration/environment change was part of this tool PR.",
+    "prevention": "Set and read back [skip render] in the PR title before using the minimal merge tool; unsupported merge-message arguments had been rejected. All later receipt commits explicitly include [skip render]."
+  },
+  "recordedAt": "2026-12-06T17:18:24.562014+00:00"
 }
