@@ -233,7 +233,8 @@ export function summarizeStorage({providers = {}, assets = [], transactions = []
   const provider = measured?.[id] || {}, members = list(assets).filter(asset => asset.provider === id && !asset.isFolder && !['folder', 'mount'].includes(asset.kind));
   const uniqueMembers = [...new Map(members.map(asset => [assetIdentity(asset), asset])).values()];
   const sizes = sumBytes(uniqueMembers), duplicates = duplicateGroups(uniqueMembers);
-  const candidates = uniqueMembers.filter(asset => asset.cleanupEligible === true || status(asset.retentionStatus) === 'ELIGIBLE');
+  const candidates = uniqueMembers.filter(asset => !['QUARANTINED','TRASHED','REMOVED','DELETED'].includes(status(asset.state)) &&
+   (asset.cleanupEligible === true || (asset.cleanupEligible !== false && status(asset.retentionStatus) === 'ELIGIBLE')));
   const recoverable = sumBytes(candidates);
   const tx = [...new Map(list(transactions).filter(transaction => transaction.provider === id && verifiedTransaction(transaction))
    .map(transaction => [transaction.id || `${transaction.provider}:${transaction.assetId}:${transaction.action}:${JSON.stringify(transaction.receiptRef || transaction.evidence)}`, transaction])).values()];
