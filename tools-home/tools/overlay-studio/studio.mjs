@@ -85,13 +85,14 @@ async function exportWebM(){
     recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
     const stopped=new Promise(resolve=>recorder.addEventListener('stop',resolve,{once:true}));
     recorder.onerror=e=>{recorderError=e.error||Error('Video recording failed.');};
-    recorder.start();const start=performance.now();
+    recorder.start();stream.getVideoTracks()[0]?.requestFrame?.();const start=performance.now();
     for(let frame=1;frame<m.frameCount;frame++){
       await wait(start+frame*1000/FPS-performance.now());
       if(cancelled)throw Error('Export cancelled. Your recipe is unchanged.');
       if(document.hidden)throw Error('The tab was hidden. Keep it visible and export again.');
       if(recorderError)throw recorderError;
       time=frame/FPS;renderFrame(ctx,snapshot,time,snapshot.exportBgMode);
+      if(time>=m.animationEnd)stream.getVideoTracks()[0]?.requestFrame?.();
       $('recordingProgressText').textContent=`${time.toFixed(2)}s / ${m.totalDuration.toFixed(2)}s`;
     }
     await wait(start+m.totalDuration*1000-performance.now());

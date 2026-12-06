@@ -38,8 +38,8 @@ export function getTimelineMetrics(state) {
   const listCompleteTime = listStart + (state.items.length-1)*state.itemStagger + state.itemAnimDur;
   const exitStartTime = listCompleteTime + state.holdDuration;
   const animationEnd = exitStartTime + state.exitDuration;
-  // One complete clear frame follows the unified exit.
-  const frameCount = Math.ceil(animationEnd * FPS) + 1;
+  // Three complete clear frames allow asynchronous native capture to settle.
+  const frameCount = Math.ceil(animationEnd * FPS) + 3;
   return {titleStart,titleEnd,listStart,listCompleteTime,exitStartTime,animationEnd,frameCount,totalDuration:frameCount/FPS};
 }
 export function toRecipe(settings) {

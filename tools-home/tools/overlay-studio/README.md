@@ -16,7 +16,7 @@ Create a reusable transparent title and five-item numbered list, then insert the
 - Five rows are fixed in R1; all five wordings and bracket highlights are editable.
 - Typography is the supplied bold condensed italic Barlow Condensed style, bundled locally under OFL. The heading defaults to 88 px versus 64 px list lettering; it has independent sizing. Rows fit the block width.
 - Video export uses real-time Canvas/MediaRecorder, with 25 fps requested. Browser scheduling can cause timing/frame-count variation. Inspect the finished overlay before synchronizing precise production cues. PNG and recipe layout are deterministic; no frame-exact offline encoder is claimed.
-- A complete clear frame is scheduled after the shared exit. The title is already visible at timestamp 0 in the default entrance mode.
+- Three clear frames are scheduled after the shared exit, with an explicit native capture request to avoid a stop/capture race. The title is already visible at timestamp 0 in the default entrance mode.
 - Native WebM/alpha support varies by browser. Transparent PNG remains available where Canvas works; chroma WebM is offered when recording works without alpha. Exports restore controls and release tracks after failure/cancellation.
 - No new server, login, service, worker, compositor or protected shared engine is introduced. Current production media, color and narration remain independent of this tool.
 
