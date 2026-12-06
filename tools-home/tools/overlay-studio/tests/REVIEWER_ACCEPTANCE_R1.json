@@ -1,0 +1,52 @@
+{
+  "schema": "GS-Overlay-Studio-Acceptance-1",
+  "current_encoder": "Existing unchanged Mediabunny1.62.1-gs1 CanvasSource/WebCodecs VP9 with alpha side data",
+  "acceptance": {
+    "passed": true,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "encodedFrames": 129,
+    "duration": "5.160000",
+    "firstAlphaSum": 12129728,
+    "lastAlphaSum": 369,
+    "maxLastAlpha": 2,
+    "alphaCodec": "libvpx-vp9",
+    "checks": [
+      "frame-one title",
+      "actual PNG",
+      "actual WebM decoded alpha",
+      "last clear frame",
+      "recipe roundtrip",
+      "invalid recipe content",
+      "encoder failure cleanup",
+      "unsupported-codec recovery",
+      "cancel recovery",
+      "phone controls",
+      "phone-visible identity"
+    ]
+  },
+  "artifact_hashes": {
+    "overlay.webm": "5bed09a2ff11c349ba9ddf8561ddf967fa7951e59bbf50b9933d6bb9d383cbd4",
+    "full-list.png": "4d87a2f809315e0895440ec3c6828c60ab8d8125f6010f90faccf675ed05cb4a",
+    "recipe.json": "677520b4411f97cb0006770a9cb58eecb530a09f66aab136947e03f35fd27b88"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "duration": "5.160000",
+    "r_frame_rate": "25/1",
+    "avg_frame_rate": "25/1",
+    "alpha_mode": "1"
+  },
+  "historical_native_recording": "Superseded. Local MediaRecorder successes did not generalize to CI (truncated time/exit); frame-based export replaces that path. See dated independent report.",
+  "agent_operator": true,
+  "limits": [
+    "Physical Android/Safari codec support not directly tested.",
+    "Exact completed PNG handoff staging verified; downstream CapLock rendering not claimed.",
+    "No production video changed by these tool checks."
+  ]
+}
