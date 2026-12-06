@@ -2,6 +2,10 @@
 
 Schema: GS-InChat-Tools-1 · Updated December 6, 2026
 
+## Autonomous five-unit production
+
+**Command Center · Produce 5 · GS-PRODUCTION-1** starts five durable jobs in the existing board and enforces Five Forces, independent exact-video/cover/metadata review, source-bound finishing and four-platform packages. For ordinary requests to produce a batch, retrieve [the canonical protocol](production/PROTOCOL.md), current `production.work` and reusable templates. The agent operates the switch and obtains project files itself. Existing workers/identities/schedules/permissions are retained; a saved queue entry is not execution or continuous work. Current deployed implementation: [69700dd](https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/69700dd0d89c2a42b474a06b845821e1d18fa76e).
+
 ## Startup discovery
 
 Every GS Work chat reads this catalog when choosing how to perform a request, following the existing live Command board → mandatory repository startup documents → this catalog path. Match the user's ordinary request to a tool's purpose. Keyth does not need to remember or name a tool, paste an invocation, carry a URL, copy JSON or download a source kit. The agent retrieves the current protocol, private code package, project assets and saved parameters through its connected capabilities.
