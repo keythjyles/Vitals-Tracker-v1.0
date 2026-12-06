@@ -33,6 +33,8 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 | --- | --- | --- | --- |
 | Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R2 | Title-only/list-only graphics, 1–20 rows, individual frame cues against a video bed, grid/free placement, shadows and Scribe | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
 
+| Thumbnail Studio · GS-TOOL-THUMBNAIL-STUDIO · R1 | Photo thumbnails/covers, independent multiline headlines and graphics, grid/free placement, opacity and large clean/crop viewing | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/THUMBNAIL_STUDIO.md) | Connected source/project files, supported browser/execution, actual output inspection and project saving |
+
 ### Overlay Studio R2
 
 - **The agent operates it.** Keyth gives ordinary directions; retrieve the current project/recipe, set it, export and review the actual result. Page controls and instructions support this work; Keyth need not copy JSON or hunt files.
@@ -43,6 +45,13 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 - Outputs: actual1080×1920 transparent full-layout PNG,25fps VP9 alpha WebM, portable recipe and existing CapLock staging. Same unchanged pinned frame encoder; decoded alpha/duration/clear ending checked before download. Both-disabled export asks for an enabled section.
 - Independent exact-runtime interaction/output review READY; actual129frames/5.16s and real12sbed workflow checked at320/390/768/1440px, including touch double25, title/list PNG bed exclusion, geometry, shadows, Scribe and recovery. Current release/CI/Pages receipts: RELEASE_R2.json. Physical phones/Safari, authenticated Scribe sync, direct listening and downstream production rendering remain separate evidence.
 - Hosted agent-operated tool, with no invented global command or automatic client-state bridge. Browser-local recovery/staging is not cloud backup; preserve actual project artifacts and receipts through the established destinations.
+
+### Thumbnail Studio R1
+
+- Source: `tools-home/tools/thumbnail-studio/`, implementation8454958b347e159a28cf7a49c49e2e7d4b3f4903, review51302fbf63b49bd01b9415b74db52334b170af80, PR83. Main RELEASE_R1.json and independent review retain exact runtime hashes and current deployment evidence.
+- The agent operates from ordinary owner directions. Independent text/image/shape layers, per-layer formatting/opacity, grid/free placement, original raster images, portable embedded-original project and full-resolution PNG/JPG.
+- Optimized viewing: large sticky phone preview, collapsible sections, Clean/Expand view and small/centered crop checks. Read the canonical protocol and current source before production; preserve image/project/output identity and inspect actual output/crops.
+- Independent exact-version READY, six local model checks and actual browser/export/recovery checks passed. Physical Android/iOS/Safari/cloud backup are not claimed. Same-browser recovery is local, and there is no invented global native chat invocation or automatic model/client-state bridge.
 
 ## Registering the next in-chat tool
 
