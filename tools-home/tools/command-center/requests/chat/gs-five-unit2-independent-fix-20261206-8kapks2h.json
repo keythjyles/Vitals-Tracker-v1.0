@@ -1,0 +1,142 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A5-20261206T173759329Z-8KAPKS2H",
+  "event": {
+    "id": "gs-five-unit2-independent-fix-20261206-8kapks2h",
+    "type": "production_review",
+    "batchId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1",
+    "unitId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1-2",
+    "fingerprint": "230e1e678df87416e28d20889f1653c7a88ac4f76d70d5197588f7d1df4838ed",
+    "review": {
+      "forces": {
+        "Stop": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 1,
+              "observation": "First frame shows a fallen player and standing opponent with THE GAME IS OVER. THIS IS THE TEST.; the physical imbalance gives the words immediate stakes. Actual180px cover shows the offered hand and asks WHO ARE YOU."
+            }
+          ]
+        },
+        "Gap": {
+          "score": 9,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 5.5,
+              "observation": "0–3.12s this is the test withholds what the standing opponent will choose; extended hand at2–3s and accepted grip answer it through action."
+            }
+          ]
+        },
+        "Momentum": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 10.92,
+              "observation": "The offered hand, grip, rise, face-to-face exchange and walking away form a visible progression over10.92s; captions have3.12/3.52/4.28s windows. Audio still requires actual listening."
+            }
+          ]
+        },
+        "Feeling": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 4,
+              "end": 9,
+              "observation": "Helping the opponent rise4–6s and reciprocal shoulder contact7–9s produce respect and relief rather than humiliation."
+            }
+          ]
+        },
+        "Reach": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 10.92,
+              "observation": "A youth coach could send this to a sports father before a game to model how to treat opponents; platform captions retain that concrete use."
+            }
+          ]
+        }
+      },
+      "coverage": {
+        "continuousPlayback": false,
+        "audioListened": false,
+        "mobileCrops": true,
+        "packaging": true
+      },
+      "timeline": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "observation": "Sampled actual finished frame at0s: Fallen player looks up at the standing opponent; THIS IS THE TEST creates tension."
+        },
+        {
+          "start": 1.0,
+          "end": 2.0,
+          "observation": "Sampled actual finished frame at1s: Opponent steps closer, still not touching."
+        },
+        {
+          "start": 2.0,
+          "end": 3.0,
+          "observation": "Sampled actual finished frame at2s: Opponent extends an open hand toward the fallen player."
+        },
+        {
+          "start": 3.0,
+          "end": 4.0,
+          "observation": "Sampled actual finished frame at3s: Fallen player begins raising a hand to accept; first caption remains."
+        },
+        {
+          "start": 4.0,
+          "end": 5.0,
+          "observation": "Sampled actual finished frame at4s: They grip hands while WHAT YOU DO NEXT SHOWS WHO YOU ARE is readable."
+        },
+        {
+          "start": 5.0,
+          "end": 6.0,
+          "observation": "Sampled actual finished frame at5s: Fallen player is pulled upward."
+        },
+        {
+          "start": 6.0,
+          "end": 7.0,
+          "observation": "Sampled actual finished frame at6s: Both players stand face-to-face with hands clasped."
+        },
+        {
+          "start": 7.0,
+          "end": 8.0,
+          "observation": "Sampled actual finished frame at7s: TEACH YOUR SON TO WIN WITH RESPECT replaces the setup as they acknowledge each other."
+        },
+        {
+          "start": 8.0,
+          "end": 9.0,
+          "observation": "Sampled actual finished frame at8s: Opponent rests a hand on the other player's shoulder."
+        },
+        {
+          "start": 9.0,
+          "end": 10.0,
+          "observation": "Sampled actual finished frame at9s: Shoulder gesture releases; they turn away."
+        },
+        {
+          "start": 10.0,
+          "end": 10.92,
+          "observation": "Sampled actual finished frame at10s: Both start walking away; final statement holds through10.92s."
+        }
+      ],
+      "sendScenario": {
+        "sender": "A youth football coach",
+        "recipient": "A parent who attends every sideline",
+        "reason": "Encourage the parent to model respect before the next game."
+      },
+      "defects": [],
+      "readiness": "FIX",
+      "limits": [
+        "Actual finished video sampled at1s increments across full runtime; sample-based visual review is not continuous playback.",
+        "No actual listening completed. Local fullPCM checks show zero clipped samples and naturally decayed ending; numerical analysis is not hearing music.",
+        "Magnific first uploadrequest blocked994seconds and aborted without returning URL/path/creation; no analysis happened. No blind retry.",
+        "Phone crop images were examined at180px and centered1:1/4:5; no physical Android or iOS playback claim."
+      ]
+    }
+  }
+}

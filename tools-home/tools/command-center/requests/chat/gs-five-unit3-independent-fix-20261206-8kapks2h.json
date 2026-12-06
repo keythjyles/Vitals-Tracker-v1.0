@@ -1,0 +1,158 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A5-20261206T173759329Z-8KAPKS2H",
+  "event": {
+    "id": "gs-five-unit3-independent-fix-20261206-8kapks2h",
+    "type": "production_review",
+    "batchId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1",
+    "unitId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1-3",
+    "fingerprint": "4a6b2a65b3656ebc56a824aa5478fc74ddc6213bdd9e06960103e8ca47b767ad",
+    "review": {
+      "forces": {
+        "Stop": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 1,
+              "observation": "Accusatory supervisor and anxious young worker plus HE COULD STAY QUIET produce immediately visible conflict; phone cover shows third worker between them."
+            }
+          ]
+        },
+        "Gap": {
+          "score": 9,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 4.64,
+              "observation": "The absent third man and accusation at0–3s create a question about whether anyone will intervene; hand to chest at4s answers it."
+            }
+          ]
+        },
+        "Momentum": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 2.56,
+              "end": 11.96,
+              "observation": "R3 cue changes at 2.56, 4.64 and 8.00 seconds. The actual 4.84-second frame shows STEPS FORWARD over the worker holding his hand to his chest. The supervisor redirects his accusation during the final consequence cue. Music remains unlistened."
+            }
+          ]
+        },
+        "Feeling": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 4.64,
+              "end": 11.96,
+              "observation": "Third worker's hand to his chest and supervisor redirecting toward him make accountability and personal cost visible."
+            }
+          ]
+        },
+        "Reach": {
+          "score": 8.5,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 11.96,
+              "observation": "A father could send this to his apprentice son after a difficult workday to praise honesty over avoiding blame; the pinned question asks who taught him to own a mistake."
+            }
+          ]
+        }
+      },
+      "coverage": {
+        "continuousPlayback": false,
+        "audioListened": false,
+        "mobileCrops": true,
+        "packaging": true
+      },
+      "timeline": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "observation": "Sampled actual finished frame at0s: Supervisor points toward a worried young worker; HE COULD STAY QUIET introduces a moral choice."
+        },
+        {
+          "start": 1.0,
+          "end": 2.0,
+          "observation": "Sampled actual finished frame at1s: Supervisor continues accusing; other worker looks down."
+        },
+        {
+          "start": 2.0,
+          "end": 3.0,
+          "observation": "Sampled at 2 seconds: the supervisor accuses the worker. SOMEONE ELSE WOULD TAKE THE BLAME begins at 2.56 seconds."
+        },
+        {
+          "start": 3.0,
+          "end": 4.0,
+          "observation": "Sampled at 3 seconds: the second cue is legible before the third worker enters."
+        },
+        {
+          "start": 4.0,
+          "end": 5.0,
+          "observation": "Sampled at 4 seconds: the third worker enters with a hand to his chest. Independently verified actual 4.84-second frame shows A MAN STEPS FORWARD."
+        },
+        {
+          "start": 5.0,
+          "end": 6.0,
+          "observation": "Sampled actual finished frame at5s: Supervisor now faces the intervening worker; confession pose continues."
+        },
+        {
+          "start": 6.0,
+          "end": 7.0,
+          "observation": "Sampled at 6 seconds: the confession and STEPS FORWARD cue coincide."
+        },
+        {
+          "start": 7.0,
+          "end": 8.0,
+          "observation": "Sampled actual finished frame at7s: Intervening worker faces supervisor firmly."
+        },
+        {
+          "start": 8.0,
+          "end": 9.0,
+          "observation": "Independently rechecked actual 8.16-second frame: EVEN WHEN IT COSTS HIM is legible as the supervisor redirects his attention."
+        },
+        {
+          "start": 9.0,
+          "end": 10.0,
+          "observation": "Sampled at 9 seconds: the supervisor points toward the confessor; consequence text remains legible."
+        },
+        {
+          "start": 10.0,
+          "end": 11.0,
+          "observation": "Sampled actual finished frame at10s: The supervisor redirects his attention at the confessor."
+        },
+        {
+          "start": 11.0,
+          "end": 11.96,
+          "observation": "Sampled actual finished frame at11s: Two men face each other; consequence line holds through11.96s."
+        }
+      ],
+      "sendScenario": {
+        "sender": "A father who worked in a trade",
+        "recipient": "His apprentice son after a hard day",
+        "reason": "Reinforce taking responsibility even when it brings criticism."
+      },
+      "defects": [
+        {
+          "id": "steps-caption-lag",
+          "severity": "minor",
+          "start": 4.0,
+          "end": 6.24,
+          "issue": "Visible hand-to-chest admission precedes STEPS FORWARD cue by about2s.",
+          "fix": "Move cue boundary to4.64s; secondcue starts2.56s and finalcue8.0s.",
+          "resolved": true,
+          "verificationRef": "/workspace/scratch/a17bc126b83f/five-batch-media/03-step-forward/r3-cue-proof.jpg; actual pixels independently viewed against the current R3 SHA; decoded PCM SHA matches R2."
+        }
+      ],
+      "readiness": "FIX",
+      "limits": [
+        "Actual finished video sampled at1s increments across full runtime; sample-based visual review is not continuous playback.",
+        "No actual listening completed. Local fullPCM checks show zero clipped samples and naturally decayed ending; numerical analysis is not hearing music.",
+        "Magnific first uploadrequest blocked994seconds and aborted without returning URL/path/creation; no analysis happened. No blind retry.",
+        "Phone crop images were examined at180px and centered1:1/4:5; no physical Android or iOS playback claim."
+      ]
+    }
+  }
+}

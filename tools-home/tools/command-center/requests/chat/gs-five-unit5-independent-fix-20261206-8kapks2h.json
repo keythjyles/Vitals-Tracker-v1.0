@@ -1,0 +1,147 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A5-20261206T173759329Z-8KAPKS2H",
+  "event": {
+    "id": "gs-five-unit5-independent-fix-20261206-8kapks2h",
+    "type": "production_review",
+    "batchId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1",
+    "unitId": "gs-batch-b258a641-26f1-4dbf-bb86-2e98469b55c1-5",
+    "fingerprint": "86ae1f2123ce334d9b3f4f932aaf01d4cdeddb50dc5200f4db5519efbc61b455",
+    "review": {
+      "forces": {
+        "Stop": {
+          "score": 9,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 1,
+              "observation": "A father holding a newborn and HE DIDN'T STOP NEEDING YOU create a personal contradiction fromframe0; actual180px cover uses an elderly father and grown son embracing."
+            }
+          ]
+        },
+        "Gap": {
+          "score": 9,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 7.96,
+              "observation": "Newborn, toddler, schoolchild and teen show changing needs while the second cue withholds how a grown son still asks for Dad; elderly embrace is the promised answer."
+            }
+          ]
+        },
+        "Momentum": {
+          "score": 9,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 11.96,
+              "observation": "Distinct life stages arrive about every2s with brief readable text, ending with4s for the elderly embrace. The timing supports reflection within11.96s. Actual audio remains unlistened."
+            }
+          ]
+        },
+        "Feeling": {
+          "score": 9.5,
+          "evidence": [
+            {
+              "start": 7.96,
+              "end": 11.96,
+              "observation": "At8–11.96s the elderly father cups the grown son's face and embraces him under KEEP SHOWING UP, DAD, a specific payoff of enduring need."
+            }
+          ]
+        },
+        "Reach": {
+          "score": 9,
+          "evidence": [
+            {
+              "start": 0,
+              "end": 11.96,
+              "observation": "A grown son who has not spoken to his dad recently could send this to reopen contact; final Facebook prompt invites a call and purposeful pins ask what would make calling easier."
+            }
+          ]
+        }
+      },
+      "coverage": {
+        "continuousPlayback": false,
+        "audioListened": false,
+        "mobileCrops": true,
+        "packaging": true
+      },
+      "timeline": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "observation": "Sampled actual finished frame at0s: Father cradles newborn; HE DIDN'T STOP NEEDING YOU is visible immediately."
+        },
+        {
+          "start": 1.0,
+          "end": 2.0,
+          "observation": "Sampled actual finished frame at1s: Father kisses newborn; first line remains."
+        },
+        {
+          "start": 2.0,
+          "end": 3.0,
+          "observation": "Sampled actual finished frame at2s: Toddler approaches father's open arms on porch."
+        },
+        {
+          "start": 3.0,
+          "end": 4.0,
+          "observation": "Sampled actual finished frame at3s: Father embraces toddler; next cue begins3.4s."
+        },
+        {
+          "start": 4.0,
+          "end": 5.0,
+          "observation": "Sampled actual finished frame at4s: School-age child approaches father outdoors under HE JUST STOPPED ASKING THE SAME WAY."
+        },
+        {
+          "start": 5.0,
+          "end": 6.0,
+          "observation": "Sampled actual finished frame at5s: School-age child and father embrace."
+        },
+        {
+          "start": 6.0,
+          "end": 7.0,
+          "observation": "Sampled actual finished frame at6s: Teenager stands close to older father at a sports field."
+        },
+        {
+          "start": 7.0,
+          "end": 8.0,
+          "observation": "Sampled actual finished frame at7s: Father embraces teen; second cue remains."
+        },
+        {
+          "start": 8.0,
+          "end": 9.0,
+          "observation": "Sampled actual finished frame at8s: Elderly father embraces adult son; KEEP SHOWING UP, DAD starts7.96s."
+        },
+        {
+          "start": 9.0,
+          "end": 10.0,
+          "observation": "Sampled actual finished frame at9s: Elderly father holds adult son's cheek and head."
+        },
+        {
+          "start": 10.0,
+          "end": 11.0,
+          "observation": "Sampled actual finished frame at10s: Both hold the embrace, eyes soft, with the message fully readable."
+        },
+        {
+          "start": 11.0,
+          "end": 11.96,
+          "observation": "Sampled actual finished frame at11s: Elderly embrace continues to11.96s, allowing the final message to settle."
+        }
+      ],
+      "sendScenario": {
+        "sender": "A grown son who has gone quiet",
+        "recipient": "His dad after weeks without a call",
+        "reason": "Invite renewed closeness without having to compose a difficult first message."
+      },
+      "defects": [],
+      "readiness": "FIX",
+      "limits": [
+        "Actual finished video sampled at1s increments across full runtime; sample-based visual review is not continuous playback.",
+        "No actual listening completed. Local fullPCM checks show zero clipped samples and naturally decayed ending; numerical analysis is not hearing music.",
+        "Magnific first uploadrequest blocked994seconds and aborted without returning URL/path/creation; no analysis happened. No blind retry.",
+        "Phone crop images were examined at180px and centered1:1/4:5; no physical Android or iOS playback claim."
+      ]
+    }
+  }
+}
