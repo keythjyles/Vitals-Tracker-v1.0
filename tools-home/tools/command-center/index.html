@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>GS Command Center · GS-TOOL-COMMAND · R9</title>
+<title>GS Command Center · GS-TOOL-COMMAND · R10</title>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-<header><div><h1>GS Command Center</h1><small>GS-TOOL-COMMAND · R9</small></div><button id="refresh" type="button">Refresh</button></header>
+<header><div><h1>GS Command Center</h1><small>GS-TOOL-COMMAND · R10</small></div><button id="refresh" type="button">Refresh</button></header>
 <p><a href="/command/messages/">Open messages · SMS, email and app inbox</a></p>
 <div class="connection"><a id="signin" href="/oauth/gs-command/start">Sign in with Google</a><button id="signout" type="button" hidden>Sign out</button></div>
 <p id="notice" role="status" aria-live="polite">Connecting…</p>
@@ -19,6 +19,15 @@
 <p id="production-notice" role="status" aria-live="polite">Connecting to production…</p>
 <section id="production-batches" aria-label="Production batches"></section>
 </section>
+<details id="storage-panel"><summary>Storage &amp; asset library · GS-TOOL-STORAGE · R1</summary>
+<p id="storage-notice" role="status" aria-live="polite">Loading the latest measured inventory…</p>
+<section id="storage-providers" aria-label="Storage by provider"></section>
+<details><summary>Retention &amp; completion reviews</summary><p id="storage-policy"></p><section id="storage-jobs"></section></details>
+<details><summary>Storage trends</summary><section id="storage-trends"></section></details>
+<form id="storage-search"><label>Find a production asset<input name="q" type="search" maxlength="200" placeholder="Project, filename, asset ID or hash"></label>
+<div class="storage-filters"><label>Provider<select name="provider"><option value="">All providers</option></select></label><label>Category<select name="category"><option value="">All categories</option><option value="A">A · Permanent</option><option value="B">B · Final</option><option value="C">C · Reusable</option><option value="D">D · Temporary</option><option value="E">E · Unclassified</option></select></label></div><button>Search assets</button></form>
+<p id="storage-results-notice" role="status" aria-live="polite"></p><section id="storage-assets" aria-label="Asset search results"></section><button id="storage-more" type="button" hidden>More assets</button>
+</details>
 <section id="public-board" hidden aria-label="Operations board"><p id="public-status" role="status"></p><details><summary>Operating instructions</summary><pre id="public-instructions"></pre></details><h2>Sessions</h2><section id="public-agents"></section><h2>Assignments</h2><section id="public-tasks"></section><h2>Messages</h2><section id="public-messages"></section></section>
 <main id="workspace" hidden>
 <p class="muted">Last reported states are checkpoints. They do not establish that a chat or scheduled helper is running.</p>

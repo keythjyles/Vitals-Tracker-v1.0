@@ -65,3 +65,7 @@ The protocol must tell a new chat how to resolve the user's project and retrieve
 
 The creator and an independent reviewer check the exact version before it is listed as available within the stated scope. Preserve sources and prior releases. New chats discover future tools by reading the updated catalog; individual chats do not need new copied instructions for each tool.
 
+
+## Asset reuse and storage lifecycle
+
+**GS Storage Management · GS-TOOL-STORAGE · R1** is operated under GS00. Before generating footage, voices, music or graphics, search the [current asset index](https://gs-previewlock-api.onrender.com/api/gs-command/storage/assets) or the Storage & asset library panel in the same [Command Center](https://gs-previewlock-api.onrender.com/command/). Read the [canonical protocol](storage/PROTOCOL.md) for searchable exact provider references, A–E classification, existing-source reuse, completion-triggered reviews, retention, reversible cleanup and actual measured receipts. Keyth need not paste setup or manage individual rerenders. Unknown ownership/dependencies remain held; no permanent purge or personal/conversation deletion. Required original and intentional backup copies remain preserved.

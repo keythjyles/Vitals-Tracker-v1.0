@@ -1,0 +1,130 @@
+{
+  "schema": "GS-Storage-Baseline-1",
+  "observedDate": "2026-12-06",
+  "scope": "Observed accessible metadata and supported service resources; logical listed bytes are not provider quota. Private full metadata stays private.",
+  "providers": {
+    "library": {
+      "files": 7330,
+      "knownListedBytes": 50786618708,
+      "quotaUsedBytes": null,
+      "capacityBytes": null,
+      "scope": "Reachable recursive root live listing; prior versions, trash and hidden provider storage not enumerated"
+    },
+    "dropbox": {
+      "files": 2304,
+      "knownListedBytes": 737454407,
+      "quotaUsedBytes": null,
+      "capacityBytes": null,
+      "scope": "Reachable recursive root live listing; prior versions, trash and hidden provider storage not enumerated"
+    },
+    "google_drive": {
+      "files": 26232,
+      "knownListedBytes": 114578792425,
+      "quotaUsedBytes": null,
+      "capacityBytes": null,
+      "unknownSizeFiles": 5,
+      "scope": "Exhaustive paginated recursive My Drive traversal for both connected accounts, plus exact current five-unit shared review container. No shared drives returned. Arbitrary shared-with-me, orphaned or trashed items outside known trees are not claimed exhaustive.",
+      "exactHashDuplicateGroups": 24,
+      "grossDuplicateBytesNotEligible": 1372400338
+    },
+    "scratch": {
+      "visibleFiles": 5537,
+      "knownListedBytes": 6071998613,
+      "mediaFiles": 1756,
+      "mediaBytes": 2783806669,
+      "scope": "Visible regular files under /workspace/scratch and /tmp, excluding hidden files/directories, installed dependencies, caches, build outputs and symlinks",
+      "duplicateGroups": 271,
+      "logicalDuplicateBytesNotEligible": 854827618,
+      "sharedMachineFilesystem": {
+        "totalBytes": 20957446144,
+        "usedBytes": 6451064832,
+        "freeBytes": 13415862272,
+        "percentageUtilized": 30.7817,
+        "scope": "Entire shared machine filesystem; not GS-only usage or provider quota"
+      }
+    },
+    "github": {
+      "currentTreeFiles": 1316,
+      "currentTreeLogicalBytes": 482244456,
+      "quotaUsedBytes": null,
+      "capacityBytes": null,
+      "scope": "Current main69700dd tree only; history, LFS and Actions artifacts excluded."
+    },
+    "render": {
+      "indexedFiles": 0,
+      "quotaUsedBytes": null,
+      "capacityBytes": null,
+      "scope": "Existing GS service and voice service identified; tool does not expose filesystem storage inventory."
+    },
+    "descript": {
+      "projectCount": 32,
+      "gsAssociatedProjectCount": 29,
+      "projectsInspected": 32,
+      "projectListPaginationExhausted": true,
+      "projectMediaReferences": 38,
+      "compositions": 37,
+      "existingPublishes": 3,
+      "globalUniquePhysicalFiles": null,
+      "knownStorageUsedBytes": null,
+      "capacityBytes": null,
+      "availableBytes": null,
+      "quotaUtilizedPercent": null,
+      "sizeUnknownMediaReferences": 38,
+      "gsIndexedAssetEntries": 69,
+      "hashesAvailable": false,
+      "mutationSupportUsed": false,
+      "cleanupEligible": 0,
+      "reclaimedBytes": 0,
+      "coverage": "All32 listed projects inspected. Media identity is local to a project/display path; no file ID or content hash exposes global deduplication. Drive media outside projects not exhaustively enumerated.",
+      "networkEvidence": "Initial29 parallel get_project failures were transient network failures; one read-only retry in batches4 recovered all29. Separate get_drive_info failed, but everyproject independently returned the same verified drive_id."
+    },
+    "heygen": {
+      "generatedVideoJobs": 152,
+      "generatedVideoPages": 2,
+      "videoPaginationExhausted": true,
+      "videoStatusCounts": {
+        "completed": 148,
+        "failed": 4
+      },
+      "auxiliaryUniqueJobs": 1,
+      "lipsyncListRows": 1,
+      "translationListRows": 1,
+      "clippingListRows": 0,
+      "privateAvatarGroups": 9,
+      "privateAvatarLooks": 14,
+      "privateVoices": 7,
+      "additionalListPaginationExhausted": true,
+      "gsIndexedAssetEntries": 84,
+      "knownStorageUsedBytes": null,
+      "capacityBytes": null,
+      "availableBytes": null,
+      "quotaUtilizedPercent": null,
+      "hashesAvailable": false,
+      "cleanupEligible": 0,
+      "reclaimedBytes": 0,
+      "coverage": "Generated videos, lipsync/translation/clipping jobs, private avatar groups/looks and voices enumerated. Lipsync and translation lists expose the same auxiliary jobID and are counted once. Uploaded asset-library contents and generated still images without an enumerator are not claimed complete.",
+      "failedJobCaution": "A failed job count is not a count of disposable files or reclaimedbytes. Originals/avatars/voices retained."
+    }
+  },
+  "limitations": [
+    "Historical Approved Masters Drive folder returned404 for both accounts; no backup assertion from this unavailable folder.",
+    "Intentional backup and active production copies retained despite exacthash matches.",
+    "Library/Drive Trash is not verified reclaimed quota.",
+    "Current CH03 handoff is incomplete; old renders held."
+  ],
+  "initialCleanup": {
+    "nativeQaRerender": {
+      "stableId": "libfile_1a117f0a373881918f08ad9cfbaa9b0e",
+      "bytes": 22600083,
+      "result": "Provider confirmed recoverable Trash",
+      "actualReclaimedBytes": null
+    },
+    "localQaWav": {
+      "status": "COMMITTED_LOSSLESS_QUARANTINE",
+      "originalBytes": 12542636,
+      "archiveBytes": 1245690,
+      "actualReclaimedBytes": 11268096,
+      "measurementScope": "Netlocalfileallocatedblocksafterquarantineandjournaloverhead;notproviderquota"
+    }
+  }
+}
