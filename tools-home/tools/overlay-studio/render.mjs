@@ -1,4 +1,4 @@
-import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLineSegments} from "./model.mjs?v=2";
+import {getTimelineMetrics,clamp01,easeInCubic,easeOutCubic,easeOutBack,parseLineSegments} from "./model.mjs?v=3";
       function drawSlantedBrushBox(ctx, x, y, w, h, revealProgress = 1, state) {
         if (revealProgress <= 0) return;
 

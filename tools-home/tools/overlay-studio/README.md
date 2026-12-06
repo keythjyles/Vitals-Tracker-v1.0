@@ -1,6 +1,12 @@
-# Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R2
+# Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R3
 
 Create transparent titles and numbered lists against a real video bed. Open **Vitals Tracker → Tools → Video editing → Overlay Studio**, `/tools-home/tools/overlay-studio/`. The tool uses the existing local frame encoder and shared Scribe; it makes no paid generation calls.
+
+## Full user guide
+
+Select **User guide** in the editor header. The complete guide opens inside a native dialog, pauses playback and retains the connected bed, recipe and playhead. **Close guide** or Escape returns to the edit; playback stays paused. **Open full page** opens the same [user guide](guide.html) in a separate reading tab. Its contents, source-accurate control reference, examples, recovery instructions and troubleshooting are designed for phone reading, keyboard navigation and browser printing.
+
+R3 adds guide content/access and release identity only. The R2 recipe format, recovery keys, media behavior, shared Scribe, frame controls and pinned encoder stay compatible. Current R3 guide review/release evidence is in `INDEPENDENT_REVIEW_R3.md` and `RELEASE_R3.json`; earlier R2 production-tool checks remain preserved.
 
 ## Operation
 
@@ -18,9 +24,9 @@ Create transparent titles and numbered lists against a real video bed. Open **Vi
 
 **Full layout PNG** renders the complete held arrangement at 1080×1920. **Export .WEBM** renders explicitly timestamped frames through the unchanged pinned `sxlock/vendor/mediabunny-1.62.1-gs1.mjs` encoder, VP9 alpha and 25 fps. Transparent WebM is decoded before download to check duration, held transparency and clear final frames. Three complete clear frames follow the exit. Codec support varies; transparent PNG and green/blue chroma backgrounds remain available. Export cancellation/failure restores controls and the playhead. The video bed and its soundtrack are excluded from exports.
 
-Save/Open recipe uses `GS-Overlay-Studio-2`; the frame remains 1080×1920/25 fps. R1 recipes migrate with their exact prior layout, centered left edge, timing and typography; the R1 browser recovery key remains readable and is not deleted. R2 keeps its recovery under a separate key. Browser recovery is device-local. A downloaded recipe or export is not a verified cloud save. Preserve production media, recipe, hashes, project index and actual storage receipts through the established project workflow.
+Save/Open recipe uses `GS-Overlay-Studio-2`; the frame remains 1080×1920/25 fps. R1 recipes migrate with their exact prior layout, centered left edge, timing and typography; the R1 browser recovery key remains readable and is not deleted. R3 retains the R2 recovery key and keeps its recovery under a separate key. Browser recovery is device-local. A downloaded recipe or export is not a verified cloud save. Preserve production media, recipe, hashes, project index and actual storage receipts through the established project workflow.
 
-**Insert media → Insert current overlay** uses the existing CapLock same-browser handoff with current exported bytes, R2 origin and native recipe. Edits invalidate stale output. The bed is a reference, not an implicitly added composition layer. Review the exact exported graphics and their final source-bound composition independently before presentation or an already-authorized release.
+**Insert media → Insert current overlay** uses the existing CapLock same-browser handoff with current exported bytes, R3 origin and native recipe. Edits invalidate stale output. The bed is a reference, not an implicitly added composition layer. Review the exact exported graphics and their final source-bound composition independently before presentation or an already-authorized release.
 
 ## Agent interface
 
@@ -44,4 +50,4 @@ node tools-home/tools/overlay-studio/tests/interactions.cjs
 
 `PLAYWRIGHT_MODULE`, `REVIEW_CHROMIUM`, `OVERLAY_TEST_BASE` and `OVERLAY_TEST_OUT` override dependencies/server/artifacts. CI retains actual PNG/WebM, decoded-alpha evidence and phone screenshots. Physical Android/iOS/Safari use, actual listening and authenticated cloud Scribe sync are separate from browser automation. No protected shared player, SxLock engine, AspectLock engine, server or provider account is changed.
 
-Base/rollback: `04ce7c5aa70b0f5b8758debe358abaefabea453c`. Revert only R2's scoped files; preserve R1 originals, source media, both recipe versions and recovery keys. Every commit includes `[skip render]` to protect unrelated Render services.
+R3 base/rollback: `4b5d989d1b6ef3ed53519cbfe2b2949e51ac621b`. Revert only the scoped R3 guide/access files; preserve R1 originals, source media, both recipe versions and recovery keys. Every commit includes `[skip render]` to protect unrelated Render services.
