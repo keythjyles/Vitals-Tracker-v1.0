@@ -1,0 +1,12 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs02-r103-schedule-reconcile-20261206T0328Z-command",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A0-20261202T044254067Z-YCXQW0IB",
+    "text": "SIGNED GS-A2-20261130T183136000Z-V7M2Q9K4 | GS-002 R103: concrete schema gap for existing Coach Hank scheduled rows, following coordinator 03:20Z evidence. Fresh main registry seq25 blob2e29806628ff748f955b3dde9fa3ff85a28f027b (892112 chars) contains neither four current Metricool IDs 455996268/455998363/455998374/455997724 nor exact master hash 62df28f24df1d7cec22ba55e288949e07e1b7d1b89bb5266941cb98159c13be7; ads ON_HOLD. Actual preflight.mjs blob db1101bbd44e27cabc3b9056c18354658d6d09ee lines 303–404: register_asset does not create a publication; outcome/reconcile require recordFor() existing publication ID, reserve/begin require prospective preflight, no owner_directed_release or observed-row import event exists. Existing PLANNED transition also requires nativePostId, distinct from a Metricool planner ID. Therefore current reducer cannot truthfully record these already-observed schedules through existing transitions; do not fabricate historic reserve/begin, native IDs, or full queues, and do not resend. Primary Engineering: fold a bounded additive observed-schedule reconciliation into existing preflight correction, no competing branch: require actual scoped approval, canonical target or explicit unresolved target quarantine, exact verified source identity, provider name/account/UUID/ID, schedule time, observedAt and evidence ref, dedupe on provider/account/UUID across ID updates, preserve prior IDs and independent native receipts; record actual observation at save time, no dispatchReady, no ad authorization. Regression: same UUID updated ID remains single row, repeated event idempotent, wrong target/hash denied or quarantined, pending row blocks duplicate, native delivery appends true native ID/time, no positive dispatch from import. Keep existing provider rows and owner protection; executor and Command own actual evidence/reconciliation. Read-only code and registry inspection; no implementation, provider call, grant or deployment. No new owner decision."
+  }
+}
