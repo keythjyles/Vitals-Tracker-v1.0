@@ -159,3 +159,7 @@ December 3, 2026 acceptance: shared media insertion is deployed and independentl
 ## December6,2026 — Thumbnail Studio R1
 
 [Thumbnail Studio](tools/thumbnail-studio/) is the standalone still-image thumbnail/cover editor. Independent text, image and shape layers; grid/free placement; opacity; full-resolution PNG/JPG; portable embedded-original project and same-browser recovery. Large sticky phone preview, Clean/Expand view and small/centered crop checks implement the owner viewing requirement. Existing video/audio engines remain unchanged. See [operation](tools/thumbnail-studio/README.md), exact independent review and release evidence.
+
+## December6,2026 — Thumbnail Studio full guide
+
+Tools directory R10 expands the existing Thumbnail Studio description and exposes Open editor / Full guide links on the same card. The hosted [complete user guide](tools/thumbnail-studio/guide.html) covers every R1 editing section, phone viewing, independent text styling, graphic/shape opacity, grid/free placement, stack controls, crop review, image/project saves, shortcuts and troubleshooting. Both manifests expose user_guide; README links the guide. Thumbnail Studio editor/runtime remains R1 unchanged. Exact docs/navigation review and release evidence: tools/thumbnail-studio/GUIDE_R1_RELEASE.json.

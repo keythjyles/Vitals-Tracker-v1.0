@@ -1,5 +1,7 @@
 # Thumbnail Studio · GS-TOOL-THUMBNAIL-STUDIO · R1
 
+[Full guide](guide.html) · [Open editor](index.html) · [All tools](../../index.html)
+
 Standalone still-image thumbnail and cover editor in the existing Vitals Tracker Tools collection. Keyth supplied a partial Gemini patch describing photo import, text/graphic layers, snap/free positioning and opacity. This implementation completes that workflow; the pasted fragment was not a complete runnable application. His follow-up requires optimized viewing.
 
 ## Operation
