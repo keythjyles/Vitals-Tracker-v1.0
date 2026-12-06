@@ -31,16 +31,18 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 
 | Tool | Use for ordinary requests about | Protocol | Required capabilities |
 | --- | --- | --- | --- |
-| Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R1 | Reusable five-lesson overlays, a heading above a list, yellow highlights, frame-one title and shared list exit | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
+| Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R2 | Title-only/list-only graphics, 1–20 rows, individual frame cues against a video bed, grid/free placement, shadows and Scribe | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
 
-### Overlay Studio R1
+### Overlay Studio R2
 
-- **The agent operates it.** Keyth gives ordinary directions; the agent retrieves the current project recipe, sets it, exports and checks the actual media. Do not hand Keyth the controls or require copied JSON, manual file hunting or setup.
-- Source package: `keythjyles/Vitals-Tracker-v1.0`, merged commit `1c55d7dee30cde9a82cd6b1c554d234efe5bc805`, directory `tools-home/tools/overlay-studio/`. Both Tools manifests link the operator guide and release evidence. Verbatim supplied source SHA256: `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`; exact runtime/output hashes are in RELEASE_R1.json and independent review.
-- Inputs: saved `GS-Overlay-Studio-1` recipe, title, five bracket-highlighted lessons, independent heading size, entrance, uniform reveal stagger, hold, shared exit and placement. Preserve unspecified project settings; starter preset is a template, not production timing approval.
-- Outputs: actual1080×1920 transparent full-list PNG,25fps VP9 alpha WebM, portable recipe and existing CapLock Insert media checkpoint. Frame-based export uses the existing unchanged pinned encoder. Each transparent export checks decoded alpha, duration and clear ending.
-- Independent actual-output review verified129 exact frame timestamps at25fps /5.16s, unchanged PNG, first/last frames, recipes and encoder failure/unsupported/cancel recovery. All final PR81 checks passed. Physical Android/Safari and downstream CapLock rendering remain separate verification limits. Tool integration does not render/approve a production video by itself.
-- This is an agent-operated hosted tool. No global native ChatGPT invocation or automatic client-state bridge is claimed. Browser-local recovery/staging is not cloud backup; save through established project storage and record receipts.
+- **The agent operates it.** Keyth gives ordinary directions; retrieve the current project/recipe, set it, export and review the actual result. Page controls and instructions support this work; Keyth need not copy JSON or hunt files.
+- Source package: `keythjyles/Vitals-Tracker-v1.0`, R2 implementation `5546003bed8bfe6c7d98785df36bf942f5bf2601`, directory `tools-home/tools/overlay-studio/`. Both Tools manifests link the operator guide and RELEASE_R2.json; exact six-runtime hashes and independent review are preserved there. Supplied source stays unchanged, SHA256 `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`.
+- Inputs: `GS-Overlay-Studio-2` recipe (R1 migrates), independent title/list switches, 1–20 preserved rows, integer individual cue/reveal frames or stagger, hold/exit, locked X/Y/size with grid/free drag and resize, and shadows. Preview speed and panel disclosure state are separate.
+- Line-cue popup retains bed/overlay preview, speed, frame clock, Play/Pause, single1/double25, dedicated±25 and numeric navigation. Tap a line to mark the frame and pause; adjust its reveal then Play resumes.
+- The real video bed and soundtrack are timing references, excluded from exports. Recipe stores a file metadata reference, not media bytes/hash; reconnect the intended original. Shared Scribe keeps actual-frame/source notes, local history and existing authenticated sync behavior.
+- Outputs: actual1080×1920 transparent full-layout PNG,25fps VP9 alpha WebM, portable recipe and existing CapLock staging. Same unchanged pinned frame encoder; decoded alpha/duration/clear ending checked before download. Both-disabled export asks for an enabled section.
+- Independent exact-runtime interaction/output review READY; actual129frames/5.16s and real12sbed workflow checked at320/390/768/1440px, including touch double25, title/list PNG bed exclusion, geometry, shadows, Scribe and recovery. Current release/CI/Pages receipts: RELEASE_R2.json. Physical phones/Safari, authenticated Scribe sync, direct listening and downstream production rendering remain separate evidence.
+- Hosted agent-operated tool, with no invented global command or automatic client-state bridge. Browser-local recovery/staging is not cloud backup; preserve actual project artifacts and receipts through the established destinations.
 
 ## Registering the next in-chat tool
 
