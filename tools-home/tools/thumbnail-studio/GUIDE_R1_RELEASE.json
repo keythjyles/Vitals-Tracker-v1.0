@@ -1,0 +1,53 @@
+{
+  "schema": "GS-Thumbnail-Guide-Release-1",
+  "tool": "GS-TOOL-THUMBNAIL-STUDIO",
+  "editorRelease": "R1",
+  "guideRevision": 1,
+  "directoryRelease": "R10",
+  "baseRollback": "4b5d989d1b6ef3ed53519cbfe2b2949e51ac621b",
+  "ownerDirection": "Add it to our tools page with descriptions and a full guide.",
+  "session": "GS-A0-20261206T165532590Z-28C1CDE7",
+  "status": "independently_reviewed_pending_CI_and_deployment",
+  "scope": [
+    "Expanded existing Tools entry and explicit Open editor / Full guide links",
+    "Complete hosted13-section guide with contents navigation, readable phone layout and print styles",
+    "Both manifests user_guide; README and registry cross-links"
+  ],
+  "hashes": {
+    "tools-home/index.html": "231e1cb8117feb66ec5c28c85248afc21bbc210fa51056844c2f5794ad52eede",
+    "tools-home/assets/tools-directory.css": "ac4a6db43d9448e7c0ec4bf3c2e07759da35ee9896ea61a37403f87cbbd91452",
+    "tools-home/tools/thumbnail-studio/guide.html": "31becbef3d93cceda2778b63f8bd1f7ddcbe7f693b808f2193fcd9c082f31160",
+    "tools-home/tools/thumbnail-studio/guide.css": "8fd9be3197accb82179d9ad920686ecb074425d005aa26cd762729ef0966375b"
+  },
+  "editorRuntimeChanged": false,
+  "independentReview": {
+    "reviewer": "/root/thumbnail_review",
+    "status": "READY",
+    "checks": 32,
+    "viewports": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "observations": [
+      "All13anchors and local links",
+      "Sticky navigation clears every section heading and Contents",
+      "Tools search retains exactly one Thumbnail card across7relevantterms",
+      "Tools/guide/R1editor/Tools navigation round trip",
+      "Phone screenshots inspected; no horizontal overflow",
+      "Lock-state legend fixed/rechecked against actual control",
+      "Exact5editorruntimehashes unchanged"
+    ]
+  },
+  "ci": {
+    "status": "pending"
+  },
+  "deployment": {
+    "status": "pending"
+  },
+  "limits": [
+    "Documentation/navigation update; no editor/runtime behavior change.",
+    "Physical phones and assistive-technology use not tested."
+  ]
+}
