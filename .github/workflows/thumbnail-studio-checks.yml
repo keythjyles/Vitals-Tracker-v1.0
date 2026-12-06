@@ -1,0 +1,28 @@
+name: Thumbnail Studio checks
+on:
+  push:
+    paths: ['tools-home/tools/thumbnail-studio/**','.github/workflows/thumbnail-studio-checks.yml']
+  pull_request:
+    paths: ['tools-home/tools/thumbnail-studio/**','.github/workflows/thumbnail-studio-checks.yml']
+permissions:
+  contents: read
+jobs:
+  thumbnail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/thumbnail-browser --no-audit --no-fund playwright@1.62.1
+      - run: node /tmp/thumbnail-browser/node_modules/playwright/cli.js install --with-deps chromium
+      - run: node --test tools-home/tools/thumbnail-studio/tests/model.test.mjs
+      - run: node tools-home/tools/thumbnail-studio/tests/browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/thumbnail-browser/node_modules/playwright
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thumbnail-studio-proof
+          path: /tmp/thumbnail-studio-acceptance
