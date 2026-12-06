@@ -8,9 +8,28 @@
     "model_tests": "PASS4/4",
     "browser_exports": "PASS all129 frames at25fps, exactly5.160000s; PNG/VP9 alpha, first/final frame, recipes, encoder cleanup/unsupported/cancel and phone layouts",
     "independent_review": "PASS; INDEPENDENT_REVIEW_R1.md SHA256 fa83c02702956531c9cf8017e65d18789fa7955f7b0260ac6f8c1fc366f93ed5",
-    "live_deployment": "NOT DEPLOYED",
+    "live_deployment": {
+      "status": "PASS",
+      "pages_run": 47621127645,
+      "tools_home": "VT-TOOLS-HOME R8 observed at https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/?release=R8",
+      "tool_url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/",
+      "browser_export": "Actual completed download; duration, alpha and clear-ending verified in browser and independently decoded with libvpx-vp9"
+    },
     "phone_identity_recheck": "PASS320/390; identity visible after correction",
-    "ci": "PENDING final timestamped-encoder CI"
+    "ci": {
+      "status": "PASS",
+      "pull_request": 81,
+      "pr_runs": {
+        "overlay": 47620961015,
+        "caplock": 47620961084,
+        "command": 47620961065
+      },
+      "main_runs": {
+        "overlay": 47621128269,
+        "caplock": 47621128168,
+        "command": 47621128141
+      }
+    }
   },
   "limits": [
     "Browser WebCodecs VP9 encoding/decoding support is required for WebM; transparent PNG is independent.",
@@ -35,5 +54,29 @@
     "vp9_last_alpha_max": 2,
     "vp9_last_alpha_mean": 0.0001779513888888889
   },
-  "agent_operator": "Keyth provides directions; agents retrieve saved project recipe and operate the tool. See README and existing Command tools catalog."
+  "agent_operator": "Keyth provides directions; agents retrieve saved project recipe and operate the tool. See README and existing Command tools catalog.",
+  "implementation_commit": "1c55d7dee30cde9a82cd6b1c554d234efe5bc805",
+  "live_export": {
+    "sha256": "9241b7552b033f07a838150d5871cf722bc9d70cd0343adcbc91f0134aa8e2d0",
+    "bytes": 2416972,
+    "width": 1080,
+    "height": 1920,
+    "fps": "25/1",
+    "frames": 129,
+    "duration": "5.160000",
+    "alpha_mode": "1",
+    "first_title_strong_pixels": 59784,
+    "first_list_strong_pixels": 0,
+    "last_alpha_max": 2,
+    "last_alpha_mean": 0.00015480324074074075
+  },
+  "agent_discovery": {
+    "branch": "gs-command-center-r1",
+    "catalog": "tools-home/tools/command-center/INCHAT_TOOLS.md",
+    "catalog_commit": "5a7910ddd3fb75d5ff9ba3cc9779f775f5d05a4b",
+    "protocol": "tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md",
+    "protocol_commit": "6178739127a00b784fdba758a246c53cc0485be9",
+    "readback": "Exact catalog and protocol content verified after save",
+    "operated_by": "GS agents from ordinary-language owner directions"
+  }
 }
