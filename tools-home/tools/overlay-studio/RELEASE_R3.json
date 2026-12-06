@@ -52,12 +52,69 @@
       ]
     },
     "ci": {
-      "status": "PENDING"
+      "status": "PASS",
+      "pull_request": 85,
+      "branch_overlay_run": 47681179382,
+      "pr_overlay_run": 47681199491,
+      "pr_command_run": 47681199454,
+      "main_overlay_run": 47681441522,
+      "main_command_run": 47681441475
     },
     "live_deployment": {
-      "status": "PENDING",
+      "status": "PASS",
       "url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/?release=R3",
-      "guide": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/guide.html"
+      "guide": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/guide.html",
+      "pages_run": 47681502659,
+      "deployed_commit": "5baf3419d9f6f303597b93fb7dc33ae4969e2d86",
+      "superseded_pages_run": {
+        "id": 47681440440,
+        "status": "cancelled",
+        "reason": "A later main commit changed only Thumbnail Studio release metadata; confirmed ahead1 and all reviewed Overlay R3 bytes retained."
+      },
+      "runtime_hash_readback": [
+        {
+          "file": "index.html",
+          "sha256": "21da9ca3c0673ad5f1bdc857dd08e867ff7384c233ea370b6ddd9dba1aa7c534",
+          "matches_reviewed": true
+        },
+        {
+          "file": "model.mjs",
+          "sha256": "af20da21e83828b08d19027bcf8c6ccdbbd95887979967a917dc94ab8b892bd7",
+          "matches_reviewed": true
+        },
+        {
+          "file": "render.mjs",
+          "sha256": "7057ece8087ca9c477edf4b9e27acee6c72562f9e3a16120523157c8f5c29e48",
+          "matches_reviewed": true
+        },
+        {
+          "file": "studio.mjs",
+          "sha256": "eb03cd4491901f804ca2d2b1587cce6a1ae6bcbeb362cad22f2000c6dd72e2b6",
+          "matches_reviewed": true
+        },
+        {
+          "file": "editor.css",
+          "sha256": "1a0f770c61a2da3318ed71020020885f2558c70ca9a8ef1eec10090d4e51a912",
+          "matches_reviewed": true
+        },
+        {
+          "file": "studio.css",
+          "sha256": "4b8ca480b8fcffbcc5ed1401d1b4e8a86e62a5d25a5819608c05c1d90a016e74",
+          "matches_reviewed": true
+        },
+        {
+          "file": "guide.html",
+          "sha256": "242e770594c3288f89c7104d10d2c7da944e4dabc51cf605703493109a75fd6e",
+          "matches_reviewed": true
+        },
+        {
+          "file": "guide.css",
+          "sha256": "a95483a4df43f3597c28b4c00d5c8980f162c7500c8bb387f29f8db79f55ed82",
+          "matches_reviewed": true
+        }
+      ],
+      "browser": "Actual hostedR3 User guide button opened native reader; all18sections rendered. Live contents link navigated; Escape from focused iframe link closed guide, restored User guide focus and kept pausedF0. Reopened successfully. Standalone guide rendered full18sections and was marked deliverable.",
+      "reader_tab_url": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/overlay-studio/guide.html"
     }
   },
   "rendering_changes": "Only release identity and module cache imports; no renderer/timing/encoder logic changes. R2 detailed output evidence is preserved in RELEASE_R2.json. Existing CI export/interaction regression runs on the R3 candidate.",
@@ -73,5 +130,13 @@
     "R2 browser recovery/staging and Scribe cloud-sync limits remain."
   ],
   "production_media_changed": false,
-  "new_workers_or_schedules": false
+  "new_workers_or_schedules": false,
+  "implementation_commit": "be01a6408d055a86543d0e04224649381ca9ab92",
+  "merge_commit": "e563303d5f40efb15d83e5e9fdcda6dd54906773",
+  "agent_discovery": {
+    "branch": "gs-command-center-r1",
+    "protocol_commit": "fcf70359e3710cfe29399565d49915e4f3b0fcfb",
+    "catalog_commit": "f97ad7deab933db0faf88fbd690e932c6ac48b13",
+    "readback": "Exact protocol and catalog changes independently verified"
+  }
 }
