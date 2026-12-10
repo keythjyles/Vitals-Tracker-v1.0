@@ -13,6 +13,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.List;
 import org.json.JSONObject;
@@ -51,6 +53,39 @@ public final class OverlayAcceptance extends Instrumentation {
         try (FileOutputStream stream = new FileOutputStream(new File(folder, filename))) { bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream); }
         bitmap.recycle();
     }
+    private String shell(String command) throws Exception {
+        try (ParcelFileDescriptor pipe = getUiAutomation().executeShellCommand(command);
+             ParcelFileDescriptor.AutoCloseInputStream stream = new ParcelFileDescriptor.AutoCloseInputStream(pipe);
+             ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192]; int count;
+            while ((count = stream.read(buffer)) != -1) {
+                if (bytes.size() + count > 4 * 1024 * 1024) throw new IllegalStateException("Evidence response too large");
+                bytes.write(buffer, 0, count);
+            }
+            return new String(bytes.toByteArray(), StandardCharsets.UTF_8);
+        }
+    }
+    private void evidence(String filename, String content) throws Exception {
+        File folder = new File(getTargetContext().getExternalFilesDir(null), "acceptance"); folder.mkdirs();
+        try (FileOutputStream stream = new FileOutputStream(new File(folder, filename))) { stream.write(content.getBytes(StandardCharsets.UTF_8)); }
+    }
+    private boolean settingsHierarchy() {
+        AccessibilityNodeInfo active = getUiAutomation().getRootInActiveWindow();
+        if (active != null && "com.android.settings".equals(String.valueOf(active.getPackageName()))) return true;
+        for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+            AccessibilityNodeInfo node = window.getRoot();
+            if (node != null && "com.android.settings".equals(String.valueOf(node.getPackageName()))) return true;
+        }
+        return false;
+    }
+    private String hierarchyPackages() {
+        StringBuilder values = new StringBuilder();
+        for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+            AccessibilityNodeInfo node = window.getRoot();
+            values.append("window=").append(window.getId()).append(" type=").append(window.getType()).append(" active=").append(window.isActive()).append(" package=").append(node == null ? "unavailable" : node.getPackageName()).append('\n');
+        }
+        return values.toString();
+    }
     private void drag(int x1, int y1, int x2, int y2) {
         long at = SystemClock.uptimeMillis();
         MotionEvent down = MotionEvent.obtain(at, at, MotionEvent.ACTION_DOWN, x1, y1, 0); down.setSource(InputDevice.SOURCE_TOUCHSCREEN); getUiAutomation().injectInputEvent(down, true); down.recycle();
@@ -82,14 +117,29 @@ public final class OverlayAcceptance extends Instrumentation {
             SystemClock.sleep(1200);
             AccessibilityServiceInfo info = getUiAutomation().getServiceInfo(); info.flags |= AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS; getUiAutomation().setServiceInfo(info);
             require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Native overlay renders exact fixture values");
-            runOnMainSync(() -> visibleActivity.startActivity(new Intent(Settings.ACTION_SETTINGS)));
-            SystemClock.sleep(1800);
-            boolean settingsWindow = false;
-            for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
-                AccessibilityNodeInfo node = window.getRoot();
-                if (node != null && "com.android.settings".equals(String.valueOf(node.getPackageName()))) settingsWindow = true;
+            screenshot("overlay-before-settings.png");
+            String resolved = shell("cmd package resolve-activity --brief -a android.settings.SETTINGS");
+            evidence("settings-resolved.txt", resolved);
+            String settingsComponent = "";
+            for (String line : resolved.split("\n")) if (line.trim().matches("com[.]android[.]settings/[A-Za-z0-9_.$]+")) settingsComponent = line.trim();
+            require(!settingsComponent.isEmpty(), "Actual installed Settings component resolved");
+            evidence("settings-launch.txt", shell("am start -W -n '" + settingsComponent + "'"));
+            boolean settingsResumed = false, settingsFocused = false;
+            String activities = "", windows = "";
+            for (int attempt = 0; attempt < 60; attempt++) {
+                settingsResumed = false; settingsFocused = false;
+                activities = shell("dumpsys activity activities");
+                windows = shell("dumpsys window windows");
+                for (String line : activities.split("\n")) if (line.contains("ResumedActivity") && line.contains("com.android.settings/")) settingsResumed = true;
+                for (String line : windows.split("\n")) if (line.contains("mCurrentFocus") && line.contains("com.android.settings/")) settingsFocused = true;
+                if (settingsResumed && (settingsHierarchy() || settingsFocused)) break;
+                SystemClock.sleep(250);
             }
-            require(settingsWindow, "Another application (Android Settings) is open");
+            evidence("activities-above-settings.txt", activities);
+            evidence("windows-above-settings.txt", windows);
+            evidence("ui-window-packages.txt", hierarchyPackages());
+            screenshot("overlay-settings-launch-state.png");
+            require(settingsResumed && (settingsHierarchy() || settingsFocused), "Another application (Android Settings) is actually resumed and focused");
             require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Overlay remains visible above another application");
             screenshot("overlay-above-settings.png");
             AccessibilityNodeInfo grip = waitNode("Move monitor. Drag this title. Activate to expand or collapse.");
@@ -123,6 +173,12 @@ public final class OverlayAcceptance extends Instrumentation {
             result.putString("stream", "OK (" + checks + " acceptance checks). Cross-app screenshot is an explicitly labelled synthetic fixture, not provider live data.\n");
             result.putInt("checksPassed", checks);
         } catch (Throwable failure) {
+            try {
+                screenshot("failure-state.png");
+                evidence("failure-activities.txt", shell("dumpsys activity activities"));
+                evidence("failure-windows.txt", shell("dumpsys window windows"));
+                evidence("failure-ui-packages.txt", hierarchyPackages());
+            } catch (Throwable evidenceUnavailable) { }
             result.putString("stream", "FAIL after " + checks + " checks: " + failure.getClass().getSimpleName() + ": " + failure.getMessage() + "\n");
             resultCode = Activity.RESULT_CANCELED;
         } finally {

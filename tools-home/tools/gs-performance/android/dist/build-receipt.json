@@ -18,8 +18,8 @@
       "bytes": 605
     },
     "app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
-      "sha256": "0364a06caf06e8e964a07b7cbae2a6b1c270f693b0c415a55a7087733f5813c6",
-      "bytes": 11282
+      "sha256": "c3f8cd6d3de97480b4ddcca767bb6d59910521ac1682a6f9e6a5d33cf72b7a39",
+      "bytes": 15161
     },
     "app/src/main/AndroidManifest.xml": {
       "sha256": "767625359a943cb1f1d7d86c79c4107784fa83153878d04b17ae89364f7a4433",
@@ -58,13 +58,13 @@
       "bytes": 7120
     },
     "run-acceptance.sh": {
-      "sha256": "8d7937ae075a9c1486f6cfec2a8527396a86eb24bc4cd01d55f6d8e524757d36",
-      "bytes": 1363
+      "sha256": "856e61bfcca50a7769ed63f2287d1757a8f84f80ab2e2e2031dc249c4d460ea8",
+      "bytes": 1650
     }
   },
   "apks": {
     "gs-floating-monitor-acceptance-v2.apk": {
-      "sha256": "72875f03b7890a55b9a35956303c2fa212addcfdbf8987a333f7d6f81174a226",
+      "sha256": "ca3bf21dfd96c749abc51505374fee50da552b630377c724401197d856883144",
       "bytes": 24979
     },
     "gs-floating-monitor-v2.apk": {
@@ -83,5 +83,12 @@
       "run-acceptance.sh"
     ],
     "apkRebuilt": false
+  },
+  "acceptanceHarnessAmendment": {
+    "reason": "Actual API36 CI needs waited explicit Settings launch and independent foreground/window evidence; always capture screenshots before failures; grep fallback.",
+    "productionApkRebuilt": false,
+    "acceptanceApkRebuilt": true,
+    "previousFailedRun": 48602473928,
+    "previousFailedJob": 149352400812
   }
 }
