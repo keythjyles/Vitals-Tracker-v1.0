@@ -267,6 +267,17 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
   cached = {digest: hash(connection), token: data.access_token, until: data.until};
   return {channelId: channel.id, title: channel.snippet?.title || null, state: 'authorization_verified'};
  }
+ async function performanceInventory() {
+  const startedAt=new Date(clock()).toISOString(),accessToken=await token();
+  const channel=ownChannel(await api('channels',{part:'id,snippet,contentDetails,statistics',mine:true,maxResults:50},accessToken));
+  const uploadsId=channel.contentDetails?.relatedPlaylists?.uploads;
+  if(!uploadsId)fail(502,'youtube_uploads_playlist_missing');
+  const uploads=await pages('playlistItems',{part:'contentDetails',playlistId:uploadsId},accessToken);
+  const ids=[...new Set(uploads.map(x=>x.contentDetails?.videoId).filter(Boolean))],videos=[];
+  for(let i=0;i<ids.length;i+=50)videos.push(...(await api('videos',{part:'id,snippet,contentDetails,status,statistics',id:ids.slice(i,i+50).join(','),maxResults:50},accessToken)).items);
+  if(videos.some(v=>v.snippet?.channelId!==expectedChannelId))fail(403,'youtube_inventory_channel_mismatch');
+  return {schema:1,channelId:expectedChannelId,channel,videos,startedAt,retrievedAt:new Date(clock()).toISOString(),requestCount:1+Math.ceil(uploads.length/50)+Math.ceil(ids.length/50)};
+ }
  async function inventory() {
   const startedAt = new Date(clock()).toISOString(), accessToken = await token();
   const channel = ownChannel(await api('channels', {part: 'id,snippet,contentDetails,statistics,status', mine: true, maxResults: 50}, accessToken));
@@ -352,7 +363,7 @@ export function createYouTubeAccess({key, clientId, clientSecret, expectedChanne
  }
  const preview = async change => previewYouTubeChange(await inventory(), change);
  const executor = createYouTubeExecutor({channelId: expectedChannelId, store: operationStore, inventory, preview: previewYouTubeChange, mutate, clock});
- return {configured, origin: parsed.origin, callback, status, begin, finish, inventory, preview,
+ return {configured, origin: parsed.origin, callback, status, begin, finish, inventory, performanceInventory, preview,
   authorize: executor.authorize, execute: executor.execute, reconcile: executor.reconcile, operation: executor.operation};
 }
 

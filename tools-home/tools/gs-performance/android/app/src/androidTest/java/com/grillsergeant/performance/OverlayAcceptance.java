@@ -142,8 +142,44 @@ public final class OverlayAcceptance extends Instrumentation {
             evidence("ui-window-packages.txt", hierarchyPackages());
             screenshot("overlay-settings-launch-state.png");
             require(settingsResumed && (settingsHierarchy() || settingsFocused), "Another application (Android Settings) is actually resumed and focused");
+            // Android Settings can explicitly hide third-party overlays. Preserve that protected-screen
+            // observation, then require a genuinely different ordinary application for the positive test.
+            boolean settingsSuppressesOverlays = windows.contains("HIDE_NON_SYSTEM_OVERLAY_WINDOWS");
+            evidence("settings-overlay-policy.txt", "HIDE_NON_SYSTEM_OVERLAY_WINDOWS=" + settingsSuppressesOverlays + "\n");
+            require(OverlayService.running, "Overlay service survives protected Settings window");
+            String otherPackage = "", otherComponent = "";
+            StringBuilder attempts = new StringBuilder();
+            for (String candidate : new String[]{"com.android.chrome", "com.android.browser", "org.chromium.webview_shell", "com.google.android.deskclock", "com.android.deskclock", "com.google.android.calculator", "com.android.calculator2"}) {
+                String resolvedOther = shell("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p " + candidate);
+                String component = "";
+                for (String line : resolvedOther.split("\n")) if (line.trim().startsWith(candidate + "/") && line.trim().matches("[A-Za-z0-9_.]+/[A-Za-z0-9_.]+")) component = line.trim();
+                attempts.append(candidate).append(" resolved=").append(component).append('\n');
+                if (component.isEmpty()) continue;
+                String launch = shell("am start -W -n " + component); evidence("launch-" + candidate + ".txt", launch);
+                if (!launch.contains("Status: ok") || launch.contains("Error")) continue;
+                boolean resumed = false, focused = false, overlayVisible = false;
+                String activityEvidence = "", windowEvidence = "";
+                for (int attempt = 0; attempt < 60; attempt++) {
+                    resumed = false; focused = false;
+                    activityEvidence = shell("dumpsys activity activities"); windowEvidence = shell("dumpsys window windows");
+                    for (String line : activityEvidence.split("\n")) if (line.contains("ResumedActivity") && line.contains(candidate + "/")) resumed = true;
+                    for (String line : windowEvidence.split("\n")) if (line.contains("mCurrentFocus") && line.contains(candidate + "/")) focused = true;
+                    AccessibilityNodeInfo current = getUiAutomation().getRootInActiveWindow();
+                    boolean hierarchy = current != null && candidate.equals(String.valueOf(current.getPackageName()));
+                    overlayVisible = find("GS TOTAL VIEWS: 123,456") != null;
+                    if (resumed && (focused || hierarchy) && overlayVisible) { otherPackage = candidate; otherComponent = component; break; }
+                    SystemClock.sleep(250);
+                }
+                evidence("activities-" + candidate + ".txt", activityEvidence); evidence("windows-" + candidate + ".txt", windowEvidence);
+                evidence("ui-packages-" + candidate + ".txt", hierarchyPackages()); screenshot("overlay-attempt-" + candidate + ".png");
+                attempts.append("resumed=").append(resumed).append(" focused=").append(focused).append(" overlayVisible=").append(overlayVisible).append('\n');
+                if (!otherPackage.isEmpty()) break;
+            }
+            evidence("ordinary-app-attempts.txt", attempts.toString());
+            require(!otherPackage.isEmpty(), "Ordinary independent application is actually foreground with simultaneous overlay");
             require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Overlay remains visible above another application");
-            screenshot("overlay-above-settings.png");
+            evidence("cross-app-target.json", new JSONObject().put("package", otherPackage).put("component", otherComponent).put("settingsProtectedOverlaySuppression", settingsSuppressesOverlays).toString());
+            screenshot("overlay-above-other-app.png");
             AccessibilityNodeInfo grip = waitNode("Move monitor. Drag this title. Activate to expand or collapse.");
             require(grip != null, "Drag handle exposed to accessibility"); Rect before = new Rect(); grip.getBoundsInScreen(before);
             drag(before.centerX(), before.centerY(), before.centerX() + 80, before.centerY() + 150);

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="no-referrer">
+  <title>GS Live Performance Monitor · R2</title>
+  <link rel="manifest" href="/tools/gs-performance/manifest.webmanifest">
+  <link rel="icon" href="/tools/gs-performance/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tools/gs-performance/style.css">
+  <script type="module" src="/tools/gs-performance/app.mjs"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header>
+    <div>
+      <h1>GS Performance Monitor</h1>
+      <div class="kpi-label">Grill Sergeant · R2 · Central Time (America/Chicago)</div>
+    </div>
+    <div class="controls-bar">
+      <button id="theme-toggle" type="button" aria-label="Toggle high contrast light or dark theme">Light Mode</button>
+      <label style="margin:0">
+        <span class="kpi-label">Text size</span>
+        <select id="font-scale" aria-label="Text size scale">
+          <option value="1">100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="1.75">175%</option>
+        </select>
+      </label>
+      <button id="refresh-btn" type="button" class="primary">Refresh Now</button>
+    </div>
+  </header>
+
+  <div id="auth-bar" class="card" hidden>
+    <p>Sign in as the Grill Sergeant owner to access live social analytics, Creative Resonance, and Printify commerce data.</p>
+    <div class="controls-bar">
+      <a class="btn primary" href="/oauth/gs-command/start">Sign in with Google</a>
+    </div>
+  </div>
+
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite">Initializing GS Performance Monitor…</div>
+
+  <nav class="tabs" aria-label="Dashboard sections" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="detail">Detail</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="compare">Compare</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="resonance">The Ovation</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="catalog">Catalog &amp; Store</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="manual">Screenshots &amp; Import</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="sources">Sources &amp; Alerts</button>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <section id="tab-overview" role="tabpanel"></section>
+    <section id="tab-detail" role="tabpanel" hidden></section>
+    <section id="tab-compare" role="tabpanel" hidden></section>
+    <section id="tab-resonance" role="tabpanel" hidden></section>
+    <section id="tab-catalog" role="tabpanel" hidden></section>
+    <section id="tab-manual" role="tabpanel" hidden></section>
+    <section id="tab-sources" role="tabpanel" hidden></section>
+  </main>
+</body>
+</html>

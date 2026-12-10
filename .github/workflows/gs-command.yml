@@ -67,6 +67,20 @@ jobs:
       - run: node tools-home/tools/command-center/tests/communications.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+      - name: Install pinned local OCR dependencies for performance acceptance
+        run: |
+          npm ci --prefix tools-home/services/previewlock-api --ignore-scripts --no-audit --no-fund
+          node tools-home/services/previewlock-api/gs-performance-ocr-build.mjs
+      - name: Verify performance phone layouts, four graph lines and real screenshot OCR
+        run: node tools-home/services/previewlock-api/gs-performance.browser.mjs
+        env:
+          NODE_PATH: /tmp/gs-command-browser/node_modules
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gs-performance-browser-acceptance
+          path: /tmp/gs-performance-browser/
+          retention-days: 30
   board-delivery:
     needs: [changes, test]
     if: always() && github.event_name == 'push' && needs.changes.result == 'success' && needs.changes.outputs.requests != '[]' && (needs.test.result == 'success' || needs.test.result == 'skipped')
