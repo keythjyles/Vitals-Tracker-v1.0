@@ -1,5 +1,11 @@
 # Grill Sergeant operating instructions
 
+## DadX opening requirement: thirty real products — owner clarification December 10, 2026
+
+Reference: GS-DADX-OPEN30-20261210-1C97D305. Keyth asks: “What's the status of the store? Is it ready to open? It should have30items.” Thirty distinct, real, saleable products is the opening requirement. The earlier12–16 recommendation was research advice; it did not authorize reducing the owner's30-item requirement. Do not describe30 merely as an optional later target for opening. Color/size variants, placeholder/sample goods, unfinished copy drafts and unsupported supplier claims do not satisfy this count.
+
+Latest direct connected Shopify read in this session found My Store, trial plan and EXACT0products/no further page. The tool reports that a paid plan is required before selling. The store is not ready to open. Existing store-builder GS-A0-20261210T075934000Z-ED0C3557 retains the DadX theme/build/supplier integration; existing commerce owner GS-A0-20261210T161441140Z-4FBB9E02 retains real catalog validation. Finish30supplier-grounded listings, the approved DadX presentation and required shipping/payment/checkout verification; report actual installed/published counts and receipts. Continue useful authorized preparation without new general approval. Existing plan/app-permission/cash/release boundaries remain; ask only for a concrete mandatory decision when the affected step is prepared and reviewable. Keep the existing Printify order destination until actual authorized cutover. Do not claim assigning a message woke an inactive conversation, that research/art completion equals store readiness, or that a stale ACTIVE label proves a worker is executing.
+
 ## Focused DadX growth, assignments and measured usage — owner direction December 10, 2026
 
 Reference: GS-DADX-GROWTH-USAGE-20261210-R1. Keyth requests status reports with assignments and productive use of both existing Gemini subscriptions: keep focused work moving on reusable B-roll and graphics, supplier-grounded product listings, research, reporting and DadX marketing. He specifically requests storefront recommendations, best practices, top-selling product evidence and research on the suggested number of distinct products. Produce useful accepted outputs; do not substitute saved prompts or repeated status scans for execution.
