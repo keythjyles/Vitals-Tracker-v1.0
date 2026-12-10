@@ -97,3 +97,9 @@ test('Verified first-import release mapping survives repeated provider refresh w
  assert.equal(s.publications[0].productionId,'verified-cut-a');assert.equal(s.publications[0].versionLabel,'Cut A');assert.equal(s.publications[0].designation,'primary');assert.equal(s.metricSnapshots.length,0);
  ingestBatch(s,{...b,source:'publishing_registry_metadata',observedAtUtc:'2026-12-10T18:03:00Z'});assert.equal(s.accounts[0].connectionStatus,'connected');assert.equal(s.accounts[0].sourceProvider,'metricool_mcp');
 });
+
+test('Newer authorized fallback observations supersede old native history without stitching sources',()=>{
+ const s=emptyState();ingestBatch(s,{schema:'GS-Performance-Observation-Batch-2',source:'youtube_data_api_v3',observedAtUtc:'2026-12-09T18:00:00Z',publications:[{platform:'youtube',platformAccountId:'yt',nativePublicationId:'known',metricScope:'platform_native',metrics:{views:100}}]});
+ for(const [at,views] of [['2026-12-10T17:00:00Z',120],['2026-12-10T18:00:00Z',180]])ingestBatch(s,{schema:'GS-Performance-Observation-Batch-2',source:'metricool_mcp',observedAtUtc:at,publications:[{platform:'youtube',platformAccountId:'yt',nativePublicationId:'known',metricScope:'platform_native',metrics:{views}}]});
+ const a=widgetSummary(s,'2026-12-10T18:00:00Z');assert.equal(a.totalCatalogViews,180);assert.equal(a.vpm,1);assert.equal(a.items[0].source,'metricool_mcp');assert.match(a.sourceLabel,/Delayed provider counters/);
+});

@@ -3,7 +3,7 @@
   "reviewer": "/root/performance_review",
   "creator": "/root",
   "independentOfCreator": true,
-  "atUtc": "2026-12-10T18:17:57.449131+00:00",
+  "atUtc": "2026-12-10T18:46:10.056Z",
   "sourceBaseCommit": "e53e909a81102f0c7e34dbe31be5306e0b1a21e5",
   "sourceStatus": "READY_FOR_DEPLOYMENT_VERIFICATION",
   "overallTaskCompletionAccepted": false,
@@ -125,24 +125,24 @@
     "sha256": "69701f1f60f4a6378664abc8d805556bb08bdea231c034c09870baeb800a3f98",
     "bytes": 61843,
     "sourceReview": "READY",
-    "actualCrossAppRuntimeAcceptedByThisReport": false,
+    "actualCrossAppRuntimeAcceptedByThisReport": true,
     "physicalSamsungAccepted": false,
     "acceptanceApk": {
       "sha256": "14bb6031032a3e0975f3d8f59b19c7a5f9020b5b8966b3fde074ca0159f7922a",
       "bytes": 33171
     },
     "all14SourceAnd2ApkReceiptHashesMatch": true,
-    "note": "New Stars-inclusive production APK needs its own actual exact-byte cross-app CI run. No production fixture mode or provider feed is implied. Physical Galaxy installation remains unverified."
+    "note": "Exact signed delivery APK697 passed actual API36 emulator cross-app runtime checks. Chrome is actually resumed with an active accessibility root while the exact native overlay is visible. Fixture data is explicitly labelled NOT LIVE. Physical Galaxy S25 Ultra and live owner pairing remain unverified."
   },
   "requiredLiveAcceptance": [
     "Actual Render deployment and source hash readback",
     "Persistent source batches/observations and screenshot readback through actual authorized service",
     "Existing Metricool scheduled-worker inbox integration with actual receipts",
-    "Exact native APK cross-app runtime evidence and separate physical-phone installation/system grants",
+    "Physical Galaxy S25 Ultra installation, user system grants and actual live owner pairing; exact native emulator cross-app run is accepted separately",
     "Requested GitHub commit and Drive backup receipts"
   ],
   "capabilityLimits": [
-    "This review does not establish deployment, provider live access, ongoing execution, actual sales, device installation or physical Galaxy S25 Ultra behavior.",
+    "This review establishes exact-byte emulator installation and cross-app behavior only; it does not establish Render deployment, provider live access, ongoing execution, actual sales, live owner pairing or physical Galaxy S25 Ultra behavior.",
     "Provider cumulative counters can be delayed; collection time is not invented provider reporting time.",
     "Unknown platform metrics, followers, commercial metrics, Work credits and billing remain unknown.",
     "Stars activation is recorded owner direction; this independent review uses synthetic isolated figures and does not verify an actual Stars balance, continuous feed, earnings or cash payment."
@@ -153,8 +153,8 @@
       "bytes": 26
     },
     "tools-home/services/previewlock-api/gs-performance-accounting.mjs": {
-      "sha256": "c177a051c912d6b050e4852cd12ab2e52616076c75277c758b5696ad68361fda",
-      "bytes": 7786
+      "bytes": 7794,
+      "sha256": "ee00148b21d8068e93660ae10df7ec3a3b790f1cafddba57be2b31497494e7fd"
     },
     "tools-home/services/previewlock-api/gs-performance-collectors.mjs": {
       "sha256": "8b834311cf2c082c3a51d181ee1f485f10d2a1c607671544e6e0f34aa2775ca6",
@@ -173,8 +173,8 @@
       "bytes": 20940
     },
     "tools-home/services/previewlock-api/gs-performance-metricool.mjs": {
-      "sha256": "87eb056fd27957ce4cece491b2b36787728570065797f6c06bd1a758c86e0c87",
-      "bytes": 2816
+      "bytes": 4452,
+      "sha256": "36eafac1e3e4d0ba5fe969ee79b1a6995ecf3e4f5ff5c7635aeec469b4a44000"
     },
     "tools-home/services/previewlock-api/gs-performance-ocr-build.mjs": {
       "sha256": "9ddefe8760a7ad6156a35c0d8abd9adf442fae157b5bdb515f51c3d50f1e00d0",
@@ -213,8 +213,8 @@
       "bytes": 24172
     },
     "tools-home/tools/gs-performance/MCP_INGESTION.md": {
-      "sha256": "cb225044e09463fba3bfebb05ea76876492dbf5b73e7a9f924fddaa49e383b7a",
-      "bytes": 4669
+      "bytes": 5825,
+      "sha256": "b1c8af9bb5fa5e84e3b4c7a546840422b658376557938f469bcdb33939a3ee05"
     },
     "tools-home/tools/gs-performance/README.md": {
       "sha256": "fe496a2c3ba68336d7c79b97ee01318c8ca7c0cf8073d75189cb67cd25c3507a",
@@ -295,6 +295,14 @@
     "tools-home/tools/gs-performance/sw.js": {
       "sha256": "a8e7fccb1f8395c6a691cf409bdc0aeade066b69f7ee8c31d9511ab5b7789ace",
       "bytes": 1326
+    },
+    "tools-home/services/previewlock-api/gs-performance-metricool.test.mjs": {
+      "bytes": 1720,
+      "sha256": "5c614366cac582592c57752e7bbdf723c29e08246c93f64da213786f35ca7961"
+    },
+    "tools-home/services/previewlock-api/gs-performance-r2.test.mjs": {
+      "bytes": 13938,
+      "sha256": "d9fd0665310309df58ed2727f3e8ae5f23c74716d5eb28010c85fd012073eab6"
     }
   },
   "visualEvidenceHashes": {
@@ -414,7 +422,7 @@
     "note": "Exact historical row identities, timestamps and source hash mappings require their own source/publication receipts. This bounded code/test review does not certify the reported377registry+3nativeFB input records."
   },
   "boundedRestorationHarnessReview": {
-    "status": "READY_FOR_ACTUAL_EXACT_APK_CI",
+    "status": "PASS_ACTUAL_EXACT_APK_EMULATOR_CI",
     "productionApkChanged": false,
     "reviewedFiles": {
       "tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
@@ -449,7 +457,7 @@
       "Host Bash syntax passed",
       "All14 source entries and both APK size/hash entries independently match receipt"
     ],
-    "actualRuntimeAccepted": false
+    "actualRuntimeAccepted": true
   },
   "providerDelayLabelReview": {
     "status": "PASS",
@@ -463,5 +471,264 @@
     ],
     "addsRealtimeAccessClaim": false,
     "productionApkChanged": false
+  },
+  "actualAndroidRuntimeReview": {
+    "status": "PASS_EXACT_BYTE_EMULATOR_ACCEPTANCE",
+    "atUtc": "2026-12-10T18:28:31.086867+00:00",
+    "independentReviewer": "/root/performance_review",
+    "runId": "48614651091",
+    "jobId": "149396062182",
+    "artifactId": "16436684351",
+    "ciSourceCommit": "bf3b2cf076c6250cc288f4e35d1f2a6ad5ed17a2",
+    "runtimeReceipt": {
+      "path": "/workspace/scratch/abe1a0cff09a/android-build/accepted-48614651091/tools-home/tools/gs-performance/android/dist/runtime-receipt.json",
+      "bytes": 5369,
+      "sha256": "96f371baad6b0ced1e2895a5565cec624a498359db2236a90a77967ce97ca8c5"
+    },
+    "device": "API36 x86_64 emulator; 1440x3120 at560dpi",
+    "productionApk": {
+      "file": "gs-floating-monitor-v2.apk",
+      "bytes": 61843,
+      "sha256": "69701f1f60f4a6378664abc8d805556bb08bdea231c034c09870baeb800a3f98"
+    },
+    "acceptanceApk": {
+      "file": "gs-floating-monitor-acceptance-v2.apk",
+      "bytes": 33171,
+      "sha256": "14bb6031032a3e0975f3d8f59b19c7a5f9020b5b8966b3fde074ca0159f7922a"
+    },
+    "matchingStaticDeliveryApk": {
+      "bytes": 61843,
+      "sha256": "69701f1f60f4a6378664abc8d805556bb08bdea231c034c09870baeb800a3f98"
+    },
+    "runtimeArtifactSizeAndHashEntriesIndependentlyVerified": 30,
+    "currentNativeSourceAndApkReceiptEntriesIndependentlyVerified": 16,
+    "previouslyReviewedRuntimeAndDocumentationHashesStillMatch": 37,
+    "log": {
+      "path": "/workspace/scratch/abe1a0cff09a/android-build/accepted-48614651091/overlay-acceptance.txt",
+      "bytes": 3393,
+      "sha256": "6582aafcadf6bd39b78a79f831f9ec486a94aeea8b23c8a3b7c61af839cf5767",
+      "actualPassLines": 65,
+      "finalResult": "OK (65 acceptance checks)"
+    },
+    "otherApp": {
+      "package": "com.android.chrome",
+      "resolvedComponent": "com.android.chrome/com.google.android.apps.chrome.Main",
+      "actualResumedActivity": "com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity",
+      "resumed": true,
+      "activeAccessibilityRoot": true,
+      "focusedWindowIndependentlyProven": false,
+      "note": "ordinary-app-attempts records resumed=true focused=false overlayVisible=true; acceptance requires actual resumed plus focus OR actual active root, and that requirement passes. Do not claim a specifically proven focused Chrome window."
+    },
+    "windowEvidence": [
+      "activities-com.android.chrome.txt records Chrome FirstRunActivity as topResumedActivity and ResumedActivity",
+      "ui-packages-com.android.chrome.txt records active=true Chrome root and separate native overlay package",
+      "windows-com.android.chrome.txt records SYSTEM_ALERT_WINDOW owner and visible ready APPLICATION_OVERLAY surface for com.grillsergeant.performance",
+      "Settings HIDE_NON_SYSTEM_OVERLAY_WINDOWS and force-hide flag retained; screenshot shows actual protected Settings with overlay hidden",
+      "restoration-ui-packages records own MainActivity active before foreground-service restore",
+      "services-after-run has no remaining service; host exit code0"
+    ],
+    "actualVisualInspection": {
+      "files": {
+        "overlay-above-other-app.png": {
+          "bytes": 122971,
+          "sha256": "c644f7992cf77f39c36f8ab5f178bb65b3966bd6ff96b3e7f74c948cd6bae4cf"
+        },
+        "overlay-expanded-stars-fixture.png": {
+          "bytes": 265514,
+          "sha256": "e56ca17e2d0aa2d9b7dd35cd72dcd707de4765ceaea41fe621fb739e1e916e1f"
+        },
+        "overlay-stars-evidence-fixture.png": {
+          "bytes": 300851,
+          "sha256": "dad9d491910980e8bc1be0187efcecd04ce72d81d002092f16f8e51059305034"
+        },
+        "overlay-settings-launch-state.png": {
+          "bytes": 207758,
+          "sha256": "78099b0e83fe59eed43eaf55d2d3c43cbb9af4030e1005e4363b704c11d36807"
+        }
+      },
+      "readiness": "PASS_WITH_DEVICE_LIMITS",
+      "releaseBlockingVisualDefects": [],
+      "observations": [
+        "Collapsed high-contrast panel visibly prioritizes total views123,456, partial today+789, VPM12.5 and hottest-video fixture label; no Stars clutter in collapsed view",
+        "Expanded panel shows -10Stars / -$0.10 with Correction labels, earned total$10.00 and separate paidout$0.00; all are readable",
+        "Scrolled Stars evidence visibly shows distinct TodayDec10/TotalDec9/PaidoutDec8 timestamps, fixture sources and partial/reported coverage",
+        "Fixture title and source explicitly state ACCEPTANCE FIXTURE — NOT LIVE",
+        "Chrome welcome content is visible behind expanded panel; collapsed capture occurs during Chrome loading, corroborated by simultaneous activity/window/UI evidence",
+        "Large-print expanded panel occupies most of the screen and scrolls; tested collapse, adjustable width and font controls provide the reduced-obstruction mode",
+        "Protected Settings image contains no overlay, consistent with system suppression; service survival is separately tested"
+      ]
+    },
+    "behaviorActuallyPassed": [
+      "overlay permission granted",
+      "native overlay renders saved fixture",
+      "actual ordinary independent app foreground with simultaneous overlay",
+      "drag changes position",
+      "expand/collapse",
+      "adjust width",
+      "adjust font size",
+      "manual refresh retains last saved observation when not paired",
+      "offline selection cannot relabel catalog cache",
+      "switching back restores original cache",
+      "negative Stars corrections/unknown/zero currency invariants",
+      "separate Stars evidence dates/sources",
+      "dismiss stops service and removes overlay",
+      "restore after dismissal using actual foreground activity"
+    ],
+    "physicalSamsungAccepted": false,
+    "actualFacebookInstagramGeminiAppsTested": false,
+    "liveProviderOrOwnerPairingAccepted": false,
+    "limits": [
+      "Synthetic test observations are not live provider data or an actual Stars balance",
+      "API36 Android emulator at1440x3120/560dpi is not Samsung OneUI or a physical S25 Ultra",
+      "Settings or other apps may deliberately suppress overlays; the observed native system protection is not bypassed",
+      "Actual phone install, owner permission grants, live PKCE pairing, background battery policy and app-specific overlay allowances remain device checks",
+      "Deployment and authorized provider data ingestion require independent live receipts"
+    ]
+  },
+  "actualScreenshotReceiptRecheck": {
+    "status": "PASS_VISUAL_COUNTS_SCOPE_AND_ARITHMETIC",
+    "receipt": {
+      "path": "/workspace/scratch/abe1a0cff09a/analysis_inputs/actual-screenshot-acceptance.json",
+      "bytes": 1821,
+      "sha256": "3499563d90e1691aef7493b0fc404d0c56c89142bdf51f274e3e53670c47d522"
+    },
+    "sourceImage": {
+      "path": "/workspace/scratch/90e6c9a2012d/upload/1796916330435.jpeg",
+      "bytes": 25460,
+      "sha256": "61bd1922de26020637bab96257189c065ea8edb7e78735ea259467691bd9be49"
+    },
+    "visuallyConfirmedExactMetrics": {
+      "views": 105092,
+      "likes": 1809,
+      "comments": 48,
+      "shares": 1671,
+      "saves": 330
+    },
+    "visuallyConfirmedScopeWarning": "Insights includes the reel and ads shown on Instagram and Facebook; combined cross-post scope cannot be treated as disjoint native catalog views",
+    "ocrConfidenceFromCreatorRun": 77,
+    "reviewerReranOCR": false,
+    "anchorsIndependentlyRecalculated": [
+      {
+        "elapsedSeconds": 42,
+        "ovationRecalculated": 0.2210740690794377,
+        "fanRecalculated": 0.15221493280879317,
+        "withinDisplayedRounding": true,
+        "conditionalResponseUnknown": true
+      },
+      {
+        "elapsedSeconds": 57,
+        "ovationRecalculated": 0.2608648672620015,
+        "fanRecalculated": 0.24375897432678828,
+        "withinDisplayedRounding": true,
+        "conditionalResponseUnknown": true
+      }
+    ],
+    "note": "Counts and combined-scope warning were independently read from the actual supplied screenshot. The42s/57s relative-index formula was independently recomputed from preserved acceptance anchors; no cohort-compatible reaction percentage is invented. Production data was not changed by these isolated checks."
+  },
+  "workerPipelineUtcDateDelta": {
+    "status": "PASS_WORKER_CLI_CORRECTION",
+    "atUtc": "2026-12-10T18:38:11.383Z",
+    "reviewReport": {
+      "path": "/workspace/scratch/abe1a0cff09a/GS_METRICOOL_UTC_INDEPENDENT_REVIEW.json",
+      "bytes": 2541,
+      "sha256": "b8a656a20edbfa81954553b39b1ba291a22cd8c504ce92d3cb3e82e2325ded01"
+    },
+    "files": {
+      "tools-home/services/previewlock-api/gs-performance-metricool.mjs": {
+        "bytes": 3051,
+        "sha256": "d96ac221f95d2431e241bab95809c0c1ebdebbea94dcc76f1d0afff2c955590a"
+      },
+      "tools-home/services/previewlock-api/gs-performance-metricool.test.mjs": {
+        "bytes": 924,
+        "sha256": "90771a8f2855706735c2d126d16260a1aae32fc8c1881b10febcc1ddd454e1c3"
+      },
+      "tools-home/tools/gs-performance/MCP_INGESTION.md": {
+        "bytes": 4883,
+        "sha256": "75cdea7211c0d8caa4eba24b35c18b329c04084e2bdd9ce754cbdcb3a49a8126"
+      }
+    },
+    "findings": [],
+    "acceptance": [
+      "Actual raw289-row batch deterministically reproduces corrected source batch",
+      "289 publication timestamps corrected; every other publication field and18:08:36.250Z observation time unchanged",
+      "Isolated replay inserts0 new observations; snapshot count3236 remains3236",
+      "100 of100 locally available YouTube native publication anchors match provider raw UTC exactly;17 additional rows have no known timestamp and are not asserted",
+      "Instagram native receipt is6.677seconds later than provider date; both agree UTC date/hour",
+      "TikTok7714365772738481438 exactly matches15:59:18Z; anchor is Hungry Hank pighead",
+      "10 invalid calendar/format cases rejected and valid leapday accepted",
+      "Winter CT day/midnight and summer DST CT day/midnight remain separate from absolute UTC publication parser",
+      "Focused new metricool test1/1 passed"
+    ],
+    "serverRuntimeAppOrApkChanged": false,
+    "productionReplayAcceptedByThisReport": false,
+    "limitations": [
+      "Source time correction was independently replayed in memory against saved production evidence; actual provider upload/readback requires its own receipt",
+      "Preserve provider versus native receipt provenance; near-second agreement establishes UTC format and does not establish identical creation/publication instants",
+      "Reviewer local saved evidence proves100 native matches; creator reports101 from a newer audit and that extra match is not claimed here"
+    ]
+  },
+  "youtubeFallbackDeltaReview": {
+    "status": "PASS_SOURCE_AND_PREPARED_BATCH_PENDING_LIVE_RECEIPTS",
+    "atUtc": "2026-12-10T18:46:10.056Z",
+    "exactReviewReport": {
+      "path": "/workspace/scratch/abe1a0cff09a/GS_YOUTUBE_FALLBACK_INDEPENDENT_REVIEW.json",
+      "bytes": 10890,
+      "sha256": "906448d837cbc7289a2bee8ff1b5622ac2e57a85e6bd85fe3401c57fc488b04d"
+    },
+    "reviewedFiles": {
+      "tools-home/services/previewlock-api/gs-performance-metricool.mjs": {
+        "bytes": 4452,
+        "sha256": "36eafac1e3e4d0ba5fe969ee79b1a6995ecf3e4f5ff5c7635aeec469b4a44000"
+      },
+      "tools-home/services/previewlock-api/gs-performance-metricool.test.mjs": {
+        "bytes": 1720,
+        "sha256": "5c614366cac582592c57752e7bbdf723c29e08246c93f64da213786f35ca7961"
+      },
+      "tools-home/services/previewlock-api/gs-performance-accounting.mjs": {
+        "bytes": 7794,
+        "sha256": "ee00148b21d8068e93660ae10df7ec3a3b790f1cafddba57be2b31497494e7fd"
+      },
+      "tools-home/services/previewlock-api/gs-performance-r2.test.mjs": {
+        "bytes": 13938,
+        "sha256": "d9fd0665310309df58ed2727f3e8ae5f23c74716d5eb28010c85fd012073eab6"
+      },
+      "tools-home/tools/gs-performance/MCP_INGESTION.md": {
+        "bytes": 5825,
+        "sha256": "b1c8af9bb5fa5e84e3b4c7a546840422b658376557938f469bcdb33939a3ee05"
+      }
+    },
+    "actualRawRows": 117,
+    "preparedIncludedRows": 106,
+    "excludedReturnedRows": 11,
+    "historicalVisibilityQualified": true,
+    "watchUnitsAndUnknownRevenueVerified": true,
+    "actualPreparedBatchMatchesCLI": true,
+    "isolatedReplay": {
+      "snapshotsBefore": 3236,
+      "inserted": 633,
+      "repeatInserted": 0,
+      "snapshotsAfter": 3869,
+      "liveProductionChanged": false
+    },
+    "focusedTests": {
+      "cli": "2/2pass",
+      "sourceSwitchRegression": "1/1pass",
+      "independentCounterexamples": [
+        "newer Metricool fallback supersedes stale native history",
+        "equal timestamps prefer native",
+        "no cross-source velocity stitching",
+        "future observations excluded by report time"
+      ]
+    },
+    "releaseBlockingSourceDefects": [],
+    "requiresTargetedServiceDeployment": true,
+    "nativeAppOrApkChanged": false,
+    "native65CheckAcceptancePreserved": true,
+    "limits": [
+      "Historical unlisted evidence is explicitly currentReverified=false. Those13records are conservatively excluded pending visibility verification, not claimed currently verified private. No owner public archive exceptions match exclusions.",
+      "Actual query end is end of currentday, after retrieval; retain true envelope. Provider delayed statistics and unknown reportingtime do not establish realtime coverage.",
+      "A fixed start before publication establishes full published-life query coverage for included rows, but provider delayed completeness and revisions remain possible.",
+      "Acceptance uses in-memory replay of actual source rows; actual inbox upload, service import and current runtime deployment readback require separate receipts."
+    ]
   }
 }
