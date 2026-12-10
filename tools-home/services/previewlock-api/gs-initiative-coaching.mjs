@@ -140,6 +140,8 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
   const recipients = input.testOnly === true ? ['keyth'] : p.network.map(n => n.contactId);
   if (!recipients.length) fail(400, 'initiative_network_not_configured');
   const taskId = 'initiative-urgent-' + hash(input.id).slice(0, 32), existing = current.data.initiative?.deliveryTasks?.find(t => t.id === taskId);
+  const previous = current.data.initiative?.deliveryTasks?.filter(t => t.id.startsWith('initiative-urgent-') && t.request?.operationId).at(-1);
+  if (!existing && previous && (input.previousTaskId !== previous.id || !['ACCEPTED', 'DELIVERED', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(deliveryState(current.data, previous, clock())))) fail(409, 'network_previous_request_reconcile');
   const body = (testRequest ? 'Initiative TEST to Keyth only: ' : 'Initiative urgent message from Levi: ') + text + (location ? '\nLocation supplied for this request: ' + location : '');
   let task = existing;
   if (!task) {

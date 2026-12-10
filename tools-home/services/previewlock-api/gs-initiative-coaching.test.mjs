@@ -108,6 +108,7 @@ test('urgent requests use saved contacts, retain supplied-location source and ne
  const first = await call(f, '/urgent', request); assert.equal(first.status, 200); assert.equal(f.sends.length, 1); assert.equal(f.sends[0].phone, ownerPhone);
  const task = first.body.tasks[0]; assert.equal(task.request.locationSource, 'supplied-for-this-request'); assert.equal(task.status, 'ACCEPTED');
  await call(f, '/urgent', request); assert.equal(f.sends.length, 1);
+ assert.equal((await call(f, '/urgent', {...request,id:'fixture-duplicate-urgent-01'})).status,409); assert.equal(f.sends.length,1);
  assert.equal((await call(f, '/urgent', {...request, text: 'Changed uncertain intent'})).status, 409);
  const ack = operation('acknowledge', {taskId: task.id, who: 'Owner fixture', note: 'Reported phone response'}); assert.equal((await call(f, '/profile', ack)).status, 200);
  assert.equal((await call(f, '/profile')).body.profile.acknowledgments[0].evidence, 'reported-human-acknowledgment');

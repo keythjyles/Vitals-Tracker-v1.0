@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector);
-let state, busy = false, pending = null, editing = false, tasks = [], pendingTask = null, profileState, operations = {};
+let state, busy = false, pending = null, editing = false, tasks = [], pendingTask = null, profileState, operations = {}, previousUrgent = {};
 const notice = text => { $('#notice').textContent = text; };
 const messages = {
  unauthorized: 'Open your existing dashboard sign-in, then return here.',
@@ -29,6 +29,7 @@ Object.assign(messages, {
 });
 Object.assign(messages, {purchase_receipt_required: 'Record the approval and, for a completed purchase, the actual merchant reference.', invalid_credit_purchase_record: 'Check the refill amount, credits and evidence source.', initiative_network_changed: 'The selected network changed. Review the current recipients before sending.', network_already_acknowledged: 'A person has already acknowledged this request. Remaining unsent notices are stopped.'});
 messages.participant_network_request_required = 'Choose a real participant request source, or keep both the harmless test source and Keyth-only test mode.';
+messages.network_previous_request_reconcile = 'Review the saved earlier network request, then use Start a new network request if another message is needed.';
 async function api(path = '', body) { return request('/api/gs-comms/initiative' + path, body); }
 async function request(url, body) {
  const response = await fetch(url, {method: body ? 'POST' : 'GET', credentials: 'same-origin',
@@ -145,6 +146,9 @@ function renderTasks() {
  const acknowledgmentTasks = $('#coaching-ack').elements.taskId, previous = acknowledgmentTasks.value; acknowledgmentTasks.replaceChildren();
  for (const task of tasks.filter(t => t.id.startsWith('initiative-urgent-'))) acknowledgmentTasks.append(Object.assign(document.createElement('option'), {value: task.id, textContent: task.text.slice(0, 90) + ' · ' + task.status}));
  if (tasks.some(t => t.id === previous)) acknowledgmentTasks.value = previous;
+ const urgent = tasks.find(t => t.id.startsWith('initiative-urgent-') && t.request?.operationId), key = 'levi:urgent';
+ if (urgent && !operations[key] && previousUrgent.levi !== urgent.id) operations[key] = {id: urgent.request.operationId, restored: true, recorded: true, result: {tasks}};
+ $('#network-current').textContent = urgent ? 'Saved request: ' + urgent.status + ' · ' + urgent.id + '. Use Start a new network request for another message after checking its receipt.' : 'No network message has been requested.';
 }
 $('#delivery-runtime').addEventListener('change', renderTasks);
 $('#refresh-deliveries').addEventListener('click', () => run(async () => { await loadTasks(); notice('Saved delivery tasks refreshed.'); }));
@@ -203,7 +207,8 @@ function renderProfile() {
 }
 async function saveProfile(action, fields, urgent = false) {
  if (profileState?.id !== profileId()) throw Error('initiative_profile_changed');
- const body = {...fields, action, profileId: profileId()}, signature = JSON.stringify(body), key = body.profileId + ':' + (urgent ? 'urgent' : action);
+ const body = {...fields, action, profileId: profileId(), ...(urgent && previousUrgent[profileId()] ? {previousTaskId: previousUrgent[profileId()]} : {})}, signature = JSON.stringify(body), key = body.profileId + ':' + (urgent ? 'urgent' : action);
+ if (urgent && operations[key]?.restored) { try { await loadTasks(); } catch { /* The saved server intent remains locked. */ } return operations[key].result; }
  if (operations[key] && operations[key].signature !== signature) throw Error('initiative_operation_conflict');
  operations[key] ||= {id: 'initiative-op-' + crypto.randomUUID(), signature}; const operation = operations[key];
  if (urgent && operation.recorded) { try { await loadTasks(); } catch { /* The confirmed earlier intent remains retained. */ } return operation.result; }
@@ -274,6 +279,7 @@ $('#new-network-request').addEventListener('click', () => run(async () => {
   const current = await api('/tasks'), task = current.tasks.find(t => t.request?.operationId === operation.id);
   if (!task || !['ACCEPTED', 'DELIVERED', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(task.status)) { notice('Check the current request’s receipt before starting another network message.'); return; }
  }
+ if (operation) { const previous = tasks.find(t => t.request?.operationId === operation.id); if (previous) previousUrgent[profileId()] = previous.id; }
  delete operations[key]; $('#coaching-urgent').reset(); notice('A new network request is ready. The earlier receipt remains saved.');
 }));
 $('#coaching-ack').addEventListener('submit', event => { event.preventDefault(); run(async () => {
