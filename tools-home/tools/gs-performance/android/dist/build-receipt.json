@@ -1,0 +1,128 @@
+{
+  "schema": "GS-Android-Build-2",
+  "targetSdk": 36,
+  "minSdk": 26,
+  "version": "2.0",
+  "builder": "Pinned ECJ + official Android SDK aapt2/D8/apksigner",
+  "sources": {
+    ".gitignore": {
+      "sha256": "75fb78c687d3782400c560ed58ef5f2c0cc96a895c7be7b890acc09118b88086",
+      "bytes": 123
+    },
+    "README.md": {
+      "sha256": "601b27da9504637891e2ade2f98963a4d9a149bfe7a99fcad5f1c2db0bc0487a",
+      "bytes": 8165
+    },
+    "app/src/androidTest/AndroidManifest.xml": {
+      "sha256": "aa1a7946b373d18ce9662bef2c0c058041990a77ca92c1b6195853c39ec8ef51",
+      "bytes": 605
+    },
+    "app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
+      "sha256": "94c2dfd44d68478b530041eb8572b6e725b4f12d6d6bbf011d4670c2a8e55f48",
+      "bytes": 24396
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "sha256": "767625359a943cb1f1d7d86c79c4107784fa83153878d04b17ae89364f7a4433",
+      "bytes": 1968
+    },
+    "app/src/main/java/com/grillsergeant/performance/Api.java": {
+      "sha256": "168e1d0f232c8532b85093accc3db16b6228d92f2ada4b2d7a522d40fcaff4d0",
+      "bytes": 2850
+    },
+    "app/src/main/java/com/grillsergeant/performance/MainActivity.java": {
+      "sha256": "7e25de768b500decd95989f5d5efc161850f6705df36d7fddcb2e27b9ad51dd4",
+      "bytes": 14063
+    },
+    "app/src/main/java/com/grillsergeant/performance/MonitorData.java": {
+      "sha256": "26a81b89a3242229e766aa2622037eb63dbe3af1c9b49c02e49b7980ef32a83b",
+      "bytes": 2790
+    },
+    "app/src/main/java/com/grillsergeant/performance/OverlayService.java": {
+      "sha256": "45c08864e9576063f81478c922f94e0d4db0bb94d67cefaf2988a83f7c130f60",
+      "bytes": 23101
+    },
+    "app/src/main/java/com/grillsergeant/performance/SecureToken.java": {
+      "sha256": "06ab321002949d0791875304fc56cb608712193ab95b0c371c9b98fb21cd2a99",
+      "bytes": 2778
+    },
+    "build.sh": {
+      "sha256": "2fac476ab455a15e109d57a1d5911767ba73368dde8ac052f652756ed8fa34f1",
+      "bytes": 6436
+    },
+    "ci-workflow-proposal.yml": {
+      "sha256": "0e58e74325c23efed41ba6f6c1e29947491e47efc2810da7e1499fa44b65e74d",
+      "bytes": 4320
+    },
+    "install.html": {
+      "sha256": "2cd8d0197a01f7f4926c727078f660ee99364d7a540ac7a896720b569abc8d34",
+      "bytes": 7691
+    },
+    "run-acceptance.sh": {
+      "sha256": "85a66f7fad7c1ac1ad4316b368faea2fe41b6d083d6d39a41bce9d653ba4ac67",
+      "bytes": 2742
+    }
+  },
+  "apks": {
+    "gs-floating-monitor-acceptance-v2.apk": {
+      "sha256": "14bb6031032a3e0975f3d8f59b19c7a5f9020b5b8966b3fde074ca0159f7922a",
+      "bytes": 33171
+    },
+    "gs-floating-monitor-v2.apk": {
+      "sha256": "69701f1f60f4a6378664abc8d805556bb08bdea231c034c09870baeb800a3f98",
+      "bytes": 61843
+    }
+  },
+  "signatureVerification": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Grill Sergeant Private Installation, O=GS, C=US\nSigner #1 certificate SHA-256 digest: e090520d834309a433587b5bffee32ba0e0911deea7042b48140764ed726c472\nSigner #1 certificate SHA-1 digest: d3245c546306fb87d6930c5216728fd43909c178\nSigner #1 certificate MD5 digest: 78e8145dc22e7977169cccc6033fc341\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: 17d6925488ee168c4f3efd1b3d176e34f2c076da7999803181079afae2836ab3\nSigner #1 public key SHA-1 digest: d1f394acf901b56c53322b4b17739c31c106d058\nSigner #1 public key MD5 digest: 7146e4895bde71a13163c321462949ab\n",
+  "runtimeAcceptance": "NOT_RUN by build; separate actual emulator/device receipt required",
+  "physicalSamsungAcceptance": "NOT_RUN",
+  "signingKey": "Private external build cache; never commit signing files or password",
+  "priorAcceptanceHarnessHistory": {
+    "ciAmendment": {
+      "reason": "Use one Bash process for emulator-runner v2 line execution; no application Java, manifest or APK change.",
+      "changedSources": [
+        "ci-workflow-proposal.yml",
+        "run-acceptance.sh"
+      ],
+      "apkRebuilt": false
+    },
+    "acceptanceHarnessAmendment": {
+      "reason": "Actual API36 CI needs waited explicit Settings launch and independent foreground/window evidence; always capture screenshots before failures; grep fallback.",
+      "productionApkRebuilt": false,
+      "acceptanceApkRebuilt": true,
+      "previousFailedRun": 48602473928,
+      "previousFailedJob": 149352400812
+    },
+    "acceptanceHarnessAmendment2": {
+      "reason": "Actual artifact16431489153 settings-launch.txt shows literal quotes became part of component when passed to UiAutomation direct command tokenization. Removed quotes after stricter no-whitespace/no-shell-symbol validation; require actual Status:ok before existing resumed/focus/overlay checks.",
+      "productionApkRebuilt": false,
+      "acceptanceApkRebuilt": true,
+      "previousFailedRun": 48604337398,
+      "previousFailedJob": 149358928822
+    },
+    "acceptanceHarnessAmendment3": {
+      "reason": "Actual Settings screenshot and window evidence from artifact16433224622 confirms HIDE_NON_SYSTEM_OVERLAY_WINDOWS. Preserve protected-screen negative result and require actual installed ordinary Chrome/browser/Clock/calculator foreground with simultaneous overlay. Own app, launcher and resolver cannot qualify.",
+      "productionApkRebuilt": false,
+      "acceptanceApkRebuilt": true,
+      "previousFailedRun": 48605890101,
+      "previousFailedJob": 149364584346
+    }
+  },
+  "starsAmendment": {
+    "authorizationRef": "stars-tracker-20261210-5D60F4C4-engineering",
+    "scope": "Optional expanded numeric Stars values only; no collapsed rows, new permission or provider connection. Both APKs rebuilt with original installation certificate.",
+    "actualStarsBalanceObserved": false,
+    "providerFeedConnected": false,
+    "signedTodayCorrections": "starsToday and starsRevenueTodayCents accept signed safe integers; negatives remain visible with Correction label. Absolute totals/payouts remain nonnegative.",
+    "perGroupEvidence": "Read stars.metricEvidence.total/today/paidOut independently, display each own as-of/source/coverage or unavailable; never substitute overall Instagram observation timestamp."
+  },
+  "boundedRestoreHarnessAmendment": {
+    "reason": "Android16 primary Instrumentation source proves startActivitySync waits for onCreate/idle; existing singleTask restore may only receive onNewIntent. Replaced second sync call with normal activity launch plus bounded observed foreground poll. Added host8minute instrumentation timeout and periodic bounded evidence capture. Exact current running-job location remains unverified until terminal logs; no production defect inferred.",
+    "primarySource": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-release/core/java/android/app/Instrumentation.java",
+    "productionApkRebuilt": false,
+    "acceptanceApkRebuilt": true,
+    "existingInProgressRuns": [
+      48608265699,
+      48612035105
+    ]
+  }
+}

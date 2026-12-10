@@ -1,0 +1,86 @@
+# Root integrates this into .github/workflows/gs-android-overlay.yml.
+# Explicit push/manual build; no recurring schedule or paid service.
+name: GS Android floating overlay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools-home/tools/gs-performance/android/**'
+      - '.github/workflows/gs-android-overlay.yml'
+  pull_request:
+    paths:
+      - 'tools-home/tools/gs-performance/android/**'
+      - '.github/workflows/gs-android-overlay.yml'
+permissions:
+  contents: read
+jobs:
+  build-and-cross-app-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact committed delivery and source hashes
+        run: |
+          python3 - <<'PYVERIFY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('tools-home/tools/gs-performance/android')
+          r=json.loads((p/'dist/build-receipt.json').read_text())
+          for name,entry in r['sources'].items():
+              assert hashlib.sha256((p/name).read_bytes()).hexdigest()==entry['sha256'], 'source hash mismatch: '+name
+          for name,entry in r['apks'].items():
+              b=(p/'dist'/name).read_bytes()
+              assert len(b)==entry['bytes'] and hashlib.sha256(b).hexdigest()==entry['sha256'], 'delivery APK hash mismatch: '+name
+          print('Exact committed sources and both signed APKs verified')
+          PYVERIFY
+      - name: Recompile in isolated scratch copy; preserve committed APKs
+        env:
+          GS_ANDROID_BUILD_DIR: ${{ runner.temp }}/gs-android-build
+        run: |
+          cp -a tools-home/tools/gs-performance/android "${{ runner.temp }}/gs-android-compile-copy"
+          "${{ runner.temp }}/gs-android-compile-copy/build.sh"
+      - name: Enable emulator hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run actual overlay above an ordinary Android application
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 4096M
+          heap-size: 512M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools-home/tools/gs-performance/android/run-acceptance.sh
+      - name: Bind actual runtime evidence to committed APK bytes
+        if: always()
+        env:
+          GS_ANDROID_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python3 - <<'PYRECEIPT'
+          import datetime,hashlib,json,os,pathlib
+          p=pathlib.Path('tools-home/tools/gs-performance/android/dist')
+          log=pathlib.Path('overlay-acceptance.txt')
+          passed=log.exists() and 'OK (' in log.read_text()
+          files={str(f.relative_to(p)):{'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(p.rglob('*')) if f.is_file() and f.name!='runtime-receipt.json'}
+          target=p/'acceptance/cross-app-target.json'
+          other=json.loads(target.read_text()) if target.exists() else None
+          r={'schema':'GS-Android-Runtime-Acceptance-2','commit':os.environ['GS_ANDROID_SOURCE_COMMIT'],'atUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'actualRuntimeAccepted':passed,'device':'API36 x86_64 emulator; 1440x3120 at560dpi','otherApp':other['package'] if other else None,'crossAppTarget':other,'physicalSamsungTest':False,'deliveryApk':'gs-floating-monitor-v2.apk','artifacts':files,'logSha256':hashlib.sha256(log.read_bytes()).hexdigest() if log.exists() else None}
+          (p/'runtime-receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+          print('Actual runtime accepted:',passed)
+          PYRECEIPT
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gs-android-overlay-verified-build
+          path: |
+            tools-home/tools/gs-performance/android/dist/
+            overlay-acceptance.txt
+          retention-days: 30

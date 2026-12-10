@@ -167,7 +167,7 @@ test('owner Google login uses an HttpOnly session, verified account, state cooki
  assert.equal(auth.authenticate(request('POST', undefined, {cookie: ownerCookie, origin: 'https://evil.test', 'x-gs-command': '1'})), null);
  assert.equal(auth.authenticate(request('POST', undefined, {cookie: ownerCookie, origin: 'https://gs-previewlock-api.onrender.com', 'x-gs-command': '1'})).kind, 'owner');
  assert.equal(auth.authenticate(request('GET', undefined, {cookie: ownerCookie, authorization: 'Bearer invalid'})), null);
- assert.equal(createCommandAuth({env}).authenticate(request('GET', undefined, {cookie: ownerCookie})).kind, 'owner');
+ assert.equal(createCommandAuth({env,clock:()=>now}).authenticate(request('GET', undefined, {cookie: ownerCookie})).kind, 'owner');
  now += 8 * 86400000; assert.equal(auth.authenticate(request('GET', undefined, {cookie: ownerCookie})), null);
  assert.doesNotMatch(success.body, /fixture-secret|fixture-oauth/);
 });

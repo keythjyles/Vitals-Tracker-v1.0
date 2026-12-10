@@ -1,5 +1,10 @@
 // GS PreviewLock — practical Dropbox upload and playback service.
 import http from 'node:http';
+import {PerformanceStore,createDropboxAdapter} from './gs-performance-store.mjs';
+import {createPerformanceRoute} from './gs-performance-route.mjs';
+import {createPerformanceExtra} from './gs-performance-extra.mjs';
+import {createEvidenceStorage} from './gs-performance-ingest.mjs';
+import {createPerformanceScheduler} from './gs-performance-collectors.mjs';
 import {handleCommand} from './gs-command.mjs';
 import {createGithubBoardBridge} from './gs-command-github.mjs';
 import {createStorageRuntime} from './storage-runtime.mjs';
@@ -44,6 +49,11 @@ const youtubeAccess=createYouTubeAccess({key:process.env.GS_COMMAND_SESSION_KEY|
  expectedChannelId:process.env.GS_YOUTUBE_CHANNEL_ID||'UCxAxAQfCu8gnDzeRb1gPNcQ',store:createYouTubeStore(token),
  operationStore:createYouTubeStore(token,fetch,'/Grill Sergeant/Command Center/youtube-operations.json',{maxBytes:1048576}),origin:BASE});
 const youtubeRoute=createYouTubeRoute({access:youtubeAccess,authenticate:commandAuth.authenticate});
+const performanceStore=new PerformanceStore(createDropboxAdapter(token));
+const performanceEvidence=createEvidenceStorage(token);
+const performanceRoute=createPerformanceRoute({store:performanceStore,authenticate:commandAuth.authenticate,youtubeAccess,gsMailbox});
+const performanceExtra=createPerformanceExtra({store:performanceStore,authenticate:commandAuth.authenticate,evidence:performanceEvidence});
+const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,gsMailbox,evidence:performanceEvidence});
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
@@ -66,7 +76,10 @@ const server=http.createServer(async(req,res)=>{
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
  if(await lyricLock.route(req,res,u))return;
- if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',lyricLockVersion:1,commandVersion:10.1,storageLifecycleVersion:1.1,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
+ if(u.pathname.startsWith('/api/gs-performance')||u.pathname.startsWith('/tools/gs-performance')){
+  try{if(await performanceExtra(req,res,u))return;if(await performanceRoute(req,res,u))return;}catch{return send(res,502,{error:'performance_unavailable'});}
+ }
+ if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',performanceMonitorVersion:2,lyricLockVersion:1,commandVersion:10.1,storageLifecycleVersion:1.1,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
  if(await driveManager.route(req,res,u))return;
  if(await scribe.route(req,res,u))return;
  if(await audioDrive.route(req,res,u))return;
@@ -228,3 +241,6 @@ const server=http.createServer(async(req,res)=>{
  }
  return send(res,404,{error:'not_found'});
 });server.listen(PORT,'0.0.0.0',()=>{console.log('PreviewLock listening');if(geminiConfiguration().configured)void checkGeminiAccess();if(process.env.GEMINI_EXPERIMENT_RUN_ID)void token().then(t=>runExperiment(t)).then(result=>console.log('Gemini experiment',JSON.stringify(result))).catch(()=>console.error('Gemini experiment stopped; inspect durable record before retry'))});
+
+// Existing service only; no separate worker, paid service or new recurring automation.
+performanceScheduler.start();
