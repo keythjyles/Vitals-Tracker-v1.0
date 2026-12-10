@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.List;
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 /** Device/emulator acceptance runner. Fixture is conspicuously labelled and cleared at exit. */
 public final class OverlayAcceptance extends Instrumentation {
@@ -103,6 +104,20 @@ public final class OverlayAcceptance extends Instrumentation {
             sample.put("totalCatalogViews", 123456); sample.put("todayViews", 789); sample.put("todayBaseline", "partial"); sample.put("vpm", 12.5);
             sample.put("viewsPerSecond", 12.5 / 60); sample.put("hourlyPace", 750); sample.put("acceleration", 1.25); sample.put("followersToday", 35);
             sample.put("hottestVideo", new JSONObject().put("title", "ACCEPTANCE FIXTURE — NOT LIVE").put("publicationId", "fixture"));
+            sample.put("starsReceived", JSONObject.NULL); sample.put("starsToday", -10);
+            sample.put("starsRevenueTodayCents", -10); sample.put("starsRevenueTotalCents", 1000); sample.put("starsPaidOutCents", 0);
+            JSONObject starEvidence = new JSONObject();
+            starEvidence.put("total", new JSONArray().put(new JSONObject().put("observedAtUtc", "2026-12-09T16:00:00Z").put("source", "fixture-total-source").put("coverage", "reported")));
+            starEvidence.put("today", new JSONArray().put(new JSONObject().put("observedAtUtc", "2026-12-10T16:00:00Z").put("source", "fixture-today-source").put("coverage", "partial")));
+            starEvidence.put("paidOut", new JSONArray().put(new JSONObject().put("observedAtUtc", "2026-12-08T16:00:00Z").put("source", "fixture-payout-source").put("coverage", "reported")));
+            sample.put("stars", new JSONObject().put("metricEvidence", starEvidence));
+            JSONObject priceAnchor = new JSONObject().put("hundredStarsCents", 100);
+            require("$1.00".equals(MonitorData.moneyCents(priceAnchor, "hundredStarsCents")), "100 Stars at one cent each displays $1.00");
+            require(MonitorData.knownWholeSigned(sample, "starsToday") && "-$0.10".equals(MonitorData.moneyDeltaCents(sample, "starsRevenueTodayCents")), "Known negative today correction stays -10 Stars and -$0.10");
+            require("—".equals(MonitorData.moneyCents(sample, "starsRevenueTodayCents")), "Absolute amounts still reject negative values");
+            require("$10.00".equals(MonitorData.moneyCents(sample, "starsRevenueTotalCents")), "1000 Stars at one cent each displays $10.00");
+            require("$0.00".equals(MonitorData.moneyCents(sample, "starsPaidOutCents")), "Known zero paid out stays $0.00");
+            require(!MonitorData.knownWholeNonnegative(sample, "starsReceived") && "—".equals(MonitorData.moneyCents(sample, "missingRevenue")), "Unknown Stars values do not become zero");
             sample.put("isBreakout", false); sample.put("stale", false); sample.put("observedAtUtc", Instant.now().toString()); sample.put("sourceLabel", "ACCEPTANCE FIXTURE — NOT LIVE");
             require("123,456".equals(MonitorData.number(sample, "totalCatalogViews", 0)), "Exact view formatting");
             require("12.5".equals(MonitorData.number(sample, "vpm", 1)), "Exact VPM formatting");
@@ -190,7 +205,22 @@ public final class OverlayAcceptance extends Instrumentation {
             click("Make monitor wider"); require(target.getSharedPreferences("monitor", Context.MODE_PRIVATE).getInt("widthDp", 260) > oldWidth, "Width preference changes");
             click("Larger monitor text"); require(target.getSharedPreferences("monitor", Context.MODE_PRIVATE).getInt("fontPercent", 100) == 110, "Text size changes");
             screenshot("overlay-expanded.png");
+            require(waitNode("Stars today · Correction: -10") != null, "Known negative Stars today correction is included in expanded display");
+            require(waitNode("Earned today · Correction: -$0.10") != null && waitNode("Earned total: $10.00") != null, "Expanded Stars correction and earned total use integer cents accurately");
+            require(waitNode("Paid out: $0.00") != null, "Actual zero paid out is displayed separately");
+            require(find("Stars received: 0") == null, "Unknown Stars received is not displayed as zero");
+            AccessibilityNodeInfo payout = waitNode("Paid out: $0.00"); payout.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId()); SystemClock.sleep(400);
+            require(waitNode("Paid out: $0.00").isVisibleToUser(), "Expanded Stars rows can be brought visibly on screen");
+            screenshot("overlay-expanded-stars-fixture.png");
+            require(waitNode("Stars Total evidence: Total as of Dec 9, 10:00 AM CT · fixture-total-source · reported") != null, "Stars total uses its own historical as-of and source");
+            require(waitNode("Stars Today evidence: Today as of Dec 10, 10:00 AM CT · fixture-today-source · partial") != null, "Stars today preserves its own source timestamp and partial coverage");
+            AccessibilityNodeInfo payoutEvidence = waitNode("Stars Paid out evidence: Paid out as of Dec 8, 10:00 AM CT · fixture-payout-source · reported");
+            require(payoutEvidence != null, "Stars payout keeps a separate historical as-of date");
+            payoutEvidence.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId()); SystemClock.sleep(400);
+            require(waitNode("Stars Paid out evidence: Paid out as of Dec 8, 10:00 AM CT · fixture-payout-source · reported").isVisibleToUser(), "Individual Stars evidence can be displayed visibly");
+            screenshot("overlay-stars-evidence-fixture.png");
             click("Collapse monitor"); require(waitNode("Expand monitor") != null, "Collapse returns compact controls");
+            require(find("Stars today · Correction: -10") == null && find("Paid out: $0.00") == null, "Collapsed monitor has no added Stars rows");
             click("Refresh saved observations"); require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Missing pairing preserves prior observation");
             target.getSharedPreferences("monitor", Context.MODE_PRIVATE).edit().putString("platform", "instagram").commit();
             runOnMainSync(() -> target.startService(new Intent(target, OverlayService.class).setAction(OverlayService.REFRESH)));

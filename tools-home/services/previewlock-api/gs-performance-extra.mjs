@@ -1,5 +1,6 @@
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {widgetSummary,centralDay,midnightUtc} from './gs-performance-accounting.mjs';
+import {appendStarsReport,starsSummary} from './gs-performance-stars.mjs';
 import {ingestBatch,extractScreenshotMetrics} from './gs-performance-ingest.mjs';
 const eq=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
@@ -51,7 +52,13 @@ export function createPerformanceExtra({store,authenticate,evidence,env=process.
         shot.resolutions||=[];shot.resolutions.push({publicationId:pub.publicationId,metricScope:scope,atUtc:now()});shot.publicationId=pub.publicationId;shot.status='ingested';return {receipt:shot,duplicate:false};
       });return send(res,200,{...result.result,persisted:true});
     }
-    if(['/api/gs-performance/observations/batch','/api/gs-performance/screenshots','/api/gs-performance/settings','/api/gs-performance/publication-map','/api/gs-performance/daily','/api/gs-performance/resources'].includes(p)&&!owner)return send(res,403,{error:'owner_required'});
+    if(['/api/gs-performance/observations/batch','/api/gs-performance/screenshots','/api/gs-performance/settings','/api/gs-performance/publication-map','/api/gs-performance/daily','/api/gs-performance/resources','/api/gs-performance/stars/reports'].includes(p)&&!owner)return send(res,403,{error:'owner_required'});
+    if(p==='/api/gs-performance/stars/reports'&&req.method==='POST'){
+      const b=await body(req,20000),r=await store.update(s=>appendStarsReport(s,b));return send(res,201,{...r.result,persisted:r.receipt.persisted});
+    }
+    if(p==='/api/gs-performance/stars/reports'&&req.method==='GET'){
+      if(!owner)return send(res,403,{error:'owner_required'});return send(res,200,starsSummary(await store.read(),now()));
+    }
     if(p==='/api/gs-performance/observations/batch'&&req.method==='POST'){
       const b=await body(req),result=await store.update(s=>ingestBatch(s,b));return send(res,201,{...result.result,persisted:result.receipt.persisted});
     }

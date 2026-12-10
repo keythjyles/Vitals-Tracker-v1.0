@@ -34,6 +34,7 @@ export function emptyState() {
     alerts: [],
     manualImports: [],
     resonanceProfiles: [],
+    starsReports: [],
     creativeAnnotations: [],
     checkpoints: {},
     settings: {

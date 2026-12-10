@@ -18,6 +18,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 public final class OverlayService extends Service {
     static final String SHOW = "com.grillsergeant.performance.SHOW";
@@ -162,6 +163,7 @@ public final class OverlayService extends Service {
             LinearLayout width = new LinearLayout(this);
             width.addView(button("Narrower", "Make monitor narrower", () -> width(-20)), new LinearLayout.LayoutParams(0, -2, 1));
             width.addView(button("Wider", "Make monitor wider", () -> width(20)), new LinearLayout.LayoutParams(0, -2, 1)); metrics.addView(width);
+            starsRows(metrics);
         }
         ScrollView scroll = new ScrollView(this); scroll.addView(metrics);
         int available = Math.max(dp(140), bounds().height() - dp(180));
@@ -174,6 +176,47 @@ public final class OverlayService extends Service {
         actions.addView(button("×", "Dismiss monitor and stop automatic refresh", this::dismiss), new LinearLayout.LayoutParams(0, -2, 1)); panel.addView(actions);
         window.width = Math.max(dp(200), Math.min(dp(prefs.getInt("widthDp", 260)), bounds().width() - dp(12)));
         if (panel.isAttachedToWindow()) { try { manager.updateViewLayout(panel, window); panel.post(this::clampPosition); } catch (RuntimeException ignored) { stopSelf(); } }
+    }
+    private void starsRows(LinearLayout box) {
+        String[][] fields = {{"starsReceived", "Stars received"}, {"starsToday", "Stars today"},
+            {"starsRevenueTodayCents", "Earned today"}, {"starsRevenueTotalCents", "Earned total"}, {"starsPaidOutCents", "Paid out"}};
+        boolean heading = false;
+        java.util.LinkedHashSet<String> evidenceGroups = new java.util.LinkedHashSet<>();
+        for (String[] field : fields) {
+            boolean todayDelta = field[0].equals("starsToday") || field[0].equals("starsRevenueTodayCents");
+            if (todayDelta ? !MonitorData.knownWholeSigned(data, field[0]) : !MonitorData.knownWholeNonnegative(data, field[0])) continue;
+            if (!heading) {
+                box.addView(label("Facebook Stars", 18, true, Color.rgb(255, 220, 0)));
+                box.addView(label("Earned amounts are estimates. Negative today values are counter corrections; paid out is separate.", 13, false, Color.LTGRAY));
+                heading = true;
+            }
+            evidenceGroups.add(field[0].equals("starsPaidOutCents") ? "paidOut" : todayDelta ? "today" : "total");
+            String amount = field[0].endsWith("Cents") ? (todayDelta ? MonitorData.moneyDeltaCents(data, field[0]) : MonitorData.moneyCents(data, field[0])) : MonitorData.number(data, field[0], 0);
+            boolean correction = todayDelta && ((Number)data.opt(field[0])).doubleValue() < 0;
+            String name = field[1] + (correction ? " · Correction" : "");
+            TextView row = label(name + "  " + amount, 17, true, Color.WHITE);
+            row.setContentDescription(name + ": " + amount); box.addView(row);
+        }
+        JSONObject stars = data.optJSONObject("stars");
+        JSONObject evidence = stars == null ? null : stars.optJSONObject("metricEvidence");
+        for (String group : evidenceGroups) {
+            String groupLabel = group.equals("paidOut") ? "Paid out" : group.equals("today") ? "Today" : "Total";
+            JSONArray entries = evidence == null ? null : evidence.optJSONArray(group);
+            if (entries == null || entries.length() == 0) {
+                TextView row = label(groupLabel + " as of unavailable · Source unknown", 13, false, Color.LTGRAY);
+                row.setContentDescription("Stars " + groupLabel + " evidence unavailable"); box.addView(row); continue;
+            }
+            for (int index = 0; index < entries.length(); index++) {
+                JSONObject entry = entries.optJSONObject(index); if (entry == null) continue;
+                String stamp = MonitorData.updated(entry);
+                if (stamp.equals("No observations")) stamp = "unavailable";
+                String source = entry.optString("source", "unknown"); if (source.isEmpty() || source.equals("null")) source = "unknown";
+                String coverage = entry.optString("coverage", ""); if (coverage.equals("null")) coverage = "";
+                String line = groupLabel + " as of " + stamp + " · " + source + (coverage.isEmpty() ? "" : " · " + coverage);
+                TextView row = label(line, 13, false, Color.LTGRAY);
+                row.setContentDescription("Stars " + groupLabel + " evidence: " + line); box.addView(row);
+            }
+        }
     }
     private int measuredHeight(View view) {
         view.measure(View.MeasureSpec.makeMeasureSpec(Math.max(dp(180), Math.min(dp(prefs.getInt("widthDp", 260)) - dp(20), bounds().width() - dp(32))), View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));

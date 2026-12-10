@@ -2,6 +2,7 @@
 import {computeResonanceProfile,validateResonanceInput} from './gs-performance-math.mjs';
 import {createHash} from 'node:crypto';
 import {upsertAccount,upsertPublication,upsertProduction,appendMetricSnapshot,appendAccountSnapshot} from './gs-performance-store.mjs';
+import {appendStarsReport} from './gs-performance-stars.mjs';
 import {presentNumber} from './gs-performance-accounting.mjs';
 export function ingestBatch(state,batch) {
   if(batch?.schema!=='GS-Performance-Observation-Batch-2'||!Array.isArray(batch.publications)||batch.publications.length>2000||!Number.isFinite(Date.parse(batch.observedAtUtc)))throw Error('invalid_observation_batch');
@@ -33,6 +34,7 @@ export function ingestBatch(state,batch) {
     validateResonanceInput(profile);const rec={...profile,...computeResonanceProfile(profile),source:batch.source,recordedAtUtc:batch.observedAtUtc};
     state.resonanceHistory||=[];state.resonanceHistory.push(structuredClone(rec));const old=state.resonanceProfiles.findIndex(p=>p.publicationId===rec.publicationId);if(old<0)state.resonanceProfiles.push(rec);else state.resonanceProfiles[old]=rec;
   }
+  for(const report of batch.starsReports||[])appendStarsReport(state,{source:batch.source,observedAtUtc:batch.observedAtUtc,...report});
   const receipt={sha256:hash,source:batch.source,observedAtUtc:batch.observedAtUtc,inserted,publications:batch.publications.length};
   state.ingestionReceipts.push(receipt);return receipt;
 }

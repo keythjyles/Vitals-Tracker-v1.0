@@ -9,6 +9,7 @@ User guide: [install.html](install.html). Install **dist/gs-floating-monitor-v2.
 - Android package `com.grillsergeant.performance`, version 2.0 / code 2, minimum API26 and target API36.
 - Plain Android Java, no third-party app runtime, ads, telemetry, paid SDK or new scheduled worker.
 - A user-started foreground service with `specialUse` type maintains a draggable, nonfocusable overlay. Ordinary underlying apps remain usable outside its bounded touch surface. Android may hide overlays on protected screens.
+- Optional expanded Facebook Stars rows show only known values (including true0 and signed today counter corrections): Stars received, Stars today, Earned today, Earned total, Paid out. Earned amounts are labelled estimates, payout stays separate, and missing/null fields are hidden. Today deltas may be negative and carry a Correction label; absolute received/totalearned/payout figures require nonnegative values. Revenue fields are integer US cents,100cents=$1.00. Each known total/today/payout group displays its own nested `stars.metricEvidence` as-of date, source and coverage; absent evidence is marked unavailable. The overall view-refresh timestamp never substitutes for Stars evidence. No Stars balance or feed is assumed.
 - Collapsed total views/today growth/current VPM/hottest video; breakout VPS/hourly pace/VPM-per-minute acceleration/followers today. Width220–400dp, text80–150%, collapse/expand, manual refresh, optional adaptive30–900-second choices, visible source-observation timestamp/stale state, dashboard/settings/dismiss controls. The effective width is capped to the usable display.
 - No boot receiver, automatic background start, wake lock or battery-exemption request. Automatic saved-data GETs pause while the screen is off and stop with dismissal. Failed network requests back off. Only one request is in flight. A changed selection discards the old in-flight response.
 - Dismissal stops the service and offers a regular Restore notification; tapping Restore first opens the visible activity, then starts the service, respecting newer Android foreground-start restrictions. App icon restoration also works if notifications are unavailable.
@@ -22,6 +23,8 @@ User guide: [install.html](install.html). Install **dist/gs-floating-monitor-v2.
 4. Browser opens `gsperformance://pair?code=...&state=...`; app requires an exact pending state and expiry.
 5. App POSTs `/api/gs-performance/widget/exchange` with code/verifier over HTTPS; stores returned `{token,expiresAtUtc}` encrypted. No bearer token in the custom-scheme URL.
 6. App GETs `/api/gs-performance/widget?platform=...&publicationId=...` with read-only Bearer token. It never accesses admin APIs. Individual publication takes precedence over platform.
+
+Optional Stars response fields: `starsReceived`, `starsToday`, `starsRevenueTodayCents`, `starsRevenueTotalCents`, `starsPaidOutCents`.
 
 Expected response: `totalCatalogViews`, `todayViews`, `todayBaseline`, `vpm`, `viewsPerSecond`, `hourlyPace`, `acceleration`, `followersToday`, `hottestVideo:{title,publicationId}`, `isBreakout`, `observedAtUtc`, `stale`, optional `staleAfterSeconds`, `sourceLabel`, `publications`, `platforms`. Missing numeric fields stay unknown. The app does not invent midnight baselines or calculate catalog totals independently of the service.
 

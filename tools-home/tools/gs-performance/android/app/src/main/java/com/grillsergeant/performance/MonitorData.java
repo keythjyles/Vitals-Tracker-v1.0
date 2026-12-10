@@ -17,6 +17,23 @@ final class MonitorData {
         if (decimals == 0) return INTEGERS.format(n);
         return String.format(Locale.US, "%,." + decimals + "f", n).trim();
     }
+    static boolean knownWholeSigned(JSONObject data, String name) {
+        Object value = data.opt(name);
+        if (!(value instanceof Number)) return false;
+        double n = ((Number)value).doubleValue();
+        return Double.isFinite(n) && Math.abs(n) <= 9007199254740991d && Math.floor(n) == n;
+    }
+    static boolean knownWholeNonnegative(JSONObject data, String name) {
+        return knownWholeSigned(data, name) && ((Number)data.opt(name)).doubleValue() >= 0;
+    }
+    static String moneyCents(JSONObject data, String name) {
+        if (!knownWholeNonnegative(data, name)) return "—";
+        return NumberFormat.getCurrencyInstance(Locale.US).format(((Number)data.opt(name)).doubleValue() / 100d);
+    }
+    static String moneyDeltaCents(JSONObject data, String name) {
+        if (!knownWholeSigned(data, name)) return "—";
+        return NumberFormat.getCurrencyInstance(Locale.US).format(((Number)data.opt(name)).doubleValue() / 100d);
+    }
     static String signed(JSONObject data, String name) {
         Object value = data.opt(name);
         return value instanceof Number && ((Number)value).doubleValue() >= 0 ? "+" + number(data, name, 0) : number(data, name, 0);
