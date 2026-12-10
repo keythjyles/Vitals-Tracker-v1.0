@@ -38,13 +38,19 @@
         "Actual work receipt or explicit blocked step/reason/source/next action; no ACTIVE-label substitution.",
         "No repeated owner sign-in request, policy bypass, unapproved app/plan purchase or fabricated access."
       ],
-      "state": "IN_PROGRESS",
+      "state": "OVERDUE",
       "evidence": [
         {
           "at": "2026-12-10T23:06:46.915Z",
           "actor": "GS-A0-20261210T200202000Z-1C97D305",
           "type": "CURRENT_READ_ONLY_ACCESS_AUDIT",
           "result": "Count0EXACT; published theme read and app installation read succeeded. No pending authorization identified, owner sees no card. Only MCP app installed. Original builder execution still unconfirmed; inspection is supporting work, not30-product completion."
+        },
+        {
+          "at": "2026-12-10T23:35:39Z",
+          "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
+          "type": "COORDINATOR_NATIVE_READ_AND_DEADLINE_EVALUATION",
+          "result": "Shopify search_products EXACT 0, no next page; original owners' checkpoints 18:30Z and 19:09Z unchanged in current board read; prior watchdog 23:18Z L1 condition corroborated. No pending authorization card established; supplier integration absent in prior 23:06Z app read; no accepted execution or decision packet."
         }
       ]
     },
@@ -140,9 +146,31 @@
         }
       ],
       "ownerFacingNotification": "Not claimed; future existing scheduled results surface actual due/missed conditions."
+    },
+    {
+      "key": "DADX_OPEN30_M0_L1",
+      "level": "OVERDUE",
+      "at": "2026-12-10T23:35:39Z",
+      "originalDue": "2026-12-10T17:15:00-06:00",
+      "owner": "storeBuilder+commerce",
+      "reason": "No timely accepted execution/access/blocker packet; zero installed products, old checkpoints, prior supplier integration absent.",
+      "recovery": "Original builder and commerce provide actual supplier-verified first 10 product IDs and draft theme receipt, or exact concrete required step; retain 18:15 CT M1 and no spend/publication/cutover. Next unresolved hourly check L2.",
+      "routes": [
+        {
+          "eventId": "DADX_OPEN30_M0_L1-builder",
+          "commit": "8c4a9194fdf2ab9b454e436aab2ae2622a2e6a8e",
+          "state": "COMMITTED_DELIVERY_PENDING"
+        },
+        {
+          "eventId": "DADX_OPEN30_M0_L1-commerce",
+          "commit": "4e6739e529a388c8aa9e6276a0e4195502ac33c3",
+          "state": "COMMITTED_DELIVERY_PENDING"
+        }
+      ],
+      "ownerFacingResult": "Generated in current coordinator run; delivery/acknowledgment unknown."
     }
   ],
-  "lastEvaluatedAt": null,
+  "lastEvaluatedAt": "2026-12-10T23:35:39Z",
   "authorizationObservation": {
     "at": "2026-12-10T23:06:46.915Z",
     "ownerReportsVisibleCard": false,
@@ -154,5 +182,17 @@
     "correctionEmail": "1a26233357c1e2fb",
     "correctionThread": "1a26230071bb78db",
     "actualBuildWritesThisSession": 0
+  },
+  "lastEvaluation": {
+    "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "runRef": "coordinator-20261210-233348",
+    "boardRead": {
+      "commit": "fe737ebe47688e5b37829d0a39003a5c8a59d294",
+      "runId": 48673796357,
+      "jobId": 149606472260
+    },
+    "count": 0,
+    "precision": "EXACT",
+    "remainingMilestones": "M1/M2/M3 not yet due at evaluation; no verified installation."
   }
 }
