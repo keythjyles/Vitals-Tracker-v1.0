@@ -1,5 +1,23 @@
 # Grill Sergeant operating instructions
 
+## Facebook Stars — owner direction December 10, 2026
+
+Reference: GS-STARS-20261210-5D60F4C4. Keyth confirms Facebook Stars is activated. Install the exact owner-approved pinned Facebook comment and description footer, prioritizing the actively circulating Courage, Drop Dead Son and Drop Dead Guilty reels. Apply only after identifying the actual native Facebook post, reading its current description/comments/pin state, and reconciling any existing installation. Preserve the emotional video, existing description, Glasco credit, media, cover and destinations. Append the footer once; retain only one storefront block. Record the exact original and saved text, native post/comment IDs, permalink, observed pin status and current readback. A prepared comment or board directive is not an installed/pinned comment.
+
+Pinned comment:
+> If our messages mean something to you, you can now support the Grill Sergeant by sending Stars. Every Star helps us keep creating. Thank you for being part of our community. ⭐
+
+Facebook description footer:
+> ⭐ Support our mission by sending Stars.
+>
+> Shop the Grill Sergeant Exchange:
+> https://grill-sergeant-exchange.printify.me/
+
+Use this Facebook-only footer in upcoming Facebook metadata through existing publication owners. No in-video Stars interruption, guilt-based appeal, replacement of emotional closing, or Stars pitch on thumbnails. Monetize around the message.
+
+Extend the existing GS performance tracker and its applicable floating summary with Stars received, daily Stars revenue and cumulative Stars earnings in USD, without replacing its other performance measures. Owner conversion targets: 100 Stars=$1; 1,000=$10; 10,000=$100; 100,000=$1,000 (one cent per Star). Store whole Stars and integer USD cents; display derived revenue as estimated until reconciled to actual Meta earnings. Separate earned Stars revenue from paid-out cash. Use America/Chicago daily boundaries, source/as-of/coverage and source-specific reconciliation; missing data remains unknown, not zero, and repeated cumulative snapshots must not double-count. Do not invent a working Stars API or an observed opening balance. Preserve current tracker recovery/implementation owner GS-A0-20261210T165610000Z-ECD0CD7D and existing GS002/003/005 owners, schedules and spend holds. Exact-version independent review and actual deployment/readback are required before claiming tracker completion.
+
+
 ## Pre-Christmas commercial offensive — owner direction December 10, 2026
 
 Reference: GS-COMMERCE-20261210-4FBB9E02. Effective immediately through Christmas: release all finished technically cleared GS material promptly on the existing authorized accounts; bring both B cuts forward as soon as finishing and exact-version independent review are complete. This owner directive supersedes arbitrary provisional December19/22 and January editorial delays and releases routine finishing and organic execution within this scope. Preserve original task owners, worker identities/schedules, dismissed-team boundaries, required platform permissions, true duplicate/uncertain-delivery reconciliation and exact-version independent review. Keep varied emotional, comedic, patriotic, musical and commercial rotation; avoid nearly identical simultaneous posts on one account. Continue extracting strong moments from existing productions.
