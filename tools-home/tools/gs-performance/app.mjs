@@ -782,19 +782,23 @@ function renderManual() {
 }
 
 async function loadSourcesAndAlerts() {
-  const [accts, alrts] = await Promise.all([
+  const [accts, alrts, driveSource] = await Promise.all([
     api('/api/gs-performance/accounts'),
-    api('/api/gs-performance/alerts')
+    api('/api/gs-performance/alerts'),
+    api('/api/gs-performance/drive-source/status').catch(()=>({configured:false,lastError:'Source connection unavailable'}))
   ]);
   state.accounts = accts;
   state.alerts = alrts.alerts || [];
+  state.driveSource = driveSource;
   renderSourcesAndAlerts();
 }
 
 function renderSourcesAndAlerts() {
   const el = $('tab-sources');
   const matrix = state.accounts?.capabilityMatrix || [];
+  const ds=state.driveSource||{};
   el.innerHTML = `
+    <div class="card"><h2>Private metrics inbox</h2><p>The existing scheduled collector saves original Metricool responses in your private Drive inbox. This service reads those documents and preserves their actual observation times.</p><p>Google connection: ${ds.credentialStored?'Saved':'Needs connection'} · imported documents ${fmtNum(ds.processedDocuments??null)} · held ${fmtNum(ds.heldDocuments??null)}.</p><p>${escapeHtml(ds.lastError||ds.lastRun?.errors?.[0]?.error||'Provider counters may be delayed.')}</p><p>Google grants read-only access across Drive. This collector restricts itself to the designated private metrics inbox.</p><button type="button" id="drive-source-connect" class="primary">Connect private metrics inbox</button> <button type="button" id="drive-source-import">Import saved metrics now</button><p id="drive-source-result" role="status" aria-live="polite"></p></div>
     <div class="card">
       <h2>Verified Source Capability Matrix</h2>
       <div class="table-scroll">
@@ -819,6 +823,8 @@ function renderSourcesAndAlerts() {
       ${state.alerts.length === 0 ? '<p class="kpi-sub">No alerts triggered yet.</p>' : `<ul>${state.alerts.map(a => `<li><strong>[${escapeHtml(a.alertType)}]</strong> ${escapeHtml(a.triggeringMeasurement)} <small>(${escapeHtml(fmtCentral(a.createdAtUtc))})</small></li>`).join('')}</ul>`}
     </div>
   `;
+  $('drive-source-connect').onclick=async()=>{try{const r=await api('/api/gs-performance/drive-source/connect',{method:'POST'});location.assign(r.authorizationUrl);}catch(e){$('drive-source-result').textContent=e.message;}};
+  $('drive-source-import').onclick=async()=>{const b=$('drive-source-import');b.disabled=true;try{const r=await api('/api/gs-performance/drive-source/import',{method:'POST'});await loadSourcesAndAlerts();$('drive-source-result').textContent=r.state==='ok'?'Saved source import checked. '+r.documents.length+' document(s) processed.':r.errors?.[0]?.error||r.error||r.state;}catch(e){$('drive-source-result').textContent=e.message;}finally{b.disabled=false;}};
 }
 
 async function boot() {
@@ -850,6 +856,8 @@ async function boot() {
     state.authenticated = true;
     await loadOverview();
     setStatus('Ready · Last refreshed ' + fmtCentral(state.summary?.lastSuccessfulRefreshUtc));
+    const driveOutcome=new URL(location.href).searchParams.get('drive_source');
+    if(driveOutcome){document.querySelector('[data-tab="sources"]').click();setStatus(driveOutcome==='connected'?'Private metrics connection saved. Import the preserved source when ready.':'Private metrics connection: '+driveOutcome);}
   } catch (err) {
     setStatus('Connection check failed: ' + err.message);
   }

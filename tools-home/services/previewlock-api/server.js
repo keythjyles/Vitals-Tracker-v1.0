@@ -5,6 +5,7 @@ import {createPerformanceRoute} from './gs-performance-route.mjs';
 import {createPerformanceExtra} from './gs-performance-extra.mjs';
 import {createEvidenceStorage} from './gs-performance-ingest.mjs';
 import {createPerformanceScheduler} from './gs-performance-collectors.mjs';
+import {createPerformanceDriveSource} from './gs-performance-drive-source.mjs';
 import {handleCommand} from './gs-command.mjs';
 import {createGithubBoardBridge} from './gs-command-github.mjs';
 import {createStorageRuntime} from './storage-runtime.mjs';
@@ -53,7 +54,12 @@ const performanceStore=new PerformanceStore(createDropboxAdapter(token));
 const performanceEvidence=createEvidenceStorage(token);
 const performanceRoute=createPerformanceRoute({store:performanceStore,authenticate:commandAuth.authenticate,youtubeAccess,gsMailbox});
 const performanceExtra=createPerformanceExtra({store:performanceStore,authenticate:commandAuth.authenticate,evidence:performanceEvidence});
-const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,gsMailbox,evidence:performanceEvidence});
+const performanceDriveSource=createPerformanceDriveSource({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,
+ clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
+ store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-connection.json'),
+ archiveStore:sha=>createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-'+sha+'.json',{maxBytes:1048576}),
+ authenticate:commandAuth.authenticate});
+const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource});
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
@@ -75,6 +81,7 @@ const server=http.createServer(async(req,res)=>{
  if(await gsMailboxAuth.route(req,res,u))return;
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
+ if(await performanceDriveSource.route(req,res,u))return;
  if(await lyricLock.route(req,res,u))return;
  if(u.pathname.startsWith('/api/gs-performance')||u.pathname.startsWith('/tools/gs-performance')){
   try{if(await performanceExtra(req,res,u))return;if(await performanceRoute(req,res,u))return;}catch{return send(res,502,{error:'performance_unavailable'});}

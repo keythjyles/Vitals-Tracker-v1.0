@@ -455,7 +455,7 @@ export async function runCollectionCycle({
   return {cycleStart, results, newAlerts};
 }
 
-export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, env = process.env, evidence=null, intervalMs = 5 * 60 * 1000}) {
+export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, env = process.env, evidence=null, driveSource=null, intervalMs = 5 * 60 * 1000}) {
   let timer = null;
   let running = false;
 
@@ -466,6 +466,9 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, env
       const state=await store.read();if(state.settings.autoCollect===false)return;
       if(evidence){for(const item of await evidence.readInbox(state.processedInboxFiles||[])){try{await store.update(s=>{const result=ingestBatch(s,item.batch);s.processedInboxFiles||=[];s.processedInboxFiles.push(item.version);return result;});}catch{ /* retain bad evidence for review; never fabricate success */ }}}
       await runCollectionCycle({store, youtubeAccess, gsMailbox, env});
+      // The optional native-Docs transport has its own single-flight guard. It cannot
+      // hold up existing Dropbox/native collection, including later scheduler ticks.
+      if(driveSource)void driveSource.collect().catch(()=>{});
     } catch (err) {
       console.error('GS Performance scheduler error:', err?.message || err);
     } finally {

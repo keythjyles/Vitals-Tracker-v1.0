@@ -1,0 +1,197 @@
+{
+  "schema": "GS-Private-Docs-Intake-Independent-Review-1",
+  "status": "PASS_SOURCE_AND_PHONE_UI_PENDING_REAL_GOOGLE_AUTH_AND_LIVE_IMPORT",
+  "atUtc": "2026-12-10T20:36:01.747Z",
+  "reviewer": "/root/performance_review",
+  "independentOfCreator": true,
+  "parentReportedIntegrationBase": "18ae62374f169d9cb80447ec92bb681534077f10",
+  "sourceFiles": {
+    "tools-home/services/previewlock-api/gs-performance-drive-source.mjs": {
+      "bytes": 19326,
+      "sha256": "c98c4ad81a1bbf8106b39ce2446ef10be578ee6362f95887fd6569c1a2d5d9fc"
+    },
+    "tools-home/services/previewlock-api/gs-performance-drive-source.test.mjs": {
+      "bytes": 15497,
+      "sha256": "dfe17007750ac88be6bd976da9dc0bf154a3d776e28a17fdfc5fc2b1a18df7ef"
+    },
+    "tools-home/services/previewlock-api/server.js": {
+      "bytes": 24867,
+      "sha256": "27b680babc6a8f5d4ee60ca9fc232965a27e10ae203f24c1c3b572a313f11329"
+    },
+    "tools-home/services/previewlock-api/gs-performance-collectors.mjs": {
+      "bytes": 23377,
+      "sha256": "4f2a40e05d7582623fff0103d2db227ee628ecb73be4f43c4192b16b549d885d"
+    },
+    "tools-home/tools/gs-performance/app.mjs": {
+      "bytes": 41511,
+      "sha256": "3ec3b4cd4ebd9734193cafaf60bd151b483accf3a6f5a686a976f0887e6b50ee"
+    },
+    "tools-home/tools/gs-performance/guide.html": {
+      "bytes": 9054,
+      "sha256": "cd73d20ce8b8a9d5f1e77771c39e5b3cff200e0f8c0ad8a2af4c4a12d7dfb208"
+    },
+    "tools-home/tools/gs-performance/MCP_INGESTION.md": {
+      "bytes": 8926,
+      "sha256": "8dd419ccad681079ba749d7b8bbfe8cd55c010695d0cff708b1a29834b5a8019"
+    }
+  },
+  "parentFreezeHashesMatch": true,
+  "remainingReleaseBlockingSourceDefects": [],
+  "implementationReview": {
+    "auth": [
+      "Read-only Drive scope only; separate performance grant; exact primary-account check",
+      "Owner-only routes; cookie POST requires same Origin and x-gs-command; worker/widget authorization denied",
+      "PKCE and ten-minute one-use browser-bound state persisted across restart",
+      "AES-GCM grant/verifier isolation with client,account,folder context; private CAS storage with readback",
+      "Prefixed shared callback handled before existing legacy route; legacy grants preserved; no tokens in browser/status"
+    ],
+    "sourceBoundary": [
+      "Fixed direct-child nativeDocs folder; private owner metadata verified before and after export",
+      "Exact listed/before/after document identity,version,parent,private state and modified time bound",
+      "Bounded text/plain export and strict envelope,platform fields,metric cell types,calendar/timestamps",
+      "Booleans/arrays/objects cannot become numerical views; actual null/empty values remain missing",
+      "Each provider retrieval timestamp preserved separately; true query window retained; provider reporting time unknown",
+      "Historical-unlisted visibility holds remain explicitly unreverified; raw source preserved"
+    ],
+    "durability": [
+      "Exact content-addressed raw archive readback before observations",
+      "All platform batches and processed version mark written atomically",
+      "Archive/atomic-write failure creates no success or new metric data; retry preserves dedup",
+      "Persisted pagination progresses beyond500 known versions and retains interrupted current page",
+      "Optional collection coalesced; existing normal scheduler ticks never await it; no new timer/service/worker",
+      "Drive/OAuth HTTP attempt counts labelled separately from private storage and connected Metricool query counts"
+    ]
+  },
+  "validation": {
+    "independentFocusedTestsExecuted": {
+      "pass": 15,
+      "fail": 0,
+      "providerType": "isolated fake Google/private storage providers; not actual OAuth acceptance"
+    },
+    "independentMalformedValueMatrix": {
+      "platforms": 3,
+      "badTypesPerPlatform": 6,
+      "result": "All18 rejected, no coercion"
+    },
+    "independentActualProducerEnvelopeParse": [
+      {
+        "platform": "instagram",
+        "observedAtUtc": "2026-12-10T19:46:10.645Z",
+        "releases": 154,
+        "uniqueNativeIds": 154,
+        "metricValues": 1078,
+        "providerReportingTimestampUtc": null
+      },
+      {
+        "platform": "tiktok",
+        "observedAtUtc": "2026-12-10T19:46:11.455Z",
+        "releases": 135,
+        "uniqueNativeIds": 135,
+        "metricValues": 540,
+        "providerReportingTimestampUtc": null
+      },
+      {
+        "platform": "youtube",
+        "observedAtUtc": "2026-12-10T19:46:12.120Z",
+        "releases": 106,
+        "uniqueNativeIds": 106,
+        "metricValues": 633,
+        "providerReportingTimestampUtc": null
+      }
+    ],
+    "independentActualSourceTotals": {
+      "uniqueReleases": 395,
+      "metricValues": 2251
+    },
+    "independentSchedulerCounterexample": {
+      "result": "PASS",
+      "normalInboxTicksCompletedWhileOptionalSourcePending": 2,
+      "newRecurringTimerCreated": false,
+      "realProviderRequests": false
+    },
+    "fullCurrentMainRegressionReceiptInspected": {
+      "sha256": "62f8481fff09259cac889310bfa5aaec2be442581ed4ac414270ed689e03a45a",
+      "pass": 373,
+      "fail": 0,
+      "reviewerReranWholeSuite": false
+    },
+    "independentChromiumUI": {
+      "receipt": {
+        "sha256": "d2aa1a92f5c7f69c3f38c93fd5e92e25e56f6021c07cc7db7065dfc331a8dd88"
+      },
+      "checks": 7,
+      "errors": [],
+      "source": "Actual local service frontend with isolated source-status/OAuth response fixtures; no real grant or provider calls",
+      "images": {
+        "source-needs-connection-320.png": {
+          "bytes": 44153,
+          "sha256": "94ffffa08247ec92a53506b43a7267eed9cb49dd27374a2517a8b9f9f73fd83b"
+        },
+        "source-needs-connection-390.png": {
+          "bytes": 42402,
+          "sha256": "b9d0dbd0b12c7f33a55ab8064bbc8241c93a4a0531f021dc75c3e3aca7f75eca"
+        },
+        "source-needs-connection-430.png": {
+          "bytes": 42955,
+          "sha256": "d81acac28a0029e2e4625e9fcc5fa82aeb16ae4b578175234efe479f67f98b21"
+        },
+        "source-large-text-390.png": {
+          "bytes": 86791,
+          "sha256": "ca39311cbf42dd0e6cdd8b1af468980390297be953e62094a3ab3a5568c3784a"
+        }
+      }
+    }
+  },
+  "visualReview": {
+    "actuallyViewed": [
+      "source-needs-connection-320.png",
+      "source-large-text-390.png"
+    ],
+    "phoneWidthsChecked": [
+      320,
+      390,
+      430
+    ],
+    "largeTextPercent": 175,
+    "readiness": "PASS",
+    "observations": [
+      "High-contrast connection and import buttons wrap within narrow cards",
+      "Needs connection explicitly shown; unavailable import does not report processed documents",
+      "Drive-wide read-only permission and application-folder restriction stated clearly",
+      "Connect navigation was intercepted at a synthetic Google OAuth target; no actual account consent or provider grant occurred"
+    ],
+    "releaseBlockingVisualDefects": []
+  },
+  "nativeAndroid": {
+    "productionApk": {
+      "bytes": 61843,
+      "sha256": "69701f1f60f4a6378664abc8d805556bb08bdea231c034c09870baeb800a3f98"
+    },
+    "actualEmulator65ChecksUnchanged": true,
+    "rebuiltForThisChange": false,
+    "physicalSamsungAccepted": false
+  },
+  "liveAcceptance": {
+    "newGoogleGrantVerified": false,
+    "newPrivateDocsReadThroughProductionServiceVerified": false,
+    "newArchiveOrIngestLiveReceiptVerified": false,
+    "actualScheduledProducerToDeployedServiceEndToEndVerified": false,
+    "requires": [
+      "Deploy exact reviewed source",
+      "Complete normal Google read-only authorization when provider permits; any mandatory human UI remains an explicit platform boundary",
+      "Read original private Doc through actual service, verify raw archive hash/byte readback and per-platform ingestion receipts",
+      "Repeat import and restart to verify persistent dedup",
+      "Verify one actual scheduled producer execution through the restored deployed path; inline run_now alone is not proof"
+    ]
+  },
+  "capabilityLimits": [
+    "This review verifies code, deterministic parsing and isolated UI/provider tests. It does not establish an actual new Google grant or restored unattended delivery.",
+    "Private-folder access restriction is enforced by this application; drive.readonly itself grants all-Drive reads.",
+    "Metricool counter reporting can be delayed; retrieval times do not establish real-time provider statistics.",
+    "The private source envelope preserves producer data; its format/owner/hash checks are not cryptographic attestation by Metricool.",
+    "Drive authorization and parse errors stay separate from truezero/missing observations; no fabricated provider revenue/followers or monetary operating costs."
+  ],
+  "reviewerRuntimeEdits": false,
+  "reviewArtifactFilesOnly": true,
+  "publicSafe": true
+}
