@@ -174,3 +174,14 @@ test('concurrent new urgent identities can create only one initial intent and on
  assert.equal(successor.filter(r=>r.status===200).length,1);assert.equal(successor.filter(r=>r.status===409).length,1);
  tasks=(await call(f,'/tasks')).body.tasks;assert.equal(tasks.length,2);assert.equal(f.sends.length,2);
 });
+
+test('first daily message identifies the AI and who requested it; a saved send is not introduced again', async () => {
+ const f=fixture();await routine(f);f.setTime('2026-12-11T16:00:00Z');
+ const request={action:'prepare-daily',profileId:'levi',runtime:'work'}, first=(await call(f,'/profile',request)).body.task;
+ assert.equal(first.subject,'Initiative introduction');assert.match(first.text,/KeythChat, an AI assistant/);assert.match(first.text,/Your dad, Keyth, asked me to introduce myself/);
+ assert.equal(f.sends.length,0);
+ const claim=await call(f,'/tasks',{action:'claim',id:first.id,runtime:'work'});
+ await call(f,'/tasks',{action:'deliver',id:first.id,runtime:'work',claimId:claim.body.task.lease.id});
+ f.setTime('2026-12-12T16:00:00Z');const next=(await call(f,'/profile',request)).body.task;
+ assert.equal(next.subject,'Initiative daily check-in');assert.equal(next.text.includes('asked me to introduce myself'),false);assert.equal(f.sends.length,1);
+});

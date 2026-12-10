@@ -1,5 +1,10 @@
 # GS Messages · GS-TOOL-COMMS · R1.7
 
+## Initiative R1.3 — first-contact introduction
+
+The first prepared participant daily message identifies KeythChat as an AI assistant and explicitly says Keyth asked for the introduction. It invites one small step at the participant's pace, retains the availability/delay wording and STOP control, and uses the same daily task rather than sending an extra welcome. Once an introduction has an accepted, delivered or unresolved SMS reservation, subsequent daily messages use the ordinary rotation. A definite unsent rejection without a native ID does not count as an introduction attempt. Existing consent, timing, pause, recipient and no-duplicate controls are unchanged. No message is sent merely by deploying this copy update.
+
+
 ## R1.7 — Initiative goals, logs, daily preparation and requested network messages
 
 Initiative R1.2 adds private, separate Levi/Grace profiles to the existing encrypted communications journal. The initial driving/education/routine suggestions are explicitly owner seeds in Exploring; they are never proof of a participant goal, completed benefit application or medical adherence. Goal adoption retains its reported source, why, small next action and timing; stale updates are rejected. Optional immutable entries record actual dose taken with units/time, weight, symptoms, mood and ordinary notes. Nothing asks about a doctor, changes a dose or creates a clinical regimen. Blank values remain absent. Keyth and authorized operators can see this account; no confidential participant isolation is claimed.
