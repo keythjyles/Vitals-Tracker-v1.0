@@ -53,7 +53,7 @@ export function createPerformanceDriveSource({key,clientId,clientSecret,store,gr
  const callback=origin+'/oauth/google/callback';
  const secret=configured?createHmac('sha256',clientSecret).update('GS performance private Drive source v1:'+key).digest():null;
  const aad=Buffer.from('GS performance private Drive source v1:'+clientId+':'+expectedEmail+':'+folderId);
- let cached=null,refreshing=null,collecting=null,backoffUntil=0,lastError=null,trace=null;
+ let cached=null,refreshing=null,collecting=null,backoffUntil=0,lastError=null,lastFolderCheck=null,trace=null;
  const record=()=>({schema:'GS-Performance-Drive-Connection-1',folderId,email:expectedEmail,connection:null,pending:null});
  const seal=value=>{const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',secret,iv);cipher.setAAD(aad);const out=Buffer.concat([cipher.update(JSON.stringify(value)),cipher.final()]);return Buffer.concat([iv,cipher.getAuthTag(),out]).toString('base64url');};
  const unseal=value=>{try{const b=Buffer.from(value,'base64url'),cipher=createDecipheriv('aes-256-gcm',secret,b.subarray(0,12));cipher.setAAD(aad);cipher.setAuthTag(b.subarray(12,28));return JSON.parse(Buffer.concat([cipher.update(b.subarray(28)),cipher.final()]));}catch{fail('source_grant_invalid',401);}};
@@ -85,8 +85,12 @@ export function createPerformanceDriveSource({key,clientId,clientSecret,store,gr
   if(!r.ok)fail(r.status===403?'source_drive_permission_denied':'source_drive_read_failed',r.status===403?403:502);
   return r;
  }
- const ownedPrivate=m=>m&&m.shared===false&&m.trashed!==true&&Array.isArray(m.owners)&&m.owners.length===1&&m.owners[0].emailAddress?.toLowerCase()===expectedEmail;
- async function folder(token){const f=await(await google('files/'+folderId+'?fields='+encodeURIComponent(FIELDS),token)).json();if(f.id!==folderId||f.mimeType!==FOLDER||!ownedPrivate(f))fail('source_folder_not_private_owner_folder',403);return f;}
+ const ownedPrivate=m=>m&&m.shared===false&&m.trashed!==true&&Array.isArray(m.owners)&&m.owners.length===1&&typeof m.owners[0].emailAddress==='string'&&m.owners[0].emailAddress.toLowerCase()===expectedEmail;
+ async function folder(token){const f=await(await google('files/'+folderId+'?fields='+encodeURIComponent(FIELDS),token)).json();
+  // Owner-only diagnostics record field presence/types and equality, never raw
+  // provider data, owner addresses, OAuth codes or credentials. Unknown stays unknown.
+  lastFolderCheck={atUtc:new Date(clock()).toISOString(),metadataKeys:Object.keys(f||{}).filter(k=>/^[A-Za-z_]{1,40}$/.test(k)).slice(0,30),idMatches:f?.id===folderId,mimeTypeMatches:f?.mimeType===FOLDER,sharedPresent:Object.hasOwn(f||{},'shared'),shared:typeof f?.shared==='boolean'?f.shared:null,trashedPresent:Object.hasOwn(f||{},'trashed'),trashed:typeof f?.trashed==='boolean'?f.trashed:null,ownersArray:Array.isArray(f?.owners),ownersCount:Array.isArray(f?.owners)?f.owners.length:null,ownerEmailPresent:typeof f?.owners?.[0]?.emailAddress==='string',ownerEmailMatches:typeof f?.owners?.[0]?.emailAddress==='string'&&f.owners[0].emailAddress.toLowerCase()===expectedEmail,ownedByMePresent:Object.hasOwn(f||{},'ownedByMe'),ownedByMe:typeof f?.ownedByMe==='boolean'?f.ownedByMe:null,driveIdPresent:typeof f?.driveId==='string'&&Boolean(f.driveId)};
+  if(f?.id!==folderId||f?.mimeType!==FOLDER||!ownedPrivate(f))fail('source_folder_not_private_owner_folder',403);return f;}
  const validDoc=m=>m?.mimeType===DOC&&ownedPrivate(m)&&m.parents?.length===1&&m.parents[0]===folderId&&/^GS05 private Metricool source \d{8}T\d{9}Z$/.test(m.name||'')&&/^\d{1,30}$/.test(String(m.version||''))&&validTime(m.modifiedTime);
  async function begin(){
   const {record:r,rev}=await load(),state=PREFIX+randomBytes(32).toString('base64url'),verifier=randomBytes(32).toString('base64url');
@@ -164,7 +168,7 @@ export function createPerformanceDriveSource({key,clientId,clientSecret,store,gr
   return result;
  }
  function collect(){if(!collecting)collecting=runCollect().finally(()=>{collecting=null;});return collecting;}
- async function status(){const {record:r}=await load();const s=await store.read();return {configured,scope:DRIVE_SOURCE_SCOPE,credentialStored:Boolean(r.connection),folderId,lastError,lastRun:s.driveSourceRuns?.at(-1)||null,processedDocuments:s.driveSourceProcessed?.length||0,heldDocuments:s.driveSourceHeld?.length||0};}
+ async function status(){const {record:r}=await load();const s=await store.read();return {configured,scope:DRIVE_SOURCE_SCOPE,credentialStored:Boolean(r.connection),folderId,lastError,lastFolderCheck,lastRun:s.driveSourceRuns?.at(-1)||null,processedDocuments:s.driveSourceProcessed?.length||0,heldDocuments:s.driveSourceHeld?.length||0};}
  const headers={'cache-control':'private, no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
  const cookie=(v,seconds)=>COOKIE+'='+v+'; Path=/; Max-Age='+seconds+'; Secure; HttpOnly; SameSite=Lax';
  const send=(res,status,data,extra={})=>{res.writeHead(status,{...headers,'content-type':'application/json; charset=utf-8',...extra});res.end(JSON.stringify(data));return true;};

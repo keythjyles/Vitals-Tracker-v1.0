@@ -95,3 +95,10 @@ test('anonymous callbacks cannot start, forge or replay an owner grant',async()=
  const forged=await h.call(path,'GET',{owner:false,cookie:'__Host-gs-performance-drive-state=forged'});assert.match(forged.headers.location,/source_oauth_state_invalid/);assert.equal(h.exchanges,0);
  const cookie=b.headers['set-cookie'].split(';')[0];await h.call(path,'GET',{owner:false,cookie});await h.call(path,'GET',{owner:false,cookie});assert.equal(h.exchanges,1);assert.equal(h.grants.peek().pending,null);
 });
+test('missing ownership metadata fails closed and exposes only owner-readable field diagnostics',async()=>{
+ const h=harness({folder:{owners:undefined}});const c=await h.connect();assert.match(c.result.headers.location,/source_folder_not_private_owner_folder/);assert.equal(h.grants.peek().connection,null);
+ const s=await h.call('/api/gs-performance/drive-source/status');assert.equal(s.json().lastFolderCheck.ownersCount,null);assert.equal(s.json().lastFolderCheck.ownerEmailPresent,false);assert.equal(s.json().lastFolderCheck.shared,false);assert.ok(!s.data.includes('secret-'));assert.ok(!JSON.stringify(s.json().lastFolderCheck).includes(email));assert.equal((await h.call('/api/gs-performance/drive-source/status','GET',{owner:false})).status,403);
+});
+test('explicit shared metadata stays denied with truthful diagnostics and no saved grant',async()=>{
+ const h=harness({folder:{shared:true}});await h.connect();const s=(await h.call('/api/gs-performance/drive-source/status')).json();assert.equal(s.lastFolderCheck.shared,true);assert.equal(s.lastFolderCheck.ownerEmailMatches,true);assert.equal(s.credentialStored,false);assert.equal((await h.store.read()).metricSnapshots.length,0);
+});

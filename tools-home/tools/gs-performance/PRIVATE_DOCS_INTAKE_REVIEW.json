@@ -1,18 +1,18 @@
 {
   "schema": "GS-Private-Docs-Intake-Independent-Review-1",
   "status": "PASS_SOURCE_AND_PHONE_UI_PENDING_REAL_GOOGLE_AUTH_AND_LIVE_IMPORT",
-  "atUtc": "2026-12-10T20:58:10.377294+00:00",
+  "atUtc": "2026-12-10T21:18:10.806909+00:00",
   "reviewer": "/root/performance_review",
   "independentOfCreator": true,
   "parentReportedIntegrationBase": "18ae62374f169d9cb80447ec92bb681534077f10",
   "sourceFiles": {
     "tools-home/services/previewlock-api/gs-performance-drive-source.mjs": {
-      "bytes": 19567,
-      "sha256": "3b27a3a59595022f1b3dd42472e1f9da5df47cd429bbcd4b510d3ef535f77ad8"
+      "bytes": 20673,
+      "sha256": "e8728aad05c19ae79bf7a7fcf2714fbad5fc896eb57e50567da1fdf2c49535fb"
     },
     "tools-home/services/previewlock-api/gs-performance-drive-source.test.mjs": {
-      "bytes": 17044,
-      "sha256": "9d4f18175ab4efbfb8731c5f9b99f319ce799babf6111312d65470f382ae3e8e"
+      "bytes": 18242,
+      "sha256": "7d6461aa22c505db188fa2af74236f7d5ca590dea8df7617c7b151b3dcf0ec1b"
     },
     "tools-home/services/previewlock-api/server.js": {
       "bytes": 24867,
@@ -36,7 +36,7 @@
     },
     "tools-home/tools/gs-performance/index.html": {
       "bytes": 3205,
-      "sha256": "6481d49ffb605dd44f2e8d3d8343b18ddfa7a61598b610a267c4c2f3fb79b7ad"
+      "sha256": "2591fb0a91ae293da995c5a7b379c5dafdaa995f8032b12a8500e212834fb6aa"
     }
   },
   "parentFreezeHashesMatch": true,
@@ -68,7 +68,7 @@
   },
   "validation": {
     "independentFocusedTestsExecuted": {
-      "pass": 17,
+      "pass": 19,
       "fail": 0,
       "providerType": "isolated fake Google/private storage providers; not actual OAuth acceptance"
     },
@@ -114,12 +114,12 @@
       "realProviderRequests": false
     },
     "fullCurrentMainRegressionReceiptInspected": {
-      "bytes": 40757,
-      "sha256": "fa6706bd1690bc119e41a5ced12eb47383943b6a3c7eb7f53cdfe6980b70558b",
-      "pass": 387,
+      "bytes": 40996,
+      "sha256": "cf64567c2e17f1748608a4267e4b3137a5fec4661a4b39efb25de40a293d9cf2",
+      "pass": 389,
       "fail": 0,
       "reviewerReranWholeSuite": false,
-      "scopeNote": "Final current-main hotfix integration; exact callback module/test/index freeze matches reviewed files. Receipt inspected independently. No cloudCI pass claim."
+      "scopeNote": "Final exact diagnostic-only freeze; full receipt inspected,19focused tests independently executed. No cloudCI pass claim."
     },
     "independentChromiumUI": {
       "receipt": {
@@ -202,19 +202,18 @@
   "publicSafe": true,
   "metadataDelta": {
     "status": "PASS",
-    "atUtc": "2026-12-10T20:57:43.056953+00:00",
+    "atUtc": "2026-12-10T21:18:10.806909+00:00",
     "file": "tools-home/tools/gs-performance/index.html",
     "bytes": 3205,
-    "sha256": "6481d49ffb605dd44f2e8d3d8343b18ddfa7a61598b610a267c4c2f3fb79b7ad",
+    "sha256": "2591fb0a91ae293da995c5a7b379c5dafdaa995f8032b12a8500e212834fb6aa",
     "toolId": "GS-TOOL-PERFORMANCE",
-    "release": "R2.3.1",
-    "title": "GS Live Performance Monitor · GS-TOOL-PERFORMANCE · R2.3.1",
-    "visibleLabel": "GS-TOOL-PERFORMANCE · R2.3.1 · Central Time (America/Chicago)",
+    "release": "R2.3.2",
+    "title": "GS Live Performance Monitor · GS-TOOL-PERFORMANCE · R2.3.2",
+    "visibleLabel": "GS-TOOL-PERFORMANCE · R2.3.2 · Central Time (America/Chicago)",
     "rule": "AGENTS.md:435 persistent tool name + stable ID + version; visible mobile identity",
     "checks": [
-      "R2.3.1 exact title and visible stableID match",
-      "175%header fits320/390/430pixels",
-      "390px actual screenshot visually inspected"
+      "R2.3.2 exact title and visible stableID",
+      "175%fits320/390/430;390actualscreenshot visually inspected"
     ],
     "phoneWidths": [
       320,
@@ -224,28 +223,20 @@
     "textScalePercent": 175,
     "visualReview": "Header wraps within phone width; ID,version,CentralTime and controls legible. No clipping or horizontal overflow.",
     "browserReceipt": {
-      "bytes": 356,
-      "sha256": "46a3deba931b7c760093ed207fc57356ad0880f3a29398dfef1cd425906438a3"
+      "bytes": 293,
+      "sha256": "09a589564f17a8621be5003e203ef5441c74058cf8d90b09fba6fafad5275bdb"
     },
     "screenshots": {
-      "header-320-175.png": {
-        "bytes": 30325,
-        "sha256": "c1547bf4f6baf2e9f8ad874e068c8ad6c9ae9ac59676f1085b786fa3aed4d73d"
-      },
       "header-390-175.png": {
-        "bytes": 31095,
-        "sha256": "beb24021e133d62112c5bfa9d7ca82f2856d1aeed0fb894f81213bd2c99bd7ef"
-      },
-      "header-430-175.png": {
-        "bytes": 30435,
-        "sha256": "49bf3ba96521d9ac7209739efe6b6878e16404b5c11702384a094a2385bd03a6"
+        "bytes": 31251,
+        "sha256": "09aaf10813ec5e8c7b2b00c074c1ebdc0b4da87625cb22721f1f34ef5a8941b9"
       }
     },
     "backendOrProviderChecksRepeated": false,
     "existing373Tests15Intake7BrowserProofUnchanged": true,
     "cloudCIFinalPassClaimed": false,
     "liveDeployedVersionReadbackPending": true,
-    "previousAcceptedRelease": "R2.3"
+    "previousAcceptedRelease": "R2.3.1"
   },
   "oauthCallbackCorrection": {
     "status": "PASS_NARROW_SECURITY_BOUNDARY_RECHECK",
@@ -298,5 +289,74 @@
       "sha256": "fa6706bd1690bc119e41a5ced12eb47383943b6a3c7eb7f53cdfe6980b70558b",
       "independentRerun": false
     }
+  },
+  "folderDiagnosticDelta": {
+    "status": "PASS_DIAGNOSTIC_ONLY_NO_PRIVACY_GUARD_RELAXATION",
+    "atUtc": "2026-12-10T21:18:10.806909+00:00",
+    "changedFiles": {
+      "tools-home/services/previewlock-api/gs-performance-drive-source.mjs": {
+        "bytes": 20673,
+        "sha256": "e8728aad05c19ae79bf7a7fcf2714fbad5fc896eb57e50567da1fdf2c49535fb"
+      },
+      "tools-home/services/previewlock-api/gs-performance-drive-source.test.mjs": {
+        "bytes": 18242,
+        "sha256": "7d6461aa22c505db188fa2af74236f7d5ca590dea8df7617c7b151b3dcf0ec1b"
+      },
+      "tools-home/tools/gs-performance/index.html": {
+        "bytes": 3205,
+        "sha256": "2591fb0a91ae293da995c5a7b379c5dafdaa995f8032b12a8500e212834fb6aa"
+      }
+    },
+    "purpose": "Identify exact provider metadata field mismatch after actual Google scope/account success; do not infer privacy from connector normalization or missing fields.",
+    "reportedLiveFailure": "Patched OAuth passed state/token/scope/account then rejected source_folder_not_private_owner_folder; source grant not stored. Parent reported this attempt; no actual failed-field evidence has yet been captured by this review.",
+    "guardsUnchanged": [
+      "Exact fixed folder and MIME identity",
+      "Explicit shared=false; unknown not treated false",
+      "Sole expected primary owner with explicit string email comparison",
+      "Owner-only status and APIs; callback still bound to one-use persisted state/PKCE",
+      "No new scope, broad credential reuse, ACL fallback or snake_case normalization"
+    ],
+    "diagnosticContents": "Timestamp,whitelisted metadata key names,presence/type-derived booleans,equality checks and counts only; no raw owner email,file name,IDs,OAuth code/token or document content.",
+    "exposure": "Only existing owner-authenticated status; anonymous status denied. Callback redirect carries only fixed error classification.",
+    "testsIndependentlyExecuted": {
+      "pass": 19,
+      "fail": 0,
+      "newCases": [
+        "Missing ownership stays denied with truthful unknown diagnostics and no credential saved",
+        "Explicit sharing stays denied with no new observations",
+        "Anonymous status denies diagnostic access; credential/address values not returned"
+      ]
+    },
+    "fullCurrentMainReceiptInspected": {
+      "pass": 389,
+      "fail": 0,
+      "bytes": 40996,
+      "sha256": "cf64567c2e17f1748608a4267e4b3137a5fec4661a4b39efb25de40a293d9cf2",
+      "independentFullRerun": false
+    },
+    "metadataPhoneCheck": {
+      "release": "R2.3.2",
+      "textScalePercent": 175,
+      "widths": [
+        320,
+        390,
+        430
+      ],
+      "actual390ScreenshotVisuallyInspected": true,
+      "receipt": {
+        "bytes": 293,
+        "sha256": "09a589564f17a8621be5003e203ef5441c74058cf8d90b09fba6fafad5275bdb"
+      },
+      "screenshot": {
+        "bytes": 31251,
+        "sha256": "09aaf10813ec5e8c7b2b00c074c1ebdc0b4da87625cb22721f1f34ef5a8941b9"
+      }
+    },
+    "readiness": "Ready to deploy exact diagnostics and perform one normal Google evidence probe; no authorization or live intake success is established.",
+    "limits": [
+      "Diagnostic is held in service memory and should be inspected immediately after the same-instance probe; it is not durable provider audit evidence by itself.",
+      "Actual folder fields/ACL must be observed before any ownership/privacy guard correction.",
+      "NativeAPK and original performance calculations unchanged; actual Docs ingestion and unattended end-to-end delivery remain pending."
+    ]
   }
 }
