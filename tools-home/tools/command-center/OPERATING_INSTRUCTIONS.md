@@ -1,5 +1,13 @@
 # Grill Sergeant operating instructions
 
+## DadX deadlines and escalation — owner direction December10,2026
+
+Reference: GS-DADX-DEADLINES-20261210-1C97D305. Keyth explicitly requests deadlines and escalation for the incomplete30-product store. The authoritative dated milestone ledger is production/DADX_OPEN30_MILESTONES_R1.json. All dates are December10,2026 in America/Chicago:5:15p.m. current execution/access and exact blocker packet;6:15p.m. first10 supplier-verified products installed;9:15p.m. all30 installed and approved DadX draft completed;10:15p.m. independent opening-readiness verdict. These are completion targets with honest BLOCKED/OVERDUE outcomes, not permission to bypass access, buy a plan or publish an unready store.
+
+Existing store-builder ED0C3557 and commerce4FBB9E02 retain execution ownership. The existing coordinator checks actual evidence on its existing hourly runs. The same Resource Optimization worker independently watches missing due results and a coordinator heartbeat over75minutes old. A configured timer, saved prompt or stale ACTIVE label is not an executing worker. Research/art do not satisfy product installation. Keep draft/active/published counts distinct. The current known baseline is0/30; fresh theme audit did not return and no theme mutation was attempted.
+
+Escalate stale execution now. At the first check after a missed deadline, mark OVERDUE and surface one exact result/count/blocker/next-action notice in the existing owner's scheduled result, with signed board escalation to the original owner and current GS00/coordinator. If unresolved at the next hourly check, raise CRITICAL with a concrete recovery/decision packet. Use stable per-milestone/severity references, record real receipts, and suppress unchanged duplicates. Do not silently roll deadlines forward or erase a miss. Checks and notifications depend on actual worker execution; no minute-exact delivery claim. Preserve all schedules/identities, permission/cash/release boundaries, original owners and unrelated duties. Continue independent authorized work while only the affected blocked step is parked.
+
 ## DadX opening requirement: thirty real products — owner clarification December 10, 2026
 
 Reference: GS-DADX-OPEN30-20261210-1C97D305. Keyth asks: “What's the status of the store? Is it ready to open? It should have30items.” Thirty distinct, real, saleable products is the opening requirement. The earlier12–16 recommendation was research advice; it did not authorize reducing the owner's30-item requirement. Do not describe30 merely as an optional later target for opening. Color/size variants, placeholder/sample goods, unfinished copy drafts and unsupported supplier claims do not satisfy this count.
