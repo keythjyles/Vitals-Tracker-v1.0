@@ -3,7 +3,7 @@
   "reviewer": "/root/performance_review",
   "creator": "/root",
   "independentOfCreator": true,
-  "atUtc": "2026-12-10T18:11:30.341237+00:00",
+  "atUtc": "2026-12-10T18:17:57.449131+00:00",
   "sourceBaseCommit": "e53e909a81102f0c7e34dbe31be5306e0b1a21e5",
   "sourceStatus": "READY_FOR_DEPLOYMENT_VERIFICATION",
   "overallTaskCompletionAccepted": false,
@@ -128,7 +128,7 @@
     "actualCrossAppRuntimeAcceptedByThisReport": false,
     "physicalSamsungAccepted": false,
     "acceptanceApk": {
-      "sha256": "007b6b3eba073476adf0da5f051198ce8c19eb65a7abcd2f30dfb165ff491f44",
+      "sha256": "14bb6031032a3e0975f3d8f59b19c7a5f9020b5b8966b3fde074ca0159f7922a",
       "bytes": 33171
     },
     "all14SourceAnd2ApkReceiptHashesMatch": true,
@@ -153,8 +153,8 @@
       "bytes": 26
     },
     "tools-home/services/previewlock-api/gs-performance-accounting.mjs": {
-      "sha256": "f032f6ba3346943a7616412df4943a2e312d3a741b7d6cb0139097e05b0fbd9a",
-      "bytes": 7593
+      "sha256": "c177a051c912d6b050e4852cd12ab2e52616076c75277c758b5696ad68361fda",
+      "bytes": 7786
     },
     "tools-home/services/previewlock-api/gs-performance-collectors.mjs": {
       "sha256": "8b834311cf2c082c3a51d181ee1f485f10d2a1c607671544e6e0f34aa2775ca6",
@@ -412,5 +412,56 @@
     ],
     "actualRegistryRowsValidatedByThisCodeReview": false,
     "note": "Exact historical row identities, timestamps and source hash mappings require their own source/publication receipts. This bounded code/test review does not certify the reported377registry+3nativeFB input records."
+  },
+  "boundedRestorationHarnessReview": {
+    "status": "READY_FOR_ACTUAL_EXACT_APK_CI",
+    "productionApkChanged": false,
+    "reviewedFiles": {
+      "tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
+        "sha256": "94c2dfd44d68478b530041eb8572b6e725b4f12d6d6bbf011d4670c2a8e55f48",
+        "bytes": 24396
+      },
+      "tools-home/tools/gs-performance/android/run-acceptance.sh": {
+        "sha256": "85a66f7fad7c1ac1ad4316b368faea2fe41b6d083d6d39a41bce9d653ba4ac67",
+        "bytes": 2742
+      },
+      "tools-home/tools/gs-performance/android/dist/build-receipt.json": {
+        "sha256": "b1060e0868218729808e513e915c1be003f5ad69993be1392a0c8dbbe88bbbe4",
+        "bytes": 7243
+      }
+    },
+    "acceptanceApk": {
+      "sha256": "14bb6031032a3e0975f3d8f59b19c7a5f9020b5b8966b3fde074ca0159f7922a",
+      "bytes": 33171
+    },
+    "mechanismVerified": "Android16 AOSP Instrumentation.startActivitySync creates waiter removed only by prePerformCreate/ActivityGoing; existing singleTask onNewIntent need not trigger fresh onCreate. Second synchronous restoration launch was unsafe.",
+    "primarySource": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-release/core/java/android/app/Instrumentation.java",
+    "actualCurrentJobHangLocationProven": false,
+    "fixesRechecked": [
+      "Only second startActivitySync replaced; initial new-Activity launch remains",
+      "Normal retained-Activity launch plus bounded actual resumed/root-UI own-package poll before service restoration",
+      "Actual restored overlay value assertion retained",
+      "480second host instrumentation timeout plus10second terminationgrace",
+      "Periodic evidence captures eachADBoperation bounded15seconds; EXIT/INT/TERM preserve evidence/exitcode",
+      "Exact productionAPK697 remains unchanged; new same-signed testAPK14bb is separate"
+    ],
+    "validation": [
+      "Host Bash syntax passed",
+      "All14 source entries and both APK size/hash entries independently match receipt"
+    ],
+    "actualRuntimeAccepted": false
+  },
+  "providerDelayLabelReview": {
+    "status": "PASS",
+    "runtimeFileChanges": [
+      "tools-home/services/previewlock-api/gs-performance-accounting.mjs"
+    ],
+    "assertions": [
+      "Only actual provider_delayed item reporting status triggers providerDelayed=true",
+      "Expanded source label explicitly says delayed provider counters/report time unknown",
+      "Actual100viewfixture stays100 and no interval remains vpm=null"
+    ],
+    "addsRealtimeAccessClaim": false,
+    "productionApkChanged": false
   }
 }

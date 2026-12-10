@@ -233,9 +233,23 @@ public final class OverlayAcceptance extends Instrumentation {
             click("Dismiss monitor and stop automatic refresh"); SystemClock.sleep(500);
             require(!OverlayService.running, "Dismiss stops foreground service");
             require(find("GS TOTAL VIEWS: 123,456") == null, "Dismiss removes overlay window");
-            // Restoration is user-initiated through the same visible activity entry point as notification Restore.
-            activity = startActivitySync(new Intent(target, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            // singleTask restoration delivers onNewIntent to this existing activity. startActivitySync
+            // waits for a fresh onCreate and can wait forever here; use normal launch and actual state.
             final Activity restoringActivity = activity;
+            runOnMainSync(() -> restoringActivity.startActivity(new Intent(target, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
+            boolean restoredForeground = false;
+            for (int attempt = 0; attempt < 60; attempt++) {
+                String ownActivities = shell("dumpsys activity activities");
+                boolean resumed = false;
+                for (String line : ownActivities.split("\n")) if (line.contains("ResumedActivity") && line.contains(target.getPackageName() + "/")) resumed = true;
+                AccessibilityNodeInfo current = getUiAutomation().getRootInActiveWindow();
+                restoredForeground = resumed && current != null && target.getPackageName().equals(String.valueOf(current.getPackageName()));
+                if (restoredForeground) break;
+                SystemClock.sleep(250);
+            }
+            evidence("restoration-activities.txt", shell("dumpsys activity activities"));
+            evidence("restoration-ui-packages.txt", hierarchyPackages());
+            require(restoredForeground, "Existing singleTask activity is actually foreground before restoring service");
             runOnMainSync(() -> restoringActivity.startForegroundService(new Intent(target, OverlayService.class).setAction(OverlayService.SHOW)));
             require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Monitor can be restored after dismissal");
             result.putString("stream", "OK (" + checks + " acceptance checks). Cross-app screenshot is an explicitly labelled synthetic fixture, not provider live data.\n");

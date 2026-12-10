@@ -18,8 +18,8 @@
       "bytes": 605
     },
     "app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
-      "sha256": "a9f479596b2f2a3c7a881d38fdff5642f17ff60302f306da1801c3d1c2499495",
-      "bytes": 23236
+      "sha256": "94c2dfd44d68478b530041eb8572b6e725b4f12d6d6bbf011d4670c2a8e55f48",
+      "bytes": 24396
     },
     "app/src/main/AndroidManifest.xml": {
       "sha256": "767625359a943cb1f1d7d86c79c4107784fa83153878d04b17ae89364f7a4433",
@@ -58,13 +58,13 @@
       "bytes": 7691
     },
     "run-acceptance.sh": {
-      "sha256": "856e61bfcca50a7769ed63f2287d1757a8f84f80ab2e2e2031dc249c4d460ea8",
-      "bytes": 1650
+      "sha256": "85a66f7fad7c1ac1ad4316b368faea2fe41b6d083d6d39a41bce9d653ba4ac67",
+      "bytes": 2742
     }
   },
   "apks": {
     "gs-floating-monitor-acceptance-v2.apk": {
-      "sha256": "007b6b3eba073476adf0da5f051198ce8c19eb65a7abcd2f30dfb165ff491f44",
+      "sha256": "14bb6031032a3e0975f3d8f59b19c7a5f9020b5b8966b3fde074ca0159f7922a",
       "bytes": 33171
     },
     "gs-floating-monitor-v2.apk": {
@@ -114,5 +114,15 @@
     "providerFeedConnected": false,
     "signedTodayCorrections": "starsToday and starsRevenueTodayCents accept signed safe integers; negatives remain visible with Correction label. Absolute totals/payouts remain nonnegative.",
     "perGroupEvidence": "Read stars.metricEvidence.total/today/paidOut independently, display each own as-of/source/coverage or unavailable; never substitute overall Instagram observation timestamp."
+  },
+  "boundedRestoreHarnessAmendment": {
+    "reason": "Android16 primary Instrumentation source proves startActivitySync waits for onCreate/idle; existing singleTask restore may only receive onNewIntent. Replaced second sync call with normal activity launch plus bounded observed foreground poll. Added host8minute instrumentation timeout and periodic bounded evidence capture. Exact current running-job location remains unverified until terminal logs; no production defect inferred.",
+    "primarySource": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-release/core/java/android/app/Instrumentation.java",
+    "productionApkRebuilt": false,
+    "acceptanceApkRebuilt": true,
+    "existingInProgressRuns": [
+      48608265699,
+      48612035105
+    ]
   }
 }
