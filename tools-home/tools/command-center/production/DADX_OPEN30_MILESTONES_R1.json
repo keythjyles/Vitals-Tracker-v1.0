@@ -97,6 +97,33 @@
     "deadlineChanges": "Never silently move dates or erase a miss. Record original deadline, proposed recovery target, reason and actual scoped owner direction separately.",
     "permissions": "Continue independent authorized work. Park only genuinely blocked steps. No automatic owner transfer, new worker/timer/account, paid purchase, security bypass, final theme publication or cutover."
   },
-  "escalations": [],
+  "escalations": [
+    {
+      "key": "DADX_OPEN30_STALE_EXECUTION_E0",
+      "level": "STALE_EXECUTION",
+      "at": "2026-12-10T22:26:43.310Z",
+      "reason": "No current store execution evidence; hours-old unfinished checkpoints,0/30 baseline and stalled native read.",
+      "routes": [
+        {
+          "eventId": "dadx-deadline-stale-builder-20261210-1c97d305",
+          "commit": "971ede009b06877770352f78e6070440448120db",
+          "toSessionId": "GS-A0-20261210T075934000Z-ED0C3557",
+          "state": "SUBMITTED_PENDING_READBACK"
+        },
+        {
+          "eventId": "dadx-deadline-stale-commerce-20261210-1c97d305",
+          "commit": "82dd6365cfbb1bca920ea1d4eaae042c0c31cb3c",
+          "toSessionId": "GS-A0-20261210T161441140Z-4FBB9E02",
+          "state": "SUBMITTED_PENDING_READBACK"
+        },
+        {
+          "eventId": "dadx-deadline-stale-command-20261210-1c97d305",
+          "commit": "d9fb847a72f3b88663a11ea8942a0854f997e497",
+          "toSessionId": "current GS00/coordinator board",
+          "state": "SUBMITTED_PENDING_READBACK"
+        }
+      ]
+    }
+  ],
   "lastEvaluatedAt": null
 }
