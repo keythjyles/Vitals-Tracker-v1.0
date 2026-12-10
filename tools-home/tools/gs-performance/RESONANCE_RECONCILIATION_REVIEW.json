@@ -1,0 +1,160 @@
+{
+  "schema": "GS-Ovation-R4-Independent-Reconciliation-2",
+  "status": "PASS_BOUNDED_SOURCE_AND_PHONE_UI_RECHECK",
+  "atUtc": "2026-12-10T19:27:43.380614+00:00",
+  "reviewer": "/root/performance_review",
+  "independentOfCreator": true,
+  "sourceFiles": {
+    "tools-home/services/previewlock-api/gs-performance-math.mjs": {
+      "bytes": 23288,
+      "sha256": "90a9b93034b81c0e5e0f1c4c1909f98f5724b33e126fc3bb16bde15b80ea6dfb"
+    },
+    "tools-home/services/previewlock-api/gs-performance-route.mjs": {
+      "bytes": 33135,
+      "sha256": "3d173c6f1b9da08aea71710ec2205e6d7fb5320f90e97c62647a68aa43f86d71"
+    },
+    "tools-home/services/previewlock-api/gs-performance-r2.test.mjs": {
+      "bytes": 17029,
+      "sha256": "91148c12772ca5ba09cfd8721befa40980239f9ac5d816863131e4501380d039"
+    },
+    "tools-home/services/previewlock-api/gs-performance.browser.mjs": {
+      "bytes": 6716,
+      "sha256": "1a6549181dbb698c3cf7ec223c7fa8049291dfe788ad1045c204202b6284d04b"
+    },
+    "tools-home/tools/gs-performance/app.mjs": {
+      "bytes": 39406,
+      "sha256": "1b5c9acea490bf98283a567d8d0fb7753f3a5db6f99ed2b1f43f4df6804ba36a"
+    },
+    "tools-home/tools/gs-performance/enhancements.mjs": {
+      "bytes": 14058,
+      "sha256": "5cb6f4a1373418effd764fef547ad2132c176e8a58c938ec1b79e69b36dbec60"
+    },
+    "tools-home/tools/gs-performance/guide.html": {
+      "bytes": 8102,
+      "sha256": "1d3f0e1839b6427497a50a2806996c936590c2f3f53d2d9da40dab570ee1358b"
+    }
+  },
+  "directiveEvidence": {
+    "eventId": "gs02-ovation-pr89-r4-20261210",
+    "atUtc": "2026-12-10T18:27:17.842Z",
+    "savedBoard": "/tmp/gs-board-before-final.json"
+  },
+  "currentHandoffContract": "FanScore(t)=Ovation(t)*elapsedSeconds/durationSeconds; four synchronized lines with clear units, actual conditional responses only from compatible underlying counts, absolute elapsed watch time retained.",
+  "formulaAndUnitsConclusion": {
+    "fanFormulaCorrect": true,
+    "profileScaleExplicit": true,
+    "sameKeyIsTaggedByOvationScale": true,
+    "ABComparisonUsesOneRelativeIndexScale": true,
+    "ABComparisonMixesConditionalPercentageWithRelativeIndex": false,
+    "100RelativeBaselineRequiredByCurrentHandoff": false,
+    "runningActionYieldRequiredByCurrentHandoff": false,
+    "newOptionalMetricsMustHaveSeparateNames": true
+  },
+  "resolvedFindings": [
+    {
+      "id": "R4-PROVENANCE",
+      "originalSeverity": "P2",
+      "status": "RESOLVED",
+      "fixes": [
+        "Cohort semantics version1 distinguishes declared_estimate, modelled_estimate, verified_native_counts and inconsistent_counts",
+        "Checkbox language declares assumption; conditional estimates visibly identified on graph and table",
+        "Verified claim requires explicit native_matched_counts provenance/reference/observationtime and integer counts",
+        "Fractional modelled reactions remain estimates even with otherwise valid recorded evidence",
+        "POST carries evidence and GET recomputation preserves it; source raw bins and history retained",
+        "Counts above remaining audience or known totalLikes includingzero withhold conditional/Ovation/Fan rather than clamp; relative index remains available",
+        "Negative/nonnumeric supplied sample and totalcounts rejected by input validation"
+      ]
+    },
+    {
+      "id": "R4-SPARSE-AXIS",
+      "originalSeverity": "P2",
+      "status": "RESOLVED",
+      "fixes": [
+        "Comparison uses actual numeric data minimum and maximum watch seconds,42s/57s in sparse fixture",
+        "Fractional relative-index y-axis maximum labels1.1× correctly",
+        "All A/B comparisons still use resonanceIndex; no mixing percentages andrelativeindices"
+      ]
+    }
+  ],
+  "independentValidation": {
+    "serviceR2TestsActuallyExecuted": {
+      "pass": 13,
+      "fail": 0
+    },
+    "additionalBoundedChecks": [
+      "Checkbox-only declaration stays estimated in computation and visible graph",
+      "Verified missing source evidence rejected",
+      "Fractional counts cannot become verified",
+      "Explicit recorded evidence preserved; pointwise Fan formula unchanged",
+      "Likes greater than remaining audience or knownzero total withheld without clamping",
+      "Negative/nonnumeric totalViews,totalLikes,sampleSize rejected",
+      "Relative index20 and valid relative Fan above1 retained"
+    ],
+    "chromiumActuallyExecuted": {
+      "receipt": {
+        "path": "/tmp/gs-ovation-r4-independent/receipt.json",
+        "bytes": 527,
+        "sha256": "517992e8e0c5ff44ad4f8dd7ce478f176647114c0e47da31e0c773d6c6be92ea"
+      },
+      "checks": 10,
+      "errors": [],
+      "note": "Actual isolated local service routes and frontend; added screenshot crops only in in-memory harness. OCR skipped because unchanged and previously accepted. No source or live data changed by reviewer."
+    },
+    "fullRegressionReceiptInspected": {
+      "path": "/tmp/gs-performance-post-review-tests.txt",
+      "bytes": 35979,
+      "sha256": "06c9a4ef2c5088a546a4da5c9041af39cb80c751a668807f7aaaadfb6403a6c4",
+      "pass": 342,
+      "fail": 0,
+      "independentFullRerun": false
+    }
+  },
+  "actualPhoneWidthVisualReview": {
+    "images": {
+      "four-lines-modelled-390.png": {
+        "path": "/tmp/gs-ovation-r4-independent/four-lines-modelled-390.png",
+        "bytes": 50051,
+        "sha256": "6098123485a398eff22989a6b56457ff717de056241f95c7fff022aa5c55f356"
+      },
+      "sparse-comparison-390.png": {
+        "path": "/tmp/gs-ovation-r4-independent/sparse-comparison-390.png",
+        "bytes": 15982,
+        "sha256": "63bdf36099e22d440c15d7cc93cce371db55ec5b104e7384ef989affa3a6d167"
+      },
+      "four-lines-modelled-large-390.png": {
+        "path": "/tmp/gs-ovation-r4-independent/four-lines-modelled-large-390.png",
+        "bytes": 101257,
+        "sha256": "7c522f43cbc83a32987f74d14fb02894b2cddc4682a60c85ee647af2ad649521"
+      }
+    },
+    "viewportWidth": 390,
+    "largeTextPercent": 175,
+    "observations": [
+      "Estimated-percent axis and modelled-cohort warning visibly readable and wrap correctly",
+      "Four line legend retained; sparse points remain separate rather than artificially connected",
+      "Sparse comparison labels actually read42s/57s and1.1×/0×; title consistently identifies relative index and absolute watchseconds",
+      "Enlarged copy remains within panel; graph accessible-data disclosure retained"
+    ],
+    "releaseBlockingVisualDefects": [],
+    "nonblockingLimits": [
+      "Comparison SVG tick text is smaller than main graph text at phone width; comparison values are correct and the relative-index/absolute-seconds title remains readable."
+    ]
+  },
+  "optionalProposalAnalysis": {
+    "versioned100RelativeIndex": "Optional unit convention; current× index baseline1 is explicit and satisfies this handoff. Do not replace prior values silently.",
+    "runningFanActionYield": "A separately named aggregate metric, not the pointwise FanScore specified by Keyth.",
+    "twoBinActionYieldPer100": 0.7241058122205662,
+    "twoBinActionYieldDefinition": "100*sum((binLikeCount/initialAudience)*(elapsedSeconds/durationSeconds))",
+    "coverage": "Only42s and57s bins. Modelled fractional likes; provisional partial subtotal, not full-reel yield or native measured proof."
+  },
+  "remainingSourceBlockers": [],
+  "capabilityLimits": [
+    "Recorded native-match evidence is supplied by the authorized data source; this validator checks the evidence contract and numeric consistency, not remote authenticity of an arbitrary reference. No actual matching native-cohort report is established by synthetic test fixtures.",
+    "Actual saved owner screenshot reference remains unverified relative-index data, not native conditional-response proof.",
+    "The optional partial running action yield and100-baseline convention were not added; the requested pointwise Fan formula remains intact.",
+    "Exact corrected runtime/UI deployment readback remains a separate live acceptance step. NativeAPK697 and its65actualcross-app emulator checks are unchanged; physicalSamsung remains untested."
+  ],
+  "sourceMutatedByReviewer": false,
+  "reviewReportOnlyChanges": true,
+  "nativeRebuildRequired": false
+}

@@ -358,11 +358,12 @@ export function detectLifecycleState({
  * CREATIVE RESONANCE MODULE
  * Measures relative emotional/creative effectiveness per playback timestamp bin:
  * Audience-adjusted resonance index = share of timestamped likes / fraction of audience remaining.
- * No extra elapsed-playback-time weighting.
+ * Pointwise Fan Score adds elapsed / duration weighting to the selected Ovation scale.
  * Flags small remaining audiences and sparse engagement counts.
  */
 export function validateResonanceInput(input){
   if(!Array.isArray(input.bins)||input.bins.length>10000||!numeric(input.durationSeconds)||Number(input.durationSeconds)<=0)throw Object.assign(Error('invalid_resonance_duration_or_bins'),{status:400});
+  for(const key of ['totalViews','totalLikes','sampleSize'])if(input[key]!==null&&input[key]!==undefined&&(!numeric(input[key])||Number(input[key])<0))throw Object.assign(Error('invalid_resonance_counts'),{status:400});
   let previousEnd=0;
   for(const b of [...input.bins].sort((a,b)=>Number(a.startSec)-Number(b.startSec))){
     if(!numeric(b.startSec)||!numeric(b.endSec)||Number(b.startSec)<0||Number(b.endSec)<Number(b.startSec)||Number(b.endSec)>Number(input.durationSeconds)||Number(b.startSec)<previousEnd)throw Object.assign(Error('overlapping_or_invalid_resonance_bins'),{status:400});
@@ -371,13 +372,23 @@ export function validateResonanceInput(input){
     if(b.likeCount!==null&&b.likeCount!==undefined&&(!numeric(b.likeCount)||Number(b.likeCount)<0))throw Object.assign(Error('invalid_like_count'),{status:400});
   }
   if(input.cohortCompatible===true&&(!(numeric(input.sampleSize)||numeric(input.totalViews))||!numeric(input.totalLikes)))throw Object.assign(Error('matched_cohort_counts_required'),{status:400});
+  if(input.cohortCompatible===true&&input.cohortStatus==='verified'&&!hasMatchedCohortEvidence(input.cohortEvidence))throw Object.assign(Error('matched_native_cohort_provenance_required'),{status:400});
   return true;
 }
-export function computeResonanceProfile({bins=[],totalViews=null,totalLikes=null,sampleSize=null,durationSeconds=null,cohortCompatible=false,cohortStatus='unverified',smoothingSeconds=0}) {
+const hasMatchedCohortEvidence=e=>e?.kind==='native_matched_counts'&&typeof e.sourceReference==='string'&&e.sourceReference.trim().length>0&&e.sourceReference.length<=2000&&Number.isFinite(Date.parse(e.observedAtUtc));
+export function computeResonanceProfile({bins=[],totalViews=null,totalLikes=null,sampleSize=null,durationSeconds=null,cohortCompatible=false,cohortStatus='unverified',cohortEvidence=null,smoothingSeconds=0}) {
   const fraction=(v,p)=>numeric(v)?Number(v)>1?Number(v)/100:Number(v):numeric(p)?Number(p)/100:null;
   const denominator=numeric(totalLikes)&&Number(totalLikes)>0?Number(totalLikes):null;
+  const knownTotalLikes=numeric(totalLikes)&&Number(totalLikes)>=0?Number(totalLikes):null;
+  const invalidCounts=[totalLikes,totalViews,sampleSize].some(v=>v!==null&&v!==undefined&&(!numeric(v)||Number(v)<0));
   const sample=numeric(sampleSize)?Number(sampleSize):numeric(totalViews)?Number(totalViews):null;
   const duration=numeric(durationSeconds)&&Number(durationSeconds)>0?Number(durationSeconds):null;
+  // A compatibility checkbox is a declaration, not evidence of native matching counts.
+  const modelled=/model|estimat|approxim|fixture/i.test(cohortStatus)||[sample,denominator,...bins.map(b=>b.likeCount)].some(v=>numeric(v)&&!Number.isInteger(Number(v)));
+  const incompatibleCounts=(likes,remaining)=>invalidCounts||(likes!==null&&((remaining!==null&&likes>remaining+0.000001)||(knownTotalLikes!==null&&likes>knownTotalLikes+0.000001)));
+  const inconsistentCounts=cohortCompatible===true&&bins.some(b=>{const retention=fraction(b.retentionFraction,b.retentionPct);return incompatibleCounts(numeric(b.likeCount)?Number(b.likeCount):null,retention!==null&&sample!==null?retention*sample:null);});
+  const conditionalResponseStatus=cohortCompatible!==true?'unverified':inconsistentCounts?'inconsistent_counts':modelled?'modelled_estimate':cohortStatus==='verified'&&hasMatchedCohortEvidence(cohortEvidence)?'verified_native_counts':'declared_estimate';
+  const conditionalResponseIsVerified=conditionalResponseStatus==='verified_native_counts';
   const computed=bins.map(b=>{
     const t=numeric(b.startSec)?Number(b.startSec):null,end=numeric(b.endSec)?Number(b.endSec):t;
     const retention=fraction(b.retentionFraction,b.retentionPct),likes=numeric(b.likeCount)&&Number(b.likeCount)>=0?Number(b.likeCount):null;
@@ -385,10 +396,11 @@ export function computeResonanceProfile({bins=[],totalViews=null,totalLikes=null
     const remaining=retention!==null&&sample!==null?retention*sample:null;
     const unstable=retention===null||retention<0.01||retention>1||(remaining!==null&&remaining<10);
     const index=!unstable&&share!==null?share/retention:null;
-    const conditional=!unstable&&cohortCompatible===true&&remaining>0&&likes!==null?likes/remaining*100:null;
+    const incompatible=cohortCompatible===true&&incompatibleCounts(likes,remaining);
+    const conditional=!unstable&&!incompatible&&cohortCompatible===true&&remaining>0&&likes!==null?likes/remaining*100:null;
     const ovation=cohortCompatible===true?conditional:index;
     const weight=t!==null&&duration?Math.max(0,Math.min(1,t/duration)):null;
-    const flags=[...(unstable?['unstable_remaining_audience']:[]),...(retention!==null&&retention<0.1?['small_remaining_audience']:[]),...(likes!==null&&likes<3?['sparse_like_count']:[]),...(sample===null||sample<30?['small_sample_size']:[]),...(cohortCompatible!==true?['cohort_not_verified']:[])];
+    const flags=[...(unstable?['unstable_remaining_audience']:[]),...(incompatible?['incompatible_cohort_counts']:[]),...(retention!==null&&retention<0.1?['small_remaining_audience']:[]),...(likes!==null&&likes<3?['sparse_like_count']:[]),...(sample===null||sample<30?['small_sample_size']:[]),...(cohortCompatible!==true?['cohort_not_verified']:!conditionalResponseIsVerified?[conditionalResponseStatus]:[])];
     return {startSec:t,endSec:end,elapsedWatchSeconds:t,retentionFraction:retention,retentionPct:retention===null?null:round(retention*100,4),likeCount:likes,likeShare:share,likeSharePct:share===null?null:round(share*100,4),resonanceIndex:round(index,6),ovationValue:round(ovation,6),conditionalResponsePct:round(conditional,6),fanScore:ovation!==null&&weight!==null?round(ovation*weight,6):null,watchDurationWeight:weight,absoluteWeightedWatchSeconds:ovation!==null&&t!==null?round(ovation*t,6):null,lowConfidence:flags.length>0,confidenceFlags:flags};
   }).sort((a,b)=>a.startSec-b.startSec);
   const window=[0,3,7,11].includes(Number(smoothingSeconds))?Number(smoothingSeconds):0;
@@ -407,5 +419,5 @@ export function computeResonanceProfile({bins=[],totalViews=null,totalLikes=null
     return out;
   });
   const reliable=computed.filter(b=>b.resonanceIndex!==null&&!b.confidenceFlags.includes('unstable_remaining_audience'));
-  return {metricVersion:2,totalViews:numeric(totalViews)?Number(totalViews):null,totalLikes:numeric(totalLikes)?Number(totalLikes):null,sampleSize:sample,durationSeconds:duration,cohortCompatible:cohortCompatible===true,cohortStatus,ovationScale:cohortCompatible===true?'percent_remaining_audience':'relative_like_share_index',fanScoreFormula:'Ovation(t) × elapsedSeconds / durationSeconds',globalSampleConfidence:sample>=100?'high':sample>=30?'moderate':'low',meanResonanceIndex:reliable.length?round(reliable.reduce((a,b)=>a+b.resonanceIndex,0)/reliable.length,6):null,peakReliableBin:reliable.reduce((a,b)=>!a||b.resonanceIndex>a.resonanceIndex?b:a,null),smoothingSeconds:window,rawBins:structuredClone(bins),bins:smoothed,unsmoothedBins:computed,likesCoverage:denominator?round(bins.filter(b=>numeric(b.likeCount)).reduce((a,b)=>a+Number(b.likeCount),0)/denominator,6):null};
+  return {metricVersion:2,cohortSemanticsVersion:1,totalViews:numeric(totalViews)?Number(totalViews):null,totalLikes:numeric(totalLikes)?Number(totalLikes):null,sampleSize:sample,durationSeconds:duration,cohortCompatible:cohortCompatible===true,cohortStatus,cohortEvidence:hasMatchedCohortEvidence(cohortEvidence)?structuredClone(cohortEvidence):null,conditionalResponseStatus,conditionalResponseIsVerified,ovationScale:cohortCompatible===true?'percent_remaining_audience':'relative_like_share_index',fanScoreFormula:'Ovation(t) × elapsedSeconds / durationSeconds',globalSampleConfidence:sample>=100?'high':sample>=30?'moderate':'low',meanResonanceIndex:reliable.length?round(reliable.reduce((a,b)=>a+b.resonanceIndex,0)/reliable.length,6):null,peakReliableBin:reliable.reduce((a,b)=>!a||b.resonanceIndex>a.resonanceIndex?b:a,null),smoothingSeconds:window,rawBins:structuredClone(bins),bins:smoothed,unsmoothedBins:computed,likesCoverage:denominator?round(bins.filter(b=>numeric(b.likeCount)).reduce((a,b)=>a+Number(b.likeCount),0)/denominator,6):null};
 }

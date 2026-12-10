@@ -14,7 +14,7 @@ for(const [id,platform,views] of [['acceptance_ig','instagram',83584],['acceptan
   upsertPublication(s,{publicationId:id,platform,platformAccountId:'fixture',nativePublicationId:id,publicationTitle:'ACCEPTANCE FIXTURE — '+platform,productionId:'acceptance_a',versionLabel:'Cut A',designation:'primary'});
   for(const [ago,val] of [[600000,views-207],[0,views]])appendMetricSnapshot(s,{publicationId:id,metricName:'views',metricValue:val,metricScope:'platform_native',source:'acceptance_fixture',observationTimestampUtc:new Date(Date.parse(now)-ago).toISOString()});
 }
-s.resonanceProfiles.push({publicationId:'acceptance_ig',...computeResonanceProfile({bins:[{startSec:0,endSec:1,retentionPct:100,likeCount:1},{startSec:1,endSec:2,retentionPct:90,likeCount:4},{startSec:42,endSec:43,retentionPct:21.26,likeShare:.047,likeCount:.047*169},{startSec:57,endSec:58,retentionPct:14.57,likeShare:.038,likeCount:.038*169}],totalLikes:169,totalViews:1584,sampleSize:1584,durationSeconds:61,cohortCompatible:true,cohortStatus:'acceptance_fixture_only'})});
+s.resonanceProfiles.push({publicationId:'acceptance_ig',...computeResonanceProfile({bins:[{startSec:42,endSec:43,retentionPct:21.26,likeShare:.047,likeCount:.047*169},{startSec:57,endSec:58,retentionPct:14.57,likeShare:.038,likeCount:.038*169}],totalLikes:169,totalViews:1584,sampleSize:1584,durationSeconds:61,cohortCompatible:true,cohortStatus:'acceptance_fixture_only'})});
 const store=new PerformanceStore(createMemoryAdapter(s)),authenticate=()=>({kind:'owner'});
 const route=createPerformanceRoute({store,authenticate}),extra=createPerformanceExtra({store,authenticate,evidence:{save:async(hash,bytes)=>({sha256:hash,bytes:bytes.length,path:'acceptance-fixture-only'})},env:{GS_COMMAND_SESSION_KEY:'acceptance-fixture-only'}});
 const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');if(url.pathname==='/api/gs-command/session'){res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({connected:true}));return;}if(await extra(req,res,url))return;if(await route(req,res,url))return;res.writeHead(404).end();}catch(e){res.writeHead(500).end(JSON.stringify({error:e.message}));}});
@@ -30,6 +30,9 @@ try{
   for(const tab of ['detail','compare','catalog','sources']){await page.locator('button[data-tab="'+tab+'"]').click();await page.waitForTimeout(100);checks.push('runtime tab '+tab);}
   await page.setViewportSize({width:430,height:932});await page.locator('button[data-tab="resonance"]').click();await page.getByText('Retention · Likes distribution · Ovation · Fan Score',{exact:true}).waitFor();
   assert.equal(await page.locator('.graph-legend').count(),1);for(const value of ['0','3','7','11']){await page.locator('#res-smoothing').selectOption(value);await page.waitForTimeout(100);assert.equal(await page.locator('#res-smoothing').inputValue(),value);}checks.push('four lines + raw/3/7/11 smoothing');
+  assert.ok((await page.locator('#tab-resonance').innerText()).includes('Conditional response is a modelled estimate.'));
+  const comparisonLabels=await page.locator('svg[aria-label^="Production comparison:"] text').allTextContents();
+  assert.ok(comparisonLabels.includes('42s'));assert.ok(comparisonLabels.includes('57s'));assert.ok(comparisonLabels.some(x=>/^[0-9.]+×$/.test(x)));assert.ok(!comparisonLabels.includes('0s'));checks.push('modelled cohort label + sparse absolute-time comparison scales');
   await page.screenshot({path:output+'/resonance-430.png',fullPage:false});
   await page.locator('button[data-tab="manual"]').click();await page.locator('#shot-file').waitFor();
   if(process.env.GS_PERF_TEST_OCR!=='0'){
