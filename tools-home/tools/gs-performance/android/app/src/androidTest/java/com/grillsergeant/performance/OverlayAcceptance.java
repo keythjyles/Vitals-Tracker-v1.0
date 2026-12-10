@@ -1,0 +1,135 @@
+package com.grillsergeant.performance;
+
+import android.accessibilityservice.AccessibilityServiceInfo;
+import android.app.*;
+import android.content.*;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.os.*;
+import android.provider.Settings;
+import android.view.InputDevice;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.time.Instant;
+import java.util.List;
+import org.json.JSONObject;
+
+/** Device/emulator acceptance runner. Fixture is conspicuously labelled and cleared at exit. */
+public final class OverlayAcceptance extends Instrumentation {
+    private int checks;
+    @Override public void onCreate(Bundle arguments) { super.onCreate(arguments); start(); }
+    private void require(boolean condition, String label) {
+        if (!condition) throw new AssertionError(label);
+        checks++; Bundle result = new Bundle(); result.putString("stream", "PASS " + label + "\n"); sendStatus(0, result);
+    }
+    private AccessibilityNodeInfo find(AccessibilityNodeInfo node, String description) {
+        if (node == null) return null;
+        if (description.equals(String.valueOf(node.getContentDescription()))) return node;
+        for (int i = 0; i < node.getChildCount(); i++) { AccessibilityNodeInfo found = find(node.getChild(i), description); if (found != null) return found; }
+        return null;
+    }
+    private AccessibilityNodeInfo find(String description) {
+        for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+            AccessibilityNodeInfo found = find(window.getRoot(), description); if (found != null) return found;
+        }
+        return null;
+    }
+    private AccessibilityNodeInfo waitNode(String description) {
+        for (int i = 0; i < 30; i++) { AccessibilityNodeInfo node = find(description); if (node != null) return node; SystemClock.sleep(200); }
+        return null;
+    }
+    private void click(String description) {
+        AccessibilityNodeInfo node = waitNode(description); require(node != null, "Control found: " + description);
+        require(node.performAction(AccessibilityNodeInfo.ACTION_CLICK), "Control activated: " + description); SystemClock.sleep(600);
+    }
+    private void screenshot(String filename) throws Exception {
+        Bitmap bitmap = getUiAutomation().takeScreenshot(); require(bitmap != null, "Screenshot captured: " + filename);
+        File folder = new File(getTargetContext().getExternalFilesDir(null), "acceptance"); folder.mkdirs();
+        try (FileOutputStream stream = new FileOutputStream(new File(folder, filename))) { bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream); }
+        bitmap.recycle();
+    }
+    private void drag(int x1, int y1, int x2, int y2) {
+        long at = SystemClock.uptimeMillis();
+        MotionEvent down = MotionEvent.obtain(at, at, MotionEvent.ACTION_DOWN, x1, y1, 0); down.setSource(InputDevice.SOURCE_TOUCHSCREEN); getUiAutomation().injectInputEvent(down, true); down.recycle();
+        for (int i = 1; i <= 12; i++) {
+            SystemClock.sleep(25); MotionEvent move = MotionEvent.obtain(at, SystemClock.uptimeMillis(), MotionEvent.ACTION_MOVE, x1 + (x2 - x1) * i / 12f, y1 + (y2 - y1) * i / 12f, 0);
+            move.setSource(InputDevice.SOURCE_TOUCHSCREEN); getUiAutomation().injectInputEvent(move, true); move.recycle();
+        }
+        MotionEvent up = MotionEvent.obtain(at, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x2, y2, 0); up.setSource(InputDevice.SOURCE_TOUCHSCREEN); getUiAutomation().injectInputEvent(up, true); up.recycle(); SystemClock.sleep(600);
+    }
+    @Override public void onStart() {
+        Context target = getTargetContext(); Bundle result = new Bundle(); Activity activity = null; int resultCode = Activity.RESULT_OK;
+        try {
+            require(Settings.canDrawOverlays(target), "System overlay permission actually granted");
+            JSONObject sample = new JSONObject();
+            sample.put("totalCatalogViews", 123456); sample.put("todayViews", 789); sample.put("todayBaseline", "partial"); sample.put("vpm", 12.5);
+            sample.put("viewsPerSecond", 12.5 / 60); sample.put("hourlyPace", 750); sample.put("acceleration", 1.25); sample.put("followersToday", 35);
+            sample.put("hottestVideo", new JSONObject().put("title", "ACCEPTANCE FIXTURE — NOT LIVE").put("publicationId", "fixture"));
+            sample.put("isBreakout", false); sample.put("stale", false); sample.put("observedAtUtc", Instant.now().toString()); sample.put("sourceLabel", "ACCEPTANCE FIXTURE — NOT LIVE");
+            require("123,456".equals(MonitorData.number(sample, "totalCatalogViews", 0)), "Exact view formatting");
+            require("12.5".equals(MonitorData.number(sample, "vpm", 1)), "Exact VPM formatting");
+            require("—".equals(MonitorData.number(sample, "missing", 0)), "Missing data stays unknown");
+            sample.put("zero", 0); require("0".equals(MonitorData.number(sample, "zero", 0)), "Real zero retained");
+            require(!MonitorData.stale(sample, System.currentTimeMillis()), "Fresh fixture timestamp");
+            require(MonitorData.stale(sample, System.currentTimeMillis() + 3600000), "Old observations marked stale");
+            require(target.getSharedPreferences("monitor", Context.MODE_PRIVATE).edit().clear().putString("lastSummary", sample.toString()).putString("refreshSeconds", "0").putInt("widthDp", 260).putInt("fontPercent", 100).commit(), "Fixture saved to isolated test install");
+            activity = startActivitySync(new Intent(target, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            final Activity visibleActivity = activity;
+            runOnMainSync(() -> visibleActivity.startForegroundService(new Intent(target, OverlayService.class).setAction(OverlayService.SHOW)));
+            SystemClock.sleep(1200);
+            AccessibilityServiceInfo info = getUiAutomation().getServiceInfo(); info.flags |= AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS; getUiAutomation().setServiceInfo(info);
+            require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Native overlay renders exact fixture values");
+            runOnMainSync(() -> visibleActivity.startActivity(new Intent(Settings.ACTION_SETTINGS)));
+            SystemClock.sleep(1800);
+            boolean settingsWindow = false;
+            for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+                AccessibilityNodeInfo node = window.getRoot();
+                if (node != null && "com.android.settings".equals(String.valueOf(node.getPackageName()))) settingsWindow = true;
+            }
+            require(settingsWindow, "Another application (Android Settings) is open");
+            require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Overlay remains visible above another application");
+            screenshot("overlay-above-settings.png");
+            AccessibilityNodeInfo grip = waitNode("Move monitor. Drag this title. Activate to expand or collapse.");
+            require(grip != null, "Drag handle exposed to accessibility"); Rect before = new Rect(); grip.getBoundsInScreen(before);
+            drag(before.centerX(), before.centerY(), before.centerX() + 80, before.centerY() + 150);
+            Rect after = new Rect(); waitNode("Move monitor. Drag this title. Activate to expand or collapse.").getBoundsInScreen(after);
+            require(Math.abs(after.top - before.top) > 40 || Math.abs(after.left - before.left) > 40, "Drag actually changes overlay position");
+            click("Expand monitor"); require(waitNode("Make monitor wider") != null, "Expanded width controls visible");
+            int oldWidth = target.getSharedPreferences("monitor", Context.MODE_PRIVATE).getInt("widthDp", 260);
+            click("Make monitor wider"); require(target.getSharedPreferences("monitor", Context.MODE_PRIVATE).getInt("widthDp", 260) > oldWidth, "Width preference changes");
+            click("Larger monitor text"); require(target.getSharedPreferences("monitor", Context.MODE_PRIVATE).getInt("fontPercent", 100) == 110, "Text size changes");
+            screenshot("overlay-expanded.png");
+            click("Collapse monitor"); require(waitNode("Expand monitor") != null, "Collapse returns compact controls");
+            click("Refresh saved observations"); require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Missing pairing preserves prior observation");
+            target.getSharedPreferences("monitor", Context.MODE_PRIVATE).edit().putString("platform", "instagram").commit();
+            runOnMainSync(() -> target.startService(new Intent(target, OverlayService.class).setAction(OverlayService.REFRESH)));
+            require(waitNode("GS TOTAL VIEWS: —") != null, "Offline selection change shows unknown instead of another selection's totals");
+            require(find("GS TOTAL VIEWS: 123,456") == null, "Prior catalog total is not mislabelled as selected platform");
+            require(target.getSharedPreferences("monitor", Context.MODE_PRIVATE).getString("lastSummary", "").contains("123456"), "Prior selection observation remains preserved");
+            target.getSharedPreferences("monitor", Context.MODE_PRIVATE).edit().putString("platform", "").commit();
+            runOnMainSync(() -> target.startService(new Intent(target, OverlayService.class).setAction(OverlayService.REFRESH)));
+            require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Returning to original selection restores its exact cached observation");
+            click("Dismiss monitor and stop automatic refresh"); SystemClock.sleep(500);
+            require(!OverlayService.running, "Dismiss stops foreground service");
+            require(find("GS TOTAL VIEWS: 123,456") == null, "Dismiss removes overlay window");
+            // Restoration is user-initiated through the same visible activity entry point as notification Restore.
+            activity = startActivitySync(new Intent(target, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            final Activity restoringActivity = activity;
+            runOnMainSync(() -> restoringActivity.startForegroundService(new Intent(target, OverlayService.class).setAction(OverlayService.SHOW)));
+            require(waitNode("GS TOTAL VIEWS: 123,456") != null, "Monitor can be restored after dismissal");
+            result.putString("stream", "OK (" + checks + " acceptance checks). Cross-app screenshot is an explicitly labelled synthetic fixture, not provider live data.\n");
+            result.putInt("checksPassed", checks);
+        } catch (Throwable failure) {
+            result.putString("stream", "FAIL after " + checks + " checks: " + failure.getClass().getSimpleName() + ": " + failure.getMessage() + "\n");
+            resultCode = Activity.RESULT_CANCELED;
+        } finally {
+            target.stopService(new Intent(target, OverlayService.class));
+            target.getSharedPreferences("monitor", Context.MODE_PRIVATE).edit().clear().commit();
+            if (activity != null) { final Activity closing = activity; runOnMainSync(closing::finish); }
+        }
+        finish(resultCode, result);
+    }
+}

@@ -1,0 +1,58 @@
+# GS Floating Monitor — native Android v2
+
+This is the actual native `TYPE_APPLICATION_OVERLAY` implementation. An installed PWA alone cannot draw above other Android applications. User installation and `SYSTEM_ALERT_WINDOW` approval remain mandatory phone actions.
+
+User guide: [install.html](install.html). Install **dist/gs-floating-monitor-v2.apk** only. The separate acceptance APK is for an isolated emulator/test device and is not needed on Keyth's phone.
+
+## Runtime
+
+- Android package `com.grillsergeant.performance`, version 2.0 / code 2, minimum API26 and target API36.
+- Plain Android Java, no third-party app runtime, ads, telemetry, paid SDK or new scheduled worker.
+- A user-started foreground service with `specialUse` type maintains a draggable, nonfocusable overlay. Ordinary underlying apps remain usable outside its bounded touch surface. Android may hide overlays on protected screens.
+- Collapsed total views/today growth/current VPM/hottest video; breakout VPS/hourly pace/VPM-per-minute acceleration/followers today. Width220–400dp, text80–150%, collapse/expand, manual refresh, optional adaptive30–900-second choices, visible source-observation timestamp/stale state, dashboard/settings/dismiss controls. The effective width is capped to the usable display.
+- No boot receiver, automatic background start, wake lock or battery-exemption request. Automatic saved-data GETs pause while the screen is off and stop with dismissal. Failed network requests back off. Only one request is in flight. A changed selection discards the old in-flight response.
+- Dismissal stops the service and offers a regular Restore notification; tapping Restore first opens the visible activity, then starts the service, respecting newer Android foreground-start restrictions. App icon restoration also works if notifications are unavailable.
+- API calls use fixed HTTPS GS host, standard TLS, no redirects, bounded response size and timeouts. Read-only device token encrypted with Android Keystore AES-GCM; keys are non-exportable. App backups are disabled. No tokens or pairing codes are logged.
+
+## Pairing contract
+
+1. App generates random PKCE verifier/challenge and state, saving only pending pairing state in private preferences for ten minutes.
+2. External normal browser opens `/tools/gs-performance/pair.html?challenge=...&state=...`, using the existing owner Command cookie. No embedded Google sign-in or copied owner token.
+3. Owner page POSTs `/api/gs-performance/widget/pair` with challenge/state and existing owner CSRF headers. Response `{code,expiresAtUtc}` is one use and short lived.
+4. Browser opens `gsperformance://pair?code=...&state=...`; app requires an exact pending state and expiry.
+5. App POSTs `/api/gs-performance/widget/exchange` with code/verifier over HTTPS; stores returned `{token,expiresAtUtc}` encrypted. No bearer token in the custom-scheme URL.
+6. App GETs `/api/gs-performance/widget?platform=...&publicationId=...` with read-only Bearer token. It never accesses admin APIs. Individual publication takes precedence over platform.
+
+Expected response: `totalCatalogViews`, `todayViews`, `todayBaseline`, `vpm`, `viewsPerSecond`, `hourlyPace`, `acceleration`, `followersToday`, `hottestVideo:{title,publicationId}`, `isBreakout`, `observedAtUtc`, `stale`, optional `staleAfterSeconds`, `sourceLabel`, `publications`, `platforms`. Missing numeric fields stay unknown. The app does not invent midnight baselines or calculate catalog totals independently of the service.
+
+## Reproduce build
+
+Linux, Java runtime21 with `keytool`, Python3, internet access, and about200MB SDK download/cache required. No Gradle/JDK compiler installation is needed: pinned Eclipse ECJ uses the installed JRE, then official Android aapt2/D8/zipalign/apksigner build the package.
+
+```bash
+GS_ANDROID_BUILD_DIR=/absolute/private/build-cache tools-home/tools/gs-performance/android/build.sh
+```
+
+Pinned source packages are checked by SHA256: Android platform36 revision2, build-tools36.0.0 and ECJ3.33.0. Compiler/tool versions and APK hashes are recorded in `dist/build-receipt.json`. Repeated signed APK bytes can differ because signing algorithms include nondeterminism; source hashes and certificate fingerprint bind each actual build.
+
+The first build creates a private installation signing key and random password **outside the repository** under the private build cache. Reuse and privately back up both files for in-place updates. Never commit them. Alternative key paths: `GS_ANDROID_KEYSTORE`, `GS_ANDROID_KEY_PASSWORD_FILE`, optional `GS_ANDROID_KEY_ALIAS`. A CI build's disposable certificate must not replace the established phone-install certificate. The public certificate fingerprint in the receipt is safe to share; the key/password are not.
+
+## Actual runtime acceptance
+
+`ci-workflow-proposal.yml` is an unscheduled proposed integration for the existing GitHub repository. Root must copy it to the actual `.github/workflows` path before it can run. Its mere presence is not a test result.
+
+The separate custom instrumentation APK uses the same signing certificate as its paired app APK. It runs only when explicitly installed and invoked through Android instrumentation, with overlay permission granted in that isolated emulator. **No fixture or fixture-loading exported Intent exists in the user application.** No fake-data mode or test server is part of the user APK. Only the test APK writes its conspicuously labelled synthetic fixture directly to the isolated target app's private preferences; it clears the fixture on exit.
+
+The runner checks exact formatting, real zero versus unknown, observation-age staleness, then opens the real Settings application behind the real overlay, checks both windows, takes screenshots, drags the overlay, expands/collapses, adjusts width/text, exercises manual refresh retention without pairing, dismisses and restores. It does not mutate the production database or use a provider token. A successful runtime log must contain `OK (` and screenshots must independently show the overlay above Settings. The test's existence or an APK signature pass is not runtime acceptance.
+
+Pending manual Samsung checks: install actual phone APK, existing-account pairing return, owner-granted Appear on top/notifications, observed live readout, drag above Facebook/Instagram/Gemini, font/collapse/width, screen-off/resume, dismiss/restore. An API36 emulator is not a physical Galaxy S25 Ultra or Android17 test.
+
+## Primary platform references verified December10, 2026
+
+- https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW
+- https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY
+- https://developer.android.com/develop/background-work/services/fgs/service-types#special-use
+- https://developer.android.com/about/versions/15/behavior-changes-15#fgs-start-restrictions
+- https://developer.android.com/privacy-and-security/keystore
+- https://www.samsung.com/us/support/troubleshoot/TSG10004868/
+- https://www.samsung.com/us/support/answer/ANS10003636/

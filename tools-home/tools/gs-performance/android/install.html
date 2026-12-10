@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install the GS floating monitor</title><style>
+:root{color-scheme:dark}body{background:#000;color:#fff;font:22px/1.55 system-ui,sans-serif;max-width:780px;margin:0 auto;padding:24px}h1,h2{line-height:1.2;color:#ffdc00}a{color:#80caff;text-underline-offset:4px}.download{display:block;background:#ffdc00;color:#000;padding:18px;border-radius:10px;font-weight:800;text-decoration:none;text-align:center}li{margin:16px 0}button,summary{font:inherit;min-height:48px}table{border-collapse:collapse;width:100%;font-size:19px}th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #777}p,li{overflow-wrap:anywhere}.note{border-left:5px solid #ffdc00;padding:0 16px}details{margin:24px 0}footer{font-size:17px;color:#ddd}code{font-size:18px}
+</style></head><body>
+<h1>GS Floating Monitor</h1>
+<p>A movable performance display for your Samsung Galaxy S25 Ultra. It stays above ordinary apps after you grant Android’s floating access.</p>
+<a class="download" href="dist/gs-floating-monitor-v2.apk" download>Download the Android app</a>
+<p><a href="../">Open the full dashboard</a></p>
+<h2>Install and connect</h2>
+<ol>
+<li>Download the app above, open the downloaded file, then tap <strong>Install</strong>. If Android asks, allow this download source to install this app. This is a direct installation, rather than a Play Store listing.</li>
+<li>Open <strong>GS Floating Monitor</strong> from your apps.</li>
+<li>Tap <strong>1. Pair with my dashboard</strong>. Your normal browser opens. Use your existing Command sign-in if requested, then approve this device’s read-only monitor connection. Return to the app when the browser offers it.</li>
+<li>Tap <strong>2. Allow display over other apps</strong>. Turn on <strong>GS Floating Monitor</strong>, then return to the app. Samsung may call this <strong>Appear on top</strong>.</li>
+<li>Tap <strong>3. Allow restore notification</strong> and allow notifications so Restore is easy to find.</li>
+<li>Tap <strong>Show monitor</strong>, then open Instagram, Facebook, Gemini or another app.</li>
+</ol>
+<p class="note">Installation and the floating permission require your taps on the phone. The app cannot grant these Android permissions itself.</p>
+<h2>Use the floating display</h2>
+<table><thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+<tr><td>Yellow title</td><td>Drag to move. Tap to expand or collapse.</td></tr>
+<tr><td>↻</td><td>Refresh saved observations now.</td></tr>
+<tr><td>+ / −</td><td>Expand or collapse the display.</td></tr>
+<tr><td>↗</td><td>Open the full dashboard.</td></tr>
+<tr><td>×</td><td>Dismiss the display and stop automatic refresh.</td></tr>
+<tr><td>Expanded A− / A+</td><td>Change text size.</td></tr>
+<tr><td>Narrower / Wider</td><td>Change the monitor width.</td></tr>
+<tr><td>Expanded ⚙</td><td>Open settings and choose a video or platform.</td></tr>
+</tbody></table>
+<p>To restore a dismissed monitor, use <strong>Restore</strong> in its notification, or reopen the app and tap <strong>Show monitor</strong>.</p>
+<h2>Choose what to watch</h2>
+<p>Open the app or the monitor’s ⚙ button. Under <strong>Monitor selection</strong>, choose the entire catalog, a platform or an individual video. Tap <strong>Apply settings and refresh</strong>. Individual-video selection takes priority over the platform selection. The video list populates after the first successful dashboard refresh.</p>
+<p>In <strong>Size and refresh</strong>, change width, text size and automatic refresh. <strong>Adaptive</strong> checks saved data every minute during a breakout and every five minutes otherwise. You can select 30 seconds, one minute, five minutes, fifteen minutes or manual only. Network errors progressively slow retries. Automatic refresh pauses with the screen off and stops when dismissed.</p>
+<h2>Read the numbers</h2>
+<p>The compact display prioritizes total views, today’s increase, current views per minute and the hottest video. A breakout adds views per second, hourly pace, acceleration and new followers today.</p>
+<p><strong>—</strong> means unavailable. <strong>0</strong> means a reported zero. <strong>PARTIAL</strong> means today’s growth starts from the first available observation, rather than a verified midnight baseline. The dashboard uses Central Time.</p>
+<p>The timestamp is the last underlying observation, rather than the time the app checked the server. <strong>STALE</strong> means the observations are too old for the source’s expected cadence. Provider reporting can be delayed. Refreshing the monitor cannot make a provider release newer statistics.</p>
+<details><summary>If something needs attention</summary>
+<p><strong>Installation blocked:</strong> Review the phone’s installation prompt. If Samsung Auto Blocker blocks this direct installation, its screen explains the required owner decision. You can return your installation-source settings to their previous state after installing. This app does not change security settings.</p>
+<p><strong>Floating access not listed:</strong> Open Samsung Settings → Apps → ⋮ → Special access → Appear on top, find GS Floating Monitor and enable it.</p>
+<p><strong>Pairing did not return:</strong> Reopen the app and tap Pair again. Pairing links expire quickly. Use the browser where you normally sign in to Command.</p>
+<p><strong>Monitor disappeared:</strong> Tap Restore in the notification, or open the app and tap Show monitor. Android may stop an app or restrict overlays on secure screens. After a restart, open the app once; it does not automatically start at boot.</p>
+<p><strong>Missing or old numbers:</strong> Open the full dashboard to check source status. If pairing expired, tap Pair again. Offline failures retain the last observation and show its age.</p>
+<p><strong>Another permission screen blocks taps:</strong> Dismiss the monitor, finish the system permission, then restore it.</p>
+</details>
+<h2>Device access</h2>
+<p>The app requests internet access, permission to appear over other apps, a visible foreground-service notification and notification permission. It does not request access to your screen contents, contacts, microphone, camera, location or accessibility services. Pairing grants only the saved monitor readout; it cannot edit your dashboard or publish posts. Its token is encrypted using Android Keystore and is excluded from Android backups.</p>
+<footer><p>Direct-install version 2.0 · Android 8 or later · Target API 36. A successful build is separate from actual device acceptance; release evidence records the emulator and Samsung checks actually completed.</p><p>Official references: <a href="https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW">Android floating permission</a> · <a href="https://www.samsung.com/us/support/troubleshoot/TSG10004868/">Samsung Appear on top</a> · <a href="https://www.samsung.com/us/support/answer/ANS10003636/">Samsung installation controls</a></p></footer>
+</body></html>

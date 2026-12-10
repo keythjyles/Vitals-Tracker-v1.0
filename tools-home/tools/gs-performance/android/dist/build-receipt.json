@@ -1,0 +1,75 @@
+{
+  "schema": "GS-Android-Build-2",
+  "targetSdk": 36,
+  "minSdk": 26,
+  "version": "2.0",
+  "builder": "Pinned ECJ + official Android SDK aapt2/D8/apksigner",
+  "sources": {
+    ".gitignore": {
+      "sha256": "75fb78c687d3782400c560ed58ef5f2c0cc96a895c7be7b890acc09118b88086",
+      "bytes": 123
+    },
+    "README.md": {
+      "sha256": "c307db6aa26da7df72e467893ba06b5d98bfa9721246bc3feafeab6ca128372b",
+      "bytes": 7104
+    },
+    "app/src/androidTest/AndroidManifest.xml": {
+      "sha256": "aa1a7946b373d18ce9662bef2c0c058041990a77ca92c1b6195853c39ec8ef51",
+      "bytes": 605
+    },
+    "app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
+      "sha256": "0364a06caf06e8e964a07b7cbae2a6b1c270f693b0c415a55a7087733f5813c6",
+      "bytes": 11282
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "sha256": "767625359a943cb1f1d7d86c79c4107784fa83153878d04b17ae89364f7a4433",
+      "bytes": 1968
+    },
+    "app/src/main/java/com/grillsergeant/performance/Api.java": {
+      "sha256": "168e1d0f232c8532b85093accc3db16b6228d92f2ada4b2d7a522d40fcaff4d0",
+      "bytes": 2850
+    },
+    "app/src/main/java/com/grillsergeant/performance/MainActivity.java": {
+      "sha256": "7e25de768b500decd95989f5d5efc161850f6705df36d7fddcb2e27b9ad51dd4",
+      "bytes": 14063
+    },
+    "app/src/main/java/com/grillsergeant/performance/MonitorData.java": {
+      "sha256": "60d805b234a52dddfd58644ef36ec813f9fe6b08a8f7b1f26ca02a07a8dadb82",
+      "bytes": 1823
+    },
+    "app/src/main/java/com/grillsergeant/performance/OverlayService.java": {
+      "sha256": "d244f0b3a09762fd22c0209fd28bb12a1cde430786a8839050a1f65f363ca469",
+      "bytes": 19789
+    },
+    "app/src/main/java/com/grillsergeant/performance/SecureToken.java": {
+      "sha256": "06ab321002949d0791875304fc56cb608712193ab95b0c371c9b98fb21cd2a99",
+      "bytes": 2778
+    },
+    "build.sh": {
+      "sha256": "2fac476ab455a15e109d57a1d5911767ba73368dde8ac052f652756ed8fa34f1",
+      "bytes": 6436
+    },
+    "ci-workflow-proposal.yml": {
+      "sha256": "cc9cb3ce7a67c0160cec97199cf6d5876f064400521cf47227616ecd9f2142cb",
+      "bytes": 5182
+    },
+    "install.html": {
+      "sha256": "1c2fec4b9c96d2667745133779d2a5d55bb5495185681a2ffaa1c35fc436aac0",
+      "bytes": 7120
+    }
+  },
+  "apks": {
+    "gs-floating-monitor-acceptance-v2.apk": {
+      "sha256": "72875f03b7890a55b9a35956303c2fa212addcfdbf8987a333f7d6f81174a226",
+      "bytes": 24979
+    },
+    "gs-floating-monitor-v2.apk": {
+      "sha256": "1b434e66ade21f2399b32aa7125b6024fa7676ed87608b67dc52cc9b162d13a6",
+      "bytes": 57747
+    }
+  },
+  "signatureVerification": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Grill Sergeant Private Installation, O=GS, C=US\nSigner #1 certificate SHA-256 digest: e090520d834309a433587b5bffee32ba0e0911deea7042b48140764ed726c472\nSigner #1 certificate SHA-1 digest: d3245c546306fb87d6930c5216728fd43909c178\nSigner #1 certificate MD5 digest: 78e8145dc22e7977169cccc6033fc341\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: 17d6925488ee168c4f3efd1b3d176e34f2c076da7999803181079afae2836ab3\nSigner #1 public key SHA-1 digest: d1f394acf901b56c53322b4b17739c31c106d058\nSigner #1 public key MD5 digest: 7146e4895bde71a13163c321462949ab\n",
+  "runtimeAcceptance": "NOT_RUN by build; separate actual emulator/device receipt required",
+  "physicalSamsungAcceptance": "NOT_RUN",
+  "signingKey": "Private external build cache; never commit signing files or password"
+}
