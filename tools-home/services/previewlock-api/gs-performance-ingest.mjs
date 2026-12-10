@@ -15,7 +15,8 @@ export function ingestBatch(state,batch) {
     if(!['platform_native','cross_post_combined','facebook_specific','instagram_specific'].includes(input.metricScope))throw Error('explicit_metric_scope_required');
     const platform=input.platform,acct='acct_'+platform+'_'+String(input.platformAccountId||'gs'),id='pub_'+platform+'_'+input.nativePublicationId;
     const productionId=input.productionId||'prod_'+platform+'_'+input.nativePublicationId;
-    upsertAccount(state,{accountId:acct,platform,displayName:input.platformAccountId||'Grill Sergeant',externalAccountId:input.platformAccountId||'gs',connectionStatus:batch.source==='metricool_mcp'?'connected':'manual_only',sourceProvider:batch.source,lastCheckedAtUtc:batch.observedAtUtc});
+    const priorAccount=state.accounts.find(a=>a.accountId===acct),metadataOnly=batch.source==='publishing_registry_metadata';
+    upsertAccount(state,{accountId:acct,platform,displayName:input.platformAccountId||'Grill Sergeant',externalAccountId:input.platformAccountId||'gs',connectionStatus:metadataOnly&&priorAccount?priorAccount.connectionStatus:batch.source==='metricool_mcp'?'connected':'manual_only',sourceProvider:metadataOnly&&priorAccount?priorAccount.sourceProvider:batch.source,lastCheckedAtUtc:metadataOnly?priorAccount?.lastCheckedAtUtc||null:batch.observedAtUtc});
     upsertProduction(state,{productionId,title:input.publicationTitle||input.nativePublicationId,category:input.contentCategory||'Fatherhood',assetVersion:input.versionLabel||'Unmapped'});
     const pub=upsertPublication(state,{...input,publicationId:id,productionId,accountId:acct,publicationTitle:input.publicationTitle||input.nativePublicationId,dataSource:batch.source,designation:input.designation||'unclassified',versionLabel:input.versionLabel||'Unmapped',collectionStatus:'active'});
     for(const [name,value] of Object.entries(input.metrics||{})){

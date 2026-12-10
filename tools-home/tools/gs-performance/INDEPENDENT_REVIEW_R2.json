@@ -3,7 +3,7 @@
   "reviewer": "/root/performance_review",
   "creator": "/root",
   "independentOfCreator": true,
-  "atUtc": "2026-12-10T18:05:12.784013+00:00",
+  "atUtc": "2026-12-10T18:11:30.341237+00:00",
   "sourceBaseCommit": "e53e909a81102f0c7e34dbe31be5306e0b1a21e5",
   "sourceStatus": "READY_FOR_DEPLOYMENT_VERIFICATION",
   "overallTaskCompletionAccepted": false,
@@ -95,6 +95,12 @@
         "downward correction remains negative, distinct from unknown"
       ],
       "fixtureOnly": true
+    },
+    "independentlyExecutedHistoryDeltaTest": {
+      "passed": 1,
+      "failed": 0,
+      "pattern": "Verified first-import",
+      "additionalRuntimeAssertions": "Mapping/clock/source/status preserved and0metric snapshots"
     }
   },
   "visualReview": {
@@ -159,8 +165,8 @@
       "bytes": 11059
     },
     "tools-home/services/previewlock-api/gs-performance-ingest.mjs": {
-      "sha256": "a2178b31989aee8ec90ecd2dc71ab078306f1d134c3408006f1e49c9f1ffcad6",
-      "bytes": 9319
+      "sha256": "0c76c01ed58fa2307ecad7206679abbe0e17bd43ad6697bc8ac859b0db7e0c77",
+      "bytes": 9607
     },
     "tools-home/services/previewlock-api/gs-performance-math.mjs": {
       "sha256": "5bb80f0cfcb770d4c581fca333c1174c254ec604ac4b9fcc36ec6d413fdece22",
@@ -187,8 +193,8 @@
       "bytes": 7570
     },
     "tools-home/services/previewlock-api/gs-performance-store.mjs": {
-      "sha256": "a7403e77f31f2cdb60130e1f795a50b55f251f537ef19157987f457ed42f73cc",
-      "bytes": 25047
+      "sha256": "76c08bd1e5464537b8f3684d834d14c00746850683a05b4e164a4789a716239f",
+      "bytes": 25544
     },
     "tools-home/services/previewlock-api/gs-youtube.mjs": {
       "sha256": "e96e76a66c4bb0edf63d6b3c6faad48559c3699f1fb666bf6e8c645d064b7226",
@@ -211,8 +217,8 @@
       "bytes": 4669
     },
     "tools-home/tools/gs-performance/README.md": {
-      "sha256": "b2d0fdb61f363f5d9dfdcb9364352b0a656bdc503d52b4862f6b4aae8b7bd6b6",
-      "bytes": 5369
+      "sha256": "fe496a2c3ba68336d7c79b97ee01318c8ca7c0cf8073d75189cb67cd25c3507a",
+      "bytes": 6185
     },
     "tools-home/tools/gs-performance/android/README.md": {
       "sha256": "601b27da9504637891e2ade2f98963a4d9a149bfe7a99fcad5f1c2db0bc0487a",
@@ -379,5 +385,32 @@
       "/tmp/gs-stars-independent-browser/stars-period-only-390.png"
     ],
     "browserResult": "Nine checks passed: unknowns/period-zero remain unknown in unrelated balances; exact known cents and known payout0;320/390/430 at100% and175%; negative corrections retained. Actual images inspected."
+  },
+  "historyMappingDeltaReview": {
+    "status": "READY_FOR_DEPLOYMENT_VERIFICATION",
+    "changedFiles": [
+      "tools-home/services/previewlock-api/gs-performance-ingest.mjs",
+      "tools-home/services/previewlock-api/gs-performance-store.mjs",
+      "tools-home/tools/gs-performance/README.md"
+    ],
+    "testFile": {
+      "path": "tools-home/services/previewlock-api/gs-performance-r2.test.mjs",
+      "sha256": "6338384e468018b3bc774548b00d2194aba115f244a2b31a072f45c8c4d04e71",
+      "bytes": 13005
+    },
+    "independentlyExecutedFocusedTest": {
+      "pattern": "Verified first-import",
+      "passed": 1,
+      "failed": 0
+    },
+    "independentAdditionalAssertions": [
+      "First-created verified production/version/designation flags persist",
+      "Provider Unmapped/false-override refresh cannot clear verified mapping",
+      "Metadata-only batch preserves existing actual account connectionStatus/sourceProvider/lastCheckedAtUtc",
+      "First metadata-only account lastCheckedAtUtc remains null",
+      "Test imports produce0metric snapshots"
+    ],
+    "actualRegistryRowsValidatedByThisCodeReview": false,
+    "note": "Exact historical row identities, timestamps and source hash mappings require their own source/publication receipts. This bounded code/test review does not certify the reported377registry+3nativeFB input records."
   }
 }

@@ -90,3 +90,10 @@ test('real HTTP pair/exchange read token is one-use, cannot mutate, cannot bypas
     const summary=await (await fetch(base+'/api/gs-performance/summary',{headers:{authorization:'Bearer owner'}})).json();assert.equal(summary.totalCatalogViews,100);
   }finally{await new Promise(r=>server.close(r));}
 });
+
+test('Verified first-import release mapping survives repeated provider refresh without invented observations',()=>{
+ const s=emptyState();const b={schema:'GS-Performance-Observation-Batch-2',source:'publishing_registry_metadata',observedAtUtc:'2026-12-10T18:00:00Z',publications:[{platform:'facebook',platformAccountId:'fb',nativePublicationId:'known',metricScope:'facebook_specific',productionId:'verified-cut-a',versionLabel:'Cut A',designation:'primary',manualProductionOverride:true,manualVersionOverride:true,manualDesignationOverride:true,metrics:{}}]};
+ ingestBatch(s,b);for(const time of ['18:01:00','18:02:00'])ingestBatch(s,{...b,source:'metricool_mcp',observedAtUtc:'2026-12-10T'+time+'Z',publications:[{...b.publications[0],productionId:'generic-provider',versionLabel:'Unmapped',designation:'unclassified',manualProductionOverride:false,manualVersionOverride:false,manualDesignationOverride:false}]});
+ assert.equal(s.publications[0].productionId,'verified-cut-a');assert.equal(s.publications[0].versionLabel,'Cut A');assert.equal(s.publications[0].designation,'primary');assert.equal(s.metricSnapshots.length,0);
+ ingestBatch(s,{...b,source:'publishing_registry_metadata',observedAtUtc:'2026-12-10T18:03:00Z'});assert.equal(s.accounts[0].connectionStatus,'connected');assert.equal(s.accounts[0].sourceProvider,'metricool_mcp');
+});
