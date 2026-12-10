@@ -1,0 +1,110 @@
+{
+  "schema": "GS-Storage-Recovery-Candidate-Manifest-1",
+  "id": "GS-STORAGE-20261210-R01",
+  "workerSession": "GS-A0-20261206T192519252Z-BZS2N9C6",
+  "observedAt": "2026-12-10T08:26:11.624501+00:00",
+  "mode": "REVIEW_ONLY_NO_DELETION",
+  "restartScopeVerified": false,
+  "ledgerUpdatedAt": "2026-12-06T19:34:55.631Z",
+  "historicalVerifiedReclaimedBytes": 11268096,
+  "currentVerifiedReclaimedBytes": null,
+  "newRemovedFiles": 0,
+  "newReclaimedBytes": 0,
+  "trashReclaimedBytes": 0,
+  "candidates": [
+    {
+      "assetId": "scratch:f30389a5763288521dcba7e2",
+      "providerId": "/workspace/scratch/sxlock-ui-test_SFX_v01.wav",
+      "bytes": 576044,
+      "allocatedBytes": 577536,
+      "sha256": "638dc44ff1efe0df4e5a9dd53990d3b3cb2531c90784e8e437d5d0d9282154d7",
+      "categoryInLedger": "E",
+      "proposedAction": "HOLD_REVIEW",
+      "reason": "Existing recipe supports test export association, not current disposal eligibility. Source/project/backup dependencies unresolved.",
+      "recipe": "/workspace/scratch/sxlock-ui-test_SFX_v01.json"
+    },
+    {
+      "assetId": "scratch:024e52d1098c99b40f1d51c4",
+      "providerId": "/workspace/scratch/sxlock-ui-test_SFX_v01 (2).mp4",
+      "bytes": 1035677,
+      "allocatedBytes": 1036288,
+      "sha256": "0a54bfc6e983204b705dfd0c72045de2d8b54c72933d48a5af9f26799b85261b",
+      "categoryInLedger": "E",
+      "proposedAction": "HOLD_REVIEW",
+      "reason": "Existing recipe supports test export association, not current disposal eligibility. Source/project/backup dependencies unresolved.",
+      "recipe": "/workspace/scratch/sxlock-ui-test_SFX_v01.json"
+    },
+    {
+      "assetId": "scratch:2aafeb89cd9efad1fdc43f72",
+      "providerId": "/workspace/scratch/sxlock-ui-test_SFX_v01 (1).mp4",
+      "bytes": 975286,
+      "allocatedBytes": 978944,
+      "sha256": "94c613de1955fa3d1bbe11c43e789e258b246b2b65b6f3fe65b77e2009daf0a0",
+      "categoryInLedger": "E",
+      "proposedAction": "HOLD_REVIEW",
+      "reason": "Existing recipe supports test export association, not current disposal eligibility. Source/project/backup dependencies unresolved.",
+      "recipe": "/workspace/scratch/sxlock-ui-test_SFX_v01.json"
+    },
+    {
+      "assetId": "scratch:fb387bd91b3effb9368499eb",
+      "providerId": "/workspace/scratch/Slide_test_3_CapLock_pass_01.mp4",
+      "bytes": 8456629,
+      "allocatedBytes": 8458240,
+      "sha256": "7bb00918b8cbb8fb2682bf96c65ce7080453e3b1b5834063cb5285ba0b42ca76",
+      "categoryInLedger": "E",
+      "proposedAction": "HOLD_REVIEW",
+      "reason": "Existing recipe supports test export association, not current disposal eligibility. Source/project/backup dependencies unresolved.",
+      "recipe": "/workspace/scratch/CapLock-project.json"
+    },
+    {
+      "assetId": "scratch:471c49f47b4125d5c27b0100",
+      "providerId": "/workspace/scratch/REGRESSION_TEST_16490.wav",
+      "bytes": 12542636,
+      "allocatedBytes": 12546048,
+      "sha256": "880c4a62f1660b1e1cfee57ea74b88dab502bf4c6dfa34bb351bbb348e9c0b61",
+      "categoryInLedger": "D",
+      "proposedAction": "HOLD_REVIEW",
+      "reason": "Exact recipe identifies generated test export; current dependency/preservation evidence and independent review incomplete. Regression file reappears despite historic QUARANTINED state.",
+      "recipe": "/workspace/scratch/sxlock-regression.json"
+    },
+    {
+      "assetId": "scratch:cc645451a121397bccbb134d",
+      "providerId": "/workspace/scratch/sxlock-ui-test_SFX_v01.mp4",
+      "bytes": 145464,
+      "allocatedBytes": 147456,
+      "sha256": "ae8a9e58d0bc549fa24720f7b43c99ebf6278f0800bb9de5c899710a7d50ecbe",
+      "categoryInLedger": "E",
+      "proposedAction": "HOLD_REVIEW",
+      "reason": "Existing recipe supports test export association, not current disposal eligibility. Source/project/backup dependencies unresolved.",
+      "recipe": "/workspace/scratch/sxlock-ui-test_SFX_v01.json"
+    }
+  ],
+  "preserve": [
+    "all active B cuts and nine Five Things / seven Confession derivative packages",
+    "all original narration/music/footage and reusable stems/layers",
+    "incomplete CH03 and unresolved E",
+    "intentional backups, exact finals/publication receipts",
+    "all unrelated personal records"
+  ],
+  "nextCondition": "Existing GS00 must record worker-specific cleanup restart scope; then refresh final/source preservation and dependencies, obtain independent exact-manifest review, and use verified provider capability. Do not retry historical successful transactions.",
+  "families": [
+    {
+      "name": "Regression test reappearance",
+      "bytes": 12542636,
+      "state": "HOLD_RECONCILE_CURRENT_SAVINGS"
+    },
+    {
+      "name": "CapLock generated test composite",
+      "bytes": 8456629,
+      "state": "HOLD_PRESERVATION_DEPENDENCIES"
+    },
+    {
+      "name": "SxLock generated test exports",
+      "bytes": 2732471,
+      "state": "HOLD_PRESERVATION_DEPENDENCIES"
+    }
+  ],
+  "candidateLogicalBytes": 23731736,
+  "verifiedDeletionEligibleBytes": 0,
+  "accountingNote": "Regression recipe calls this a temporary test fixture. Reconcile historical production-savings classification; do not count tooling test fixtures as production savings. A present file is not evidence of who restored it or when."
+}
