@@ -34,7 +34,7 @@ const errorMessage = error => ({communications_reload_required: 'Messages change
 function targets() {
  if (!state) return;
  const form = $('#compose').elements;
- $('#destinations').textContent = ['keyth', 'timmy'].filter(id => form[id].checked).map(id => {
+ $('#destinations').textContent = ['keyth', 'timmy', 'levi'].filter(id => state.contacts[id] && form[id].checked).map(id => {
   const person = state.contacts[id]; return person.name + ': ' + [person.phone, person.email].filter(Boolean).join(' · ');
  }).join(' | ');
  const text = form.text.value;
@@ -76,13 +76,17 @@ function emailRepliesReady() {
  return state?.sms.repliesConnected === true && state?.replyRouting?.relayConfigured === true && state?.emailConnected === true;
 }
 function replyExplanation() {
- if (state.sms.provider !== 'textbelt') return 'Check replies retrieves messages and delivery receipts from your connected providers.';
- if (emailRepliesReady()) return 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.';
- if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding needs setup. Replies work on messages sent after this update.';
- return 'SMS reply setup is needed. Check replies can still check delivery receipts and email replies.';
+ const initiative = state.contacts.levi ? ' Initiative replies are saved in this inbox; forwarding to a response agent is not connected yet.' : '';
+ if (state.sms.provider !== 'textbelt') return 'Check replies retrieves messages and delivery receipts from your connected providers.' + initiative;
+ if (emailRepliesReady()) return 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.' + initiative;
+ if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding needs setup. Replies work on messages sent after this update.' + initiative;
+ return 'SMS reply setup is needed. Check replies can still check delivery receipts and email replies.' + initiative;
 }
 async function load({settings = true} = {}) {
  state = await api(); $('#workspace').hidden = false; $('#signin').hidden = true;
+ $('#levi-recipient').hidden = !state.contacts.levi;
+ if (state.contacts.levi) $('#levi-recipient-name').textContent = state.contacts.levi.name;
+ else $('#compose').elements.levi.checked = false;
  $('#connections').textContent = 'SMS: ' + (state.sms.enabled && state.sms.credentialsSaved ? 'ready' : 'setup needed') +
   ' · Email: ' + (state.emailConnected ? 'ready' : 'connection needed') + ' · App inbox: ready' + (emailRepliesReady() ? ' · Replies: email' : '');
  $('#reply-routing-help').textContent = replyExplanation();
@@ -138,7 +142,7 @@ $('#compose').addEventListener('input', event => {
  targets();
 });
 $('#compose').addEventListener('submit', event => { event.preventDefault(); run(async () => {
- const fields = event.target.elements, payload = {recipients: ['keyth', 'timmy'].filter(id => fields[id].checked),
+ const fields = event.target.elements, payload = {recipients: ['keyth', 'timmy', 'levi'].filter(id => state.contacts[id] && fields[id].checked),
   channels: ['inapp', 'email', 'sms', 'smtp'].filter(channel => fields[channel].checked), subject: fields.subject.value, text: fields.text.value};
  if (!payload.recipients.length || !payload.channels.length) throw Error('Choose a recipient and at least one channel.');
  const signature = JSON.stringify(payload);

@@ -9,13 +9,14 @@ const {resolve} = require('node:path');
  const {emptyCommunications} = await load('gs-comms-store.mjs');
  const {CommandError} = await load('gs-command.mjs');
  const {SmsError} = await load('gs-comms-clicksend.mjs');
- let connected = false, sends = 0, revision = 1, rejectKey = false, mailReady = false, mailReadFails = false, data = emptyCommunications(); const verifications = [], env = {};
+ let connected = false, sends = 0, revision = 1, rejectKey = false, mailReady = false, mailReadFails = false, failAuthorizationReadback = false, data = emptyCommunications(); const verifications = [], env = {};
  data.contacts.keyth.phone = '+15551234567'; data.contacts.keyth.smsConsent = true;
  data.sms = {username: 'fixture', apiKey: 'synthetic-key', from: '+18005551234', enabled: true, emailGateway: false};
  for (let index = 0; index < 105; index++) data.messages.push({id: 'saved-fixture-' + index, subject: index === 104 ? '<img src=x onerror=alert(1)>' : 'Earlier message ' + index,
   text: 'Saved fixture ' + index, direction: 'incoming', at: '2026-12-04T12:00:00Z'});
  const store = {async read() { return {data: structuredClone(data), rev: String(revision)}; },
-  async save(next, rev) { if (rev !== String(revision)) throw new CommandError(409, 'communications_reload_required'); data = structuredClone(next); return String(++revision); },
+  async save(next, rev) { if (rev !== String(revision)) throw new CommandError(409, 'communications_reload_required'); data = structuredClone(next); ++revision;
+   if (failAuthorizationReadback) { failAuthorizationReadback = false; throw Error('Synthetic interrupted authorization response after durable save'); } return String(revision); },
   async update(change) { const current = await store.read(), next = await change(current.data); if (!next) return current; return {data: next, rev: await store.save(next, current.rev)}; }};
  const communications = createCommunications({store, env, authenticate: () => connected ? {kind: 'owner'} : null,
   gmail: {isConfigured: async () => mailReady, list: async () => { if (mailReadFails) throw Error('synthetic mail read unavailable'); return {messages: []}; }}, smsProvider: settings => ({async verify() { verifications.push(structuredClone(settings)); if (rejectKey) throw new SmsError('textbelt_account_unavailable'); },
@@ -156,6 +157,44 @@ const {resolve} = require('node:path');
   await page.getByText('Shorten this text to three SMS segments or fewer.', {exact: true}).waitFor(); assert.equal(sends, 1);
   await page.locator('#compose textarea').fill('Corrected synthetic send'); await page.locator('#send').click();
   await page.getByText('Delivery is unconfirmed. Check the receipts before sending again.', {exact: true}).waitFor(); assert.equal(sends, 2);
+  // Participant completes one real form action; reload and subsequent messaging reuse that saved authorization.
+  const participantPage = await context.newPage(); participantPage.on('pageerror', error => errors.push(error.message));
+  const participantUrl = 'http://127.0.0.1:' + server.address().port + '/command/initiative/';
+  connected = false; await participantPage.goto(participantUrl);
+  await participantPage.locator('#signin').waitFor({state: 'visible'}); assert.equal(await participantPage.locator('#workspace').isVisible(), false);
+  connected = true; await participantPage.reload(); await participantPage.getByText('SMS authorization ready.', {exact: true}).waitFor();
+  const agreement = participantPage.locator('input[name=agree]'); assert.equal(await agreement.isChecked(), false);
+  for (const width of [390, 360, 320]) {
+   await participantPage.setViewportSize({width, height: 844});
+   assert.equal(await participantPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, JSON.stringify(await participantPage.evaluate(() => [...document.querySelectorAll('body *')].map(el => ({tag:el.tagName,id:el.id,x:el.getBoundingClientRect().x,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width})).filter(el => el.width > 0 && el.right > innerWidth))));
+   assert.equal(await participantPage.locator('#save-authorization').evaluate(el => el.getBoundingClientRect().height >= 44), true);
+  }
+  await participantPage.locator('input[name=participantName]').fill('Participant Fixture');
+  await participantPage.locator('input[name=phone]').fill('202-555-0123');
+  await participantPage.locator('#save-authorization').click(); assert.equal(data.contacts.levi, undefined);
+  await agreement.check(); const sendsBeforeConsent = sends; failAuthorizationReadback = true;
+  await participantPage.locator('#save-authorization').click();
+  await participantPage.getByText('SMS authorization saved. No text was sent.', {exact: true}).waitFor();
+  assert.equal(data.initiative.smsAuthorizations.length, 1); assert.equal(data.contacts.levi.smsConsent, true);
+  assert.equal(data.contacts.levi.phone, '+12025550123'); assert.equal(sends, sendsBeforeConsent);
+  await participantPage.reload(); await participantPage.getByText('SMS authorization ready.', {exact: true}).waitFor();
+  assert.equal(await participantPage.locator('#authorization').isVisible(), false);
+  assert.match(await participantPage.locator('#authorization-status').innerText(), /SMS authorized for \+12025550123/);
+  assert.match(await participantPage.locator('#saved-explanation').innerText(), /without asking you again/);
+  await participantPage.getByRole('button', {name: 'Pause texts', exact: true}).click();
+  await participantPage.getByText('Texts paused. Your earlier authorization remains on record.', {exact: true}).waitFor();
+  assert.equal(data.contacts.levi.smsConsent, false); assert.equal(await agreement.isChecked(), false);
+  assert.equal(data.initiative.smsAuthorizations.length, 1);
+  await participantPage.reload(); await participantPage.getByText('SMS authorization ready.', {exact: true}).waitFor();
+  assert.equal(await agreement.isChecked(), false); assert.equal(data.contacts.levi.smsConsent, false);
+  await participantPage.locator('html').evaluate(el => { el.style.fontSize = '200%'; });
+  assert.equal(await participantPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, JSON.stringify(await participantPage.evaluate(() => [...document.querySelectorAll('body *')].map(el => ({tag:el.tagName,id:el.id,x:el.getBoundingClientRect().x,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width})).filter(el => el.width > 0 && el.right > innerWidth))));
+  assert.equal(await participantPage.evaluate(() => localStorage.length + sessionStorage.length), 0);
+  await participantPage.close();
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  assert.equal(await page.locator('#levi-recipient').isVisible(), true);
+  assert.equal(await page.locator('#levi-recipient-name').innerText(), 'Participant Fixture');
+  assert.match(await page.locator('#reply-routing-help').innerText(), /forwarding to a response agent is not connected yet/);
   assert.deepEqual(errors, []); assert.deepEqual(external, []);
   console.log('PASS: 390/360/320px send-first composer in view, collapsed settings with retained draft, visible private inbox, escaped content, older-message access, separate key save with invalid contact, saved-key lock/replacement/cancel/reload, Textbelt provider draft isolation, ambiguous-send dedup, preflight correction; synthetic providers only');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }

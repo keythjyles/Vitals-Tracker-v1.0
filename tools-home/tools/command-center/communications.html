@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>GS Messages · GS-TOOL-COMMS · R1.4</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
-<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.4</small></div><a href="/command/">Command Center</a></header>
+<title>GS Messages · GS-TOOL-COMMS · R1.5</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
+<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.5</small></div><a href="/command/">Command Center</a></header>
 <p id="notice" role="status" aria-live="polite">Connecting…</p><a id="signin" href="/oauth/gs-command/start" hidden>Sign in with your existing Google connection</a>
 <main id="workspace" hidden>
 <p id="connections"></p>
 <section id="composer-panel" aria-labelledby="compose-title"><h2 id="compose-title">Send a message</h2>
 <form id="compose">
-<fieldset><legend>To</legend><label class="check"><input type="checkbox" name="keyth" checked>Keyth</label><label class="check"><input type="checkbox" name="timmy">Timmy</label></fieldset>
+<fieldset><legend>To</legend><label class="check"><input type="checkbox" name="keyth" checked>Keyth</label><label class="check"><input type="checkbox" name="timmy">Timmy</label><label id="levi-recipient" class="check" hidden><input type="checkbox" name="levi"><span id="levi-recipient-name">Initiative</span></label></fieldset>
 <p id="destinations" class="muted"></p>
 <fieldset><legend>Send through</legend><label class="check"><input type="checkbox" name="inapp" checked>App inbox</label><label class="check"><input type="checkbox" name="sms">SMS</label><label class="check"><input type="checkbox" name="email">Email</label></fieldset>
 <label>Message<textarea name="text" rows="4" maxlength="12000" required></textarea></label>
 <details id="message-options"><summary>Subject and email-to-text</summary><label>Subject<input name="subject" value="GS message" maxlength="300"></label><label class="check"><input type="checkbox" name="smtp">Email to text</label></details>
 <p id="segments" class="muted"></p><div class="actions"><button id="new-message" type="button">New message</button><button id="send">Send message</button></div></form></section>
 <details id="settings-panel"><summary>Settings</summary>
+<p><a href="/command/initiative/">Initiative · SMS authorization</a></p>
 <section aria-labelledby="key-title"><h2 id="key-title">SMS API key</h2><p><a href="/command/messages/key/">Open key page</a></p><p id="key-summary">Checking saved key…</p>
 <p id="key-status" role="status" aria-live="polite"></p>
 <form id="key-editor" autocomplete="off">

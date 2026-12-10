@@ -6,6 +6,7 @@ import {createCommunicationsStore} from './gs-comms-store.mjs';
 import {createClickSend, SmsError, smsSegments} from './gs-comms-clicksend.mjs';
 import {createTextbelt} from './gs-comms-textbelt.mjs';
 import {createTextbeltInbound, replyInbox} from './gs-comms-inbound.mjs';
+import {initiativeView, authorizeInitiative, pauseInitiative, hasInitiativeSmsConsent} from './gs-initiative.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
 const messagePattern = /^[a-zA-Z0-9_-]{16,80}$/;
 const digest = value => createHash('sha256').update(stable(value)).digest('hex');
@@ -195,7 +196,9 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    '/command/messages/app.mjs': ['communications.mjs', 'text/javascript; charset=utf-8'],
    '/command/messages/style.css': ['communications.css', 'text/css; charset=utf-8'],
    '/command/messages/key/': ['communications-key.html', 'text/html; charset=utf-8'],
-   '/command/messages/key.mjs': ['communications-key.mjs', 'text/javascript; charset=utf-8']};
+   '/command/messages/key.mjs': ['communications-key.mjs', 'text/javascript; charset=utf-8'],
+   '/command/initiative/': ['initiative.html', 'text/html; charset=utf-8'],
+   '/command/initiative/app.mjs': ['initiative.mjs', 'text/javascript; charset=utf-8']};
   if (Object.hasOwn(files, url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
    const [name, type] = files[url.pathname], body = await readFile(new URL('../../tools/command-center/' + name, import.meta.url));
    res.writeHead(200, {'content-type': type, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff',
@@ -217,6 +220,10 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    const actor = authenticate?.(req);
    if (!actor) return json(res, 401, {error: 'unauthorized'});
    if (actor.kind !== 'owner') return json(res, 403, {error: 'owner_communications_required'});
+   if (url.pathname === '/api/gs-comms/initiative' && req.method === 'GET') {
+    const current = await store.read();
+    return json(res, 200, {initiative: initiativeView(current.data), rev: current.rev, version: 1});
+   }
    if (url.pathname === '/api/gs-comms/key' && req.method === 'GET') {
     const current = await store.read(); return json(res, 200, {sms: safeSms(current.data.sms), rev: current.rev});
    }
@@ -225,11 +232,27 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     const before = url.searchParams.has('before') ? Number(url.searchParams.get('before')) : current.data.messages.length;
     if (!Number.isSafeInteger(before) || before < 0 || before > current.data.messages.length) fail(400, 'invalid_message_page');
     return json(res, 200, {...safeView(current.data, before), rev: current.rev, mailbox: GS_MAILBOX,
-     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.4,
+     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.5,
      replyRouting: {mode: 'email-preferred', relayConfigured: Boolean(replyInbox(env)), monitorExecution: 'external-event-watch'}});
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
+   if (url.pathname === '/api/gs-comms/initiative/authorize') {
+    const current = await store.read(), data = structuredClone(current.data), phone = contactPhone(input.phone);
+    if (!phonePattern.test(phone)) fail(400, 'participant_phone_invalid');
+    const result = authorizeInitiative(data, input, phone, new Date(clock()).toISOString());
+    if (!result.changed) return json(res, 200, {initiative: initiativeView(current.data), rev: current.rev, idempotent: true});
+    if (input.rev !== current.rev) fail(409, 'communications_reload_required');
+    const rev = await store.save(data, current.rev);
+    return json(res, 200, {initiative: initiativeView(data), rev, saved: true, readbackVerified: true});
+   }
+   if (url.pathname === '/api/gs-comms/initiative/pause') {
+    const current = await store.read(), data = structuredClone(current.data);
+    if (input.rev !== current.rev) fail(409, 'communications_reload_required');
+    const changed = pauseInitiative(data, input, new Date(clock()).toISOString());
+    const rev = changed ? await store.save(data, current.rev) : current.rev;
+    return json(res, 200, {initiative: initiativeView(data), rev, saved: true});
+   }
    if (url.pathname === '/api/gs-comms/key') {
     const current = await store.read(); if (input.rev !== current.rev) fail(409, 'communications_reload_required');
     const data = structuredClone(current.data), selectedProvider = input.provider;
@@ -261,7 +284,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
      if (phone && !phonePattern.test(phone)) fail(400, id + '_phone_invalid');
      data.contacts[id] = {name: id === 'keyth' ? 'Keyth' : 'Timmy', email, phone, smsConsent: person.smsConsent === true && Boolean(phone)};
     }
-    if (data.contacts.keyth.phone && data.contacts.keyth.phone === data.contacts.timmy.phone) fail(400, 'duplicate_phone');
+    const phones = Object.values(data.contacts).map(person => person.phone).filter(Boolean);
+    if (new Set(phones).size !== phones.length) fail(400, 'duplicate_phone');
     const sms = input.sms || {}, selectedProvider = sms.provider || providerName(data.sms);
     if (!['clicksend', 'textbelt'].includes(selectedProvider)) fail(400, 'invalid_sms_provider');
     const changedProvider = selectedProvider !== providerName(data.sms), from = selectedProvider === 'textbelt' ? '' : cleanPhone(sms.from);
@@ -290,7 +314,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    const subject = input.subject || 'GS message';
    if (typeof subject !== 'string' || !subject.trim() || subject.length > 300 || /[\r\n\0]/.test(subject)) fail(400, 'invalid_subject');
    const recipients = [...new Set(input.recipients || [])], channels = [...new Set(input.channels || [])].sort();
-   if (!recipients.length || recipients.length > 2 || recipients.some(id => !['keyth', 'timmy'].includes(id)) ||
+   if (!recipients.length || recipients.length > 3 || recipients.some(id => !['keyth', 'timmy', 'levi'].includes(id)) ||
        !channels.length || channels.some(channel => !['inapp', 'email', 'sms', 'smtp'].includes(channel)) ||
        (channels.includes('sms') && channels.includes('smtp'))) fail(400, 'invalid_message_route');
    if (url.pathname.endsWith('/events') && (channels.length !== 1 || channels[0] !== 'inapp')) fail(403, 'cloud_events_are_inapp_only');
@@ -304,8 +328,10 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    const data = structuredClone(current.data), receipts = [];
    for (const recipient of recipients) for (const channel of channels) {
     const person = data.contacts[recipient];
+    if (!person) fail(400, 'recipient_not_configured');
     if (channel === 'email' && !person.email) fail(400, 'recipient_email_required');
     if (['sms', 'smtp'].includes(channel) && (!person.phone || !person.smsConsent)) fail(400, 'recipient_sms_consent_required');
+    if (['sms', 'smtp'].includes(channel) && recipient === 'levi' && !hasInitiativeSmsConsent(data)) fail(400, 'recipient_sms_consent_required');
     if (['sms', 'smtp'].includes(channel) && smsSegments(channel === 'smtp' ? subject + '\n' + input.text : input.text).segments > 3) fail(400, 'sms_exceeds_three_segments');
     if (channel === 'sms' && (!data.sms.enabled || !data.sms.apiKey ||
         (providerName(data.sms) === 'clicksend' && (!data.sms.from || !data.sms.username)))) fail(409, 'sms_not_enabled');
@@ -322,6 +348,11 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    for (let index = 0; index < receipts.length; index++) {
     const receipt = receipts[index]; if (receipt.channel === 'inapp') continue;
     try {
+     if (receipt.recipient === 'levi' && ['sms', 'smtp'].includes(receipt.channel)) {
+      const latest = await store.read();
+      if (!hasInitiativeSmsConsent(latest.data) || latest.data.contacts.levi.phone !== receipt.destination)
+       throw new SmsError('recipient_sms_consent_required');
+     }
      if (receipt.channel === 'sms') Object.assign(receipt, await smsProvider(data.sms).send(receipt.destination, message.text, message.id));
      else {
       const to = receipt.channel === 'smtp' ? receipt.destination + '@sms.clicksend.com' : receipt.destination;

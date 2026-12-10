@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Initiative · GS-TOOL-INITIATIVE · R1</title><link rel="stylesheet" href="/command/messages/style.css"><script type="module" src="./app.mjs"></script></head>
+<body class="initiative-page"><header><div><h1>Initiative</h1><small>GS-TOOL-INITIATIVE · R1</small></div><a href="/command/">Your dashboard</a></header>
+<p>Your goals. Your pace. Your next step.</p>
+<p id="notice" role="status" aria-live="polite">Opening SMS authorization…</p>
+<a id="signin" href="/oauth/gs-command/start" hidden>Open your existing dashboard sign-in</a>
+<main id="workspace" hidden>
+<section aria-labelledby="sms-title"><h2 id="sms-title">SMS authorization</h2>
+<p id="participant-intro"></p><p id="authorization-status" role="status"></p>
+<form id="authorization" autocomplete="off">
+<label>Who is recording this?<select name="approvalSource"><option value="participant-on-owner-browser">I am the participant</option><option value="owner-reported-participant-approval">Keyth is recording the participant’s approval</option></select></label>
+<label>Participant’s name<input name="participantName" autocomplete="name" maxlength="100" required></label>
+<label>Participant’s mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Mobile number" required></label>
+<label id="approval-reference-field" hidden>Approval note<textarea name="approvalReference" rows="2" maxlength="1000"></textarea></label>
+<p id="authorization-terms"></p>
+<label class="check"><input name="agree" type="checkbox" required><span id="agreement-label">I am the person named above. I use this number and agree to these texts.</span></label>
+<div class="actions"><button id="save-authorization">Save my SMS authorization</button></div>
+</form>
+<p id="saved-explanation" hidden>Your authorization is saved. KeythChat can use it for the covered messages without asking you again.</p>
+<div class="actions"><button id="change-authorization" type="button" hidden>Change number or authorization</button><button id="pause-authorization" type="button" hidden>Pause texts</button><button id="refresh-authorization" type="button">Refresh status</button></div>
+<p class="muted">Saving records permission without sending a text. It does not turn on a new reminder schedule or add other people to your network.</p>
+</section>
+<p><a href="/command/messages/">Open messages and receipts</a></p>
+</main></body></html>
