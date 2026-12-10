@@ -1,7 +1,7 @@
 {
   "schema": "GS-Private-Docs-Intake-Independent-Review-1",
   "status": "PASS_SOURCE_AND_PHONE_UI_PENDING_REAL_GOOGLE_AUTH_AND_LIVE_IMPORT",
-  "atUtc": "2026-12-10T20:36:01.747Z",
+  "atUtc": "2026-12-10T20:43:52.547Z",
   "reviewer": "/root/performance_review",
   "independentOfCreator": true,
   "parentReportedIntegrationBase": "18ae62374f169d9cb80447ec92bb681534077f10",
@@ -193,5 +193,51 @@
   ],
   "reviewerRuntimeEdits": false,
   "reviewArtifactFilesOnly": true,
-  "publicSafe": true
+  "publicSafe": true,
+  "metadataDelta": {
+    "status": "PASS",
+    "atUtc": "2026-12-10T20:43:52.547Z",
+    "file": "tools-home/tools/gs-performance/index.html",
+    "bytes": 3201,
+    "sha256": "8027393bd1ec547b0c629419bf049cdfa0944e6c8667f3878062687fb356ca74",
+    "toolId": "GS-TOOL-PERFORMANCE",
+    "release": "R2.3",
+    "title": "GS Live Performance Monitor · GS-TOOL-PERFORMANCE · R2.3",
+    "visibleLabel": "GS-TOOL-PERFORMANCE · R2.3 · Central Time (America/Chicago)",
+    "rule": "AGENTS.md:435 persistent tool name + stable ID + version; visible mobile identity",
+    "checks": [
+      "Exact ID/version and175%header fits320",
+      "Exact ID/version and175%header fits390",
+      "Exact ID/version and175%header fits430"
+    ],
+    "phoneWidths": [
+      320,
+      390,
+      430
+    ],
+    "textScalePercent": 175,
+    "visualReview": "Header wraps within phone width; ID,version,CentralTime and controls legible. No clipping or horizontal overflow.",
+    "browserReceipt": {
+      "bytes": 341,
+      "sha256": "0e0bd638d67aa926c0f1288cd3db3170e5228370da7b36efd8aad76b3c2f6770"
+    },
+    "screenshots": {
+      "header-320-175.png": {
+        "bytes": 30507,
+        "sha256": "5ecc6d0263e82a143c7d5b1070d2002bc9f001acaef6e90a5392c8e924cf72ed"
+      },
+      "header-390-175.png": {
+        "bytes": 30827,
+        "sha256": "79254822e19ca3f3383d12adbeb008b469854e5ad57335c324ab23024ecad17d"
+      },
+      "header-430-175.png": {
+        "bytes": 30312,
+        "sha256": "5c6c91f8e66d5e79d7fa3caf1fe5a715fa49767f2d61c2ea136bfb2c367768d9"
+      }
+    },
+    "backendOrProviderChecksRepeated": false,
+    "existing373Tests15Intake7BrowserProofUnchanged": true,
+    "cloudCIFinalPassClaimed": false,
+    "liveDeployedVersionReadbackPending": true
+  }
 }
