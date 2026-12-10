@@ -53,7 +53,7 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
    'Hey Levi, what went a little better lately? We can build on that, or make the next step smaller. - KeythChat',
    'KeythChat here, Levi. You can message anytime. Replies may take time. What would you like help getting unstuck with?'
   ];
-  const text = prompts[Math.floor(Date.parse(today.day + 'T12:00:00Z') / 86400000) % prompts.length];
+  const text = prompts[Math.floor(Date.parse(today.day + 'T12:00:00Z') / 86400000) % prompts.length] + ' Reply STOP to pause.';
   let end = Math.floor(now / 3600000) * 3600000;
   do { end += 3600000; } while (local(end).day === today.day && local(end).time < '20:00');
   const result = await deliveries.command({action: 'create', id: taskId, runtime: input.runtime, recipients: ['levi'], testOnly: false,
@@ -145,7 +145,7 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
   const body = (testRequest ? 'Initiative TEST to Keyth only: ' : 'Initiative urgent message from Levi: ') + text + (location ? '\nLocation supplied for this request: ' + location : '');
   let task = existing;
   if (!task) {
-   const created = await deliveries.command({action: 'create', id: taskId, runtime: input.runtime, recipients, testOnly: input.testOnly === true,
+   const created = await deliveries.command({action: 'create', id: taskId, runtime: input.runtime, recipients, testOnly: input.testOnly === true, previousTaskId: input.previousTaskId,
     text: body, subject: 'Initiative urgent network message', dueAt: new Date(clock()).toISOString(), request: {source: input.source, operationId: input.id, locationSource: location ? 'supplied-for-this-request' : null, requestAt: new Date(clock()).toISOString()}});
    task = created.tasks.find(t => t.id === taskId);
   } else if (task.text !== body || task.testOnly !== (input.testOnly === true)) fail(409, 'initiative_operation_conflict');

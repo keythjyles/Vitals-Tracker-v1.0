@@ -78,9 +78,13 @@ export function createInitiativeDelivery({store, dispatch, reconcile, clock = Da
     const request = input.request;
     if (request && (!['participant-in-owner-browser', 'owner-reported-participant', ...(input.testOnly === true ? ['owner-authorized-test'] : [])].includes(request.source) || !/^[A-Za-z0-9_-]{16,80}$/.test(request.operationId || '') || !Number.isFinite(Date.parse(request.requestAt)) || ![null, 'supplied-for-this-request'].includes(request.locationSource))) fail(400, 'invalid_network_request');
     const payload = {recipients, text: input.text.trim(), subject: input.subject.trim(), dueAt: dueAt.toISOString(), testOnly: input.testOnly === true,
-     ...(expiresAt ? {expiresAt: expiresAt.toISOString()} : {}), ...(request ? {request: {source: request.source, operationId: request.operationId, locationSource: request.locationSource, requestAt: request.requestAt}} : {})};
+     ...(expiresAt ? {expiresAt: expiresAt.toISOString()} : {}), ...(request ? {request: {source: request.source, operationId: request.operationId, locationSource: request.locationSource, requestAt: request.requestAt, ...(input.previousTaskId ? {previousTaskId: input.previousTaskId} : {})}} : {})};
     const hash = fingerprint(payload);
     if (existing) { if (existing.fingerprint !== hash) fail(409, 'delivery_task_id_conflict'); selected = existing; return null; }
+    if (request) {
+     const previous = tasks.filter(t => t.id.startsWith('initiative-urgent-') && t.request?.operationId).at(-1);
+     if (previous && (input.previousTaskId !== previous.id || !['ACCEPTED', 'DELIVERED', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(deliveryState(data, previous, now)))) fail(409, 'network_previous_request_reconcile');
+    }
     if (tasks.length >= 500) fail(413, 'initiative_delivery_archive_required');
     selected = {id: input.id, ...payload, fingerprint: hash, createdAt: timestamp, createdBy: input.runtime, attempt: 1,
      messageId: messageId(input.id, 1), lease: null, handovers: []};

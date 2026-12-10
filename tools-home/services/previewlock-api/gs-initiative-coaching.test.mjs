@@ -163,3 +163,14 @@ test('daily quiet hours and a resumed preference apply to already saved tasks', 
  const enabled=await call(f,'/profile',operation('routine',{id:'fixture-resume-routine-01',enabled:true,time:'10:00',expectedVersion:p.routine.version}));
  assert.equal(enabled.body.profile.routine.startsOn,'2026-12-13');assert.equal((await call(f,'/profile',prepare)).body.prepared,false);
 });
+
+test('concurrent new urgent identities can create only one initial intent and one reconciled successor', async () => {
+ const f=fixture(), request=operation('urgent',{runtime:'work',text:'Concurrent owner fixture',testOnly:true,source:'owner-authorized-test'});
+ const initial=await Promise.all([call(f,'/urgent',{...request,id:'fixture-urgent-race-a01'}),call(f,'/urgent',{...request,id:'fixture-urgent-race-b01'})]);
+ assert.equal(initial.filter(r=>r.status===200).length,1);assert.equal(initial.filter(r=>r.status===409).length,1);
+ let tasks=(await call(f,'/tasks')).body.tasks;assert.equal(tasks.length,1);assert.equal(f.sends.length,1);
+ const previousTaskId=tasks[0].id;
+ const successor=await Promise.all([call(f,'/urgent',{...request,id:'fixture-urgent-race-c01',previousTaskId}),call(f,'/urgent',{...request,id:'fixture-urgent-race-d01',previousTaskId})]);
+ assert.equal(successor.filter(r=>r.status===200).length,1);assert.equal(successor.filter(r=>r.status===409).length,1);
+ tasks=(await call(f,'/tasks')).body.tasks;assert.equal(tasks.length,2);assert.equal(f.sends.length,2);
+});
