@@ -22,7 +22,7 @@ export function scopedViewPoints(pub,state,atIso=null) {
   const scope=['platform_native','cross_post_combined','facebook_specific','instagram_specific'].find(scope=>all.some(s=>s.metricScope===scope))||all[0]?.metricScope;
   // Switching sources is not a comparable interval. Select one consistent source/definition.
   const scoped=all.filter(s=>s.metricScope===scope);
-  const source=scoped.some(s=>s.source==='youtube_data_api_v3')?'youtube_data_api_v3':scoped.sort((a,b)=>Date.parse(a.observationTimestampUtc)-Date.parse(b.observationTimestampUtc)).at(-1)?.source;
+  const source=scoped.sort((a,b)=>Date.parse(a.observationTimestampUtc)-Date.parse(b.observationTimestampUtc)||(a.source==='youtube_data_api_v3'?1:0)-(b.source==='youtube_data_api_v3'?1:0)).at(-1)?.source;
   return {scope,points:scoped.filter(s=>s.source===source).sort((a,b)=>Date.parse(a.observationTimestampUtc)-Date.parse(b.observationTimestampUtc))};
 }
 export function countedPublications(state,{platform='',publicationId='',atIso=null}={}) {
