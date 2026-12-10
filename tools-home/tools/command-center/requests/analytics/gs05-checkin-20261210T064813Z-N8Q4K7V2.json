@@ -1,0 +1,14 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261210T064813Z-N8Q4K7V2",
+    "type": "checkin",
+    "status": "PAUSED",
+    "supportOnly": true,
+    "text": "Read current COMMAND rev 0166241e9a516f70000000338214c31 via exact read request gs05-read-20261210T064813Z commit 5bebc553f26f91b0c13e6e02e1505cde75071ad0 PUSH run 48490381004 board-delivery job 148959585707, path matched, HTTP200. Canonical board protocol R7, production protocol/templates and operating instructions, current owners/events reviewed. Prior check-in f0f3d02d87ff7b6e04bffa58b7008fe04abecc4d matching PUSH job 148934862435 confirmed persisted=true/readbackVerified=true, saved lastCheckin 2026-12-10T05:53:35.847Z matches fresh board. U1/2/3/5 CORRECTIONS, U4 BLOCKED; all five assigned separate reviewer GS-A5-20261206T173759329Z-8KAPKS2H, no own review. GS03 R210 adds pre-existing planner row461767145 UUID8393416394652929411 Say What Matters Before It's Too Late Dec20 11:00 Central IG/TT/YT PENDING, FB absent; protected repeat dates Dec18/23/25 unchanged. R210 reports 16 pending planner rows/38 target entries, not native outcomes. No matured observation window; no review, publication, spending, or schedule change. Campaign V05 remains full $50 HOLD. Direct HTTP DNS failed; fallback succeeded. Early log read returned 404 while job in progress; corrected by waiting for completed job status before fetching logs. Initial parser incorrectly expected schema instead of type; corrected using actual type envelope, exact request path and board revision; prevent by checking actual envelope and completion before extraction.",
+    "blockers": "Direct public HTTP inaccessible; verified GitHub read fallback succeeded. No current own review assignment or matured measurement window. No owner decision required.",
+    "nextAction": "Verify this exact check-in PUSH receipt, persistence/readback and lastCheckin. Read live review bindings before action. Next due Guilty >=24h Dec10 15:07:55Z subject to source binding, Bacon >=24h Dec10 16:41:01Z, Goat >=24h observed-age Dec10 18:36:22Z, Heroes >=72h Dec11 14:39Z. Reconcile R210 actual native outcomes after due time; preserve V05 and holds."
+  }
+}
