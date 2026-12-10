@@ -1,0 +1,186 @@
+{
+  "schema": "GS-Engagement-Pin-Queue-1",
+  "reference": "GS-ENGAGEMENT-PINS-20261210-R2",
+  "revision": 1,
+  "recordedAtUtc": "2026-12-10T21:14:00.362Z",
+  "authorization": {
+    "source": "Keyth's direct instruction in this same conversation on December 10, 2026",
+    "text": "Find a way to finish the remaining pinned comments with @followers without me having to do it manually. You may need to only do so many within a certain time.",
+    "scope": "Complete meaningful owned Facebook pinned comments with real native @followers; preserve successful comment IDs, existing owner/task/schedule/spend boundaries; pace permitted actions."
+  },
+  "ownership": {
+    "primaryOwnerSessionId": "GS-A3-20261130T161537265Z-C6AA8759",
+    "scheduledExecutorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+    "scheduledAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+    "coordinatorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+    "supportSessionId": "GS-A0-20261210T202022000Z-8728A378",
+    "newWorkerOrSchedule": false
+  },
+  "account": {
+    "pageName": "Grill Sergeant",
+    "pageId": "61595288664671",
+    "businessAssetId": "1375923085607491",
+    "businessId": "3011709252530267"
+  },
+  "policy": {
+    "execution": "Resume on the existing Distribution worker's unchanged hourly runs. Coordinator monitors this same queue; avoid concurrent writers.",
+    "maxCommentTargetsMutatedPerRun": 1,
+    "maxNativeMentionSavesPerRun": 1,
+    "maxPinChangesPerRun": 1,
+    "minSecondsBetweenMentionSaves": 3600,
+    "maxEligibilityProbesPerRun": 1,
+    "agentPacingNotVerifiedFacebookQuota": true,
+    "platformNumericCap": null,
+    "platformResetAtUtc": null,
+    "disabledHandling": "Inspect one pending native selector at most once per hourly run. If disabled, select nothing, close suggestions then discard the unsaved edit, retain the original and set nextEligibilityProbeNotBeforeUtc at least 3600 seconds after the observation. This is agent backoff, not a claimed provider reset. Continue independent already-authorized stages/tasks.",
+    "pinHandling": "A mention cooldown does not hold pin-only work on a comment whose mention is already verified. Use only an actual supported native Pin control or an existing authorized API explicitly supporting Facebook Reel pins. If native pin replacement is required, replace only the observed old pin while preserving that old comment and replies. If no control exists, retain pending state and check on a later existing run; do not repeat rejected edits without changed evidence.",
+    "discovery": "Discover tools each run when capabilities change. Metricool's lack of comments is not proof that native browser control is absent. Reuse the existing authorized cloud browser and signed-in Page when available. Do not claim a missing Android controller exists or change browser fingerprint/security/account access. m.facebook.com currently redirects to desktop.",
+    "reconciliation": "Read actual post/comment/pin/link state before every write. Save PREPARED intent with stable operation ID and exact target/text. Reconcile uncertain delivery before any retry. Keep already saved mentions without reselecting or sending duplicate alerts. Fresh-read exact native ID/body/linked mention/pin after a save.",
+    "completion": "A target is DONE only when its exact meaningful comment has a saved linked native @followers mention AND a current native Pinned comment badge/readback. A saved caption or linked mention alone is not DONE. Notification delivery remains unknown.",
+    "scope": "No repost, deletion, new account/client/service/worker/schedule, paid operation or repeated owner approval. Preserve media, cover, Glasco credit, comments/replies and current Stars/store copy.",
+    "reporting": "Save actual changes and blocker state on current Command under own actor. Suppress unchanged owner notices. Coordinator reports real completed pins or a genuinely necessary new platform decision only."
+  },
+  "inventory": {
+    "status": "PARTIAL",
+    "initialKnownTargetCount": 4,
+    "complete": false,
+    "nextAction": "Reconcile the four known targets first; use the existing Page's published content list to inventory additional owned pinned comments in bounded passes and add exact native IDs. Do not claim every Page pin is complete until actual inventory and pin/mention readback establish coverage."
+  },
+  "observations": [
+    {
+      "recordedAtUtc": "2026-12-10T21:14:00.362Z",
+      "kind": "native_mention",
+      "targetCommentId": "1890698921954597",
+      "result": "@followers Some followers might receive notifications · Mentioning disabled",
+      "saveAttempted": false,
+      "draftDiscarded": true
+    },
+    {
+      "recordedAtUtc": "2026-12-10T21:14:00.362Z",
+      "kind": "pin_surfaces",
+      "targetCommentId": "1716268646814486",
+      "result": "Native desktop Reel and Meta Business Suite published-content Feed preview show Edit/Delete only. m.facebook.com redirects to www.facebook.com desktop.",
+      "pinAttempted": false
+    },
+    {
+      "recordedAtUtc": "2026-12-10T21:14:00.362Z",
+      "kind": "meta_business_assistant",
+      "threadLabel": "Reel Comment Management",
+      "result": "Native assistant returned guidance, could not expose a pin action or verify a numerical Page mention cap/reset. Its generic timing explanation is not provider eligibility evidence.",
+      "actualActionReceipt": false
+    }
+  ],
+  "targets": [
+    {
+      "id": "fb-pin-1162292279505433",
+      "video": "Courage",
+      "postId": "935514319550964",
+      "storyId": "122123861019509622",
+      "commentId": "1162292279505433",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1162292279505433",
+      "approvedTextWithoutMention": "Find the courage right now. Tag your son in the comments and tell him you love him. Don't leave those words unspoken. ❤️\n\n⭐ If our messages mean something to you, support the Grill Sergeant by sending Stars. Help us keep creating.\n\nShop the Grill Sergeant Exchange:\nhttps://grill-sergeant-exchange.printify.me/",
+      "mention": {
+        "state": "VERIFIED_SAVED",
+        "source": "evidence/ENGAGEMENT_20261210_R1.json; resumed native disabled check for Guilty",
+        "linkedNativeVerified": true,
+        "notificationDelivery": "unknown",
+        "nextEligibilityProbeNotBeforeUtc": null
+      },
+      "pin": {
+        "state": "PENDING_NATIVE_CONTROL",
+        "currentlyPinned": false,
+        "lastKnownPinnedCommentId": null,
+        "preserveOldPinnedComment": true
+      },
+      "status": "PENDING",
+      "preparedOperation": null,
+      "lastProviderReceipt": null
+    },
+    {
+      "id": "fb-pin-1869927040964212",
+      "video": "Drop Dead Son",
+      "postId": "2060364017987114",
+      "storyId": "122123025891509622",
+      "commentId": "1869927040964212",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1869927040964212",
+      "approvedTextWithoutMention": "Give someone you love a shout-out in the comments. Tag them. Tell them what they mean to you.\n\nSay what matters before it's too late. ❤️\n\n⭐ If our messages mean something to you, support the Grill Sergeant by sending Stars. Help us keep creating.\n\nShop the Grill Sergeant Exchange:\nhttps://grill-sergeant-exchange.printify.me/",
+      "mention": {
+        "state": "VERIFIED_SAVED",
+        "source": "evidence/ENGAGEMENT_20261210_R1.json; resumed native disabled check for Guilty",
+        "linkedNativeVerified": true,
+        "notificationDelivery": "unknown",
+        "nextEligibilityProbeNotBeforeUtc": null
+      },
+      "pin": {
+        "state": "PENDING_NATIVE_CONTROL",
+        "currentlyPinned": false,
+        "lastKnownPinnedCommentId": null,
+        "preserveOldPinnedComment": true
+      },
+      "status": "PENDING",
+      "preparedOperation": null,
+      "lastProviderReceipt": null
+    },
+    {
+      "id": "fb-pin-1716268646814486",
+      "video": "Get Back Up, Son",
+      "postId": "29853333267594872",
+      "storyId": "122123996643509622",
+      "commentId": "1716268646814486",
+      "permalink": "https://www.facebook.com/reel/29853333267594872/?comment_id=1716268646814486",
+      "approvedTextWithoutMention": "Tag someone who needs encouragement today. Tell them you believe in them. Remind them they're not alone.",
+      "mention": {
+        "state": "VERIFIED_SAVED",
+        "source": "evidence/ENGAGEMENT_20261210_R1.json; resumed native disabled check for Guilty",
+        "linkedNativeVerified": true,
+        "notificationDelivery": "unknown",
+        "nextEligibilityProbeNotBeforeUtc": null
+      },
+      "pin": {
+        "state": "PENDING_NATIVE_CONTROL",
+        "currentlyPinned": false,
+        "lastKnownPinnedCommentId": null,
+        "preserveOldPinnedComment": true
+      },
+      "status": "PENDING",
+      "preparedOperation": null,
+      "lastProviderReceipt": null
+    },
+    {
+      "id": "fb-pin-1890698921954597",
+      "video": "Drop Dead Guilty",
+      "postId": "1636121514448568",
+      "storyId": "122123641167509622",
+      "commentId": "1890698921954597",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1890698921954597",
+      "approvedTextWithoutMention": "Give someone you love a shout-out in the comments. Tag them. Tell them what they mean to you.\n\nSay what matters before it's too late. ❤️\n\n⭐ If our messages mean something to you, support the Grill Sergeant by sending Stars. Help us keep creating.\n\nShop the Grill Sergeant Exchange:\nhttps://grill-sergeant-exchange.printify.me/",
+      "mention": {
+        "state": "WAITING_ELIGIBILITY",
+        "source": "evidence/ENGAGEMENT_20261210_R1.json; resumed native disabled check for Guilty",
+        "linkedNativeVerified": false,
+        "notificationDelivery": "unknown",
+        "nextEligibilityProbeNotBeforeUtc": "2026-12-10T22:14:00.362Z"
+      },
+      "pin": {
+        "state": "PENDING_NATIVE_CONTROL",
+        "currentlyPinned": false,
+        "lastKnownPinnedCommentId": "1732924921735522",
+        "preserveOldPinnedComment": true
+      },
+      "status": "PENDING",
+      "preparedOperation": null,
+      "lastProviderReceipt": null
+    }
+  ],
+  "sourceEvidence": {
+    "path": "tools-home/tools/command-center/evidence/ENGAGEMENT_20261210_R1.json",
+    "blob": "56194dd2253929bdfd125eb7c4cf697c31c7125e"
+  },
+  "runHistory": [
+    {
+      "recordedAtUtc": "2026-12-10T21:14:00.362Z",
+      "actor": "GS-A0-20261210T202022000Z-8728A378",
+      "result": "Research/current native eligibility and management controls checked; no comment/pin saved on this resumed run."
+    }
+  ]
+}
