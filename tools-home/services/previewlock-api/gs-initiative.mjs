@@ -27,7 +27,11 @@ export function authorizeInitiative(data, input, phone, timestamp) {
   fail(400, 'participant_authorization_required');
  if (typeof input.name !== 'string' || !input.name.trim() || input.name.trim().length > 100 || /[\r\n\0<>]/.test(input.name))
   fail(400, 'participant_name_required');
- const name = input.name.trim(), fingerprint = hash({participantId: 'levi', name, phone, version: INITIATIVE_SMS.version});
+ const source = input.approvalSource || 'participant-on-owner-browser';
+ if (!['participant-on-owner-browser', 'owner-reported-participant-approval'].includes(source)) fail(400, 'invalid_approval_source');
+ const evidence = typeof input.approvalReference === 'string' ? input.approvalReference.trim() : '';
+ if (evidence.length > 1000 || /[\0]/.test(evidence)) fail(400, 'invalid_approval_reference');
+ const name = input.name.trim(), fingerprint = hash({participantId: 'levi', name, phone, version: INITIATIVE_SMS.version, source, evidence});
  const records = data.initiative?.smsAuthorizations || [], previous = records.find(record => record.id === input.id);
  if (previous) {
   if (previous.fingerprint !== fingerprint) fail(409, 'authorization_id_conflict');
@@ -37,7 +41,8 @@ export function authorizeInitiative(data, input, phone, timestamp) {
  if (records.length >= 200) fail(413, 'initiative_authorization_archive_required');
  const authorization = {id: input.id, participantId: 'levi', name, phone, version: INITIATIVE_SMS.version,
   text: INITIATIVE_SMS.text, scope: [...INITIATIVE_SMS.scope], cadence: 'daily', status: 'GRANTED',
-  at: timestamp, source: 'participant-on-owner-browser', identityEvidence: 'typed-name-and-checkbox-self-attestation', fingerprint};
+  at: timestamp, source, identityEvidence: source === 'participant-on-owner-browser' ? 'typed-name-and-checkbox-self-attestation' : 'owner-report-of-participant-approval',
+  ...(source === 'owner-reported-participant-approval' ? {reportedBy: 'Keyth', approvalReference: evidence || 'owner-browser-confirmation'} : {}), fingerprint};
  data.initiative = {...data.initiative, smsAuthorizations: [...records, authorization]};
  data.contacts.levi = {...data.contacts.levi, name, phone, email: data.contacts.levi?.email || '', smsConsent: true};
  return {changed: true, idempotent: false};

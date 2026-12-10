@@ -120,3 +120,30 @@ test('exact consent is retained encrypted with verified bytes and loads after a 
  const record = (await restarted.read()).data.initiative.smsAuthorizations[0];
  assert.equal(record.text, INITIATIVE_SMS.text); assert.equal(record.id, grant.id); assert.equal(record.phone, '+12025550123');
 });
+
+
+test('a pause after durable reservation blocks the pending provider dispatch', async () => {
+ const f = fixture(); await invoke(f.route, '/initiative/authorize', grant);
+ const originalSave = f.store.save;
+ f.store.save = async (next, rev) => {
+  const savedRev = await originalSave(next, rev);
+  if (next.messages.some(item => item.id === 'initiative-pause-in-flight' && item.receipts.some(receipt => receipt.status === 'SENDING'))) {
+   const current = await f.store.read(); current.data.contacts.levi.smsConsent = false;
+   await originalSave(current.data, current.rev);
+  }
+  return savedRev;
+ };
+ const current = await f.store.read();
+ const r = await invoke(f.route, '/send', {id: 'initiative-pause-in-flight', rev: current.rev, recipients: ['levi'], channels: ['sms'], text: 'Fixture'});
+ assert.equal(r.status, 200); assert.equal(r.body.message.receipts[0].status, 'REJECTED');
+ assert.equal(f.sends(), 0); assert.equal((await f.store.read()).data.contacts.levi.smsConsent, false);
+});
+
+
+test('owner-reported participant approval is recorded honestly without impersonating a participant click', async () => {
+ const f = fixture();
+ const r = await invoke(f.route, '/initiative/authorize', {...grant, approvalSource: 'owner-reported-participant-approval', approvalReference: 'Synthetic owner reports participant approved'});
+ assert.equal(r.status, 200); const a = r.body.initiative.authorization;
+ assert.equal(a.source, 'owner-reported-participant-approval'); assert.equal(a.identityEvidence, 'owner-report-of-participant-approval');
+ assert.equal(a.reportedBy, 'Keyth'); assert.equal(a.approvalReference, 'Synthetic owner reports participant approved'); assert.equal(f.sends(), 0);
+});

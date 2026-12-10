@@ -34,7 +34,15 @@ function render() {
  $('#change-authorization').hidden = !locked;
  $('#pause-authorization').hidden = !p.active;
  if (!editing && !pending) { form.participantName.value = p.name; form.phone.value = p.phone; form.agree.checked = false; }
+ approvalSource();
 }
+function approvalSource() {
+ const ownerReport = $('#authorization').elements.approvalSource.value === 'owner-reported-participant-approval';
+ $('#approval-reference-field').hidden = !ownerReport;
+ $('#agreement-label').textContent = ownerReport ? 'Keyth confirms that the participant named above has approved these texts at this number.' :
+  'I am the person named above. I use this number and agree to these texts.';
+}
+$('#authorization select[name=approvalSource]').addEventListener('change', () => { $('#authorization').elements.agree.checked = false; approvalSource(); });
 async function load() { state = await api(); render(); }
 async function run(action) {
  if (busy) return; busy = true;
@@ -45,7 +53,8 @@ async function run(action) {
 $('#authorization').addEventListener('submit', event => {
  event.preventDefault(); run(async () => {
   const form = event.target.elements;
-  const fields = {participantId: 'levi', name: form.participantName.value, phone: form.phone.value, agree: form.agree.checked, version: state.initiative.terms.version};
+  const fields = {participantId: 'levi', name: form.participantName.value, phone: form.phone.value, agree: form.agree.checked, version: state.initiative.terms.version,
+   approvalSource: form.approvalSource.value, approvalReference: form.approvalSource.value === 'owner-reported-participant-approval' ? form.approvalReference.value : ''};
   const signature = JSON.stringify(fields);
   if (pending && pending.signature !== signature) throw Error('authorization_id_conflict');
   pending ||= {id: 'initiative-auth-' + crypto.randomUUID(), signature};
