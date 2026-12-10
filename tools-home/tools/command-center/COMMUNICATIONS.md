@@ -1,4 +1,12 @@
-# GS Messages · GS-TOOL-COMMS · R1.5
+# GS Messages · GS-TOOL-COMMS · R1.6
+
+## R1.6 — shared Initiative delivery tasks and SMS credit evidence
+
+The existing Initiative page R1.1 adds private delivery task controls for authenticated owner-browser operation from ChatGPT Work or Gemini. The runtime selector is a declared execution lane, not proof that a Gemini agent ran. No additional account, credential, persistent worker, scheduler or service is created by these controls. Actual Gemini browser execution and future wake-ups require their own observed existing task route; a saved task or a lane label is not evidence of either.
+
+`GET/POST /api/gs-comms/initiative/tasks` reads or creates, claims, delivers, reconciles and cancels a shared durable task. A five-minute claim can be taken over after it expires before any send; owner-only tests may use fifteen seconds. Both lanes use the same stable outgoing message ID and the existing durable provider reservation. ACCEPTED/DELIVERED/UNKNOWN/SENDING are never resubmitted. Only a definite unsent REJECTED receipt without a native ID can create a bounded recorded new attempt; other failures require review. Provider reconciliation determines state rather than a manual success checkbox. Test mode always binds the owner's saved contact and rejects participant destinations. Oversize SMS is rejected before task storage. The queue does not wake a chat or run a timer by itself.
+
+`GET /api/gs-comms/credits` returns only safe current-key balance evidence and retained-journal usage estimates. `POST /api/gs-comms/credits/refresh` reads the provider's actual quota with the already encrypted key and stores its observation time privately. Real send responses and sync also update actual quota. Multi-recipient operations retain the last response; older timestamped observations cannot replace newer evidence, while newer refill increases are allowed. Key changes invalidate the old balance. Never expose keys, treat missing balance as zero, call estimated segments actual billing, or infer a cash purchase from a balance increase. The existing refill link points to the provider; it does not submit a charge or enable auto-refill. Current low threshold is50credits, with the source time shown.
 
 ## R1.5 — Initiative standing SMS authorization
 

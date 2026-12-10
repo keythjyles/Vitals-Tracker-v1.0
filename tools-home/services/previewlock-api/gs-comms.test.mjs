@@ -233,7 +233,7 @@ test('Textbelt sends once with its documented body and preserves rejected versus
   assert.deepEqual(JSON.parse(init.body), {phone: '+15551234567', message: 'Fixture', key: 'synthetic-paid-key', sender: 'Grill Sergeant', replyWebhookUrl: 'https://gs-previewlock-api.onrender.com/api/gs-comms/textbelt-reply', webhookData: 'stable-operation-id'});
   return new Response(JSON.stringify({success: true, textId: 123456, quotaRemaining: 49}));
  });
- assert.deepEqual(await provider.send('+15551234567', 'Fixture', 'stable-operation-id'), {provider: 'textbelt', id: '123456', status: 'ACCEPTED', repliesEnabled: true});
+ assert.deepEqual(await provider.send('+15551234567', 'Fixture', 'stable-operation-id'), {provider: 'textbelt', id: '123456', status: 'ACCEPTED', repliesEnabled: true, quotaRemaining: 49});
  assert.equal(calls, 1);
  for (const result of [{success: false, error: 'No credits'}, {success: true}, {success: true, textId: true}, {success: true, textId: 'bad/id'}]) {
   const p = createTextbelt({apiKey: 'synthetic-paid-key'}, async () => new Response(JSON.stringify(result)));
