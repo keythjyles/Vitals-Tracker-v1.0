@@ -1,4 +1,16 @@
-# GS Messages · GS-TOOL-COMMS · R1.4
+# GS Messages · GS-TOOL-COMMS · R1.5
+
+## R1.5 — Initiative standing SMS authorization
+
+The existing dashboard now links to `/command/initiative/`, GS-TOOL-INITIATIVE R1. A participant completes the initially unchecked SMS agreement in the owner's existing browser session. No separate participant login or SMS confirmation send is introduced. The form records a typed name and phone, exact server-side terms/version/scope, daily cadence, server timestamp, stable operation ID and honest `participant-on-owner-browser` self-attestation source in the existing encrypted communications journal. This is not an independently authenticated participant identity or carrier verification.
+
+Use the actual saved active authorization for covered encouragement, goals/routine reminders, conversation replies and urgent network notices. Do not request the same permission again for each covered text. A later pause/STOP disables sends; a changed number or a fresh agreement after a pause requires an actual new participant action. Earlier operation retries cannot re-enable paused texts. The Messages composer exposes the configured Initiative contact, while recipient consent and the current number are checked again before external dispatch. Existing Keyth/Timmy contacts, provider/key and message receipts remain separate and preserved.
+
+- `GET /api/gs-comms/initiative`: owner-only participant authorization status, current terms and revision; no provider credentials or message bodies.
+- `POST /api/gs-comms/initiative/authorize`: exact revision and unchecked-to-affirmed agreement, stable idempotent operation; uses the existing encrypted CAS and exact-byte readback.
+- `POST /api/gs-comms/initiative/pause`: pauses texts for the current authorization without removing the original evidence.
+
+Saving authorization sends no text, schedules no reminders, grants no location access and adds no other network recipients. Urgent network notices mean communicating a request to chosen contacts; provider acceptance does not establish human acknowledgment. Existing non-owner SMS replies remain visible in the app; Initiative forwarding to the response agent and recurring execution are distinct unactivated steps. The interface states this limit. No new persistent worker, schedule, service, account or spending is introduced. Independent review and actual release/readback are recorded in `INITIATIVE_R1.json`.
 
 ## Owner-email approval policy update — December 6, 2026 (UTC)
 
