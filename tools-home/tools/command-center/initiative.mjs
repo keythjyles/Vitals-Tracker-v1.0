@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector);
-let state, busy = false, pending = null, editing = false, tasks = [], pendingTask = null;
+let state, busy = false, pending = null, editing = false, tasks = [], pendingTask = null, profileState, operations = {};
 const notice = text => { $('#notice').textContent = text; };
 const messages = {
  unauthorized: 'Open your existing dashboard sign-in, then return here.',
@@ -11,6 +11,24 @@ const messages = {
  duplicate_phone: 'This number already belongs to another saved recipient. Check the mobile number.',
  authorization_id_conflict: 'An earlier save has different details. Refresh status before changing it.'
 };
+Object.assign(messages, {
+ invalid_initiative_goal: 'Starting ideas stay in Exploring. Choose your own source when adopting or completing a goal.',
+ initiative_goal_changed: 'This goal changed elsewhere. Refresh status before editing it.',
+ initiative_routine_changed: 'The daily preference changed elsewhere. Refresh status before saving it.',
+ initiative_log_empty: 'Enter something you want to record; the other fields can stay blank.',
+ invalid_initiative_log_time: 'Choose a valid time when this happened.',
+ invalid_initiative_weight: 'Check the reported weight and units.',
+ invalid_initiative_dose: 'Check the actual dose and its units.',
+ initiative_network_limit: 'Choose up to three people for the network.',
+ network_recipient_not_ready: 'That person needs a saved SMS number and notification agreement.',
+ initiative_network_not_configured: 'Choose the people in your network first.',
+ network_recipient_agreement_required: 'Record this person’s agreement to these network notices.',
+ network_contact_invalid: 'Enter the contact’s name and a valid mobile number.',
+ delivery_sms_too_long: 'Shorten this message; it exceeds the SMS length limit.',
+ initiative_operation_conflict: 'The earlier operation has different details. Check its saved result before starting another.'
+});
+Object.assign(messages, {purchase_receipt_required: 'Record the approval and, for a completed purchase, the actual merchant reference.', invalid_credit_purchase_record: 'Check the refill amount, credits and evidence source.', initiative_network_changed: 'The selected network changed. Review the current recipients before sending.', network_already_acknowledged: 'A person has already acknowledged this request. Remaining unsent notices are stopped.'});
+messages.participant_network_request_required = 'Choose a real participant request source, or keep both the harmless test source and Keyth-only test mode.';
 async function api(path = '', body) { return request('/api/gs-comms/initiative' + path, body); }
 async function request(url, body) {
  const response = await fetch(url, {method: body ? 'POST' : 'GET', credentials: 'same-origin',
@@ -45,7 +63,7 @@ function approvalSource() {
   'I am the person named above. I use this number and agree to these texts.';
 }
 $('#authorization select[name=approvalSource]').addEventListener('change', () => { $('#authorization').elements.agree.checked = false; approvalSource(); });
-async function load() { state = await api(); render(); await Promise.all([loadTasks(), loadCredits()]); }
+async function load() { state = await api(); render(); await Promise.all([loadTasks(), loadCredits(), loadProfile()]); }
 async function run(action) {
  if (busy) return; busy = true;
  for (const button of document.querySelectorAll('button')) button.disabled = true;
@@ -95,6 +113,8 @@ async function loadCredits() {
  $('#credit-status').textContent = c.remaining === null ? 'Credit balance unknown. Check the provider balance.' :
   c.remaining + ' SMS credits remaining' + (c.low ? ' · Low balance' : '') + ' · checked ' + new Date(c.observedAt).toLocaleString();
  $('#credit-usage').textContent = c.usage.recordedAcceptedSms + ' recorded accepted SMS; ' + c.usage.estimatedSegments + ' estimated segments. ' + c.usage.coverage;
+ const purchases = $('#credit-purchases'); purchases.replaceChildren();
+ for (const p of c.purchases) purchases.append(paragraph(p.status + ' · $' + p.amount.toFixed(2) + ' ' + p.currency + ' · ' + p.credits + ' credits · ' + p.source.replaceAll('-', ' ') + (p.reference ? ' · ' + p.reference : '')));
 }
 async function loadTasks() { const result = await api('/tasks'); tasks = result.tasks; renderTasks(); }
 function renderTasks() {
@@ -109,10 +129,10 @@ function renderTasks() {
   const detail = document.createElement('p'); detail.textContent = 'Due ' + new Date(task.dueAt).toLocaleString() + (task.lease ? ' · claimed by ' + task.lease.runtime + ' until ' + new Date(task.lease.until).toLocaleTimeString() : '') + ' · attempt ' + task.attempt;
   card.append(heading, reference, body, detail);
   for (const handover of task.handovers) { const p = document.createElement('p'); p.textContent = 'Handoff: ' + handover.from + ' → ' + handover.to + ' · ' + new Date(handover.at).toLocaleString(); card.append(p); }
-  for (const receipt of task.receipts) { const p = document.createElement('p'); p.className = 'receipt'; p.textContent = receipt.recipient + ' · ' + receipt.status + (receipt.error ? ' · ' + receipt.error.replaceAll('_', ' ') : ''); card.append(p); }
+  for (const receipt of task.receipts) { const p = document.createElement('p'); p.className = 'receipt'; p.textContent = receipt.recipient + ' · ' + receipt.status + (receipt.id ? ' · provider ' + receipt.id : '') + (receipt.error ? ' · ' + receipt.error.replaceAll('_', ' ') : ''); card.append(p); }
   const actions = document.createElement('div'); actions.className = 'actions';
   const button = (label, action) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => run(async () => {
-   const result = await api('/tasks', {action, id: task.id, runtime: $('#delivery-runtime').value, claimId: task.lease?.id, leaseSeconds: task.testOnly ? 15 : 300});
+   const result = await api('/tasks', {action, id: task.id, runtime: $('#delivery-runtime').value, claimId: task.lease?.id, leaseSeconds: task.testOnly && $('#short-test-claim').checked ? 15 : 300});
    tasks = result.tasks; renderTasks(); await loadCredits(); notice(result.error ? result.error.replaceAll('_', ' ') : 'Delivery task status saved.');
   })); actions.append(b); };
   if (['READY', 'MISSED', 'FAILED'].includes(task.status)) button('Claim as ' + runtime, 'claim');
@@ -121,6 +141,9 @@ function renderTasks() {
   else if (!['CANCELLED', 'DELIVERED', 'ACCEPTED'].includes(task.status)) button('Cancel before send', 'cancel');
   card.append(actions); root.append(card);
  }
+ const acknowledgmentTasks = $('#coaching-ack').elements.taskId, previous = acknowledgmentTasks.value; acknowledgmentTasks.replaceChildren();
+ for (const task of tasks.filter(t => t.id.startsWith('initiative-urgent-'))) acknowledgmentTasks.append(Object.assign(document.createElement('option'), {value: task.id, textContent: task.text.slice(0, 90) + ' · ' + task.status}));
+ if (tasks.some(t => t.id === previous)) acknowledgmentTasks.value = previous;
 }
 $('#delivery-runtime').addEventListener('change', renderTasks);
 $('#refresh-deliveries').addEventListener('click', () => run(async () => { await loadTasks(); notice('Saved delivery tasks refreshed.'); }));
@@ -138,4 +161,118 @@ $('#delivery-create').addEventListener('submit', event => {
   tasks = result.tasks; pendingTask = null; renderTasks(); notice('Delivery task saved. It has not been sent.');
  });
 });
+const profileId = () => $('#coaching-profile').value;
+const paragraph = text => { const p = document.createElement('p'); p.textContent = text; return p; };
+function localInput(date = new Date()) { return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
+async function loadProfile() { const result = await api('/profile?id=' + profileId()); profileState = result.profile; renderProfile(); }
+function renderProfile() {
+ const p = profileState, goalForm = $('#coaching-goal').elements, previousGoal = goalForm.goalId.value;
+ $('#coaching-privacy').textContent = p.accountVisibility;
+ const goals = $('#coaching-goals'); goals.replaceChildren();
+ goalForm.goalId.replaceChildren(Object.assign(document.createElement('option'), {value: '', textContent: 'Add a goal'}));
+ for (const goal of p.goals) {
+  const card = document.createElement('article'), heading = document.createElement('h3'); heading.textContent = goal.title;
+  card.append(heading, paragraph(goal.status + (goal.source === 'owner-seed' ? ' · Keyth’s starting idea; choose what fits you' : ' · ' + goal.source.replaceAll('-', ' '))));
+  if (goal.why) card.append(paragraph(goal.why));
+  if (goal.nextStep) card.append(paragraph('Next step: ' + goal.nextStep));
+  if (goal.when) card.append(paragraph('When: ' + goal.when)); goals.append(card);
+  goalForm.goalId.append(Object.assign(document.createElement('option'), {value: goal.id, textContent: goal.title}));
+ }
+ if (!p.goals.length) goals.append(paragraph('A fresh start. Choose one thing you would like to make easier.'));
+ goalForm.goalId.value = p.goals.some(g => g.id === previousGoal) ? previousGoal : '';
+ const logForm = $('#coaching-log').elements; if (!logForm.occurredAt.value) logForm.occurredAt.value = localInput();
+ const logs = $('#coaching-logs'); logs.replaceChildren();
+ for (const log of p.logs.slice(-20).reverse()) {
+  const card = document.createElement('article'); card.append(paragraph(new Date(log.occurredAt).toLocaleString() + ' · ' + log.source.replaceAll('-', ' ')));
+  if (log.actualDoseTaken) card.append(paragraph('Actual dose reported: ' + log.actualDoseTaken.amount + ' ' + log.actualDoseTaken.unit));
+  if (log.weight) card.append(paragraph('Weight: ' + log.weight.value + ' ' + log.weight.unit));
+  for (const field of ['symptoms', 'mood', 'note']) if (log[field]) card.append(paragraph(field + ': ' + log[field])); logs.append(card);
+ }
+ const r = $('#coaching-routine').elements; r.enabled.checked = p.routine.enabled; r.time.value = p.routine.time;
+ $('#coaching-routine-status').textContent = (p.routine.enabled ? 'Daily check-in enabled at ' + p.routine.time + ' Central; starts ' + p.routine.startsOn : 'Daily check-in paused.') + ' ' + p.scheduling;
+ for (const panel of ['coaching-routine-panel', 'coaching-network-panel']) $('#' + panel).hidden = p.id !== 'levi';
+ for (const name of ['keyth', 'timmy']) $('#coaching-network').elements[name].checked = p.network.some(n => n.contactId === name);
+ const extra = $('#coaching-extra-network'); extra.replaceChildren();
+ for (const n of p.availableNetwork.filter(n => !['keyth', 'timmy'].includes(n.contactId))) {
+  const label = document.createElement('label'); label.className = 'check'; const input = document.createElement('input'); input.type = 'checkbox'; input.name = n.contactId; input.checked = p.network.some(member => member.contactId === n.contactId); input.disabled = !n.ready;
+  const text = document.createElement('span'); text.textContent = 'Include ' + n.name + '; notification agreement is on record.'; label.append(input, text); extra.append(label);
+ }
+ const acknowledgments = $('#coaching-acknowledgments'); acknowledgments.replaceChildren();
+ for (const a of p.acknowledgments.slice(-10)) acknowledgments.append(paragraph(a.who + ' · reported human acknowledgment · ' + new Date(a.at).toLocaleString() + (a.note ? ' · ' + a.note : '')));
+}
+async function saveProfile(action, fields, urgent = false) {
+ const body = {...fields, action, profileId: profileId()}, signature = JSON.stringify(body), key = urgent ? 'urgent' : action;
+ if (operations[key] && operations[key].signature !== signature) throw Error('initiative_operation_conflict');
+ operations[key] ||= {id: 'initiative-op-' + crypto.randomUUID(), signature}; const operation = operations[key];
+ try {
+  const result = await api(urgent ? '/urgent' : '/profile', {...body, id: operation.id});
+  delete operations[key]; if (result.profile) { profileState = result.profile; renderProfile(); }
+  if (result.tasks) { tasks = result.tasks; renderTasks(); await loadCredits(); }
+  return result;
+ } catch (error) {
+  try {
+   const result = await api('/profile?id=' + body.profileId);
+   if (result.profile.operations.some(o => o.id === operation.id)) { delete operations[key]; profileState = result.profile; renderProfile(); return {saved: true}; }
+   if ([400, 413].includes(error.status) || !urgent && error.status === 409) delete operations[key];
+  } catch { /* Keep the exact uncertain operation. Urgent delivery also keeps its deterministic task identity. */ }
+  throw error;
+ }
+}
+$('#coaching-profile').addEventListener('change', () => {
+ if (busy) { $('#coaching-profile').value = profileState?.id || 'levi'; return; }
+ $('#coaching-goal').reset(); $('#coaching-log').reset(); operations = {}; run(loadProfile);
+});
+$('#coaching-goal').elements.goalId.addEventListener('change', () => {
+ const form = $('#coaching-goal').elements, goal = profileState.goals.find(g => g.id === form.goalId.value);
+ for (const field of ['title', 'why', 'nextStep', 'when']) form[field].value = goal?.[field] || '';
+ form.status.value = goal?.status || 'exploring'; form.source.value = goal?.source || 'owner-seed';
+});
+$('#coaching-goal').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const f = event.target.elements, current = profileState.goals.find(g => g.id === f.goalId.value);
+ const result = await saveProfile('goal', {goalId: f.goalId.value, title: f.title.value, why: f.why.value, nextStep: f.nextStep.value, when: f.when.value, status: f.status.value, source: f.source.value, expectedUpdatedAt: current?.updatedAt || null});
+ if (!current && result.profile) f.goalId.value = result.profile.goals.at(-1).id;
+ notice('Goal saved. One small step is enough.');
+}); });
+$('#coaching-log').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const f = event.target.elements; await saveProfile('log', {
+  occurredAt: new Date(f.occurredAt.value).toISOString(), doseAmount: f.doseAmount.value, doseUnit: f.doseUnit.value, weight: f.weight.value, weightUnit: f.weightUnit.value,
+  symptoms: f.symptoms.value, mood: f.mood.value, note: f.note.value, source: f.source.value
+ });
+ event.target.reset(); f.occurredAt.value = localInput(); notice('Your reported entry is saved.');
+}); });
+$('#coaching-routine').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const f = event.target.elements; await saveProfile('routine', {enabled: f.enabled.checked, time: f.time.value, source: 'owner-seed', expectedUpdatedAt: profileState.routine.updatedAt || null});
+ notice('Daily preference saved. The next check-in is a shared task for the existing executor.');
+}); });
+$('#prepare-daily').addEventListener('click', () => run(async () => {
+ const result = await api('/profile', {action: 'prepare-daily', profileId: profileId(), runtime: $('#delivery-runtime').value});
+ await loadTasks(); notice(result.prepared ? 'Today’s shared task is saved. Saving does not send it.' : 'No daily task is due now.');
+}));
+$('#coaching-network').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const contacts = profileState.availableNetwork.map(n => n.contactId).filter(id => event.target.elements[id]?.checked).map(contactId => ({contactId, willing: true}));
+ await saveProfile('network', {contacts, source: event.target.elements.source.value}); notice('Your selected network is saved. No message was sent.');
+}); });
+$('#coaching-network-contact').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const f = event.target.elements; await saveProfile('network-contact', {name: f.name.value, phone: f.phone.value, willing: f.willing.checked, source: f.source.value});
+ event.target.reset(); notice('Network contact and reported agreement saved. No message was sent.');
+}); });
+$('#coaching-urgent').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const f = event.target.elements; const result = await saveProfile('urgent', {text: f.text.value, location: f.location.value, source: f.source.value, testOnly: f.testOnly.checked, runtime: $('#delivery-runtime').value}, true);
+ notice('Network message result saved. Check each delivery receipt; a person answering is separate.');
+}); });
+$('#coaching-ack').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const f = event.target.elements; await saveProfile('acknowledge', {taskId: f.taskId.value, who: f.who.value, note: f.note.value, source: f.source.value});
+ event.target.reset(); notice('Reported human acknowledgment saved separately from delivery receipts.');
+}); });
+$('#credit-purchase').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const f = event.target.elements, fields = {amount: Number(f.amount.value), credits: Number(f.credits.value), currency: 'USD', status: f.status.value, source: f.source.value, reference: f.reference.value, authorizationRef: f.authorizationRef.value};
+ const signature = JSON.stringify(fields); if (operations.purchase && operations.purchase.signature !== signature) throw Error('initiative_operation_conflict');
+ operations.purchase ||= {id: 'initiative-purchase-' + crypto.randomUUID(), signature};
+ try { await request('/api/gs-comms/credits/purchase', {...fields, id: operations.purchase.id}); }
+ catch (error) {
+  const saved = await request('/api/gs-comms/credits');
+  if (!saved.credits.purchases.some(p => p.id === operations.purchase.id)) { if ([400,413].includes(error.status)) delete operations.purchase; throw error; }
+ }
+ delete operations.purchase; await loadCredits(); notice('Refill record saved. No purchase was submitted by this form.');
+}); });
 run(async () => { await load(); notice('SMS authorization ready.'); });

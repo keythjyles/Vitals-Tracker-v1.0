@@ -7,7 +7,8 @@ import {createClickSend, SmsError, smsSegments} from './gs-comms-clicksend.mjs';
 import {createTextbelt} from './gs-comms-textbelt.mjs';
 import {createTextbeltInbound, replyInbox} from './gs-comms-inbound.mjs';
 import {createInitiativeDelivery, deliveryView} from './gs-initiative-delivery.mjs';
-import {creditBinding, observeCredits, creditsView} from './gs-sms-credits.mjs';
+import {createInitiativeCoaching, coachingView} from './gs-initiative-coaching.mjs';
+import {creditBinding, observeCredits, creditsView, recordCreditPurchase} from './gs-sms-credits.mjs';
 import {initiativeView, authorizeInitiative, pauseInitiative, hasInitiativeSmsConsent} from './gs-initiative.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
 const messagePattern = /^[a-zA-Z0-9_-]{16,80}$/;
@@ -73,6 +74,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
  smsProvider = settings => providerName(settings) === 'textbelt' ? createTextbelt(settings, request) : createClickSend(settings, request)} = {}) {
  let syncing = null, lastWebhook = 0;
  const deliveries = createInitiativeDelivery({store, dispatch: dispatchMessage, reconcile: syncSms, clock});
+ const coaching = createInitiativeCoaching({store, deliveries, clock});
  const inbound = createTextbeltInbound({store, gmail, env, clock});
  async function syncTextbelt(current) {
   const sms = current.data.sms;
@@ -202,7 +204,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    const subject = input.subject || 'GS message';
    if (typeof subject !== 'string' || !subject.trim() || subject.length > 300 || /[\r\n\0]/.test(subject)) fail(400, 'invalid_subject');
    const recipients = [...new Set(input.recipients || [])], channels = [...new Set(input.channels || [])].sort();
-   if (!recipients.length || recipients.length > 3 || recipients.some(id => !['keyth', 'timmy', 'levi'].includes(id)) ||
+   if (!recipients.length || recipients.length > 3 || recipients.some(id => !['keyth', 'timmy', 'levi'].includes(id) && !/^initiative-net-[a-f0-9]{24}$/.test(id)) ||
        !channels.length || channels.some(channel => !['inapp', 'email', 'sms', 'smtp'].includes(channel)) ||
        (channels.includes('sms') && channels.includes('smtp'))) fail(400, 'invalid_message_route');
    if (cloud && (channels.length !== 1 || channels[0] !== 'inapp')) fail(403, 'cloud_events_are_inapp_only');
@@ -213,10 +215,16 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     return {status: 200, body: {message: prior, idempotent: true, retryAllowed: false}};
    }
    if (input.rev !== current.rev) fail(409, 'communications_reload_required');
+   const initiativeTask = current.data.initiative?.deliveryTasks?.find(t => t.messageId === input.id);
+   if (initiativeTask?.expiresAt && Date.parse(initiativeTask.expiresAt) <= clock()) fail(409, 'delivery_expired');
+   if (initiativeTask?.id.startsWith('initiative-daily-') && !current.data.initiative?.profiles?.levi?.routine?.enabled) fail(409, 'daily_checkin_paused');
+   if (initiativeTask?.request && !initiativeTask.testOnly && recipients.some(id => !current.data.initiative?.profiles?.levi?.network?.some(n => n.contactId === id))) fail(409, 'initiative_network_changed');
+   if (initiativeTask?.request && current.data.initiative?.profiles?.levi?.acknowledgments?.some(a => a.taskId === initiativeTask.id)) fail(409, 'network_already_acknowledged');
    const data = structuredClone(current.data), receipts = [];
    for (const recipient of recipients) for (const channel of channels) {
     const person = data.contacts[recipient];
     if (!person) fail(400, 'recipient_not_configured');
+    if (recipient.startsWith('initiative-net-') && !data.initiative?.profiles?.levi?.network?.some(n => n.contactId === recipient)) fail(400, 'network_recipient_not_ready');
     if (channel === 'email' && !person.email) fail(400, 'recipient_email_required');
     if (['sms', 'smtp'].includes(channel) && (!person.phone || !person.smsConsent)) fail(400, 'recipient_sms_consent_required');
     if (['sms', 'smtp'].includes(channel) && recipient === 'levi' && !hasInitiativeSmsConsent(data)) fail(400, 'recipient_sms_consent_required');
@@ -236,10 +244,13 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    for (let index = 0; index < receipts.length; index++) {
     const receipt = receipts[index]; if (receipt.channel === 'inapp') continue;
     try {
-     if (receipt.recipient === 'levi' && ['sms', 'smtp'].includes(receipt.channel)) {
+     if (['sms', 'smtp'].includes(receipt.channel)) {
       const latest = await store.read();
-      if (!hasInitiativeSmsConsent(latest.data) || latest.data.contacts.levi.phone !== receipt.destination)
-       throw new SmsError('recipient_sms_consent_required');
+      if (!latest.data.contacts[receipt.recipient]?.smsConsent || latest.data.contacts[receipt.recipient]?.phone !== receipt.destination || receipt.recipient === 'levi' && !hasInitiativeSmsConsent(latest.data)) throw new SmsError('recipient_sms_consent_required');
+      if (initiativeTask?.id.startsWith('initiative-daily-') && !latest.data.initiative?.profiles?.levi?.routine?.enabled) throw new SmsError('daily_checkin_paused');
+      if (initiativeTask?.expiresAt && Date.parse(initiativeTask.expiresAt) <= clock()) throw new SmsError('delivery_expired');
+      if ((receipt.recipient.startsWith('initiative-net-') || initiativeTask?.request && !initiativeTask.testOnly) && !latest.data.initiative?.profiles?.levi?.network?.some(n => n.contactId === receipt.recipient)) throw new SmsError('initiative_network_changed');
+      if (initiativeTask?.request && latest.data.initiative?.profiles?.levi?.acknowledgments?.some(a => a.taskId === initiativeTask.id)) throw new SmsError('network_already_acknowledged');
      }
      if (receipt.channel === 'sms') {
       const outcome = await smsProvider(data.sms).send(receipt.destination, message.text, message.id);
@@ -307,6 +318,9 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    if (url.pathname === '/api/gs-comms/initiative/tasks' && req.method === 'GET') {
     const current = await store.read(); return json(res, 200, {tasks: deliveryView(current.data, clock()), rev: current.rev});
    }
+   if (url.pathname === '/api/gs-comms/initiative/profile' && req.method === 'GET') {
+    const current = await store.read(); return json(res, 200, {profile: coachingView(current.data, url.searchParams.get('id') || 'levi', clock()), rev: current.rev});
+   }
    if (url.pathname === '/api/gs-comms/initiative' && req.method === 'GET') {
     const current = await store.read();
     return json(res, 200, {initiative: initiativeView(current.data), rev: current.rev, version: 1});
@@ -319,11 +333,15 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     const before = url.searchParams.has('before') ? Number(url.searchParams.get('before')) : current.data.messages.length;
     if (!Number.isSafeInteger(before) || before < 0 || before > current.data.messages.length) fail(400, 'invalid_message_page');
     return json(res, 200, {...safeView(current.data, before), rev: current.rev, mailbox: GS_MAILBOX,
-     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.6,
+     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.7,
      replyRouting: {mode: 'email-preferred', relayConfigured: Boolean(replyInbox(env)), monitorExecution: 'external-event-watch'}});
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
+   if (url.pathname === '/api/gs-comms/credits/purchase') {
+    const saved = await store.update(data => recordCreditPurchase(data, input, new Date(clock()).toISOString()) ? data : null);
+    return json(res, 200, {credits: creditsView(saved.data), rev: saved.rev, saved: true});
+   }
    if (url.pathname === '/api/gs-comms/credits/refresh') {
     const current = await store.read();
     if (providerName(current.data.sms) !== 'textbelt' || !current.data.sms.apiKey) fail(409, 'textbelt_account_not_connected');
@@ -335,6 +353,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     return json(res, 200, {credits: creditsView(saved.data), rev: saved.rev});
    }
    if (url.pathname === '/api/gs-comms/initiative/tasks') return json(res, 200, await deliveries.command(input));
+   if (url.pathname === '/api/gs-comms/initiative/profile') return json(res, 200, await coaching.command(input));
+   if (url.pathname === '/api/gs-comms/initiative/urgent') return json(res, 200, await coaching.urgent(input));
    if (url.pathname === '/api/gs-comms/initiative/authorize') {
     const current = await store.read(), data = structuredClone(current.data), phone = contactPhone(input.phone);
     if (!phonePattern.test(phone)) fail(400, 'participant_phone_invalid');

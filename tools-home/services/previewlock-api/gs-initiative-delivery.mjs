@@ -19,6 +19,7 @@ export function deliveryState(data, task, now) {
   if (receipts.every(r => ['FAILED', 'REJECTED'].includes(r.status))) return 'FAILED';
   return 'UNCERTAIN';
  }
+ if (task.expiresAt && Date.parse(task.expiresAt) <= now) return 'EXPIRED';
  if (task.lease && Date.parse(task.lease.until) > now) return 'CLAIMED';
  if (Date.parse(task.dueAt) > now) return 'PENDING';
  return task.lease ? 'MISSED' : 'READY';
@@ -43,7 +44,7 @@ export function createInitiativeDelivery({store, dispatch, reconcile, clock = Da
    const current = await store.read(), task = rows(current.data).find(t => t.id === input.id);
    if (!task) fail(404, 'delivery_task_not_found');
    const status = deliveryState(current.data, task, now);
-   if (['DELIVERED', 'ACCEPTED', 'UNCERTAIN', 'FAILED', 'CANCELLED'].includes(status))
+   if (['DELIVERED', 'ACCEPTED', 'UNCERTAIN', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(status))
     return {tasks: deliveryView(current.data, now), rev: current.rev, dispatched: false, reason: status};
    if (!task.lease || task.lease.runtime !== input.runtime || task.lease.id !== input.claimId || Date.parse(task.lease.until) <= now)
     fail(409, 'delivery_lease_required');
@@ -66,13 +67,18 @@ export function createInitiativeDelivery({store, dispatch, reconcile, clock = Da
    const tasks = rows(data), existing = tasks.find(t => t.id === input.id);
    if (input.action === 'create') {
     const recipients = input.testOnly === true ? ['keyth'] : [...new Set(input.recipients || [])];
-    if (!recipients.length || recipients.length > 3 || recipients.some(id => !['keyth', 'timmy', 'levi'].includes(id))) fail(400, 'invalid_delivery_recipients');
+    if (!recipients.length || recipients.length > 3 || recipients.some(id => !['keyth', 'timmy', 'levi'].includes(id) && !/^initiative-net-[a-f0-9]{24}$/.test(id))) fail(400, 'invalid_delivery_recipients');
     if (input.testOnly === true && input.recipients?.some(id => id !== 'keyth')) fail(400, 'tests_use_owner_only');
     if (typeof input.text !== 'string' || !input.text.trim() || input.text.length > 1600 || input.text.includes('\0')) fail(400, 'invalid_delivery_text');
     if (smsSegments(input.text.trim()).segments > 3) fail(400, 'delivery_sms_too_long');
     if (typeof input.subject !== 'string' || !input.subject.trim() || input.subject.length > 150 || /[\r\n\0]/.test(input.subject)) fail(400, 'invalid_delivery_subject');
     const dueAt = new Date(input.dueAt); if (!Number.isFinite(dueAt.getTime())) fail(400, 'invalid_delivery_due');
-    const payload = {recipients, text: input.text.trim(), subject: input.subject.trim(), dueAt: dueAt.toISOString(), testOnly: input.testOnly === true};
+    const expiresAt = input.expiresAt ? new Date(input.expiresAt) : null;
+    if (expiresAt && (!Number.isFinite(expiresAt.getTime()) || expiresAt <= dueAt || expiresAt - dueAt > 7 * 86400000)) fail(400, 'invalid_delivery_expiry');
+    const request = input.request;
+    if (request && (!['participant-in-owner-browser', 'owner-reported-participant', ...(input.testOnly === true ? ['owner-authorized-test'] : [])].includes(request.source) || !Number.isFinite(Date.parse(request.requestAt)) || ![null, 'supplied-for-this-request'].includes(request.locationSource))) fail(400, 'invalid_network_request');
+    const payload = {recipients, text: input.text.trim(), subject: input.subject.trim(), dueAt: dueAt.toISOString(), testOnly: input.testOnly === true,
+     ...(expiresAt ? {expiresAt: expiresAt.toISOString()} : {}), ...(request ? {request: {source: request.source, locationSource: request.locationSource, requestAt: request.requestAt}} : {})};
     const hash = fingerprint(payload);
     if (existing) { if (existing.fingerprint !== hash) fail(409, 'delivery_task_id_conflict'); selected = existing; return null; }
     if (tasks.length >= 500) fail(413, 'initiative_delivery_archive_required');
@@ -87,7 +93,7 @@ export function createInitiativeDelivery({store, dispatch, reconcile, clock = Da
     existing.cancelledAt = timestamp; existing.cancelledBy = input.runtime; return data;
    }
    if (input.action !== 'claim') fail(400, 'invalid_delivery_action');
-   if (['ACCEPTED', 'DELIVERED', 'UNCERTAIN', 'CANCELLED', 'PENDING'].includes(status)) fail(409, 'delivery_not_claimable');
+   if (['ACCEPTED', 'DELIVERED', 'UNCERTAIN', 'CANCELLED', 'PENDING', 'EXPIRED'].includes(status)) fail(409, 'delivery_not_claimable');
    if (status === 'CLAIMED') {
     if (existing.lease.runtime !== input.runtime) fail(409, 'delivery_already_claimed');
     return null;
