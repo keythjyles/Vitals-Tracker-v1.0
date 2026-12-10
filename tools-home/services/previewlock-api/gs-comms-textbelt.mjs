@@ -23,11 +23,16 @@ export function createTextbelt(settings, request = fetch) {
   if (!data || typeof data !== 'object') throw new SmsError(body ? 'sms_delivery_unknown' : 'textbelt_read_unavailable', Boolean(body));
   return data;
  }
- return {
-  async verify() {
+ async function quota() {
    checkKey(); const data = await call('/quota/' + encodeURIComponent(key));
-   if (data.success !== true || typeof data.quotaRemaining !== 'number' || !Number.isFinite(data.quotaRemaining) || data.quotaRemaining < 0)
+   if (data.success !== true || !Number.isSafeInteger(data.quotaRemaining) || data.quotaRemaining < 0)
     throw new SmsError('textbelt_account_unavailable');
+   return data.quotaRemaining;
+ }
+ return {
+  quota,
+  async verify() {
+   await quota();
    return true;
   },
   async send(phone, text, operationId) {
@@ -37,7 +42,8 @@ export function createTextbelt(settings, request = fetch) {
    if (data.success === false) throw new SmsError('textbelt_send_rejected');
    const id = typeof data.textId === 'string' || (Number.isSafeInteger(data.textId) && data.textId > 0) ? String(data.textId) : '';
    if (data.success !== true || !receiptId.test(id)) throw new SmsError('sms_delivery_unknown', true);
-   return {provider: 'textbelt', id, status: 'ACCEPTED', repliesEnabled: true};
+   return {provider: 'textbelt', id, status: 'ACCEPTED', repliesEnabled: true,
+    ...(Number.isSafeInteger(data.quotaRemaining) && data.quotaRemaining >= 0 ? {quotaRemaining: data.quotaRemaining} : {})};
   },
   async receipt(id) {
    if (!receiptId.test(id)) throw new SmsError('invalid_sms_receipt');

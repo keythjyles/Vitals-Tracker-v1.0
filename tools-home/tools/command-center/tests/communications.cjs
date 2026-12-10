@@ -9,7 +9,7 @@ const {resolve} = require('node:path');
  const {emptyCommunications} = await load('gs-comms-store.mjs');
  const {CommandError} = await load('gs-command.mjs');
  const {SmsError} = await load('gs-comms-clicksend.mjs');
- let connected = false, sends = 0, revision = 1, rejectKey = false, mailReady = false, mailReadFails = false, failAuthorizationReadback = false, data = emptyCommunications(); const verifications = [], env = {};
+ let connected = false, sends = 0, revision = 1, rejectKey = false, mailReady = false, mailReadFails = false, failAuthorizationReadback = false, deliverySucceeds = false, testNow = Date.now(), data = emptyCommunications(); const verifications = [], env = {};
  data.contacts.keyth.phone = '+15551234567'; data.contacts.keyth.smsConsent = true;
  data.sms = {username: 'fixture', apiKey: 'synthetic-key', from: '+18005551234', enabled: true, emailGateway: false};
  for (let index = 0; index < 105; index++) data.messages.push({id: 'saved-fixture-' + index, subject: index === 104 ? '<img src=x onerror=alert(1)>' : 'Earlier message ' + index,
@@ -18,9 +18,9 @@ const {resolve} = require('node:path');
   async save(next, rev) { if (rev !== String(revision)) throw new CommandError(409, 'communications_reload_required'); data = structuredClone(next); ++revision;
    if (failAuthorizationReadback) { failAuthorizationReadback = false; throw Error('Synthetic interrupted authorization response after durable save'); } return String(revision); },
   async update(change) { const current = await store.read(), next = await change(current.data); if (!next) return current; return {data: next, rev: await store.save(next, current.rev)}; }};
- const communications = createCommunications({store, env, authenticate: () => connected ? {kind: 'owner'} : null,
+ const communications = createCommunications({store, env, clock: () => testNow, authenticate: () => connected ? {kind: 'owner'} : null,
   gmail: {isConfigured: async () => mailReady, list: async () => { if (mailReadFails) throw Error('synthetic mail read unavailable'); return {messages: []}; }}, smsProvider: settings => ({async verify() { verifications.push(structuredClone(settings)); if (rejectKey) throw new SmsError('textbelt_account_unavailable'); },
-   async send() { sends++; throw new SmsError('sms_delivery_unknown', true); }})});
+   quota: async () => 97, async send() { sends++; if (deliverySucceeds) return {provider: 'textbelt', id: 'fixture-task-native', status: 'ACCEPTED', quotaRemaining: 97}; throw new SmsError('sms_delivery_unknown', true); }})});
  const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if (url.pathname === '/oauth/gs-command/start') { connected = true; res.writeHead(303, {location: '/command/messages/'}); return res.end(); }
@@ -187,6 +187,33 @@ const {resolve} = require('node:path');
   assert.equal(data.initiative.smsAuthorizations.length, 1);
   await participantPage.reload(); await participantPage.getByText('SMS authorization ready.', {exact: true}).waitFor();
   assert.equal(await agreement.isChecked(), false); assert.equal(data.contacts.levi.smsConsent, false);
+  await participantPage.locator('#delivery-panel > summary').click();
+  await participantPage.locator('#delivery-create textarea').fill('KeythChat owner-only takeover fixture');
+  testNow = Date.now() + 2000;
+  await participantPage.locator('#create-delivery').click();
+  await participantPage.getByText('Delivery task saved. It has not been sent.', {exact: true}).waitFor();
+  await participantPage.getByRole('button', {name: 'Claim as work', exact: true}).click();
+  await participantPage.getByText('Delivery task status saved.', {exact: true}).waitFor();
+  testNow += 16000;
+  await participantPage.getByRole('button', {name: 'Refresh task status', exact: true}).click();
+  await participantPage.getByText('Saved delivery tasks refreshed.', {exact: true}).waitFor();
+  await participantPage.locator('#delivery-runtime').selectOption('gemini');
+  await participantPage.getByRole('button', {name: 'Claim as gemini', exact: true}).click();
+  await participantPage.getByText('Delivery task status saved.', {exact: true}).waitFor();
+  deliverySucceeds = true; const beforeTaskSend = sends;
+  await participantPage.getByRole('button', {name: 'Deliver claimed task', exact: true}).click();
+  await participantPage.getByText('Delivery task status saved.', {exact: true}).waitFor();
+  assert.equal(sends, beforeTaskSend + 1); assert.equal(data.initiative.deliveryTasks[0].handovers.length, 1);
+  assert.equal(data.messages.at(-1).recipients[0], 'keyth');
+  await participantPage.reload(); await participantPage.getByText('SMS authorization ready.', {exact: true}).waitFor();
+  await participantPage.locator('#delivery-panel > summary').click();
+  assert.match(await participantPage.locator('#delivery-tasks').innerText(), /ACCEPTED/);
+  assert.match(await participantPage.locator('#delivery-tasks').innerText(), /work → gemini/);
+  assert.equal(await participantPage.getByRole('button', {name: 'Deliver claimed task', exact: true}).count(), 0);
+  assert.equal(sends, beforeTaskSend + 1);
+  await participantPage.getByRole('button', {name: 'Check credit balance', exact: true}).click();
+  await participantPage.getByText('Provider credit balance checked.', {exact: true}).waitFor();
+  assert.match(await participantPage.locator('#credit-status').innerText(), /97 SMS credits remaining/);
   await participantPage.locator('html').evaluate(el => { el.style.fontSize = '200%'; });
   assert.equal(await participantPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, JSON.stringify(await participantPage.evaluate(() => [...document.querySelectorAll('body *')].map(el => ({tag:el.tagName,id:el.id,x:el.getBoundingClientRect().x,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width})).filter(el => el.width > 0 && el.right > innerWidth))));
   assert.equal(await participantPage.evaluate(() => localStorage.length + sessionStorage.length), 0);

@@ -6,6 +6,8 @@ import {createCommunicationsStore} from './gs-comms-store.mjs';
 import {createClickSend, SmsError, smsSegments} from './gs-comms-clicksend.mjs';
 import {createTextbelt} from './gs-comms-textbelt.mjs';
 import {createTextbeltInbound, replyInbox} from './gs-comms-inbound.mjs';
+import {createInitiativeDelivery, deliveryView} from './gs-initiative-delivery.mjs';
+import {creditBinding, observeCredits, creditsView} from './gs-sms-credits.mjs';
 import {initiativeView, authorizeInitiative, pauseInitiative, hasInitiativeSmsConsent} from './gs-initiative.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
 const messagePattern = /^[a-zA-Z0-9_-]{16,80}$/;
@@ -70,11 +72,14 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
  store = createCommunicationsStore(getToken, {env, request}),
  smsProvider = settings => providerName(settings) === 'textbelt' ? createTextbelt(settings, request) : createClickSend(settings, request)} = {}) {
  let syncing = null, lastWebhook = 0;
+ const deliveries = createInitiativeDelivery({store, dispatch: dispatchMessage, reconcile: syncSms, clock});
  const inbound = createTextbeltInbound({store, gmail, env, clock});
  async function syncTextbelt(current) {
   const sms = current.data.sms;
   if (!sms.apiKey) return {imported: 0, connected: false, provider: 'textbelt', repliesConnected: false};
   const provider = smsProvider(sms);
+  let quota = null, quotaObservedAt = null;
+  if (provider.quota) { try { quota = await provider.quota(); quotaObservedAt = new Date(clock()).toISOString(); } catch { /* Preserve the last observed balance as stale evidence. */ } }
   const pending = [...new Set(current.data.messages.flatMap(message => message.receipts || [])
    .filter(receipt => receipt.channel === 'sms' && receipt.provider === 'textbelt' && receipt.id &&
     ['SENDING', 'UNKNOWN', 'ACCEPTED'].includes(receipt.status)).map(receipt => receipt.id))].sort();
@@ -86,6 +91,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
   await store.update(data => {
    if (providerName(data.sms) !== 'textbelt' || data.sms.apiKey !== sms.apiKey) fail(409, 'communications_reload_required');
    let changed = false;
+   if (quota !== null) { observeCredits(data, quota, 'textbelt-quota', quotaObservedAt); changed = true; }
    for (const row of updates) for (const message of data.messages) for (const receipt of message.receipts || []) {
     if (receipt.channel !== 'sms' || receipt.provider !== 'textbelt' || receipt.id !== row.message_id ||
         ['DELIVERED', 'FAILED'].includes(receipt.status)) continue;
@@ -191,6 +197,81 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
   });
   return {imported, connected: true, hasMore: Boolean(list.nextPageToken)};
  }
+ async function dispatchMessage(input, cloud = false) {
+   if (!messagePattern.test(input.id || '') || typeof input.text !== 'string' || !input.text.trim() || input.text.length > 12000 || input.text.includes('\0')) fail(400, 'invalid_message');
+   const subject = input.subject || 'GS message';
+   if (typeof subject !== 'string' || !subject.trim() || subject.length > 300 || /[\r\n\0]/.test(subject)) fail(400, 'invalid_subject');
+   const recipients = [...new Set(input.recipients || [])], channels = [...new Set(input.channels || [])].sort();
+   if (!recipients.length || recipients.length > 3 || recipients.some(id => !['keyth', 'timmy', 'levi'].includes(id)) ||
+       !channels.length || channels.some(channel => !['inapp', 'email', 'sms', 'smtp'].includes(channel)) ||
+       (channels.includes('sms') && channels.includes('smtp'))) fail(400, 'invalid_message_route');
+   if (cloud && (channels.length !== 1 || channels[0] !== 'inapp')) fail(403, 'cloud_events_are_inapp_only');
+   const payload = {recipients, channels, subject, text: input.text}, fingerprint = digest(payload), current = await store.read();
+   const prior = current.data.messages.find(message => message.id === input.id);
+   if (prior) {
+    if (prior.fingerprint !== fingerprint) fail(409, 'message_id_conflict');
+    return {status: 200, body: {message: prior, idempotent: true, retryAllowed: false}};
+   }
+   if (input.rev !== current.rev) fail(409, 'communications_reload_required');
+   const data = structuredClone(current.data), receipts = [];
+   for (const recipient of recipients) for (const channel of channels) {
+    const person = data.contacts[recipient];
+    if (!person) fail(400, 'recipient_not_configured');
+    if (channel === 'email' && !person.email) fail(400, 'recipient_email_required');
+    if (['sms', 'smtp'].includes(channel) && (!person.phone || !person.smsConsent)) fail(400, 'recipient_sms_consent_required');
+    if (['sms', 'smtp'].includes(channel) && recipient === 'levi' && !hasInitiativeSmsConsent(data)) fail(400, 'recipient_sms_consent_required');
+    if (['sms', 'smtp'].includes(channel) && smsSegments(channel === 'smtp' ? subject + '\n' + input.text : input.text).segments > 3) fail(400, 'sms_exceeds_three_segments');
+    if (channel === 'sms' && (!data.sms.enabled || !data.sms.apiKey ||
+        (providerName(data.sms) === 'clicksend' && (!data.sms.from || !data.sms.username)))) fail(409, 'sms_not_enabled');
+    if (channel === 'smtp' && (providerName(data.sms) !== 'clicksend' || !data.sms.emailGateway)) fail(409, 'email_to_sms_not_enabled');
+    if (['smtp', 'email'].includes(channel) && !(await gmail.isConfigured())) fail(409, 'email_not_connected');
+    receipts.push({recipient, channel, destination: channel === 'email' ? person.email : ['sms', 'smtp'].includes(channel) ? person.phone : person.name,
+     status: channel === 'inapp' ? 'SAVED' : 'SENDING', ...(channel === 'sms' ? {provider: providerName(data.sms),
+      ...(providerName(data.sms) === 'textbelt' ? {repliesEnabled: true} : {})} : {})});
+   }
+   const message = {id: input.id, ...payload, fingerprint, direction: cloud ? 'cloud' : 'outgoing',
+    at: at(), receipts, instructionAuthority: false};
+   data.messages.push(message);
+   await store.save(data, current.rev); // Reserve all external sends durably before the first provider call.
+   for (let index = 0; index < receipts.length; index++) {
+    const receipt = receipts[index]; if (receipt.channel === 'inapp') continue;
+    try {
+     if (receipt.recipient === 'levi' && ['sms', 'smtp'].includes(receipt.channel)) {
+      const latest = await store.read();
+      if (!hasInitiativeSmsConsent(latest.data) || latest.data.contacts.levi.phone !== receipt.destination)
+       throw new SmsError('recipient_sms_consent_required');
+     }
+     if (receipt.channel === 'sms') {
+      const outcome = await smsProvider(data.sms).send(receipt.destination, message.text, message.id);
+      Object.assign(receipt, outcome, Number.isSafeInteger(outcome.quotaRemaining) ? {quotaObservedAt: new Date(clock()).toISOString()} : {});
+     }
+     else {
+      const to = receipt.channel === 'smtp' ? receipt.destination + '@sms.clicksend.com' : receipt.destination;
+      const mail = normalizeMail({to: [to], subject: message.subject, text: message.text}, '00');
+      Object.assign(receipt, await gmail.send(mail, 'comms-' + message.id + '-' + index));
+      if (receipt.channel === 'smtp') receipt.gateway = 'clicksend'; // Gmail acceptance does not establish SMS delivery.
+     }
+    } catch (error) {
+     const known = error instanceof SmsError || error instanceof GmailError;
+     Object.assign(receipt, {status: known && !error.uncertain ? 'REJECTED' : 'UNKNOWN', error: known ? error.message : 'delivery_unknown'});
+    }
+   }
+   let persisted;
+   try {
+    persisted = await store.update(latest => {
+     const saved = latest.messages.find(item => item.id === message.id);
+     if (!saved || saved.fingerprint !== fingerprint) fail(409, 'message_receipt_conflict');
+     saved.receipts = mergeSendReceipts(saved.receipts, receipts);
+     if (creditBinding(latest.sms) === creditBinding(data.sms)) {
+      const observation = receipts.findLast(receipt => Number.isSafeInteger(receipt.quotaRemaining));
+      if (observation) observeCredits(latest, observation.quotaRemaining, 'textbelt-send-response', observation.quotaObservedAt);
+     }
+     return latest;
+    });
+   } catch { return {status: 502, body: {error: 'communications_receipt_not_persisted', message, retryAllowed: false}}; }
+   const saved = persisted.data.messages.find(item => item.id === message.id);
+   return {status: 200, body: {message: saved, persisted: true, retryAllowed: false}};
+ }
  async function route(req, res, url) {
   const files = {'/command/messages/': ['communications.html', 'text/html; charset=utf-8'],
    '/command/messages/app.mjs': ['communications.mjs', 'text/javascript; charset=utf-8'],
@@ -220,6 +301,12 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    const actor = authenticate?.(req);
    if (!actor) return json(res, 401, {error: 'unauthorized'});
    if (actor.kind !== 'owner') return json(res, 403, {error: 'owner_communications_required'});
+   if (url.pathname === '/api/gs-comms/credits' && req.method === 'GET') {
+    const current = await store.read(); return json(res, 200, {credits: creditsView(current.data), rev: current.rev});
+   }
+   if (url.pathname === '/api/gs-comms/initiative/tasks' && req.method === 'GET') {
+    const current = await store.read(); return json(res, 200, {tasks: deliveryView(current.data, clock()), rev: current.rev});
+   }
    if (url.pathname === '/api/gs-comms/initiative' && req.method === 'GET') {
     const current = await store.read();
     return json(res, 200, {initiative: initiativeView(current.data), rev: current.rev, version: 1});
@@ -232,11 +319,22 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     const before = url.searchParams.has('before') ? Number(url.searchParams.get('before')) : current.data.messages.length;
     if (!Number.isSafeInteger(before) || before < 0 || before > current.data.messages.length) fail(400, 'invalid_message_page');
     return json(res, 200, {...safeView(current.data, before), rev: current.rev, mailbox: GS_MAILBOX,
-     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.5,
+     emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.6,
      replyRouting: {mode: 'email-preferred', relayConfigured: Boolean(replyInbox(env)), monitorExecution: 'external-event-watch'}});
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
+   if (url.pathname === '/api/gs-comms/credits/refresh') {
+    const current = await store.read();
+    if (providerName(current.data.sms) !== 'textbelt' || !current.data.sms.apiKey) fail(409, 'textbelt_account_not_connected');
+    const binding = creditBinding(current.data.sms), quota = await smsProvider(current.data.sms).quota(), observedAt = new Date(clock()).toISOString();
+    const saved = await store.update(data => {
+     if (creditBinding(data.sms) !== binding) fail(409, 'communications_reload_required');
+     observeCredits(data, quota, 'textbelt-quota', observedAt); return data;
+    });
+    return json(res, 200, {credits: creditsView(saved.data), rev: saved.rev});
+   }
+   if (url.pathname === '/api/gs-comms/initiative/tasks') return json(res, 200, await deliveries.command(input));
    if (url.pathname === '/api/gs-comms/initiative/authorize') {
     const current = await store.read(), data = structuredClone(current.data), phone = contactPhone(input.phone);
     if (!phonePattern.test(phone)) fail(400, 'participant_phone_invalid');
@@ -310,71 +408,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     return json(res, 200, results);
    }
    if (!['/api/gs-comms/send', '/api/gs-comms/events'].includes(url.pathname)) return json(res, 404, {error: 'not_found'});
-   if (!messagePattern.test(input.id || '') || typeof input.text !== 'string' || !input.text.trim() || input.text.length > 12000 || input.text.includes('\0')) fail(400, 'invalid_message');
-   const subject = input.subject || 'GS message';
-   if (typeof subject !== 'string' || !subject.trim() || subject.length > 300 || /[\r\n\0]/.test(subject)) fail(400, 'invalid_subject');
-   const recipients = [...new Set(input.recipients || [])], channels = [...new Set(input.channels || [])].sort();
-   if (!recipients.length || recipients.length > 3 || recipients.some(id => !['keyth', 'timmy', 'levi'].includes(id)) ||
-       !channels.length || channels.some(channel => !['inapp', 'email', 'sms', 'smtp'].includes(channel)) ||
-       (channels.includes('sms') && channels.includes('smtp'))) fail(400, 'invalid_message_route');
-   if (url.pathname.endsWith('/events') && (channels.length !== 1 || channels[0] !== 'inapp')) fail(403, 'cloud_events_are_inapp_only');
-   const payload = {recipients, channels, subject, text: input.text}, fingerprint = digest(payload), current = await store.read();
-   const prior = current.data.messages.find(message => message.id === input.id);
-   if (prior) {
-    if (prior.fingerprint !== fingerprint) fail(409, 'message_id_conflict');
-    return json(res, 200, {message: prior, idempotent: true, retryAllowed: false});
-   }
-   if (input.rev !== current.rev) fail(409, 'communications_reload_required');
-   const data = structuredClone(current.data), receipts = [];
-   for (const recipient of recipients) for (const channel of channels) {
-    const person = data.contacts[recipient];
-    if (!person) fail(400, 'recipient_not_configured');
-    if (channel === 'email' && !person.email) fail(400, 'recipient_email_required');
-    if (['sms', 'smtp'].includes(channel) && (!person.phone || !person.smsConsent)) fail(400, 'recipient_sms_consent_required');
-    if (['sms', 'smtp'].includes(channel) && recipient === 'levi' && !hasInitiativeSmsConsent(data)) fail(400, 'recipient_sms_consent_required');
-    if (['sms', 'smtp'].includes(channel) && smsSegments(channel === 'smtp' ? subject + '\n' + input.text : input.text).segments > 3) fail(400, 'sms_exceeds_three_segments');
-    if (channel === 'sms' && (!data.sms.enabled || !data.sms.apiKey ||
-        (providerName(data.sms) === 'clicksend' && (!data.sms.from || !data.sms.username)))) fail(409, 'sms_not_enabled');
-    if (channel === 'smtp' && (providerName(data.sms) !== 'clicksend' || !data.sms.emailGateway)) fail(409, 'email_to_sms_not_enabled');
-    if (['smtp', 'email'].includes(channel) && !(await gmail.isConfigured())) fail(409, 'email_not_connected');
-    receipts.push({recipient, channel, destination: channel === 'email' ? person.email : ['sms', 'smtp'].includes(channel) ? person.phone : person.name,
-     status: channel === 'inapp' ? 'SAVED' : 'SENDING', ...(channel === 'sms' ? {provider: providerName(data.sms),
-      ...(providerName(data.sms) === 'textbelt' ? {repliesEnabled: true} : {})} : {})});
-   }
-   const message = {id: input.id, ...payload, fingerprint, direction: url.pathname.endsWith('/events') ? 'cloud' : 'outgoing',
-    at: at(), receipts, instructionAuthority: false};
-   data.messages.push(message);
-   await store.save(data, current.rev); // Reserve all external sends durably before the first provider call.
-   for (let index = 0; index < receipts.length; index++) {
-    const receipt = receipts[index]; if (receipt.channel === 'inapp') continue;
-    try {
-     if (receipt.recipient === 'levi' && ['sms', 'smtp'].includes(receipt.channel)) {
-      const latest = await store.read();
-      if (!hasInitiativeSmsConsent(latest.data) || latest.data.contacts.levi.phone !== receipt.destination)
-       throw new SmsError('recipient_sms_consent_required');
-     }
-     if (receipt.channel === 'sms') Object.assign(receipt, await smsProvider(data.sms).send(receipt.destination, message.text, message.id));
-     else {
-      const to = receipt.channel === 'smtp' ? receipt.destination + '@sms.clicksend.com' : receipt.destination;
-      const mail = normalizeMail({to: [to], subject: message.subject, text: message.text}, '00');
-      Object.assign(receipt, await gmail.send(mail, 'comms-' + message.id + '-' + index));
-      if (receipt.channel === 'smtp') receipt.gateway = 'clicksend'; // Gmail acceptance does not establish SMS delivery.
-     }
-    } catch (error) {
-     const known = error instanceof SmsError || error instanceof GmailError;
-     Object.assign(receipt, {status: known && !error.uncertain ? 'REJECTED' : 'UNKNOWN', error: known ? error.message : 'delivery_unknown'});
-    }
-   }
-   let persisted;
-   try {
-    persisted = await store.update(latest => {
-     const saved = latest.messages.find(item => item.id === message.id);
-     if (!saved || saved.fingerprint !== fingerprint) fail(409, 'message_receipt_conflict');
-     saved.receipts = mergeSendReceipts(saved.receipts, receipts); return latest;
-    });
-   } catch { return json(res, 502, {error: 'communications_receipt_not_persisted', message, retryAllowed: false}); }
-   const saved = persisted.data.messages.find(item => item.id === message.id);
-   return json(res, 200, {message: saved, persisted: true, retryAllowed: false});
+   const outcome = await dispatchMessage(input, url.pathname.endsWith('/events'));
+   return json(res, outcome.status, outcome.body);
   } catch (error) {
    return json(res, error instanceof CommandError ? error.status : 502,
     {error: error instanceof CommandError || error instanceof SmsError ? error.message : 'communications_unavailable'});

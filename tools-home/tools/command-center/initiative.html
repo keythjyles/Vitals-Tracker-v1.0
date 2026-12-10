@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Initiative · GS-TOOL-INITIATIVE · R1</title><link rel="stylesheet" href="/command/messages/style.css"><script type="module" src="./app.mjs"></script></head>
-<body class="initiative-page"><header><div><h1>Initiative</h1><small>GS-TOOL-INITIATIVE · R1</small></div><a href="/command/">Your dashboard</a></header>
+<title>Initiative · GS-TOOL-INITIATIVE · R1.1</title><link rel="stylesheet" href="/command/messages/style.css"><script type="module" src="./app.mjs"></script></head>
+<body class="initiative-page"><header><div><h1>Initiative</h1><small>GS-TOOL-INITIATIVE · R1.1</small></div><a href="/command/">Your dashboard</a></header>
 <p>Your goals. Your pace. Your next step.</p>
 <p id="notice" role="status" aria-live="polite">Opening SMS authorization…</p>
 <a id="signin" href="/oauth/gs-command/start" hidden>Open your existing dashboard sign-in</a>
@@ -22,4 +22,16 @@
 <p class="muted">Saving records permission without sending a text. It does not turn on a new reminder schedule or add other people to your network.</p>
 </section>
 <p><a href="/command/messages/">Open messages and receipts</a></p>
+<section aria-labelledby="credit-title"><h2 id="credit-title">SMS credits</h2><p id="credit-status">Loading the saved balance…</p><p id="credit-usage" class="muted"></p><div class="actions"><a href="https://textbelt.com/purchase/" rel="noreferrer" target="_blank">Refill existing key</a><button id="refresh-credits" type="button">Check credit balance</button></div></section>
+<details id="delivery-panel"><summary>Delivery tasks · Work and Gemini</summary>
+<p>Both runtimes use the same saved tasks and delivery receipts. A task that was never sent can be taken over after its claim expires. Uncertain sends need reconciliation before another attempt.</p>
+<label>Current executor<select id="delivery-runtime"><option value="work">ChatGPT Work</option><option value="gemini">Gemini</option></select></label>
+<form id="delivery-create">
+<label>Message<textarea name="text" rows="3" maxlength="1600" required>KeythChat Initiative delivery test. Work and Gemini share this saved task. No reply needed.</textarea></label>
+<label>Due time (leave blank for now)<input name="dueAt" type="datetime-local"></label>
+<label class="check"><input name="testOnly" type="checkbox" checked><span>Test mode: send only to Keyth’s saved number. Claims last 15 seconds for takeover testing.</span></label>
+<label>Recipient outside test mode<select name="recipient"><option value="keyth">Keyth</option><option value="levi">Initiative participant</option></select></label>
+<div class="actions"><button id="create-delivery">Save delivery task</button></div>
+</form><p id="delivery-status" role="status"></p><button id="refresh-deliveries" type="button">Refresh task status</button><div id="delivery-tasks"></div>
+</details>
 </main></body></html>
