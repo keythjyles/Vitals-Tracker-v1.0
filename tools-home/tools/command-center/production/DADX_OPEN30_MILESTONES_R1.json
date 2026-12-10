@@ -13,11 +13,11 @@
   "baseline": {
     "shopifyProductCount": 0,
     "precision": "EXACT",
-    "observedByUtc": "2026-12-10T21:47:39.035Z",
+    "observedByUtc": "2026-12-10T23:06:46.915Z",
     "plan": "trial",
     "selling": "plan activation required",
-    "freshThemeAudit": "Read-only theme verification did not return; interrupted after approximately23minutes. No theme mutation attempted; outcome uncollected.",
-    "supplierIntegration": "Unverified now; latest builder checkpoint reports absent",
+    "freshThemeAudit": "SUCCESS through authorized read-only Admin GraphQL: published Horizon MAIN, updatedAt2026-12-10T18:18:43Z, generic published homepage. Theme tool pending/unpublished workspace is separate and was not inspected. Prior write-capable shell inspection was interrupted.",
+    "supplierIntegration": "Current read-only appInstallations returned only Shopify ChatGPT MCP App/no further page; Printify integration is not installed in this Shopify store.",
     "executionEvidence": "Builder last saved checkpoint18:30Z and commerce19:09Z; stale ACTIVE is not execution proof."
   },
   "owners": {
@@ -38,8 +38,15 @@
         "Actual work receipt or explicit blocked step/reason/source/next action; no ACTIVE-label substitution.",
         "No repeated owner sign-in request, policy bypass, unapproved app/plan purchase or fabricated access."
       ],
-      "state": "PENDING",
-      "evidence": []
+      "state": "IN_PROGRESS",
+      "evidence": [
+        {
+          "at": "2026-12-10T23:06:46.915Z",
+          "actor": "GS-A0-20261210T200202000Z-1C97D305",
+          "type": "CURRENT_READ_ONLY_ACCESS_AUDIT",
+          "result": "Count0EXACT; published theme read and app installation read succeeded. No pending authorization identified, owner sees no card. Only MCP app installed. Original builder execution still unconfirmed; inspection is supporting work, not30-product completion."
+        }
+      ]
     },
     {
       "id": "M1",
@@ -135,5 +142,17 @@
       "ownerFacingNotification": "Not claimed; future existing scheduled results surface actual due/missed conditions."
     }
   ],
-  "lastEvaluatedAt": null
+  "lastEvaluatedAt": null,
+  "authorizationObservation": {
+    "at": "2026-12-10T23:06:46.915Z",
+    "ownerReportsVisibleCard": false,
+    "pendingAuthorizationIdentified": false,
+    "ordinaryReadQueriesSucceeded": true,
+    "setting": "Shopify inherits Allow read actions; prospective change prompts are not a current blocker",
+    "settingsChanged": false,
+    "noticeEmail": "1a26230071bb78db",
+    "correctionEmail": "1a26233357c1e2fb",
+    "correctionThread": "1a26230071bb78db",
+    "actualBuildWritesThisSession": 0
+  }
 }
