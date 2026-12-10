@@ -76,9 +76,9 @@ export function createInitiativeDelivery({store, dispatch, reconcile, clock = Da
     const expiresAt = input.expiresAt ? new Date(input.expiresAt) : null;
     if (expiresAt && (!Number.isFinite(expiresAt.getTime()) || expiresAt <= dueAt || expiresAt - dueAt > 7 * 86400000)) fail(400, 'invalid_delivery_expiry');
     const request = input.request;
-    if (request && (!['participant-in-owner-browser', 'owner-reported-participant', ...(input.testOnly === true ? ['owner-authorized-test'] : [])].includes(request.source) || !Number.isFinite(Date.parse(request.requestAt)) || ![null, 'supplied-for-this-request'].includes(request.locationSource))) fail(400, 'invalid_network_request');
+    if (request && (!['participant-in-owner-browser', 'owner-reported-participant', ...(input.testOnly === true ? ['owner-authorized-test'] : [])].includes(request.source) || !/^[A-Za-z0-9_-]{16,80}$/.test(request.operationId || '') || !Number.isFinite(Date.parse(request.requestAt)) || ![null, 'supplied-for-this-request'].includes(request.locationSource))) fail(400, 'invalid_network_request');
     const payload = {recipients, text: input.text.trim(), subject: input.subject.trim(), dueAt: dueAt.toISOString(), testOnly: input.testOnly === true,
-     ...(expiresAt ? {expiresAt: expiresAt.toISOString()} : {}), ...(request ? {request: {source: request.source, locationSource: request.locationSource, requestAt: request.requestAt}} : {})};
+     ...(expiresAt ? {expiresAt: expiresAt.toISOString()} : {}), ...(request ? {request: {source: request.source, operationId: request.operationId, locationSource: request.locationSource, requestAt: request.requestAt}} : {})};
     const hash = fingerprint(payload);
     if (existing) { if (existing.fingerprint !== hash) fail(409, 'delivery_task_id_conflict'); selected = existing; return null; }
     if (tasks.length >= 500) fail(413, 'initiative_delivery_archive_required');

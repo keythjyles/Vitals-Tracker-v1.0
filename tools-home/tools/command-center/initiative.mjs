@@ -66,9 +66,10 @@ $('#authorization select[name=approvalSource]').addEventListener('change', () =>
 async function load() { state = await api(); render(); await Promise.all([loadTasks(), loadCredits(), loadProfile()]); }
 async function run(action) {
  if (busy) return; busy = true;
+ $('#coaching-profile').disabled = true;
  for (const button of document.querySelectorAll('button')) button.disabled = true;
  try { await action(); } catch (error) { notice(messages[error.message] || 'The result is unconfirmed. Refresh status before saving again.'); }
- finally { busy = false; for (const button of document.querySelectorAll('button')) button.disabled = false; }
+ finally { busy = false; $('#coaching-profile').disabled = false; for (const button of document.querySelectorAll('button')) button.disabled = false; }
 }
 $('#authorization').addEventListener('submit', event => {
  event.preventDefault(); run(async () => {
@@ -164,7 +165,7 @@ $('#delivery-create').addEventListener('submit', event => {
 const profileId = () => $('#coaching-profile').value;
 const paragraph = text => { const p = document.createElement('p'); p.textContent = text; return p; };
 function localInput(date = new Date()) { return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
-async function loadProfile() { const result = await api('/profile?id=' + profileId()); profileState = result.profile; renderProfile(); }
+async function loadProfile() { const requestedId = profileId(), result = await api('/profile?id=' + requestedId); if (result.profile.id !== requestedId) throw Error('initiative_profile_changed'); profileState = result.profile; $('#coaching-profile').value = requestedId; renderProfile(); }
 function renderProfile() {
  const p = profileState, goalForm = $('#coaching-goal').elements, previousGoal = goalForm.goalId.value;
  $('#coaching-privacy').textContent = p.accountVisibility;
@@ -201,16 +202,23 @@ function renderProfile() {
  for (const a of p.acknowledgments.slice(-10)) acknowledgments.append(paragraph(a.who + ' · reported human acknowledgment · ' + new Date(a.at).toLocaleString() + (a.note ? ' · ' + a.note : '')));
 }
 async function saveProfile(action, fields, urgent = false) {
- const body = {...fields, action, profileId: profileId()}, signature = JSON.stringify(body), key = urgent ? 'urgent' : action;
+ if (profileState?.id !== profileId()) throw Error('initiative_profile_changed');
+ const body = {...fields, action, profileId: profileId()}, signature = JSON.stringify(body), key = body.profileId + ':' + (urgent ? 'urgent' : action);
  if (operations[key] && operations[key].signature !== signature) throw Error('initiative_operation_conflict');
  operations[key] ||= {id: 'initiative-op-' + crypto.randomUUID(), signature}; const operation = operations[key];
+ if (urgent && operation.recorded) { try { await loadTasks(); } catch { /* The confirmed earlier intent remains retained. */ } return operation.result; }
  try {
   const result = await api(urgent ? '/urgent' : '/profile', {...body, id: operation.id});
-  delete operations[key]; if (result.profile) { profileState = result.profile; renderProfile(); }
-  if (result.tasks) { tasks = result.tasks; renderTasks(); await loadCredits(); }
+  if (urgent) { operation.recorded = true; operation.result = result; } else delete operations[key];
+  if (result.profile) { profileState = result.profile; renderProfile(); }
+  if (result.tasks) { tasks = result.tasks; renderTasks(); try { await loadCredits(); } catch { /* A secondary balance read never changes send certainty or its retained ID. */ } }
   return result;
  } catch (error) {
   try {
+   if (urgent) {
+    const current = await api('/tasks'); const task = current.tasks.find(t => t.request?.operationId === operation.id);
+    if (task) { tasks = current.tasks; renderTasks(); operation.recorded = true; operation.result = current; return current; }
+   }
    const result = await api('/profile?id=' + body.profileId);
    if (result.profile.operations.some(o => o.id === operation.id)) { delete operations[key]; profileState = result.profile; renderProfile(); return {saved: true}; }
    if ([400, 413].includes(error.status) || !urgent && error.status === 409) delete operations[key];
@@ -220,7 +228,7 @@ async function saveProfile(action, fields, urgent = false) {
 }
 $('#coaching-profile').addEventListener('change', () => {
  if (busy) { $('#coaching-profile').value = profileState?.id || 'levi'; return; }
- $('#coaching-goal').reset(); $('#coaching-log').reset(); operations = {}; run(loadProfile);
+ $('#coaching-goal').reset(); $('#coaching-log').reset(); run(loadProfile);
 });
 $('#coaching-goal').elements.goalId.addEventListener('change', () => {
  const form = $('#coaching-goal').elements, goal = profileState.goals.find(g => g.id === form.goalId.value);
@@ -229,7 +237,7 @@ $('#coaching-goal').elements.goalId.addEventListener('change', () => {
 });
 $('#coaching-goal').addEventListener('submit', event => { event.preventDefault(); run(async () => {
  const f = event.target.elements, current = profileState.goals.find(g => g.id === f.goalId.value);
- const result = await saveProfile('goal', {goalId: f.goalId.value, title: f.title.value, why: f.why.value, nextStep: f.nextStep.value, when: f.when.value, status: f.status.value, source: f.source.value, expectedUpdatedAt: current?.updatedAt || null});
+ const result = await saveProfile('goal', {goalId: f.goalId.value, title: f.title.value, why: f.why.value, nextStep: f.nextStep.value, when: f.when.value, status: f.status.value, source: f.source.value, expectedVersion: current?.version || 0});
  if (!current && result.profile) f.goalId.value = result.profile.goals.at(-1).id;
  notice('Goal saved. One small step is enough.');
 }); });
@@ -241,7 +249,7 @@ $('#coaching-log').addEventListener('submit', event => { event.preventDefault();
  event.target.reset(); f.occurredAt.value = localInput(); notice('Your reported entry is saved.');
 }); });
 $('#coaching-routine').addEventListener('submit', event => { event.preventDefault(); run(async () => {
- const f = event.target.elements; await saveProfile('routine', {enabled: f.enabled.checked, time: f.time.value, source: 'owner-seed', expectedUpdatedAt: profileState.routine.updatedAt || null});
+ const f = event.target.elements; await saveProfile('routine', {enabled: f.enabled.checked, time: f.time.value, source: 'owner-seed', expectedVersion: profileState.routine.version || 0});
  notice('Daily preference saved. The next check-in is a shared task for the existing executor.');
 }); });
 $('#prepare-daily').addEventListener('click', () => run(async () => {
@@ -250,7 +258,7 @@ $('#prepare-daily').addEventListener('click', () => run(async () => {
 }));
 $('#coaching-network').addEventListener('submit', event => { event.preventDefault(); run(async () => {
  const contacts = profileState.availableNetwork.map(n => n.contactId).filter(id => event.target.elements[id]?.checked).map(contactId => ({contactId, willing: true}));
- await saveProfile('network', {contacts, source: event.target.elements.source.value}); notice('Your selected network is saved. No message was sent.');
+ await saveProfile('network', {contacts, source: event.target.elements.source.value, expectedVersion: profileState.networkVersion || 0}); notice('Your selected network is saved. No message was sent.');
 }); });
 $('#coaching-network-contact').addEventListener('submit', event => { event.preventDefault(); run(async () => {
  const f = event.target.elements; await saveProfile('network-contact', {name: f.name.value, phone: f.phone.value, willing: f.willing.checked, source: f.source.value});
@@ -260,6 +268,14 @@ $('#coaching-urgent').addEventListener('submit', event => { event.preventDefault
  const f = event.target.elements; const result = await saveProfile('urgent', {text: f.text.value, location: f.location.value, source: f.source.value, testOnly: f.testOnly.checked, runtime: $('#delivery-runtime').value}, true);
  notice('Network message result saved. Check each delivery receipt; a person answering is separate.');
 }); });
+$('#new-network-request').addEventListener('click', () => run(async () => {
+ const key = profileId() + ':urgent', operation = operations[key];
+ if (operation) {
+  const current = await api('/tasks'), task = current.tasks.find(t => t.request?.operationId === operation.id);
+  if (!task || !['ACCEPTED', 'DELIVERED', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(task.status)) { notice('Check the current request’s receipt before starting another network message.'); return; }
+ }
+ delete operations[key]; $('#coaching-urgent').reset(); notice('A new network request is ready. The earlier receipt remains saved.');
+}));
 $('#coaching-ack').addEventListener('submit', event => { event.preventDefault(); run(async () => {
  const f = event.target.elements; await saveProfile('acknowledge', {taskId: f.taskId.value, who: f.who.value, note: f.note.value, source: f.source.value});
  event.target.reset(); notice('Reported human acknowledgment saved separately from delivery receipts.');

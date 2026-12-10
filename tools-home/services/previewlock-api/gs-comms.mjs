@@ -7,7 +7,7 @@ import {createClickSend, SmsError, smsSegments} from './gs-comms-clicksend.mjs';
 import {createTextbelt} from './gs-comms-textbelt.mjs';
 import {createTextbeltInbound, replyInbox} from './gs-comms-inbound.mjs';
 import {createInitiativeDelivery, deliveryView} from './gs-initiative-delivery.mjs';
-import {createInitiativeCoaching, coachingView} from './gs-initiative-coaching.mjs';
+import {createInitiativeCoaching, coachingView, dailyWindowOpen} from './gs-initiative-coaching.mjs';
 import {creditBinding, observeCredits, creditsView, recordCreditPurchase} from './gs-sms-credits.mjs';
 import {initiativeView, authorizeInitiative, pauseInitiative, hasInitiativeSmsConsent} from './gs-initiative.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
@@ -217,7 +217,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    if (input.rev !== current.rev) fail(409, 'communications_reload_required');
    const initiativeTask = current.data.initiative?.deliveryTasks?.find(t => t.messageId === input.id);
    if (initiativeTask?.expiresAt && Date.parse(initiativeTask.expiresAt) <= clock()) fail(409, 'delivery_expired');
-   if (initiativeTask?.id.startsWith('initiative-daily-') && !current.data.initiative?.profiles?.levi?.routine?.enabled) fail(409, 'daily_checkin_paused');
+   if (initiativeTask?.id.startsWith('initiative-daily-') && !dailyWindowOpen(current.data, clock())) fail(409, 'daily_checkin_paused_or_not_due');
    if (initiativeTask?.request && !initiativeTask.testOnly && recipients.some(id => !current.data.initiative?.profiles?.levi?.network?.some(n => n.contactId === id))) fail(409, 'initiative_network_changed');
    if (initiativeTask?.request && current.data.initiative?.profiles?.levi?.acknowledgments?.some(a => a.taskId === initiativeTask.id)) fail(409, 'network_already_acknowledged');
    const data = structuredClone(current.data), receipts = [];
@@ -247,7 +247,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
      if (['sms', 'smtp'].includes(receipt.channel)) {
       const latest = await store.read();
       if (!latest.data.contacts[receipt.recipient]?.smsConsent || latest.data.contacts[receipt.recipient]?.phone !== receipt.destination || receipt.recipient === 'levi' && !hasInitiativeSmsConsent(latest.data)) throw new SmsError('recipient_sms_consent_required');
-      if (initiativeTask?.id.startsWith('initiative-daily-') && !latest.data.initiative?.profiles?.levi?.routine?.enabled) throw new SmsError('daily_checkin_paused');
+      if (initiativeTask?.id.startsWith('initiative-daily-') && !dailyWindowOpen(latest.data, clock())) throw new SmsError('daily_checkin_paused_or_not_due');
       if (initiativeTask?.expiresAt && Date.parse(initiativeTask.expiresAt) <= clock()) throw new SmsError('delivery_expired');
       if ((receipt.recipient.startsWith('initiative-net-') || initiativeTask?.request && !initiativeTask.testOnly) && !latest.data.initiative?.profiles?.levi?.network?.some(n => n.contactId === receipt.recipient)) throw new SmsError('initiative_network_changed');
       if (initiativeTask?.request && latest.data.initiative?.profiles?.levi?.acknowledgments?.some(a => a.taskId === initiativeTask.id)) throw new SmsError('network_already_acknowledged');

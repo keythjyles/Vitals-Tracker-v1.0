@@ -19,10 +19,14 @@ const seeds = id => id === 'levi' ? [
  {id: 'seed-routine', title: 'Build a routine that helps', nextStep: 'Choose one small habit that fits an ordinary day.'}
 ].map(g => ({...g, status: 'exploring', source: 'owner-seed', why: '', when: ''})) : [];
 function profile(data, id) {
- return data.initiative?.profiles?.[id] || {id, goals: seeds(id), logs: [], network: [], acknowledgments: [], operations: [], routine: {enabled: false, time: '10:00', timezone: 'America/Chicago', startsOn: null}};
+ return data.initiative?.profiles?.[id] || {id, goals: seeds(id), logs: [], network: [], networkVersion: 0, acknowledgments: [], operations: [], routine: {enabled: false, version: 0, time: '10:00', timezone: 'America/Chicago', startsOn: null}};
 }
 function put(data, id, p) {
  data.initiative = {...data.initiative, profiles: {...data.initiative?.profiles, [id]: p}};
+}
+export function dailyWindowOpen(data, now) {
+ const routine = profile(data, 'levi').routine, today = local(now);
+ return Boolean(routine.enabled && routine.startsOn && today.day >= routine.startsOn && today.time >= routine.time && today.time < '20:00' && hasInitiativeSmsConsent(data));
 }
 export function coachingView(data, id, now) {
  id = profileId(id); const p = profile(data, id);
@@ -51,7 +55,7 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
   ];
   const text = prompts[Math.floor(Date.parse(today.day + 'T12:00:00Z') / 86400000) % prompts.length];
   let end = Math.floor(now / 3600000) * 3600000;
-  do { end += 3600000; } while (local(end).day === today.day);
+  do { end += 3600000; } while (local(end).day === today.day && local(end).time < '20:00');
   const result = await deliveries.command({action: 'create', id: taskId, runtime: input.runtime, recipients: ['levi'], testOnly: false,
    subject: 'Initiative daily check-in', text, dueAt: new Date(now).toISOString(), expiresAt: new Date(end).toISOString()});
   return {prepared: true, task: result.tasks.find(t => t.id === taskId)};
@@ -70,7 +74,8 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
     const goal = {id: clean(input.goalId || input.id, 80), title: clean(input.title, 160), why: clean(input.why || ''), nextStep: clean(input.nextStep || '', 500), when: clean(input.when || '', 200), status: input.status, source: input.source, updatedAt: at};
     if (!goal.title || !['exploring', 'active', 'paused', 'done'].includes(goal.status) || input.source === 'owner-seed' && ['active', 'done'].includes(goal.status)) fail(400, 'invalid_initiative_goal');
     const index = p.goals.findIndex(g => g.id === goal.id);
-    if (index >= 0 && input.expectedUpdatedAt !== (p.goals[index].updatedAt || null)) fail(409, 'initiative_goal_changed');
+    if (index >= 0 && input.expectedVersion !== (p.goals[index].version || 0)) fail(409, 'initiative_goal_changed');
+    goal.version = index < 0 ? 1 : (p.goals[index].version || 0) + 1;
     if (index < 0) { if (p.goals.length >= 50) fail(413, 'initiative_goal_limit'); p.goals.push(goal); } else p.goals[index] = goal;
    } else if (input.action === 'log') {
     if (input.source === 'owner-seed') fail(400, 'reported_entry_source_required');
@@ -92,17 +97,19 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
     if (id !== 'levi') fail(400, 'profile_sms_not_configured');
     if (typeof input.enabled !== 'boolean' || !/^([01][0-9]|19):[0-5][0-9]$/.test(input.time || '') || input.time < '08:00') fail(400, 'invalid_initiative_routine');
     if (input.enabled && !hasInitiativeSmsConsent(data)) fail(409, 'recipient_sms_consent_required');
-    if (input.expectedUpdatedAt !== (p.routine.updatedAt || null)) fail(409, 'initiative_routine_changed');
-    p.routine = {...p.routine, enabled: input.enabled, time: input.time, timezone: 'America/Chicago', startsOn: p.routine.startsOn || nextDay(local(now).day), updatedAt: at, source: input.source};
+    if (input.expectedVersion !== (p.routine.version || 0)) fail(409, 'initiative_routine_changed');
+    p.routine = {...p.routine, version: (p.routine.version || 0) + 1, enabled: input.enabled, time: input.time, timezone: 'America/Chicago', startsOn: input.enabled && !p.routine.enabled ? nextDay(local(now).day) : p.routine.startsOn, updatedAt: at, source: input.source};
    } else if (input.action === 'network') {
     if (id !== 'levi') fail(400, 'profile_sms_not_configured');
     if (input.source === 'owner-seed') fail(400, 'participant_network_request_required');
+    if (input.expectedVersion !== (p.networkVersion || 0)) fail(409, 'initiative_network_changed');
     if (!Array.isArray(input.contacts) || input.contacts.length > 3) fail(400, 'initiative_network_limit');
     p.network = input.contacts.map(n => {
      if (!['keyth', 'timmy'].includes(n.contactId) && !/^initiative-net-[a-f0-9]{24}$/.test(n.contactId || '') || n.willing !== true || !data.contacts[n.contactId]?.phone || !data.contacts[n.contactId]?.smsConsent) fail(400, 'network_recipient_not_ready');
      return {contactId: n.contactId, source: input.source, agreedAt: at};
     });
     if (new Set(p.network.map(n => n.contactId)).size !== p.network.length) fail(400, 'duplicate_network_recipient');
+    p.networkVersion = (p.networkVersion || 0) + 1;
    } else if (input.action === 'network-contact') {
     if (id !== 'levi' || input.source === 'owner-seed' || input.willing !== true) fail(400, 'network_recipient_agreement_required');
     const name = clean(input.name, 100); let phone = clean(input.phone, 30).replace(/[\s().-]/g, '');
@@ -113,6 +120,7 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
     if (p.network.length >= 3) fail(400, 'initiative_network_limit');
     data.contacts[contactId] = {name, phone, email: '', smsConsent: true, initiativeProfile: id, agreement: {source: input.source, at, scope: 'requested-urgent-network-notices', version: 'initiative-network-r1', evidence: 'reported-contact-agreement', text: 'This person has agreed to receive my requested urgent network notices at this number.'}};
     p.network.push({contactId, source: input.source, agreedAt: at});
+    p.networkVersion = (p.networkVersion || 0) + 1;
    } else if (input.action === 'acknowledge') {
     if (id !== 'levi' || !input.taskId?.startsWith('initiative-urgent-') || !data.initiative?.deliveryTasks?.some(t => t.id === input.taskId)) fail(400, 'network_task_required');
     const who = clean(input.who, 100); if (!who || input.source === 'owner-seed') fail(400, 'reported_acknowledgment_required');
@@ -136,7 +144,7 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
   let task = existing;
   if (!task) {
    const created = await deliveries.command({action: 'create', id: taskId, runtime: input.runtime, recipients, testOnly: input.testOnly === true,
-    text: body, subject: 'Initiative urgent network message', dueAt: new Date(clock()).toISOString(), request: {source: input.source, locationSource: location ? 'supplied-for-this-request' : null, requestAt: new Date(clock()).toISOString()}});
+    text: body, subject: 'Initiative urgent network message', dueAt: new Date(clock()).toISOString(), request: {source: input.source, operationId: input.id, locationSource: location ? 'supplied-for-this-request' : null, requestAt: new Date(clock()).toISOString()}});
    task = created.tasks.find(t => t.id === taskId);
   } else if (task.text !== body || task.testOnly !== (input.testOnly === true)) fail(409, 'initiative_operation_conflict');
   const latest = await store.read(), status = deliveryState(latest.data, task, clock());

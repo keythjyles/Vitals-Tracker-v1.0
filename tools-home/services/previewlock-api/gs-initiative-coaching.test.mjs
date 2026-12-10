@@ -28,7 +28,7 @@ async function call(f, path, body, actor = {kind: 'owner'}) {
  await f.route(req, res, new URL('/api/gs-comms/initiative' + path, 'https://gs-previewlock-api.onrender.com')); return {status, body: value};
 }
 const operation = (action, extra = {}) => ({action, profileId: 'levi', id: 'fixture-' + action + '-operation-01', source: 'participant-in-owner-browser', ...extra});
-async function routine(f) { return call(f, '/profile', operation('routine', {enabled: true, time: '10:00', expectedUpdatedAt: null})); }
+async function routine(f) { return call(f, '/profile', operation('routine', {enabled: true, time: '10:00', expectedVersion: 0})); }
 async function inbound(f, text) {
  const parent = (await f.store.read()).data.messages.find(m => m.direction === 'outgoing'), receipt = parent.receipts[0];
  const raw = Buffer.from(JSON.stringify({textId: receipt.id, fromNumber: participantPhone, text, data: parent.id})), timestamp = String(f.now() / 1000);
@@ -57,7 +57,7 @@ test('actual-dose, weight and mood logs stay reported facts, immutable and idemp
 });
 
 test('adopted goals retain meaning and next action; stale edits cannot overwrite a newer goal', async () => {
- const f = fixture(), goal = operation('goal', {goalId: 'seed-driving', title: 'Drive independently', why: 'More freedom', nextStep: 'Find my identification', when: 'After breakfast', status: 'active', expectedUpdatedAt: null});
+ const f = fixture(), goal = operation('goal', {goalId: 'seed-driving', title: 'Drive independently', why: 'More freedom', nextStep: 'Find my identification', when: 'After breakfast', status: 'active', expectedVersion: 0});
  assert.equal((await call(f, '/profile', {...goal, source: 'owner-seed'})).status, 400);
  const adopted = await call(f, '/profile', goal); assert.equal(adopted.status, 200); assert.equal(adopted.body.profile.goals[0].why, 'More freedom');
  assert.equal((await call(f, '/profile', {...goal, id: 'fixture-stale-goal-0001', nextStep: 'Stale overwrite'})).status, 409);
@@ -87,7 +87,7 @@ test('signed participant requests pause the routine and relay once without anoth
  assert.equal(await inbound(f, 'less'), 200); assert.equal(await inbound(f, 'less'), 200);
  const p = (await call(f, '/profile')).body.profile; assert.equal(p.routine.enabled, false); assert.equal(f.mail.length, 1); assert.equal(f.sends.length, 1);
  assert.ok(f.mail[0].text.includes('Initiative participant correspondence')); assert.equal(f.mail[0].text.includes(participantPhone), false);
- assert.equal((await call(f, '/profile', operation('routine', {id: 'fixture-stale-routine-01', enabled: true, time: '10:00', expectedUpdatedAt: null}))).status, 409);
+ assert.equal((await call(f, '/profile', operation('routine', {id: 'fixture-stale-routine-01', enabled: true, time: '10:00', expectedVersion: 0}))).status, 409);
  assert.equal(await inbound(f, 'STOP'), 200); assert.equal((await f.store.read()).data.contacts.levi.smsConsent, false);
 });
 
@@ -103,7 +103,7 @@ test('an expired daily task or a pause before provider dispatch cannot send', as
 });
 
 test('urgent requests use saved contacts, retain supplied-location source and never replay a receipt', async () => {
- const f = fixture(); await call(f, '/profile', operation('network', {contacts: [{contactId: 'keyth', willing: true}]}));
+ const f = fixture(); await call(f, '/profile', operation('network', {contacts: [{contactId: 'keyth', willing: true}], expectedVersion: 0}));
  const request = operation('urgent', {runtime: 'work', text: 'Please contact me', location: 'Front entrance, supplied now', testOnly: true, source: 'owner-authorized-test'});
  const first = await call(f, '/urgent', request); assert.equal(first.status, 200); assert.equal(f.sends.length, 1); assert.equal(f.sends[0].phone, ownerPhone);
  const task = first.body.tasks[0]; assert.equal(task.request.locationSource, 'supplied-for-this-request'); assert.equal(task.status, 'ACCEPTED');
@@ -119,8 +119,10 @@ test('a new network contact requires agreement, stays selected privately, and re
  assert.equal((await call(f, '/profile', {...n, willing: false})).status, 400);
  const saved = await call(f, '/profile', n); assert.equal(saved.status, 200); const id = saved.body.profile.network[0].contactId;
  assert.match(id, /^initiative-net-/); assert.equal((await call(f, '/profile', n)).status, 200);
- assert.equal((await call(f, '/profile', operation('network', {id: 'fixture-remove-network-01', contacts: []}))).status, 200);
+ assert.equal((await call(f, '/profile', operation('network', {id: 'fixture-remove-network-01', contacts: [], expectedVersion: 1}))).status, 200);
  const p = (await call(f, '/profile')).body.profile; assert.equal(p.network.length, 0); assert.ok(p.availableNetwork.some(c => c.contactId === id));
+ assert.equal((await call(f, '/profile', operation('network', {id:'fixture-stale-network-01',contacts:[{contactId:id,willing:true}],expectedVersion:1}))).status,409);
+ assert.equal((await call(f, '/profile')).body.profile.network.length,0);
  assert.equal((await call(f, '/urgent', operation('urgent', {runtime: 'work', text: 'Please contact me', testOnly: false}))).status, 400);
  assert.equal(f.sends.length, 0); assert.equal((await call(f, '/profile?id=grace')).body.profile.network.length, 0);
 });
@@ -134,6 +136,7 @@ test('refill evidence never charges or changes quota; confirmed records require 
  const first = await purchase(body); assert.equal(first.status, 200); assert.equal(first.body.credits.remaining, null); assert.equal(first.body.credits.low, null);
  await purchase(body); assert.equal((await f.store.read()).data.smsCreditPurchases.length, 1); assert.equal(f.sends.length, 0);
  assert.equal((await purchase({...body,id:'fixture-purchase-confirm-01',status:'CONFIRMED'})).status,400);
+ assert.equal((await purchase({...body,id:'fixture-purchase-fractional-01',amount:0.001})).status,400);
  assert.equal((await purchase({...body,id:'fixture-purchase-confirm-01',status:'CONFIRMED',source:'operator-observed-merchant',reference:'fixture-merchant-receipt'})).status,200);
  const saved=await f.store.read();saved.data.sms.apiKey='rotated-fixture-key';await f.store.save(saved.data,saved.rev);
  const view=await call(f,'/profile');assert.equal(view.status,200);const purchases=(await f.store.read()).data.smsCreditPurchases;assert.equal(purchases.length,2);
@@ -145,4 +148,17 @@ test('owner test provenance cannot become a live participant broadcast', async (
  assert.equal((await call(f,'/urgent',request)).status,400);assert.equal(f.sends.length,0);
  const sent=await call(f,'/urgent',{...request,testOnly:true});assert.equal(sent.status,200);assert.equal(f.sends.length,1);
  assert.equal(f.sends[0].phone,ownerPhone);assert.match(f.sends[0].text,/TEST to Keyth only/);assert.equal(sent.body.tasks[0].request.source,'owner-authorized-test');
+});
+
+test('daily quiet hours and a resumed preference apply to already saved tasks', async () => {
+ const f=fixture();await routine(f);f.setTime('2026-12-11T16:00:00Z');
+ const prepare={action:'prepare-daily',profileId:'levi',runtime:'work'}, task=(await call(f,'/profile',prepare)).body.task;
+ assert.equal(task.expiresAt,'2026-12-12T02:00:00.000Z');
+ f.setTime('2026-12-12T03:00:00Z');assert.equal((await call(f,'/tasks')).body.tasks[0].status,'EXPIRED');
+ assert.equal((await call(f,'/tasks',{action:'claim',id:task.id,runtime:'work'})).status,409);assert.equal(f.sends.length,0);
+ f.setTime('2026-12-12T17:00:00Z');let p=(await call(f,'/profile')).body.profile;
+ await call(f,'/profile',operation('routine',{id:'fixture-pause-routine-01',enabled:false,time:'10:00',expectedVersion:p.routine.version}));
+ p=(await call(f,'/profile')).body.profile;
+ const enabled=await call(f,'/profile',operation('routine',{id:'fixture-resume-routine-01',enabled:true,time:'10:00',expectedVersion:p.routine.version}));
+ assert.equal(enabled.body.profile.routine.startsOn,'2026-12-13');assert.equal((await call(f,'/profile',prepare)).body.prepared,false);
 });

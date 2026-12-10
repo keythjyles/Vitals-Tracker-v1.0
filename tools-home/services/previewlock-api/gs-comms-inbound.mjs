@@ -128,7 +128,7 @@ export function createTextbeltInbound({store, gmail, env = process.env, clock = 
    if (stop.test(input.text.trim())) person.smsConsent = false;
    if (recipient === 'levi' && /^(STOP|STOPALL|UNSUBSCRIBE|CANCEL|END|QUIT|PAUSE|LESS|LATER)$/i.test(input.text.trim())) {
     const routine = data.initiative?.profiles?.levi?.routine;
-    if (routine) { routine.enabled = false; routine.pausedAt = receivedAt; routine.updatedAt = receivedAt; routine.pauseReason = 'participant-message'; }
+    if (routine) { routine.enabled = false; routine.version = (routine.version || 0) + 1; routine.pausedAt = receivedAt; routine.updatedAt = receivedAt; routine.pauseReason = 'participant-message'; }
     if (/^PAUSE$/i.test(input.text.trim())) person.smsConsent = false;
    }
    const monitor = monitored(data, recipient);

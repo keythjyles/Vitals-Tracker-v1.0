@@ -54,6 +54,6 @@ export function pauseInitiative(data, input, timestamp) {
  if (!data.contacts.levi?.smsConsent) return false;
  data.contacts.levi.smsConsent = false;
  authorization.status = 'PAUSED'; authorization.pausedAt = timestamp; authorization.pauseSource = 'owner-browser-control';
- if (data.initiative?.profiles?.levi?.routine) Object.assign(data.initiative.profiles.levi.routine, {enabled: false, updatedAt: timestamp, pausedAt: timestamp, pauseReason: 'pause-texts-control'});
+ if (data.initiative?.profiles?.levi?.routine) Object.assign(data.initiative.profiles.levi.routine, {enabled: false, version: (data.initiative.profiles.levi.routine.version || 0) + 1, updatedAt: timestamp, pausedAt: timestamp, pauseReason: 'pause-texts-control'});
  return true;
 }

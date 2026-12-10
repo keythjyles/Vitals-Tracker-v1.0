@@ -32,11 +32,11 @@ export function recordCreditPurchase(data, input, timestamp) {
  if ((data.sms.provider || 'clicksend') !== 'textbelt' || !data.sms.apiKey) fail(409, 'textbelt_account_not_connected');
  if (!/^[A-Za-z0-9_-]{16,80}$/.test(input.id || '') || !['PREPARED', 'CONFIRMED', 'UNCERTAIN'].includes(input.status) ||
      !['owner-reported', 'operator-observed-merchant'].includes(input.source) || input.currency !== 'USD' ||
-     !(Number.isFinite(input.amount) && input.amount > 0 && input.amount <= 10000) || !Number.isSafeInteger(input.credits) || input.credits <= 0)
+     !(Number.isFinite(input.amount) && input.amount >= .01 && input.amount <= 10000 && Math.abs(input.amount * 100 - Math.round(input.amount * 100)) < 1e-8) || !Number.isSafeInteger(input.credits) || input.credits <= 0)
   fail(400, 'invalid_credit_purchase_record');
  const reference = typeof input.reference === 'string' ? input.reference.trim() : '', authorizationRef = typeof input.authorizationRef === 'string' ? input.authorizationRef.trim() : '';
  if (reference.length > 200 || authorizationRef.length > 1000 || /[\r\n\0]/.test(reference) || !authorizationRef || input.status === 'CONFIRMED' && !reference) fail(400, 'purchase_receipt_required');
- const payload = {id: input.id, status: input.status, amount: input.amount, currency: input.currency, credits: input.credits, source: input.source, reference, authorizationRef};
+ const payload = {id: input.id, status: input.status, amount: Math.round(input.amount * 100) / 100, currency: input.currency, credits: input.credits, source: input.source, reference, authorizationRef};
  const fingerprint = createHash('sha256').update(stable(payload)).digest('hex'), binding = creditBinding(data.sms);
  const purchases = data.smsCreditPurchases || data.smsCredits?.purchases || [], previous = purchases.find(p => p.id === input.id);
  if (previous) { if (previous.fingerprint !== fingerprint) fail(409, 'purchase_record_conflict'); return false; }
