@@ -13,6 +13,7 @@ const local = now => {
  return {day: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}`};
 };
 const nextDay = day => new Date(Date.parse(day + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
+export const INITIATIVE_INTRODUCTION = "Hi Levi, I'm KeythChat, an AI assistant. Your dad, Keyth, asked me to introduce myself and help you get started with Initiative. A little encouragement, one small step, at your pace. You can message anytime; replies may take time. What would you like to make easier? Reply STOP to pause.";
 const seeds = id => id === 'levi' ? [
  {id: 'seed-driving', title: "Get a Florida driver's license", nextStep: 'Check what documents and driving requirements are already complete.'},
  {id: 'seed-education', title: 'Explore school, training and benefits', nextStep: 'Pick one program or type of work worth exploring.'},
@@ -53,11 +54,13 @@ export function createInitiativeCoaching({store, deliveries, clock = Date.now}) 
    'Hey Levi, what went a little better lately? We can build on that, or make the next step smaller. - KeythChat',
    'KeythChat here, Levi. You can message anytime. Replies may take time. What would you like help getting unstuck with?'
   ];
-  const text = prompts[Math.floor(Date.parse(today.day + 'T12:00:00Z') / 86400000) % prompts.length] + ' Reply STOP to pause.';
+  const introduction = !current.data.messages.some(message => message.direction === 'outgoing' && message.subject === 'Initiative introduction' &&
+   message.receipts?.some(receipt => receipt.recipient === 'levi' && receipt.channel === 'sms' && (receipt.id || !['REJECTED', 'FAILED'].includes(receipt.status))));
+  const text = introduction ? INITIATIVE_INTRODUCTION : prompts[Math.floor(Date.parse(today.day + 'T12:00:00Z') / 86400000) % prompts.length] + ' Reply STOP to pause.';
   let end = Math.floor(now / 3600000) * 3600000;
   do { end += 3600000; } while (local(end).day === today.day && local(end).time < '20:00');
   const result = await deliveries.command({action: 'create', id: taskId, runtime: input.runtime, recipients: ['levi'], testOnly: false,
-   subject: 'Initiative daily check-in', text, dueAt: new Date(now).toISOString(), expiresAt: new Date(end).toISOString()});
+   subject: introduction ? 'Initiative introduction' : 'Initiative daily check-in', text, dueAt: new Date(now).toISOString(), expiresAt: new Date(end).toISOString()});
   return {prepared: true, task: result.tasks.find(t => t.id === taskId)};
  }
  async function command(input) {
