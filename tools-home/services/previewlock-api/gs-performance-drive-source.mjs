@@ -172,13 +172,16 @@ export function createPerformanceDriveSource({key,clientId,clientSecret,store,gr
   const callbackRequest=url.pathname==='/oauth/google/callback'&&url.searchParams.get('state')?.startsWith(PREFIX);
   if(!callbackRequest&&!url.pathname.startsWith('/api/gs-performance/drive-source/'))return false;
   try{
-   const actor=await authenticate(req);if(actor?.kind!=='owner')return send(res,403,{error:'owner_required'});
    if(callbackRequest){
+    // The Command session is SameSite=Strict and is absent on Google's return.
+    // Owner-only begin already bound this flow to persisted one-use PKCE/state
+    // and the HttpOnly Lax cookie; finish also verifies the exact Google owner.
     if(req.method!=='GET')return send(res,405,{error:'method_not_allowed'});
     const cookies=Object.fromEntries((req.headers.cookie||'').split(';').map(v=>v.trim().split(/=(.*)/s)).filter(v=>v.length>1));let outcome='connected';
     try{await finish({state:url.searchParams.get('state'),cookie:cookies[COOKIE],code:url.searchParams.get('code'),error:url.searchParams.get('error')});}catch(e){lastError=safe(e);outcome=lastError;}
     res.writeHead(303,{...headers,location:'/tools/gs-performance/?drive_source='+encodeURIComponent(outcome),'set-cookie':cookie('',0)});res.end();return true;
    }
+   const actor=await authenticate(req);if(actor?.kind!=='owner')return send(res,403,{error:'owner_required'});
    if(req.method==='GET'&&url.pathname==='/api/gs-performance/drive-source/status')return send(res,200,await status());
    if(req.method!=='POST')return send(res,405,{error:'method_not_allowed'});
    if(actor.auth!=='bearer'&&(req.headers.origin!==origin||req.headers['x-gs-command']!=='1'))return send(res,403,{error:'origin_denied'});
