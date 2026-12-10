@@ -4,8 +4,13 @@
 
 Reference: GS-STARS-20261210-5D60F4C4. Keyth confirms Facebook Stars is activated. Install the exact owner-approved pinned Facebook comment and description footer, prioritizing the actively circulating Courage, Drop Dead Son and Drop Dead Guilty reels. Apply only after identifying the actual native Facebook post, reading its current description/comments/pin state, and reconciling any existing installation. Preserve the emotional video, existing description, Glasco credit, media, cover and destinations. Append the footer once; retain only one storefront block. Record the exact original and saved text, native post/comment IDs, permalink, observed pin status and current readback. A prepared comment or board directive is not an installed/pinned comment.
 
-Pinned comment:
-> If our messages mean something to you, you can now support the Grill Sergeant by sending Stars. Every Star helps us keep creating. Thank you for being part of our community. ⭐
+Pinned comment — owner revision GS-FBSTARS-20261210-3B3D166F (supersedes the earlier comment wording):
+> ⭐ If our messages mean something to you, support the Grill Sergeant by sending Stars. Help us keep creating.
+>
+> Shop the Grill Sergeant Exchange:
+> https://grill-sergeant-exchange.printify.me/
+
+Edit an already installed Stars comment instead of adding a duplicate. Keyth also requested use of `@followers`; use the real selectable native mention when available for an appropriate audience update. One native-selected mention was added to the existing Courage Stars comment on December 10. Facebook says some followers might receive notifications; neither the tag nor a successful save proves notifications reached everyone. Keep this separate from observed pin status, and do not repeat audience mentions across a batch.
 
 Facebook description footer:
 > ⭐ Support our mission by sending Stars.
