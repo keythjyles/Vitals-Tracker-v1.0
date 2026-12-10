@@ -3,7 +3,7 @@
   "reviewer": "/root/performance_review",
   "creator": "/root",
   "independentOfCreator": true,
-  "atUtc": "2026-12-10T18:46:10.056Z",
+  "atUtc": "2026-12-10T19:27:43.380614+00:00",
   "sourceBaseCommit": "e53e909a81102f0c7e34dbe31be5306e0b1a21e5",
   "sourceStatus": "READY_FOR_DEPLOYMENT_VERIFICATION",
   "overallTaskCompletionAccepted": false,
@@ -169,8 +169,8 @@
       "bytes": 9607
     },
     "tools-home/services/previewlock-api/gs-performance-math.mjs": {
-      "sha256": "5bb80f0cfcb770d4c581fca333c1174c254ec604ac4b9fcc36ec6d413fdece22",
-      "bytes": 20940
+      "bytes": 23288,
+      "sha256": "90a9b93034b81c0e5e0f1c4c1909f98f5724b33e126fc3bb16bde15b80ea6dfb"
     },
     "tools-home/services/previewlock-api/gs-performance-metricool.mjs": {
       "bytes": 4452,
@@ -181,8 +181,8 @@
       "bytes": 1052
     },
     "tools-home/services/previewlock-api/gs-performance-route.mjs": {
-      "sha256": "8972fcfab2eda4a247f3cf08cdfabab3e4bb2da74ec05d6f356a75403a387801",
-      "bytes": 33094
+      "bytes": 33135,
+      "sha256": "3d173c6f1b9da08aea71710ec2205e6d7fb5320f90e97c62647a68aa43f86d71"
     },
     "tools-home/services/previewlock-api/gs-performance-schema.sql": {
       "sha256": "450aa6e9b2d71c5f453d73d7877759da57b093a0a83877fd504e812be21ba4ec",
@@ -253,20 +253,20 @@
       "bytes": 7691
     },
     "tools-home/tools/gs-performance/app.mjs": {
-      "sha256": "d0369d5f91ba2a1b2765325b90229cc300e3c3a835223c158d4406c61a7a272c",
-      "bytes": 39237
+      "bytes": 39406,
+      "sha256": "1b5c9acea490bf98283a567d8d0fb7753f3a5db6f99ed2b1f43f4df6804ba36a"
     },
     "tools-home/tools/gs-performance/enhancements.mjs": {
-      "sha256": "03325d1e42afe1ec002fcbfa0a48a7d6304f0d2f13899c4872cc4328b2efbdf3",
-      "bytes": 13436
+      "bytes": 14058,
+      "sha256": "5cb6f4a1373418effd764fef547ad2132c176e8a58c938ec1b79e69b36dbec60"
     },
     "tools-home/tools/gs-performance/gs-performance.apk": {
       "sha256": "69701f1f60f4a6378664abc8d805556bb08bdea231c034c09870baeb800a3f98",
       "bytes": 61843
     },
     "tools-home/tools/gs-performance/guide.html": {
-      "sha256": "017433fc8f0fa03787d363a939fa4cd9ca0362ef855157b07ddebbaee31c54f0",
-      "bytes": 7774
+      "bytes": 8102,
+      "sha256": "1d3f0e1839b6427497a50a2806996c936590c2f3f53d2d9da40dab570ee1358b"
     },
     "tools-home/tools/gs-performance/icon.svg": {
       "sha256": "7131519571d677cec5b1b5ee180bbbee6e7a01e533c9e55207d70f046027b4b3",
@@ -301,8 +301,12 @@
       "sha256": "5c614366cac582592c57752e7bbdf723c29e08246c93f64da213786f35ca7961"
     },
     "tools-home/services/previewlock-api/gs-performance-r2.test.mjs": {
-      "bytes": 13938,
-      "sha256": "d9fd0665310309df58ed2727f3e8ae5f23c74716d5eb28010c85fd012073eab6"
+      "bytes": 17029,
+      "sha256": "91148c12772ca5ba09cfd8721befa40980239f9ac5d816863131e4501380d039"
+    },
+    "tools-home/services/previewlock-api/gs-performance.browser.mjs": {
+      "bytes": 6716,
+      "sha256": "1a6549181dbb698c3cf7ec223c7fa8049291dfe788ad1045c204202b6284d04b"
     }
   },
   "visualEvidenceHashes": {
@@ -730,5 +734,55 @@
       "A fixed start before publication establishes full published-life query coverage for included rows, but provider delayed completeness and revisions remain possible.",
       "Acceptance uses in-memory replay of actual source rows; actual inbox upload, service import and current runtime deployment readback require separate receipts."
     ]
+  },
+  "ovationR4Reconciliation": {
+    "status": "PASS_BOUNDED_SOURCE_AND_PHONE_UI_RECHECK",
+    "exactReviewReport": {
+      "path": "/workspace/scratch/abe1a0cff09a/GS_OVATION_R4_RECONCILIATION_REVIEW.json",
+      "bytes": 8212,
+      "sha256": "713939615394019b4925a494e34902c6fe8a45eaf89c9e0b9f6931dc25683ea0"
+    },
+    "reviewedFiles": {
+      "tools-home/services/previewlock-api/gs-performance-math.mjs": {
+        "bytes": 23288,
+        "sha256": "90a9b93034b81c0e5e0f1c4c1909f98f5724b33e126fc3bb16bde15b80ea6dfb"
+      },
+      "tools-home/services/previewlock-api/gs-performance-route.mjs": {
+        "bytes": 33135,
+        "sha256": "3d173c6f1b9da08aea71710ec2205e6d7fb5320f90e97c62647a68aa43f86d71"
+      },
+      "tools-home/services/previewlock-api/gs-performance-r2.test.mjs": {
+        "bytes": 17029,
+        "sha256": "91148c12772ca5ba09cfd8721befa40980239f9ac5d816863131e4501380d039"
+      },
+      "tools-home/services/previewlock-api/gs-performance.browser.mjs": {
+        "bytes": 6716,
+        "sha256": "1a6549181dbb698c3cf7ec223c7fa8049291dfe788ad1045c204202b6284d04b"
+      },
+      "tools-home/tools/gs-performance/app.mjs": {
+        "bytes": 39406,
+        "sha256": "1b5c9acea490bf98283a567d8d0fb7753f3a5db6f99ed2b1f43f4df6804ba36a"
+      },
+      "tools-home/tools/gs-performance/enhancements.mjs": {
+        "bytes": 14058,
+        "sha256": "5cb6f4a1373418effd764fef547ad2132c176e8a58c938ec1b79e69b36dbec60"
+      },
+      "tools-home/tools/gs-performance/guide.html": {
+        "bytes": 8102,
+        "sha256": "1d3f0e1839b6427497a50a2806996c936590c2f3f53d2d9da40dab570ee1358b"
+      }
+    },
+    "remainingSourceBlockers": [],
+    "resolvedFindings": [
+      "R4-PROVENANCE",
+      "R4-SPARSE-AXIS"
+    ],
+    "serviceR2TestsActuallyExecuted": 13,
+    "independentChromiumChecks": 10,
+    "fullRegressionReceiptInspected": 342,
+    "pointwiseFanFormulaPreserved": true,
+    "optionalNewMetricsAdded": false,
+    "requiresCorrectedRuntimeDeploymentReadback": true,
+    "nativeApkChanged": false
   }
 }

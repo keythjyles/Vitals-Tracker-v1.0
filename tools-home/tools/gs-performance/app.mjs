@@ -125,7 +125,7 @@ function switchTab(tab) {
 /**
  * Accessible high-contrast SVG line chart with 0-based Y-axis and actual X spacing.
  */
-function renderLineChartSvg({title, seriesList, xLabel, yLabel, height = 240}) {
+function renderLineChartSvg({title, seriesList, xLabel, yLabel, height = 240, numericSeconds = false, yUnit = ''}) {
   const w = 640;
   const pad = {top: 24, right: 20, bottom: 40, left: 64};
   const plotW = w - pad.left - pad.right;
@@ -165,10 +165,10 @@ function renderLineChartSvg({title, seriesList, xLabel, yLabel, height = 240}) {
       <svg viewBox="0 0 ${w} ${height}" role="img" aria-label="${escapeHtml(title)}. ${escapeHtml(summaryText)}">
         <line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + plotH}" stroke="currentColor" stroke-width="2" />
         <line x1="${pad.left}" y1="${pad.top + plotH}" x2="${pad.left + plotW}" y2="${pad.top + plotH}" stroke="currentColor" stroke-width="2" />
-        <text x="${pad.left - 8}" y="${pad.top + 12}" text-anchor="end" fill="currentColor" font-size="13">${fmtNum(Math.round(maxY))}</text>
-        <text x="${pad.left - 8}" y="${pad.top + plotH}" text-anchor="end" fill="currentColor" font-size="13">0</text>
-        <text x="${pad.left}" y="${height - 10}" fill="currentColor" font-size="13">${escapeHtml(xLabel || 'Start')}</text>
-        <text x="${pad.left + plotW}" y="${height - 10}" text-anchor="end" fill="currentColor" font-size="13">${escapeHtml(yLabel || 'Latest')}</text>
+        <text x="${pad.left - 8}" y="${pad.top + 12}" text-anchor="end" fill="currentColor" font-size="13">${fmtNum(yUnit?maxY:Math.round(maxY))}${escapeHtml(yUnit)}</text>
+        <text x="${pad.left - 8}" y="${pad.top + plotH}" text-anchor="end" fill="currentColor" font-size="13">0${escapeHtml(yUnit)}</text>
+        <text x="${pad.left}" y="${height - 10}" fill="currentColor" font-size="13">${escapeHtml(numericSeconds?fmtNum(minX)+'s':xLabel || 'Start')}</text>
+        <text x="${pad.left + plotW}" y="${height - 10}" text-anchor="end" fill="currentColor" font-size="13">${escapeHtml(numericSeconds?fmtNum(maxX)+'s':yLabel || 'Latest')}</text>
         ${paths}
       </svg>
       <p class="kpi-sub">${escapeHtml(summaryText)}</p>
@@ -579,7 +579,7 @@ function renderResonance(pubId) {
       ${fourLineGraph(prof)}
     ` : '<div class="card"><p>No timestamped retention/like bins entered for this publication yet. Enter native analytics measurements below.</p></div>'}
 
-    ${cmpSeries.length > 0 ? renderLineChartSvg({title: 'Production comparison: relative Ovation index, absolute watch seconds', seriesList: cmpSeries, xLabel: '0s', yLabel: 'End'}) : ''}
+    ${cmpSeries.length > 0 ? renderLineChartSvg({title: 'Production comparison: relative Ovation index, absolute watch seconds', seriesList: cmpSeries, numericSeconds:true, yUnit:'×'}) : ''}
 
     <div class="card">
       <h3>Creative Beat Annotations (${anns.length})</h3>
@@ -614,7 +614,7 @@ function renderResonance(pubId) {
           <label>Total Likes<input name="totalLikes" type="number" required value="${prof?.totalLikes ?? ''}"></label>
           <label>Duration (s)<input name="durationSeconds" type="number" step="0.1" required value="${prof?.durationSeconds ?? ''}"></label>
         </div>
-        <label><input type="checkbox" name="cohortCompatible" ${prof?.cohortCompatible?'checked':''}> Counts and retention represent the same verified audience cohort</label>
+        <label><input type="checkbox" name="cohortCompatible" ${prof?.cohortCompatible?'checked':''}> Estimate response assuming counts and retention share the same audience cohort</label>
         <label>Bins JSON ([{startSec, endSec, retentionPct, likeCount}])
           <textarea name="binsJson" rows="4" required>[{"startSec":0,"endSec":10,"retentionPct":65,"likeCount":14},{"startSec":10,"endSec":20,"retentionPct":42,"likeCount":21},{"startSec":20,"endSec":30,"retentionPct":23,"likeCount":23}]</textarea>
         </label>

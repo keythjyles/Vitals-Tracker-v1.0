@@ -645,7 +645,7 @@ export function createPerformanceRoute({
             totalViews: body.totalViews,
             totalLikes: body.totalLikes,
             sampleSize: body.sampleSize,
-            durationSeconds: body.durationSeconds,cohortCompatible:body.cohortCompatible===true,cohortStatus:body.cohortStatus||'unverified',smoothingSeconds:body.smoothingSeconds||0
+            durationSeconds: body.durationSeconds,cohortCompatible:body.cohortCompatible===true,cohortStatus:body.cohortStatus||'unverified',cohortEvidence:body.cohortEvidence||null,smoothingSeconds:body.smoothingSeconds||0
           });
           const rec = {
             profileId: 'res_' + pubId,
