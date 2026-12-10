@@ -84,3 +84,14 @@ test('bounded pagination persists progress beyond500 known versions across proce
 });
 
 test('overlapping collection calls share one import and never duplicate a document',async()=>{const h=harness();await h.connect();const a=h.source.collect(),b=h.source.collect();assert.equal(a,b);await Promise.all([a,b]);assert.equal(h.exported,1);assert.equal((await h.store.read()).driveSourceProcessed.length,1);});
+test('cross-site Google callback completes owner-initiated PKCE without the Strict Command cookie',async()=>{
+ const h=harness(),b=await h.call('/api/gs-performance/drive-source/connect','POST'),u=new URL(b.json().authorizationUrl),cookie=b.headers['set-cookie'].split(';')[0];
+ const r=await h.call('/oauth/google/callback?state='+encodeURIComponent(u.searchParams.get('state'))+'&code=fixture','GET',{owner:false,cookie});assert.equal(r.status,303);assert.equal(r.headers.location,'/tools/gs-performance/?drive_source=connected');assert.equal(h.exchanges,1);assert.ok(h.grants.peek().connection);
+ assert.equal((await h.call('/api/gs-performance/drive-source/status','GET',{owner:false})).status,403);
+});
+test('anonymous callbacks cannot start, forge or replay an owner grant',async()=>{
+ const h=harness();assert.equal((await h.call('/api/gs-performance/drive-source/connect','POST',{owner:false})).status,403);
+ const b=await h.call('/api/gs-performance/drive-source/connect','POST'),u=new URL(b.json().authorizationUrl),path='/oauth/google/callback?state='+encodeURIComponent(u.searchParams.get('state'))+'&code=fixture';
+ const forged=await h.call(path,'GET',{owner:false,cookie:'__Host-gs-performance-drive-state=forged'});assert.match(forged.headers.location,/source_oauth_state_invalid/);assert.equal(h.exchanges,0);
+ const cookie=b.headers['set-cookie'].split(';')[0];await h.call(path,'GET',{owner:false,cookie});await h.call(path,'GET',{owner:false,cookie});assert.equal(h.exchanges,1);assert.equal(h.grants.peek().pending,null);
+});

@@ -1,18 +1,18 @@
 {
   "schema": "GS-Private-Docs-Intake-Independent-Review-1",
   "status": "PASS_SOURCE_AND_PHONE_UI_PENDING_REAL_GOOGLE_AUTH_AND_LIVE_IMPORT",
-  "atUtc": "2026-12-10T20:43:52.547Z",
+  "atUtc": "2026-12-10T20:58:10.377294+00:00",
   "reviewer": "/root/performance_review",
   "independentOfCreator": true,
   "parentReportedIntegrationBase": "18ae62374f169d9cb80447ec92bb681534077f10",
   "sourceFiles": {
     "tools-home/services/previewlock-api/gs-performance-drive-source.mjs": {
-      "bytes": 19326,
-      "sha256": "c98c4ad81a1bbf8106b39ce2446ef10be578ee6362f95887fd6569c1a2d5d9fc"
+      "bytes": 19567,
+      "sha256": "3b27a3a59595022f1b3dd42472e1f9da5df47cd429bbcd4b510d3ef535f77ad8"
     },
     "tools-home/services/previewlock-api/gs-performance-drive-source.test.mjs": {
-      "bytes": 15497,
-      "sha256": "dfe17007750ac88be6bd976da9dc0bf154a3d776e28a17fdfc5fc2b1a18df7ef"
+      "bytes": 17044,
+      "sha256": "9d4f18175ab4efbfb8731c5f9b99f319ce799babf6111312d65470f382ae3e8e"
     },
     "tools-home/services/previewlock-api/server.js": {
       "bytes": 24867,
@@ -33,6 +33,10 @@
     "tools-home/tools/gs-performance/MCP_INGESTION.md": {
       "bytes": 8926,
       "sha256": "8dd419ccad681079ba749d7b8bbfe8cd55c010695d0cff708b1a29834b5a8019"
+    },
+    "tools-home/tools/gs-performance/index.html": {
+      "bytes": 3205,
+      "sha256": "6481d49ffb605dd44f2e8d3d8343b18ddfa7a61598b610a267c4c2f3fb79b7ad"
     }
   },
   "parentFreezeHashesMatch": true,
@@ -64,7 +68,7 @@
   },
   "validation": {
     "independentFocusedTestsExecuted": {
-      "pass": 15,
+      "pass": 17,
       "fail": 0,
       "providerType": "isolated fake Google/private storage providers; not actual OAuth acceptance"
     },
@@ -110,10 +114,12 @@
       "realProviderRequests": false
     },
     "fullCurrentMainRegressionReceiptInspected": {
-      "sha256": "62f8481fff09259cac889310bfa5aaec2be442581ed4ac414270ed689e03a45a",
-      "pass": 373,
+      "bytes": 40757,
+      "sha256": "fa6706bd1690bc119e41a5ced12eb47383943b6a3c7eb7f53cdfe6980b70558b",
+      "pass": 387,
       "fail": 0,
-      "reviewerReranWholeSuite": false
+      "reviewerReranWholeSuite": false,
+      "scopeNote": "Final current-main hotfix integration; exact callback module/test/index freeze matches reviewed files. Receipt inspected independently. No cloudCI pass claim."
     },
     "independentChromiumUI": {
       "receipt": {
@@ -196,19 +202,19 @@
   "publicSafe": true,
   "metadataDelta": {
     "status": "PASS",
-    "atUtc": "2026-12-10T20:43:52.547Z",
+    "atUtc": "2026-12-10T20:57:43.056953+00:00",
     "file": "tools-home/tools/gs-performance/index.html",
-    "bytes": 3201,
-    "sha256": "8027393bd1ec547b0c629419bf049cdfa0944e6c8667f3878062687fb356ca74",
+    "bytes": 3205,
+    "sha256": "6481d49ffb605dd44f2e8d3d8343b18ddfa7a61598b610a267c4c2f3fb79b7ad",
     "toolId": "GS-TOOL-PERFORMANCE",
-    "release": "R2.3",
-    "title": "GS Live Performance Monitor · GS-TOOL-PERFORMANCE · R2.3",
-    "visibleLabel": "GS-TOOL-PERFORMANCE · R2.3 · Central Time (America/Chicago)",
+    "release": "R2.3.1",
+    "title": "GS Live Performance Monitor · GS-TOOL-PERFORMANCE · R2.3.1",
+    "visibleLabel": "GS-TOOL-PERFORMANCE · R2.3.1 · Central Time (America/Chicago)",
     "rule": "AGENTS.md:435 persistent tool name + stable ID + version; visible mobile identity",
     "checks": [
-      "Exact ID/version and175%header fits320",
-      "Exact ID/version and175%header fits390",
-      "Exact ID/version and175%header fits430"
+      "R2.3.1 exact title and visible stableID match",
+      "175%header fits320/390/430pixels",
+      "390px actual screenshot visually inspected"
     ],
     "phoneWidths": [
       320,
@@ -218,26 +224,79 @@
     "textScalePercent": 175,
     "visualReview": "Header wraps within phone width; ID,version,CentralTime and controls legible. No clipping or horizontal overflow.",
     "browserReceipt": {
-      "bytes": 341,
-      "sha256": "0e0bd638d67aa926c0f1288cd3db3170e5228370da7b36efd8aad76b3c2f6770"
+      "bytes": 356,
+      "sha256": "46a3deba931b7c760093ed207fc57356ad0880f3a29398dfef1cd425906438a3"
     },
     "screenshots": {
       "header-320-175.png": {
-        "bytes": 30507,
-        "sha256": "5ecc6d0263e82a143c7d5b1070d2002bc9f001acaef6e90a5392c8e924cf72ed"
+        "bytes": 30325,
+        "sha256": "c1547bf4f6baf2e9f8ad874e068c8ad6c9ae9ac59676f1085b786fa3aed4d73d"
       },
       "header-390-175.png": {
-        "bytes": 30827,
-        "sha256": "79254822e19ca3f3383d12adbeb008b469854e5ad57335c324ab23024ecad17d"
+        "bytes": 31095,
+        "sha256": "beb24021e133d62112c5bfa9d7ca82f2856d1aeed0fb894f81213bd2c99bd7ef"
       },
       "header-430-175.png": {
-        "bytes": 30312,
-        "sha256": "5c6c91f8e66d5e79d7fa3caf1fe5a715fa49767f2d61c2ea136bfb2c367768d9"
+        "bytes": 30435,
+        "sha256": "49bf3ba96521d9ac7209739efe6b6878e16404b5c11702384a094a2385bd03a6"
       }
     },
     "backendOrProviderChecksRepeated": false,
     "existing373Tests15Intake7BrowserProofUnchanged": true,
     "cloudCIFinalPassClaimed": false,
-    "liveDeployedVersionReadbackPending": true
+    "liveDeployedVersionReadbackPending": true,
+    "previousAcceptedRelease": "R2.3"
+  },
+  "oauthCallbackCorrection": {
+    "status": "PASS_NARROW_SECURITY_BOUNDARY_RECHECK",
+    "atUtc": "2026-12-10T20:57:43.056953+00:00",
+    "changedFiles": {
+      "tools-home/services/previewlock-api/gs-performance-drive-source.mjs": {
+        "bytes": 19567,
+        "sha256": "3b27a3a59595022f1b3dd42472e1f9da5df47cd429bbcd4b510d3ef535f77ad8"
+      },
+      "tools-home/services/previewlock-api/gs-performance-drive-source.test.mjs": {
+        "bytes": 17044,
+        "sha256": "9d4f18175ab4efbfb8731c5f9b99f319ce799babf6111312d65470f382ae3e8e"
+      },
+      "tools-home/tools/gs-performance/index.html": {
+        "bytes": 3205,
+        "sha256": "6481d49ffb605dd44f2e8d3d8343b18ddfa7a61598b610a267c4c2f3fb79b7ad"
+      }
+    },
+    "reportedLiveFailure": {
+      "classification": "Application integration bug, not provider permission denial",
+      "outcome": "Google accepted requested readonly scope; GS callback returned403owner_required",
+      "source": "Parent-reported actual live attempt; root cause independently confirmed from Command Strict-cookie and source route code",
+      "actualGoogleGrantStoredByThisReview": false
+    },
+    "rootCause": "Cross-site Google return cannot supply the SameSite=Strict Command owner cookie. The earlier mocked-auth tests did not exercise this cookie interaction.",
+    "correction": "Handle exact prefixed GET callback before Command authenticate, using owner-initiated persisted PKCE/state plus HttpOnly SameSite=Lax state cookie. All API routes remain owner-only and CSRF-protected.",
+    "retainedGuards": [
+      "Owner-only same-origin connect initiation",
+      "Exact unpredictable state/cookie/hash match; ten-minute expiry",
+      "Sealed server PKCE verifier; persisted one-use CAS consumption",
+      "Exact readonly Google scope and primary Google account",
+      "Private fixed owner folder verification",
+      "Fixed clean local redirect; no browser token staging or grant exposure"
+    ],
+    "testsActuallyExecuted": {
+      "pass": 17,
+      "fail": 0,
+      "newCases": [
+        "Valid owner-initiated callback without Command identity succeeds in isolated provider fixture",
+        "Anonymous connect/status denied; forged and replayed callbacks perform no code exchange"
+      ]
+    },
+    "existingYouTubeRoutePatternConfirmed": true,
+    "legacyCommandCookiePolicyChanged": false,
+    "realGoogleRetryAfterPatchAcceptedByReviewer": false,
+    "liveGrantAndEndToEndIngestionPending": true,
+    "currentMainFullSuiteReceiptInspected": {
+      "pass": 387,
+      "fail": 0,
+      "sha256": "fa6706bd1690bc119e41a5ced12eb47383943b6a3c7eb7f53cdfe6980b70558b",
+      "independentRerun": false
+    }
   }
 }
