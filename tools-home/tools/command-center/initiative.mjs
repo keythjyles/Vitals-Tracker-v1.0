@@ -39,6 +39,7 @@ function render() {
 function approvalSource() {
  const ownerReport = $('#authorization').elements.approvalSource.value === 'owner-reported-participant-approval';
  $('#approval-reference-field').hidden = !ownerReport;
+ $('#save-authorization').textContent = ownerReport ? 'Save reported approval' : 'Save my SMS authorization';
  $('#agreement-label').textContent = ownerReport ? 'Keyth confirms that the participant named above has approved these texts at this number.' :
   'I am the person named above. I use this number and agree to these texts.';
 }

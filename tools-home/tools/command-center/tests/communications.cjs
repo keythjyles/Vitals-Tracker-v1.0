@@ -166,7 +166,7 @@ const {resolve} = require('node:path');
   const agreement = participantPage.locator('input[name=agree]'); assert.equal(await agreement.isChecked(), false);
   for (const width of [390, 360, 320]) {
    await participantPage.setViewportSize({width, height: 844});
-   assert.equal(await participantPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+   assert.equal(await participantPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, JSON.stringify(await participantPage.evaluate(() => [...document.querySelectorAll('body *')].map(el => ({tag:el.tagName,id:el.id,x:el.getBoundingClientRect().x,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width})).filter(el => el.width > 0 && el.right > innerWidth))));
    assert.equal(await participantPage.locator('#save-authorization').evaluate(el => el.getBoundingClientRect().height >= 44), true);
   }
   await participantPage.locator('input[name=participantName]').fill('Participant Fixture');
@@ -188,7 +188,7 @@ const {resolve} = require('node:path');
   await participantPage.reload(); await participantPage.getByText('SMS authorization ready.', {exact: true}).waitFor();
   assert.equal(await agreement.isChecked(), false); assert.equal(data.contacts.levi.smsConsent, false);
   await participantPage.locator('html').evaluate(el => { el.style.fontSize = '200%'; });
-  assert.equal(await participantPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.equal(await participantPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, JSON.stringify(await participantPage.evaluate(() => [...document.querySelectorAll('body *')].map(el => ({tag:el.tagName,id:el.id,x:el.getBoundingClientRect().x,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width})).filter(el => el.width > 0 && el.right > innerWidth))));
   assert.equal(await participantPage.evaluate(() => localStorage.length + sessionStorage.length), 0);
   await participantPage.close();
   await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
