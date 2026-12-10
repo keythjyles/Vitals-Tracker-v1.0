@@ -18,8 +18,8 @@
       "bytes": 605
     },
     "app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
-      "sha256": "c3f8cd6d3de97480b4ddcca767bb6d59910521ac1682a6f9e6a5d33cf72b7a39",
-      "bytes": 15161
+      "sha256": "fa5d687e2c60415c86c88c703ebbf4b6c12fd1e5e143ca9a8386332ecfde32fc",
+      "bytes": 15330
     },
     "app/src/main/AndroidManifest.xml": {
       "sha256": "767625359a943cb1f1d7d86c79c4107784fa83153878d04b17ae89364f7a4433",
@@ -64,7 +64,7 @@
   },
   "apks": {
     "gs-floating-monitor-acceptance-v2.apk": {
-      "sha256": "ca3bf21dfd96c749abc51505374fee50da552b630377c724401197d856883144",
+      "sha256": "f0facd4ed5af9a5908cae5fcc9d695987b69a5c69a93b229b541757fc217e90b",
       "bytes": 24979
     },
     "gs-floating-monitor-v2.apk": {
@@ -90,5 +90,12 @@
     "acceptanceApkRebuilt": true,
     "previousFailedRun": 48602473928,
     "previousFailedJob": 149352400812
+  },
+  "acceptanceHarnessAmendment2": {
+    "reason": "Actual artifact16431489153 settings-launch.txt shows literal quotes became part of component when passed to UiAutomation direct command tokenization. Removed quotes after stricter no-whitespace/no-shell-symbol validation; require actual Status:ok before existing resumed/focus/overlay checks.",
+    "productionApkRebuilt": false,
+    "acceptanceApkRebuilt": true,
+    "previousFailedRun": 48604337398,
+    "previousFailedJob": 149358928822
   }
 }

@@ -121,9 +121,11 @@ public final class OverlayAcceptance extends Instrumentation {
             String resolved = shell("cmd package resolve-activity --brief -a android.settings.SETTINGS");
             evidence("settings-resolved.txt", resolved);
             String settingsComponent = "";
-            for (String line : resolved.split("\n")) if (line.trim().matches("com[.]android[.]settings/[A-Za-z0-9_.$]+")) settingsComponent = line.trim();
+            for (String line : resolved.split("\n")) if (line.trim().matches("com[.]android[.]settings/[A-Za-z0-9_.]+")) settingsComponent = line.trim();
             require(!settingsComponent.isEmpty(), "Actual installed Settings component resolved");
-            evidence("settings-launch.txt", shell("am start -W -n '" + settingsComponent + "'"));
+            String launched = shell("am start -W -n " + settingsComponent);
+            evidence("settings-launch.txt", launched);
+            require(launched.contains("Status: ok") && !launched.contains("Error"), "Resolved Settings activity successfully launched");
             boolean settingsResumed = false, settingsFocused = false;
             String activities = "", windows = "";
             for (int attempt = 0; attempt < 60; attempt++) {
