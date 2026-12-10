@@ -58,19 +58,7 @@ jobs:
           heap-size: 512M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            set -euo pipefail
-            trap 'adb pull /sdcard/Android/data/com.grillsergeant.performance/files/acceptance tools-home/tools/gs-performance/android/dist/acceptance || true' EXIT
-            adb shell wm size 1440x3120
-            adb shell wm density 560
-            adb install -r tools-home/tools/gs-performance/android/dist/gs-floating-monitor-v2.apk
-            adb install -r tools-home/tools/gs-performance/android/dist/gs-floating-monitor-acceptance-v2.apk
-            adb shell appops set com.grillsergeant.performance SYSTEM_ALERT_WINDOW allow
-            adb shell pm grant com.grillsergeant.performance android.permission.POST_NOTIFICATIONS
-            adb shell am instrument -w com.grillsergeant.performance.test/com.grillsergeant.performance.OverlayAcceptance | tee overlay-acceptance.txt
-            rg 'OK \(' overlay-acceptance.txt
-            mkdir -p tools-home/tools/gs-performance/android/dist/acceptance
-            adb shell dumpsys activity services com.grillsergeant.performance > tools-home/tools/gs-performance/android/dist/acceptance/services-after-dismissal.txt
+          script: bash tools-home/tools/gs-performance/android/run-acceptance.sh
       - name: Bind actual runtime evidence to committed APK bytes
         if: always()
         env:

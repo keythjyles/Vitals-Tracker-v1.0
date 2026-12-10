@@ -50,12 +50,16 @@
       "bytes": 6436
     },
     "ci-workflow-proposal.yml": {
-      "sha256": "cc9cb3ce7a67c0160cec97199cf6d5876f064400521cf47227616ecd9f2142cb",
-      "bytes": 5182
+      "sha256": "790207411fffecaa3426fb8c73e93574d227e46233f43f418de388db8c9482fa",
+      "bytes": 4135
     },
     "install.html": {
       "sha256": "1c2fec4b9c96d2667745133779d2a5d55bb5495185681a2ffaa1c35fc436aac0",
       "bytes": 7120
+    },
+    "run-acceptance.sh": {
+      "sha256": "8d7937ae075a9c1486f6cfec2a8527396a86eb24bc4cd01d55f6d8e524757d36",
+      "bytes": 1363
     }
   },
   "apks": {
@@ -71,5 +75,13 @@
   "signatureVerification": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Grill Sergeant Private Installation, O=GS, C=US\nSigner #1 certificate SHA-256 digest: e090520d834309a433587b5bffee32ba0e0911deea7042b48140764ed726c472\nSigner #1 certificate SHA-1 digest: d3245c546306fb87d6930c5216728fd43909c178\nSigner #1 certificate MD5 digest: 78e8145dc22e7977169cccc6033fc341\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: 17d6925488ee168c4f3efd1b3d176e34f2c076da7999803181079afae2836ab3\nSigner #1 public key SHA-1 digest: d1f394acf901b56c53322b4b17739c31c106d058\nSigner #1 public key MD5 digest: 7146e4895bde71a13163c321462949ab\n",
   "runtimeAcceptance": "NOT_RUN by build; separate actual emulator/device receipt required",
   "physicalSamsungAcceptance": "NOT_RUN",
-  "signingKey": "Private external build cache; never commit signing files or password"
+  "signingKey": "Private external build cache; never commit signing files or password",
+  "ciAmendment": {
+    "reason": "Use one Bash process for emulator-runner v2 line execution; no application Java, manifest or APK change.",
+    "changedSources": [
+      "ci-workflow-proposal.yml",
+      "run-acceptance.sh"
+    ],
+    "apkRebuilt": false
+  }
 }
