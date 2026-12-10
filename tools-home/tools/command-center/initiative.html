@@ -1,12 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Initiative · GS-TOOL-INITIATIVE · R1.1</title><link rel="stylesheet" href="/command/messages/style.css"><script type="module" src="./app.mjs"></script></head>
-<body class="initiative-page"><header><div><h1>Initiative</h1><small>GS-TOOL-INITIATIVE · R1.1</small></div><a href="/command/">Your dashboard</a></header>
+<title>Initiative · GS-TOOL-INITIATIVE · R1.2</title><link rel="stylesheet" href="/command/messages/style.css"><script type="module" src="./app.mjs"></script></head>
+<body class="initiative-page"><header><div><h1>Initiative</h1><small>GS-TOOL-INITIATIVE · R1.2</small></div><a href="/command/">Your dashboard</a></header>
 <p>Your goals. Your pace. Your next step.</p>
 <p id="notice" role="status" aria-live="polite">Opening SMS authorization…</p>
 <a id="signin" href="/oauth/gs-command/start" hidden>Open your existing dashboard sign-in</a>
 <main id="workspace" hidden>
-<section aria-labelledby="sms-title"><h2 id="sms-title">SMS authorization</h2>
+<section aria-labelledby="next-step-title"><h2 id="next-step-title">Your next step</h2>
+<p>A little encouragement, one manageable step, and room to change your mind. You can message KeythChat anytime; replies can take time.</p>
+<label>Profile<select id="coaching-profile"><option value="levi">Levi</option><option value="grace">Grace · separate seed</option></select></label>
+<p id="coaching-privacy" class="muted"></p><div id="coaching-goals"></div>
+<details><summary>Choose or adjust a goal</summary><form id="coaching-goal">
+<label>Goal<select name="goalId"><option value="">Add a goal</option></select></label>
+<label>What would you like to make easier?<input name="title" maxlength="160" required></label>
+<label>Why would that matter to you?<textarea name="why" rows="2" maxlength="1000"></textarea></label>
+<label>One small next step<input name="nextStep" maxlength="500"></label><label>When might it fit?<input name="when" maxlength="200"></label>
+<label>Where is it now?<select name="status"><option value="exploring">Exploring</option><option value="active">Working on it</option><option value="paused">Paused</option><option value="done">Done</option></select></label>
+<label>Source<select name="source"><option value="owner-seed">Keyth’s starting idea</option><option value="participant-in-owner-browser">I am choosing this for myself</option><option value="owner-reported-participant">Keyth is recording what the participant said</option></select></label>
+<button>Save goal</button></form></details>
+</section>
+<details id="coaching-log-panel"><summary>Quick log · all fields optional</summary>
+<p>Follow your existing plan. Record the actual dose you took; this page does not suggest a dose. You can also record weight, symptoms, mood or an ordinary note. Entries are visible through Keyth’s account.</p>
+<form id="coaching-log"><label>When this happened<input name="occurredAt" type="datetime-local" required></label>
+<label>Actual dose taken<input name="doseAmount" type="number" min="0" step="any" inputmode="decimal"></label><label>Dose units<select name="doseUnit"><option value="mg">mg</option><option value="mcg">mcg</option><option value="mL">mL</option><option value="units">units</option></select></label>
+<label>Weight<input name="weight" type="number" min="0" step="any" inputmode="decimal"></label><label>Weight units<select name="weightUnit"><option value="lb">lb</option><option value="kg">kg</option></select></label>
+<label>Symptoms, if you want to note any<textarea name="symptoms" rows="2" maxlength="1000"></textarea></label><label>Mood, in your words<textarea name="mood" rows="2" maxlength="1000"></textarea></label><label>Anything else?<textarea name="note" rows="2" maxlength="2000"></textarea></label>
+<label>Who is recording this?<select name="source"><option value="participant-in-owner-browser">I am recording my own entry</option><option value="owner-reported-participant">Keyth is recording what the participant reported</option></select></label><button>Save entry</button></form><div id="coaching-logs"></div>
+</details>
+<details id="coaching-routine-panel"><summary>Daily encouragement</summary><p>One brief daily check-in, starting the next day. Quiet hours are 8 p.m.–8 a.m. Central. Less, later or pause stops the routine. A missed reply does not trigger an urgent broadcast.</p>
+<form id="coaching-routine"><label class="check"><input name="enabled" type="checkbox"><span>Enable one daily check-in</span></label><label>Daily time · Central<input name="time" type="time" value="10:00" min="08:00" max="19:59" required></label><button>Save daily preference</button></form><p id="coaching-routine-status"></p><button id="prepare-daily" type="button">Check for today’s due task</button></details>
+<section aria-labelledby="sms-title"><h2 id="sms-title">Levi’s SMS authorization</h2>
 <p id="participant-intro"></p><p id="authorization-status" role="status"></p>
 <form id="authorization" autocomplete="off">
 <label>Who is recording this?<select name="approvalSource"><option value="participant-on-owner-browser">I am the participant</option><option value="owner-reported-participant-approval">Keyth is recording the participant’s approval</option></select></label>
@@ -23,13 +46,22 @@
 </section>
 <p><a href="/command/messages/">Open messages and receipts</a></p>
 <section aria-labelledby="credit-title"><h2 id="credit-title">SMS credits</h2><p id="credit-status">Loading the saved balance…</p><p id="credit-usage" class="muted"></p><div class="actions"><a href="https://textbelt.com/purchase/" rel="noreferrer" target="_blank">Refill existing key</a><button id="refresh-credits" type="button">Check credit balance</button></div></section>
+<details><summary>Refill records</summary><div id="credit-purchases"></div><p>Record an approved refill or its actual receipt. This form records the facts; it does not charge a card or refill the key.</p><form id="credit-purchase"><label>Amount · USD<input name="amount" type="number" min="0.01" step="0.01" required></label><label>SMS credits purchased or planned<input name="credits" type="number" min="1" step="1" required></label><label>Status<select name="status"><option value="PREPARED">Approved and prepared; not purchased</option><option value="CONFIRMED">Merchant confirmation received</option><option value="UNCERTAIN">Purchase result unconfirmed</option></select></label><label>Merchant receipt or order reference<input name="reference" maxlength="200"></label><label>Approval source and scope<textarea name="authorizationRef" rows="2" maxlength="1000" required></textarea></label><label>Evidence source<select name="source"><option value="owner-reported">Keyth’s report</option><option value="operator-observed-merchant">Operator observed the merchant receipt</option></select></label><button>Save refill record</button></form></details>
+<details id="coaching-network-panel"><summary>Reach my support network</summary><p>Use this to ask saved people to contact you. Delivery and a person answering are separate. Messages may be delayed. An unanswered routine check-in never sends this automatically.</p>
+<p id="network-current" role="status"></p>
+<form id="coaching-network"><label class="check"><input name="keyth" type="checkbox"><span>Include Keyth; this person has agreed to receive these notices.</span></label><label class="check"><input name="timmy" type="checkbox"><span>Include Timmy; this person has agreed to receive these notices.</span></label><div id="coaching-extra-network"></div><label>Selection source<select name="source"><option value="participant-in-owner-browser">I am choosing my network</option><option value="owner-reported-participant">Keyth is recording my choices</option></select></label><p class="muted">Up to three people. Only saved recipients with a working SMS route and permission can be selected.</p><button>Save my network</button></form>
+<details><summary>Add someone to my network</summary><form id="coaching-network-contact"><label>Name<input name="name" maxlength="100" required></label><label>Mobile number<input name="phone" type="tel" inputmode="tel" maxlength="30" required></label><label class="check"><input name="willing" type="checkbox" required><span>This person has agreed to receive my requested urgent network notices at this number.</span></label><label>Source<select name="source"><option value="participant-in-owner-browser">I am adding my contact</option><option value="owner-reported-participant">Keyth is recording my contact and their agreement</option></select></label><button>Save network contact</button></form></details>
+<form id="coaching-urgent"><label>Message to my network<textarea name="text" rows="3" maxlength="350" required></textarea></label><label>Location to include for this request · optional<input name="location" maxlength="150"></label><p class="muted">Location is only what you enter here for this request. Background location and activity are not collected.</p>
+<label>Request source<select name="source"><option value="owner-authorized-test">Keyth’s harmless system test</option><option value="participant-in-owner-browser">I am requesting this message</option><option value="owner-reported-participant">Keyth is recording my request</option></select></label><label class="check"><input name="testOnly" type="checkbox" checked><span>Harmless test to Keyth only</span></label><button>Send requested network message</button><button id="new-network-request" type="button">Start a new network request</button></form>
+<form id="coaching-ack"><label>Message someone answered<select name="taskId" required></select></label><label>Who answered?<input name="who" maxlength="100" required></label><label>What was confirmed?<input name="note" maxlength="1000"></label><label>Source<select name="source"><option value="participant-in-owner-browser">I received this acknowledgment</option><option value="owner-reported-participant">Keyth is recording the reported acknowledgment</option></select></label><button>Record a person’s acknowledgment</button></form><div id="coaching-acknowledgments"></div>
+</details>
 <details id="delivery-panel"><summary>Delivery tasks · Work and Gemini</summary>
 <p>Both runtimes use the same saved tasks and delivery receipts. A task that was never sent can be taken over after its claim expires. Uncertain sends need reconciliation before another attempt.</p>
 <label>Current executor<select id="delivery-runtime"><option value="work">ChatGPT Work</option><option value="gemini">Gemini</option></select></label>
 <form id="delivery-create">
 <label>Message<textarea name="text" rows="3" maxlength="1600" required>KeythChat Initiative delivery test. Work and Gemini share this saved task. No reply needed.</textarea></label>
 <label>Due time (leave blank for now)<input name="dueAt" type="datetime-local"></label>
-<label class="check"><input name="testOnly" type="checkbox" checked><span>Test mode: send only to Keyth’s saved number. Claims last 15 seconds for takeover testing.</span></label>
+<label class="check"><input name="testOnly" type="checkbox" checked><span>Test mode: send only to Keyth’s saved number.</span></label><label class="check"><input id="short-test-claim" type="checkbox"><span>Use a short 15-second claim to test a missed delivery</span></label>
 <label>Recipient outside test mode<select name="recipient"><option value="keyth">Keyth</option><option value="levi">Initiative participant</option></select></label>
 <div class="actions"><button id="create-delivery">Save delivery task</button></div>
 </form><p id="delivery-status" role="status"></p><button id="refresh-deliveries" type="button">Refresh task status</button><div id="delivery-tasks"></div>

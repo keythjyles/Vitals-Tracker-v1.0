@@ -76,7 +76,7 @@ function emailRepliesReady() {
  return state?.sms.repliesConnected === true && state?.replyRouting?.relayConfigured === true && state?.emailConnected === true;
 }
 function replyExplanation() {
- const initiative = state.contacts.levi ? ' Initiative replies are saved in this inbox; forwarding to a response agent is not connected yet.' : '';
+ const initiative = state.contacts.levi ? ' Authorized Initiative replies use the same verified forwarding route. Agent response time is separate from delivery.' : '';
  if (state.sms.provider !== 'textbelt') return 'Check replies retrieves messages and delivery receipts from your connected providers.' + initiative;
  if (emailRepliesReady()) return 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.' + initiative;
  if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding needs setup. Replies work on messages sent after this update.' + initiative;
