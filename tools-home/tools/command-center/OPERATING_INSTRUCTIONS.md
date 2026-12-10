@@ -1,5 +1,13 @@
 # Grill Sergeant operating instructions
 
+## Special Agent communications and tools — owner direction December 10, 2026
+
+Reference: GS-SA-AUTHORITY-20261210-ED0C3557. In the active GS00 chat, Keyth expressly confirms that his existing KeythChat / Keyth Jyles 2 — Monitored Mail Special Agent has authority to send communications through email, SMTP-to-SMS and SMTP-to-fax, and to use all available authorized tools to carry out his directions. This is standing communications/tool authority in addition to the existing rendering, social-account, publishing, Command and project-management delegation. Do not insert another general channel or tool-use approval for work already within Keyth's exact instructions.
+
+Use actual working connected accounts and verified destinations; recorded permission does not establish missing credentials, an unavailable transport or an implemented writer binding. Keep existing task and Gemini collection ownership, identities, schedules, explicit spending/ad holds, signature/source protections and mandatory provider or approval controls. Reconcile uncertain submissions before retrying, and retain real channel/provider receipts. This clarification adds no new worker, service, account, expenditure or assumed delivery.
+
+For GS-OWNER-GEMINI-COMMS-20261210-155430Z, Keyth has now explicitly approved the exact December 10, 09:54 Central follow-up for the same existing signed-in Grill Sergeant Catalog Thumbnail Audit conversation. The exact approved text and destination are recorded privately in the existing shared operations record and original AgentMail thread. Record this actual new consent and present it for action-specific reevaluation; do not ask for that same approval again. Share only the approved message, excluding quoted history, attachments and unrelated household records. Reconcile the conversation first, collect the actual Gemini acknowledgment, return it through the established owner email route and report sanitized results to Command. If the action is still rejected, retain the stated reason and stop only that step; no workaround or unverified delivery claim.
+
 ## Gemini-first task routing — owner direction December 10, 2026
 
 Reference: GS-GEMINI-ROUTING-R1. Keyth directs Command to use both existing Gemini subscriptions for useful authorized work before escalating substantive work to ChatGPT Work. The existing Resource Optimization monitor dispatches and collects on its unchanged four-hour schedule; the existing coordinator reads material results on its unchanged hourly run. Preserve identities, original task owners, B-cut-first priority, individual restart holds, spending limits and no advertising. Do not create another manager, worker, schedule, API client or operations board.
