@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r26-review-20261211T164419812Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T164419812Z",
+    "fingerprint": "4cd2b66b6b634750f8452e2f1624242372738c6c2709c42206a1f1115cf609e5",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R26 independent native document delivery inspection; creator use immutable blob cf51c2b8887d97cf660938f2619e4c493377f445; current Command PUSH48836423148/job150164376200 rev016625efc68394a0000000338214c31; actual raw native text and document/parent metadata read.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Exact native title and revision match creator; 127329 UTF-8 raw text bytes including terminal newline SHA256 19bb59e3c99217053294aa5fe191c5b45a28dcfbee44a315df4cadf475233b17 independently calculated; abc SHA256 known vector passed; JSON parsed."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Native document and revision match recorded destination/receipt; direct private parent GS_Performance_Metricool_Source_Inbox confirmed; document and parent shared=false, sole expected primary owner."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct registered GS002 reviewer read exact creator request and independently matched native source title/revision/hash/size/destination/private permissions to saved use fingerprint."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED scope is exact private source preservation only; no automatic ingestion, native metric refresh, physical device or public release asserted."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Non-media original private native source retained; finished-media individual email not applicable; no new backup or transmission asserted."
+      }
+    ]
+  }
+}
