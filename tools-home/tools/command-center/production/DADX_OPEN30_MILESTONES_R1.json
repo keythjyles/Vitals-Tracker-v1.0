@@ -539,10 +539,16 @@
   },
   "lastBuildSupportEvidenceAt": "2026-12-11T00:25:55.834Z",
   "lastWatchdogEvaluation": {
-    "at": "2026-12-11T07:18:51Z",
+    "at": "2026-12-11T10:18:50Z",
     "actor": "Existing GS Resource Optimization watchdog",
-    "result": "Fresh connected Shopify EXACT 0, empty edges/no next page. All four original Dec10 gates CRITICAL with existing L2 receipts; coordinator checkpoint 06:33:48Z within 75 minutes. No new import evidence, no new escalation.",
-    "nextAction": "Original ED0C3557/4FBB9E02 reconcile existing Collective installation/import receipt, verify 30 distinct supplier-linked products and opening QA; no purchase/publish/cutover."
+    "result": "Connected Shopify exact 0, empty edges/no next page. All four Dec10 gates CRITICAL, prior L2 routes retained. Actual completed GS005 Command snapshot 09:42:55Z rev0166258804b8f6c0000000338214c31 confirms original builder/commerce checkpoints and coordinator check-in 09:41:45Z within 75min; direct public read unavailable. No new escalation or merchant import evidence.",
+    "nextAction": "Original ED0C3557/4FBB9E02 reconcile real merchant installation/import, validate actual supplier-linked IDs and opening QA; no purchase/publish/cutover.",
+    "boardRead": {
+      "source": "Existing completed GS005 job, not new direct read",
+      "jobId": 149885737227,
+      "runId": 48756644165,
+      "revision": "0166258804b8f6c0000000338214c31"
+    }
   },
   "lastCoordinatorEvaluation": {
     "at": "2026-12-11T09:33:49Z",
@@ -554,5 +560,5 @@
     "results": "Fresh Shopify exact 0, empty edges/no next page. All four December10 critical states and verified L2 routes retained. Original builder and commerce last check-ins unchanged; no new supplier or checkout proof.",
     "nextAction": "Existing builder and commerce reconcile actual Collective installation/import and verified product IDs, shipping, payment and checkout before opening review."
   },
-  "updatedAt": "2026-12-11T09:33:49Z"
+  "updatedAt": "2026-12-11T10:18:50Z"
 }
