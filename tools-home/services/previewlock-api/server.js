@@ -1,5 +1,6 @@
 // GS PreviewLock — practical Dropbox upload and playback service.
 import http from 'node:http';
+import {createDerivativeRoute} from './gs-derivative-route.mjs';
 import {PerformanceStore,createDropboxAdapter} from './gs-performance-store.mjs';
 import {createPerformanceRoute} from './gs-performance-route.mjs';
 import {createPerformanceExtra} from './gs-performance-extra.mjs';
@@ -64,6 +65,7 @@ const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const driveManager=createDriveManager({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
+const derivativeRoute=createDerivativeRoute({authenticate:commandAuth.authenticate,getToken:token,driveManager});
 const lyricLock=createLyricLock({authenticate:commandAuth.authenticate,getToken:token,driveManager});
 const send=(r,s,o)=>{r.writeHead(s,{'content-type':'application/json','cache-control':'no-store','access-control-allow-origin':'*'});r.end(JSON.stringify(o));};
 const eq=(a,b)=>{if(!a||!b)return false;let x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
@@ -78,6 +80,7 @@ async function metadata(path,t){const r=await fetch('https://api.dropboxapi.com/
 const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url||'/',BASE);
  if(await commandAuth.route(req,res,u))return;
+ if(await derivativeRoute(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;

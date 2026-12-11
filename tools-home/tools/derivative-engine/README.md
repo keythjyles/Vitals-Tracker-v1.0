@@ -1,0 +1,38 @@
+# GS Derivative Engine · GS-TOOL-DERIVATIVE · R1
+
+Open **Derivative Engine** from the existing Command Center’s Methods Library. It uses the existing private Command owner connection. There is no publisher, separate service, worker or schedule.
+
+## Operator workflow
+
+1. Select a saved original. **Choose from Google Drive** searches existing video filenames and imports the selected original directly through the existing Drive connection. An optional file upload is also available. Registered originals are immutable, hash-checked and separate from outputs. Source imports are limited to100MiB on the existing service.
+2. Select Recipe01 or duplicate it into another number. Recipe01 is protected: seven decoded opening frames, seven decoded ending frames, a subtle centered100%→103% Ken Burns treatment throughout all scenes/B-roll,104% playback with pitch preservation, cleaned inherited metadata and filename `1_[source-name].mp4`.
+3. For other numbered recipes, edit trims, speed/ramps/oscillation, per-scene zoom/pan, isolated narration and replacement score, timed animated text, quality and prefix. Save, reopen, duplicate or import/export the recipe without editing code. A score replacement requires an aligned isolated narration stem; a mixed soundtrack cannot be separated by its volume control.
+4. Render. The job retains the exact source/recipe snapshot and a stable attempt identity. Refreshing a running job does not create another render. An interrupted attempt requires reconciliation; it is never silently repeated. The finished picture, runtime comparison and private downloads appear with the job.
+5. Design an individual cover from that release’s artwork and wording, or import a finished poster. Preserve the source artwork and final composition separately. Inspect the full portrait and large square/4:5/3:4 proofs. All required lettering must survive crops without becoming tiny. The canceled old-thumbnail batch is unrelated and remains canceled.
+6. A different reviewer inspects the exact exported video, cover and crops, records evidence/limits and saves the review. Missing coverage stays incomplete. The updated versioned manifest binds the actual files and review; export success is not artistic acceptance.
+
+Use the existing Drive connection for verified primary saves. A durable Dropbox working/recovery copy and private registry are separate from an independently verified Drive mirror. Missing or uncertain provider saves remain visible and can be reconciled by the exact original hash. No setup key or phone-local storage is required as the primary library.
+
+## Review and preservation
+
+The private machine-readable manifest preserves source/output SHA-256 and byte sizes, decoded source frame interval, original and derivative runtimes, numbered recipe parameters, all treatment groups, speed/audio mapping, QC evidence, cover/crop hashes, independent review records and eventual publication identifiers. The cleaned MP4 does not carry this private manifest. Encoders may write technical container tags; metadata cleaning or creative changes never guarantee platform fingerprint avoidance.
+
+Automatic scene detection produces complete treatment groups; soft cuts or montage dissolves may share a group. Every retained frame is still treated. Operators can edit original-frame scene boundaries for other recipes. End frames are exclusive. Variable speed uses a documented shared piecewise time map for picture/audio; VFR originals are explicitly refused instead of silently reinterpreted.
+
+The test is unpublished. Facebook remains manual until the separate required native-upload/publication verification is completed. Tool review cannot grant release or paid-generation authority. Original GS002, Creative, Distribution and independent QA ownership remains unchanged.
+
+## Implementation and checks
+
+The existing `previewlock-api` service mounts `gs-derivative-route.mjs` with the existing Command owner authenticator and private storage/Drive adapters. Binary transfers stream through private scratch files with byte/hash verification. One shared resource queue bounds large transfers and rendering. Original media, recipe versions, immutable output files and versioned manifests are retained separately. The same service contains the phone interface and executes Python/FFmpeg; no new plan, runtime, grant or credentials are introduced.
+
+The engine uses Python’s standard library plus the service’s pinned FFmpeg/FFprobe binaries; the existing bundled headline font supplies deployed text rendering. See [ENGINE_API.md](ENGINE_API.md), the protected [recipe](recipe_01.json), and the [Methods Library method](../command-center/methods/DERIVATIVE_R1.md).
+
+Run the meaningful regression checks from the repository root:
+
+```sh
+node --test tools-home/services/previewlock-api/*.test.mjs
+python3 tools-home/tools/derivative-engine/tests/test_engine.py
+node tools-home/tools/derivative-engine/tests/browser.cjs
+```
+
+The Python test suite additionally uses NumPy2.3.5. The browser check uses the existing Command CI Playwright installation and exercises real encoded media, complete operator controls, cover creation, private hash readbacks and390/360/320px layouts. Tests use disposable local provider fixtures; fixture success does not claim actual cloud delivery, listening, physical-device or native-platform acceptance. Deployment/test/media receipts remain separate.

@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools-home/services/previewlock-api/**'
       - 'tools-home/tools/command-center/**'
+      - 'tools-home/tools/derivative-engine/**'
       - 'tools-home/index.html'
       - 'tools-home/tools-manifest.json'
       - 'tools-home/source/tools-manifest.json'
@@ -13,6 +14,7 @@ on:
     paths:
       - 'tools-home/services/previewlock-api/**'
       - 'tools-home/tools/command-center/**'
+      - 'tools-home/tools/derivative-engine/**'
       - 'tools-home/index.html'
       - 'tools-home/tools-manifest.json'
       - 'tools-home/source/tools-manifest.json'
@@ -67,6 +69,15 @@ jobs:
       - run: node tools-home/tools/command-center/tests/communications.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+      - name: Verify derivative recipes against actual encoded picture and audio
+        run: |
+          python3 -m pip install numpy==2.3.5
+          python3 tools-home/tools/derivative-engine/tests/test_engine.py
+      - name: Verify complete derivative workflow at phone widths
+        run: node tools-home/tools/derivative-engine/tests/browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+          GS_DERIVATIVE_EVIDENCE_DIR: /tmp/gs-derivative-evidence
       - name: Install pinned local OCR dependencies for performance acceptance
         run: |
           npm ci --prefix tools-home/services/previewlock-api --ignore-scripts --no-audit --no-fund
@@ -75,6 +86,12 @@ jobs:
         run: node tools-home/services/previewlock-api/gs-performance.browser.mjs
         env:
           NODE_PATH: /tmp/gs-command-browser/node_modules
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gs-derivative-browser-acceptance
+          path: /tmp/gs-derivative-evidence/
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:
