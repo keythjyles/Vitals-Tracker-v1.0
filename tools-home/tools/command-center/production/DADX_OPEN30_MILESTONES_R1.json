@@ -458,8 +458,25 @@
       "owner": "storeBuilder+independentReviewer",
       "reason": "Next hourly check after original Dec10 22:15 CT opening-readiness deadline: fresh Shopify search_products returned EXACT 0, empty edges/no next page. Existing R3 independent QA remains NOT_READY, limited to unpublished 12-file restoration; 30 validated supplier IDs and verified fulfillment/payment/policies/checkout/mobile interaction are absent. Last documented Collective INSTALL_REQUIRED email receipt 1a26255a62816050; plan activation separate. Coordinator 04:37:05Z verified both M2_L2/M3_L1 board routes, original builder/commerce checkpoints unchanged. No new installation or authorization observed.",
       "recovery": "Original ED0C3557 builder and 4FBB9E02 commerce reconcile the existing merchant Collective installation/import requirement and actual receipt; validate distinct real IDs, supplier costs, images, prices and fulfillment, then independent exact-version opening QA including mobile, policies, payments and checkout. No purchase, publication, cutover, duplicate store or owner transfer; keep Printify destination. Existing coordinator routes this signed stable escalation.",
-      "routes": [],
-      "routingState": "Signed watchdog checkpoint for existing mapped coordinator; direct board-write capability not exposed; delivery unverified",
+      "routes": [
+        {
+          "eventId": "DADX_OPEN30_M3_L2-builder",
+          "commit": "6047d124c79f2e25f51989dd605d1544063ffef4",
+          "workflowRunId": 48722241913,
+          "jobId": 149771257988,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "readbackVerified": true
+        },
+        {
+          "eventId": "DADX_OPEN30_M3_L2-commerce",
+          "commit": "7d259904b67ac4aa81aec2b94b61d8233081f5e8",
+          "workflowRunId": 48722247405,
+          "jobId": 149771271683,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "readbackVerified": true
+        }
+      ],
+      "routingState": "Coordinator both exact signed routes persisted and independently read back",
       "ownerFacingResult": "Current watchdog result; acknowledgment unknown"
     }
   ],
@@ -522,14 +539,14 @@
     "nextAction": "Original ED0C3557 builder and 4FBB9E02 commerce reconcile the existing merchant Collective installation/import requirement and actual receipt; validate distinct real IDs, supplier costs, images, prices and fulfillment, then independent exact-version opening QA including mobile, policies, payments and checkout. No purchase, publication, cutover, duplicate store or owner transfer; keep Printify destination. Existing coordinator routes this signed stable escalation."
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T04:37:05Z",
+    "at": "2026-12-11T05:39:55Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261211-043349",
-    "boardReadRun": 48714330493,
-    "boardReadJob": 149745073023,
-    "boardRevision": "016625419406c5f0000000338214c31",
-    "result": "Fresh Shopify exact 0/no next page. M2 CRITICAL and M3 OVERDUE; NOT_READY, narrow R3 QA only. Both new combined escalation routes verified. Prior M2 L1 builder absent in current receipt window, uncertain original retained; no repeat L1. Original owner checkpoints unchanged.",
-    "nextAction": "Original owners reconcile actual Collective installation/import, validate supplier IDs/prices/fulfillment, then exact-version independent opening review. No purchase/publication."
+    "runRef": "coordinator-20261211-053349",
+    "boardReadRun": 48721974237,
+    "boardReadJob": 149770358328,
+    "boardRevision": "0166254f95e3d2f0000000338214c31",
+    "result": "Fresh connected Shopify EXACT 0, no next page; M3 critical, both signed L2 routes verified; independent R3 narrow restoration NOT_READY. Original owner checkpoints unchanged.",
+    "nextAction": "Original ED0C3557 builder and 4FBB9E02 commerce reconcile the existing merchant Collective installation/import requirement and actual receipt; validate distinct real IDs, supplier costs, images, prices and fulfillment, then independent exact-version opening QA including mobile, policies, payments and checkout. No purchase, publication, cutover, duplicate store or owner transfer; keep Printify destination. Existing coordinator routes this signed stable escalation."
   },
-  "updatedAt": "2026-12-11T05:18:51Z"
+  "updatedAt": "2026-12-11T05:39:55Z"
 }
