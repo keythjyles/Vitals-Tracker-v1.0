@@ -13,7 +13,7 @@
   "baseline": {
     "shopifyProductCount": 0,
     "precision": "EXACT",
-    "observedByUtc": "2026-12-11T03:18:51Z",
+    "observedByUtc": "2026-12-11T04:18:50Z",
     "plan": "trial",
     "selling": "plan activation required",
     "freshThemeAudit": "Existing Horizon saved draft version0cf2a8d6539c1fc215a38d92e23121c78484c731;12files awaitingPublish,no pending/errors,not published. Restored home/header/footer and honest empty cart independently reviewed on exact native desktop/phone screenshot hashes. Approved artwork store file remains unconfirmed; full-aspect prepared hero disabled.",
@@ -103,7 +103,7 @@
         "Saved theme version and actual phone/desktop review artifacts.",
         "Any genuinely required plan/app/payment decision prepared with exact action/cost/scope; do not auto-purchase or cut over."
       ],
-      "state": "OVERDUE",
+      "state": "CRITICAL",
       "evidence": [
         {
           "at": "2026-12-11T00:03:37.727Z",
@@ -124,6 +124,14 @@
           "actor": "Existing GS Resource Optimization watchdog",
           "type": "WATCHDOG_NATIVE_COUNT_AND_DEADLINE",
           "result": "Original Dec10 21:15 CT gate missed: fresh Shopify search_products returned productsCount EXACT 0, empty edges and hasNextPage false. No 30 distinct validated installed IDs, supplier-linked prices/shipping or opening acceptance. R3 unpublished theme has 12 files saved and narrow restoration QA only; ten supplier candidates are not inventory. Last documented Collective finalizer INSTALL_REQUIRED, email receipt 1a26255a62816050; trial selling activation separate. Latest coordinator 02:39:47Z and GS005 board receipt 02:46Z are dated evidence, not a fresh board read. Original owners retain implementation."
+        },
+        {
+          "at": "2026-12-11T04:18:50Z",
+          "actor": "Existing GS Resource Optimization watchdog",
+          "type": "WATCHDOG_NATIVE_COUNT_AND_READINESS_VERDICT",
+          "result": "Fresh Shopify search_products returned exact 0, no edges and no next page at this check. M2 missed at 21:15 CT and remains unresolved; M3 due 22:15 CT now missed as an opening-acceptance gate. Independent R3 QA record explicitly NOT_READY and limited to restored 12-file unpublished theme, not product/checkout acceptance. No confirmed 30 product IDs, verified fulfillment, payments, shipping/returns or checkout. Prior Collective INSTALL_REQUIRED receipt 1a26255a62816050 remains last documented dependency; plan activation separate. Latest coordinator 03:37:49Z and GS005 board read 03:46Z are dated receipts, not a fresh direct board inspection.",
+          "qaArtifact": "tools-home/tools/command-center/production/DADX_NATIVE_DRAFT_QA_20261210_R3.json",
+          "verdict": "NOT_READY"
         }
       ]
     },
@@ -137,8 +145,17 @@
         "READY only with30 real saleable products and required platform checks/permissions met.",
         "Otherwise BLOCKED/OVERDUE with exact unresolved condition, responsible actor and next action; a deadline is not release permission."
       ],
-      "state": "PENDING",
-      "evidence": []
+      "state": "OVERDUE",
+      "evidence": [
+        {
+          "at": "2026-12-11T04:18:50Z",
+          "actor": "Existing GS Resource Optimization watchdog",
+          "type": "WATCHDOG_NATIVE_COUNT_AND_READINESS_VERDICT",
+          "result": "Fresh Shopify search_products returned exact 0, no edges and no next page at this check. M2 missed at 21:15 CT and remains unresolved; M3 due 22:15 CT now missed as an opening-acceptance gate. Independent R3 QA record explicitly NOT_READY and limited to restored 12-file unpublished theme, not product/checkout acceptance. No confirmed 30 product IDs, verified fulfillment, payments, shipping/returns or checkout. Prior Collective INSTALL_REQUIRED receipt 1a26255a62816050 remains last documented dependency; plan activation separate. Latest coordinator 03:37:49Z and GS005 board read 03:46Z are dated receipts, not a fresh direct board inspection.",
+          "qaArtifact": "tools-home/tools/command-center/production/DADX_NATIVE_DRAFT_QA_20261210_R3.json",
+          "verdict": "NOT_READY"
+        }
+      ]
     }
   ],
   "monitoring": {
@@ -366,6 +383,30 @@
       ],
       "routingState": "Commerce persisted/readback verified; builder 502 uncertain, reconcile exact event ID before retry",
       "ownerFacingResult": "Current watchdog escalation, acknowledgment unknown."
+    },
+    {
+      "key": "DADX_OPEN30_M2_L2",
+      "level": "CRITICAL",
+      "at": "2026-12-11T04:18:50Z",
+      "originalDue": "2026-12-10T21:15:00-06:00",
+      "owner": "commerce+storeBuilder",
+      "reason": "Fresh Shopify search_products returned exact 0, no edges and no next page at this check. M2 missed at 21:15 CT and remains unresolved; M3 due 22:15 CT now missed as an opening-acceptance gate. Independent R3 QA record explicitly NOT_READY and limited to restored 12-file unpublished theme, not product/checkout acceptance. No confirmed 30 product IDs, verified fulfillment, payments, shipping/returns or checkout. Prior Collective INSTALL_REQUIRED receipt 1a26255a62816050 remains last documented dependency; plan activation separate. Latest coordinator 03:37:49Z and GS005 board read 03:46Z are dated receipts, not a fresh direct board inspection.",
+      "recovery": "Original ED0C3557 and 4FBB9E02 reconcile existing merchant Collective installation/import receipt; validate actual supplier IDs, prices, images, shipping and fulfillment; independent reviewer rechecks exact saved theme and actual catalog, checkout, payment, policies and mobile interaction after prerequisites. Retain spend/publish/cutover holds; no manual imitation of supplier products. Existing mapped coordinator routes stable escalations and reconciles prior M2 L1 builder 502 before retry.",
+      "routes": [],
+      "routingState": "Signed ledger escalation for existing mapped coordinator; direct board delivery unverified, no mapped board writer exposed.",
+      "ownerFacingResult": "Current watchdog result; acknowledgment unknown."
+    },
+    {
+      "key": "DADX_OPEN30_M3_L1",
+      "level": "OVERDUE",
+      "at": "2026-12-11T04:18:50Z",
+      "originalDue": "2026-12-10T22:15:00-06:00",
+      "owner": "storeBuilder+independentReviewer",
+      "reason": "Fresh Shopify search_products returned exact 0, no edges and no next page at this check. M2 missed at 21:15 CT and remains unresolved; M3 due 22:15 CT now missed as an opening-acceptance gate. Independent R3 QA record explicitly NOT_READY and limited to restored 12-file unpublished theme, not product/checkout acceptance. No confirmed 30 product IDs, verified fulfillment, payments, shipping/returns or checkout. Prior Collective INSTALL_REQUIRED receipt 1a26255a62816050 remains last documented dependency; plan activation separate. Latest coordinator 03:37:49Z and GS005 board read 03:46Z are dated receipts, not a fresh direct board inspection.",
+      "recovery": "Original ED0C3557 and 4FBB9E02 reconcile existing merchant Collective installation/import receipt; validate actual supplier IDs, prices, images, shipping and fulfillment; independent reviewer rechecks exact saved theme and actual catalog, checkout, payment, policies and mobile interaction after prerequisites. Retain spend/publish/cutover holds; no manual imitation of supplier products. Existing mapped coordinator routes stable escalations and reconciles prior M2 L1 builder 502 before retry.",
+      "routes": [],
+      "routingState": "Signed ledger escalation for existing mapped coordinator; direct board delivery unverified, no mapped board writer exposed.",
+      "ownerFacingResult": "Current watchdog result; acknowledgment unknown."
     }
   ],
   "lastEvaluatedAt": "2026-12-11T01:39:00Z",
@@ -421,13 +462,10 @@
   },
   "lastBuildSupportEvidenceAt": "2026-12-11T00:25:55.834Z",
   "lastWatchdogEvaluation": {
-    "at": "2026-12-11T03:18:51Z",
+    "at": "2026-12-11T04:18:50Z",
     "actor": "Existing GS Resource Optimization watchdog",
-    "count": 0,
-    "precision": "EXACT",
-    "boardRead": "Latest saved coordinator 02:39:47Z, GS005 02:46Z board read; no fresh direct board access.",
-    "commercial": "M1 L2 both routes verified by coordinator; M2 materials reviewed, native crop pending; later due gates unchanged.",
-    "result": "DADX_OPEN30_M2_L1 OVERDUE"
+    "result": "Fresh Shopify search_products returned exact 0, no edges and no next page at this check. M2 missed at 21:15 CT and remains unresolved; M3 due 22:15 CT now missed as an opening-acceptance gate. Independent R3 QA record explicitly NOT_READY and limited to restored 12-file unpublished theme, not product/checkout acceptance. No confirmed 30 product IDs, verified fulfillment, payments, shipping/returns or checkout. Prior Collective INSTALL_REQUIRED receipt 1a26255a62816050 remains last documented dependency; plan activation separate. Latest coordinator 03:37:49Z and GS005 board read 03:46Z are dated receipts, not a fresh direct board inspection.",
+    "nextAction": "Original ED0C3557 and 4FBB9E02 reconcile existing merchant Collective installation/import receipt; validate actual supplier IDs, prices, images, shipping and fulfillment; independent reviewer rechecks exact saved theme and actual catalog, checkout, payment, policies and mobile interaction after prerequisites. Retain spend/publish/cutover holds; no manual imitation of supplier products. Existing mapped coordinator routes stable escalations and reconciles prior M2 L1 builder 502 before retry."
   },
   "lastCoordinatorEvaluation": {
     "at": "2026-12-11T03:37:49Z",
@@ -439,5 +477,5 @@
     "result": "Fresh Shopify exact 0/no next page; M2 L1 original deadline missed; commerce verified; builder 502 unconfirmed. M3 not due. Original owners unchanged; supplier import receipt and actual product IDs absent.",
     "nextAction": "Reconcile exact builder event before any same-event retry; existing owners validate actual imports and independent readiness verdict."
   },
-  "updatedAt": "2026-12-11T03:37:49Z"
+  "updatedAt": "2026-12-11T04:18:50Z"
 }
