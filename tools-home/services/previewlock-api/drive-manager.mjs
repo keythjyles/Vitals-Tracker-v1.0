@@ -1,5 +1,8 @@
 import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
+import {createReadStream,createWriteStream} from 'node:fs';
+import {pipeline} from 'node:stream/promises';
+import {Transform} from 'node:stream';
 import {Readable} from 'node:stream';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3/';
@@ -347,5 +350,87 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
   }
   return {mirror};
  }
- return {route,configured,lyricStore};
+ // Derivative originals and renders reuse the existing private Drive connection.
+ // This adapter exposes verified byte storage, never the grant or access token.
+ function derivativeStore(req) {
+  const auth=identity(req);
+  if(auth.email!=='kjiles71@gmail.com')throw new DriveManagerError(403,'Use the project owner’s existing Drive account.');
+  const fields='id,name,mimeType,size,md5Checksum,parents,webViewLink,appProperties';
+  const marker="appProperties has { key='gsTool' and value='GS-TOOL-DERIVATIVE' }";
+  const find=async q=>(await google(auth,'files',{parameters:{q:'trashed=false and '+q,fields:`files(${fields})`,pageSize:100}})).files||[];
+  async function folder(projectId){
+   const q=`${marker} and mimeType='${FOLDER}' and appProperties has { key='projectId' and value='${escapeQuery(projectId)}' }`;
+   const existing=await find(q);
+   if(existing.length>1)throw new DriveManagerError(409,'Duplicate derivative folders need reconciliation. Existing copies are preserved.');
+   return existing[0]||await google(auth,'files',{method:'POST',parameters:{fields},body:{name:'GS Derivative Engine — '+projectId,mimeType:FOLDER,appProperties:{gsTool:'GS-TOOL-DERIVATIVE',projectId}}});
+  }
+  async function mirror({projectId,hash,name:filename,mimeType,bytes}){
+   if(!/^[A-Za-z0-9_-]{1,100}$/.test(projectId||'')||!/^[a-f0-9]{64}$/.test(hash||'')||typeof filename!=='string'||filename.length<1||filename.length>240||!Buffer.isBuffer(bytes)||createHash('sha256').update(bytes).digest('hex')!==hash)throw new DriveManagerError(400,'Invalid derivative storage request.');
+   const parent=await folder(projectId);
+   const found=await find(`${marker} and appProperties has { key='sha256' and value='${hash}' } and '${escapeQuery(parent.id)}' in parents`);
+   if(found.length>1)throw new DriveManagerError(409,'Duplicate derivative storage receipts need reconciliation.');
+   let item=found[0];
+   if(!item){
+    const boundary='gsderivative_'+randomBytes(18).toString('hex');
+    const metadata={name:filename,mimeType:mimeType.split(';')[0],parents:[parent.id],appProperties:{gsTool:'GS-TOOL-DERIVATIVE',projectId,sha256:hash}};
+    const body=Buffer.concat([Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`),bytes,Buffer.from(`\r\n--${boundary}--\r\n`)]);
+    const response=await fetcher('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields='+encodeURIComponent(fields),{method:'POST',headers:{authorization:'Bearer '+await access(auth),'content-type':`multipart/related; boundary=${boundary}`},body,signal:AbortSignal.timeout(90000)});
+    if(!response.ok)throw new DriveManagerError(502,'Drive derivative save is unconfirmed. Reconcile this exact hash before retrying.');
+    item=await response.json();
+   }
+   if(!item.id||Number(item.size)!==bytes.length||item.md5Checksum!==createHash('md5').update(bytes).digest('hex'))throw new DriveManagerError(502,'Drive metadata has not verified the exact derivative bytes.');
+   const response=await fetcher(DRIVE+'files/'+encodeURIComponent(item.id)+'?alt=media',{headers:{authorization:'Bearer '+await access(auth)},signal:AbortSignal.timeout(90000)});
+   if(!response.ok)throw new DriveManagerError(502,'Drive derivative readback is pending.');
+   const saved=Buffer.from(await response.arrayBuffer());
+   if(saved.length!==bytes.length||createHash('sha256').update(saved).digest('hex')!==hash)throw new DriveManagerError(502,'Drive derivative readback did not match.');
+   return {verified:true,id:item.id,folderId:parent.id,bytes:saved.length,sha256:hash,url:item.webViewLink||`https://drive.google.com/file/d/${item.id}/view`,verifiedAt:new Date(clock()).toISOString(),method:'drive-byte-readback'};
+  }
+  async function readOriginal(fileId){
+   if(!/^[A-Za-z0-9_-]{8,200}$/.test(fileId||''))throw new DriveManagerError(400,'Choose a valid original video.');
+   const metadata=await google(auth,'files/'+encodeURIComponent(fileId),{parameters:{fields:'id,name,mimeType,size,parents,webViewLink,sha256Checksum,md5Checksum,trashed'}});
+   if(metadata.trashed||!metadata.mimeType?.startsWith('video/')||!(Number(metadata.size)>0)||Number(metadata.size)>100*1024*1024)throw new DriveManagerError(400,'Choose an original video up to100MB.');
+   const response=await fetcher(DRIVE+'files/'+encodeURIComponent(fileId)+'?alt=media',{headers:{authorization:'Bearer '+await access(auth)},signal:AbortSignal.timeout(90000)});
+   if(!response.ok)throw new DriveManagerError(502,'The original video could not be read from Drive.');
+   const bytes=Buffer.from(await response.arrayBuffer()),sha256=createHash('sha256').update(bytes).digest('hex');
+   if(bytes.length!==Number(metadata.size)||metadata.sha256Checksum&&metadata.sha256Checksum!==sha256||metadata.md5Checksum&&metadata.md5Checksum!==createHash('md5').update(bytes).digest('hex'))throw new DriveManagerError(409,'The original changed during import. Refresh its Drive entry.');
+   return {name:metadata.name,mimeType:metadata.mimeType,bytes,sha256,receipt:{verified:true,id:fileId,bytes:bytes.length,sha256,url:metadata.webViewLink||`https://drive.google.com/file/d/${fileId}/view`,parents:metadata.parents||[],verifiedAt:new Date(clock()).toISOString(),method:'drive-original-byte-readback'}};
+  }
+  async function fileDigest(filePath){
+   const sha=createHash('sha256'),md5=createHash('md5');let bytes=0;
+   for await(const chunk of createReadStream(filePath)){bytes+=chunk.length;sha.update(chunk);md5.update(chunk);}
+   return {sha256:sha.digest('hex'),md5:md5.digest('hex'),bytes};
+  }
+  async function mirrorFile({projectId,hash,name:filename,mimeType,filePath,bytes}){
+   if(!/^[A-Za-z0-9_-]{1,100}$/.test(projectId||'')||!/^[a-f0-9]{64}$/.test(hash||'')||typeof filename!=='string'||filename.length<1||filename.length>240||typeof filePath!=='string'||!Number.isSafeInteger(bytes)||bytes<1)throw new DriveManagerError(400,'Invalid derivative file save.');
+   const local=await fileDigest(filePath);if(local.bytes!==bytes||local.sha256!==hash)throw new DriveManagerError(409,'Derivative bytes changed before Drive save.');
+   const parent=await folder(projectId),found=await find(`${marker} and appProperties has { key='sha256' and value='${hash}' } and '${escapeQuery(parent.id)}' in parents`);
+   if(found.length>1)throw new DriveManagerError(409,'Duplicate derivative receipts need reconciliation.');
+   let item=found[0];
+   if(!item){
+    const boundary='gsderivative_'+randomBytes(18).toString('hex'),metadata={name:filename,mimeType:mimeType.split(';')[0],parents:[parent.id],appProperties:{gsTool:'GS-TOOL-DERIVATIVE',projectId,sha256:hash}};
+    const head=Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`),tail=Buffer.from(`\r\n--${boundary}--\r\n`);
+    const body=Readable.from((async function*(){yield head;for await(const chunk of createReadStream(filePath))yield chunk;yield tail;})());
+    const response=await fetcher('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields='+encodeURIComponent(fields),{method:'POST',headers:{authorization:'Bearer '+await access(auth),'content-type':`multipart/related; boundary=${boundary}`,'content-length':String(head.length+bytes+tail.length)},body,duplex:'half',signal:AbortSignal.timeout(120000)});
+    if(!response.ok)throw new DriveManagerError(502,'Drive file save is unconfirmed. Reconcile this exact hash before retrying.');item=await response.json();
+   }
+   if(!item.id||Number(item.size)!==bytes||item.md5Checksum!==local.md5)throw new DriveManagerError(502,'Drive file metadata has not verified the exact bytes.');
+   const response=await fetcher(DRIVE+'files/'+encodeURIComponent(item.id)+'?alt=media',{headers:{authorization:'Bearer '+await access(auth)},signal:AbortSignal.timeout(120000)});if(!response.ok)throw new DriveManagerError(502,'Drive file readback is pending.');
+   const check=createHash('sha256');let size=0;for await(const chunk of response.body){size+=chunk.length;check.update(chunk);}
+   if(size!==bytes||check.digest('hex')!==hash)throw new DriveManagerError(502,'Drive streamed readback did not match.');
+   return {verified:true,id:item.id,folderId:parent.id,bytes:size,sha256:hash,url:item.webViewLink||`https://drive.google.com/file/d/${item.id}/view`,verifiedAt:new Date(clock()).toISOString(),method:'drive-streamed-byte-readback'};
+  }
+  async function readOriginalTo(fileId,destinationPath){
+   if(!/^[A-Za-z0-9_-]{8,200}$/.test(fileId||'')||typeof destinationPath!=='string')throw new DriveManagerError(400,'Choose a valid original video.');
+   const metadata=await google(auth,'files/'+encodeURIComponent(fileId),{parameters:{fields:'id,name,mimeType,size,parents,webViewLink,sha256Checksum,md5Checksum,trashed'}});
+   if(metadata.trashed||!metadata.mimeType?.startsWith('video/')||!(Number(metadata.size)>0)||Number(metadata.size)>100*1024*1024)throw new DriveManagerError(400,'Choose an original video up to100MB.');
+   const response=await fetcher(DRIVE+'files/'+encodeURIComponent(fileId)+'?alt=media',{headers:{authorization:'Bearer '+await access(auth)},signal:AbortSignal.timeout(120000)});if(!response.ok)throw new DriveManagerError(502,'The original could not be read from Drive.');
+   const sha=createHash('sha256'),md5=createHash('md5');let bytes=0;
+   const checker=new Transform({transform(chunk,enc,next){bytes+=chunk.length;if(bytes>100*1024*1024)return next(new DriveManagerError(413,'The original exceeds100MB.'));sha.update(chunk);md5.update(chunk);next(null,chunk);}});
+   await pipeline(Readable.fromWeb(response.body),checker,createWriteStream(destinationPath,{flags:'wx',mode:0o600}));const sha256=sha.digest('hex'),md5sum=md5.digest('hex');
+   if(bytes!==Number(metadata.size)||metadata.sha256Checksum&&metadata.sha256Checksum!==sha256||metadata.md5Checksum&&metadata.md5Checksum!==md5sum)throw new DriveManagerError(409,'The original changed during import. Refresh its Drive entry.');
+   return {name:metadata.name,mimeType:metadata.mimeType,bytes,sha256,localPath:destinationPath,receipt:{verified:true,id:fileId,bytes,sha256,url:metadata.webViewLink||`https://drive.google.com/file/d/${fileId}/view`,parents:metadata.parents||[],verifiedAt:new Date(clock()).toISOString(),method:'drive-original-streamed-byte-readback'}};
+  }
+  return {mirror,readOriginal,mirrorFile,readOriginalTo};
+ }
+ return {route,configured,lyricStore,derivativeStore};
 }

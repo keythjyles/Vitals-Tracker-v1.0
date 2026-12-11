@@ -1,5 +1,7 @@
 # GS Methods Library · 1.0.0
 
+The owner-authorized [original-master derivative method R1](DERIVATIVE_R1.md) is implemented in the Command-linked Derivative Engine. Its private source/recipe/output and independent review manifests supplement this library. The existing three-method policy catalog and used versions remain unchanged; the derivative method is experimental until its exact execution evidence is independently reviewed.
+
 Owner authorization: Keyth, December 11, 2026: “Build the GS Methods Library into our existing Command system. Start with those three methods and make sure every agent actually uses them.”
 
 This is part of the existing Command system, source repository, identities and durable ledger. It creates no worker, service, schedule, spending authority or publication approval.
