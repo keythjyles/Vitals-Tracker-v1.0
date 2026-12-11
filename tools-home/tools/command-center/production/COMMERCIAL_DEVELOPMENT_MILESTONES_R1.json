@@ -79,7 +79,7 @@
     "payoutReadiness": "UNKNOWN",
     "livePortfolioRestored": false
   },
-  "updatedAt": "2026-12-11T02:18:53Z",
+  "updatedAt": "2026-12-11T02:39:47Z",
   "deliveries": [
     {
       "fileName": "Grill_Sergeant_Media_Kit_R1.pdf",
@@ -114,18 +114,14 @@
     "pipelineLedger": "tools-home/tools/command-center/production/COMMERCIAL_OPPORTUNITY_LEDGER_R1.json"
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T01:39:00Z",
-    "runRef": "coordinator-20261211-013349",
+    "at": "2026-12-11T02:39:47Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "boardRevision": "0166251a741c30f0000000338214c31",
-    "boardReadRun": 48691410754,
-    "boardReadJob": 149667535672,
-    "results": "M1 overdue original18:55 CT; native full audit missing, L1 already recorded by watchdog; own exact L1 routing attempted, returned 502, not delivered verified. M2/M3/M4 not yet due. Prepared materials unchanged. 34 qualified uncontacted; native coverage partial.",
-    "mailPoll": {
-      "monitorBlob": "a9b5f0aef39a493afa793794eefa9d51c76b41e0",
-      "coverage": "Incremental both Gmail and GS/Facebook AgentMail from 01:18:51Z, zero matches/no next page. Distinct collection mailbox/native projects not covered."
-    },
-    "nextAction": "Reconcile exact L1 requests before retry; original commercial owner/GS003 complete full native audit and crop/editor/discovery/payout verification; original dates unchanged."
+    "runRef": "coordinator-20261211-023351",
+    "boardRevision": "0166252741f30520000000338214c31",
+    "boardReadRun": 48699489052,
+    "boardReadJob": 149695212717,
+    "results": "M1 CRITICAL original 18:55 CT; both L2 routes verified. M2/M3/M4 not due. Prepared materials ready only, native installation/editor/crop/discovery/payout missing; 34 qualified not contacted. Fresh incremental partial mailbox poll zero matches.",
+    "nextAction": "Existing commercial owner and GS003 obtain permitted native editor and actual full audit/readback. Preserve original deadlines and scope; no repeat L1."
   },
   "escalations": [
     {
@@ -166,7 +162,25 @@
       "reason": "Next hourly watchdog check: full native Creator Marketplace portfolio, projects, discovery and payout audit still lacks acceptance evidence. Latest coordinator evaluation 01:39Z corroborates blocked native access. Prior L1 board requests returned 502; do not retry blindly.",
       "completed": "Reviewed replacement artwork/copy/featured selection, media kit/rate card and 34-lead ledger retained; no new live save/crop/discovery receipt.",
       "recovery": "Original commercial owner and GS003: use existing permitted native editor/operator, inspect actual prior portfolio and slots, projects, discovery and payout/enrollment; save independent readback. If business verification genuinely required, isolate exact decision; no new permission, expenditure, or account change. M2–M4 original dates unchanged.",
-      "routingState": "Resource watchdog has no mapped board writer; checkpoint for existing coordinator, direct delivery not established."
+      "routingState": "L2 both exact coordinator routes persisted and independently read back; earlier L1 uncertain outcomes retained, not blindly retried.",
+      "routes": [
+        {
+          "eventId": "COMMERCIAL_M1_L2-owner",
+          "commit": "48c8072f1039b681112eee424049e50911fa7981",
+          "workflowRunId": 48699766916,
+          "jobId": 149696165195,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "readbackVerified": true
+        },
+        {
+          "eventId": "COMMERCIAL_M1_L2-distribution",
+          "commit": "56a56d9b124f634d08cd3308f4b9fc7cf0827a93",
+          "workflowRunId": 48699772180,
+          "jobId": 149696210478,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "readbackVerified": true
+        }
+      ]
     }
   ],
   "lastWatchdogEvaluation": {
