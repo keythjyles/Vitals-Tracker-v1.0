@@ -1,0 +1,117 @@
+{
+  "schema": "GS-Final-CD-Independent-Video-Review-1",
+  "reviewer": "/root/dadx_art_review",
+  "reviewed_at_utc": "2026-12-11T02:29:28.806200+00:00",
+  "decision": "BOTH_READY_VIDEO_SCOPE_WITH_STATED_PACKAGING_LIMITS",
+  "scope": "Quick independent exact-file technical and bounded visualQA only. Owner creative lock preserved. This is not full platform package/native crop acceptance or a claim of actual scheduling/publication.",
+  "creative_lock_provenance": "Root reports OWNER_CREATIVE_APPROVED_LOCKED and current owner execution direction forC/D with spread releases at6amCentral. NamedFive_Things_Final_CD_Lock.json was not found in local workspace byfilename; no independent lock-file read claimed. No new creative/mix approval requested.",
+  "artifacts": [
+    {
+      "cut": "C",
+      "source_path": "/workspace/scratch/3f4c65d9dcdc/upload/24537.mp4",
+      "sha256": "a7b8bee74737918d66222d9e1c721fc05061c5edaefa951796d472c22a09651f",
+      "bytes": 192186987,
+      "container_duration_seconds": 63.04,
+      "video_duration_seconds": 63.04,
+      "video_frames": 1576,
+      "width": 1080,
+      "height": 1920,
+      "fps": 25,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2,
+      "decision": "READY_VIDEO_SCOPE",
+      "major_or_critical_observed_issues": [],
+      "complete_av_decode": "PASS: exit0, no decoder errors",
+      "audio_technical": {
+        "heard": false,
+        "sample_peak_dbfs": -4.587396,
+        "rms_dbfs": -25.508438,
+        "nan_or_inf_samples_reported": 0,
+        "tail_last_80ms_peak_dbfs": -70.76828724226387,
+        "tail_last_80ms_rms_dbfs": -81.9653913475811,
+        "assessment": "Finite non-silent stereo signal with negative sample peaks; no digital sample clipping. Ending energy approaches silence. No subjective mix, speech intelligibility, lip-sync, door-click audibility or music/narration judgment established."
+      },
+      "ending_observation": "Closed door visible at62.96s; intact picture throughEOF."
+    },
+    {
+      "cut": "D",
+      "source_path": "/workspace/scratch/3f4c65d9dcdc/upload/24536.mp4",
+      "sha256": "e3b90a89ce8096f1dfb34518b7b74e6999df88f9769c73881ce14c520a419e3c",
+      "bytes": 123160126,
+      "container_duration_seconds": 42.92,
+      "video_duration_seconds": 42.88,
+      "video_frames": 1072,
+      "width": 1080,
+      "height": 1920,
+      "fps": 25,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2,
+      "decision": "READY_VIDEO_SCOPE",
+      "major_or_critical_observed_issues": [],
+      "complete_av_decode": "PASS: exit0, no decoder errors",
+      "audio_technical": {
+        "heard": false,
+        "sample_peak_dbfs": -3.7948,
+        "rms_dbfs": -25.091757,
+        "nan_or_inf_samples_reported": 0,
+        "tail_last_80ms_peak_dbfs": -58.89686344413468,
+        "tail_last_80ms_rms_dbfs": -71.08153685276133,
+        "assessment": "Finite non-silent stereo signal with negative sample peaks; no digital sample clipping. Ending energy approaches silence. No subjective mix, speech intelligibility, lip-sync, door-click audibility or music/narration judgment established."
+      },
+      "ending_observation": "Door visibly closes byabout42.0s, then picture fades dark by42.84s. VideoEOF42.88s and quiet audio tail to42.92s; no material observed issue."
+    }
+  ],
+  "what_works": [
+    "Both exact requested hashes, file sizes and H264/AAC/1080x1920/25fps specifications match root manifest.",
+    "Complete video/audio decode passes for both; no reported decoder corruption or NaN/Inf audio samples.",
+    "Recurring father character and five lesson graphics are clear in full9:16; sampled montage supports the father/son story.",
+    "Held openingtitle at exact4.0s reads5LIFELESSONSSON clearly in both completeportrait frames.",
+    "Five-line recaps are complete in exactfull9:16 frames (C53.0s,D33.5s).",
+    "Closing CTA is readable in exactfullframe samples (C57.0s,D39.0s), and bothdoor sequences reach a visibly closed door.",
+    "No major/critical visual artifact, accidental blank middle section or cut-off ending observed in the bounded inspected samples."
+  ],
+  "timestamped_packaging_notes": [
+    {
+      "severity": "minor_packaging_not_video_blocker",
+      "cut": "C and D",
+      "time_seconds": "0.0\u2013about1.0",
+      "finding": "Frame0 is cleanportrait; exact1.0s is titleentrance animation and partially presented lettering. Use heldframe for a nativecover if permitted, notframe0 ormid-animation."
+    },
+    {
+      "severity": "crop_limitation",
+      "cut": "C and D",
+      "time_seconds": "exact4.0 heldtitle",
+      "finding": "Fullportrait title is clear, butSONextends to approximatelysourcey1740; centered4:5crop ends1635 and clipsbottom, centered square removesSON. Heldtitle is not automaticallygrid-safe.",
+      "next_action": "Useexistingindependentlyreviewedgrid-safecover or permittednativeFit/reposition preview. Preserve lockedvideo and anyownerYouTube-thumbnail exclusion."
+    },
+    {
+      "severity": "crop_limitation",
+      "cut": "C at53.0s;D at33.5s",
+      "finding": "Lowestrecapline extends belowcentered4:5/squarecrop bounds; unsuitableasautomaticcenter-croppedcover. Full9:16text is intact."
+    },
+    {
+      "severity": "native_preview_limit",
+      "cut": "C and D",
+      "time_seconds": "alloverlays,especiallyclosingCTA",
+      "finding": "Nativecaption/actionrailocclusion andrealphoneUIwerenotinspected. No claimofplatformoverlay-safeplacementormobilegridacceptance."
+    }
+  ],
+  "inspection_method": {
+    "full_decode": "EntirebothAVstreams decoded.",
+    "visual": "Approximately3secondspacedcontact sampling plus exactsourceframes atopening0/1/4, C51/52/53/57/62.96 andD33/33.5/39/41/41.5/42/42.84. Sampled images inspected atfullsizeandphonelike360/540width.",
+    "contact_timestamp_correction": "Corrected contact sheets C_contact_source_times.jpg/D_contact_source_times.jpg stamporiginalsourcePTSbeforefpsselection. Earliercontact_3s.jpg outputPTSlabels were not used as exact findingtimestamps.",
+    "audio": "Technical decode/statistics/decodedwaveformtail only; no actual auditoryplayback capabilityused."
+  },
+  "required_video_edits": [],
+  "limits": [
+    "No complete real-time motion playback, listening, exactspeech/lip-syncverification, physicalphone or nativeplatformpreview.",
+    "No edits to lockedC/D, no remix/normalization, no imagegen, browser/email, providerjobs or publication performed.",
+    "No claim of artistic perfection fromdecode/hashpass. Boundedvisualfindings andownercreativeapprovalremain distinct.",
+    "Platformcover/metadata/currentduplicatechecksandschedulingremainwithparent/existingGS003owner."
+  ],
+  "next_action": "Proceed with current owner-authorized release workflow using exactunchangedC/D, spread as directed at6amAmerica/Chicago; parent verifies actualnativepackage/covers and recordsrealproviderreceipts. No redundantownerapprovalstopfromthisreview."
+}
