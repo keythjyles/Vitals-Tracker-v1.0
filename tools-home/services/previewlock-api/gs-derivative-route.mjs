@@ -11,6 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {readDerivativeMemory,assessDerivativeHeadroom,memoryBlockReason} from './gs-derivative-memory.mjs';
 const exec=promisify(execFile),require=createRequire(import.meta.url);
 export const DERIVATIVE_ROOT='/Grill Sergeant/Derivative Engine';
 export const RECIPE_01=Object.freeze({number:1,name:'FrameShift 104',trim_start_frames:7,trim_end_frames:7,speed:1.04,zoom_end:1.03,crf:18,preset:'medium',thumbnail:{unique_required:true,aspect_ratio:'9:16',colors:['bright yellow','white'],square_crop_check:true,portrait_crop_check:true},text_overlays:[]});
@@ -84,12 +85,14 @@ export function createDerivativeExecutor({enginePath=fileURLToPath(new URL('../.
 }
 
 /** Store/executor injection supports real HTTP acceptance checks without touching production. */
-export function createDerivativeRoute({authenticate,getToken,driveManager=null,store=createDerivativeDropboxStore(getToken),executor=createDerivativeExecutor(),now=()=>new Date().toISOString(),maxUploadBytes=100*1024*1024,staticRoot=new URL('../../tools/derivative-engine/',import.meta.url)}={}){
+export function createDerivativeRoute({authenticate,getToken,driveManager=null,store=createDerivativeDropboxStore(getToken),executor=createDerivativeExecutor(),memoryProbe=readDerivativeMemory,now=()=>new Date().toISOString(),maxUploadBytes=100*1024*1024,staticRoot=new URL('../../tools/derivative-engine/',import.meta.url)}={}){
  const instanceId=randomUUID();let lock=Promise.resolve(),resourceLock=Promise.resolve(),resourceBusy=false,initialized=false,running=false;const queue=[];
  const serial=fn=>{const p=lock.then(fn);lock=p.catch(()=>{});return p;};
  // One bounded-memory operation owns fetch/spool/render/persist/readback until cleanup.
  // The metadata/CAS lock remains separate so status reads and idempotent job submission stay responsive.
  const resource=fn=>{const p=resourceLock.then(async()=>{resourceBusy=true;try{return await fn();}finally{resourceBusy=false;}});resourceLock=p.catch(()=>{});return p;};
+ async function memoryStatus(){try{return assessDerivativeHeadroom(await memoryProbe());}catch{return assessDerivativeHeadroom({observedAtMs:Date.now(),processRssBytes:process.memoryUsage().rss,cgroupLimitBytes:null,cgroupCurrentBytes:null,anonBytes:null,fileBytes:null});}}
+ async function requireMediaHeadroom(){const memory=await memoryStatus();if(!memory.canStartRender)throw Object.assign(new Error('insufficient_memory_headroom'),{status:409,reason:memoryBlockReason(memory),memory});return memory;}
  async function read(){const x=await store.readState();if(x.state.schema!=='GS-Derivative-Registry-1')fail(502,'derivative_registry_invalid');return x;}
  async function mutate(fn){return serial(async()=>{const {state,rev}=await read();const value=await fn(state);state.revision++;state.updatedAt=now();await store.writeState(state,rev);return value;});}
  async function initialize(){if(initialized)return;await serial(async()=>{if(initialized)return;const {state,rev}=await read();let changed=false;for(const j of state.jobs){if(['QUEUED','RENDERING','SAVING'].includes(j.status)&&j.instanceId!==instanceId){j.status='NEEDS_RECONCILIATION';j.blocker='Previous process ended before a verified terminal receipt. Reconcile saved files before any new attempt.';changed=true;}}if(changed){state.revision++;await store.writeState(state,rev);}initialized=true;});}
@@ -107,15 +110,17 @@ export function createDerivativeRoute({authenticate,getToken,driveManager=null,s
  async function processJob(id,target){let dir;try{
   const {state}=await read(),job=state.jobs.find(x=>x.id===id);if(!job||job.status!=='QUEUED')return;
   const source=state.assets.find(x=>x.id===job.sourceId&&x.kind==='original');if(!source)fail(409,'original_master_missing');
-  await mutate(s=>{const j=s.jobs.find(x=>x.id===id);j.status='RENDERING';j.startedAt=now();});
+  const memory=await memoryStatus();if(!memory.canStartRender){await mutate(s=>{const j=s.jobs.find(x=>x.id===id);j.status='BLOCKED_HEADROOM';j.memory=memory;j.blocker=memoryBlockReason(memory);j.nextAction='Recheck current memory and explicitly resume this same saved job when sufficient headroom is available. No render or media retry has occurred.';});return;}
+  await mutate(s=>{const j=s.jobs.find(x=>x.id===id);j.status='RENDERING';j.startedAt=now();j.memory=memory;});
   dir=await mkdtemp(join(tmpdir(),'gs-derivative-'));const input=join(dir,source.name),outdir=join(dir,'output');await mkdir(outdir);await downloadAssetTo(source,input);
   const args={source:input,outdir,recipe:job.recipe,source_record:{kind:'original',immutable:true,sha256:source.sha256,id:source.id,name:source.name}};
   for(const [key,kind] of [['narrationId','narration'],['scoreId','score']])if(job[key]){const a=state.assets.find(x=>x.id===job[key]&&x.kind===kind);if(!a)fail(409,'audio_asset_missing');const path=join(dir,kind+extname(a.name));await downloadAssetTo(a,path);args[kind]=path;}
+  const launchMemory=await memoryStatus();if(!launchMemory.canStartRender){await mutate(s=>{const j=s.jobs.find(x=>x.id===id);j.status='BLOCKED_HEADROOM';j.memory=launchMemory;j.blocker=memoryBlockReason(launchMemory);j.nextAction='Recheck current memory and explicitly resume this same saved job. Source preparation completed, but FFmpeg was not started.';});return;}
   const result=await executor.render(args);const output=join(outdir,basename(result.output));if(result.output!==output)fail(502,'invalid_engine_output');const outputIdentity=await fileIdentity(output);if(outputIdentity.sha256!==result.manifest.output_sha256)fail(502,'render_output_hash_mismatch');
   const manifest={...result.manifest,jobId:id,creatorId:job.creatorId,recipeSha256:job.recipeSha256,originalSourceId:source.id,publicationIdentifiers:[],coverReview:'PENDING',independentReview:'PENDING',storage:{outputReadback:'VERIFIED_AFTER_UPLOAD'}};
   const manifestPath=join(outdir,basename(output,'.mp4')+'.manifest.json');await writeFile(manifestPath,JSON.stringify(manifest,null,2)+'\n');
   const pendingFiles=[];for(const path of [output,manifestPath]){const name=basename(path),identity=await fileIdentity(path);pendingFiles.push({name,...identity,storagePath:DERIVATIVE_ROOT+'/outputs/'+id+'/'+name,url:'/api/gs-derivative/jobs/'+id+'/files/'+encodeURIComponent(name),driveMirror:{verified:false,error:'Mirror not yet verified'}});}
-  await mutate(s=>{const j=s.jobs.find(x=>x.id===id);j.status='SAVING';j.pendingFiles=pendingFiles;j.manifest=manifest;});
+  await mutate(s=>{const j=s.jobs.find(x=>x.id===id);j.status='SAVING';j.pendingFiles=pendingFiles;j.manifest=manifest;j.memoryAtLaunch=launchMemory;});
   const files=[await persistFile(id,output,basename(output),target),await persistFile(id,manifestPath,basename(manifestPath),target)];
   await mutate(s=>{const j=s.jobs.find(x=>x.id===id);j.status='RENDERED';j.files=files;j.manifest=manifest;j.finishedAt=now();j.reviewStatus='PENDING';});
  }catch(e){await mutate(s=>{const j=s.jobs.find(x=>x.id===id);if(j){j.status=j.status==='SAVING'?'NEEDS_RECONCILIATION':'FAILED';j.error=e.status?e.message:'render_failed';j.blocker=j.status==='NEEDS_RECONCILIATION'?'Output persistence outcome requires reconciliation; do not render or upload again blindly.':undefined;j.finishedAt=now();}}).catch(()=>{});
@@ -129,6 +134,7 @@ export function createDerivativeRoute({authenticate,getToken,driveManager=null,s
   const dir=await mkdtemp(join(tmpdir(),'gs-derivative-cover-'));try{
    const path=join(dir,'artwork'+extname(art.name));await downloadAssetTo(art,path);let paths,full,coverManifest;
    const productionSha256=job.files.find(f=>f.name.endsWith('.mp4')).sha256;
+   await requireMediaHeadroom();
    if(payload.composed===true){full=path;paths=await executor.crops(path,dir);}else{if(!executor.cover)fail(503,'cover_composer_unavailable');coverManifest=await executor.cover(path,dir,payload.design||{},productionSha256);full=join(dir,coverManifest.name);paths=coverManifest.previews.map(x=>join(dir,x.file));}
    const {sha256:digest}=await fileIdentity(full);if(state.jobs.some(x=>x.id!==jobId&&x.cover?.sha256===digest))fail(409,'cover_must_be_unique_for_release');
    const files=[await persistFile(jobId,full,'cover_'+digest.slice(0,12)+'.png',target)];for(const p of paths)files.push(await persistFile(jobId,p,basename(p,'.png')+'_'+digest.slice(0,12)+'.png',target));
@@ -149,7 +155,7 @@ export function createDerivativeRoute({authenticate,getToken,driveManager=null,s
   const actor=authenticate?.(req);if(!actor||actor.kind!=='owner')return json(res,401,{error:'owner_signin_required',signInUrl:'/oauth/gs-command/start'});
   try{
    await initialize();const endpoint=path.slice('/api/gs-derivative'.length);
-   if(req.method==='GET'&&(endpoint==='/status'||endpoint==='')){const {state}=await read();return json(res,200,{registry:{...state,assets:state.assets.map(assetView),sources:state.assets.filter(x=>x.kind==='original').map(assetView),jobs:state.jobs.map(jobView)},capabilities:await executor.capabilities()});}
+   if(req.method==='GET'&&(endpoint==='/status'||endpoint==='')){const {state}=await read(),memory=await memoryStatus();return json(res,200,{registry:{...state,assets:state.assets.map(assetView),sources:state.assets.filter(x=>x.kind==='original').map(assetView),jobs:state.jobs.map(jobView)},capabilities:await executor.capabilities(),memory});}
    if(req.method==='POST'&&['/assets','/assets/import-drive'].includes(endpoint)&&running&&(await read()).state.jobs.some(j=>['QUEUED','RENDERING','SAVING'].includes(j.status))){req.resume?.();fail(409,'render_running_save_after_completion');}
    if(req.method==='POST'&&endpoint==='/assets/import-drive'){
     const p=await jsonBody(req),target=await driveTarget(req);if(!target?.readOriginalTo)fail(401,'existing_streaming_drive_connection_required');
@@ -162,17 +168,20 @@ export function createDerivativeRoute({authenticate,getToken,driveManager=null,s
     const result=await resource(async()=>{const dir=await mkdtemp(join(tmpdir(),'gs-derivative-upload-'));try{const file=join(dir,'incoming'),identity=await spoolTo(req,file,{maxBytes:maxUploadBytes});if(!identity.bytes)fail(400,'empty_asset');const claimed=req.headers['x-content-sha256'];if(claimed&&claimed!==identity.sha256)fail(409,'upload_hash_mismatch');return await registerLocal(kind,name,file,identity,target);}finally{await rm(dir,{recursive:true,force:true});}});
     return json(res,201,{asset:assetView(result),sourceId:kind==='original'?result.id:undefined});
    }
-   const sceneMatch=endpoint.match(/^\/sources\/([A-Za-z0-9_-]+)\/scenes$/);if(req.method==='GET'&&sceneMatch){const {state}=await read(),a=state.assets.find(x=>x.id===sceneMatch[1]&&x.kind==='original');if(!a)fail(404,'source_not_found');if(running)fail(409,'render_running_try_after_completion');return await resource(async()=>{const dir=await mkdtemp(join(tmpdir(),'gs-derivative-inspect-'));try{const file=join(dir,a.name);await downloadAssetTo(a,file);return json(res,200,{sourceId:a.id,...await executor.inspect(file)});}finally{await rm(dir,{recursive:true,force:true});}});}
+   const sceneMatch=endpoint.match(/^\/sources\/([A-Za-z0-9_-]+)\/scenes$/);if(req.method==='GET'&&sceneMatch){const {state}=await read(),a=state.assets.find(x=>x.id===sceneMatch[1]&&x.kind==='original');if(!a)fail(404,'source_not_found');if(running)fail(409,'render_running_try_after_completion');return await resource(async()=>{const dir=await mkdtemp(join(tmpdir(),'gs-derivative-inspect-'));try{const file=join(dir,a.name);await downloadAssetTo(a,file);await requireMediaHeadroom();return json(res,200,{sourceId:a.id,...await executor.inspect(file)});}finally{await rm(dir,{recursive:true,force:true});}});}
    const recipeMatch=endpoint.match(/^\/recipes\/(\d+)$/);if(req.method==='PUT'&&recipeMatch){const payload=await jsonBody(req),recipe=recipeCheck(payload.recipe||payload);if(recipe.number!==Number(recipeMatch[1]))fail(400,'recipe_number_mismatch');const saved=await mutate(s=>{const old=s.recipes.find(x=>x.number===recipe.number);if(old?.locked){if(canonical(old.recipe)!==canonical(recipe))fail(409,'recipe_01_locked_duplicate_to_edit');return old;}if(old&&payload.expectedRevision!==old.revision)fail(409,'recipe_revision_conflict_refresh');const r={number:recipe.number,revision:(old?.revision||0)+1,recipe,locked:recipe.number===1,updatedAt:now()};if(old){s.recipeHistory.push(old);s.recipes.splice(s.recipes.indexOf(old),1,r);}else s.recipes.push(r);return r;});return json(res,200,{recipe:saved});}
    if(req.method==='POST'&&endpoint==='/jobs'){
     if((await executor.capabilities()).ready===false)fail(503,'render_runtime_unavailable_check_status');
     const p=await jsonBody(req);if(!ID.test(p.idempotencyKey||'')||p.idempotencyKey.length<16)fail(400,'stable_idempotency_key_required');if(!ID.test(p.creatorId||''))fail(400,'creator_identity_required');const recipe=recipeCheck(p.recipe),payloadHash=hash(canonical({sourceId:p.sourceId,recipe,creatorId:p.creatorId,narrationId:p.narrationId||null,scoreId:p.scoreId||null}));
     let added=false;const job=await mutate(s=>{const old=s.jobs.find(x=>x.idempotencyKey===p.idempotencyKey);if(old){if(old.requestSha256!==payloadHash)fail(409,'idempotency_payload_conflict');return old;}if(!s.assets.some(x=>x.id===p.sourceId&&x.kind==='original'))fail(409,'registered_original_required');for(const [key,kind] of [['narrationId','narration'],['scoreId','score']])if(p[key]&&!s.assets.some(x=>x.id===p[key]&&x.kind===kind))fail(400,'invalid_audio_asset');if(p.scoreId&&!p.narrationId)fail(409,'score_substitution_requires_isolated_narration');if(recipe.number===1&&(p.scoreId||p.narrationId))fail(409,'recipe_01_preserves_original_soundtrack');const record={id:'job-'+hash(p.idempotencyKey).slice(0,24),idempotencyKey:p.idempotencyKey,requestSha256:payloadHash,sourceId:p.sourceId,narrationId:p.narrationId||null,scoreId:p.scoreId||null,recipe,recipeSha256:hash(canonical(recipe)),creatorId:p.creatorId,authenticatedBy:'existing_command_owner',createdAt:now(),status:'QUEUED',reviewStatus:'PENDING',instanceId,files:[],publicationIdentifiers:[]};s.jobs.push(record);added=true;return record;});if(added)enqueue(job.id,await driveTarget(req));return json(res,202,{job:jobView(job),reused:!added});
    }
-   const jm=endpoint.match(/^\/jobs\/([A-Za-z0-9_-]+)(?:\/(cover|reviews|files|backup|reconcile)(?:\/([^/]+))?)?$/);
+   const jm=endpoint.match(/^\/jobs\/([A-Za-z0-9_-]+)(?:\/(cover|reviews|files|backup|reconcile|resume)(?:\/([^/]+))?)?$/);
    if(jm){const {state}=await read(),j=state.jobs.find(x=>x.id===jm[1]);if(!j)fail(404,'job_not_found');
     if(running&&state.jobs.some(x=>['QUEUED','RENDERING','SAVING'].includes(x.status))&&((req.method==='GET'&&jm[2]==='files'&&j.files.some(f=>f.name===decodeURIComponent(jm[3]||'')&&f.bytes>4*1024*1024))||(req.method==='POST'&&['cover','backup','reconcile'].includes(jm[2]))))fail(409,'render_running_retry_after_completion');
     if(req.method==='GET'&&!jm[2])return json(res,200,{job:jobView(j)});
+    if(req.method==='POST'&&jm[2]==='resume'){
+     const saved=await mutate(s=>{const job=s.jobs.find(x=>x.id===j.id);if(job.status!=='BLOCKED_HEADROOM')fail(409,'only_headroom_blocked_jobs_can_resume');job.memoryHistory??=[];job.memoryHistory.push(job.memory);job.status='QUEUED';job.instanceId=instanceId;job.blocker=undefined;job.nextAction=undefined;return job;});enqueue(saved.id,await driveTarget(req));return json(res,202,{job:jobView(saved),memoryRecheckRequired:true});
+    }
     if(req.method==='POST'&&jm[2]==='reconcile'){
      if(j.status!=='NEEDS_RECONCILIATION'||!j.pendingFiles?.length||!j.manifest)fail(409,'exact_pending_file_checkpoint_required');
      return await resource(async()=>{const dir=await mkdtemp(join(tmpdir(),'gs-derivative-reconcile-')),observations=[];try{
@@ -201,6 +210,6 @@ export function createDerivativeRoute({authenticate,getToken,driveManager=null,s
     }
    }
    return json(res,404,{error:'derivative_route_not_found'});
-  }catch(e){if(res.headersSent){res.destroy?.();return true;}return json(res,e.status||500,{error:e.status?e.message:'derivative_operation_failed'});}
+  }catch(e){if(res.headersSent){res.destroy?.();return true;}return json(res,e.status||500,{error:e.status?e.message:'derivative_operation_failed',...(e.reason?{reason:e.reason}:{}),...(e.memory?{memory:e.memory}:{})});}
  };
 }

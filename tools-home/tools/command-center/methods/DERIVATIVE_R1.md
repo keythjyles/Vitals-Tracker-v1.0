@@ -23,7 +23,11 @@ Duplicate 01 into another number before changing it. General recipes may trim de
 
 ## Individual covers
 
-For each release, design a distinct cinematic portrait from that production’s subject and wording. The interface accepts a finished original poster or provides an editable image/text composition. Use large bright yellow/white type, no unnecessary border, and keep every required word inside square and portrait crops. Save the actual 9:16 master, square, 4:5, 3:4 and phone proofs; independently view them. Dimensions and an image hash are not artistic acceptance. Do not restart the canceled older-catalog thumbnail batch.
+For each release, follow the existing [saved cinematic-poster production process](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/methods/examples/INDIVIDUAL_CINEMATIC_POSTERS_R1.md). Recover and inspect approved originals, inspect the exact production, then choose its own emotional concept, composition, palette, motif and integrated typography. Use the existing creative image-generation workflow and preserve the literal new brief, actual source references, raw generated image and corrected final. A generic photograph with a repeated three-line label is not this method.
+
+The interface accepts finished individually designed artwork by default. Optional manual lettering is a finishing tool, not original-art generation. Use large bright yellow/white type, no unnecessary border, and keep every required word inside square and portrait crops. Save the actual 9:16 master, square, 4:5, 3:4 and phone proofs; independently inspect letter strokes, subject emotion, story-specific art and composition against the approved examples. Dimensions and an image hash are not artistic acceptance. Do not restart the canceled older-catalog thumbnail batch.
+
+The initial 5TA demonstration’s improvised generic cover was explicitly rejected by Keyth. It remains rejected history. Its replacement uses the actual saved method: a hand-on-heart father anchors five asymmetrical story fragments from the lesson themes, with a forest/crimson torn-paper field and expressive monumental brush typography. Independent prepared-art/file-crop review is distinct from owner creative approval and native installation.
 
 ## Independent checks
 
