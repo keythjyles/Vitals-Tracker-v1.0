@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat:GS-A0-20261211T143142000Z-1506DC5E",
+  "sessionId": "GS-A0-20261211T143142000Z-1506DC5E",
+  "event": {
+    "id": "sms-recovery-delivered-checkpoint-20261211-1506dc5e",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "text": "SIGNED GS-A0-20261211T143142000Z-1506DC5E | Bounded requested household SMS correction sent once via current native GS Messages at2026-12-11 09:47:02Central; owner acknowledgement sent once at09:47:32Central. Both initially ACCEPTED; subsequent fresh private journal refresh shows BOTH Delivery confirmed by provider. Independent reviewer /root/release_cover_review passed exact SMS text; hashes cf44f0ebc2cb3e40262632421b66d9de7c970f32ad050422322519a74751e211 and54c12ef7c7609d263f3d2605ef37154cff691d444016adc3ed2d521939ec514b. No additional SMS/email send, consent edit, key change, spending, new worker or schedule. Private message text/destinations remain in encrypted existing journal, not this public board. Original rejected SMS and failed relay receipts retained. Native publication recovery remains stopped because owner posted Facebook himself; no duplicate public release.",
+    "blockers": "Automatic assistant email relay remains REJECTED gmail_refresh_failed for owner inbound texts; delivered outbound SMS does not repair it. Existing GS Gmail reconnect route was opened in same owner session and shows Google sign-in. Automatic approval review rejected ordinary Playwright Next as submitting identifier outside secure browserAuth; that blocked action was not bypassed. Secure browserAuth is the permitted continuation if required; no credentials read/extracted.",
+    "nextAction": "Preserve both delivered SMS entries without retry. Restore only existing isolated Gmail read/send grant using secure browserAuth/current mailbox, without scope expansion; save actual approval/connection verification before claiming repair. Existing communications owner/coordinator receive sanitized delivery and blocker facts. Current exact ownership/schedules unchanged."
+  }
+}
