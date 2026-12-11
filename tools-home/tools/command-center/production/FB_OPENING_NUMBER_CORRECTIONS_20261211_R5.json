@@ -1,0 +1,334 @@
+{
+  "schema": "GS-Opening-Number-Verified-5",
+  "ownerAuthorization": "Keyth current chat asks to trim spoken two/three from clip openings, keep clips otherwise.",
+  "manifest": {
+    "schema": "GS-Opening-Number-Final-5",
+    "createdAt": "2026-12-11T08:54:00.916178+00:00",
+    "openingWordsToRemove": {
+      "462999276": "Two",
+      "462999312": "Three",
+      "462999383": "Two"
+    },
+    "corrections": [
+      {
+        "metricoolId": 462999276,
+        "sourcePath": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/media/462999276.mp4",
+        "sourceSha256": "5ee47fc3a92689b78a16ac619c3c32c5b2c8175552b21419c8b0cbce46afc711",
+        "correctedPath": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/462999276_Opening_Number_Removed_Final_R5.mp4",
+        "correctedSha256": "82e5d26efe7e0d6d1ab2ef9009240fcae272ad53359f60dfab0ffaacbb69810f",
+        "bytes": 13263023,
+        "removedLeadingFrames": 27,
+        "removedSeconds": 1.08,
+        "inputFrames": 214,
+        "outputFrames": 187,
+        "durationSeconds": 7.48,
+        "videoAndAudioStartSeconds": 0,
+        "audioAndVideoDurationsMatch": true,
+        "method": "Explicit25fps CFR/framecount video plus complete trimmed AAC fromR2; streamcopy remux preserves encoded tails.20msfadein is inside measured quietlead.",
+        "independentQA": "PENDING",
+        "nativeSourceUpdated": false
+      },
+      {
+        "metricoolId": 462999312,
+        "sourcePath": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/media/462999312.mp4",
+        "sourceSha256": "5b46842fea14331d68570be1f3af0b4932c8066f52359595a581da4eabae5ef9",
+        "correctedPath": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/462999312_Opening_Number_Removed_Final_R5.mp4",
+        "correctedSha256": "399daac50ff432f214357a9e19e67644c140d598d114907af2858cbe37fa72c3",
+        "bytes": 27882852,
+        "removedLeadingFrames": 27,
+        "removedSeconds": 1.08,
+        "inputFrames": 335,
+        "outputFrames": 308,
+        "durationSeconds": 12.32,
+        "videoAndAudioStartSeconds": 0,
+        "audioAndVideoDurationsMatch": true,
+        "method": "Explicit25fps CFR/framecount video plus complete trimmed AAC fromR2; streamcopy remux preserves encoded tails.20msfadein is inside measured quietlead.",
+        "independentQA": "PENDING",
+        "nativeSourceUpdated": false
+      },
+      {
+        "metricoolId": 462999383,
+        "sourcePath": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/media/462999383.mp4",
+        "sourceSha256": "8af4f76b09e34523e22120916f4c7d47fa764238a98d0d17629702ac7ef6ddf1",
+        "correctedPath": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/462999383_Opening_Number_Removed_Final_R5.mp4",
+        "correctedSha256": "ca5ba35ce2e88bc9b01a2b501067854052a0030bdb01d25b2f19f1a9a3a8bd84",
+        "bytes": 43058006,
+        "removedLeadingFrames": 27,
+        "removedSeconds": 1.08,
+        "inputFrames": 532,
+        "outputFrames": 505,
+        "durationSeconds": 20.2,
+        "videoAndAudioStartSeconds": 0,
+        "audioAndVideoDurationsMatch": true,
+        "method": "Explicit25fps CFR/framecount video plus complete trimmed AAC fromR2; streamcopy remux preserves encoded tails.20msfadein is inside measured quietlead.",
+        "independentQA": "PENDING",
+        "nativeSourceUpdated": false
+      }
+    ],
+    "supersedes": "R1/R2 zero-duration-last-sample defects; earlier nonfinal files not for release."
+  },
+  "independentReview": {
+    "schema": "GS-Opening-Number-Corrections-Independent-Review-Final-5",
+    "reviewer": "/root/dadx_art_review",
+    "reviewed_at_utc": "2026-12-11T09:08:13.884797+00:00",
+    "decision": "PASS_LOCAL_TECHNICAL_27_FRAME_TRIM_AND_RETAINED_TAILS",
+    "manifest": {
+      "path": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/Opening_Number_Corrections_Final_R5.json",
+      "sha256": "8322eeceacb786e02ff2aaeede2d40b6410678947171945c2c35f22a03056bbf"
+    },
+    "measurements": {
+      "path": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/Opening_Corrections_Final_R5_Independent_Measurements.json",
+      "sha256": "f885df4a26786a3ab438c5a058878dc175e443fd3af690cca926a02b484fa9f0"
+    },
+    "assets": [
+      {
+        "metricool_id": 462999276,
+        "path": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/462999276_Opening_Number_Removed_Final_R5.mp4",
+        "sha256": "82e5d26efe7e0d6d1ab2ef9009240fcae272ad53359f60dfab0ffaacbb69810f",
+        "bytes": 13263023,
+        "source_sha256": "5ee47fc3a92689b78a16ac619c3c32c5b2c8175552b21419c8b0cbce46afc711",
+        "removed_frames": 27,
+        "removed_seconds": 1.08,
+        "source_normal_decode_frames": 214,
+        "final_normal_decode_frames": 187,
+        "video_seconds": 7.48,
+        "audio_seconds": 7.48,
+        "stream_starts_seconds": {
+          "video": 0,
+          "audio": 0
+        },
+        "video_avg_frame_rate": "25/1",
+        "video_stts": [
+          [
+            187,
+            512
+          ]
+        ],
+        "discard_video_packets": 0,
+        "last_video_packet": {
+          "stream_index": 0,
+          "pts_time": "7.440000",
+          "dts_time": "7.240000",
+          "duration_time": "0.040000",
+          "flags": "___"
+        },
+        "last_audio_packet": {
+          "stream_index": 1,
+          "pts_time": "7.466667",
+          "dts_time": "7.466667",
+          "duration_time": "0.013333",
+          "flags": "K__"
+        },
+        "AAC_payload_sha256": "743cf8a265499bd8a40fbcd40a794eeff6dbfd4a8f3eb800812e85f0d5c7f652",
+        "AAC_payload_exact_R2_match": true,
+        "full_sequence_comparison": {
+          "mapping": "final[n] vs original[n+27] for every retained frame",
+          "mae_mean_0_to255": 0.2538129456327986,
+          "mae_max": 0.55125,
+          "mae_first": 0.3345486111111111,
+          "mae_last": 0.31885416666666666,
+          "mae_last3": [
+            0.31883680555555555,
+            0.3196527777777778,
+            0.31885416666666666
+          ],
+          "correlation_min": 0.9998686992125974,
+          "correlation_first": 0.9999330332773988,
+          "correlation_last": 0.9999339154238227
+        },
+        "audio_full_decode": "PASS: ffmpeg full AAC decode to null exited0 with no error output.",
+        "decision": "PASS_LOCAL_TECHNICAL_TRIM_MASTER"
+      },
+      {
+        "metricool_id": 462999312,
+        "path": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/462999312_Opening_Number_Removed_Final_R5.mp4",
+        "sha256": "399daac50ff432f214357a9e19e67644c140d598d114907af2858cbe37fa72c3",
+        "bytes": 27882852,
+        "source_sha256": "5b46842fea14331d68570be1f3af0b4932c8066f52359595a581da4eabae5ef9",
+        "removed_frames": 27,
+        "removed_seconds": 1.08,
+        "source_normal_decode_frames": 335,
+        "final_normal_decode_frames": 308,
+        "video_seconds": 12.32,
+        "audio_seconds": 12.32,
+        "stream_starts_seconds": {
+          "video": 0,
+          "audio": 0
+        },
+        "video_avg_frame_rate": "25/1",
+        "video_stts": [
+          [
+            308,
+            512
+          ]
+        ],
+        "discard_video_packets": 0,
+        "last_video_packet": {
+          "stream_index": 0,
+          "pts_time": "12.280000",
+          "dts_time": "12.160000",
+          "duration_time": "0.040000",
+          "flags": "___"
+        },
+        "last_audio_packet": {
+          "stream_index": 1,
+          "pts_time": "12.309333",
+          "dts_time": "12.309333",
+          "duration_time": "0.010667",
+          "flags": "K__"
+        },
+        "AAC_payload_sha256": "a0858df3ba86ccb73f94d65ad574850382d0fd22403fc5df7ec59b918c72916d",
+        "AAC_payload_exact_R2_match": true,
+        "full_sequence_comparison": {
+          "mapping": "final[n] vs original[n+27] for every retained frame",
+          "mae_mean_0_to255": 0.28030697601010096,
+          "mae_max": 0.5598958333333334,
+          "mae_first": 0.3203472222222222,
+          "mae_last": 0.1565625,
+          "mae_last3": [
+            0.15651041666666668,
+            0.1582638888888889,
+            0.1565625
+          ],
+          "correlation_min": 0.999853124963557,
+          "correlation_first": 0.9999328442736033,
+          "correlation_last": 0.9999846316171581
+        },
+        "audio_full_decode": "PASS: ffmpeg full AAC decode to null exited0 with no error output.",
+        "decision": "PASS_LOCAL_TECHNICAL_TRIM_MASTER"
+      },
+      {
+        "metricool_id": 462999383,
+        "path": "/workspace/scratch/3f4c65d9dcdc/fb_distribution_dispatch/opening_corrections/462999383_Opening_Number_Removed_Final_R5.mp4",
+        "sha256": "ca5ba35ce2e88bc9b01a2b501067854052a0030bdb01d25b2f19f1a9a3a8bd84",
+        "bytes": 43058006,
+        "source_sha256": "8af4f76b09e34523e22120916f4c7d47fa764238a98d0d17629702ac7ef6ddf1",
+        "removed_frames": 27,
+        "removed_seconds": 1.08,
+        "source_normal_decode_frames": 532,
+        "final_normal_decode_frames": 505,
+        "video_seconds": 20.2,
+        "audio_seconds": 20.2,
+        "stream_starts_seconds": {
+          "video": 0,
+          "audio": 0
+        },
+        "video_avg_frame_rate": "25/1",
+        "video_stts": [
+          [
+            505,
+            512
+          ]
+        ],
+        "discard_video_packets": 0,
+        "last_video_packet": {
+          "stream_index": 0,
+          "pts_time": "20.160000",
+          "dts_time": "20.040000",
+          "duration_time": "0.040000",
+          "flags": "___"
+        },
+        "last_audio_packet": {
+          "stream_index": 1,
+          "pts_time": "20.181333",
+          "dts_time": "20.181333",
+          "duration_time": "0.018667",
+          "flags": "K__"
+        },
+        "AAC_payload_sha256": "678b79f07c3ea3d4874169b95e069260a6bf103b756e5be7c9c5498e48b2f73b",
+        "AAC_payload_exact_R2_match": true,
+        "full_sequence_comparison": {
+          "mapping": "final[n] vs original[n+27] for every retained frame",
+          "mae_mean_0_to255": 0.27092447057205726,
+          "mae_max": 0.5581076388888889,
+          "mae_first": 0.3345486111111111,
+          "mae_last": 0.15677083333333333,
+          "mae_last3": [
+            0.15677083333333333,
+            0.15854166666666666,
+            0.15677083333333333
+          ],
+          "correlation_min": 0.9998533436420032,
+          "correlation_first": 0.9999330332773988,
+          "correlation_last": 0.999984622047087
+        },
+        "audio_full_decode": "PASS: ffmpeg full AAC decode to null exited0 with no error output.",
+        "decision": "PASS_LOCAL_TECHNICAL_TRIM_MASTER"
+      }
+    ],
+    "verified_findings": [
+      "Exact final file hashes and byte sizes match manifest; final files rehashed after interruptions.",
+      "All3 files normally decode to exactly187/308/505video frames, equal to214/335/532source frames minus27.",
+      "Video stts is uniformly512ticks at1/12800timebase,25fps. Every last video packet has0.04s duration and no discard flag. The prior zero-duration final-sample defect is resolved.",
+      "Full retained sequence was independently compared: final frame n against original frame n+27 for every normally decoded frame, at180x320grayscale. Minimum per-frame correlation exceeds0.99985 and maximum mean absolute pixel difference is below0.56/255. This supports no missing/shifted retained frames, including final tails, within lossy encode limits.",
+      "Actual diagnostic start/end pairs viewed: corrected first frame corresponds to original27, and final original Coach/embrace scenes are retained without an added fade or blank frame.",
+      "All3 compressed AAC payload hashes exactly match their complete R2trimmed streams. Video/audio stream starts are0 and both track durations match7.48/12.32/20.20s. Last AAC packet endpoints reach those durations. Full AAC decode completes without errors.",
+      "AAC priming packet begins at-0.021333with1024Skip Samples; stream start is0. This is preserved priming metadata, not a new audible-start claim."
+    ],
+    "semantic_verification_scope": {
+      "reviewer_listening": "Unavailable: no human audio-input capability; no claim of hearing speech, subjective mix or lip sync.",
+      "parent_reported_posttrim_ASR": {
+        "provider": "Descript",
+        "existing_project": "d0aea1c6-1155-43f8-a91d-d4bc4f1a485b",
+        "composition_prefix": "df71f6aa",
+        "WeCan": "Do not carry your burden alone",
+        "Years": "Time is irrecoverable",
+        "Hold": "Do not carry your burden alone",
+        "reported_number_words": "Two/Three absent",
+        "reported_total_media_seconds_used": 34
+      },
+      "provenance_limit": "Parent-reported successful posttrim ASR; this reviewer performed no new provider operation or independent transcription. Technical evidence alone does not establish perceived speech quality."
+    },
+    "material_technical_issues": [],
+    "required_routine_technical_fixes": [],
+    "current_native_state": "Parent reports native source replacements not yet performed; this review does not claim native source update, schedule or publication.",
+    "artwork_state_override": "Current palette/text-scale covers remain on HOLD under latest owner direction: bright yellow plus pure white, dominant large headlines, portrait9:16deliverables only. Earlier exact-file/private-cover passes are historical; they do not clear old versions for final deployment. Internal crop diagnostics are QA evidence only and are not square deliverables.",
+    "limits": [
+      "Read-only local technical review; no video render/remux/change, source-provider upload/update or ASR job by reviewer.",
+      "Full-sequence comparison is downsampled grayscale after lossy re-encode, not exact original1080p pixel identity or exhaustive artistic/motion review.",
+      "No actual auditory playback, subjective music/voice/mix assessment or final native platform rendition check.",
+      "Routine technical approval is exact-version scoped; existing owner execution authorization is unchanged."
+    ]
+  },
+  "savedFiles": [
+    {
+      "name": "462999276_Opening_Number_Removed_Final_R5.mp4",
+      "libraryFileId": "libfile_fde3_f-ea62434fd30c8191b93371d22da8feb3_9675f61bc11081918e656e6e56c81630",
+      "version": 0,
+      "bytes": 13263023
+    },
+    {
+      "name": "462999312_Opening_Number_Removed_Final_R5.mp4",
+      "libraryFileId": "libfile_fde3_f-8acb673e7588819194930a19a860d47b_9675f61bc11081918e656e6e56c81630",
+      "version": 0,
+      "bytes": 27882852
+    },
+    {
+      "name": "462999383_Opening_Number_Removed_Final_R5.mp4",
+      "libraryFileId": "libfile_fde3_f-a372a34ccee88191ac710b857709710a_9675f61bc11081918e656e6e56c81630",
+      "version": 0,
+      "bytes": 43058006
+    }
+  ],
+  "ASR": {
+    "projectUrl": "https://web.descript.com/d0aea1c6-1155-43f8-a91d-d4bc4f1a485b/df71f",
+    "compositionId": "df71f6aa-a81b-4d17-addc-20cd92a04c24",
+    "verifiedTranscriptSrt": "1\n00:00:00,121 --> 00:00:02,079\nDo not carry your burden alone.\n\n2\n00:00:02,471 --> 00:00:03,006\nSeek guidance.\n\n3\n00:00:03,589 --> 00:00:05,459\nTime is irrecoverable.\n\n4\n00:00:05,755 --> 00:00:07,049\nNever become lost.\n\n5\n00:00:07,060 --> 00:00:09,081\nDo not carry your burden alone.\n\n6\n00:00:09,469 --> 00:00:10,004\nSeek guidance.\n\n",
+    "expectedOpeningWordsRetained": true,
+    "lessonNumbersRemoved": true,
+    "actualMediaSecondsUsed": 34,
+    "AIWordTimingQuery": "Insufficient AI credits; no upgrade purchased. Used source speech-band gap plus transcript/technical review instead."
+  },
+  "deployment": {
+    "nativeSourcesUpdated": false,
+    "metricoolSourcesUpdated": false,
+    "currentFacebookObjectsAllPrivate": true,
+    "publicReleaseOrSchedulePerformed": false,
+    "needsActualSupportedPrivateSourceRevision": true
+  },
+  "ownership": {
+    "originalGS003": "GS-A3-20261130T161537265Z-C6AA8759",
+    "worker": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+    "newPersistentWorker": false
+  }
+}
