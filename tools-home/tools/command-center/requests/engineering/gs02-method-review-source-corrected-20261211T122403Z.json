@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs02-method-review-source-corrected-20261211T122403Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T111528921Z",
+    "fingerprint": "d9356b7d37046c33a9d019ced55fb52880c2e0b0494e3900b0065acaa727ea87",
+    "readiness": "PASS",
+    "reviewRef": "Independent GS002 native-document delivery review 2026-12-11; exact creator use at GitHub commit 52c8074de16814f4c8a1b6bc9671589cd195137a; current Command read job149945123859; separate native Docs raw body and Drive metadata reads. Prior request definitively HTTP400, not persisted; corrected limits type only; source preservation scope unchanged.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Native Docs raw textRuns independently reconstructed including real terminal newline; UTF-8 127329 bytes SHA256 d410536314bc77e98798a2a4116942652556e9f630f9f3188ec744312085b7f8 exactly matches method target, actual native title matches. SHA256 implementation verified against standard abc vector. JSON parses with three sources."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Exact target native document resolves at recorded destination; creator revision receipt retained. Independent current native revision AHj4eMR129FIN15iINpg6Kg3KBKwT__o3NwJ3z6LETEUvDEu5wa7TijrKf1OLKJww8pN8JbAkrFcOPzOJBcUX0Yr9S2yk0JksW8HuG6Vlt0 differs but exact native body hash matches. Independent Drive metadata verifies exact direct private intake parent, shared=false and sole expected user-owner permission."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "GS002 is distinct from GS005 source creator. Independent raw native body, title, byte/hash, destination and permission readback checked against exact saved use fingerprint, not creator assertion."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED scope is the private native source document preservation only. Actual matching saved body and parent support that outcome. Automatic tracker ingestion, native explicit trash-state and physical device acceptance remain separately pending and are not claimed by this source delivery."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Non-media native source preservation in existing authorized private Drive destination is the deliverable/retained source copy. No finished-media completion email is applicable; no new backup or outbound send claimed. Existing historical source copies and protected recovery archive remain retained per current Shared Operations."
+      }
+    ]
+  }
+}
