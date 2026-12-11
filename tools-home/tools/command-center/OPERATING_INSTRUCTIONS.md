@@ -1,5 +1,18 @@
 # Grill Sergeant operating instructions
 
+## Five Things C/D release spacing — owner direction December 10, 2026
+
+Reference: GS-FIVETHINGS-CD-0600-20261210-1C97D305. Keyth declares C and D ready, directs release, clarifies “spread these out,” and specifies “6 am releases.” Apply the current C/D slots at 6:00 a.m. America/Chicago: C Friday December 11, 2026; D Tuesday December 15, 2026. The gap is 96 hours. Preserve the other queued releases and the original GS003 owner, worker identities and schedules.
+
+The exact approved source masters are C Five_Things_Final_C_Cut_Revised.mp4, SHA256 a7b8bee74737918d66222d9e1c721fc05061c5edaefa951796d472c22a09651f, 63.04 seconds; D Five_Things_Final_D_Cut.mp4, SHA256 e3b90a89ce8096f1dfb34518b7b74e6999df88f9769c73881ce14c520a419e3c, 42.92 seconds. This later scoped release direction supersedes the older creative lock's publication_authorized:false for these two hashes. Independent bounded exact-file video QA passed; actual listening/lip-sync/native overlay limits remain explicit. The locked media is unchanged.
+
+Actual Metricool brand 7457339 scheduling is saved and independently read back: C Instagram/TikTok/YouTube record 463333852, Facebook record 463334672; D Instagram/TikTok/YouTube record 463334823, Facebook record 463335340. All four are automatic, not drafts, and their eight network targets are PENDING. Scheduled is distinct from published. The original 16 queued records were verified unchanged. Exact captions, source mapping, dates, native UUIDs/planner links, source QA and verification are in production/FIVE_THINGS_CD_RELEASE_0600_R1.json and production/FIVE_THINGS_CD_INDEPENDENT_REVIEW_R1.json.
+
+Existing GS003/Distribution retains future delivery verification and native Facebook engagement. Reconcile these exact records rather than creating duplicate C/D posts or moving them under the older prompt-release instruction. Record real platform IDs/links after publication. Apply the existing native @followers/pin pacing and source-specific analytics rules. Facebook descriptions include the Stars footer; all four networks retain the verified Printify destination and Glasco exactly. No new timer, worker, cash or paid promotion is authorized.
+
+Routine packaging follow-up remains: the opening title/recap is not automatically centered-grid safe. Preserve the approved video; use an existing reviewed grid-safe cover or a permitted native Fit/position preview when supported. Do not substitute an unrelated cover, infer a crop acceptance from the full portrait frame, or upload an excluded YouTube cover. This nonblocking packaging work does not reopen creative approval or undo the saved release schedule.
+
+
 ## Creator Marketplace and commercial development — owner direction December 10, 2026
 
 Reference: GS-COMMERCIAL-20261210-9FE53041. Keyth explicitly authorizes urgent restoration of the Instagram Creator Marketplace portfolio and commercial development. Accountable new interactive session GS-A0-20261210T225614000Z-9FE53041 preserves its own identity; original GS003, GS005, production, tracker, retail and collector ownership remains. Distribution supports native implementation/receipts; GS005 supplies source-bound audience/commercial evidence; the existing commerce owner coordinates DadX; the existing coordinator and Resource Optimization worker retain their same hourly identities/schedules and now check the commercial milestones. Temporary internal researchers/reviewer are not new persistent workers.
