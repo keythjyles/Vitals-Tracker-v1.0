@@ -13,12 +13,13 @@
   "baseline": {
     "shopifyProductCount": 0,
     "precision": "EXACT",
-    "observedByUtc": "2026-12-11T00:01:12.323Z",
+    "observedByUtc": "2026-12-11T00:20:19.076Z",
     "plan": "trial",
     "selling": "plan activation required",
-    "freshThemeAudit": "Native pending workspace read and phone/desktop preview succeeded. Previously blank saved draft restored as version98fb96279b66ffb4c16ce85b9334bd266d6be51f;9files awaiting publication, no pending/errors. Not published. Approved image still not confirmed in Shopify Files; empty grid disabled.",
+    "freshThemeAudit": "Existing Horizon saved draft version0cf2a8d6539c1fc215a38d92e23121c78484c731;12files awaitingPublish,no pending/errors,not published. Restored home/header/footer and honest empty cart independently reviewed on exact native desktop/phone screenshot hashes. Approved artwork store file remains unconfirmed; full-aspect prepared hero disabled.",
     "supplierIntegration": "Fresh native appInstallations: only Shopify ChatGPT MCP App, no next page. Collective supplier finalizer explicitly INSTALL_REQUIRED; merchant must approve installation and use native imports. Printify integration absent.",
-    "executionEvidence": "Builder last saved checkpoint18:30Z and commerce19:09Z; stale ACTIVE is not execution proof."
+    "executionEvidence": "Builder last saved checkpoint18:30Z and commerce19:09Z; stale ACTIVE is not execution proof.",
+    "planVerifiedAtUtc": "2026-12-11T00:22:54.037Z"
   },
   "owners": {
     "storeBuilder": "GS-A0-20261210T075934000Z-ED0C3557",
@@ -103,6 +104,14 @@
           "actor": "GS-A0-20261210T200202000Z-1C97D305",
           "type": "NATIVE_DRAFT_VERSION_SAVED",
           "result": "Existing Horizon draft restoration version98fb96279b66ffb4c16ce85b9334bd266d6be51f,9files awaitingPublish, no pending/push errors. Actual390/1440previews; independent review pending. Partial presentation stage, no30product completion."
+        },
+        {
+          "at": "2026-12-11T00:25:55.834Z",
+          "actor": "GS-A0-20261210T200202000Z-1C97D305",
+          "type": "INDEPENDENT_NATIVE_RESTORATION_SAVED_R3",
+          "result": "Saved0cf2a8d6539c1fc215a38d92e23121c78484c731;12awaitingPublish,no pending/errors. Independent exact native screenshot review passed narrowed restoration including footer readability, actual darker field hint, no fake cart goods.0installed products and no confirmed imagefile; overallNOT_READY.",
+          "artifact": "tools-home/tools/command-center/production/DADX_NATIVE_DRAFT_20261210_R3.json",
+          "qaArtifact": "tools-home/tools/command-center/production/DADX_NATIVE_DRAFT_QA_20261210_R3.json"
         }
       ]
     },
@@ -228,7 +237,7 @@
   ],
   "lastEvaluatedAt": "2026-12-11T00:03:37.727Z",
   "authorizationObservation": {
-    "at": "2026-12-11T00:03:37.727Z",
+    "at": "2026-12-11T00:25:55.834Z",
     "ownerReportsVisibleCard": false,
     "pendingAuthorizationIdentified": false,
     "ordinaryReadQueriesSucceeded": true,
@@ -237,11 +246,11 @@
     "noticeEmail": "1a26230071bb78db",
     "correctionEmail": "1a26233357c1e2fb",
     "correctionThread": "1a26230071bb78db",
-    "actualBuildWritesThisSession": "3 successful pending-edit shell operations and1saved theme version",
+    "actualBuildWritesThisSession": "3 saved native theme versions;12unpublished changed files;0catalog writes",
     "actualPlatformAction": {
       "reference": "DADX-COLLECTIVE-INSTALL-20261210",
       "state": "INSTALL_REQUIRED",
-      "source": "Native shopify_show_collective_products finalizer",
+      "source": "Actual native supplier finalizer; latest native app list still only MCP app. No generic approval card pending. Merchant installation/import required; full eligibility/payment and trial upgrade unresolved.",
       "action": "Merchant Import product control opens Shopify Collective installation approval. Review actual permission/terms; then use merchant import controls. Agents may not recreate/import these Collective products.",
       "emailMessageId": "1a26255a62816050",
       "emailAcceptedByProvider": true,
@@ -262,18 +271,22 @@
   },
   "buildSupport": {
     "actor": "GS-A0-20261210T200202000Z-1C97D305",
-    "at": "2026-12-11T00:03:37.727Z",
-    "artifact": "tools-home/tools/command-center/production/DADX_NATIVE_DRAFT_20261210_R1.json",
-    "artifactCommit": "cfe4bb4fb9517c819a0d67154ec19fb509e4efa3",
-    "savedThemeVersion": "98fb96279b66ffb4c16ce85b9334bd266d6be51f",
-    "changedFiles": 9,
+    "at": "2026-12-11T00:25:55.834Z",
+    "artifact": "tools-home/tools/command-center/production/DADX_NATIVE_DRAFT_20261210_R3.json",
+    "artifactCommit": "3565dca30b6651f84b07398421d6f05f516ca124",
+    "independentReview": "RESTORATION_STAGE_READY only; overall NOT_READY. Exact screenshot review/source receipts, no DOM/interaction/checkout acceptance.",
+    "qaArtifact": "tools-home/tools/command-center/production/DADX_NATIVE_DRAFT_QA_20261210_R3.json",
+    "qaCommit": "badbaa14e6b9df713af3fc850808aec3338b3ef4",
+    "savedThemeVersion": "0cf2a8d6539c1fc215a38d92e23121c78484c731",
+    "changedFiles": 12,
+    "pending": [],
+    "pushErrors": [],
     "published": false,
     "installedProducts": 0,
     "candidatesNotInventory": 10,
-    "independentReview": "Existing independent reviewer checking exact native version/hashes.",
     "originalOwnershipPreserved": true
   },
-  "lastBuildSupportEvidenceAt": "2026-12-11T00:03:37.727Z",
+  "lastBuildSupportEvidenceAt": "2026-12-11T00:25:55.834Z",
   "lastWatchdogEvaluation": {
     "at": "2026-12-11T00:18:51Z",
     "actor": "Existing GS Resource Optimization watchdog",
