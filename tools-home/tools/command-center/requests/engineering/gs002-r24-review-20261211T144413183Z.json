@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r24-review-20261211T144413183Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T144413183Z",
+    "fingerprint": "20477dd9b071b29f0eea54971a0332f78b89eaa2470c287ead7e10460baa73f3",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R24 independent native private source delivery; creator use blob e84da42aaaf994e4d3c3ce6011e33c5f1c7d377e; own current Command read PUSH48814011195/job150084840247 rev016625d28144b490000000338214c31; native Docs exact textRuns and separate file/parent metadata.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Reconstructed native textRuns with terminal newline; exact document title, 127329 UTF-8 bytes, SHA256 07f32cc316d5de3bab8beaa1d6ddf8597fea071cd3b979327cedfec32a466a37 match creator target; outer JSON parsed; SHA256 abc standard vector passed."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Native document destination ID and creator's exact revision independently matched; direct private parent GS_Performance_Metricool_Source_Inbox and document both shared=false with sole expected owner."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct registered GS002 reviewer independently matched title, exact body hash and bytes, revision, destination and permission metadata to creator target and current saved fingerprint."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "Scope DELIVERED is private native source preservation only. Automatic tracker ingestion and physical device acceptance remain unverified."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Non-media original source preserved in existing private intake destination; individual finished-media email not applicable. No new backup or outbound send claimed."
+      }
+    ]
+  }
+}
