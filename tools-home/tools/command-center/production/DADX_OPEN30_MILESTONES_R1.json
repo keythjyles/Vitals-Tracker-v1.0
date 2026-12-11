@@ -39,7 +39,7 @@
         "Actual work receipt or explicit blocked step/reason/source/next action; no ACTIVE-label substitution.",
         "No repeated owner sign-in request, policy bypass, unapproved app/plan purchase or fabricated access."
       ],
-      "state": "OVERDUE",
+      "state": "CRITICAL",
       "evidence": [
         {
           "at": "2026-12-10T23:06:46.915Z",
@@ -58,6 +58,12 @@
           "actor": "Existing GS Resource Optimization watchdog",
           "type": "WATCHDOG_NATIVE_COUNT_AND_DEADLINE",
           "result": "Prior M0 overdue with verified L1 board receipts; original owners' execution checkpoint remains unverified. Later supporting recovery packet now exists: restored unpublished theme and native Collective INSTALL_REQUIRED decision with email receipt. No original owner execution acceptance established."
+        },
+        {
+          "at": "2026-12-11T06:18:50Z",
+          "actor": "Existing GS Resource Optimization watchdog",
+          "type": "STATE_RECONCILIATION",
+          "result": "Corrected stale M0 display state OVERDUE to CRITICAL to match already-recorded M0_L2 and verified board delivery. No new escalation or deadline change. Original owner acceptance remains unverified."
         }
       ]
     },
@@ -533,10 +539,10 @@
   },
   "lastBuildSupportEvidenceAt": "2026-12-11T00:25:55.834Z",
   "lastWatchdogEvaluation": {
-    "at": "2026-12-11T05:18:51Z",
+    "at": "2026-12-11T06:18:50Z",
     "actor": "Existing GS Resource Optimization watchdog",
-    "result": "Next hourly check after original Dec10 22:15 CT opening-readiness deadline: fresh Shopify search_products returned EXACT 0, empty edges/no next page. Existing R3 independent QA remains NOT_READY, limited to unpublished 12-file restoration; 30 validated supplier IDs and verified fulfillment/payment/policies/checkout/mobile interaction are absent. Last documented Collective INSTALL_REQUIRED email receipt 1a26255a62816050; plan activation separate. Coordinator 04:37:05Z verified both M2_L2/M3_L1 board routes, original builder/commerce checkpoints unchanged. No new installation or authorization observed.",
-    "nextAction": "Original ED0C3557 builder and 4FBB9E02 commerce reconcile the existing merchant Collective installation/import requirement and actual receipt; validate distinct real IDs, supplier costs, images, prices and fulfillment, then independent exact-version opening QA including mobile, policies, payments and checkout. No purchase, publication, cutover, duplicate store or owner transfer; keep Printify destination. Existing coordinator routes this signed stable escalation."
+    "result": "Fresh native Shopify exact product count 0, empty edges, no next page. All four Dec10 milestones remain unresolved; R3 limited draft QA NOT_READY for opening. Prior M3_L2 both signed board routes verified by coordinator at 05:39:55Z; no new escalation or stale-coordinator trigger. M0 state reconciled with existing L2. Last documented Collective INSTALL_REQUIRED receipt 1a26255a62816050; no new installation evidence.",
+    "nextAction": "Original builder ED0C3557 and commerce 4FBB9E02 reconcile actual supplier installation/import receipt and validate 30 real product IDs and exact opening QA; no purchase, publication, cutover or duplicate request."
   },
   "lastCoordinatorEvaluation": {
     "at": "2026-12-11T05:39:55Z",
@@ -548,5 +554,5 @@
     "result": "Fresh connected Shopify EXACT 0, no next page; M3 critical, both signed L2 routes verified; independent R3 narrow restoration NOT_READY. Original owner checkpoints unchanged.",
     "nextAction": "Original ED0C3557 builder and 4FBB9E02 commerce reconcile the existing merchant Collective installation/import requirement and actual receipt; validate distinct real IDs, supplier costs, images, prices and fulfillment, then independent exact-version opening QA including mobile, policies, payments and checkout. No purchase, publication, cutover, duplicate store or owner transfer; keep Printify destination. Existing coordinator routes this signed stable escalation."
   },
-  "updatedAt": "2026-12-11T05:39:55Z"
+  "updatedAt": "2026-12-11T06:18:50Z"
 }
