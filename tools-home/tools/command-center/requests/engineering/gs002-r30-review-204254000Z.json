@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r30-review-204254000Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T204254000Z",
+    "fingerprint": "aa634a4454cd4e9aed405f41f0bdc8ba52068393fd09aa17f6e4837ed88a38c5",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R30 independent exact private document delivery inspection; immutable creator commit dbd713810bf46885d426b50a2c46725c981921d9; current own board fallback PUSH48880736586/job150321413684 rev01662625e8fdc700000000338214c31; native text and file/parent metadata directly read.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Exact native title/revision and extracted JSON target matched, 127748 UTF-8 bytes SHA256 8b01baac05d9444c7ae009d199e555aa9259b52736548fa0f7ee22447a5f66d1; SHA256 abc vector passed. Target excludes structural newline. Three source keys parsed."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Exact native object/revision match receipt; exact private direct parent GS_Performance_Metricool_Source_Inbox independently retrieved; both shared=false and sole expected primary owner. Native extracted payload readback confirmed."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct registered GS002 reviewer independently retrieved exact source and destination, checked current saved fingerprint and immutable creator request."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED is exact private source preservation only; no server intake, public release, fresh provider query or physical-device acceptance claimed."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Original private non-media source retained in intended private folder. Individual finished-media email not applicable; no extra backup or transmission claimed."
+      }
+    ]
+  }
+}
