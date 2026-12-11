@@ -527,16 +527,19 @@
           "commit": "b9913422179fe65b107c83ec615572ec53849109",
           "run": 48899398886,
           "job": 150386294962,
-          "state": "LOG_404_PERSISTENCE_PENDING"
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "persisted": true,
+          "readbackVerified": true
         },
         {
           "eventId": "coord-dadx-first-product-l2-20261211-commerce",
           "commit": "8555598b6cff5ee47f6239b37193c1b8aadcfc69",
           "run": 48899404121,
           "job": 150386281893,
-          "state": "RECEIPT_NOT_LOCATED_PERSISTENCE_PENDING"
+          "state": "HTTP502_PERSISTENCE_UNCONFIRMED"
         }
-      ]
+      ],
+      "routingState": "Original builder confirmed; commerce request returned 502, reconcile exact ID before retry."
     }
   ],
   "lastEvaluatedAt": "2026-12-11T18:36:12Z",
@@ -608,7 +611,7 @@
     "boardRevision": "01662640ce0208c0000000338214c31",
     "boardReadRun": 48899034450,
     "boardReadJob": 150385030763,
-    "results": "Fresh Shopify EXACT 0/no next page; M0–M3 remain CRITICAL. First-product recovery L2 submitted, delivery receipts not verified. No new merchant action or spending.",
+    "results": "Fresh Shopify EXACT 0/no next page; M0–M3 remain CRITICAL. First-product recovery L2 submitted, delivery receipts not verified. No new merchant action or spending. Subsequent receipt reconciliation: Original builder confirmed; commerce request returned 502, reconcile exact ID before retry.",
     "nextAction": "Existing builder and commerce reconcile supplier import and checkout; verify exact L2 receipts before any retry.",
     "routes": [
       {
@@ -616,14 +619,16 @@
         "commit": "b9913422179fe65b107c83ec615572ec53849109",
         "run": 48899398886,
         "job": 150386294962,
-        "state": "LOG_404_PERSISTENCE_PENDING"
+        "state": "BOARD_DELIVERY_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true
       },
       {
         "eventId": "coord-dadx-first-product-l2-20261211-commerce",
         "commit": "8555598b6cff5ee47f6239b37193c1b8aadcfc69",
         "run": 48899404121,
         "job": 150386281893,
-        "state": "RECEIPT_NOT_LOCATED_PERSISTENCE_PENDING"
+        "state": "HTTP502_PERSISTENCE_UNCONFIRMED"
       }
     ]
   },
