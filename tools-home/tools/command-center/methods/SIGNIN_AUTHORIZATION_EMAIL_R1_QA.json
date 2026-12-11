@@ -5,9 +5,9 @@
   "reviewerSessionId": "GS-A0-20261211T201309620Z-E60BA663",
   "verdict": "PASS",
   "exactSha256": {
-    "SIGNIN_AUTHORIZATION_EMAIL_R1.md": "675f1702404f2736a069f032c301a84a95c85af6018830acf9ba08911f8a3e45",
-    "README.md": "1501631f1d8c80656c1a2e111c4901517e4acf8eef1d644489e61d4d9f1957e3",
-    "OPERATING_INSTRUCTIONS.md": "e4b4a072795e58118eeeb72a0df00e2c4cf21e08c3cca9d57f56b3755c7f73a8"
+    "SIGNIN_AUTHORIZATION_EMAIL_R1.md": "c24c72e4131d9e4ddd2417428cebcd3b38179ea8cb256f6a1dcd9b7adb2a82b9",
+    "README.md": "d10caab5a729467fb16f183140db28e9407a523d3996400004083bab93a186b7",
+    "OPERATING_INSTRUCTIONS.md": "906c5d0bbd7eead4e259f02fcad7aae89715b814ec482098aad90414d58f8195"
   },
   "checks": [
     "Owner instruction covers actual sign-in, reconnect and authorization requirements across all methods/teams.",
@@ -21,5 +21,11 @@
   "limits": [
     "Does not attest an actual notification email, recipient delivery, sign-in, consent, deployed board instruction synchronization, or acknowledgment by existing teams."
   ],
-  "reviewSource": "Independent temporary reviewer /root/review_auth_email_rule reported corrected-version PASS in this active Work execution."
+  "reviewSource": "Independent temporary reviewer /root/review_auth_email_rule fetched all three actual saved GitHub content strings, recomputed UTF-8 SHA256/bytes and Git blob IDs, verified equality to prior reviewed scratch copies minus exactly one final LF, and reaffirmed semantic PASS in this active Work execution.",
+  "exactBytes": {
+    "SIGNIN_AUTHORIZATION_EMAIL_R1.md": 3827,
+    "README.md": 9122,
+    "OPERATING_INSTRUCTIONS.md": 68194
+  },
+  "manifestCorrection": "Initial scratch-copy review hashes contained one extra trailing LF. This revision records the actual saved GitHub bytes. First unreviewed method-use gs00-auth-email-method-use-20261211-7a11e773 is erroneous and cannot support completion; corrected use gs00-auth-email-method-use-r2-20261211-7a11e773 supersedes it. No substantive document wording changed."
 }
