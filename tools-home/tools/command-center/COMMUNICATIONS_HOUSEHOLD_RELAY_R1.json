@@ -1,0 +1,96 @@
+{
+  "schema": "GS-Communications-Household-Relay-1",
+  "date": "2026-12-11",
+  "actor": "GS-A0-20261211T154716378Z-0773A941",
+  "sourceBaseline": "80a5eb651e4a32e622febe7b6fa696140ea12f55",
+  "status": "CODE_INDEPENDENTLY_REVIEWED_REAL_RESPONSE_PENDING",
+  "problem": "Saved Timmy SMS replies were excluded from the existing monitored email relay despite authorized household response scope.",
+  "change": "Only newly provider-verified Timmy replies receive the household routing marker and enter the existing monitored inbox. Historical app-only and untagged queued rows stay intact.",
+  "authorization": {
+    "source": "Active owner chat Dec11, after exact owner test SMS review",
+    "ownerText": "Yes, no need to ask. You have permission to make this work. Its integral.",
+    "scope": "Existing KeythChat household repair and routine tests; original contacts, consent, monitored inbox, workers and schedules. Broader private-answer delivery remains authenticated and recipient-only."
+  },
+  "methodContext": {
+    "libraryVersion": "1.0.0",
+    "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6",
+    "delivery": "Exact source, review, test and eventual GitHub/deployment receipts required.",
+    "thumbnail": "N/A: backend code, no media artwork changed.",
+    "narration": "N/A: backend code, no audio or narration changed."
+  },
+  "files": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms-inbound.mjs",
+      "bytes": 10769,
+      "sha256": "248e5d0dde65b1e066d5b2dee53019bf22778f3d325cf7d7523c408c467f1baf"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms-inbound.test.mjs",
+      "bytes": 18356,
+      "sha256": "57bc4f9ca054ae021fea47a5d0a6ca781683b7fd7132a3f42d7dee9f28637358"
+    },
+    {
+      "path": "tools-home/tools/command-center/COMMUNICATIONS.md",
+      "bytes": 35942,
+      "sha256": "193dcbfb02206d2cbd4ac9520fed4d415419af87e876ddab07a45a9e786a52b8"
+    }
+  ],
+  "validation": {
+    "targetedTests": {
+      "command": "node --test tools-home/services/previewlock-api/gs-comms-inbound.test.mjs tools-home/services/previewlock-api/gs-initiative.test.mjs",
+      "passed": 25,
+      "failed": 0
+    },
+    "serviceTests": {
+      "command": "node --test tools-home/services/previewlock-api/*.test.mjs",
+      "passed": 406,
+      "failed": 0
+    },
+    "syntax": "PASS",
+    "diffWhitespace": "PASS",
+    "ci": {
+      "requiredBeforeRelease": true,
+      "evidenceReference": "recovery-household-release-20261211-0773a941",
+      "note": "Read actual matching GitHub CI/Command receipt; this source record is not a CI receipt."
+    }
+  },
+  "independentReview": {
+    "status": "PASS",
+    "path": "tools-home/tools/command-center/COMMUNICATIONS_HOUSEHOLD_RELAY_R1_REVIEW.json",
+    "sha256": "5f70fa6d9615fe6c30461854cba86f07d77dadc85d255220269f3da1d27bb416",
+    "reviewer": "/root/recovery_review",
+    "independentTestsPassed": 87,
+    "failed": 0,
+    "liveProviderInspection": false
+  },
+  "deployment": {
+    "evidenceReference": "recovery-household-release-20261211-0773a941",
+    "evidenceLocation": "Existing authoritative Command board and targeted GS Render deploy receipt",
+    "note": "This source record does not assert deployment or live conversation acceptance."
+  },
+  "liveVerification": {
+    "gmailConnection": "Verified after supported OAuth reconnect; latest actual native refresh Dec11 about18:25Z still Email verified/Replies email.",
+    "ownerSmsTest": {
+      "subject": "KeythChat recovery round trip 20261211 0773A941",
+      "sentAt": "2026-12-11T18:25:06.917Z",
+      "nativeReceipt": "DELIVERED after actual Check replies",
+      "bodySha256": "43a64660699e9be0d29bdec8d81d701427bee98492d4beaa99b23401c3fd1d48",
+      "incomingReply": "NOT_OBSERVED",
+      "relayArrival": "NOT_OBSERVED",
+      "monitorResponse": "NOT_OBSERVED",
+      "operationId": "gs-comms-bb76da47-1fa7-4b9d-b810-84e57c872e33",
+      "providerId": "24471797013513721",
+      "deliveryVerifiedAt": "2026-12-11T18:25:34.487Z",
+      "journalRev": "016625fd16b9c6a0000000338214c31",
+      "repliesEnabled": true
+    },
+    "timmyRoundTrip": "NOT_OBSERVED; synthetic tests are not production receipts.",
+    "evidenceLimit": "Actual owner-authenticated GET /api/gs-comms rendered JSON matched the exact operation/provider receipt. No later inbound row existed at this read; no callback was simulated."
+  },
+  "boundaries": [
+    "No new inbox, account, OAuth scope, key, contact, consent, worker, schedule, purchase or Facebook release.",
+    "Existing opt-out, exact provider/phone/parent checks, separate Initiative authorization and send reservations remain.",
+    "No replay of old or uncertain receipts; deploying this feature does not itself send a message.",
+    "Unit and CI tests are not proof of actual inbound delivery or unattended agent response."
+  ]
+}

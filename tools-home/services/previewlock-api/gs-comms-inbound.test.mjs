@@ -172,12 +172,72 @@ test('missing relay configuration preserves queued intake until owner sync can d
  await invoke(f.route, '/api/gs-comms/sync', {input: {}, actor: {kind: 'owner'}}); assert.equal(f.mailCalls.length, 1);
 });
 
-test('other saved contacts stay in the app and cannot gain automatic relay through a legacy queued row', async () => {
+test('new verified Timmy replies reach the same monitored inbox once with their own household scope', async () => {
  const f = fixture(), current = await f.store.read(), timmyPhone = '+15552345679';
  current.data.contacts.timmy = {name: 'Timmy', email: 'timmy@example.invalid', phone: timmyPhone, smsConsent: true};
  current.data.messages[0].receipts[0].recipient = 'timmy'; current.data.messages[0].receipts[0].destination = timmyPhone;
  await f.store.save(current.data, current.rev);
  const input = {...payload, fromNumber: timmyPhone}; assert.equal((await callback(f.route, input)).status, 200);
+ await callback(f.route, input); await invoke(f.route, '/api/gs-comms/sync', {input: {}, actor: {kind: 'owner'}});
+ const incoming = (await f.store.read()).data.messages.filter(message => message.direction === 'incoming');
+ assert.equal(incoming.length, 1); assert.equal(incoming[0].recipient, 'timmy');
+ assert.equal(incoming[0].instructionAuthority, false); assert.equal(incoming[0].monitorStatus, undefined);
+ assert.equal(relay(incoming[0]).status, 'ACCEPTED'); assert.equal(f.mailCalls.length, 1);
+ const {mail} = f.mailCalls[0]; assert.deepEqual(mail.to, ['monitored@example.invalid']);
+ assert.match(mail.text, /Contact: timmy\nName: Timmy\nReply email: timmy@example.invalid/);
+ assert.match(mail.text, /Broader private answers require the existing authenticated recipient-only delivery route/);
+ assert.equal(mail.text.includes(phone), false); assert.equal(mail.text.includes(timmyPhone), false);
+ assert.equal(mail.text.includes('Initiative participant correspondence'), false);
+});
+
+test('Timmy intake still requires the provider signature and exact current phone/parent binding', async () => {
+ for (const kind of ['signature', 'phone', 'parent', 'native', 'shared-phone']) {
+  const f = fixture(), current = await f.store.read(), timmyPhone = '+15552345679';
+  current.data.contacts.timmy = {name: 'Timmy', email: 'timmy@example.invalid', phone: timmyPhone, smsConsent: true};
+  current.data.messages[0].receipts[0].recipient = 'timmy'; current.data.messages[0].receipts[0].destination = timmyPhone;
+  if (kind === 'shared-phone') current.data.contacts.keyth.phone = timmyPhone;
+  await f.store.save(current.data, current.rev);
+  const input = {...payload, fromNumber: kind === 'phone' ? phone : timmyPhone,
+   ...(kind === 'parent' ? {data: 'wrong-parent'} : {}), ...(kind === 'native' ? {textId: 'wrong-native'} : {})};
+  const result = await callback(f.route, input, kind === 'signature' ? {signingKey: 'wrong-fixture-key'} : {});
+  assert.equal(result.status, kind === 'signature' ? 401 : 403);
+  assert.equal(f.mailCalls.length, 0); assert.equal((await f.store.read()).data.messages.length, 1);
+ }
+});
+
+test('historical Timmy app-only and untagged queued rows are not retroactively forwarded', async () => {
+ const f = fixture(), current = await f.store.read();
+ current.data.messages.push({id: 'historical-timmy-reply', direction: 'incoming', source: 'sms', recipient: 'timmy',
+  text: 'Historical app-only reply', monitorStatus: 'recipient_monitor_not_configured',
+  replyContact: {name: 'Timmy', email: 'timmy@example.invalid'}, receipts: [
+   {recipient: 'assistant', channel: 'email', purpose: 'sms_reply_relay', status: 'QUEUED', operationId: 'historical-timmy-relay'}
+  ]});
+ current.data.messages.push({...structuredClone(current.data.messages[1]), id: 'untagged-timmy-reply', monitorStatus: undefined,
+  receipts: [{recipient: 'assistant', channel: 'email', purpose: 'sms_reply_relay', status: 'QUEUED', operationId: 'untagged-timmy-relay'}]});
+ await f.store.save(current.data, current.rev);
+ await invoke(f.route, '/api/gs-comms/sync', {input: {}, actor: {kind: 'owner'}});
+ const saved = await f.store.read(); assert.equal(f.mailCalls.length, 0);
+ assert.equal(relay(saved.data.messages[1]).status, 'QUEUED'); assert.equal(relay(saved.data.messages[2]).status, 'QUEUED');
+ assert.equal(saved.data.messages[1].replyMonitorPolicy, undefined);
+});
+
+test('Timmy STOP revokes consent and the existing relay cannot send an automatic SMS', async () => {
+ let sends = 0;
+ const f = fixture({smsProvider: () => ({send: async () => { sends++; }})}), current = await f.store.read(), timmyPhone = '+15552345679';
+ current.data.contacts.timmy = {name: 'Timmy', email: 'timmy@example.invalid', phone: timmyPhone, smsConsent: true};
+ current.data.messages[0].receipts[0].recipient = 'timmy'; current.data.messages[0].receipts[0].destination = timmyPhone;
+ await f.store.save(current.data, current.rev);
+ assert.equal((await callback(f.route, {...payload, fromNumber: timmyPhone, text: 'STOP'})).status, 200);
+ assert.equal((await f.store.read()).data.contacts.timmy.smsConsent, false);
+ assert.equal(sends, 0); assert.equal(f.mailCalls.length, 1);
+});
+
+test('another saved contact stays app-only and cannot gain relay through a queued row', async () => {
+ const f = fixture(), current = await f.store.read(), otherPhone = '+15552345679';
+ current.data.contacts.other = {name: 'Other', email: 'other@example.invalid', phone: otherPhone, smsConsent: true};
+ current.data.messages[0].receipts[0].recipient = 'other'; current.data.messages[0].receipts[0].destination = otherPhone;
+ await f.store.save(current.data, current.rev);
+ const input = {...payload, fromNumber: otherPhone}; assert.equal((await callback(f.route, input)).status, 200);
  let saved = await f.store.read(), message = saved.data.messages[1];
  assert.equal(message.monitorStatus, 'recipient_monitor_not_configured'); assert.equal(relay(message), undefined);
  message.receipts.push({recipient: 'assistant', channel: 'email', purpose: 'sms_reply_relay', status: 'QUEUED', operationId: 'legacy-other-contact'});
