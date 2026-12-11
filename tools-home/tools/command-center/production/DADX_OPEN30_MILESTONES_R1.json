@@ -51,6 +51,12 @@
           "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
           "type": "COORDINATOR_NATIVE_READ_AND_DEADLINE_EVALUATION",
           "result": "Shopify search_products EXACT 0, no next page; original owners' checkpoints 18:30Z and 19:09Z unchanged in current board read; prior watchdog 23:18Z L1 condition corroborated. No pending authorization card established; supplier integration absent in prior 23:06Z app read; no accepted execution or decision packet."
+        },
+        {
+          "at": "2026-12-11T00:18:51Z",
+          "actor": "Existing GS Resource Optimization watchdog",
+          "type": "WATCHDOG_NATIVE_COUNT_AND_DEADLINE",
+          "result": "Prior M0 overdue with verified L1 board receipts; original owners' execution checkpoint remains unverified. Later supporting recovery packet now exists: restored unpublished theme and native Collective INSTALL_REQUIRED decision with email receipt. No original owner execution acceptance established."
         }
       ]
     },
@@ -64,13 +70,19 @@
         "Current native installed count; draft, active and published counts separated.",
         "No sample goods, unsupported delivery promises, copied art or variant padding."
       ],
-      "state": "PENDING",
+      "state": "OVERDUE",
       "evidence": [
         {
           "at": "2026-12-11T00:03:37.727Z",
           "actor": "GS-A0-20261210T200202000Z-1C97D305",
           "type": "ACTUAL_SUPPLIER_AND_INSTALLATION_GATE",
           "result": "0 installed EXACT on fresh native read,10real candidates presented in native shelf, none imported; explicit Collective INSTALL_REQUIRED. Exact merchant step emailed, receipt1a26255a62816050. Original6:15PMCT deadline retained."
+        },
+        {
+          "at": "2026-12-11T00:18:51Z",
+          "actor": "Existing GS Resource Optimization watchdog",
+          "type": "WATCHDOG_NATIVE_COUNT_AND_DEADLINE",
+          "result": "Fresh native Shopify search_products returned 0 EXACT and no next page, after 18:15 CT deadline. Ten candidate shelf products are not installed inventory; Collective finalizer returned INSTALL_REQUIRED and prior email receipt 1a26255a62816050. Printify integration absent in latest native app audit."
         }
       ]
     },
@@ -190,6 +202,28 @@
         }
       ],
       "ownerFacingResult": "Generated in current coordinator run; delivery/acknowledgment unknown."
+    },
+    {
+      "key": "DADX_OPEN30_M0_L2",
+      "level": "CRITICAL",
+      "at": "2026-12-11T00:18:51Z",
+      "originalDue": "2026-12-10T17:15:00-06:00",
+      "owner": "storeBuilder+commerce",
+      "reason": "Prior M0 overdue with verified L1 board receipts; original owners' execution checkpoint remains unverified. Later supporting recovery packet now exists: restored unpublished theme and native Collective INSTALL_REQUIRED decision with email receipt. No original owner execution acceptance established.",
+      "recovery": "Original ED0C3557/4FBB9E02 reconcile supporting saved theme version and actual merchant Collective installation decision, verify product IDs/import and report actual receipt; preserve spend/publish holds.",
+      "routes": [],
+      "ownerFacingResult": "Current watchdog result generated; board delivery not claimed."
+    },
+    {
+      "key": "DADX_OPEN30_M1_L1",
+      "level": "OVERDUE",
+      "at": "2026-12-11T00:18:51Z",
+      "originalDue": "2026-12-10T18:15:00-06:00",
+      "owner": "commerce+storeBuilder",
+      "reason": "Fresh native Shopify search_products returned 0 EXACT and no next page, after 18:15 CT deadline. Ten candidate shelf products are not installed inventory; Collective finalizer returned INSTALL_REQUIRED and prior email receipt 1a26255a62816050. Printify integration absent in latest native app audit.",
+      "recovery": "Existing merchant Collective installation/import control requires review and approval; original owners reconcile this exact previously emailed step and validate imported product IDs, variants, pricing, fulfillment, and counts. Continue draft QA; no fabricated products or unapproved purchase/publication.",
+      "routes": [],
+      "ownerFacingResult": "Current watchdog result generated; board delivery not claimed."
     }
   ],
   "lastEvaluatedAt": "2026-12-11T00:03:37.727Z",
@@ -239,5 +273,13 @@
     "independentReview": "Existing independent reviewer checking exact native version/hashes.",
     "originalOwnershipPreserved": true
   },
-  "lastBuildSupportEvidenceAt": "2026-12-11T00:03:37.727Z"
+  "lastBuildSupportEvidenceAt": "2026-12-11T00:03:37.727Z",
+  "lastWatchdogEvaluation": {
+    "at": "2026-12-11T00:18:51Z",
+    "actor": "Existing GS Resource Optimization watchdog",
+    "count": 0,
+    "precision": "EXACT",
+    "boardRead": "Direct public endpoint unavailable; latest saved coordinator receipts and versioned ledger used; no verified board writer mapping for this worker.",
+    "commercial": "M1 due 18:55 CT, not yet due; materials reviewed and PRO006 collected by interactive parent, native access partial."
+  }
 }
