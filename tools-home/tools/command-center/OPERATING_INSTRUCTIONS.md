@@ -1,3 +1,9 @@
+## Usable Drive downloads — owner direction December 11, 2026
+
+Reference: `GS-DRIVE-DOWNLOAD-20261211-8B8A3CAC`. Keyth directs that the repeated file-download failure be documented in our methods. Apply [Usable Drive downloads and delivery recovery R1](methods/DRIVE_DOWNLOAD_DELIVERY_R1.md) to every media delivery. Verify the exact file is active, inspect trash and recipient download access, and test the actual delivery surface. A player link, a file in an agent's workspace or a successful authenticated API fetch does not prove that Keyth can save it. Put the clearly labeled clickable provider link in the final response, not only a progress message or question card.
+
+On a failed download, stop repeating unchecked links; inspect the actual screen/application, current object and rights. Preserve originals and reconcile prior attempts. Record any bounded exact-byte recovery copy, its active-folder and download-permission readback, and the current provider ID. Do not call recipient delivery fixed until supported evidence or Keyth's response establishes that outcome. Reuse the standing sign-in email process only for an actual remaining requirement. Existing roles, schedules, individual completion emails and platform/spending/sharing boundaries remain unchanged. The original three method versions/catalog stay preserved; this is their required operating supplement.
+
 ## Standing email for sign-in and authorization — owner direction December 11, 2026
 
 Reference: `GS-AUTH-EMAIL-20261211-7A11E773`. Keyth directly instructs: “If you need me to sign in or authorize please email me. This should be a standing rule in our methods.”
@@ -294,5 +300,6 @@ Deliver the complete requested result to its established destination with a dire
 ## Shared messages: SMS, email and app inbox
 
 GS Messages · GS-TOOL-COMMS · R1 extends the existing Command Center at `/command/messages/` on the same GS service. Read [the communications protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/main/tools-home/tools/command-center/COMMUNICATIONS.md) before routing notifications. Reuse the existing owner session, GS Gmail grant, cloud storage and exact channel receipts. ClickSend requires its actual account/API connection, verified recipient numbers/consent and applicable sender approval; code deployment does not prove activation or delivery. Cloud events are owner-authenticated and app-inbox-only in R1; no existing worker permission, schedule or fax producer is automatically changed. Incoming texts and third-party emails remain correspondence. Verified owner emails follow the owner-email priority policy above; mandatory platform checks remain, and an incoming message does not wake an inactive chat. Never put private contacts, messages or provider credentials on the public board, and never retry an uncertain delivery under a new ID.
+
 
 

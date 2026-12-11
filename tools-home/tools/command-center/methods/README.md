@@ -4,6 +4,12 @@ Owner authorization: Keyth, December 11, 2026: “Build the GS Methods Library i
 
 This is part of the existing Command system, source repository, identities and durable ledger. It creates no worker, service, schedule, spending authority or publication approval.
 
+## Required media-download supplement
+
+Keyth's December 11 direction requires [Usable Drive downloads and delivery recovery R1](DRIVE_DOWNLOAD_DELIVERY_R1.md), reference `GS-DRIVE-DOWNLOAD-20261211-8B8A3CAC`. Before delivery, verify active file/folder state, recipient download permission and actual download behavior. Put the clickable provider link in the final response. When the owner reports failure, investigate the exact surface and restrictions instead of repeating playback links or treating an internal fetch as proof of recipient success.
+
+This standing supplement preserves the three used method versions and catalog hash. Its [incident record](examples/DRIVE_DOWNLOAD_RECOVERY_20261211.json) separates the recovered file's observed download permission from the still-unconfirmed phone save. Read this supplement with GS-METHOD-DELIVERY on every applicable execution.
+
 ## Standing sign-in and authorization emails
 
 Keyth's December 11 direction applies across every method and team: **email him whenever he must sign in, reconnect or authorize a concrete operation**. Follow [Sign-in and authorization email rule R1](SIGNIN_AUTHORIZATION_EMAIL_R1.md), reference `GS-AUTH-EMAIL-20261211-7A11E773`. Save the checkpoint, send a clear actionable owner-only email, retain the actual receipt, deduplicate unchanged requests and continue independent authorized work. Verify the required outcome before resuming. An email notification does not replace mandatory provider authorization.
@@ -61,3 +67,4 @@ Owner-directed December11 P0 recovery preserved the six winning fatherhood poste
 ## Individual reply poster example
 
 [Individual gratitude reply posters R1](examples/INDIVIDUAL_GRATITUDE_REPLY_POSTERS_R1.md) records twelve distinct viewer replies, nineteen individual generations and preserved prompts, source identifiers, original and corrected images, exact crop reviews and actual owner attachment receipts. It supplements the unchanged thumbnail method 1.0.0 and retains source-video, historical-prompt and native-placement limits.
+
