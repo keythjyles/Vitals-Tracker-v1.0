@@ -47,3 +47,7 @@ Use [IMPROVEMENT_TEMPLATE.json](IMPROVEMENT_TEMPLATE.json). Record the problem, 
 
 Existing coordinator and Resource Optimization executions monitor current acknowledgment, missing method evidence and repeated defects using their existing schedules. Report meaningful changed results and exact decisions; a board message does not wake an inactive chat.
 
+
+## Individually designed poster recovery example
+
+Owner-directed December11 P0 recovery preserved the six winning fatherhood poster originals, signed source associations and new per-production prompts/crop fixes. Read [Individual cinematic posters: recovery and production example R1](examples/INDIVIDUAL_CINEMATIC_POSTERS_R1.md) before extending this treatment across the catalog. This independently reviewed example supplements GS-METHOD-THUMBNAIL1.0.0; it does not rewrite that used version, change the catalog hash or certify native installation/publication. Historical literal generation prompts/model settings were not recovered; exact winning image bytes and the current documented recreation steps were preserved separately.
