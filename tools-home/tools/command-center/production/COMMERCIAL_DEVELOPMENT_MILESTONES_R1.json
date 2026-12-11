@@ -84,7 +84,7 @@
     "payoutReadiness": "UNKNOWN",
     "livePortfolioRestored": false
   },
-  "updatedAt": "2026-12-11T23:18:51Z",
+  "updatedAt": "2026-12-11T23:38:55Z",
   "deliveries": [
     {
       "fileName": "Grill_Sergeant_Media_Kit_R1.pdf",
@@ -119,14 +119,32 @@
     "pipelineLedger": "tools-home/tools/command-center/production/COMMERCIAL_OPPORTUNITY_LEDGER_R1.json"
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T22:38:32Z",
+    "at": "2026-12-11T23:38:55Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261211-223351",
-    "boardRevision": "01662634e837e450000000338214c31",
-    "boardReadRun": 48890334711,
-    "boardReadJob": 150354953775,
-    "results": "M1 critical, M2 prepared only, M3 due 16:55 CT Dec11 not yet due, M4 Dec12 16:55 CT not yet due. 34 qualified prospects, eight review copies. Noon exact proposal review unverified. Two fresh bounded connected Gmail commercial searches since 22:19:02Z returned zero/no next page. Current private Shared Operations read succeeded; native editor, partnership messages/projects and separate mailbox not refreshed.",
-    "nextAction": "Original commercial owner and GS003 reconcile actual native portfolio/discovery/payout; GS005 and commerce reconcile exact proposal review. No outreach or commitments."
+    "runRef": "coordinator-20261211-233349",
+    "boardRevision": "01662640ce0208c0000000338214c31",
+    "boardReadRun": 48899034450,
+    "boardReadJob": 150385030763,
+    "results": "M1 critical; M2 prepared only; M3 original Dec11 16:55 CT elapsed, OVERDUE; native live portfolio/crop/discovery/payout not verified. M4 due Dec12 unchanged; 34 qualified prior ledger. Private Shared Operations read; no fresh native access. L1 routing partial verified.",
+    "nextAction": "Original commercial owner and GS003 reconcile native editor and installation, verify discovery/crop/readback. Reconcile original L1 receipt; no duplicate outreach.",
+    "routes": [
+      {
+        "eventId": "COMMERCIAL_M3_L1-owner",
+        "commit": "91c1e8349fc566d17e9ba930f7a27adaaca64d94",
+        "workflowRunId": 48899387181,
+        "jobId": 150386251494,
+        "state": "LOG_404_PERSISTENCE_PENDING"
+      },
+      {
+        "eventId": "COMMERCIAL_M3_L1-distribution",
+        "commit": "337945e45534c9feb6294793e64976f726ad5115",
+        "workflowRunId": 48899393623,
+        "jobId": 150386240243,
+        "state": "BOARD_DELIVERY_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true
+      }
+    ]
   },
   "escalations": [
     {
@@ -197,8 +215,26 @@
       "reason": "Dec11 16:55 CT live portfolio milestone elapsed; native live save/readback, real mobile crop, Partner Discovery and payout readiness not verified. Reviewed prepared materials do not meet live acceptance.",
       "completed": "Five-page media kit, four-page proposed rate card, companion HTML, installation copy, complete source bundle saved; independent reviewer READY for exact prepared versions.",
       "recovery": "Original commercial owner and GS003 reconcile actual native editor, restore portfolio, verify discovery and crop/readback and preserve exact reviewed materials. Existing coordinator to route signed L1 to original owners, reconcile before retry.",
-      "routingState": "Private Shared Operations handoff saved and read back; watchdog has no mapped board writer. Board delivery and owner acknowledgment not claimed.",
-      "privateCheckpoint": "GS-RESOURCE-WATCHDOG-20261211T231851Z"
+      "routingState": "Coordinator exact L1 requests committed; Distribution persisted/readback verified; original commercial owner receipt temporarily unavailable. Reconcile before retry.",
+      "privateCheckpoint": "GS-RESOURCE-WATCHDOG-20261211T231851Z",
+      "routes": [
+        {
+          "eventId": "COMMERCIAL_M3_L1-owner",
+          "commit": "91c1e8349fc566d17e9ba930f7a27adaaca64d94",
+          "workflowRunId": 48899387181,
+          "jobId": 150386251494,
+          "state": "LOG_404_PERSISTENCE_PENDING"
+        },
+        {
+          "eventId": "COMMERCIAL_M3_L1-distribution",
+          "commit": "337945e45534c9feb6294793e64976f726ad5115",
+          "workflowRunId": 48899393623,
+          "jobId": 150386240243,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "persisted": true,
+          "readbackVerified": true
+        }
+      ]
     }
   ],
   "lastWatchdogEvaluation": {
