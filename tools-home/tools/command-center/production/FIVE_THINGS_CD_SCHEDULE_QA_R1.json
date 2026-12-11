@@ -1,0 +1,193 @@
+{
+  "schema": "GS-Final-CD-Scheduling-Independent-Review-1",
+  "reviewer": "/root/dadx_art_review",
+  "reviewed_at_utc": "2026-12-11T02:40:09.936294+00:00",
+  "decision": "PASS_SCHEDULED_RECEIPTS_AND_QUEUE_PRESERVATION",
+  "actual_publication_verified": false,
+  "packet": {
+    "path": "/workspace/scratch/3f4c65d9dcdc/cuts_cd_release/Five_Things_CD_Scheduled_Receipts_Final.json",
+    "sha256": "33ca220bc96314f0553f7334feb252250e1a8485aa164de4f5e3cb5148787bb0",
+    "bytes": 18352,
+    "status": "SCHEDULED_VERIFIED",
+    "actualPublished": false
+  },
+  "queue_comparison": {
+    "path": "/workspace/scratch/3f4c65d9dcdc/cuts_cd_release/Metricool_Queue_Comparison_R1.json",
+    "sha256": "de845fb449afb3dcbcef208c76f22c65ac36f3a7436a5a1da02d8d910801abff",
+    "bytes": 68392,
+    "before_records": 16,
+    "after_records": 20,
+    "unrelated_records_exactly_unchanged": 16,
+    "new_record_count": 4,
+    "unexpected_added_removed_or_changed": []
+  },
+  "raw_native_response_files": [
+    {
+      "filename": "C_general_native_response_R1.json",
+      "sha256": "a71e4d9ef6aae676781656230afc56610767e75e8af27cb7e1292e262ce1acbb",
+      "bytes": 1942
+    },
+    {
+      "filename": "C_facebook_native_response_R1.json",
+      "sha256": "d6f287317e479742e87c858d5a845e45fc59baacf4e7ba4c9bd357181340e0e3",
+      "bytes": 1562
+    },
+    {
+      "filename": "D_general_native_response_R1.json",
+      "sha256": "e77999b52892516950c3cd73f1ffcd8f6431031577f54ff3532a5da1266d6f38",
+      "bytes": 1892
+    },
+    {
+      "filename": "D_facebook_native_response_R1.json",
+      "sha256": "34a8efa4d1bf153f764f1abb12de6741390bd131ed8057be56f9a0f47f737ad0",
+      "bytes": 1517
+    }
+  ],
+  "scheduled_records": [
+    {
+      "cut": "C",
+      "kind": "instagram_tiktok_youtube",
+      "id": 463333852,
+      "uuid": "-5976794306391816672",
+      "dateTime": "2026-12-11T06:00:00",
+      "timezone": "America/Chicago",
+      "autoPublish": true,
+      "draft": false,
+      "networks": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "provider_statuses": [
+        "PENDING",
+        "PENDING",
+        "PENDING"
+      ],
+      "media_url": "https://static.metricool.com/planner/202612/7457339-file-3760654636924174328.mp4",
+      "source_sha256": "a7b8bee74737918d66222d9e1c721fc05061c5edaefa951796d472c22a09651f"
+    },
+    {
+      "cut": "C",
+      "kind": "facebook",
+      "id": 463334672,
+      "uuid": "-3718071908707645728",
+      "dateTime": "2026-12-11T06:00:00",
+      "timezone": "America/Chicago",
+      "autoPublish": true,
+      "draft": false,
+      "networks": [
+        "facebook"
+      ],
+      "provider_statuses": [
+        "PENDING"
+      ],
+      "media_url": "https://static.metricool.com/planner/202612/7457339-file-3760654636924174328.mp4",
+      "source_sha256": "a7b8bee74737918d66222d9e1c721fc05061c5edaefa951796d472c22a09651f"
+    },
+    {
+      "cut": "D",
+      "kind": "instagram_tiktok_youtube",
+      "id": 463334823,
+      "uuid": "1240096396191484291",
+      "dateTime": "2026-12-15T06:00:00",
+      "timezone": "America/Chicago",
+      "autoPublish": true,
+      "draft": false,
+      "networks": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "provider_statuses": [
+        "PENDING",
+        "PENDING",
+        "PENDING"
+      ],
+      "media_url": "https://static.metricool.com/planner/202612/7457339-file-3378669109855158061.mp4",
+      "source_sha256": "e3b90a89ce8096f1dfb34518b7b74e6999df88f9769c73881ce14c520a419e3c"
+    },
+    {
+      "cut": "D",
+      "kind": "facebook",
+      "id": 463335340,
+      "uuid": "-7258500767228277787",
+      "dateTime": "2026-12-15T06:00:00",
+      "timezone": "America/Chicago",
+      "autoPublish": true,
+      "draft": false,
+      "networks": [
+        "facebook"
+      ],
+      "provider_statuses": [
+        "PENDING"
+      ],
+      "media_url": "https://static.metricool.com/planner/202612/7457339-file-3378669109855158061.mp4",
+      "source_sha256": "e3b90a89ce8096f1dfb34518b7b74e6999df88f9769c73881ce14c520a419e3c"
+    }
+  ],
+  "scheduled_network_targets": 8,
+  "gap_hours": 96,
+  "checks": [
+    {
+      "check": "Raw create receipts versus final packet",
+      "result": "PASS",
+      "detail": "All4actualresponse data objects match saved packet receipts exactly after removing only privatecreatorUserMail/creatorUserId fields; all4isErrorfalse."
+    },
+    {
+      "check": "Independent saved after-snapshot consistency",
+      "result": "PASS",
+      "detail": "All4packet receipts match actualsavedafterqueue objects after onlydisplayplannerUrl excluded; ids/UUIDs/dates/media/text/providerstatus/flags allagree."
+    },
+    {
+      "check": "Times and spread",
+      "result": "PASS",
+      "detail": "CDecember11 andDDecember15,2026 both06:00America/Chicago;96hours apart. Both06:00CST correspond12:00UTC. Everyrecordautopublishtrue,draftfalse."
+    },
+    {
+      "check": "Media mapping",
+      "result": "PASS_LOCAL_MAPPING",
+      "detail": "Cgeneral/Facebook shareoneCURL;Dgeneral/Facebook shareonedistinctDURL. Sourcehash mappings match independentlyrehashedunchangedlocalmasters. Remoteproviderbyteswerenotdownloaded/rehashed."
+    },
+    {
+      "check": "Metadata",
+      "result": "PASS",
+      "detail": "Starsappealonlyin2Facebookdescriptions; activePrintifystorefrontURLexactlyonce and#Glascoexactlyonceineachdescription. NativeIGReel/TikTokpublic/YouTubeshortpublic/FacebookReelfields are consistent withselectedtargets; no inventedlivepublication."
+    },
+    {
+      "check": "Other queue work",
+      "result": "PASS",
+      "detail": "All16originalfullnestedobjects exactlyequalafter-snapshot objects;onlyexpected4newidsadded. ExistingDistributionowner preserved inpacket."
+    },
+    {
+      "check": "Publication/cover limits",
+      "result": "PASS_HONEST_STATUS",
+      "detail": "All8networktargetsPENDING,packetactualPublishedfalse. Defaultvideo poster andpreviousgridcropcautionexplicitlyretained; neithernewcoverinstallation nor finalnativegridacceptanceclaimed."
+    }
+  ],
+  "source_masters_rehashed_unchanged": [
+    {
+      "filename": "24537.mp4",
+      "sha256": "a7b8bee74737918d66222d9e1c721fc05061c5edaefa951796d472c22a09651f",
+      "bytes": 192186987
+    },
+    {
+      "filename": "24536.mp4",
+      "sha256": "e3b90a89ce8096f1dfb34518b7b74e6999df88f9769c73881ce14c520a419e3c",
+      "bytes": 123160126
+    }
+  ],
+  "material_issues": [],
+  "required_scheduling_fixes": [],
+  "retained_notes": [
+    "Currentrecords are scheduledPENDING,notactualnativepublications. ExistingGS003/parent must collectrealplatformreceipts afterrelease.",
+    "Defaultposter/center-cropweaknessremainsroutinepackagingwork;lockedvideos unchanged andanyYouTube-thumbnail exclusionretained.",
+    "Afterpublicationpinnedcomments/@followersinstructions arefuturework,notverifiedinstalledpins ornotifications."
+  ],
+  "limits": [
+    "LOCALONLY: independently compared savedactualresponse/readback snapshots; nofreshremoteMetricool/nativeplatformcall made byreviewer.",
+    "RemoteURLmapping verified,notremotebyteidentity. Nativephone/grid/poster preview andactualpublicationremainunverified.",
+    "No postscreated/updated,emailsent,externalbrowser/providerjob orscheduleoperationperformedbyreviewer.",
+    "Rawcreatorcontactsnotcopiedintothisreview."
+  ],
+  "next_action": "Retainscheduledrecords andunchangedsourcefiles. Existingpublicationowner verifiesactualplatformoutcomesandrecordsreceipts;continuealready-authorizedroutinepackagingwithoutredundantownerapproval."
+}
