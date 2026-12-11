@@ -1,0 +1,126 @@
+{
+  "schema": "DadX-Theme-Independent-Visual-Review-3",
+  "reviewer": "/root/dadx_art_review",
+  "reviewed_at_utc": "2026-12-11T00:22:37.938860+00:00",
+  "decision": "RESTORATION_STAGE_READY",
+  "overall_store_readiness": "NOT_READY",
+  "scope": "Narrow saved homepage/header/footer and empty-cart restoration. This is not acceptance of a complete storefront, opening, live publication or checkout.",
+  "store": "0mbvzw-au.myshopify.com",
+  "theme_id": "gid://shopify/OnlineStoreTheme/190372151395",
+  "saved_version_parent_receipt": "0cf2a8d6539c1fc215a38d92e23121c78484c731",
+  "save_state_parent_receipt": {
+    "awaiting_publish_files": 12,
+    "pending": [],
+    "push_errors": [],
+    "published": false
+  },
+  "source_receipts_parent_supplied": {
+    "sections/footer-group.json_sha256": "1379d6dd4b539f6f8d1e0f131d00040c6e45912be40651d2a68216c7cfa51fd8",
+    "newsletter_source_hash_last_reported_unchanged": "ac33eca04a66feb1d2c53b769a43950ba08dceda1930472a80fa5a2775639043",
+    "input_text_color": "#14251B",
+    "policy_min_block_size": "44px",
+    "source_verification_limit": "Parent reconfirmed native source and saved version. Reviewer made no external/native source calls during this local-only review; source facts are parent receipts, not independent source reads."
+  },
+  "independently_viewed_and_hashed_artifacts": [
+    {
+      "path": "/workspace/scratch/3f4c65d9dcdc/dadx_build/review/desktop_r3.webp",
+      "sha256": "c5c02768ff33fb3e26f91ca7b962e93553ea8637ab1baeef64162c5e5567bbbf",
+      "bytes": 22818,
+      "width": 1440,
+      "height": 691
+    },
+    {
+      "path": "/workspace/scratch/3f4c65d9dcdc/dadx_build/review/mobile_r3.webp",
+      "sha256": "b4c81ee40f055a7e000b84aa38f3778581022de039665efc63acad5d25a56d3e",
+      "bytes": 19966,
+      "width": 390,
+      "height": 779
+    },
+    {
+      "path": "/workspace/scratch/3f4c65d9dcdc/dadx_build/review/cart_mobile_r3.webp",
+      "sha256": "0651fb253584e8adbff6cf721ed9d49eb191999be035845d9fb7ceb75317cec9",
+      "bytes": 18198,
+      "width": 390,
+      "height": 779
+    }
+  ],
+  "resolved_issues": [
+    {
+      "issue": "Newsletter placeholder contrast/render mismatch",
+      "decision": "PASS_VISUAL_RECHECK",
+      "finding": "R3 placeholder is visibly darker in desktop and both mobile pages. Homepage placeholder ROI differs from R2 by2419 pixels; expected correction now appears in actual rendered evidence."
+    },
+    {
+      "issue": "Small faint footer legal text",
+      "decision": "PASS_VISUAL_RECHECK",
+      "finding": "Copyright and Terms and Policies remain larger, dark and readable at390px and1440px. Parent reports16px explicit forest styling."
+    },
+    {
+      "issue": "Policy tap target",
+      "decision": "PASS_RECEIPT_AND_VISUAL_SPACING",
+      "finding": "Parent reports44px minimum block size; generous rendered spacing remains visible. Actual DOM hitbox and touch/keyboard interaction were not independently exercised."
+    },
+    {
+      "issue": "Fake cart recommendation products",
+      "decision": "PASS_VISUAL_RECHECK",
+      "finding": "Actual cart_mobile_r3 shows an honest empty cart and Continue shopping action; no sample Product title/$19.99 cards are visible."
+    }
+  ],
+  "placeholder_render_diagnostics": {
+    "sample_roi_source_coordinates": {
+      "x_start": 44,
+      "x_end": 175,
+      "y_start": 582,
+      "y_end": 606
+    },
+    "mobile_r3": {
+      "darkest_sampled_rgb": [
+        87,
+        85,
+        72
+      ],
+      "maximum_sampled_pixel_contrast_to_ivory": 6.445753979658574,
+      "pixels_at_least4p5": 87,
+      "contrast_99p5_percentile": 5.615015993764004,
+      "versus_r2_identical": false,
+      "versus_r2_differing_pixels": 2419
+    },
+    "cart_mobile_r3": {
+      "darkest_sampled_rgb": [
+        91,
+        88,
+        77
+      ],
+      "maximum_sampled_pixel_contrast_to_ivory": 6.118511862402131,
+      "pixels_at_least4p5": 91,
+      "contrast_99p5_percentile": 5.471102830147603
+    },
+    "specified_14251B_on_F4EDE0_nominal_ratio": 13.766360181832933,
+    "interpretation": "The actual rendered core glyph pixels are now darker and exceed4.5:1 in this diagnostic. This supports the specific visible correction; lossy screenshot/antialias sampling is not a complete computed-style or WCAG conformance audit."
+  },
+  "what_works": [
+    "Both homepage widths and mobile empty cart render coherently without observed horizontal overflow or clipped text.",
+    "Forest, ivory and amber identity is consistent; DadX text brand, display heading and body copy read clearly.",
+    "Primary shopping actions are visually clear and large; newsletter stacks well on mobile.",
+    "Native navigation/search/account/cart controls are visually present with sensible spacing.",
+    "Empty catalog and missing artwork are represented honestly: no fake homepage goods, no enabled unconfirmed artwork hero."
+  ],
+  "phone_crop": "Current text content fits390px. Approved artwork is not installed/enabled, so no mobile artwork crop acceptance is claimed. Parent reports full-aspect/no-overlay hero preparation, which is not visually testable until a real store image exists.",
+  "remaining_stage_defects": [],
+  "known_opening_blockers_parent_receipt": {
+    "products_installed_exact": 0,
+    "inventory_as_of_utc": "2026-12-11T00:20Z (root-provided observation)",
+    "supplier_integration": "No Collective installation; merchant action remains required.",
+    "approved_artwork_store_file": "No confirmed image file; hero remains disabled.",
+    "fulfillment_payment_shipping_policy_checkout": "Not verified for opening.",
+    "publication": "Not published; no overall opening clearance.",
+    "milestones": "Parent reports M1 overdue with existing escalation00:18:51Z and M0 critical; reviewer did not read board independently in this local-only task."
+  },
+  "testing_limits": [
+    "LOCAL ONLY: independently viewed actual native screenshot copies and computed local hashes/pixel diagnostics. No Shopify/browser/email/imagegen calls or mutations.",
+    "No live DOM, keyboard/screenreader/focus, form submission, actual tap, link destination, physical Android, payment or checkout interaction.",
+    "Current native file hashes/version/save state and catalog/integration facts are parent-provided receipts.",
+    "Acceptance binds these screenshot hashes and stated saved version for restoration only; material later changes require focused recheck."
+  ],
+  "next_action": "Retain this completed restoration checkpoint. Continue independently authorized real catalog, merchant integration and confirmed artwork work; perform separate exact-version opening review when those gates are satisfied."
+}
