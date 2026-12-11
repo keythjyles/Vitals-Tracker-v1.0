@@ -16,7 +16,7 @@ test('dirty and writeback pages are retained in the conservative baseline',()=>{
 test('unavailable cgroup accounting fails closed and a smaller actual limit is retained',async()=>{
  const d=await readDerivativeMemory({read:async()=>{throw Error('not present');},rss:()=>40*MiB});const a=assessDerivativeHeadroom(d);assert.equal(a.accountingAvailable,false);assert.equal(a.canStartRender,false);assert.match(memoryBlockReason(a),/accounting is unavailable/);
  const small=assessDerivativeHeadroom({processRssBytes:20*MiB,cgroupLimitBytes:256*MiB,cgroupCurrentBytes:30*MiB,anonBytes:20*MiB,fileBytes:10*MiB,inactiveFileBytes:10*MiB});assert.equal(small.budgetBytes,256*MiB);assert.equal(small.canStartRender,false);
- const large=assessDerivativeHeadroom({processRssBytes:20*MiB,cgroupLimitBytes:2048*MiB,cgroupCurrentBytes:30*MiB,anonBytes:20*MiB,fileBytes:10*MiB,inactiveFileBytes:10*MiB});assert.equal(large.budgetBytes,DERIVATIVE_MEMORY_BUDGET,'existing plan budget cannot silently expand');
+ const large=assessDerivativeHeadroom({processRssBytes:20*MiB,cgroupLimitBytes:2048*MiB,cgroupCurrentBytes:30*MiB,anonBytes:20*MiB,fileBytes:10*MiB,inactiveFileBytes:10*MiB});assert.equal(large.budgetBytes,2048*MiB,'conditional support requires an observed numeric capacity limit');
 });
 test('a missing or malformed limit fails closed even when current/stat succeed; literal max is known unlimited',async()=>{
  const probe=async limit=>readDerivativeMemory({read:async path=>{if(path.endsWith('memory.max')){if(limit===null)throw Error('limit unavailable');return limit;}if(path.endsWith('memory.current'))return String(80*MiB);if(path.endsWith('memory.stat'))return `anon ${40*MiB}\nfile ${40*MiB}\ninactive_file ${40*MiB}\n`;throw Error('unexpected path');},rss:()=>40*MiB});
@@ -39,4 +39,12 @@ test('RSS and anonymous/kernel floors survive clean cache credit and reclaim nev
  const rss=assessDerivativeHeadroom({...classified,processRssBytes:220*MiB});assert.equal(rss.nonReclaimableEstimateBytes,220*MiB);assert.equal(rss.canStartRender,false);
  const anon=assessDerivativeHeadroom({...classified,processRssBytes:50*MiB,anonBytes:200*MiB,shmemBytes:10*MiB});assert.equal(anon.nonReclaimableEstimateBytes,230*MiB);
  const bounded=assessDerivativeHeadroom({...classified,processRssBytes:10*MiB,cgroupCurrentBytes:80*MiB,anonBytes:10*MiB,slabReclaimableBytes:90*MiB});assert.ok(bounded.cleanFileCacheBytes<=80*MiB);assert.ok(bounded.reclaimableBytes<=80*MiB);assert.ok(bounded.nonReclaimableEstimateBytes>=10*MiB);
+});
+test('conditional 2 GiB support preserves 512 MiB admission and never promotes unknown or unlimited budgets',()=>{
+ const observed={processRssBytes:239*MiB,cgroupLimitBytes:512*MiB,cgroupCurrentBytes:239*MiB,anonBytes:239*MiB,fileBytes:0};
+ const unchanged=assessDerivativeHeadroom(observed);assert.equal(unchanged.budgetBytes,DERIVATIVE_MEMORY_BUDGET);assert.equal(unchanged.nonReclaimableEstimateBytes,239*MiB);assert.equal(unchanged.reserve.totalBytes,304*MiB);assert.equal(unchanged.projectedBytes,543*MiB);assert.equal(unchanged.headroomBytes,-31*MiB);assert.equal(unchanged.canStartRender,false);
+ const numeric=assessDerivativeHeadroom({...observed,cgroupLimitBytes:2048*MiB});assert.equal(numeric.budgetBytes,2048*MiB);assert.equal(numeric.nonReclaimableEstimateBytes,unchanged.nonReclaimableEstimateBytes);assert.deepEqual(numeric.reserve,unchanged.reserve);assert.equal(numeric.headroomBytes,1505*MiB);assert.equal(numeric.canStartRender,true);
+ const capped=assessDerivativeHeadroom({...observed,cgroupLimitBytes:4096*MiB});assert.equal(capped.budgetBytes,2048*MiB);assert.equal(capped.headroomBytes,numeric.headroomBytes);
+ const unlimited=assessDerivativeHeadroom({...observed,cgroupLimitBytes:null,cgroupLimitKnown:1,cgroupLimitUnlimited:1});assert.equal(unlimited.budgetBytes,512*MiB);assert.equal(unlimited.headroomBytes,unchanged.headroomBytes);assert.equal(unlimited.canStartRender,false);
+ const unknown=assessDerivativeHeadroom({...observed,cgroupLimitBytes:null,cgroupLimitKnown:0,cgroupLimitUnlimited:0});assert.equal(unknown.budgetBytes,512*MiB);assert.equal(unknown.accountingAvailable,false);assert.equal(unknown.canStartRender,false);
 });
