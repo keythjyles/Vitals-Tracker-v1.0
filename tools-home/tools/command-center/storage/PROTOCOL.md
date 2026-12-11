@@ -1,9 +1,17 @@
+## Active production-family protection · owner P0 December 11, 2026
+
+Every immutable original and its descendants, branches, covers, recipes, lineage and delivery receipts remain a permanent family. Active family members and containing ancestor folders are protected from routine Trash, cleanup, moves and synchronization removal even if a stale catalog labels them disposable or another object has identical bytes. Export, upload and preview never authorize deleting source. Apply [the current family/recovery procedure](../methods/PRODUCTION_FAMILY_DELIVERY_R1.md). Deletion or archival requires the established policy and an explicit recoverable disposition with exact identity/dependency evidence. Preserve originals and active deliverables. Review any provider operations against current family membership, not filename similarity; audit actual provider logs before attributing cause. Existing approved cleanup of independently verified unrelated waste remains within its exact policy. This extension creates no cleanup restart, new worker or schedule.
+
 # GS Storage Management · GS-TOOL-STORAGE · R1
 
 Owner direction: GS COMMAND HANDOFF — Storage Management & Asset Lifecycle Agent,
-December 6, 2026. Keyth additionally clarified: **Obvious obsolete rerenders do not
-require individual cleanup approval.** Routine reversible cleanup is authorized
-within the preservation, completion, dependency and retention checks below.
+December 6, 2026, followed by the latest direct correction: **Aggressive bulk cleanup
+must reclaim actual space. “I did not say reversible. I need clean up.”** This
+supersedes the blanket reversible-only limit for verified disposable GS production
+waste. Supported permanent deletion of independently reviewed exact waste sets is
+authorized after current preservation, identity, dependency and retention checks.
+Obvious obsolete rerenders require no individual cleanup approval. Names and age
+alone never establish waste. No conversation or unrelated-record deletion.
 
 ## Identity and oversight
 
@@ -22,7 +30,12 @@ Existing six workers, schedules, task owners and spending holds remain intact.
 
 GS00 manages priorities, exceptions and authority. The existing coordinator reads
 storage statistics and distinct exceptions through the same Command board.
-Suppress routine owner notifications, repetitive blockers and duplicate decisions.
+Suppress repetitive blockers and duplicate decisions. The owner's later explicit
+request, “Send me email reports of your progress and our stats,” authorizes meaningful
+completed-batch email updates and one daily statistics summary through the existing
+private owner mail route. Keep actual sent message/thread receipts and stable report
+references; reconcile uncertain delivery before any retry. Do not send unchanged
+hourly emails. The existing storage helper handles reporting without a new schedule.
 A scheduled checkpoint proves that one run happened, not continuous execution.
 
 ## Canonical locations
@@ -54,16 +67,24 @@ personal names remain outside public GitHub requests and public asset search.
 | D | Verified intermediate renders, test mixes, temporary composites and superseded previews | Seven days after verified project completion |
 | D disposable | Verified failed exports and disposable test files | 48 hours after classification and first verified dependency check |
 | E | Unclassified, disputed or uncertain files | Hold until resolved |
-| Quarantine | Recoverable removal or verified lossless archive | At least 30 days where supported; no automatic permanent purge |
+| Provider recovery | Native Trash or an expressly needed recovery archive | Report separately from actual reclamation; do not create redundant recovery copies or hold confirmed disposal only to fill a quarantine period |
 
 Names may route review, never prove duplication or D classification. Protect active
 files, legal/medical/financial records, household documents, family photos and
 conversation history. Native protected research reports and Site projections are
 outside this cleanup authority. Never delete a ChatGPT conversation to remove a
-render. Never empty provider Trash or permanently delete under this policy.
+render. Permanent cleanup is limited to independently reviewed, verified disposable
+GS items with exact owner-scope, current target, preserved-value and provider-outcome
+evidence. A whole-Trash purge that includes unrelated or unresolved material is not
+authorized.
 
-The pure engine forces `permanentDeletionAuthorized:false`. No per-file approval
-flag is required for eligible routine rerenders. Uncertain ownership stays E; only
+The original reversible adapter remains bounded and is not a blanket purge route.
+Scoped external permanent receipts must use the current verified DELETE/batch
+contract, with an immutable reviewed manifest and truthful exact provider outcomes;
+never label a permanent deletion TRASH or fabricate a whole-project completion.
+No per-file approval flag is required for eligible routine rerenders. A reviewed
+obsolete component or closed reproducible materialization can be disposed on its
+own preservation/dependency evidence. Uncertain ownership stays E; only
 genuinely missing authority or consequential decisions go through GS00's existing
 signed, stable-reference DECISION REQUIRED process.
 
@@ -180,10 +201,12 @@ objects, current IDs/revisions/hashes and live project state. It journals an int
 before one conditional `delete_v2` using `parent_rev`. Every unresolved provider
 identity blocks a new mutation even with another event ID. Reconcile an uncertain
 outcome by exact current metadata/deleted state; never blindly resend. Existing
-successful per-file receipts survive a lost final operation save. No permanent
-delete route exists.
+successful per-file receipts survive a lost final operation save. This Dropbox
+adapter remains recoverable-only; it is not a permanent-delete executor.
 
-Drive/native ChatGPT reversible cleanup uses the supported connected tools. Save
+Drive permanent deletion uses the supported connected delete tool; native ChatGPT
+currently exposes only recoverable Trash and no supported version-pruning or
+hard-purge action. Do not claim those limitations were removed. Save
 the exact intent first, preserve stable IDs and current evidence, inspect each
 individual provider result, and record the actual receipt through the guarded
 external-transaction action. Do not substitute file-name lookalikes. A provider
@@ -219,7 +242,13 @@ and trends retain their actual observation times.
 Alert GS00 only for meaningful capacity risk, significant proved savings, missing
 permissions, unresolved ownership or risk to valuable material. A missing service
 API/capacity field stays unknown. Supported access is measured, never invented.
-Default to no owner message when the run produces no material exception.
+Keep routine statistics on Command. Send requested owner email after meaningful
+completed batches and a daily summary on the first existing hourly run at or after
+14:00 America/Chicago. Use the private established owner recipient and sender in the
+saved automation prompt; never publish those contacts in request files. Initial
+GS-STORAGE-20261206-P01 is already sent and must not be resent. Separate permanently
+removed logical bytes, Trash/quarantine bytes and measured quota/local allocation
+reclamation in every report.
 
 ## Verification and release
 

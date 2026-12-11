@@ -1,0 +1,165 @@
+{
+  "schema": "GS-P0-Lineage-Delivery-Audit-1",
+  "reviewerSessionId": "GS-A0-20261211T215902043Z-0E97EF55",
+  "observedAt": "2026-12-11T22:00:52.142016+00:00",
+  "scope": "Read-only independently observed source/manifests/code and existing automation prompt/result; not a provider activity-log attribution",
+  "source": {
+    "path": "/workspace/scratch/4fdf27d67fc0/sources/Coach_Hank_Red_Line_Placement_R7.mp4",
+    "name": "Coach_Hank_Red_Line_Placement_R7.mp4",
+    "bytes": 58275786,
+    "sha256": "62df28f24df1d7cec22ba55e288949e07e1b7d1b89bb5266941cb98159c13be7"
+  },
+  "final": {
+    "path": "/workspace/scratch/4fdf27d67fc0/deliverables/final/1_Coach_Hank_Red_Line_Placement_R7.mp4",
+    "name": "1_Coach_Hank_Red_Line_Placement_R7.mp4",
+    "bytes": 67719738,
+    "sha256": "146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848"
+  },
+  "excludedOldSameName": {
+    "path": "/workspace/scratch/4fdf27d67fc0/deliverables/1_Coach_Hank_Red_Line_Placement_R7.mp4",
+    "bytes": 72862809,
+    "sha256": "cd8e9d57999cb1384a26f1dc2ae401b4c761de957fd3dcbd50a86596cddb1ee0"
+  },
+  "provenanceFiles": [
+    "sources/5TA_source_provenance.json",
+    "engine_work/source_record.json",
+    "deliverables/final/1_Coach_Hank_Red_Line_Placement_R7.manifest.json",
+    "deliverables/1_5TA_Delivery_Receipt.json"
+  ],
+  "findings": [
+    {
+      "severity": "HIGH",
+      "finding": "Existing Drive Manager direct trash action has no active production-family guard; parent folders can be trashed as individual items.",
+      "evidence": "drive-manager.mjs change() lines151-156",
+      "attribution": "Capability gap only, not proof it executed against missing files."
+    },
+    {
+      "severity": "HIGH",
+      "finding": "Existing derivative mirror creates root by projectId and returns preview webViewLink plus authenticated API byte verification, without family root-hash or native/phone recipient download proof.",
+      "evidence": "drive-manager.mjs derivativeStore() folder()/mirror() lines350-388"
+    },
+    {
+      "severity": "HIGH",
+      "finding": "Old same-name local render differs from exact reviewed delivery bytes; source matching must use exact hashes.",
+      "evidence": "Independent SHA-256/size reads"
+    },
+    {
+      "severity": "LIMITATION",
+      "finding": "Original failed delivery was absent active listing and screenshot showed Delete forever, but actual native Trash state/cause/actor was not established by original record.",
+      "evidence": "methods/examples/DRIVE_DOWNLOAD_RECOVERY_20261211.json"
+    },
+    {
+      "severity": "LIMITATION",
+      "finding": "Storage latest recorded run says active four5TA assets protected and no files removed; prompt explicitly protects active derivative/source and holds new cleanup until restart scope verified.",
+      "evidence": "automation Automation_69a3147511408191a0cc3b00a5c89c2c, actual run36a5b560-9750-8320-a066-629bdd7dd5c3 started21:23:08Z completed21:28:55Z"
+    }
+  ],
+  "rootCause": "NOT_ESTABLISHED_FROM_AVAILABLE_ACTIVITY_EVIDENCE",
+  "physicalPhoneDownload": "UNOBSERVED",
+  "changesMade": "No provider/files/source/code changes; own temporary QA registration only.",
+  "storageLedgerAudit": {
+    "sha256": "dbd39c76a8e58c8d3d9a0f98d7ebd8429271b33e7bff960864995006e7ee5746",
+    "bytes": 6261034,
+    "providerRevision": "0166262589577a60000000338214c31",
+    "indexedAssets": 6731,
+    "transactions": [
+      {
+        "id": "storage-native-trash-20261206-bee01",
+        "provider": "library",
+        "action": "TRASH",
+        "status": "COMPLETED",
+        "verified": true,
+        "sizeBytes": 22600083,
+        "at": "2026-12-06T18:39:12Z"
+      },
+      {
+        "id": "storage-local-compressed-20261206-16490",
+        "provider": "scratch",
+        "action": "QUARANTINE",
+        "status": "COMPLETED",
+        "verified": true,
+        "sizeBytes": 12542636,
+        "at": "2026-12-06T19:02:03.128142+00:00"
+      }
+    ],
+    "operationsCount": 12,
+    "targetedDriveTrashTransactionCount": 0,
+    "limits": "Existing ledger only; absence of a recorded transaction cannot rule out external or unlogged changes."
+  },
+  "oldDriveRevisions": [
+    {
+      "modifiedTime": "2026-12-11T19:43:35.129Z",
+      "size": 72862809,
+      "originalFilename": "1_Coach_Hank_Red_Line_Placement_R7.mp4"
+    },
+    {
+      "modifiedTime": "2026-12-11T20:17:01.831Z",
+      "size": 67719738,
+      "originalFilename": "1_Coach_Hank_Red_Line_Placement_R7.mp4"
+    }
+  ],
+  "revisionAttributionLimit": "Google identifies connected owner account as revision modifier; revisions do not attribute Trash operation or specific agent.",
+  "guardIndependentReview": {
+    "createdAt": "2026-12-11T22:04:24.649520+00:00",
+    "initialDriveSha256": "596d0f885c83a0973ae952669e8d71bba572bd6b6dbb886307131664ef849775",
+    "initialStatus": "FIX",
+    "severity": "HIGH",
+    "issue": "Missing parents in exact protected source metadata allowed containing-folder Trash",
+    "reproduction": "storage_guard_independent.test.mjs second test, complete:true/provider PATCH observed under isolated fixture",
+    "creatorFix": "Verified account-root ID and strict non-root ancestry/returned-ID validation",
+    "recheckedDriveSha256": "8defa467f1b925d311ca49f8e0e492ccdc007c59d9c54f1b957575c4c12e0c12",
+    "storageLifecycleSha256": "09c06db38f39fc6bf6520077406114af69f317ec566f42e96e386c1667b9c9c8",
+    "testCommand": "node --test independent_qa/storage_guard_independent.test.mjs repo/tools-home/services/previewlock-api/drive-manager.test.mjs repo/tools-home/services/previewlock-api/storage-lifecycle.test.mjs",
+    "observedTests": 48,
+    "passed": 48,
+    "failed": 0,
+    "reviewStatus": "PASS_WITHIN_FIXTURE_AND_EXACT_CODE_SCOPE",
+    "limits": [
+      "Real provider mutation not performed",
+      "Root live callback wiring not yet tested",
+      "Final derivativeStore changes pending exact-version independent review"
+    ]
+  },
+  "independentRealProviderDownload": {
+    "observedAt": "2026-12-11T22:06:08.841340+00:00",
+    "folderId": "1U3OaOH1HoD5fhr_9mA8tAH03p1pz3u3y",
+    "folderName": "Coach_Hank_Red_Line_Placement_R7",
+    "surface": "Existing connected owner Google Drive raw download, materialized exact bytes independently",
+    "source": {
+      "fileId": "1OTx0mxkU6LBmliW-n_IEa-jT4M_dgP_6",
+      "filename": "Coach_Hank_Red_Line_Placement_R7.mp4",
+      "bytes": 58275786,
+      "sha256": "62df28f24df1d7cec22ba55e288949e07e1b7d1b89bb5266941cb98159c13be7",
+      "hashMatch": true,
+      "activeFolderListed": true,
+      "canDownload": true,
+      "shared": false
+    },
+    "final": {
+      "fileId": "1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX",
+      "filename": "1_Coach_Hank_Red_Line_Placement_R7.mp4",
+      "bytes": 67719738,
+      "sha256": "146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848",
+      "hashMatch": true,
+      "activeFolderListed": true,
+      "canDownload": true,
+      "shared": false
+    },
+    "providerUrl": "https://drive.google.com/file/d/1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX/view",
+    "downloadUrlTest": {
+      "url": "https://drive.google.com/uc?export=download&id=1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX",
+      "role": "Unauthenticated browser-equivalent HTTP request",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "redirectOrigin": "https://accounts.google.com/v3/signin/identifier",
+      "mp4": false,
+      "result": "SIGNIN_REQUIRED_NOT_A_VERIFIED_NATIVE_DOWNLOAD"
+    },
+    "limits": [
+      "Connector gives temporary signed intermediate URLs only, not stable provider webContentLink",
+      "No signed-in native browser download test",
+      "Physical Android save unobserved",
+      "Raw trashed/downloadRestrictions fields omitted by metadata normalization; active listing and can_download are observed, explicit native Trash flag remains unknown"
+    ]
+  }
+}

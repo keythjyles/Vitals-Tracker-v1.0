@@ -82,7 +82,7 @@ test('cutover requires a persisted scheduled check-in from every existing helper
  }
  const final=applyGithubBoardRequest(state,admin,source('command','finalize-fixture-0001')).next;
  assert.equal(final.authority.state,'COMMAND');
- assert.equal(Object.keys(final.sessions).length,19);
+ assert.equal(Object.keys(final.sessions).length,13+Object.keys(HELPERS).length);
  assert.equal(applyGithubBoardRequest(final,admin,source('command','finalize-fixture-0001')).next,final);
  assert.throws(()=>applyGithubBoardRequest(final,{schema:'GS-Command-Request-1',operation:'delete'},source('command','delete-fixture-00001')),/invalid_migration_operation/);
 });

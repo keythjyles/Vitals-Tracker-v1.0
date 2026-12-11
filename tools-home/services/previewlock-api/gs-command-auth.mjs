@@ -62,7 +62,7 @@ export function createCommandAuth({env = process.env, request = fetch, clock = D
  }
  async function route(req, res, url) {
   const path = url.pathname;
-  if (path === '/api/gs-command/session' && req.method === 'GET') return respond(res, 200, {connected: Boolean(authenticate(req)), signInAvailable: configured, version: 7});
+  if (path === '/api/gs-command/session' && req.method === 'GET') return respond(res, 200, {connected: Boolean(authenticate(req)), signInAvailable: configured, version: 8.1});
   if (path === '/api/gs-command/logout' && req.method === 'POST') {
    if (!authenticate(req)) return respond(res, 401, {error: 'unauthorized'});
    return respond(res, 200, {disconnected: true}, {'set-cookie': cookie(cookieName, '', 0)});

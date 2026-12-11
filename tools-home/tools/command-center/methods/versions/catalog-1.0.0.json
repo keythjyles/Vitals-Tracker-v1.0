@@ -1,0 +1,216 @@
+{
+  "schema": "GS-Methods-Catalog-1",
+  "version": "1.0.0",
+  "title": "GS Methods Library",
+  "authorizationRef": "Keyth, December 11 2026: Build the GS Methods Library into our existing Command system; start with completion/delivery, thumbnails and narration preservation; ensure every agent uses them.",
+  "effectivePolicy": "Apply on the next execution. Preserve historical records and already authorized exact releases. Acknowledgment, use, independent verification and audience results are separate evidence.",
+  "lifecycle": [
+    "experimental",
+    "validated",
+    "retired"
+  ],
+  "promotion": "A proposed change is committed with its problem, exact before/after versions, real output and regression evidence, and independent review. GS00 adopts it within existing owner authority. Never rewrite a version already used. Validated requires successful real use and independent exact-output verification; a schema test or export alone is insufficient.",
+  "methods": [
+    {
+      "id": "GS-METHOD-DELIVERY",
+      "version": "1.0.0",
+      "title": "Completion and verified delivery",
+      "status": "experimental",
+      "scope": "Every GS deliverable, handoff, publication and completion claim.",
+      "document": "DELIVERY_R1.md",
+      "inputs": [
+        "Exact authorized scope and expected destination/outcome.",
+        "Original owner and creator identities; independent reviewer.",
+        "Exact output names, immutable versions, SHA-256 and byte sizes; rebuild/source manifest.",
+        "Actual provider save, destination and independent readback evidence."
+      ],
+      "steps": [
+        "Read current Command authority, owner instructions and this exact method version; reconcile prior uncertain operations before retry.",
+        "Define the requested outcome and its evidence before execution. Keep prepared, exported, reviewed, delivered, scheduled and published states separate.",
+        "Preserve originals, final and reusable components, recipe and index in the existing destinations; follow project backup requirements.",
+        "Bind independent review to exact output/hash plus associated cover and metadata; send routine defects to the creator and recheck the corrected version.",
+        "Verify the destination save/identity and independent readback against exact source bytes; public board records carry only sanitized references.",
+        "For finished GS media, send the individual product through the existing authorized owner-email workflow and retain its actual receipt. Preserve exact email draft review requirements.",
+        "Record the actual outcome and per-destination receipts. A social release requires real native/provider IDs and visibility; a private draft or pending scheduler row is not published.",
+        "At interruption save exact completed work, pending operation, stable attempt ID, blocker and next action. Reconcile outcome before retry."
+      ],
+      "acceptance": [
+        "Manifest hash/size/name/version match the exact output.",
+        "Destination, provider object/receipt and independent readback are recorded.",
+        "Independent exact-version review passed within stated capability limits.",
+        "Requested outcome is supported by real evidence; pending dependencies remain explicit.",
+        "Individual completion email and required backups are separately evidenced where applicable."
+      ],
+      "knownFailures": [
+        "Completion claimed from a saved prompt, render, link or submitted request.",
+        "Private draft or scheduled post reported as live.",
+        "Creator review passed off as independent review.",
+        "Unknown delivery retried with a new ID, creating duplicates.",
+        "Old review or receipt applied to revised bytes; originals or rebuild kit omitted."
+      ],
+      "examples": [
+        {
+          "ref": "../production/PROTOCOL.md",
+          "note": "Existing exact-artifact/four-platform/delivery gates; this R1 adds common method evidence."
+        },
+        {
+          "ref": "../production/bundle_requests.py",
+          "note": "Existing provider metadata and raw-download verification helper; validate its exact current output before use."
+        }
+      ],
+      "evidence": {
+        "required": [
+          "version",
+          "targetSha256",
+          "destination",
+          "providerReceiptRef",
+          "readbackRef",
+          "observedAt",
+          "outcome",
+          "targetBytes"
+        ],
+        "outcomes": [
+          "DELIVERED",
+          "SCHEDULED",
+          "PUBLISHED"
+        ]
+      }
+    },
+    {
+      "id": "GS-METHOD-THUMBNAIL",
+      "version": "1.0.0",
+      "title": "Readable portrait thumbnails and crop verification",
+      "status": "experimental",
+      "scope": "GS covers, thumbnails, title graphics and their intended phone/platform crops.",
+      "document": "THUMBNAIL_R1.md",
+      "inputs": [
+        "Exact associated production and intended platform/account.",
+        "Approved recognizable character/source image and owner wording.",
+        "Portrait master, current intended crop shapes and actual placement controls.",
+        "Independent reviewer and phone-size preview."
+      ],
+      "steps": [
+        "Inspect the exact production, existing cover and current owner instructions. Build an individual integrated design for that image.",
+        "Deliver a portrait 9:16 master. Use dominant large bright yellow and pure white type, no border, and a clear hierarchy unless the owner specifies otherwise.",
+        "Keep all required lettering inside the intended grid crop while making it as large as readable composition permits. Safe means inside the crop, not tiny.",
+        "Preview the exact master at phone display size and each actual platform/grid crop; include square and 4:5 only as verification previews when applicable.",
+        "Check face/subject visibility, line breaks, contrast, text bounds and overlays. Do not infer crop acceptance from the full portrait.",
+        "Independent reviewer checks exact hash at phone size and every intended crop. Record the real preview references and any native-preview limitation.",
+        "Install only within the existing authorized scope; verify saved native state. Preserve excluded YouTube thumbnail uploads and never delete/repost just to replace a cover."
+      ],
+      "acceptance": [
+        "Final master is 9:16 portrait and bound to the intended production.",
+        "Typography is visibly large/readable at the reviewed phone width; all required words survive every intended crop.",
+        "Bright yellow/white and no border follow current owner direction; image-specific design is retained.",
+        "Independent review identifies each actual crop/phone preview and any native-overlay limitations.",
+        "Preparation, installation and actual publication are reported separately."
+      ],
+      "knownFailures": [
+        "Safe-zone lettering shrunk until unreadable.",
+        "A square proof delivered as the master.",
+        "Full-frame review substituted for actual grid crops.",
+        "One batch label pasted onto unrelated images.",
+        "Wrong source/cover/account, unrequested YouTube upload or delete/repost."
+      ],
+      "examples": [
+        {
+          "ref": "../OPERATING_INSTRUCTIONS.md",
+          "note": "Current owner portrait/large saturated yellow and white cover instructions supersede older art directions."
+        },
+        {
+          "ref": "../production/PROTOCOL.md",
+          "note": "Existing mobile-crop review requirement; a generated full portrait alone is not acceptance."
+        }
+      ],
+      "evidence": {
+        "required": [
+          "version",
+          "targetSha256",
+          "portrait",
+          "phoneWidth",
+          "phonePreviewRef",
+          "crops",
+          "observedAt",
+          "productionSha256",
+          "width",
+          "height"
+        ],
+        "cropFields": [
+          "platform",
+          "shape",
+          "previewRef",
+          "readable",
+          "textInside"
+        ]
+      }
+    },
+    {
+      "id": "GS-METHOD-NARRATION",
+      "version": "1.0.0",
+      "title": "Preserve the complete narration take",
+      "status": "experimental",
+      "scope": "Every GS narration audition, selected take and reusable voice/cue lesson.",
+      "document": "NARRATION_R1.md",
+      "inputs": [
+        "Current owner-approved spoken script and separately cued script.",
+        "Actual provider voice/model/settings and generation/history reference, where exposed.",
+        "Actual generated original audio and the selected take identity.",
+        "Owner assessment/audition notes, listening coverage and save/readback receipts."
+      ],
+      "steps": [
+        "Retrieve the latest authorized script/master. Preserve all approved spoken wording and punctuation; compare the cue-stripped script with that baseline.",
+        "Separate spoken copy, provider cues and production-only directions. Preserve purposeful pauses/edit spaces; use audition feedback rather than guessing emotive intent.",
+        "Capture exact voice ID, model, available settings, generation/history ID and observation time. Record unavailable values with a reason; never fabricate or replace exact values from memory.",
+        "Save clean script, cued script, settings, actual original audio and audition notes as one indexed take package. Keep selected and rejected/historical takes distinct.",
+        "Preserve actual winning audio; matching settings alone do not preserve a performance. Store originals and separately named processed derivatives with parent hashes and recipe.",
+        "Independently verify the package manifest, actual saved hashes/readbacks and spoken-copy equality. Listen when capability allows; record honest audio/performance limits.",
+        "Mark a cue finding experimental until another actual audition supports it. A text review passes the text/package only and cannot establish voice-performance approval."
+      ],
+      "acceptance": [
+        "Clean and cued scripts plus actual audio, settings and notes are present with exact hashes/locations.",
+        "Selected take/voice/model/settings are source-bound; unavailable provider values have explicit reasons.",
+        "Approved spoken copy is unchanged after removing only intended cues.",
+        "Original and processed audio are distinct and recoverable.",
+        "Review states actual listening/coverage; exceptional cue findings are tied to the heard take."
+      ],
+      "knownFailures": [
+        "Script or cues saved without the actual audio.",
+        "Voice/model/settings reconstructed from memory.",
+        "A cue edit changes approved spoken copy.",
+        "Production-only directions accidentally spoken.",
+        "Text/schema pass claimed as listened-to performance acceptance; audition mistaken for release approval."
+      ],
+      "examples": [
+        {
+          "ref": "../protocols/INCHAT_MIXLOCK.md",
+          "note": "Exact spoken level/settings and source recovery; no assumed unsubmitted client state."
+        },
+        {
+          "ref": "../OPERATING_INSTRUCTIONS.md",
+          "note": "Existing source-bound audio and current owner copy/cue preferences; project-specific settings override examples."
+        }
+      ],
+      "evidence": {
+        "required": [
+          "version",
+          "targetSha256",
+          "voiceId",
+          "modelId",
+          "settings",
+          "generationRef",
+          "assets",
+          "scriptEqualityRef",
+          "observedAt",
+          "productionSha256"
+        ],
+        "assetRoles": [
+          "script",
+          "cuedScript",
+          "audio",
+          "settings",
+          "notes"
+        ]
+      }
+    }
+  ]
+}
