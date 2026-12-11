@@ -80,9 +80,10 @@ export function requireCompletionUses(state, actor, ids, completedWork) {
  need(obj(completedWork) && nonempty(completedWork.id,200) && hash(completedWork.sha256) && ['DELIVERED','SCHEDULED','PUBLISHED'].includes(completedWork.outcome), 'methods_exact_completion_target_required',409);
  need(Array.isArray(ids) && ids.length > 0 && ids.length <= 20 && new Set(ids).size === ids.length, 'methods_verified_completion_uses_required',409);
  const uses = ids.map(id=>state.methodLibrary.uses[id]);
- need(uses.every(u=>u?.review?.verified === true && (u.creatorId===actor.sessionId || u.review.reviewerId===actor.sessionId)), 'methods_verified_completion_uses_required',409);
+ need(uses.every(u=>u?.review?.verified === true), 'methods_verified_completion_uses_required',409);
  const delivery = uses.find(u=>u.methodId==='GS-METHOD-DELIVERY' && u.target.id===completedWork.id && u.target.sha256===completedWork.sha256 && u.evidence.outcome===completedWork.outcome);
  need(delivery,'methods_matching_completion_delivery_required',409);
+ need(delivery.creatorId===actor.sessionId || delivery.review.reviewerId===actor.sessionId,'methods_completion_participant_required',403);
  const needed = delivery.target.kind==='video' ? ['GS-METHOD-THUMBNAIL','GS-METHOD-NARRATION'] : delivery.target.kind==='cover' ? ['GS-METHOD-THUMBNAIL'] : delivery.target.kind==='narration' ? ['GS-METHOD-NARRATION'] : [];
  for(const id of needed){
   const relation=delivery.evidence.related?.[id], use=uses.find(u=>u.id===relation?.useId);

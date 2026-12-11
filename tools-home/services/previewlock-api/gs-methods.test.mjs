@@ -16,7 +16,7 @@ const target={id:'synthetic-code',kind:'code',name:'synthetic-output.json',bytes
 const delivery=(t=target)=>({version:'1.0.0',targetSha256:t.sha256,targetBytes:t.bytes,outputName:t.name,observedAt:now,destination:t.url,providerReceiptRef:'Synthetic provider identity',readbackRef:'PRIVATE-READBACK-SENTINEL',outcome:'DELIVERED'});
 const use=s=>emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target,evidence:delivery()});
 const lastUse=s=>Object.values(s.methodLibrary.uses).at(-1);
-const reviewProps=s=>({useId:lastUse(s).id,fingerprint:lastUse(s).fingerprint,readiness:'PASS',reviewRef:'Synthetic exact-output review',limits:[],checks:METHODS_CATALOG.methods[0].acceptance.map((_,i)=>({criterion:i+1,result:'PASS',evidenceRef:'Synthetic criterion evidence '+i}))});
+const reviewProps=s=>({useId:lastUse(s).id,fingerprint:lastUse(s).fingerprint,readiness:'PASS',reviewRef:'Synthetic exact-output review',limits:[],checks:METHODS_CATALOG.methods.find(m=>m.id===lastUse(s).methodId).acceptance.map((_,i)=>({criterion:i+1,result:'PASS',evidenceRef:'Synthetic criterion evidence '+i}))});
 const checkin=(status,extra={})=>({status,...(status==='DONE'?{completedWork:{id:target.id,sha256:target.sha256,outcome:'DELIVERED'}}:{}),text:'Actual synthetic test state',nextAction:'Synthetic next action',...extra});
 
 test('three versioned methods contain execution, acceptance, examples and known failures',()=>{
@@ -107,4 +107,18 @@ test('activated production path rejects missing methods and unbound PASS, preser
  s=emit(s,'production_review',{batchId,unitId,fingerprint:u.fingerprint,review:r},reviewer);u=s.production.batches[batchId].units[0];assert.equal(u.status,'POSTABLE');assert.equal(Object.keys(u.methodVersions).length,3);
  const pub=publicBoard(s,'r');assert.equal(pub.production.batches[batchId].units[0].artifact.methods['GS-METHOD-DELIVERY'].readbackRef,undefined);assert.ok(s.production.batches[batchId].units[0].artifact.methods['GS-METHOD-DELIVERY'].readbackRef);
  const changed=structuredClone(a);changed.methods['GS-METHOD-THUMBNAIL'].phonePreviewRef='Corrected exact phone preview';const fingerprint=u.fingerprint;s=emit(s,'production_artifact',{batchId,unitId,artifact:changed});u=s.production.batches[batchId].units[0];assert.notEqual(u.fingerprint,fingerprint);assert.equal(u.review,null);
+});
+
+test('specialized agents can aggregate independently verified exact related work but cannot reuse an older video version',()=>{
+ const mediaCreator=worker('04','METHOD05');let s=base();s=emit(s,'register',{sessionId:mediaCreator.sessionId,role:mediaCreator.role,workerType:'chat',sessionRef:mediaCreator.sessionId,label:'Synthetic specialized cover/narration creator'},mediaCreator);
+ s=ack(ack(ack(activate(s),mediaCreator),reviewer));const a=productionArtifact(),workId='specialized-video',video={id:workId,kind:'video',name:'video.mp4',bytes:200,sha256:a.media.sha256,url:a.media.url},cover={id:workId,kind:'cover',name:'cover.png',bytes:100,sha256:a.cover.sha256,url:a.cover.url};
+ s=emit(s,'method_use',{methodId:'GS-METHOD-THUMBNAIL',target:cover,evidence:a.methods['GS-METHOD-THUMBNAIL']},mediaCreator);const coverUse=lastUse(s).id;s=emit(s,'method_review',reviewProps(s),reviewer);
+ s=emit(s,'method_use',{methodId:'GS-METHOD-NARRATION',target:video,evidence:a.methods['GS-METHOD-NARRATION']},mediaCreator);const narrationUse=lastUse(s).id;const nr=reviewProps(s);nr.checks.forEach(c=>c.result='NOT_APPLICABLE');s=emit(s,'method_review',nr,reviewer);
+ const evidence={...delivery(video),noSpokenNarration:true,related:{'GS-METHOD-THUMBNAIL':{useId:coverUse,sha256:cover.sha256},'GS-METHOD-NARRATION':{useId:narrationUse,sha256:video.sha256}}};
+ s=emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target:video,evidence});const deliveryUse=lastUse(s).id;s=emit(s,'method_review',reviewProps(s),reviewer);
+ const props={methodUseIds:[coverUse,narrationUse,deliveryUse],completedWork:{id:workId,sha256:video.sha256,outcome:'DELIVERED'}};
+ assert.doesNotThrow(()=>emit(s,'checkin',checkin('DONE',props)));assert.throws(()=>emit(ack(s,helper),'checkin',checkin('DONE',props),helper),/methods_completion_participant_required/);
+ const revised={...video,sha256:'e'.repeat(64)};s=emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target:revised,evidence:{...evidence,targetSha256:revised.sha256}});const revisedUse=lastUse(s).id;s=emit(s,'method_review',reviewProps(s),reviewer);
+ assert.throws(()=>emit(s,'checkin',checkin('DONE',{methodUseIds:[coverUse,narrationUse,revisedUse],completedWork:{id:workId,sha256:revised.sha256,outcome:'DELIVERED'}})),/methods_exact_related_completion_use_required/);
+ assert.throws(()=>emit(s,'method_use',{methodId:'GS-METHOD-THUMBNAIL',target:cover,evidence:{...a.methods['GS-METHOD-THUMBNAIL'],applicable:false,reason:'Skip cover',applicabilityRef:'Synthetic'}}),/methods_not_applicable_requires_evidence/);
 });
