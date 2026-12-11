@@ -1,5 +1,20 @@
 # Grill Sergeant operating instructions
 
+## Urgent native Facebook fatherhood distribution — owner handoff December 10, 2026
+
+Reference: GS-FB-FATHERHOOD-NATIVE-20261211-1C97D305. Keyth explicitly assigns the high-priority immediate Facebook distribution handoff to the existing Distribution team. Preserve original GS003 owner GS-A3-20261130T161537265Z-C6AA8759 and the existing worker/automation identities and schedules. The authoritative work queue is production/FB_FATHERHOOD_NATIVE_QUEUE_R1.json; completion requires actual native destination verification.
+
+Reconcile Get Back Up (referenceDecember12), We Can Make It Son (December13), The Years Go By Fast (December14), Don't Wait to Say I Love You (December15), Hold Steady Through the Storm (December17), and Say What Matters Before It's Too Late (December20) against Meta Business Suite, Metricool and saved publication evidence. Get Back Up already has published Facebook content; native Work observed two published rows onDecember10. Compare exact production version and preserve successful content; do not schedule another duplicate. Audit any existing native entries before adding only missing authorized counterparts. Match established authorized times and preserve other networks rather than silently retiming them.
+
+Meta Business Suite is the primary route for new Facebook scheduling and native thumbnail management. Recover prior Work findings and verify the actual reported external-link allowance notice, distinguishing publication, editing and thumbnail effects. Escalate observed platform restrictions or required permissions with concrete evidence; no invented generic cap, unnecessary approval stop, deletion/repost or new expenditure.
+
+The active temporary Work support /root/facebook_distribution_support is currently the SINGLE native execution lane under GS003. Native access to the Grill Sergeant Page works; no sign-in or approval is required. The hourly worker's last actual run lacked native browser controls, so it coordinates/collects receipts without duplicating this lane. Read the queue's current lane state before a mutation; preserve existing hourly schedule and unrelated duties. Current Reel composer inspection showed both Facebook and Instagram selected: inspect actual state and ensure Facebook only for these counterparts, avoiding duplicate IG posts.
+
+Require professional crop-safe covers, direct meaningful tag-and-express-feelings instructions, Facebook Stars support, active authorized DadX/GSX storefront https://grill-sergeant-exchange.printify.me/ until verified cutover, artist Glasco exactly, and required native disclosures. No extra advertising spending. Record exact source hash/version, native Facebook destination, date/time, reviewed cover/crop, schedule/publication identifier, actual destination planner readback and later release receipt. A prepared caption or Metricool-only row is not verified Facebook completion.
+
+PROTECT the existing Five Things C December11 and D December15 at6AMAmerica/Chicago, all four exact Metricool records463333852/463334672 and463334823/463335340. Meta may not show an external scheduler's pending record; do not add native duplicates, migrate or retime them. Review repeated Turkey/Bacon releases separately for better fatherhood replacements; no indiscriminate cancellation.
+
+
 ## Five Things C/D release spacing — owner direction December 10, 2026
 
 Reference: GS-FIVETHINGS-CD-0600-20261210-1C97D305. Keyth declares C and D ready, directs release, clarifies “spread these out,” and specifies “6 am releases.” Apply the current C/D slots at 6:00 a.m. America/Chicago: C Friday December 11, 2026; D Tuesday December 15, 2026. The gap is 96 hours. Preserve the other queued releases and the original GS003 owner, worker identities and schedules.
