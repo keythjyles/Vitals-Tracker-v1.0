@@ -1,7 +1,7 @@
 import {createKeyEditor} from './key.mjs';
 const $ = selector => document.querySelector(selector);
 const notice = text => { $('#notice').textContent = text; };
-let state = null, pending = null, busy = false;
+let state = null, pending = null, busy = false, mailConnection = null, mailCheckEpoch = 0;
 const keyEditor = createKeyEditor({onSaved: async () => {
  await load({settings: false}); const fields = $('#settings').elements;
  fields.smsEnabled.checked = state.sms.enabled; fields.smtpEnabled.checked = state.sms.emailGateway; providerFields();
@@ -76,29 +76,59 @@ function providerFields() {
  if (textbelt) form.smtpEnabled.checked = false;
 }
 function emailRepliesReady() {
- return state?.sms.repliesConnected === true && state?.replyRouting?.relayConfigured === true && state?.emailConnected === true;
+ return state?.sms.repliesConnected === true && state?.replyRouting?.relayConfigured === true && mailConnection?.accountVerified === true;
+}
+function renderConnections() {
+ const mail = mailConnection === null ? 'checking' : mailConnection.accountVerified === true ? 'verified' :
+  mailConnection.unavailable ? 'unverified' : mailConnection.configured ? 'reconnect needed' : 'connection needed';
+ $('#connections').textContent = 'SMS: ' + (state.sms.enabled && state.sms.credentialsSaved ? 'configured' : 'setup needed') +
+  ' · Email: ' + mail + ' · App inbox: ready' + (emailRepliesReady() ? ' · Replies: email' : '');
+ $('#reply-routing-help').textContent = replyExplanation();
+ const failed = state.messages.some(message => message.direction === 'incoming' && message.receipts?.some(receipt =>
+  receipt.purpose === 'sms_reply_relay' && ['REJECTED', 'FAILED', 'UNKNOWN', 'SENDING'].includes(receipt.status)));
+ const broken = mailConnection !== null && mailConnection.accountVerified !== true && state.emailConnected;
+ $('#reply-health').hidden = !broken && !failed;
+ $('#reply-health').textContent = broken ? 'SMS replies reach this inbox, but email forwarding is unavailable. ' +
+  (mailConnection.unavailable ? 'The email connection could not be verified.' : 'Reconnect GS Gmail.') :
+  'Earlier SMS replies failed or remain unconfirmed. Their receipts are saved below; reconnecting does not resend them.';
+ $('#mail-reconnect').hidden = !broken || mailConnection.canConnect !== true;
+}
+async function checkMailConnection(epoch) {
+ let result;
+ try {
+  const response = await fetch('/api/gs-mail/connection', {credentials: 'same-origin', signal: AbortSignal.timeout(25000)});
+  if (!response.ok) throw Error('mail_check_unavailable');
+  result = await response.json();
+  if (typeof result?.configured !== 'boolean' || typeof result.accountVerified !== 'boolean' ||
+      result.accountVerified && !result.configured) throw Error('mail_check_invalid');
+ } catch { result = {accountVerified: false, unavailable: true}; }
+ if (epoch !== mailCheckEpoch) return;
+ mailConnection = result;
+ renderConnections();
 }
 function replyExplanation() {
- const initiative = state.contacts.levi ? ' Authorized Initiative replies use the same verified forwarding route. Agent response time is separate from delivery.' : '';
+ const initiative = state.contacts.levi ? ' Authorized Initiative replies use the same forwarding route. Agent response time is separate from delivery.' : '';
  if (state.sms.provider !== 'textbelt') return 'Check replies retrieves messages and delivery receipts from your connected providers.' + initiative;
  if (emailRepliesReady()) return 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.' + initiative;
- if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding needs setup. Replies work on messages sent after this update.' + initiative;
+ if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding ' +
+  (mailConnection === null ? 'is being checked' : 'needs a verified connection') + '. Replies work on messages sent after this update.' + initiative;
  return 'SMS reply setup is needed. Check replies can still check delivery receipts and email replies.' + initiative;
 }
 async function load({settings = true} = {}) {
  state = await api(); $('#workspace').hidden = false; $('#signin').hidden = true;
+ mailConnection = null;
  $('#levi-recipient').hidden = !state.contacts.levi;
  if (state.contacts.levi) $('#levi-recipient-name').textContent = state.contacts.levi.name;
  else $('#compose').elements.levi.checked = false;
- $('#connections').textContent = 'SMS: ' + (state.sms.enabled && state.sms.credentialsSaved ? 'ready' : 'setup needed') +
-  ' · Email: ' + (state.emailConnected ? 'ready' : 'connection needed') + ' · App inbox: ready' + (emailRepliesReady() ? ' · Replies: email' : '');
- $('#reply-routing-help').textContent = replyExplanation();
+ renderConnections();
  $('#webhook').textContent = location.origin + '/api/gs-comms/clicksend';
  const textbelt = state.sms.provider === 'textbelt', compose = $('#compose').elements;
  compose.smtp.disabled = textbelt; if (textbelt) compose.smtp.checked = false;
  $('#sms-reply-help').hidden = textbelt;
  $('#sync').textContent = 'Check replies';
  keyEditor.update(state); if (settings) renderSettings(); renderMessages(); targets();
+ // A provider outage must not disable the independent SMS/app composer.
+ void checkMailConnection(++mailCheckEpoch);
 }
 async function run(action) {
  if (busy) return; busy = true;
@@ -122,7 +152,7 @@ $('#sync').addEventListener('click', () => run(async () => {
  const lines = [result.sms?.receiptsUnconfirmed ? 'Some delivery receipts remain unconfirmed.' : 'Replies and delivery receipts checked.'];
  if (Object.values(result).some(value => value?.hasMore)) lines.push('More provider history remains.');
  if (result.replyRelay?.unconfirmed) lines.push('Some forwarded replies remain unconfirmed; they will not be sent again automatically.');
- if (state.sms.provider === 'textbelt') lines.push(replyExplanation());
+ if (state.sms.provider === 'textbelt') lines.push('See the forwarding status above. A saved reply is not an assistant response.');
  notice(lines.join(' '));
 }));
 $('#older').addEventListener('click', () => run(async () => {
@@ -171,4 +201,4 @@ $('#new-message').addEventListener('click', () => {
  pending = null; $('#compose').elements.text.value = ''; targets();
  notice('New message. Earlier sends and their receipts remain in your inbox.');
 });
-run(async () => { await load(); notice('Messages ready.'); });
+run(async () => { await load(); notice('Saved messages loaded.'); });

@@ -1,4 +1,10 @@
-# GS Messages · GS-TOOL-COMMS · R1.7
+# GS Messages · GS-TOOL-COMMS · R1.8
+
+## Verified email forwarding status — December 11, 2026
+
+A saved Gmail grant is configuration, not verified access. The Messages page now checks the existing owner-only `/api/gs-mail/connection` profile verification before displaying Email verified or Replies email. Failed refreshes show reconnect needed; unavailable or malformed checks remain unverified. These read-only checks run separately from the composer so a slow Gmail outage does not disable SMS/app sending. A stale earlier check cannot overwrite a newer result.
+
+Failed/unconfirmed SMS reply relay receipts remain visible after reconnecting; reconnecting or refreshing does not replay them. The existing GS Gmail reconnect opens in a separate tab and preserves the unsent composer and pending operation. No key, contact, consent, scope, journal, send reservation, worker or schedule changes are made. Code readiness is separate from actual Gmail reconnection and a verified incoming-text/relay/assistant-response round trip. See `COMMUNICATIONS_HEALTH_R1_8.json` for exact review, test and release evidence.
 
 ## SMS rejection diagnostics — December 11, 2026
 

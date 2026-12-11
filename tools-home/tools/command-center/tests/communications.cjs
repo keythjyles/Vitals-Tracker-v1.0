@@ -9,7 +9,7 @@ const {resolve} = require('node:path');
  const {emptyCommunications} = await load('gs-comms-store.mjs');
  const {CommandError} = await load('gs-command.mjs');
  const {SmsError} = await load('gs-comms-clicksend.mjs');
- let connected = false, sends = 0, revision = 1, rejectKey = false, mailReady = false, mailReadFails = false, failAuthorizationReadback = false, deliverySucceeds = false, testNow = Date.now(), data = emptyCommunications(); const verifications = [], env = {};
+ let connected = false, sends = 0, revision = 1, rejectKey = false, mailReady = false, mailVerified = true, mailCheckFails = false, holdNextMailCheck = false, heldMailCheck = null, mailReadFails = false, failAuthorizationReadback = false, deliverySucceeds = false, testNow = Date.now(), data = emptyCommunications(); const verifications = [], env = {};
  data.contacts.keyth.phone = '+15551234567'; data.contacts.keyth.smsConsent = true;
  data.sms = {username: 'fixture', apiKey: 'synthetic-key', from: '+18005551234', enabled: true, emailGateway: false};
  for (let index = 0; index < 105; index++) data.messages.push({id: 'saved-fixture-' + index, subject: index === 104 ? '<img src=x onerror=alert(1)>' : 'Earlier message ' + index,
@@ -25,6 +25,14 @@ const {resolve} = require('node:path');
  const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if (url.pathname === '/oauth/gs-command/start') { connected = true; res.writeHead(303, {location: '/command/messages/'}); return res.end(); }
+  if (url.pathname === '/api/gs-mail/connection') {
+   const status = !connected ? 401 : mailCheckFails ? 502 : 200;
+   const body = JSON.stringify({configured: mailReady, accountVerified: connected && mailReady && mailVerified, canConnect: true,
+    ...(!mailVerified ? {error: 'gmail_refresh_failed'} : {})});
+   const respond = () => { res.writeHead(status, {'content-type': 'application/json'}); res.end(body); };
+   if (holdNextMailCheck) { holdNextMailCheck = false; heldMailCheck = respond; return; }
+   return respond();
+  }
   try { if (await communications.route(req, res, url)) return; } catch (error) { res.writeHead(500); return res.end(error.message); }
   res.writeHead(404); res.end();
  });
@@ -38,7 +46,7 @@ const {resolve} = require('node:path');
   await page.goto('http://127.0.0.1:' + server.address().port + '/command/messages/');
   await page.locator('#signin').waitFor({state: 'visible'}); assert.equal(await page.locator('#workspace').isVisible(), false);
   assert.equal(await page.locator('body').innerText().then(text => text.includes('+15551234567')), false);
-  await page.locator('#signin').click(); await page.getByText('Messages ready.', {exact: true}).waitFor();
+  await page.locator('#signin').click(); await page.getByText('Saved messages loaded.', {exact: true}).waitFor();
   // Everyday sending comes first; setup stays closed until explicitly requested.
   for (const width of [390, 360, 320]) {
    await page.setViewportSize({width, height: 844});
@@ -107,17 +115,68 @@ const {resolve} = require('node:path');
   assert.equal(await page.locator('#compose input[name=smtp]').isDisabled(), true);
   assert.equal(await page.locator('#sms-reply-help').isVisible(), false);
   assert.equal((await page.locator('#connections').innerText()).includes('Replies: email'), false);
-  assert.match(await page.locator('#reply-routing-help').innerText(), /Email forwarding needs setup/);
+  assert.match(await page.locator('#reply-routing-help').innerText(), /Email forwarding needs a verified connection/);
   // Actual routing state, rather than a key or an old reply, controls conversation guidance.
   env.GS_COMMS_REPLY_INBOX = 'monitored@example.invalid'; mailReady = true;
   await page.getByRole('button', {name: 'Refresh', exact: true}).click();
   await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  await page.locator('#connections').filter({hasText: 'Email: verified'}).waitFor();
   assert.match(await page.locator('#connections').innerText(), /Replies: email/);
   const readyHelp = 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.';
   assert.equal(await page.locator('#reply-routing-help').innerText(), readyHelp);
   await page.getByRole('button', {name: 'Check replies', exact: true}).click();
-  await page.getByText('Replies and delivery receipts checked. ' + readyHelp, {exact: true}).waitFor();
+  await page.getByText('Replies and delivery receipts checked. See the forwarding status above. A saved reply is not an assistant response.', {exact: true}).waitFor();
   assert.equal(sends, 0);
+  // A saved grant with a failed refresh must never advertise working email/replies.
+  mailVerified = false;
+  data.messages.push({id: 'failed-owner-relay-fixture', direction: 'incoming', source: 'sms', subject: 'Saved reply', text: 'Still waiting',
+   at: new Date(testNow).toISOString(), receipts: [{recipient: 'assistant', channel: 'email', purpose: 'sms_reply_relay', status: 'REJECTED', error: 'gmail_refresh_failed'}]});
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click();
+  await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  await page.locator('#connections').filter({hasText: 'Email: reconnect needed'}).waitFor();
+  assert.match(await page.locator('#connections').innerText(), /Email: reconnect needed/);
+  assert.doesNotMatch(await page.locator('#connections').innerText(), /Replies: email|Email: ready|SMS: ready/);
+  assert.match(await page.locator('#reply-health').innerText(), /email forwarding is unavailable/);
+  assert.equal(await page.locator('#mail-reconnect').isVisible(), true);
+  assert.equal(await page.locator('#mail-reconnect a').getAttribute('href'), '/oauth/gs-gmail/start');
+  assert.equal(await page.locator('#mail-reconnect a').getAttribute('target'), '_blank');
+  assert.equal(await page.locator('#mail-reconnect a').getAttribute('rel'), 'noopener');
+  assert.equal(await page.locator('#compose textarea').inputValue(), 'Unsent composer draft');
+  assert.equal(sends, 0);
+  for (const width of [390, 360, 320]) {
+   await page.setViewportSize({width, height: 844}); await page.evaluate(() => scrollTo(0, 0));
+   const layout = await page.evaluate(() => {
+    const send = document.querySelector('#send').getBoundingClientRect(), text = document.querySelector('#compose textarea').getBoundingClientRect();
+    return {fits: document.documentElement.scrollWidth <= innerWidth, sendInView: send.top >= 0 && send.bottom <= innerHeight,
+     messageInView: text.top >= 0 && text.bottom <= innerHeight};
+   });
+   assert.deepEqual(layout, {fits: true, sendInView: true, messageInView: true});
+  }
+  // A stalled old healthy check neither disables sending nor overwrites a newer failure.
+  mailVerified = true; holdNextMailCheck = true;
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  await page.locator('#connections').filter({hasText: 'Email: checking'}).waitFor();
+  assert.equal(await page.locator('#send').isEnabled(), true); assert.equal(await page.locator('#compose textarea').isEditable(), true);
+  assert.equal(typeof heldMailCheck, 'function');
+  mailVerified = false;
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  await page.locator('#connections').filter({hasText: 'Email: reconnect needed'}).waitFor();
+  const staleResponse = page.waitForResponse(response => response.url().endsWith('/api/gs-mail/connection'));
+  heldMailCheck(); heldMailCheck = null; await staleResponse; await page.evaluate(() => new Promise(requestAnimationFrame));
+  assert.match(await page.locator('#connections').innerText(), /Email: reconnect needed/);
+  assert.doesNotMatch(await page.locator('#connections').innerText(), /Replies: email/); assert.equal(sends, 0);
+  mailCheckFails = true;
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  await page.locator('#connections').filter({hasText: 'Email: unverified'}).waitFor();
+  assert.match(await page.locator('#connections').innerText(), /Email: unverified/);
+  assert.equal(await page.locator('#mail-reconnect').isVisible(), false);
+  mailCheckFails = false; mailVerified = true;
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  await page.locator('#connections').filter({hasText: 'Email: verified'}).waitFor();
+  assert.match(await page.locator('#connections').innerText(), /Email: verified.*Replies: email/);
+  assert.match(await page.locator('#reply-health').innerText(), /Earlier SMS replies failed or remain unconfirmed/);
+  assert.equal(await page.locator('#mail-reconnect').isVisible(), false);
+  assert.equal(data.messages.at(-1).receipts[0].status, 'REJECTED'); assert.equal(sends, 0);
   mailReadFails = true; await page.getByRole('button', {name: 'Check replies', exact: true}).click();
   await page.getByText('Saved messages refreshed. A provider could not be checked.', {exact: true}).waitFor(); mailReadFails = false;
 
@@ -291,7 +350,7 @@ const {resolve} = require('node:path');
   await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
   assert.equal(await page.locator('#levi-recipient').isVisible(), true);
   assert.equal(await page.locator('#levi-recipient-name').innerText(), 'Participant Fixture');
-  assert.match(await page.locator('#reply-routing-help').innerText(), /Authorized Initiative replies use the same verified forwarding route/);
+  assert.match(await page.locator('#reply-routing-help').innerText(), /Authorized Initiative replies use the same forwarding route/);
   assert.deepEqual(errors, []); assert.deepEqual(external, []);
   console.log('PASS: 390/360/320px send-first composer in view, collapsed settings with retained draft, visible private inbox, escaped content, older-message access, separate key save with invalid contact, saved-key lock/replacement/cancel/reload, Textbelt provider draft isolation, ambiguous-send dedup, preflight correction; synthetic providers only');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }

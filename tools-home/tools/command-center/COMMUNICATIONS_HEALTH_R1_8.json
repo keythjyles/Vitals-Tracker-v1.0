@@ -1,0 +1,59 @@
+{
+  "schema": "GS-Comms-Health-Review-1",
+  "status": "CODE_REVIEWED_BROWSER_CI_PENDING",
+  "sourceBaseline": "0a2603040d9a687ba2c13c6e2a1c1470b4077150",
+  "authorization": "Keyth, current December 11 chat: asks repair after failed Facebook publication, missing thumbnails and KeythChat text replies; preserve existing owners/scopes/schedules.",
+  "problem": "Messages advertised Email ready and working reply forwarding from stored Gmail credentials while real reply receipts were REJECTED/gmail_refresh_failed.",
+  "change": [
+    "Verify actual existing Gmail profile access using the established owner endpoint.",
+    "Background/epoch-bound checks preserve independent SMS/app composer access and suppress stale healthy responses.",
+    "Explicitly retain failed/unconfirmed relay evidence after reconnection; no resend.",
+    "Open existing secure reconnect in separate tab, preserve exact scopes and pending composer."
+  ],
+  "independentReview": {
+    "reviewer": "/root/recovery_review",
+    "outcome": "CODE_PASS_BROWSER_LAYOUT_PENDING",
+    "limitations": [
+      "No independent native browser access for reviewer.",
+      "No Gmail grant refresh, monitored-inbox arrival or automatic response verified.",
+      "Local Chromium binary unavailable; official installer blocked by network. CI browser verification pending."
+    ]
+  },
+  "tests": {
+    "serviceSuite": {
+      "passed": 402,
+      "failed": 0
+    },
+    "syntax": "PASS",
+    "whitespace": "PASS",
+    "deferredStatus": "Independent VM stale-response regression PASS; zero sends",
+    "browser": "PENDING_PR_CI"
+  },
+  "operationalFindings": {
+    "facebook": {
+      "ownerReport": "Current owner explicitly says I just posted to fb; this is new testimony after earlier denied attribution.",
+      "verifiedNativeId": "122124296397509622",
+      "verifiedNativeUrl": "https://www.facebook.com/reel/1165465593119724",
+      "publishedAt": "2026-12-11T10:00:00-06:00",
+      "visibility": "Public",
+      "nativeAiLabel": true,
+      "thumbnail": {
+        "sourceSha256": "ece66901bbc10af68b917ab448073fb62d250997e45176e1a317aea83f1ad6c1",
+        "sourceBytes": 2877190,
+        "attempt": "One supported native cover upload and Save; Meta One link-allocation overlay returned; no success receipt.",
+        "persistence": "UNVERIFIED",
+        "captionUrl": "PRESERVED",
+        "purchase": false,
+        "duplicateUpload": false
+      },
+      "remainingFatherhoodDrafts": 5,
+      "metricoolOrganicPageBinding": false
+    },
+    "messages": {
+      "outboundCorrections": "Existing 09:47 owner and household correction receipts independently read DELIVERED; no resend.",
+      "inbound": "Saved in app; existing Gmail relay REJECTED/gmail_refresh_failed.",
+      "existingGmailSecureReconnect": "Prepared; requires same existing mailbox Google sign-in.",
+      "endToEnd": "UNVERIFIED"
+    }
+  }
+}
