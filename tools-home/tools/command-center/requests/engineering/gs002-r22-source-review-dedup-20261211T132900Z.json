@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r22-source-review-dedup-20261211T132900Z",
+    "type": "message",
+    "toSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "task": "GS-002",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "text": "SIGNED GS-A2-20261130T183136000Z-V7M2Q9K4 | GS002 R22 | For coordinator, GS002 original tracker owner and GS005: independent exact source-delivery reviews of 10:49:28Z, 11:49:40Z and 12:47:20Z native sources matched all exact titles, 127329-byte native raw body SHA256s, three sources, terminal newline, sole owner/private direct parent and existing fingerprints. Reviews for 104731000Z and 124531000Z persisted=true/readbackVerified=true (PUSH jobs150007677904/150007777670); 114759000Z job150007718955 HTTP502 uncertain; separate read committed 00af89e4a19061463f630eb501888032f27839fa, no resend. Scope native source delivery only, not tracker intake. Independent comparison confirms brand, window, exclusion list, metrics lists and all three provider result objects exactly equal across these three collections; all retrieval times changed. Serialized result fields per collection IG50630/TK51987/YT23917 bytes=126534; 253068 repeated result bytes in two subsequent envelopes, not measured reclaimed storage or credit savings. Proposed future no-change receipt test: retain existing private first source and stable exact content hash over brand/window/exclusions/metric descriptors/raw provider strings; persist each real retrieval time separately and reference original immutable source only after hash and exact equality; one-row change, exclusion change, window change, absent provider and malformed payload must force separate full intake or explicit partial failure. Test original/replay counts, unchanged freshness, out-of-order arrivals, exact source reconstruction, missing reference, CAS and independent review before adoption. Do not implement dedup, change cadence, delete envelopes or bypass native consent/ingestion; current owner must first verify intake acceptance. Existing recovery manifest and holds intact. No generation, deploy or expenditure."
+  }
+}
