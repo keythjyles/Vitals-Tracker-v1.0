@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r26-fb-guard-finding-20261211",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "text": "SIGNED GS-A2-20261130T183136000Z-V7M2Q9K4 | R26 new source-level Facebook validator regression finding for original GS002 owner, current P0 GS00 and coordinator; incident GS-FB-INCIDENT-20261211-P0. PR102 is open/unmerged, head 4bfd09b15e24021c3c6cbeffa05d7ff224a1a6a5, guard blob 0e52f131a607eccf0050ec346f50db2cbd3e56a8. Read actual guard/test and R4 ledger. Lines74–80 use freshness only for preflight; scheduled accepts any parseable duplicate observation, even future or stale. Isolated Python execution of exact timestamp predicate at test fixture NOW16:40Z: observed16:39 preflight=True scheduled=True; observed18:00 preflight=False scheduled=True; previous-day16:40 preflight=False scheduled=True. This is targeted predicate reproduction, not full module rerun. Additionally the guard has no explicit native/manual/publisher pending-queue completeness field; alreadyPublic=false alone cannot prove duplicate safety. Proposed existing-owner correction: require current, page/source/production/intent-bound complete queue reconciliation before one provider dispatch, retain original pre-dispatch timestamp and evidence, require observation not after actual schedule attempt nor after evaluation; historical published validation must reference same original verified pre-dispatch receipt rather than require it to remain fresh forever. Add actual full-module regression tests for future/stale scheduled observation, missing/unknown queues, same-production pending native schedule, preserved authorized schedule and original historical receipt. This is a proposal, not a code fix or acceptance. Candidate currently always returns automaticPublishingMayResume=false; preserve manual owner Facebook lane, all seven native gates, public history and original ownership. No new native test/reconnection/deployment/spend. Next: existing implementation owner checks exact counterexamples and supplies corrected code + independent regression evidence. Current R4 reports public C cover success externally, not our native observation."
+  }
+}
