@@ -265,6 +265,11 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     } catch (error) {
      const known = error instanceof SmsError || error instanceof GmailError;
      Object.assign(receipt, {status: known && !error.uncertain ? 'REJECTED' : 'UNKNOWN', error: known ? error.message : 'delivery_unknown'});
+     if (error instanceof SmsError && receipt.provider === 'textbelt') {
+      if (typeof error.providerReason === 'string') receipt.providerReason = error.providerReason;
+      if (error.providerReasonCode === 'textbelt_url_permission_required') receipt.providerReasonCode = error.providerReasonCode;
+      if (Number.isInteger(error.providerHttpStatus)) receipt.providerHttpStatus = error.providerHttpStatus;
+     }
     }
    }
    let persisted;

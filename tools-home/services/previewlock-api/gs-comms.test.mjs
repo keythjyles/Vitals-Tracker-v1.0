@@ -254,6 +254,54 @@ test('Textbelt status reads retain carrier evidence without calling SENT or SEND
  }
 });
 
+test('Textbelt preserves bounded private rejection reasons without echoing secrets or authorizing uncertain retries', async () => {
+ const key = 'private/fixture-key', phone = '+15551234567', text = 'Private fixture message';
+ const reason = 'Sending URLs requires whitelisted permissions. https://textbelt.com/whitelist?key=' + encodeURIComponent(key) +
+  ' key=' + key + ' phone=' + phone + ' text=' + text + ' contact=fixture@example.invalid\n' + 'x'.repeat(500);
+ for (const status of [200, 400, 429, 503, 408]) {
+  let calls = 0;
+  const provider = createTextbelt({apiKey: key}, async () => { calls++; return new Response(JSON.stringify({success: false, error: reason}), {status}); });
+  await assert.rejects(provider.send(phone, text, 'stable-rejection-diagnostics'), error => {
+   assert.equal(error.uncertain, status === 503 || status === 408);
+   assert.equal(error.providerHttpStatus, status);
+   assert.equal(error.providerReasonCode, 'textbelt_url_permission_required');
+   assert.ok(error.providerReason.length <= 300); assert.match(error.providerReason, /whitelisted permissions/);
+   for (const secret of [key, encodeURIComponent(key), phone, text, 'fixture@example.invalid', 'https://']) assert.ok(!error.providerReason.includes(secret));
+   assert.ok(!/[\r\n]/.test(error.providerReason)); return true;
+  });
+  assert.equal(calls, 1);
+ }
+ for (const status of [200, 400]) {
+  const provider = createTextbelt({apiKey: key}, async () => new Response(JSON.stringify({success: false, textId: '123456', error: 'Conflicting provider result'}), {status}));
+  await assert.rejects(provider.send(phone, text, 'stable-conflicting-response'), error => error.uncertain && error.message === 'sms_delivery_unknown');
+ }
+ for (const body of ['not JSON', 'null', '{}']) {
+  const provider = createTextbelt({apiKey: key}, async () => new Response(body, {status: 400}));
+  await assert.rejects(provider.send(phone, text, 'stable-malformed-response'), error => error.uncertain && error.message === 'sms_delivery_unknown');
+ }
+ const unknown = createTextbelt({apiKey: key}, async () => new Response(JSON.stringify({success: false, error: 'A different reason'})));
+ await assert.rejects(unknown.send(phone, text, 'stable-uncategorized-reject'), error => error.providerReason === 'A different reason' && !error.providerReasonCode);
+ const overlapping = 'A ' + key + ' message to ' + phone;
+ const echo = createTextbelt({apiKey: key}, async () => new Response(JSON.stringify({success: false, error: 'Rejected body: ' + overlapping})));
+ await assert.rejects(echo.send(phone, overlapping, 'stable-overlapping-redaction'), error => error.providerReason === 'Rejected body: [redacted]');
+});
+
+test('Textbelt rejection diagnostics persist in the private receipt and repeated operation IDs never send again', async () => {
+ const store = memoryStore(), current = await store.read();
+ current.data.sms.provider = 'textbelt'; const rev = await store.save(current.data, current.rev); let calls = 0;
+ const {route} = createCommunications({...options(store), request: async () => {
+  calls++; return new Response(JSON.stringify({success: false, error: 'Sending URLs requires whitelisted permissions. key=fixture-private-key'}));
+ }});
+ const payload = {...outbound, id: 'textbelt-rejected-receipt-0001', rev, channels: ['sms']};
+ const sent = await invoke(route, '/api/gs-comms/send', payload); assert.equal(sent.status, 200);
+ const receipt = sent.body.message.receipts[0]; assert.equal(receipt.status, 'REJECTED'); assert.equal(receipt.id, undefined);
+ assert.equal(receipt.providerReasonCode, 'textbelt_url_permission_required'); assert.equal(receipt.providerHttpStatus, 200);
+ assert.ok(!receipt.providerReason.includes('fixture-private-key'));
+ const read = await invoke(createCommunications({...options(store)}).route, '/api/gs-comms');
+ assert.deepEqual(read.body.messages[0].receipts[0], receipt);
+ await invoke(route, '/api/gs-comms/send', payload); assert.equal(calls, 1);
+});
+
 test('provider changes require a matching new key and cannot forward a saved secret to the other provider', async () => {
  const store = memoryStore(), verified = [];
  const {route} = createCommunications({...options(store), smsProvider: sms => ({verify: async () => verified.push(structuredClone(sms))})});

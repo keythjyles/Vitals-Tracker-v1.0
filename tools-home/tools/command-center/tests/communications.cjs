@@ -13,7 +13,8 @@ const {resolve} = require('node:path');
  data.contacts.keyth.phone = '+15551234567'; data.contacts.keyth.smsConsent = true;
  data.sms = {username: 'fixture', apiKey: 'synthetic-key', from: '+18005551234', enabled: true, emailGateway: false};
  for (let index = 0; index < 105; index++) data.messages.push({id: 'saved-fixture-' + index, subject: index === 104 ? '<img src=x onerror=alert(1)>' : 'Earlier message ' + index,
-  text: 'Saved fixture ' + index, direction: 'incoming', at: '2026-12-04T12:00:00Z'});
+  text: 'Saved fixture ' + index, direction: 'incoming', at: '2026-12-04T12:00:00Z', ...(index === 104 ? {receipts: [{recipient: 'keyth', channel: 'sms', status: 'REJECTED',
+   error: 'textbelt_send_rejected', providerReason: 'URLs require permission. <img src=x onerror=alert(1)>', providerReasonCode: 'textbelt_url_permission_required'}]} : {})});
  const store = {async read() { return {data: structuredClone(data), rev: String(revision)}; },
   async save(next, rev) { if (rev !== String(revision)) throw new CommandError(409, 'communications_reload_required'); data = structuredClone(next); ++revision;
    if (failAuthorizationReadback) { failAuthorizationReadback = false; throw Error('Synthetic interrupted authorization response after durable save'); } return String(revision); },
@@ -57,6 +58,8 @@ const {resolve} = require('node:path');
   }
   await page.locator('#compose textarea').fill('Unsent composer draft');
   assert.equal(await page.locator('#messages img').count(), 0); assert.equal(await page.locator('#messages article').count(), 100);
+  assert.match(await page.locator('#messages .receipt').innerText(), /URLs require permission\. <img src=x onerror=alert\(1\)>/);
+  assert.match(await page.locator('#messages .receipt').innerText(), /Send the link by email and keep the text link-free/);
   await page.getByRole('button', {name: 'Older saved messages'}).click();
   await page.getByText('Older saved messages loaded.', {exact: true}).waitFor(); assert.equal(await page.locator('#messages article').count(), 105);
   await page.locator('#settings-panel summary').click();
