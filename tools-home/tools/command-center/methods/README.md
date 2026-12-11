@@ -4,6 +4,12 @@ Owner authorization: Keyth, December 11, 2026: “Build the GS Methods Library i
 
 This is part of the existing Command system, source repository, identities and durable ledger. It creates no worker, service, schedule, spending authority or publication approval.
 
+## Standing sign-in and authorization emails
+
+Keyth's December 11 direction applies across every method and team: **email him whenever he must sign in, reconnect or authorize a concrete operation**. Follow [Sign-in and authorization email rule R1](SIGNIN_AUTHORIZATION_EMAIL_R1.md), reference `GS-AUTH-EMAIL-20261211-7A11E773`. Save the checkpoint, send a clear actionable owner-only email, retain the actual receipt, deduplicate unchanged requests and continue independent authorized work. Verify the required outcome before resuming. An email notification does not replace mandatory provider authorization.
+
+This shared operating rule supplements the three unchanged method versions and catalog; it creates no worker or schedule and is not evidence that any notification has already been sent.
+
 ## Start every execution
 
 1. Read current Command authority/instructions and `methods` from `/api/gs-command/public`, or the verified GitHub read fallback. The dedicated read endpoint is `/api/gs-command/methods`.
