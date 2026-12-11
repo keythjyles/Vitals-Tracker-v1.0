@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r31-review-214843000Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "useId": "gs05-method-use-20261211T214843000Z",
+    "fingerprint": "249b396bb4a64e7067dcd74781a4c0da3076a40f200a2d719c64908e2a99b032",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R31 independent private non-media delivery review under preserved delivery1.0.0 criteria; creator immutable commit be53b0188ef2a4044ce1450c0ee0c8fbd792f383; current read PUSH48889488130/job150352075610 rev016626334e548530000000338214c31; exact native text and file/parent metadata inspected.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Exact title and JSON payload UTF-8 127748 bytes SHA256 b787fcb1d08f211b14818f699abc7cce1cfcc45ae3dd9fa16b5e237a926176c1; independent SHA256 abc known vector passed; revision token differs from original observation but content is exact."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Original native Docs revision and delivery receipt in immutable creator request; current exact native ID and payload verified independently; file and direct intended inbox parent shared=false, sole primary owner. Current revision token differs; matching bytes/hash confirmed."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct registered GS002 reviewer retrieved native content, checked exact creator request and saved historical fingerprint. Historical 1.0.0 criteria read; current 1.1.0 catalog and four methods plus supplements read."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED means exact private document preservation only; tracker ingestion, new provider measurements, device acceptance and publication not asserted."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Original non-media source retained in intended private source inbox; individual finished-media email not applicable, no extra backup asserted."
+      }
+    ]
+  }
+}
