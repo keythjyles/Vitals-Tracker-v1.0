@@ -1,0 +1,61 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r32-review-224540000Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "useId": "gs05-method-use-20261211T224540000Z",
+    "fingerprint": "e8a85c9e2b6246de211200d6bc987366a725c19d28fecee8becadb6042c00c54",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R32 independent native non-media document delivery review; creator immutable commit d6f678a5d620cebd1192e8733c0c94fd3fed2522; current Command read PUSH48897573879/job150380010056 rev016626381e844a00000000338214c31. Exact text and private file/parent metadata independently inspected.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Exact title, JSON UTF8 127752 bytes, SHA256 aeee0435d31cf76107edb4a3129eac338cf9e66ca122ca3cc708d71fe36ca84a; SHA256 abc known vector passed. Native revision token differs; exact payload matches."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Exact native document ID read back; file and direct GS_Performance_Metricool_Source_Inbox parent metadata both shared=false, sole primary owner. Creator original save receipt retained in immutable request."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct GS002 reviewer independently verified exact target bytes and current saved creator fingerprint under delivery1.1.0."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "Private document preservation only; no tracker ingestion, publication or new measurements claimed."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Non-media source retained in its intended private inbox; finished-media email not applicable, no extra backup asserted."
+      },
+      {
+        "criterion": 6,
+        "result": "NOT_APPLICABLE",
+        "evidenceRef": "Native Google Docs JSON analytics source, not media or a production-family deliverable. Media download-route, physical Android and family receipt requirements do not apply to this exact document."
+      },
+      {
+        "criterion": 7,
+        "result": "NOT_APPLICABLE",
+        "evidenceRef": "Native Google Docs JSON analytics source, not media or a production-family deliverable. Media download-route, physical Android and family receipt requirements do not apply to this exact document."
+      },
+      {
+        "criterion": 8,
+        "result": "NOT_APPLICABLE",
+        "evidenceRef": "Native Google Docs JSON analytics source, not media or a production-family deliverable. Media download-route, physical Android and family receipt requirements do not apply to this exact document."
+      }
+    ]
+  }
+}
