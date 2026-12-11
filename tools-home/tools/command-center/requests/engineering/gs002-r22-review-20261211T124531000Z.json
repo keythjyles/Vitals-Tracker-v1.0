@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r22-review-20261211T124531000Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T124531000Z",
+    "fingerprint": "aa5f48022d353d8007ec3b444b0795a05f1e2c548b114cd921e2cf08942c9259",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R22 independent exact private native document delivery; creator use blob f6bfe47d598b1dff4e293d253da8ed0e481c3dd7; actual Command snapshot rev016625b1ec2ac660000000338214c31; independently retrieved native Docs raw body and Drive file metadata.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Native Docs raw textRuns including actual terminal newline independently reconstructed; 127329 UTF-8 bytes and SHA256 764fd037acdf648a45bd13011bbb203beebcf0b6ed785b1c9eef6911aefb2975 match exact target name/hash/size; JSON parses with three sources. SHA256 standard abc vector passed."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Exact native document ID and recorded destination resolved. Creator revision receipt in exact use blob f6bfe47d598b1dff4e293d253da8ed0e481c3dd7; current native revision independently read, body matches. Direct private intake parent verified, shared=false, sole expected owner permission."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "GS002 distinct from GS005 creator; independently verified exact native body, title, byte/hash, destination and permission readback against saved fingerprint in current Command read job150006069331."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED means private native source preservation only; matching saved body and parent establish that scope. Automatic tracker ingestion, explicit native trash-state and physical Samsung acceptance remain separately unverified."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Non-media source preservation in existing authorized private Drive location is retained source copy. No finished-media completion email applies; no new backup or outbound send claimed. Existing prior source copies and recovery archive retained per Shared Operations."
+      }
+    ]
+  }
+}
