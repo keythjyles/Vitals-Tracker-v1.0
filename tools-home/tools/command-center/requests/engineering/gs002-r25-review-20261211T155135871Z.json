@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r25-review-20261211T155135871Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T155135871Z",
+    "fingerprint": "f4f7cb1ea3d2421a2ec5a3fe66833d4f87419dfcf1f0dcda64a32cec600240b0",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R25 independent native Docs delivery inspection; exact creator use blob 76076576162796bd62ff412aafde147c4ca154c9; current Command read PUSH48824364796/job150121501790 rev016625dc3c3f7b00000000338214c31; actual native textRun and separate document/parent metadata reads.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Exact title/revision and 127329 UTF-8 raw native text bytes including terminal newline independently match SHA256 e897506e47841a7c129f57610af2d63219e81fd019ae58eea6de5276a704e809; JSON parses; SHA256 abc test vector passed. Drive storage-size metadata is not native text byte size."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Exact native document ID and revision match creator receipt, direct parent GS_Performance_Metricool_Source_Inbox verified; both private shared=false with sole expected primary owner."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct registered GS002 independent reviewer matched exact creator target and saved fingerprint against actual native bytes, name, revision, destination and file/parent permissions."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED is private native source preservation only; no automatic tracker ingestion, native trash-state or physical-device acceptance claimed."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Non-media original native source retained in existing private destination; finished-media completion email not applicable; no new backup or send claimed."
+      }
+    ]
+  }
+}
