@@ -16,7 +16,10 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
  const run=args=>execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-y',...args],{stdio:'pipe',timeout:60000});
  run(['-f','lavfi','-i','color=c=darkgreen:s=144x256:r=25:d=2','-f','lavfi','-i','color=c=darkblue:s=144x256:r=25:d=2','-f','lavfi','-i','sine=frequency=220:sample_rate=48000:duration=4','-filter_complex','[0:v][1:v]concat=n=2:v=1:a=0[v]','-map','[v]','-map','2:a','-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-c:a','aac',join(fixtures,'ui_master.mp4')]);
  for(const [name,hz]of [['narration',220],['score',440]])run(['-f','lavfi','-i',`sine=frequency=${hz}:sample_rate=48000:duration=4`,join(fixtures,name+'.wav')]);
- run(['-f','lavfi','-i','color=c=0x253132:s=1080x1920:d=1','-frames:v','1','-threads','1',join(fixtures,'test_art.png')]);
+ // Coded fixture only: edge markers expose crop changes and the central subject/type remain visible.
+ const fixtureFont=resolve(root,'tools-home/tools/thumbnail-studio/fonts/Anton-Regular.ttf');
+ const fixturePicture=["geq=lum='if(lte(pow(X-540,2)+pow(Y-700,2),pow(180,2)),185,lum(X,Y))':cb='cb(X,Y)':cr='cr(X,Y)'",'drawbox=x=0:y=80:w=200:h=160:color=0xE7445C:t=fill','drawbox=x=0:y=850:w=110:h=220:color=0x00DDE8:t=fill','drawbox=x=880:y=1670:w=200:h=160:color=0xC56BE8:t=fill',`drawtext=fontfile='${fixtureFont}':text=FIXTURE:fontsize=180:fontcolor=0xFFDC23:x=(w-text_w)/2:y=1000`,`drawtext=fontfile='${fixtureFont}':text=COVER:fontsize=180:fontcolor=white:x=(w-text_w)/2:y=1200`].join(',');
+ run(['-f','lavfi','-i','color=c=0x253132:s=1080x1920:d=1','-vf',fixturePicture,'-frames:v','1','-threads','1',join(fixtures,'test_art.png')]);
  const {createDerivativeRoute,createDerivativeMemoryStore,createDerivativeExecutor}=await import(pathToFileURL(resolve(root,'tools-home/services/previewlock-api/gs-derivative-route.mjs')));
  const MiB=1048576;let capacityBlocked=false;
  // Only the disposable fixture supplies memory accounting. Production uses its real cgroup probe.
@@ -51,7 +54,12 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
   await page.locator('#reviewer').fill('Independent QA');await page.locator('#readiness').selectOption('PASS');await page.locator('#save-review').click();await page.waitForFunction(()=>document.querySelector('#review-status').textContent.includes('complete pass requires'));
   await page.locator('#readiness').selectOption('LIMITED');await page.locator('#save-review').click();await page.waitForFunction(()=>document.querySelector('#review-status').textContent.includes('Exact-file review saved'));
   const layouts=[];for(const width of [390,360,320]){await page.setViewportSize({width,height:844});await page.waitForTimeout(50);const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth}));assert.ok(dimensions.scroll<=width&&dimensions.body<=width,JSON.stringify(dimensions));layouts.push(dimensions);await page.locator('header').scrollIntoViewIfNeeded();await page.screenshot({path:join(evidence,'phone_recipe_'+width+'.png')});}
-  await page.setViewportSize({width:390,height:844});await page.locator('#cover-previews').scrollIntoViewIfNeeded();await page.screenshot({path:join(evidence,'phone_cover_390.png')});
+  await page.setViewportSize({width:390,height:844});
+  // Capture the actual lower controls, not just the page header, at a readable phone width.
+  for(const [label,name]of [['Trim & speed','speed'],['Camera motion · every scene','camera'],['Soundtrack','soundtrack'],['On-screen text','text']]){const summary=page.getByText(label,{exact:true}),panel=summary.locator('..');if(!await panel.evaluate(el=>el.open))await summary.click();await panel.screenshot({path:join(evidence,'phone_'+name+'_390.png')});}
+  await page.locator('#cover-previews').screenshot({path:join(evidence,'phone_cover_390.png')});
+  await page.locator('#cover-previews figure').nth(0).screenshot({path:join(evidence,'phone_cover_portrait_390.png')});
+  await page.locator('#cover-previews figure').nth(1).screenshot({path:join(evidence,'phone_cover_square_390.png')});
   const state=(await store.readState()).state,job=state.jobs.find(j=>j.recipe.number===2);assert.equal(state.assets.filter(a=>a.kind==='original').length,1);assert.equal(state.jobs.length,2);assert.equal(firstJob.sourceId,job.sourceId);assert.equal(job.recipe.speed_mode,'oscillate');assert.equal(job.recipe.score.volume,.17);assert.equal(job.recipe.scenes[1].ken_burns.direction,'left');assert.equal(job.recipe.text_overlays[0].animation,'fade');assert.equal(job.status,'REVIEWED_LIMITED');assert.equal(job.reviewStatus,'LIMITED');assert.equal(job.publicationIdentifiers.length,0);assert.deepEqual(errors,[]);
   for(const output of job.files){const response=await fetch(base+output.url),bytes=Buffer.from(await response.arrayBuffer());assert.equal(response.status,200);assert.equal(sha(bytes),output.sha256);await writeFile(join(evidence,output.name),bytes);}
   const sourceBytes=await readFile(join(fixtures,'ui_master.mp4'));assert.equal(sha(sourceBytes),state.assets.find(a=>a.kind==='original').sha256);

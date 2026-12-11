@@ -18,3 +18,8 @@ test('unavailable cgroup accounting fails closed and a smaller actual limit is r
  const small=assessDerivativeHeadroom({processRssBytes:20*MiB,cgroupLimitBytes:256*MiB,cgroupCurrentBytes:30*MiB,anonBytes:20*MiB,fileBytes:10*MiB,inactiveFileBytes:10*MiB});assert.equal(small.budgetBytes,256*MiB);assert.equal(small.canStartRender,false);
  const large=assessDerivativeHeadroom({processRssBytes:20*MiB,cgroupLimitBytes:2048*MiB,cgroupCurrentBytes:30*MiB,anonBytes:20*MiB,fileBytes:10*MiB,inactiveFileBytes:10*MiB});assert.equal(large.budgetBytes,DERIVATIVE_MEMORY_BUDGET,'existing plan budget cannot silently expand');
 });
+test('a missing or malformed limit fails closed even when current/stat succeed; literal max is known unlimited',async()=>{
+ const probe=async limit=>readDerivativeMemory({read:async path=>{if(path.endsWith('memory.max')){if(limit===null)throw Error('limit unavailable');return limit;}if(path.endsWith('memory.current'))return String(80*MiB);if(path.endsWith('memory.stat'))return `anon ${40*MiB}\nfile ${40*MiB}\ninactive_file ${40*MiB}\n`;throw Error('unexpected path');},rss:()=>40*MiB});
+ for(const value of [null,'malformed','0']){const raw=await probe(value),d=assessDerivativeHeadroom(raw);assert.equal(raw.cgroupLimitKnown,0);assert.equal(d.accountingAvailable,false);assert.equal(d.canStartRender,false);}
+ const known=await probe('max');assert.equal(known.cgroupLimitKnown,1);assert.equal(known.cgroupLimitUnlimited,1);assert.equal(assessDerivativeHeadroom(known).canStartRender,true);
+});

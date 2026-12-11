@@ -13,6 +13,12 @@ Open **Derivative Engine** from the existing Command Center’s Methods Library.
 
 If the existing service has insufficient current rendering headroom, the original job stays saved. **Recheck render capacity** reevaluates that same source/recipe and job; it does not create another attempt or run an unattended retry. Downloads, review records and already completed files remain available. No plan upgrade or extra service is authorized by this tool.
 
+The hosted capacity profile accepts H.264 MP4 originals with8-bit4:2:0 picture, at most2,073,600 pixels and a maximum dimension of1920,25fps,65seconds and1,625 video packets/frames. Hosted x264 presets are medium or faster; speed curves are bounded to256 segments. A lightweight packet/profile read checks these limits before full frame decoding. A source or recipe outside them remains preserved as `BLOCKED_PROFILE`; it is not converted silently. The supplied local runner retains broader format and recipe support.
+
+Hosted cover processing accepts still PNG, JPEG or WebP artwork with8-bit channels, at most4,194,304 pixels and a maximum dimension of4096. Bounded image-header reads check dimensions before raster decoding. The builder’s1080×1920 compositions fit this limit.
+
+The memory diagnostic reports actual process RSS and cgroup limit/current/anon/file/cache accounting. Unknown limits block rendering; an explicitly unlimited cgroup still uses the existing512MiB service cap. Active, dirty and writeback pages are not optimistically discarded from the estimate. The renderer reserve is derived from the measured Recipe01 source family and is not a measured maximum for every possible custom audio/text graph. The exact bundled-toolchain calibration and actual live headroom remain separate acceptance evidence.
+
 Use the existing Drive connection for verified primary saves. A durable Dropbox working/recovery copy and private registry are separate from an independently verified Drive mirror. Missing or uncertain provider saves remain visible and can be reconciled by the exact original hash. No setup key or phone-local storage is required as the primary library.
 
 ## Review and preservation
