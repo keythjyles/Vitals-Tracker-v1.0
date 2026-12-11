@@ -511,6 +511,32 @@
           "readbackVerified": true
         }
       ]
+    },
+    {
+      "key": "DADX_FIRST_PRODUCT_RECOVERY_L2",
+      "level": "CRITICAL",
+      "at": "2026-12-11T23:38:55Z",
+      "originalDue": "2026-12-11T16:24:49-06:00",
+      "reason": "Next unresolved hourly coordinator evaluation; fresh Shopify exact 0, no next page. Watchdog 23:18Z reported Basic active and no supplier app. No checkout evidence.",
+      "owner": "GS-A0-20261210T075934000Z-ED0C3557",
+      "support": "GS-A0-20261210T161441140Z-4FBB9E02",
+      "recovery": "Reconcile actual merchant Collective installation and previous notice; validate first supplier-linked product, price, shipping and checkout; retain 30 target and Printify link.",
+      "routes": [
+        {
+          "eventId": "coord-dadx-first-product-l2-20261211-builder",
+          "commit": "b9913422179fe65b107c83ec615572ec53849109",
+          "run": 48899398886,
+          "job": 150386294962,
+          "state": "LOG_404_PERSISTENCE_PENDING"
+        },
+        {
+          "eventId": "coord-dadx-first-product-l2-20261211-commerce",
+          "commit": "8555598b6cff5ee47f6239b37193c1b8aadcfc69",
+          "run": 48899404121,
+          "job": 150386281893,
+          "state": "RECEIPT_NOT_LOCATED_PERSISTENCE_PENDING"
+        }
+      ]
     }
   ],
   "lastEvaluatedAt": "2026-12-11T18:36:12Z",
@@ -576,32 +602,30 @@
     "nextAction": "Original builder and commerce reconcile previously documented merchant Collective INSTALL_REQUIRED step, verify real installed supplier-linked product and checkout without ordering. Retain Printify link; no new sign-in request or spending."
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T22:38:32Z",
+    "at": "2026-12-11T23:38:55Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261211-223351",
-    "boardRevision": "01662634e837e450000000338214c31",
-    "boardReadRun": 48890334711,
-    "boardReadJob": 150354953775,
-    "results": "Fresh Shopify exact 0/no next page. Prior Basic activation verified, not re-requested. Original four gates CRITICAL; Dec11 16:24:49 CT first purchasable product recovery deadline missed. Supplier installation/import and checkout not reverified; no actual installed product ID.",
-    "nextAction": "Original builder and commerce reconcile existing Collective installation/import and actual first product plus customer-facing checkout; park only concrete required merchant action, retain Printify link; no new spend.",
+    "runRef": "coordinator-20261211-233349",
+    "boardRevision": "01662640ce0208c0000000338214c31",
+    "boardReadRun": 48899034450,
+    "boardReadJob": 150385030763,
+    "results": "Fresh Shopify EXACT 0/no next page; M0–M3 remain CRITICAL. First-product recovery L2 submitted, delivery receipts not verified. No new merchant action or spending.",
+    "nextAction": "Existing builder and commerce reconcile supplier import and checkout; verify exact L2 receipts before any retry.",
     "routes": [
       {
-        "eventId": "coord-dadx-first-product-l1-20261211-builder",
-        "commit": "2207ef14e8940ff2fc5b0ee544cbf645f18bd13c",
-        "run": 48890703853,
-        "job": 150356219055,
-        "persisted": true,
-        "readbackVerified": true
+        "eventId": "coord-dadx-first-product-l2-20261211-builder",
+        "commit": "b9913422179fe65b107c83ec615572ec53849109",
+        "run": 48899398886,
+        "job": 150386294962,
+        "state": "LOG_404_PERSISTENCE_PENDING"
       },
       {
-        "eventId": "coord-dadx-first-product-l1-20261211-commerce",
-        "commit": "1f1664c6de67bc6057216e2b34e48b00fac7e52e",
-        "run": 48890708985,
-        "job": 150356230130,
-        "persisted": true,
-        "readbackVerified": true
+        "eventId": "coord-dadx-first-product-l2-20261211-commerce",
+        "commit": "8555598b6cff5ee47f6239b37193c1b8aadcfc69",
+        "run": 48899404121,
+        "job": 150386281893,
+        "state": "RECEIPT_NOT_LOCATED_PERSISTENCE_PENDING"
       }
     ]
   },
-  "updatedAt": "2026-12-11T23:18:51Z"
+  "updatedAt": "2026-12-11T23:38:55Z"
 }
