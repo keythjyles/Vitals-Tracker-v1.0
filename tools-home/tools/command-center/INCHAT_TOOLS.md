@@ -1,3 +1,7 @@
+## GS Methods Library · 1.0.0
+
+For every GS execution read [methods/README.md](methods/README.md) and the live Command `methods` catalog. Apply completion/delivery, readable portrait thumbnail/crop verification and complete narration-take preservation. Methods are part of existing Command, not a new app or worker. Record actual version, own acknowledgment, source-bound use and independent review separately.
+
 # Shared in-chat tools
 
 Schema: GS-InChat-Tools-1 · Updated December 6, 2026
@@ -69,3 +73,4 @@ The creator and an independent reviewer check the exact version before it is lis
 ## Asset reuse and storage lifecycle
 
 **GS Storage Management · GS-TOOL-STORAGE · R1** is operated under GS00. Before generating footage, voices, music or graphics, search the [current asset index](https://gs-previewlock-api.onrender.com/api/gs-command/storage/assets) or the Storage & asset library panel in the same [Command Center](https://gs-previewlock-api.onrender.com/command/). Read the [canonical protocol](storage/PROTOCOL.md) for searchable exact provider references, A–E classification, existing-source reuse, completion-triggered reviews, retention, reversible cleanup and actual measured receipts. Keyth need not paste setup or manage individual rerenders. Unknown ownership/dependencies remain held; no permanent purge or personal/conversation deletion. Required original and intentional backup copies remain preserved.
+

@@ -79,6 +79,8 @@ def main():
     if not SESSION_ID.fullmatch(args.session_id) or not SESSION_ID.fullmatch(args.reviewer_id) or args.session_id == args.reviewer_id:
         raise ValueError('Distinct registered-format creator and reviewer identities are required')
     readbacks = readback_records(args.delivery, delivery)
+    catalog = json.loads((Path(__file__).parent.parent / 'methods' / 'catalog.json').read_text())
+    method_context = {'libraryVersion': catalog['version'], 'catalogSha256': hashlib.sha256(json.dumps(catalog, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()}
     prepared = []
     args.out.mkdir(parents=True, exist_ok=True)
     summary = []
@@ -161,6 +163,15 @@ def main():
                 'sources': [{'id': s['relativePath'], 'sha256': s['sha256'], 'libraryFileId': s['libraryFileId']} for s in selected],
                 'delivery': {'verified': True, 'receiptRef': media['drive']['url'] + ' | exact metadata and independent raw-download SHA256/bytes verified; ' + args.delivery.name}
             }
+            method_file = directory / 'methods-evidence.json'
+            if not method_file.is_file():
+                raise ValueError('Missing exact method evidence; preserve the bundle and add reviewed methods-evidence.json for ' + rendered['unitId'])
+            artifact['methods'] = json.loads(method_file.read_text())
+            narration_required = stages['stages']['narration_visuals']['evidence'].get('narrationRequired')
+            if narration_required is False:
+                artifact['recipe']['narration'] = None
+            elif 'narration' in recipe:
+                artifact['recipe']['narration'] = recipe['narration']
             measured = rendered['costs']
             if checked_number(measured.get('generationUsd'), 'generationUsd') != 0:
                 raise ValueError('This preparation path authorizes no new generation spend')
@@ -174,7 +185,7 @@ def main():
             events.append({'id': prefix + '-artifact', 'type': 'production_artifact', 'artifact': artifact, 'costs': costs})
             summary.append({'unitId': unit['id'], 'artifact': media['sha256']})
         for event in events:
-            event.update({'batchId': batch['id'], 'unitId': unit['id']})
+            event.update({'batchId': batch['id'], 'unitId': unit['id'], 'methodContext': method_context})
             request = {'schema': 'GS-Command-Request-1', 'automationId': 'chat',
                        'sessionId': args.session_id, 'event': event}
             encoded = json.dumps(request, ensure_ascii=False, indent=2) + '\n'
@@ -193,3 +204,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

@@ -5,6 +5,7 @@ import {importBoard} from './gs-command-import.mjs';
 import {verifyCommandGithubIdentity,REPOSITORY} from './gs-command-github-identity.mjs';
 import {PRODUCTION_EVENTS, productionView} from './gs-production.mjs';
 import {StorageRuntimeError} from './storage-runtime.mjs';
+import {METHOD_EVENTS, methodsView} from './gs-methods.mjs';
 export const HELPERS=Object.freeze({
  coordinator:{role:'00',id:'6b0d936a65a48191bdf9d232a41e426e'},
  pighead:{role:'01',id:'Automation_19fd9f1312908191a14b818e3cc64da7'},
@@ -17,7 +18,7 @@ export const HELPERS=Object.freeze({
 export const REQUEST_ROOT='tools-home/tools/command-center/requests/';
 export const LEGACY='https://chatgpt.com/space/page_7956e682ca0c8191a1bd33ca5299464c';
 export const COMMAND='https://gs-previewlock-api.onrender.com/command/';
-const allowed=new Set(['register','checkin','message','acknowledge','handoff','assign','retire',...PRODUCTION_EVENTS]);
+const allowed=new Set(['register','checkin','message','acknowledge','handoff','assign','retire',...PRODUCTION_EVENTS,...METHOD_EVENTS]);
 const own=(o,k)=>Object.hasOwn(o,k);
 const clean=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj[k]!==undefined).map(k=>[k,structuredClone(obj[k])]));
 export function publicBoard(state,rev,instructions=''){
@@ -29,10 +30,10 @@ export function publicBoard(state,rev,instructions=''){
  }));
  const events=state.events.filter(e=>['message','handoff','acknowledge','decision'].includes(e.input.type)&&!e.input.privateTo).slice(-80)
   .map(e=>({id:e.id,actor:e.actor,at:e.at,input:clean(e.input,['type','text','task','toSessionId','messageId','status'])}));
- const sessions=Object.fromEntries(Object.entries(state.sessions).map(([id,s])=>[id,{...clean(s,['id','role','workerType','label','status','lastCheckin','summary','blockers','nextAction']),
+ const sessions=Object.fromEntries(Object.entries(state.sessions).map(([id,s])=>[id,{...clean(s,['id','role','workerType','label','status','lastCheckin','summary','blockers','nextAction','lastCompletion']),
   ...(s.workerType==='scheduled'?{automationId:s.sessionRef}:{})}]));
  const receipts=state.events.filter(e=>e.receipt?.kind==='github-oidc').slice(-200).map(e=>({eventId:e.id,type:e.input.type,actor:e.actor,at:e.at,...e.receipt}));
- return {schema:2,rev,authority:state.authority||{state:'LEGACY',url:LEGACY},sessions,tasks,events,receipts,instructions,production:productionView(state),storageJobs:state.storageJobs || [],
+ return {schema:2,rev,authority:state.authority||{state:'LEGACY',url:LEGACY},sessions,tasks,events,receipts,instructions,methods:methodsView(state),production:productionView(state),storageJobs:state.storageJobs || [],
   history:{sourceBlocks:state.imports?.[0]?.snapshot?.content?.blocks?.length||0,retained:true},
   access:{writeProtocol:'github-oidc',requests:REQUEST_ROOT,branch:'gs-command-center-r1',helpers:HELPERS}};
 }
@@ -48,8 +49,8 @@ function principalFor(state,slug,input){
  if(own(HELPERS,slug)){
   const h=HELPERS[slug];if(input.automationId!==h.id)fail(403,'automation_mismatch');
   role=h.role;type='scheduled';ref=h.id;
-  if(slug==='storage'&&!['register','checkin','message','acknowledge'].includes(event.type))fail(403,'storage_support_only');
-  if(!['register','checkin','message','acknowledge',...PRODUCTION_EVENTS.filter(t=>!['production_start','production_reviewer'].includes(t))].includes(event.type))fail(403,'support_only_worker');
+  if(slug==='storage'&&!['register','checkin','message','acknowledge',...METHOD_EVENTS.filter(t=>t!=='methods_activate')].includes(event.type))fail(403,'storage_support_only');
+  if(!['register','checkin','message','acknowledge',...METHOD_EVENTS.filter(t=>t!=='methods_activate'),...PRODUCTION_EVENTS.filter(t=>!['production_start','production_reviewer'].includes(t))].includes(event.type))fail(403,'support_only_worker');
   if(PRODUCTION_EVENTS.includes(event.type)&&event.supportOnly!==true)fail(403,'support_only_worker');
  }else if(slug==='chat'){
   const s=state.sessions[input.sessionId];
@@ -113,6 +114,10 @@ async function sourceRequest(path,identity,request=fetch){
 export function createGithubBoardBridge(getToken,{store=createCommandStore(getToken),verify=verifyCommandGithubIdentity,readSource=sourceRequest,loadImport=loadInitialImport,storageRuntime=null,
  getInstructions=()=>readFile(new URL('../../tools/command-center/OPERATING_INSTRUCTIONS.md',import.meta.url),'utf8')}={}){
  return async function(req,res,url){
+  if(url.pathname==='/api/gs-command/methods'){
+   if(req.method!=='GET')return json(res,405,{error:'method_not_allowed'});
+   try{const current=await store.read();return json(res,200,{rev:current.rev,...methodsView(current.ledger)});}catch{return json(res,502,{error:'methods_snapshot_unavailable'});}
+  }
   if(url.pathname==='/api/gs-command/public'){
    if(!['GET','HEAD'].includes(req.method))return json(res,405,{error:'method_not_allowed'});
    try{const current=await store.read();const view=publicBoard(current.ledger,current.rev,await getInstructions());
@@ -157,3 +162,4 @@ export function createGithubBoardBridge(getToken,{store=createCommandStore(getTo
   }catch(e){const known=e instanceof CommandError || (e instanceof StorageRuntimeError && /^storage_[a-z0-9_]+$/.test(e.message));return json(res,known?e.status:502,{error:known?e.message:'github_board_unavailable'});}
  };
 }
+

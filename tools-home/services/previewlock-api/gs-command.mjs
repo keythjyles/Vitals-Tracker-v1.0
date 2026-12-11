@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {PRODUCTION_EVENTS, ProductionError, validateProductionState, applyProductionEvent} from './gs-production.mjs';
 import {reconcileCompletions} from './storage-lifecycle.mjs';
+import {METHOD_EVENTS, MethodsError, validateMethodState, acknowledgeMethods, requireMethods, requireCompletionUses, applyMethodEvent, methodsView} from './gs-methods.mjs';
 export {principal} from './gs-command-auth.mjs';
 
 export const COMMAND_ROOT = '/Grill Sergeant/Command Center';
@@ -62,6 +63,7 @@ export function validateLedger(state) {
   ids.add(event.id);
  }
  try { validateProductionState(state.production); } catch (e) { if (e instanceof ProductionError) fail(e.status, e.message); throw e; }
+ try { validateMethodState(state); } catch (e) { if (e instanceof MethodsError) fail(e.status,e.message); throw e; }
  return state;
 }
 export function applyEvent(state, event, actor, now = new Date().toISOString()) {
@@ -94,8 +96,15 @@ export function applyEvent(state, event, actor, now = new Date().toISOString()) 
    const self = activeSession(next, who);
    if (self.role !== actor.role || self.workerType !== actor.workerType) fail(403, 'identity_mismatch');
   }
-  if (PRODUCTION_EVENTS.includes(event.type)) {
-   try { applyProductionEvent(next, event, actor, now); } catch (e) { if (e instanceof ProductionError) fail(e.status, e.message); throw e; }
+  try {
+   if (event.methodContext !== undefined) acknowledgeMethods(next,event.methodContext,actor,now);
+   if ((PRODUCTION_EVENTS.includes(event.type) && !['production_bottleneck','production_metrics'].includes(event.type) && !(event.type==='production_review' && event.review?.readiness==='FIX')) || (event.type === 'checkin' && ['ACTIVE','DONE'].includes(event.status))) requireMethods(next,actor);
+   if (event.type === 'checkin' && event.status === 'DONE') requireCompletionUses(next,actor,event.methodUseIds,event.completedWork);
+  } catch (e) { if (e instanceof MethodsError) fail(e.status,e.message); throw e; }
+  if (METHOD_EVENTS.includes(event.type)) {
+   try { applyMethodEvent(next,event,actor,now); } catch (e) { if (e instanceof MethodsError) fail(e.status,e.message); throw e; }
+  } else if (PRODUCTION_EVENTS.includes(event.type)) {
+   try { applyProductionEvent(next, event, actor, now); } catch (e) { if (e instanceof ProductionError || e instanceof MethodsError) fail(e.status, e.message); throw e; }
   } else if (event.type === 'assign') {
    const task = taskId(event.task), target = activeSession(next, event.ownerId);
    if (target.workerType !== 'chat') fail(403, 'support_only_worker');
@@ -127,7 +136,7 @@ export function applyEvent(state, event, actor, now = new Date().toISOString()) 
      taskId(event.task);
     } else taskOwner(next, event.task, actor);
    }
-   Object.assign(next.sessions[who], {status: event.status, lastCheckin: now, summary: text(event.text), nextAction: text(event.nextAction, 'next_action', 2000), blockers: event.blockers ? text(event.blockers, 'blockers', 2000) : ''});
+   Object.assign(next.sessions[who], {status: event.status, lastCheckin: now, summary: text(event.text), nextAction: text(event.nextAction, 'next_action', 2000), blockers: event.blockers ? text(event.blockers, 'blockers', 2000) : '', ...(event.completedWork?{lastCompletion:structuredClone(event.completedWork)}:{})});
   } else if (event.type === 'message') {
    text(event.text);
    if (event.toSessionId) session(next, event.toSessionId);
@@ -222,7 +231,7 @@ export async function handleCommand(req, res, u, getToken, options = {}) {
   if (req.method === 'GET') {
    let storage;
    if(options.storageRuntime){try{storage=await options.storageRuntime.snapshot(ledger);}catch{storage={status:'UNAVAILABLE',error:'storage_snapshot_unavailable'};}}
-   return json(res, 200, {ledger: commandView(ledger, actor), rev, actor, ...(storage?{storage}:{})});
+   return json(res, 200, {ledger: commandView(ledger, actor), rev, actor, methods:methodsView(ledger), ...(storage?{storage}:{})});
   }
   const body = await readJson(req), next = applyEvent(ledger, body.event, actor);
   if (next === ledger) return json(res, 200, {rev, persisted: true, idempotent: true});
@@ -231,3 +240,4 @@ export async function handleCommand(req, res, u, getToken, options = {}) {
   return json(res, 200, {rev: savedRev, persisted: true});
  } catch (error) { return json(res, error instanceof CommandError ? error.status : 502, {error: error instanceof CommandError ? error.message : 'command_storage_unavailable'}); }
 }
+

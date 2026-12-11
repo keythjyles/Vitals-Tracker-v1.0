@@ -1,0 +1,110 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Readable} from 'node:stream';
+import {applyEvent, emptyLedger, handleCommand} from './gs-command.mjs';
+import {METHODS_CATALOG, METHODS_HASH, currentMethodContext, methodsView, validateProductionMethods} from './gs-methods.mjs';
+import {applyGithubBoardRequest, publicBoard, HELPERS, REQUEST_ROOT, createGithubBoardBridge} from './gs-command-github.mjs';
+const now='2026-12-11T10:00:00Z', owner={kind:'owner'};
+const worker=(role,suffix,workerType='chat')=>({kind:'worker',role,workerType,sessionId:`GS-A${Number(role)}-20261211T090000000Z-${suffix}`,scopes:['command.read','command.write']});
+const creator=worker('00','METHOD01'), reviewer=worker('05','METHOD02'), helper=worker('02','METHOD03','scheduled');
+let seq=0; const event=(type,props={})=>({id:'gs-method-fixture-'+String(++seq).padStart(6,'0'),type,...props});
+const emit=(s,type,props={},actor=creator)=>applyEvent(s,event(type,props),actor,now);
+function base(){let s=emptyLedger();for(const a of [creator,reviewer,helper])s=emit(s,'register',{sessionId:a.sessionId,role:a.role,workerType:a.workerType,sessionRef:a===helper?HELPERS.engineering.id:a.sessionId,label:'Synthetic Methods test'},a);return s;}
+const activate=s=>emit(s,'methods_activate',{...currentMethodContext(),authorizationRef:'Synthetic owner-scope test'});
+const ack=(s,a=creator)=>emit(s,'methods_acknowledge',{methodContext:currentMethodContext()},a);
+const target={id:'synthetic-code',kind:'code',name:'synthetic-output.json',bytes:123,sha256:'a'.repeat(64),url:'https://example.invalid/exact-output'};
+const delivery=(t=target)=>({version:'1.0.0',targetSha256:t.sha256,targetBytes:t.bytes,outputName:t.name,observedAt:now,destination:t.url,providerReceiptRef:'Synthetic provider identity',readbackRef:'PRIVATE-READBACK-SENTINEL',outcome:'DELIVERED'});
+const use=s=>emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target,evidence:delivery()});
+const lastUse=s=>Object.values(s.methodLibrary.uses).at(-1);
+const reviewProps=s=>({useId:lastUse(s).id,fingerprint:lastUse(s).fingerprint,readiness:'PASS',reviewRef:'Synthetic exact-output review',limits:[],checks:METHODS_CATALOG.methods[0].acceptance.map((_,i)=>({criterion:i+1,result:'PASS',evidenceRef:'Synthetic criterion evidence '+i}))});
+const checkin=(status,extra={})=>({status,...(status==='DONE'?{completedWork:{id:target.id,sha256:target.sha256,outcome:'DELIVERED'}}:{}),text:'Actual synthetic test state',nextAction:'Synthetic next action',...extra});
+
+test('three versioned methods contain execution, acceptance, examples and known failures',()=>{
+ assert.equal(METHODS_CATALOG.methods.length,3);assert.match(METHODS_HASH,/^[a-f0-9]{64}$/);
+ for(const m of METHODS_CATALOG.methods){assert.equal(m.version,'1.0.0');assert.equal(m.status,'experimental');for(const k of ['inputs','steps','acceptance','knownFailures','examples'])assert.ok(m[k].length>0);}
+});
+test('activation preserves old ledger/history and cannot grant a scheduled helper policy or management',()=>{
+ const s=base();assert.equal(s.methodLibrary,undefined);const old=structuredClone(s),a=activate(s);
+ assert.deepEqual(a.tasks,old.tasks);assert.deepEqual(a.sessions,old.sessions);assert.deepEqual(a.events.slice(0,-1),old.events);assert.equal(methodsView(a).counts.acknowledged,0);
+ assert.throws(()=>emit(s,'methods_activate',{...currentMethodContext(),authorizationRef:'Fake helper scope'},helper),/methods_activation_coordinator_required/);
+ assert.throws(()=>emit(s,'methods_activate',{...currentMethodContext(),authorizationRef:'Fake reviewer scope'},reviewer),/methods_activation_coordinator_required/);
+ const input={schema:'GS-Command-Request-1',automationId:HELPERS.engineering.id,sessionId:helper.sessionId,event:event('methods_activate',{...currentMethodContext(),authorizationRef:'Synthetic'})};
+ assert.throws(()=>applyGithubBoardRequest(s,input,{actorId:'251250579',path:REQUEST_ROOT+'engineering/'+input.event.id+'.json'},null,now),/support_only_worker/);
+});
+test('active work requires own current acknowledgment while honest blocked reports remain available',()=>{
+ let s=activate(base());assert.throws(()=>emit(s,'checkin',checkin('ACTIVE')),/methods_acknowledgment_required/);
+ assert.throws(()=>emit(s,'checkin',checkin('ACTIVE',{methodContext:{libraryVersion:'1.0.0',catalogSha256:'0'.repeat(64)}})),/methods_current_catalog_required/);
+ s=emit(s,'checkin',checkin('BLOCKED'));assert.equal(methodsView(s).counts.acknowledged,0);
+ s=emit(s,'checkin',checkin('ACTIVE',{methodContext:currentMethodContext()}));assert.equal(methodsView(s).counts.acknowledged,1);
+ assert.throws(()=>emit(s,'checkin',checkin('ACTIVE'),helper),/methods_acknowledgment_required/);
+ const e=event('methods_acknowledge',{methodContext:currentMethodContext()});s=applyEvent(s,e,helper,now);assert.equal(applyEvent(s,e,helper,now),s);
+ assert.equal(methodsView(s).counts.acknowledged,2);
+});
+test('DONE needs an exact use, independent complete review and real delivery evidence',()=>{
+ let s=ack(ack(activate(base()),reviewer));assert.throws(()=>emit(s,'checkin',checkin('DONE')),/methods_verified_completion_uses_required/);
+ const e=delivery();delete e.readbackRef;assert.throws(()=>emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target,evidence:e}),/methods_delivery_receipt_and_readback_required/);
+ s=use(s);const id=lastUse(s).id;assert.throws(()=>emit(s,'checkin',checkin('DONE',{methodUseIds:[id]})),/methods_verified_completion_uses_required/);
+ assert.throws(()=>emit(s,'method_review',reviewProps(s)),/methods_independent_reviewer_required/);
+ assert.throws(()=>emit(s,'method_review',{...reviewProps(s),fingerprint:'b'.repeat(64)},reviewer),/methods_review_version_changed/);
+ assert.throws(()=>emit(s,'method_review',{...reviewProps(s),checks:[]},reviewer),/methods_review_all_criteria_required/);
+ let r=reviewProps(s);r.checks[0].result='UNOBSERVED';s=emit(s,'method_review',r,reviewer);assert.equal(lastUse(s).review.verified,false);
+ s=emit(s,'method_review',reviewProps(s),reviewer);s=emit(s,'checkin',checkin('DONE',{methodUseIds:[id]}));assert.equal(s.sessions[creator.sessionId].status,'DONE');
+ assert.equal(methodsView(s).counts.verifiedUses,1);assert.equal(lastUse(s).reviewHistory.length,1);
+ assert.throws(()=>emit(s,'checkin',checkin('DONE',{methodUseIds:[id],completedWork:{id:'different-work',sha256:target.sha256,outcome:'DELIVERED'}})),/methods_matching_completion_delivery_required/);
+ assert.throws(()=>emit(s,'checkin',checkin('DONE',{methodUseIds:[id],completedWork:{id:target.id,sha256:'e'.repeat(64),outcome:'DELIVERED'}})),/methods_matching_completion_delivery_required/);
+ assert.throws(()=>emit(s,'checkin',checkin('DONE',{methodUseIds:[id],completedWork:{id:target.id,sha256:target.sha256,outcome:'PUBLISHED'}})),/methods_matching_completion_delivery_required/);
+ assert.equal(JSON.stringify(publicBoard(s,'r')).includes('PRIVATE-READBACK-SENTINEL'),false);
+});
+function productionArtifact(){
+ const media={sha256:'b'.repeat(64),url:'https://example.invalid/master.mp4'},cover={sha256:'c'.repeat(64),url:'https://example.invalid/portrait.png',width:1080,height:1920};
+ return {media,cover,packages:Object.fromEntries(['facebook','instagram','tiktok','youtube'].map(p=>[p,{}])),recipe:{narration:null},methods:{
+  'GS-METHOD-DELIVERY':{...delivery(media),coverSha256:cover.sha256,coverReadbackRef:'Synthetic exact cover readback',packageReadbackRef:'Synthetic exact package readback'},
+  'GS-METHOD-THUMBNAIL':{version:'1.0.0',targetSha256:cover.sha256,observedAt:now,portrait:true,productionSha256:media.sha256,width:1080,height:1920,phoneWidth:390,phonePreviewRef:'Synthetic phone preview',crops:['facebook','instagram','tiktok','youtube'].map(platform=>({platform,shape:'Actual intended grid',previewRef:'Synthetic exact crop',readable:true,textInside:true}))},
+  'GS-METHOD-NARRATION':{version:'1.0.0',targetSha256:media.sha256,observedAt:now,applicable:false,noSpokenNarration:true,productionSha256:media.sha256,reason:'This synthetic fixture is text-only.',applicabilityRef:'Synthetic source-bound no-narration recipe'}
+ }};
+}
+test('production methods bind exact media/cover, every platform crop, phone size and true narration applicability',()=>{
+ const a=productionArtifact();assert.equal(Object.keys(validateProductionMethods(a,now)).length,3);
+ for(const [mutate,error]of[[v=>delete v.methods,/methods_production_evidence_required/],[v=>v.methods['GS-METHOD-THUMBNAIL'].targetSha256='d'.repeat(64),/methods_exact_version_and_target_required/],[v=>v.methods['GS-METHOD-THUMBNAIL'].phoneWidth=1080,/methods_phone_readability_evidence_required/],[v=>v.methods['GS-METHOD-THUMBNAIL'].width=1920,/methods_portrait_master_required/],[v=>v.methods['GS-METHOD-THUMBNAIL'].crops.pop(),/methods_each_platform_crop_required/],[v=>v.methods['GS-METHOD-THUMBNAIL'].crops[0].readable=false,/methods_readable_crop_required/],[v=>v.recipe.narration={voice:'present'},/methods_narration_absence_must_match_recipe/]]){const bad=structuredClone(a);mutate(bad);assert.throws(()=>validateProductionMethods(bad,now),error);}
+});
+test('narration records require all five original assets and actual voice settings',()=>{
+ let s=ack(activate(base()));const narrationTarget={...target,kind:'narration',sha256:'d'.repeat(64)};const e={version:'1.0.0',targetSha256:narrationTarget.sha256,productionSha256:narrationTarget.sha256,observedAt:now,voiceId:'actual-fixture-voice',modelId:'actual-fixture-model',settings:{stability:.4},generationRef:null,generationUnavailableReason:'Provider does not expose history ID in this synthetic test.',scriptEqualityRef:'Synthetic spoken-copy comparison',assets:['script','cuedScript','audio','settings','notes'].map(role=>({role,sha256:'d'.repeat(64),bytes:30,url:'https://example.invalid/'+role,readbackRef:'Synthetic saved source bytes'}))};
+ assert.doesNotThrow(()=>emit(s,'method_use',{methodId:'GS-METHOD-NARRATION',target:narrationTarget,evidence:e}));
+ assert.doesNotThrow(()=>emit(s,'method_use',{methodId:'GS-METHOD-NARRATION',target:narrationTarget,evidence:{...e,voiceId:null,voiceUnavailableReason:'Not exposed in recovered provider history.',modelId:null,modelUnavailableReason:'Not exposed.',settings:null,settingsUnavailableReason:'Not exposed.'}}));
+ assert.throws(()=>emit(s,'method_use',{methodId:'GS-METHOD-NARRATION',target:{...narrationTarget,sha256:'e'.repeat(64)},evidence:{...e,targetSha256:'e'.repeat(64),productionSha256:'e'.repeat(64)}}),/methods_narration_audio_target_required/);
+ for(const mutate of [v=>v.assets.pop(),v=>v.assets[0].readbackRef='',v=>v.voiceId='',v=>v.generationUnavailableReason='']){const bad=structuredClone(e);mutate(bad);assert.throws(()=>emit(s,'method_use',{methodId:'GS-METHOD-NARRATION',target:narrationTarget,evidence:bad}),/methods_/);}
+});
+test('scheduled helper acknowledgment travels through its own OIDC namespace without claiming another identity',()=>{
+ const s=activate(base()),input={schema:'GS-Command-Request-1',automationId:HELPERS.engineering.id,sessionId:helper.sessionId,event:event('methods_acknowledge',{methodContext:currentMethodContext(),sessionId:creator.sessionId})};
+ const source={actorId:'251250579',path:REQUEST_ROOT+'engineering/'+input.event.id+'.json',commit:'fixture',runId:'fixture'};
+ const next=applyGithubBoardRequest(s,input,source,null,now).next;assert.equal(methodsView(next).sessions.find(s=>s.sessionId===helper.sessionId).current,true);assert.equal(methodsView(next).sessions.find(s=>s.sessionId===creator.sessionId).current,false);
+ assert.deepEqual(next.tasks,s.tasks);
+});
+test('read endpoint is read-only and returns actual acknowledgment/use counts with cache disabled',async()=>{
+ let s=use(ack(activate(base()))),writes=0;
+ const bridge=createGithubBoardBridge(null,{store:{read:async()=>({ledger:s,rev:'exact-rev'}),save:async()=>{writes++;}},getInstructions:async()=>''});
+ const response=()=>({writeHead(status,headers){this.status=status;this.headers=headers;},end(body){this.body=JSON.parse(body);}});
+ let res=response();await bridge({method:'GET'},res,new URL('https://example.invalid/api/gs-command/methods'));assert.equal(res.status,200);assert.equal(res.body.counts.recordedUses,1);assert.equal(res.headers['cache-control'],'no-store');assert.equal(writes,0);
+ res=response();await bridge({method:'POST'},res,new URL('https://example.invalid/api/gs-command/methods'));assert.equal(res.status,405);assert.equal(writes,0);
+ res=response();await handleCommand({method:'GET'},res,new URL('https://example.invalid/api/gs-command'),null,{authenticate:()=>owner,store:{read:async()=>({ledger:s,rev:'r'})}});assert.equal(res.body.methods.catalogSha256,METHODS_HASH);
+});
+
+test('activated production path rejects missing methods and unbound PASS, preserves exact review invalidation and public privacy',()=>{
+ const producer=worker('04','METHOD04');let s=base();s=emit(s,'register',{sessionId:producer.sessionId,role:producer.role,workerType:'chat',sessionRef:producer.sessionId,label:'Synthetic existing producer'},producer);
+ for(const [task,a]of [['GS-004',producer],['GS-005',reviewer]])s=emit(s,'assign',{task,ownerId:a.sessionId,reason:'Synthetic existing task ownership'},owner);
+ s=ack(ack(activate(s),reviewer));const batchId='methods-production-batch';s=emit(s,'production_start',{batchId,authorizationRef:'Synthetic authorized five-unit execution'});
+ const unitId=s.production.batches[batchId].units[0].id;
+ for(const stage of ['research','script','assets','method','narration_visuals','assembly_mix','graphics','packaging'])s=emit(s,'production_checkpoint',{batchId,unitId,stage,text:'Synthetic observed stage',evidence:{sourceRef:'fixture'}});
+ const a=productionArtifact();Object.assign(a.media,{bytes:12345,width:1080,height:1920,fps:25,duration:4,videoCodec:'h264',audioCodec:'aac',pixelFormat:'yuv420p',fullDecode:true});
+ a.methods['GS-METHOD-DELIVERY'].targetBytes=a.media.bytes;
+ a.delivery={verified:true,receiptRef:'Synthetic saved exact media/cover/package readback'};a.sources=[{id:'original-score',sha256:'f'.repeat(64)}];a.recipe={...a.recipe,automaticDucking:false,music:{kind:'original',sourceId:'original-score'}};
+ for(const p of Object.values(a.packages))Object.assign(p,{title:'Call your son',description:'Synthetic complete package.',hashtags:['#FatherAndSon'],cta:'Tag your son and tell him you love him.',presentation:'Exact reviewed portrait crop'});
+ const bad=structuredClone(a);delete bad.methods;assert.throws(()=>emit(s,'production_artifact',{batchId,unitId,artifact:bad}),/methods_production_evidence_required/);
+ s=emit(s,'production_artifact',{batchId,unitId,artifact:a});let u=s.production.batches[batchId].units[0];
+ const r={readiness:'PASS',forces:Object.fromEntries(['Stop','Gap','Momentum','Feeling','Reach'].map(k=>[k,{score:9,evidence:[{start:0,end:4,observation:'Synthetic observed force'}]}])),coverage:{continuousPlayback:true,audioListened:true,mobileCrops:true,packaging:true},timeline:Array.from({length:4},(_,i)=>({start:i,end:i+1,observation:'Synthetic observed second'})),sendScenario:{sender:'Father',recipient:'Son',reason:'Express love'},defects:[],limits:[]};
+ assert.throws(()=>emit(s,'production_review',{batchId,unitId,fingerprint:u.fingerprint,review:r},reviewer),/methods_independent_production_checks_required/);
+ r.methodChecks=Object.fromEntries(Object.keys(a.methods).map(id=>[id,{version:'1.0.0',checked:true,evidenceRef:'Synthetic independent exact method check'}]));
+ s=emit(s,'production_review',{batchId,unitId,fingerprint:u.fingerprint,review:r},reviewer);u=s.production.batches[batchId].units[0];assert.equal(u.status,'POSTABLE');assert.equal(Object.keys(u.methodVersions).length,3);
+ const pub=publicBoard(s,'r');assert.equal(pub.production.batches[batchId].units[0].artifact.methods['GS-METHOD-DELIVERY'].readbackRef,undefined);assert.ok(s.production.batches[batchId].units[0].artifact.methods['GS-METHOD-DELIVERY'].readbackRef);
+ const changed=structuredClone(a);changed.methods['GS-METHOD-THUMBNAIL'].phonePreviewRef='Corrected exact phone preview';const fingerprint=u.fingerprint;s=emit(s,'production_artifact',{batchId,unitId,artifact:changed});u=s.production.batches[batchId].units[0];assert.notEqual(u.fingerprint,fingerprint);assert.equal(u.review,null);
+});

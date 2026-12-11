@@ -82,6 +82,12 @@ const {createHash} = require('node:crypto');
   assert.equal(await page.locator('#public-board').isVisible(),true);
   assert.equal(await page.locator('#public-agents img').count(),0);
   assert.match(await page.locator('#public-agents').innerText(),/Scheduled support/);
+  await page.locator('#methods-panel > summary').click();
+  for(const title of ['Completion and verified delivery','Readable portrait thumbnails and crop verification','Preserve the complete narration take'])await page.getByRole('heading',{name:title,exact:true}).waitFor();
+  assert.match(await page.locator('#methods-status').innerText(),/Rollout verification/);
+  await page.locator('#methods-panel > details > summary').click();
+  assert.match(await page.locator('#methods-coverage').innerText(),/0 recorded uses, 0 independently verified/);
+  for(const width of [390,360,320]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
   connected = true; await page.getByRole('button', {name: 'Refresh', exact: true}).click();
   await page.locator('#workspace').waitFor({state: 'visible'});
   assert.equal(await page.locator('#agents article').count(), 6);
@@ -230,3 +236,4 @@ const {createHash} = require('node:crypto');
   console.log('PASS: 390/360px owner entry, stale-draft retry, inert mail, guarded import, exact YouTube authorization/apply/read-only reconciliation and actionable OAuth callback failure; synthetic providers only.');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
