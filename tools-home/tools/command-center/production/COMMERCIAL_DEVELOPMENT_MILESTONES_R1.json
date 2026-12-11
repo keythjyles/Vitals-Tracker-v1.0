@@ -79,7 +79,7 @@
     "payoutReadiness": "UNKNOWN",
     "livePortfolioRestored": false
   },
-  "updatedAt": "2026-12-11T01:18:51Z",
+  "updatedAt": "2026-12-11T01:39:00Z",
   "deliveries": [
     {
       "fileName": "Grill_Sergeant_Media_Kit_R1.pdf",
@@ -114,19 +114,18 @@
     "pipelineLedger": "tools-home/tools/command-center/production/COMMERCIAL_OPPORTUNITY_LEDGER_R1.json"
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T00:39:30Z",
-    "runRef": "coordinator-20261211-003349",
+    "at": "2026-12-11T01:39:00Z",
+    "runRef": "coordinator-20261211-013349",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "boardRevision": "0166250c72057850000000338214c31",
-    "boardReadRun": 48682812866,
-    "boardReadJob": 149637862773,
-    "results": "M1 18:55 CT not yet due at this evaluation; desktop partial audit only, native creator editor/project/discovery/payout unavailable. M2 prepared artwork/copy/featured selection independently READY, real editor crop not verified. M3 independent exact prepared kit/rate card QA passed, live portfolio/discovery not complete. M4 34 unique qualified not contacted, pipeline count exceeded, mail monitoring partial. No new outreach, award, agreement or revenue receipt.",
-    "opportunityLedgerBlob": "8c4bd33bbb9083fdbb7441ab2fa0ecf56b0cc009",
+    "boardRevision": "0166251a741c30f0000000338214c31",
+    "boardReadRun": 48691410754,
+    "boardReadJob": 149667535672,
+    "results": "M1 overdue original18:55 CT; native full audit missing, L1 already recorded by watchdog; own exact L1 routing attempted, returned 502, not delivered verified. M2/M3/M4 not yet due. Prepared materials unchanged. 34 qualified uncontacted; native coverage partial.",
     "mailPoll": {
-      "monitorBlob": "353abd339b7eef43a5a67b66afc437cc4f025512",
-      "coverage": "Two bounded Gmail subject searches and business AgentMail list; no matching new correspondence. Native partnership channels not covered."
+      "monitorBlob": "a9b5f0aef39a493afa793794eefa9d51c76b41e0",
+      "coverage": "Incremental both Gmail and GS/Facebook AgentMail from 01:18:51Z, zero matches/no next page. Distinct collection mailbox/native projects not covered."
     },
-    "nextAction": "Original commercial owner/GS003 obtain existing permitted native creator editor access, inspect complete prior portfolio/actual crop, fit reviewed materials and verify live save, discovery and readiness; original due times remain."
+    "nextAction": "Reconcile exact L1 requests before retry; original commercial owner/GS003 complete full native audit and crop/editor/discovery/payout verification; original dates unchanged."
   },
   "escalations": [
     {
@@ -139,8 +138,23 @@
       "reason": "Original 18:55 CT full existing portfolio/monetization/projects audit missed. Last saved native desktop audit exposes account settings, not actual full portfolio, projects, partner discovery or payout; business-side discovery requires business verification. No fresh native editor access in watchdog capabilities; no assertion of ineligibility.",
       "completed": "Existing native partial audit/checklist and independently reviewed ten-file replacement materials; manifest and library receipts retained in deliveryEvidence/deliveries.",
       "recovery": "Original commercial owner and GS003 use existing permitted native operator to inspect actual old portfolio, real crop/editor, discovery/projects and payout/enrollment, then save readback. Preserve account/label, no verification or grants assumed. M2/M3/M4 due unchanged.",
-      "routes": [],
-      "routingState": "Versioned ledger saved for existing coordinator; no verified direct board-writer mapping; board delivery unconfirmed."
+      "routes": [
+        {
+          "eventId": "COMMERCIAL_M1_L1-owner",
+          "commit": "8d00d5f7872786aaa41d48695b56f8c685c3ae30",
+          "workflowRunId": 48691704069,
+          "jobId": 149668519198,
+          "state": "FAILED_502_READBACK_UNCONFIRMED"
+        },
+        {
+          "eventId": "COMMERCIAL_M1_L1-distribution",
+          "commit": "012c9b480022f49ff1143c48bd06b14986f40b3e",
+          "workflowRunId": 48691709566,
+          "jobId": 149668558569,
+          "state": "FAILED_502_READBACK_UNCONFIRMED"
+        }
+      ],
+      "routingState": "Exact signed requests committed; board returned github_board_unavailable 502 for both; reconcile exact IDs against fresh board before any same-event retry."
     }
   ],
   "lastWatchdogEvaluation": {
