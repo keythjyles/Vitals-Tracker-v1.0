@@ -19,6 +19,8 @@ Hosted cover processing accepts still PNG, JPEG or WebP artwork with8-bit channe
 
 The memory diagnostic reports actual process RSS and cgroup limit/current/anon/file/cache accounting. Unknown limits block rendering; an explicitly unlimited cgroup still uses the existing512MiB service cap. Active, dirty and writeback pages are not optimistically discarded from the estimate. The renderer reserve is derived from the measured Recipe01 source family and is not a measured maximum for every possible custom audio/text graph. The exact bundled-toolchain calibration and actual live headroom remain separate acceptance evidence.
 
+The bundled FFmpeg 6.0/FFprobe 4.0.2 calibration recorded retained component maxima of 221,671,424 bytes for FFmpeg and 14,774,272 bytes for Python. Their rounded reserves are 224 MiB and 16 MiB, plus the unchanged 32 MiB safety and 32 MiB Node allocation margins: 304 MiB total. The 50 ms process-tree sample and retained periodic/phase records may miss shorter peaks and exclude unrelated live service caches; fresh live memory admission remains required.
+
 Use the existing Drive connection for verified primary saves. A durable Dropbox working/recovery copy and private registry are separate from an independently verified Drive mirror. Missing or uncertain provider saves remain visible and can be reconciled by the exact original hash. No setup key or phone-local storage is required as the primary library.
 
 ## Review and preservation
