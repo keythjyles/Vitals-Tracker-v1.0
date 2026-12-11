@@ -1,0 +1,578 @@
+{
+  "schema": "GS-Methods-Release-1",
+  "status": "LIVE_ENFORCED_PROMPTS_VERIFIED",
+  "capturedAt": "2026-12-11T10:34:35.867Z",
+  "authorizationRef": "Keyth's direct December11 2026 instruction in the existing GS00 Methods conversation: build the three-method library into existing Command and ensure every agent uses it.",
+  "sessionId": "GS-A0-20261211T095645000Z-885EBAA2",
+  "source": {
+    "repository": "keythjyles/Vitals-Tracker-v1.0",
+    "pullRequest": 100,
+    "reviewedCandidate": "0da4ebc60af66e56082e6b9a05f4b6889941da2d",
+    "deployedMainCommit": "3e8e703424afbaa5f50012413782201233de667f",
+    "previousLiveCommit": "6da92e434d28521a2b631c1fbc658a5f86408f27",
+    "sourceFiles": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "140ad59c10ee727e7f05ee2ec8bf79717a805aef9927c4227a69ee1b2977ee11",
+        "bytes": 97217
+      },
+      {
+        "path": "AI_MUST_READ.md",
+        "sha256": "3d0020ccb2eb32806fd79f71a6694b0d727ac197464ada82e8dfb23a9f5167f4",
+        "bytes": 32740
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-command.mjs",
+        "sha256": "62dd5b54a91295cfe9ff1e6a05daa83e038de15655cd7646ff81f320978e727e",
+        "bytes": 16783
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-command-github.mjs",
+        "sha256": "ff3df5e0473a3b73b3019e37d4d82087e316bd6dfc7197d5e7a4b84361c26b4b",
+        "bytes": 13332
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-production.mjs",
+        "sha256": "d964aebbce41278f5081a38ab0e6a61d76279d120a40b1746bf66a76ffa8df9c",
+        "bytes": 22539
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-methods.mjs",
+        "sha256": "9e0e0b80471dbe8c6394264c7400365c179c2e580442873098c5efde36eddb2d",
+        "bytes": 15984
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-methods.test.mjs",
+        "sha256": "328badecd20ed32ce16a035b09e1c9f9cb34b216a222e42c5012ffb2641d2231",
+        "bytes": 18840
+      },
+      {
+        "path": "tools-home/services/previewlock-api/server.js",
+        "sha256": "5d4dae462cb8d482a01e2eb9dba31b7cbcca30078a633e47783b8be7c9c17fad",
+        "bytes": 24898
+      },
+      {
+        "path": "tools-home/tools/command-center/index.html",
+        "sha256": "1ac1643f725ce0bea527139fc3b8ab4e93eac37606040bc34aaaa2f451a661c2",
+        "bytes": 8938
+      },
+      {
+        "path": "tools-home/tools/command-center/app.mjs",
+        "sha256": "4bc2f81d20f66f05cabaef8491acb981d317423fd6cd756ed34065dfb02430ca",
+        "bytes": 43404
+      },
+      {
+        "path": "tools-home/tools/command-center/style.css",
+        "sha256": "b27b1b848c73b82bae4b5288a5077dc40ad6e7777139864c95fa08ec45e1a437",
+        "bytes": 3490
+      },
+      {
+        "path": "tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md",
+        "sha256": "c4a1c4023824a9bf9623678f21768994b4fb05e3ef1ad5280e8565a5f1ab2f9d",
+        "bytes": 25499
+      },
+      {
+        "path": "tools-home/tools/command-center/GITHUB_BOARD_PROTOCOL.md",
+        "sha256": "d8a713a706efb46e158d2be2e77094624699e00a3e6423e61fd98e5578dda78a",
+        "bytes": 8355
+      },
+      {
+        "path": "tools-home/tools/command-center/INCHAT_TOOLS.md",
+        "sha256": "d8c4c607a9583c7223de678d6d5fe6127052d95b2ebc08d268c7329e54659f8f",
+        "bytes": 11470
+      },
+      {
+        "path": "tools-home/tools/command-center/WORK_HANDOFF.md",
+        "sha256": "f54e9a655b98e6eb12ede9d05c02da877d40994adcdcde4faa97beae6b6610a0",
+        "bytes": 9640
+      },
+      {
+        "path": "tools-home/tools/command-center/production/PROTOCOL.md",
+        "sha256": "ad524b91a142db77fd562c97f253932b064ecdd5621eab0530bb6c74d6329b53",
+        "bytes": 11316
+      },
+      {
+        "path": "tools-home/tools/command-center/production/bundle_requests.py",
+        "sha256": "3649e0e972bc1f77103f1b2b4f7e5ed3d497bf7d877881775a894b971360a043",
+        "bytes": 13624
+      },
+      {
+        "path": "tools-home/tools/command-center/tests/browser.cjs",
+        "sha256": "2895c76c15044a51dbc575429f87240bcd9657ddf9360d98d29ccdbb31fb761f",
+        "bytes": 19848
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/NARRATION_R1.md",
+        "sha256": "2cab5385f20aa68e2319835fd4ad211a6f8c9fbb93c35dd2ccf85ed09b6bbbd1",
+        "bytes": 3877
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/DELIVERY_R1.md",
+        "sha256": "8428393fc340058d843962435c3def9a027236d72323d2920439f33f67ae799f",
+        "bytes": 3541
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/IMPROVEMENT_TEMPLATE.json",
+        "sha256": "b1d6f8259c31e72533bd825362aec80697c99d196f90c2d0656ea94f188e5165",
+        "bytes": 418
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/catalog.json",
+        "sha256": "5ffeaeee9fceac3fd044f512231efe8ed3e5bd161ddffa5327b5fc67cdd3bf35",
+        "bytes": 11758
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/THUMBNAIL_R1.md",
+        "sha256": "c90e14971d3388a622f08b76d2441def0952d69e65fb6a137c1895b61a8971b1",
+        "bytes": 3344
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/README.md",
+        "sha256": "f904ac52548170a2f315d36ff37c41c3c531a769d7a00603317670a6f622f884",
+        "bytes": 7135
+      }
+    ]
+  },
+  "runtime": {
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "deployId": "dep-dcdt0kq9lscs7382bl9g",
+    "status": "live",
+    "liveAt": "2026-12-11T10:29:45.891199Z",
+    "url": "https://gs-previewlock-api.onrender.com/command/#methods-panel",
+    "api": "https://gs-previewlock-api.onrender.com/api/gs-command/methods",
+    "health": {
+      "status": "ok",
+      "commandVersion": 10.2,
+      "methodsLibraryVersion": "1.0.0"
+    },
+    "onlyExistingGsServiceDeployed": true,
+    "allThreeRepoLinkedServicesIgnoredSkipCommit": true
+  },
+  "methods": {
+    "libraryVersion": "1.0.0",
+    "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6",
+    "ids": [
+      "GS-METHOD-DELIVERY",
+      "GS-METHOD-THUMBNAIL",
+      "GS-METHOD-NARRATION"
+    ],
+    "packagedMethodEvidenceStatus": "experimental",
+    "policy": {
+      "enabled": true,
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6",
+      "authorizationRef": "Keyth's direct instruction in this GS00 conversation, December11 2026: Do it. Build the GS Methods Library into our existing Command system. Start with those three methods and make sure every agent actually uses them.",
+      "activatedBy": "GS-A0-20261211T095645000Z-885EBAA2",
+      "activatedAt": "2026-12-11T10:32:30.733Z"
+    },
+    "activationReceipt": {
+      "eventId": "gs-methods-activate-20261211-885EBAA2",
+      "type": "methods_activate",
+      "actor": "GS-A0-20261211T095645000Z-885EBAA2",
+      "at": "2026-12-11T10:32:30.733Z",
+      "kind": "github-oidc",
+      "commit": "42db238dfc10a8a35369a4cb3db2522f3ab2b172",
+      "runId": "48764560376",
+      "requestPath": "tools-home/tools/command-center/requests/chat/gs-methods-activate-20261211-885EBAA2.json",
+      "delegatedBy": "github-repository-owner"
+    },
+    "handoffReceipt": {
+      "eventId": "gs-methods-adoption-handoff-20261211-885EBAA2",
+      "type": "message",
+      "actor": "GS-A0-20261211T095645000Z-885EBAA2",
+      "at": "2026-12-11T10:32:43.333Z",
+      "kind": "github-oidc",
+      "commit": "9fb852e62db395f55cd27492851cbb09831331bc",
+      "runId": "48764564613",
+      "requestPath": "tools-home/tools/command-center/requests/chat/gs-methods-adoption-handoff-20261211-885EBAA2.json",
+      "delegatedBy": "github-repository-owner"
+    }
+  },
+  "verification": {
+    "independentSourceReview": {
+      "task": "/root/methods_review",
+      "verdict": "PASS",
+      "focusedTests": 45,
+      "exactMethodsModuleSha256": "9e0e0b80471dbe8c6394264c7400365c179c2e580442873098c5efde36eddb2d",
+      "exactMethodsTestsSha256": "328badecd20ed32ce16a035b09e1c9f9cb34b216a222e42c5012ffb2641d2231"
+    },
+    "fullServiceTests": {
+      "passed": 402,
+      "failed": 0,
+      "jobId": 149907777176
+    },
+    "candidateWorkflows": [
+      {
+        "id": 48763075162,
+        "name": "GS Studio checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763075628,
+        "name": "LyricLock independent acceptance",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763075266,
+        "name": "GS Command regression",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763075210,
+        "name": "ClipLock cutter checks",
+        "conclusion": "success"
+      }
+    ],
+    "mainWorkflows": [
+      {
+        "id": 48763516726,
+        "name": "GS Studio checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763516823,
+        "name": "LyricLock independent acceptance",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763517004,
+        "name": "GS Command regression",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763517180,
+        "name": "ClipLock cutter checks",
+        "conclusion": "success"
+      }
+    ],
+    "phoneBrowserWidths": [
+      390,
+      360,
+      320
+    ],
+    "liveUi": {
+      "observedThreeMethodCards": true,
+      "noHorizontalOverflow": true,
+      "observedViewport": 1363,
+      "observedUrl": "https://gs-previewlock-api.onrender.com/command/#methods-panel",
+      "scope": "Actual signed-in live Command panel; separate from automated phone-width CI."
+    }
+  },
+  "transport": {
+    "methodsAndInstructionsCommit": "9e652fcfa5a19a9c68c8d35d405e0881f7c85721",
+    "readbacks": [
+      {
+        "path": "AGENTS.md",
+        "match": true,
+        "sha": "3feb43c188f8f85819fbced8a12a2ad4d983a630"
+      },
+      {
+        "path": "AI_MUST_READ.md",
+        "match": true,
+        "sha": "c0fd34530bf3ac1f48d709923c4d57303e600d62"
+      },
+      {
+        "path": "tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md",
+        "match": true,
+        "sha": "a4412e401ecd1ada37f594bf9a3de471077da3a6"
+      },
+      {
+        "path": "tools-home/tools/command-center/GITHUB_BOARD_PROTOCOL.md",
+        "match": true,
+        "sha": "175a07a57a55bd8daf468d531f1a32c428d360de"
+      },
+      {
+        "path": "tools-home/tools/command-center/INCHAT_TOOLS.md",
+        "match": true,
+        "sha": "0681c6a8a48d9d4bf854ea20f52b64c2c8533e7d"
+      },
+      {
+        "path": "tools-home/tools/command-center/WORK_HANDOFF.md",
+        "match": true,
+        "sha": "e6df7817ae301b64d60ea260891ed48ee1967b32"
+      },
+      {
+        "path": "tools-home/tools/command-center/production/PROTOCOL.md",
+        "match": true,
+        "sha": "fbd78aab7b237b15a18dd6175bbde6538527a4f3"
+      },
+      {
+        "path": "tools-home/tools/command-center/production/bundle_requests.py",
+        "match": true,
+        "sha": "0cf4038f80ce2f0200e4d1cefa9b3bb1486046c2"
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/NARRATION_R1.md",
+        "match": true,
+        "sha": "adb751ffc898021aa35667955cc73cdaf00adca5"
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/DELIVERY_R1.md",
+        "match": true,
+        "sha": "980b757e172aca684828e6d3de9fa5d68fbac358"
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/IMPROVEMENT_TEMPLATE.json",
+        "match": true,
+        "sha": "66534d7a63ed5d6f60c61f4a89d8728648114357"
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/catalog.json",
+        "match": true,
+        "sha": "1338ebd120ae217d4417b6f19d8ff4fa3c0c129e"
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/THUMBNAIL_R1.md",
+        "match": true,
+        "sha": "b48bd9bce60a01a196ae0a407a05a2ff87114a61"
+      },
+      {
+        "path": "tools-home/tools/command-center/methods/README.md",
+        "match": true,
+        "sha": "0751ad215b7c9923b5d34174a7fcbeede342a9f0"
+      }
+    ],
+    "fixtureCorrectionCommit": "e52271e8db4f5cbbd87a81fa508364a150285fd6",
+    "fixtureCorrection": "Copied the already-passing main restart-auth test's controlled clock into the stale transport fixture; no authentication runtime code changed.",
+    "correctedWorkflow": 48764235435,
+    "correctedWorkflowConclusion": "success"
+  },
+  "agentRollout": {
+    "updatedConfigurations": 13,
+    "privatePromptBodiesOmitted": true,
+    "existingOnly": true,
+    "newSchedules": 0,
+    "newServices": 0,
+    "workers": [
+      {
+        "id": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+        "title": "GS Distribution Worker",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:45.602436+00:00",
+        "beforePromptSha256": "46f8160ce8d54cdb1f49d34daa034aa7b77af0f6d12ebfbadee17a8793cb4dc9",
+        "afterPromptSha256": "c5fa49fb3769b204afab815648315f0cf8a3eda92721c3d4507d55f77ba21f84",
+        "independentReadback": {
+          "id": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+          "title": "GS Distribution Worker",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_c245a99b58bc8191afc935720dc544c1",
+        "title": "GS Resource Optimization",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:46.780892+00:00",
+        "beforePromptSha256": "1380aa487e8f65e53e4c79659456cf7539eeac2ef3e8e02e0f5c726e232fd2fc",
+        "afterPromptSha256": "343b0cb8de8b4ef47c6ccf9fd21fdf2a79198439f6758a26a0ec42eab7c679c9",
+        "independentReadback": {
+          "id": "Automation_c245a99b58bc8191afc935720dc544c1",
+          "title": "GS Resource Optimization",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "6b0d936a65a48191bdf9d232a41e426e",
+        "title": "GS Agent Board Watch",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:47.753379+00:00",
+        "beforePromptSha256": "0a4719cabcf07f0a1aae906c9b2e4b5c0e49983315158d28949684a82c97545b",
+        "afterPromptSha256": "d54d298579e953ee6a7305c8fb0e7d1cff9331d7adeb7e9b1cf13b650c8e1163",
+        "independentReadback": {
+          "id": "6b0d936a65a48191bdf9d232a41e426e",
+          "title": "GS Agent Board Watch",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+        "title": "GS Storage Lifecycle Worker",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:48.606966+00:00",
+        "beforePromptSha256": "2f2971e9c6a25d63f49ec6f558e813feb30e83e4da5d03112c27b2d2f6d74f33",
+        "afterPromptSha256": "c879965567766ad86aecdd7c0410ad1c3e87a7ba9adbd43c1653b14632a57c16",
+        "independentReadback": {
+          "id": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+          "title": "GS Storage Lifecycle Worker",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+        "title": "GS Advertising Campaign Worker",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:49.599153+00:00",
+        "beforePromptSha256": "1c9829d24ab1352680324c9839ae55dc4209176f646aab9e27f2df7020222894",
+        "afterPromptSha256": "1ef53fc8f45009b8c7eea4327d14262971e0c69bca79f62a064442a9bbaae6af",
+        "independentReadback": {
+          "id": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+          "title": "GS Advertising Campaign Worker",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+        "title": "GS Turkey Production Worker",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:50.493466+00:00",
+        "beforePromptSha256": "dcf64b3418a186237068bd2145fd2fbccc897148a26ce7d717d0a2f068f3ee8b",
+        "afterPromptSha256": "b49bcb8ca4d68c3e503f2478dd52d052c99921305e84979b1ea6b2c8ba994952",
+        "independentReadback": {
+          "id": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+          "title": "GS Turkey Production Worker",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_f133af10d8308191b453d665715f92c6",
+        "title": "GS Daily Catalog Growth",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:51.651590+00:00",
+        "beforePromptSha256": "97aafecbecf23ec108451b65af8111d89cf021450c31bfd93f93c4257f1ddb40",
+        "afterPromptSha256": "bc1342c153decd4e0da0b1128e2d32b85131551a0908ecf16c06307903699043",
+        "independentReadback": {
+          "id": "Automation_f133af10d8308191b453d665715f92c6",
+          "title": "GS Daily Catalog Growth",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_7ebde98803f48191b502df06cf696bd9",
+        "title": "GS Engineering Worker",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:53.128859+00:00",
+        "beforePromptSha256": "160a885d0df785be38bf25f1f617ea7d3217022ec299b8406b195a715a5cd4d1",
+        "afterPromptSha256": "2d9a3bd2fe648489c74440a59427453ed7feeea0614407e432f39e32763dbf97",
+        "independentReadback": {
+          "id": "Automation_7ebde98803f48191b502df06cf696bd9",
+          "title": "GS Engineering Worker",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_4e145c1dafc08191821034be965324ae",
+        "title": "Maintain weekly farm releases",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:54.418519+00:00",
+        "beforePromptSha256": "ef586f0063150116478ff205552eaed2ec72d04bf6bfa74dcd9a8cf04c6678e3",
+        "afterPromptSha256": "d7ebedf61218a4dc81a7fa1c13fe344755647822f16280eb06566d26afa3d3af",
+        "independentReadback": {
+          "id": "Automation_4e145c1dafc08191821034be965324ae",
+          "title": "Maintain weekly farm releases",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "6aeb6c867c488191be4f69c8225abd43",
+        "title": "Personal AgentMail Watch",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:54.981652+00:00",
+        "beforePromptSha256": "f5c7a066a104c011220b6fa8e5a0d743c22c4bedb81a63cef915ea82690f86d1",
+        "afterPromptSha256": "18acc453d514b7bcf39569a74fc219c43908172436862e351b7433a05a31eac2",
+        "independentReadback": {
+          "id": "6aeb6c867c488191be4f69c8225abd43",
+          "title": "Personal AgentMail Watch",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "Automation_19fd9f1312908191a14b818e3cc64da7",
+        "title": "GS Pighead Production Worker",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:55.445015+00:00",
+        "beforePromptSha256": "9e1e1dd72131c9ef319167a59cbf7d26e80106b14fc39d67412738aa1fa5490f",
+        "afterPromptSha256": "55cc45cb7cf001bef689d4c07c6a5a25a0589833c5f019bb10717c0988749af5",
+        "independentReadback": {
+          "id": "Automation_19fd9f1312908191a14b818e3cc64da7",
+          "title": "GS Pighead Production Worker",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "6ace68faf2d88191841aacfe3a1ff943",
+        "title": "GS Production Log",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:56.173571+00:00",
+        "beforePromptSha256": "cd76f02352d366cfafd3080a1bcbf266de7128367d6deba13491ee1eb4f1e762",
+        "afterPromptSha256": "11b062b3f39b8264fcf333b1691fb7f557ed24a70e879739353ba6905982d4ba",
+        "independentReadback": {
+          "id": "6ace68faf2d88191841aacfe3a1ff943",
+          "title": "GS Production Log",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      },
+      {
+        "id": "6ada1dc5958c819189bcc533a2e4adb1",
+        "title": "Grill Sergeant Publishing Checks",
+        "promptMatches": true,
+        "configurationPreserved": true,
+        "updatedAt": "2026-12-11T10:27:56.754750+00:00",
+        "beforePromptSha256": "bff0e5857898fd1e9ef30f5d551746b792142d67a2b06bb0e335ea8ddff80747",
+        "afterPromptSha256": "174812bb855ef5b6252e8f4c313147417ded54d01c7008e4dfbaa4ed97f6b9a3",
+        "independentReadback": {
+          "id": "6ada1dc5958c819189bcc533a2e4adb1",
+          "title": "Grill Sergeant Publishing Checks",
+          "match": true,
+          "preserved": true
+        },
+        "scheduleAndEnabledPreserved": true
+      }
+    ],
+    "actualAdoptionAtActivation": {
+      "registered": 86,
+      "acknowledged": 1,
+      "pending": 85,
+      "recordedUses": 0,
+      "verifiedUses": 0,
+      "productionArtifactsWithEvidence": 0
+    },
+    "adoptionInterpretation": "Configuration/readback, own acknowledgment, reported use and independent verification are distinct. Pending sessions are not counted as adopted. Inactive chats are not woken by a board message. Unmapped/private-operation-only workers retain their existing coordinator route."
+  },
+  "enforcement": [
+    "Current own acknowledgment required for ACTIVE/DONE and successful new production execution after activation.",
+    "DONE binds exact completed work/hash/requested outcome and independently reviewed delivery evidence; cross-agent sibling cover/narration records are exact-hash bound.",
+    "New production artifacts include method versions/evidence in the existing fingerprint; passing independent review checks those exact methods.",
+    "Paused/blocked/message/read/registration and failure/bottleneck reporting remain available.",
+    "Public method views redact new private settings/readback bodies; full private source assets remain in their established locations."
+  ],
+  "limits": [
+    "No physical Android or content audiovisual quality acceptance is claimed by this code deployment.",
+    "The three packaged method versions remain experimental until their real applications and independent reviews support promotion.",
+    "The first actual code-delivery method-use record and independent method_review are recorded separately after this release manifest is saved and read back."
+  ]
+}
