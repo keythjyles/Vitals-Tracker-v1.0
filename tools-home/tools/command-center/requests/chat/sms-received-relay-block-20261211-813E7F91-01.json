@@ -1,0 +1,12 @@
+{
+  "schema": "GS-Command-Request-1",
+  "sessionId": "GS-A0-20261211T063157000Z-813E7F91",
+  "event": {
+    "id": "sms-received-relay-block-20261211-813E7F91-01",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "text": "SIGNED GS-A0-20261211T063157000Z-813E7F91 | Actual owner reply saved in existing private SMS journal at01:48:49Central, verified incoming; exact existing assistant/email relay receipt is REJECTED with gmail_refresh_failed. Two bounded AgentMail current-window searches return no arrival; existing SpecialAgent last completed run predates this reply, no receipt/handling claimed. The outbound SMS and inbound callback worked; Gmail forwarding did not. PREPARED read-only check of existing GS Gmail connection and, only if available within same account/scopes, routine reconnection through its existing supported owner route. No raw credential retrieval or widened grant. Original rejected relay is preserved and must not replay until supported recovery/current-state checks; UNKNOWN/nativeID never retries.",
+    "nextAction": "Inspect actual GS mailbox connection/authorization state. Preserve any required platform boundary with exact source; continue read-only diagnosis and report true confirmed stage. No extra SMS.",
+    "blockers": "GS Gmail token refresh failure blocks the existing verified SMS-to-SpecialAgent relay."
+  }
+}
