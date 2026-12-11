@@ -1,0 +1,45 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat:GS-A0-20261211T194114710Z-DF0C7156",
+  "sessionId": "GS-A0-20261211T194114710Z-DF0C7156",
+  "event": {
+    "id": "derivative-cover-method-review-20261211-DF0C7156",
+    "type": "method_review",
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "derivative-cover-method-use-20261211-FE55B252",
+    "fingerprint": "4fa6f2e606a7b786e15c889243f2629781ee3e7dad50b37d55e0527b50d12725",
+    "readiness": "PASS",
+    "reviewRef": "Independent actual prepared-cover review: qa/cover_independent_review.json and qa/cover_saved_preview_readback.json, matching cover SHA39e8757c91bf047750d76e03543d20b39eb96b194976e0e1c51f8315679d4e55. All four actual390px images plus320px phone viewed, not dimension-only. Independently rematerialized all four saved Library previews from the creator's exact use and byte-compared to the visually reviewed files. Scope is the prepared-only 5TA Recipe01 cover; native installation/publication are not requested and are not claimed. This review does not certify video listening or native UI overlay appearance.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Exact1080x1920 portrait cover SHA39e8757c91bf047750d76e03543d20b39eb96b194976e0e1c51f8315679d4e55; unique_cover.cover.json binds production SHAcd8e9d57999cb1384a26f1dc2ae401b4c761de957fd3dcbd50a86596cddb1ee0; https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/b96d48996b31e2cdd088dd773e3636c7d1982237/tools-home/tools/command-center/requests/chat/derivative-cover-method-use-20261211-FE55B252.json"
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Actual square/4:5/3:4/9:16 at390px and phone9:16 at320px inspected; all FIVE THINGS / I NEED YOU / TO KNOW, SON retained and large. Four saved Library previews independently byte-matched in qa/cover_saved_preview_readback.json."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Actual exact cover visually inspected: bright yellow and white large typography, no border; cinematic father with hand on son's shoulder, clear eyes and beard. qa/cover_independent_review.json."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "Actual reviewed previews: unique_cover_square.png SHA b572e59c9441a85d0194738cf64acc1c98d5b75d96a93a213a2cd35f63754308;4:5 e25d5119268da3b5dbf99ae7f12b6531f05c8203e2f6d21f9ab331baa5fb2942;3:4 2e49c75b7bddaf28684aad2cd3023fdef6ff416ddad8fca9c4a262764dfcb751;phone32b6883f92e3713cb4d4c54a281777b71c2b55c1c2794fab492442370c905d30. Native overlays are outside this prepared-only scope; not installed or published."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Owner handoff explicitly prohibits automatic test publication; exact use states nativeInstallation:false/publication:false. Review certifies prepared files only, with no native placement or release receipt claimed. https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/b96d48996b31e2cdd088dd773e3636c7d1982237/tools-home/tools/command-center/requests/chat/derivative-cover-method-use-20261211-FE55B252.json"
+      }
+    ]
+  }
+}
