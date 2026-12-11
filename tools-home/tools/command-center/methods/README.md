@@ -68,3 +68,8 @@ Owner-directed December11 P0 recovery preserved the six winning fatherhood poste
 
 [Individual gratitude reply posters R1](examples/INDIVIDUAL_GRATITUDE_REPLY_POSTERS_R1.md) records twelve distinct viewer replies, nineteen individual generations and preserved prompts, source identifiers, original and corrected images, exact crop reviews and actual owner attachment receipts. It supplements the unchanged thumbnail method 1.0.0 and retains source-video, historical-prompt and native-placement limits.
 
+
+
+## Original-master derivatives · experimental R1
+
+[GS-METHOD-DERIVATIVE1.0.0](DERIVATIVE_R1.md) registers the owner-authorized numbered-recipe workflow in the existing Command-linked [Derivative Engine](https://gs-previewlock-api.onrender.com/tools/derivative-engine/). Preserve original masters, protected Recipe01, individual cinematic cover production, exact manifests and independent review. Read the current download-recovery and sign-in email supplements. Actual source/runtime/crop/technical evidence, capability limits and private provider receipts stay separate from deployment or publication. This supplement leaves the three-method catalog, used versions, worker identities, schedules and Facebook manual restriction unchanged.
