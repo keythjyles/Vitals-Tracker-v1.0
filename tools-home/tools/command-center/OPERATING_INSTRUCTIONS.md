@@ -1,3 +1,9 @@
+## Standing email for sign-in and authorization — owner direction December 11, 2026
+
+Reference: `GS-AUTH-EMAIL-20261211-7A11E773`. Keyth directly instructs: “If you need me to sign in or authorize please email me. This should be a standing rule in our methods.”
+
+Email Keyth through the established authorized owner-only route whenever a concrete requested operation actually needs his sign-in, reconnect, consent or authorization. Include the exact action, reason, scope, paused task and a verified safe action/review link when available. Save the checkpoint and actual send receipt, reconcile uncertain delivery, suppress unchanged duplicate requests and continue independent authorized work. Follow [the standing rule for every GS method/team](methods/SIGNIN_AUTHORIZATION_EMAIL_R1.md). This extends the December 10 authorization-alert instruction; it does not create another general approval stop, worker or timer, or replace required in-app authorization. If no email route works, record the exact failure and tell Keyth in the active conversation.
+
 ## Stop old-thumbnail work and delivery — owner direction December 11, 2026
 
 Reference: `GS-STOP-OLD-THUMBNAILS-20261211-9EDFA06E`. Keyth directly states: “Stop the agent sending me old thumbnails. I do not need those. Its wasting credit.” Effective immediately, cancel the older-catalog thumbnail recovery/delivery batch, including the next ten older public productions, and suppress all further old-thumbnail emails, attachments and repeated indexes. Stop generation, rendering, paid analysis and credit-consuming review performed solely for that canceled batch. Preserve already saved files and actual historical receipts. Do not resend earlier thumbnails or reframe old-catalog restoration as new production to continue it.
