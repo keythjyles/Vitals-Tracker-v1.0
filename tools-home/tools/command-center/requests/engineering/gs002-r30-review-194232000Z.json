@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r30-review-194232000Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T194232000Z",
+    "fingerprint": "5d421c55f6c5cd61932a0db78ad7bdcbd20893bfb18c5c397249715f1349eff4",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R30 independent exact private document delivery inspection; immutable creator commit f6339c3f94d71a8b1db4b5a643c80ff1d7c23a29; current own board fallback PUSH48880736586/job150321413684 rev01662625e8fdc700000000338214c31; native text and file/parent metadata directly read.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Native document title matches immutable target. Actual native tab body equals extracted JSON payload plus exactly one terminal newline. SHA256 implementation passed abc known vector; full native body 127753 bytes SHA256 45f2d032c88329f8ea177c4df163cd0f36bf808025077e79367b841ff352eec6, exact saved target hash; payload 127752 bytes. Three source keys parsed."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Exact native object and private direct parent GS_Performance_Metricool_Source_Inbox independently retrieved; both shared=false and sole expected primary owner. Current revision token differs from creator receipt, but complete native body hash/size match the saved target exactly. Original receipt preserved, not reissued."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct registered GS002 reviewer independently retrieved exact source and destination, checked current saved fingerprint and immutable creator request."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED is exact private source preservation only; no server intake, public release, fresh provider query or physical-device acceptance claimed."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Original private non-media source retained in intended private folder. Individual finished-media email not applicable; no extra backup or transmission claimed."
+      }
+    ]
+  }
+}
