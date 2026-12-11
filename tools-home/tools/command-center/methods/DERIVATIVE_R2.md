@@ -1,0 +1,9 @@
+# Permanent production-family derivatives · 1.1.0
+
+Method: **GS-METHOD-DERIVATIVE**. Integrates the preserved [experimental1.0.0 procedure](DERIVATIVE_R1.md) into enforced catalog1.1.0. Follow its unchanged creative recipe, individual cinematic cover requirements and honest listening/lip-sync/native-crop limits together with the mandatory [production-family, preservation and recovery procedure](PRODUCTION_FAMILY_DELIVERY_R1.md).
+
+A derivative `method_use` binds `productionSha256` and `targetSha256` to the exact video. Record `lineage:{familyId,rootFilename,rootSha256,parentFilename,parentSha256,recipeNumber,recipeSha256,outputFilename,outputSha256,relativePath,branch}` and the complete `recipe` object. `recipeSha256` uses the existing canonical JSON SHA256 method fingerprint. Direct results have actual parent equal to root and path `N_original-name.mp4`; branches have explicit `branchAuthorizationRef`, actual derivative parent and path `branches/N_parent-name.mp4`. Recipe01 remains direct from the original. No title/runtime matching establishes ancestry.
+
+Record `originalUnchanged:true`, `originalReadbackRef`, `comparisonParentSha256` equal to the actual parent, `familyReceiptRef` and `independentReviewRef`. Recipe01 additionally records observed `recipeVerification:{allScenes:true,broll:true,pitchPreserved:true,metadataClean:true,runtimeChanged:true,evidenceRef}` for seven-frame end trims, every-scene Ken Burns and104% playback. Other recipe numbers retain their actual adjustable controls; do not change protected01.
+
+Video completion requires independently verified delivery, thumbnail and narration records as before, plus the derivative record for an actual derivative. An inherited mixed narration is not evidence that narration is absent. New original productions do not fabricate derivative records; declare their exact original root hash. Preserve previous used versions and reviews against their own criteria.

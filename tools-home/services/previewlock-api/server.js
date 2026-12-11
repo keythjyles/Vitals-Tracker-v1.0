@@ -1,6 +1,8 @@
 // GS PreviewLock — practical Dropbox upload and playback service.
 import http from 'node:http';
-import {createDerivativeRoute} from './gs-derivative-route.mjs';
+import {createDerivativeRoute,createDerivativeDropboxStore} from './gs-derivative-route.mjs';
+import {productionProtectionSnapshot} from './gs-production-family.mjs';
+import {readFileSync} from 'node:fs';
 import {PerformanceStore,createDropboxAdapter} from './gs-performance-store.mjs';
 import {createPerformanceRoute} from './gs-performance-route.mjs';
 import {createPerformanceExtra} from './gs-performance-extra.mjs';
@@ -9,7 +11,7 @@ import {createPerformanceScheduler} from './gs-performance-collectors.mjs';
 import {createPerformanceDriveSource} from './gs-performance-drive-source.mjs';
 import {handleCommand} from './gs-command.mjs';
 import {createGithubBoardBridge} from './gs-command-github.mjs';
-import {createStorageRuntime} from './storage-runtime.mjs';
+import {createStorageRuntime,createStorageStore} from './storage-runtime.mjs';
 import {createCommandAuth} from './gs-command-auth.mjs';
 import {handleCommandImport} from './gs-command-import.mjs';
 import {handleGsGmail} from './gs-gmail-route.mjs';
@@ -64,8 +66,18 @@ const performanceScheduler=createPerformanceScheduler({store:performanceStore,yo
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
-const driveManager=createDriveManager({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
-const derivativeRoute=createDerivativeRoute({authenticate:commandAuth.authenticate,getToken:token,driveManager});
+const derivativeStore=createDerivativeDropboxStore(token);
+const storageProtectionStore=createStorageStore(token);
+const activeFamilyHolds=JSON.parse(readFileSync(new URL('../../tools/command-center/methods/examples/ACTIVE_PRODUCTION_FAMILIES_R1.json',import.meta.url),'utf8'));
+const driveManager=createDriveManager({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
+ getProductionFamilyProtection:async({email})=>{
+  const [{state},{record}]=await Promise.all([derivativeStore.readState(),storageProtectionStore.read()]),snapshot=productionProtectionSnapshot(state);
+  const holds=activeFamilyHolds.families.filter(f=>f.ownerEmail===email&&f.active===true);
+  const account=email==='kjiles71@gmail.com'?'primary':'secondary';
+  const protectedStorage=Object.values(record.assets||{}).filter(a=>a.provider==='google_drive'&&a.scope==='GS'&&(!a.account||a.account===account||a.account==='shared-five-batch-review')&&(a.active===true||a.activeProduction===true||['A','B','C'].includes(a.category)||a.familyId||a.familyRole||a.productionFamilyId||a.rootProductionSha256||a.activeProductionFamily===true));
+  return {...snapshot,verified:true,assets:[...holds.flatMap(f=>[{folderId:f.folderId,rootProductionSha256:f.rootSha256},...f.fileIds.map(fileId=>({fileId,rootProductionSha256:f.rootSha256}))]),...protectedStorage.map(a=>({fileId:a.providerId,folderId:a.parentProviderIds?.[0],rootProductionSha256:a.rootProductionSha256}))]};
+ }});
+const derivativeRoute=createDerivativeRoute({authenticate:commandAuth.authenticate,getToken:token,driveManager,store:derivativeStore});
 const lyricLock=createLyricLock({authenticate:commandAuth.authenticate,getToken:token,driveManager});
 const send=(r,s,o)=>{r.writeHead(s,{'content-type':'application/json','cache-control':'no-store','access-control-allow-origin':'*'});r.end(JSON.stringify(o));};
 const eq=(a,b)=>{if(!a||!b)return false;let x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};

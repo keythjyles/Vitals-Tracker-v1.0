@@ -58,8 +58,8 @@ const fixture=()=>{
  }
  return {fetcher,calls,files,get,uploads,get refreshes(){return refreshes;},set email(v){email=v;},set scope(v){scope=v;}};
 };
-async function harness(t,f=fixture()){
- let manager=createDriveManager({key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});
+async function harness(t,f=fixture(),managerOptions={getProductionFamilyProtection:async()=>({verified:true,assets:[]})}){
+ let manager=createDriveManager({...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});
  const server=http.createServer(async(req,res)=>{if(!await manager.route(req,res,new URL(req.url,BASE))){res.writeHead(404);res.end();}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));
  const url='http://127.0.0.1:'+server.address().port;
@@ -72,7 +72,7 @@ async function harness(t,f=fixture()){
   return {start,authURL,callback,session};
  };
  const post=(path,session,payload,requestId='fixture-request-12345')=>call(path,{method:'POST',headers:{cookie:session,origin:BASE,'content-type':'application/json','x-request-id':requestId},body:JSON.stringify(payload)});
- return {f,call,login,post,restart(){manager=createDriveManager({key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});}};
+ return {f,call,login,post,restart(){manager=createDriveManager({...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});}};
 }
 
 test('unauthenticated shell exposes no Drive files and performs no provider writes',async t=>{
@@ -131,4 +131,77 @@ test('large upload resumes the existing provider session and returns the origina
  const first=await (await put(`bytes 0-262143/${size}`,Buffer.alloc(262144))).json();assert.equal(first.complete,false);assert.equal(first.offset,262144);
  const probe=await (await put(`bytes */${size}`,Buffer.alloc(0))).json();assert.equal(probe.offset,262144);assert.equal(h.f.uploads.size,1);
  const done=await (await put(`bytes 262144-262147/${size}`,Buffer.alloc(4))).json();assert.equal(done.complete,true);assert.equal(Number(done.item.size),size);assert.equal(done.item.name,'Cfile.pdf');
+});
+
+
+test('trusted production references block member, parent and root Trash without mutating unrelated files',async t=>{
+ const f=fixture(),h=await harness(t,f,{getProductionFamilyProtection:async()=>({verified:true,assets:[{fileId:'reportFixture12',folderId:'cpFolderFixture'}]})}),{session}=await h.login();
+ for(const [index,itemId] of ['reportFixture12','cpFolderFixture','claimsFixture12','downloadFixture'].entries()){
+  const result=await (await h.post('/api/drive-manager/change',session,{action:'trash',ids:[itemId],authorized:true},'production-trash-denied-'+index)).json();
+  assert.equal(result.complete,false);assert.match(result.results[0].error,/preserved production family/);assert.equal(f.get(itemId).trashed,false);
+ }
+ // My Drive is shared by every file; its ancestor protection must not turn an
+ // unrelated sibling into a protected descendant.
+ f.files.set('unrelatedFixture',{id:'unrelatedFixture',name:'Unrelated.txt',mimeType:'text/plain',parents:['rootFixture123'],trashed:false});
+ const result=await (await h.post('/api/drive-manager/change',session,{action:'rename',ids:['unrelatedFixture'],name:'Renamed.txt'},'unrelated-file-rename-1')).json();
+ assert.equal(result.complete,true);assert.equal(f.get('unrelatedFixture').name,'Renamed.txt');
+ assert.equal(f.calls.filter(c=>c.method==='PATCH').length,1);
+});
+
+test('unindexed child inside protected family and member move or rename cannot split lineage',async t=>{
+ const f=fixture();f.files.set('newFamilyChild12',{id:'newFamilyChild12',name:'2_Original.mp4',mimeType:'video/mp4',parents:['cpFolderFixture'],trashed:false});
+ const h=await harness(t,f,{getProductionFamilyProtection:async()=>({verified:true,folderIds:['cpFolderFixture']})}),{session}=await h.login();
+ for(const [index,payload] of [{action:'trash',ids:['newFamilyChild12']},{action:'rename',ids:['reportFixture12'],name:'Wrong.pdf'},{action:'move',ids:['reportFixture12'],targetId:'root'}].entries()){
+  const result=await (await h.post('/api/drive-manager/change',session,payload,'family-split-denied-'+index)).json();assert.equal(result.complete,false);
+ }
+ assert.equal(f.calls.filter(c=>c.method==='PATCH').length,0);assert.deepEqual(f.get('reportFixture12').parents,['cpFolderFixture']);assert.equal(f.get('reportFixture12').name,'Vision decision.pdf');
+});
+
+test('missing, failing or incomplete trusted protection fails closed while restore remains available',async t=>{
+ for(const [index,option] of [{},{getProductionFamilyProtection:async()=>{throw Error('registry down');}},{getProductionFamilyProtection:async()=>({verified:false,assets:[]})},{getProductionFamilyProtection:async()=>({verified:true,fileIds:['missingFixture12']})}].entries()){
+  await t.test('protection failure '+index,async t=>{
+   const f=fixture(),h=await harness(t,f,option),{session}=await h.login();
+   const result=await (await h.post('/api/drive-manager/change',session,{action:'trash',ids:['reportFixture12']},'protection-failure-test-'+index)).json();
+   assert.equal(result.complete,false);assert.match(result.results[0].error,/preserved|unavailable/i);assert.equal(f.calls.filter(c=>c.method==='PATCH').length,0);
+   f.files.get('reportFixture12').trashed=true;f.files.get('reportFixture12').explicitlyTrashed=true;
+   const restored=await (await h.post('/api/drive-manager/change',session,{action:'restore',ids:['reportFixture12']},'protection-restore-test-'+index)).json();assert.equal(restored.complete,true);assert.equal(f.get('reportFixture12').trashed,false);
+  });
+ }
+});
+
+test('marked derivative family cannot be trashed even before its provider receipt is indexed',async t=>{
+ const f=fixture();f.files.get('cpFolderFixture').appProperties={gsTool:'GS-TOOL-DERIVATIVE'};
+ const h=await harness(t,f),{session}=await h.login();
+ const result=await (await h.post('/api/drive-manager/change',session,{action:'trash',ids:['reportFixture12']},'marked-family-trash-denied')).json();assert.equal(result.complete,false);assert.equal(f.calls.filter(c=>c.method==='PATCH').length,0);
+});
+
+test('download refuses inherited Trash and denied canDownload before opening media',async t=>{
+ const h=await harness(t),{session}=await h.login();h.f.files.get('claimsFixture12').explicitlyTrashed=true;
+ let response=await h.call('/api/drive-manager/content?id=reportFixture12&download=1',{headers:{cookie:session}});assert.equal(response.status,409);
+ h.f.files.get('claimsFixture12').explicitlyTrashed=false;h.f.files.get('reportFixture12').capabilities.canDownload=false;
+ response=await h.call('/api/drive-manager/content?id=reportFixture12&download=1',{headers:{cookie:session}});assert.equal(response.status,403);
+ assert.equal(h.f.calls.some(c=>new URL(c.url).searchParams.get('alt')==='media'),false);
+});
+
+
+test('missing parent metadata or mismatched provider identity cannot hide an ancestor from production protection',async t=>{
+ for(const fault of ['omitted-parents','invalid-parents','wrong-id']){
+  await t.test(fault,async t=>{
+   const f=fixture(),provider=f.fetcher;
+   f.fetcher=async(input,options={})=>{
+    const response=await provider(input,options),url=new URL(input);
+    if((options.method||'GET')==='GET'&&url.pathname.endsWith('/files/reportFixture12')&&!url.searchParams.has('alt')){
+     const data=await response.json();
+     if(fault==='omitted-parents')delete data.parents;
+     if(fault==='invalid-parents')data.parents='cpFolderFixture';
+     if(fault==='wrong-id')data.id='anotherProviderId';
+     return new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}});
+    }
+    return response;
+   };
+   const h=await harness(t,f,{getProductionFamilyProtection:async()=>({verified:true,fileIds:['reportFixture12']})}),{session}=await h.login();
+   const result=await (await h.post('/api/drive-manager/change',session,{action:'trash',ids:['claimsFixture12']},'ancestry-unknown-'+fault)).json();
+   assert.equal(result.complete,false);assert.match(result.results[0].error,/ancestry could not be verified/);assert.equal(f.calls.filter(c=>c.method==='PATCH').length,0);
+  });
+ }
 });

@@ -1,4 +1,4 @@
-# GS Derivative Engine · GS-TOOL-DERIVATIVE · R1
+# GS Derivative Engine · GS-TOOL-DERIVATIVE · R2
 
 Open **Derivative Engine** from the existing Command Center’s Methods Library. It uses the existing private Command owner connection. There is no publisher, separate service, worker or schedule.
 
@@ -46,3 +46,13 @@ node tools-home/tools/derivative-engine/tests/browser.cjs
 ```
 
 The Python test suite additionally uses NumPy2.3.5. The browser check uses the existing Command CI Playwright installation and exercises real encoded media, complete operator controls, cover creation, private hash readbacks and390/360/320px layouts. Tests use disposable local provider fixtures; fixture success does not claim actual cloud delivery, listening, physical-device or native-platform acceptance. Deployment/test/media receipts remain separate.
+
+## Permanent production families · R2
+
+An immutable original owns `productions/<original-stem>/`. Its master, direct numbered videos, explicit `branches/`, `covers/`, `recipes/`, `lineage.json` and `delivery_receipts/` remain beneath that root. Same-name originals with different hashes are refused. Each output records exact parent filename/hash, immutable original hash, recipe number/hash and output filename/hash/bytes. Direct recipes always select the immutable original; an explicit branch additionally requires the exact parent job/name/hash and its actual authorization reference. Recipe01 remains original-only. Generic derivative titles and title/runtime guesses cannot set parentage.
+
+Private API `GET /api/gs-derivative/families` lists originals; `/families/<original-id>` returns that exact family's lineage. `POST /families/<original-id>/preserve` copies an existing legacy family into the permanent layout without re-encoding or deleting old objects. Every copy is hash/size checked before the registry changes; alias names and old paths remain in history. A partial copy never authorizes deletion or an automatic rerender.
+
+Downloads use `?download=1` and attachment disposition, distinct from inline preview. The server verifies exact bytes and records `SERVER_TRANSFER_COMPLETED` after a full stream; physical Android saving remains UNOBSERVED. Provider recipient/download rights and actual native download acceptance remain separate delivery checks. New media and covers carry explicit active-family protection metadata for the existing storage process.
+
+For lossless complete-family transfer or recovery, use the bundled `family_archive.py archive FAMILY OUTPUT.zip`, then `verify OUTPUT.zip` and `restore OUTPUT.zip NEW_FAMILY`. It includes every descendant, recipe, cover and receipt in a hash/size inventory, rejects missing/extra/corrupt or unsafe archive members, preserves the original directory and refuses an existing destination. Atomic final restore requires Linux `renameat2`; unsupported systems fail safely. No archiving action deletes an active family.

@@ -1,31 +1,32 @@
-# GS Methods Library · 1.0.0
+# GS Methods Library · 1.1.0
 
-The owner-authorized [original-master derivative method R1](DERIVATIVE_R1.md) is implemented in the Command-linked Derivative Engine. Its private source/recipe/output and independent review manifests supplement this library. The existing three-method policy catalog and used versions remain unchanged; the derivative method is experimental until its exact execution evidence is independently reviewed.
+Authority: Keyth, December 11, 2026 P0 derivative-lineage and permanent-file-delivery handoff. This extends the existing Command, method evidence and storage/derivative tools. Existing owners, workers, schedules, approvals and explicit release authority remain unchanged.
 
-Owner authorization: Keyth, December 11, 2026: “Build the GS Methods Library into our existing Command system. Start with those three methods and make sure every agent actually uses them.”
+| ID | Current version | Procedure |
+| --- | --- | --- |
+| GS-METHOD-DELIVERY | 1.1.0 | [Completion and permanent delivery](DELIVERY_R2.md) |
+| GS-METHOD-THUMBNAIL | 1.0.0 | [Readable portrait thumbnails and crops](THUMBNAIL_R1.md) |
+| GS-METHOD-NARRATION | 1.0.0 | [Preserve the complete narration take](NARRATION_R1.md) |
+| GS-METHOD-DERIVATIVE | 1.1.0 | [Exact-parent permanent-family derivatives](DERIVATIVE_R2.md) |
 
-This is part of the existing Command system, source repository, identities and durable ledger. It creates no worker, service, schedule, spending authority or publication approval.
+Read [Permanent production families, protected storage and recovery](PRODUCTION_FAMILY_DELIVERY_R1.md), the [Drive-download recovery supplement](DRIVE_DOWNLOAD_DELIVERY_R1.md) and [standing sign-in email rule](SIGNIN_AUTHORIZATION_EMAIL_R1.md). “Experimental” describes evidence for a packaged method; it does not suspend operative owner requirements or convert a schema pass into artistic acceptance.
+
+Used [catalog1.0.0](versions/catalog-1.0.0.json), [original guide](versions/README-1.0.0.md), method documents, fingerprints, use records and reviews remain immutable history. Historical reviews use their actual old version's acceptance criteria. New uses require the current applicable version; changing the catalog does not rewrite an older receipt or claim that every dormant agent adopted it.
 
 ## Start every execution
 
-1. Read current Command authority/instructions and `methods` from `/api/gs-command/public`, or the verified GitHub read fallback. The dedicated read endpoint is `/api/gs-command/methods`.
-2. Read the applicable exact version in [catalog.json](catalog.json) and its method below. Read all three at first adoption. Preserve the conversation's own identity.
-3. Acknowledge by adding `methodContext: {libraryVersion: board.methods.libraryVersion, catalogSha256: board.methods.catalogSha256}` to your own actual check-in/event, or save a separate `methods_acknowledge` event. Copy observed values, never guess a hash or acknowledge another session.
-4. Execute the applicable method and save actual output, method version and evidence. For Produce 5, bind all three dispositions in `artifact.methods`; actual independent passing review includes `review.methodChecks`.
-5. For other deliverables, save a `method_use` per applicable method and independent `method_review` of its exact fingerprint. Include the verified use IDs as `methodUseIds` plus `completedWork: {id, sha256, outcome}` for the exact requested work and DELIVERED/SCHEDULED/PUBLISHED outcome when reporting DONE. Video completion needs delivery + thumbnail + narration dispositions for the same target work ID; a justified no-narration disposition still needs independent review.
-6. Propose a method improvement when a defect recurs or a better result is demonstrated. Preserve previous versions and source evidence.
+1. Read live Command authority/instructions and `methods` from `/api/gs-command/public`, or the verified GitHub read fallback. The dedicated read endpoint is `/api/gs-command/methods`.
+2. Read the current [catalog](catalog.json) and relevant exact methods. On adoption, read all four and the shared family/download/sign-in procedures. Preserve your own session and existing task ownership.
+3. Acknowledge with the actual observed `methodContext:{libraryVersion,catalogSha256}` in your own check-in/event or a separate `methods_acknowledge`. Never acknowledge for another actor.
+4. Apply the relevant methods and preserve actual output/evidence. Every video needs delivery, thumbnail and narration dispositions; an actual derivative additionally needs its exact root/parent/recipe/output method evidence. An original video is identified by its exact unchanged root hash, never by a title guess.
+5. For Produce5 bind applicable exact methods in `artifact.methods` and independent `review.methodChecks`. Other completed work records `method_use`, independent exact-fingerprint `method_review`, and exact `methodUseIds` plus `completedWork:{id,sha256,outcome}` before DONE. A no-narration disposition needs actual source evidence and independent review.
+6. Save failures, corrections, honest unobserved scope and next action. Improve a recurring defect through exact before/after examples and independent recheck; preserve old versions and source bytes.
 
-ACTIVE/DONE and production events require the session's current acknowledgment after activation. DONE also requires independently verified delivery/use records. PAUSED/BLOCKED and message/read/registration paths remain available to record an actual retrieval/adoption blocker. Do not use those statuses to mislabel finished work. Existing approved releases and history remain retained; method rollout is not a new owner release-approval stop.
+ACTIVE/DONE and production work require own current acknowledgment under existing activated policy; DONE needs independently verified applicable uses. PAUSED/BLOCKED and read/message/registration remain available for actual adoption/recovery blockers. Do not misuse them as a completion claim. Existing explicit release authorization remains valid; this is no new general owner-approval stop.
 
-## First methods
+New media delivery additionally binds the exact active root-family folder and provider IDs, explicit non-Trash observation, intended-recipient download rights and a complete successful download of matching bytes/hash from the actual route. Preview/upload/internal API success alone is insufficient. Record `physicalAndroid:{status:"UNOBSERVED"}` when the physical phone was not tested. Nested media may prove root-folder ancestry with `providerAncestorFolderIds` and `familyAncestryRef`; the containing provider folder remains recorded separately. Preserve the current usable link and every delivery receipt beneath the family after delivery.
 
-| ID | Version | Method | Evidence status |
-| --- | --- | --- | --- |
-| GS-METHOD-DELIVERY | 1.0.0 | [Completion and verified delivery](DELIVERY_R1.md) | Experimental R1; real use and independent review tracked separately |
-| GS-METHOD-THUMBNAIL | 1.0.0 | [Readable portrait thumbnails and crop verification](THUMBNAIL_R1.md) | Experimental R1; real use and independent review tracked separately |
-| GS-METHOD-NARRATION | 1.0.0 | [Preserve the complete narration take](NARRATION_R1.md) | Experimental R1; real use and independent review tracked separately |
-
-The operative standards are required once activated. “Experimental” describes evidence for this packaged method version; it does not rescind existing owner instructions or imply that a schema test proves artistic success.
+The existing coordinator/workers record their own actual adoption and use on unchanged schedules. A board message does not awaken an inactive conversation. The Command evidence gates and owned tool guards enforce their controlled surfaces; external connected-provider tools/manual operations do not share a global interception layer.
 
 ## Record use through the existing GitHub channel
 
@@ -49,3 +50,9 @@ Use [IMPROVEMENT_TEMPLATE.json](IMPROVEMENT_TEMPLATE.json). Record the problem, 
 
 Existing coordinator and Resource Optimization executions monitor current acknowledgment, missing method evidence and repeated defects using their existing schedules. Report meaningful changed results and exact decisions; a board message does not wake an inactive chat.
 
+
+## Preserved examples and incident evidence
+
+- [Individually designed cinematic posters](examples/INDIVIDUAL_CINEMATIC_POSTERS_R1.md) and [individual gratitude reply posters](examples/INDIVIDUAL_GRATITUDE_REPLY_POSTERS_R1.md) preserve exact art/source/crop evidence with their actual historical limits.
+- [December11 Drive incident](examples/DRIVE_DOWNLOAD_RECOVERY_20261211.json) preserves old/current file IDs and distinguishes observed download permission from unconfirmed phone save. The [exact supplement review](examples/DRIVE_DOWNLOAD_DELIVERY_R1_REVIEW.json) is a text/evidence review, not a phone-download certification.
+- [Derivative1.0.0](DERIVATIVE_R1.md) retains the original experimental recipe, source-preservation and individual-cover process. Its historical three-method catalog statement describes that initial version; current applicability is the table above.

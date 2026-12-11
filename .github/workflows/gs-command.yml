@@ -73,6 +73,7 @@ jobs:
         run: |
           python3 -m pip install numpy==2.3.5
           python3 tools-home/tools/derivative-engine/tests/test_engine.py
+          python3 tools-home/tools/derivative-engine/tests/test_family_archive.py
       - name: Verify complete derivative workflow at phone widths
         run: node tools-home/tools/derivative-engine/tests/browser.cjs
         env:

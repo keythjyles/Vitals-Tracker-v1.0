@@ -1,0 +1,79 @@
+{
+  "schema": "GS-Drive-Download-Incident-1",
+  "reference": "GS-DRIVE-DOWNLOAD-20261211-8B8A3CAC",
+  "creatorSessionId": "GS-A0-20261211T204450814Z-8B8A3CAC",
+  "status": "RECOVERED_COPY_PERMISSION_VERIFIED_RECIPIENT_DOWNLOAD_UNCONFIRMED",
+  "scope": "Exact reviewed unpublished 5TA Recipe01 video delivery; no media change or publication.",
+  "file": {
+    "name": "1_Coach_Hank_Red_Line_Placement_R7.mp4",
+    "bytes": 67719738,
+    "sha256": "146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848"
+  },
+  "original": {
+    "driveId": "1VzCQCoy2zqPeSzip8e2-hJA4v3Oy27xb",
+    "parentId": "1U3OaOH1HoD5fhr_9mA8tAH03p1pz3u3y",
+    "activeFolderListed": false,
+    "trashState": "UNKNOWN_NOT_EXPOSED",
+    "authenticatedRawFetch": "SUCCEEDED",
+    "recipientDownload": "FAILED_AS_REPORTED",
+    "limits": [
+      "Raw fetch did not prove the owner's phone could download.",
+      "Exact trashed flag and effective download restrictions were not exposed.",
+      "Empty filename searches did not establish trash state."
+    ]
+  },
+  "screen": {
+    "observed": [
+      "Video filename beginning1_Coach_Hank_Red_Line_P",
+      "View information",
+      "Delete forever"
+    ],
+    "application": "NOT_CONFIRMED_FROM_IMAGE_ALONE",
+    "trashInference": "SUSPECTED_NOT_PROVEN"
+  },
+  "recovery": {
+    "operation": "EXACT_SOURCE_COPY",
+    "createdAt": "2026-12-11T21:11:26.293Z",
+    "driveId": "1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX",
+    "parentId": "1U3OaOH1HoD5fhr_9mA8tAH03p1pz3u3y",
+    "url": "https://drive.google.com/file/d/1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX/view?usp=drivesdk",
+    "activeFolderListed": true,
+    "canDownload": true,
+    "shared": false,
+    "permissions": "Existing owner only; no new recipient, editor, ownership or public access",
+    "hashAndSizeMatch": true,
+    "sourceAccountRole": "Existing owner",
+    "phoneSave": "UNCONFIRMED",
+    "nativeRestrictionChanged": "NOT_PERFORMED_OR_CLAIMED"
+  },
+  "ownerLinkPresentation": {
+    "progressMessage": "Presented recovered Drive link",
+    "questionCard": "Owner replied that no link had been received; not an acceptance",
+    "finalResponse": "PENDING_AT_DOCUMENT_CREATION"
+  },
+  "authentication": {
+    "browser": "Signed out at native Google account chooser",
+    "connector": "Existing connected Drive owner account worked",
+    "signInEmailSent": true,
+    "reference": "GS-DRIVE-DOWNLOAD-20261211-8B8A3CAC",
+    "recoveryStillNeedsBrowserSignIn": false
+  },
+  "beforeEvidence": [
+    "Sandbox link did not establish a usable owner download",
+    "Original Drive/view link reported playback-only",
+    "Original export=download URL also failed for owner"
+  ],
+  "afterEvidence": [
+    "Recovery copy API succeeded with new ID",
+    "Independent folder read lists recovered ID with can_download:true and67,719,738bytes",
+    "Independent metadata read matches original approved SHA-256 and owner-only permissions"
+  ],
+  "observedPlatformOutcomes": [],
+  "limits": [
+    "Owner's physical-phone save is unconfirmed.",
+    "No proven original-trash flag or original permission root cause.",
+    "Documenting or reviewing this rule does not prove every other agent has read it."
+  ],
+  "nextAction": "Deliver recovered Drive link clearly in final response; reconcile exact owner result before any further change. Existing coordinator monitors adoption through its existing execution."
+}
+

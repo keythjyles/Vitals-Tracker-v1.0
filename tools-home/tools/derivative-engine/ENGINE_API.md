@@ -1,4 +1,4 @@
-# Derivative render engine 1.1.0
+# Derivative render engine 1.3.0
 
 `render(source, recipe, outdir, *, source_record=None, scenes=None, narration=None, score=None)` returns `(output_path, manifest)` and writes an MP4 plus adjacent `.manifest.json`. It never publishes. Existing outputs are refused. `probe`, `sha` and `rat` retain prototype compatibility. `validate_recipe` validates; `normalized_recipe` returns filled defaults.
 
@@ -63,3 +63,5 @@ Score replacement requires `score.enabled=true` plus both `narration=` and `scor
 All child processes receive argument arrays with no shell. Inherited global/stream metadata, chapters, subtitles, data and extra audio/video tracks are removed. Encoders may write technical tags. The private manifest contains full lineage, exact source/output hashes/bytes/runtimes, retained frame interval, scene and speed plans, soundtrack references and pending independent review fields. Transformations do not guarantee platform similarity/fingerprint avoidance. A full decode/timing match does not establish artistic quality, perceptual sync or spoken pitch fidelity.
 
 Run regression checks with `python3 test_engine.py`; exact results are written to `test_results.json`. Five actual FFmpeg tests cover 7/7 decoded trims, original hash preservation, 104% pitch preservation, source-aligned AV marker timing, scene treatment, oscillation, acceleration/deceleration, score replacement, text/animation, metadata removal and safety guards.
+
+An explicitly authorized derivative branch supplies `source_record.kind="explicit_derivative_branch"`, `immutable:true`, `explicit_branch:true`, actual `branch_authorization_ref`, exact `name`, `sha256`, `parent_filename`, `parent_sha256`, `parent_job_id`, and the immutable `root_filename`/`original_root_sha256`. The actual parent bytes must match. This is required before accepting a numeric-prefixed source; Recipe01 continues to refuse branches. The branch output is `N_<parent-name>.mp4` and remains under the original's family `branches/`. Numbered direct recipes use exactly `N_<original-name>.mp4`; custom textual prefixes are refused. The manifest contains an explicit `GS-Production-Lineage-1` record.

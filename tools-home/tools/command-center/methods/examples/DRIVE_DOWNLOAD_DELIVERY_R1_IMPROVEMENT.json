@@ -1,0 +1,34 @@
+{
+  "schema": "GS-Method-Improvement-1",
+  "status": "ADOPTED_OWNER_REQUIRED_OPERATING_SUPPLEMENT",
+  "methodId": "GS-METHOD-DELIVERY",
+  "fromVersion": "1.0.0",
+  "toVersion": "1.0.0 core retained; DRIVE_DOWNLOAD_DELIVERY_R1 operating supplement",
+  "problem": "Owner repeatedly received playable/unchecked links without a usable phone download. Internal API retrieval was incorrectly treated as sufficient evidence for recipient download.",
+  "sourceOutputHash": "146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848",
+  "proposedChange": "Require exact active-object/folder/trash and recipient download-right checks, actual delivery-surface verification, one bounded reconciled exact-byte recovery when needed, and a clickable provider link in the final response. Preserve honest unobserved phone outcome and mandatory platform permissions.",
+  "beforeEvidence": [
+    "Original sandbox link reported unusable",
+    "Original Drive/view and export=download links reported playback-only or not downloadable",
+    "Original ID absent from active intended-folder list; trash flag unknown"
+  ],
+  "afterEvidence": [
+    "Recovered ID1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX listed active with can_download:true,shared:false",
+    "Separate metadata verified67719738bytes/SHA256 equality and owner-only access",
+    "Owner phone download remains unconfirmed; progress/question links were not accepted as final delivery"
+  ],
+  "regressionEvidence": [
+    "Atomic tree changes do not modify catalog.json or DELIVERY_R1.md, THUMBNAIL_R1.md, NARRATION_R1.md",
+    "Exact four-file documentation snapshot independently reviewed",
+    "Existing worker identities, task owners, schedules and publication/spending controls preserved"
+  ],
+  "independentReviewerId": "/root/download_method_review",
+  "reviewRef": "methods/examples/DRIVE_DOWNLOAD_DELIVERY_R1_REVIEW.json",
+  "observedPlatformOutcomes": [],
+  "limits": [
+    "Static documentation review only; not a production method_review",
+    "Original root cause and trash flag unproven",
+    "No phone success or cross-agent adoption claim"
+  ],
+  "adoptionAuthorizationRef": "Keyth's direct December11 2026 request in this preserved conversation: document repeated download failures as part of our methods; later confirms settings/link still failed."
+}
