@@ -1,6 +1,6 @@
 {
   "schema": "GS-Comms-Health-Review-1",
-  "status": "CODE_REVIEWED_BROWSER_CI_PENDING",
+  "status": "CODE_INDEPENDENT_REVIEW_AND_CI_PASS_GMAIL_RECONNECT_PENDING",
   "sourceBaseline": "0a2603040d9a687ba2c13c6e2a1c1470b4077150",
   "authorization": "Keyth, current December 11 chat: asks repair after failed Facebook publication, missing thumbnails and KeythChat text replies; preserve existing owners/scopes/schedules.",
   "problem": "Messages advertised Email ready and working reply forwarding from stored Gmail credentials while real reply receipts were REJECTED/gmail_refresh_failed.",
@@ -12,12 +12,17 @@
   ],
   "independentReview": {
     "reviewer": "/root/recovery_review",
-    "outcome": "CODE_PASS_BROWSER_LAYOUT_PENDING",
+    "outcome": "PASS_EXACT_REMOTE_CODE_AND_BROWSER_CI",
     "limitations": [
       "No independent native browser access for reviewer.",
-      "No Gmail grant refresh, monitored-inbox arrival or automatic response verified.",
-      "Local Chromium binary unavailable; official installer blocked by network. CI browser verification pending."
-    ]
+      "No Gmail grant refresh, monitored-inbox arrival or automatic response verified."
+    ],
+    "browserEvidence": {
+      "runId": 48824967469,
+      "jobId": 150123669556,
+      "headSha": "12e6ff93dc6ae725c7d9b9f17f50ac4fef58d4dc",
+      "communicationsPassAt": "2026-12-11T16:27:50.502Z"
+    }
   },
   "tests": {
     "serviceSuite": {
@@ -27,7 +32,8 @@
     "syntax": "PASS",
     "whitespace": "PASS",
     "deferredStatus": "Independent VM stale-response regression PASS; zero sends",
-    "browser": "PENDING_PR_CI"
+    "browser": "PASS: failed grant 320/360/390px send visibility, deferred/stale health, no resend; existing Command/production/OCR fixtures passed",
+    "python": "PASS"
   },
   "operationalFindings": {
     "facebook": {
@@ -40,11 +46,12 @@
       "thumbnail": {
         "sourceSha256": "ece66901bbc10af68b917ab448073fb62d250997e45176e1a317aea83f1ad6c1",
         "sourceBytes": 2877190,
-        "attempt": "One supported native cover upload and Save; Meta One link-allocation overlay returned; no success receipt.",
-        "persistence": "UNVERIFIED",
+        "attempt": "One supported native upload and Save; Meta One overlay made outcome uncertain; fresh readback established persistence.",
+        "persistence": "PERSISTED_ROOT_NATIVE_FRESH_REOPEN",
         "captionUrl": "PRESERVED",
         "purchase": false,
-        "duplicateUpload": false
+        "duplicateUpload": false,
+        "readback": "After full public reel reload, fresh native editor showed approved cover selected, loaded from HTTPS Facebook CDN rather than old blob. Public audience/AI label/caption/store URL preserved. No second save."
       },
       "remainingFatherhoodDrafts": 5,
       "metricoolOrganicPageBinding": false
@@ -55,5 +62,24 @@
       "existingGmailSecureReconnect": "Prepared; requires same existing mailbox Google sign-in.",
       "endToEnd": "UNVERIFIED"
     }
-  }
+  },
+  "reviewedCodeCommit": "12e6ff93dc6ae725c7d9b9f17f50ac4fef58d4dc",
+  "codeFiles": [
+    {
+      "path": "tools-home/tools/command-center/communications.mjs",
+      "sha256": "1223c873db7a055bf0f77f9ce83a20f94e422902a5e1e655e98e912c2a557f66"
+    },
+    {
+      "path": "tools-home/tools/command-center/communications.html",
+      "sha256": "b7e45ce4bfb3eeb441d4f57b228ba855f0013b0d3c60a8e9207e8a5d16949af0"
+    },
+    {
+      "path": "tools-home/tools/command-center/communications.css",
+      "sha256": "ff6cf1d2ebaed36ecc76da935f2690f2cc6ea7225834fc211f772d5677c8034a"
+    },
+    {
+      "path": "tools-home/tools/command-center/tests/communications.cjs",
+      "sha256": "55a85c822f19405b0ab3787ffc5888ac74ad3d0fcc8f28bed8db67929bdf8233"
+    }
+  ]
 }
