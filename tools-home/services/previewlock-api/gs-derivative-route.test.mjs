@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import {readFile,writeFile,mkdtemp,rm,stat,readdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdtemp,rm,stat} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import {Readable,Transform} from 'node:stream';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createDerivativeRoute,createDerivativeMemoryStore,createDerivativeDropboxStore,RECIPE_01} from './gs-derivative-route.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -93,10 +93,11 @@ test('the heavy-operation lock serializes whole upload storage phases while stat
  const f=await fixture(t,{store}),one=f.asset('original','one.mp4',Buffer.alloc(128*1024,1)),two=f.asset('original','two.mp4',Buffer.alloc(128*1024,2));await pause(10);assert.equal((await f.call('/status')).status,200);const [a,b]=await Promise.all([one,two]);assert.notEqual(a.id,b.id);assert.equal(maximum,1);
 });
 test('corrupt private downloads return an HTTP identity error, clean scratch, and preserve API responsiveness',async t=>{
- const f=await fixture(t),original=await f.asset(),submitted=await f.job(original.id),job=await f.terminal(submitted.data.job.id);const video=job.files.find(x=>x.name.endsWith('.mp4'));const before=(await readdir(tmpdir())).filter(x=>x.startsWith('gs-derivative-private-read-')).sort();
+ const f=await fixture(t),original=await f.asset(),submitted=await f.job(original.id),job=await f.terminal(submitted.data.job.id);const video=job.files.find(x=>x.name.endsWith('.mp4')),downloadTo=f.store.downloadTo,ownDirectories=[];
+ f.store.downloadTo=async(path,file,expected)=>{if(path===video.storagePath)ownDirectories.push(dirname(file));return downloadTo(path,file,expected);};
  f.store.files.set(video.storagePath,Buffer.from('corrupted-provider-bytes'));
  const bad=await f.call('/jobs/'+job.id+'/files/'+video.name);assert.equal(bad.status,409);assert.equal(bad.data.error,'source_identity_changed');assert.equal((await f.call('/status')).status,200);
- const after=(await readdir(tmpdir())).filter(x=>x.startsWith('gs-derivative-private-read-')).sort();assert.deepEqual(after,before);
+ assert.equal(ownDirectories.length,1);await assert.rejects(stat(ownDirectories[0]),{code:'ENOENT'},'this failed request cleans its exact scratch directory before responding; concurrent downloads own other directories');
 });
 test('a lost binary-save receipt reconciles exact checkpointed files without rerendering or another upload',async t=>{
  const store=createDerivativeMemoryStore(),putFile=store.putFile;let mediaWrites=0,loseReceipt=true;
