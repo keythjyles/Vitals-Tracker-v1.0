@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat:GS-A0-20261211T204450814Z-8B8A3CAC",
+  "sessionId": "GS-A0-20261211T204450814Z-8B8A3CAC",
+  "event": {
+    "id": "derivatives-drive-download-check-20261211-8b8a3cac",
+    "type": "checkin",
+    "status": "PAUSED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "text": "Owner reports both sandbox link and Drive/view only playable, no usable download. Actual Google Drive raw fetch through existing owner account succeeded for file1VzCQCoy2zqPeSzip8e2-hJA4v3Oy27xb:video/mp4,67719738bytes, filename1_Coach_Hank_Red_Line_Placement_R7.mp4. File metadata SHA146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848 matches reviewed output. This proves authenticated connector download, not mobile-browser acceptance. Browser inspection reached signed-out Google account chooser; no sign-in/permission change performed. Connector omits canDownload/download restriction fields from normalized metadata. Earlier assertion that an in-chat link was an accepted download was unsupported. Preparing Drive export=download URL for existing exact object; owner-side behavior remains unverified. No new file, email, sharing, rendition or publication.",
+    "blockers": "Phone behavior and native Drive download restriction not directly observed. The read-only browser check requires sign-in, but authenticated connector already retrieves the full original file; no owner sign-in requested for an optional UI check.",
+    "nextAction": "Return Drive download-request URL rather than/view. If mobile download still fails, reconcile exact displayed error/account before any permission change or resend. Existing builder implementation ownership and pending deployment remain untouched."
+  }
+}
