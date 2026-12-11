@@ -1,5 +1,15 @@
 # GS Messages · GS-TOOL-COMMS · R1.7
 
+## SMS rejection diagnostics — December 11, 2026
+
+Textbelt send rejections now retain a bounded, redacted provider reason and HTTP status in the existing private receipt. Keys, submitted destinations/message bodies, email addresses and credential-bearing URLs are removed before storage. The app displays this reason as plain text. An explicit provider URL-permission error adds practical guidance: email the link and use a link-free SMS until the existing account's URL activation is verified. Do not conceal or shorten links to evade a provider restriction.
+
+The original December 11 rejection discarded Textbelt's reason; it cannot be reconstructed from that receipt. The original message included a URL, the existing provider key remains valid/funded, and Textbelt's official FAQ requires URL whitelisting. This is a likely diagnosis, not an observed historical provider error. Earlier receipts remain unchanged. A prepared or reviewed recovery draft does not establish SMS delivery.
+
+Use the actual current recipient/consent and reconcile the original operation before a bounded, owner-authorized correction. Never retry UNKNOWN/SENDING or native-ID evidence under a new identity. HTTP 5xx/408, malformed responses and contradictory responses carrying a native ID remain uncertain even when accompanied by a provider explanation. Saving, deploying or refreshing this diagnostic fix sends no SMS, changes no key or account permission, and purchases no credits.
+
+Primary reference: [Textbelt URL policy](https://textbelt.com/faq/). Release and exact-version independent review: `COMMUNICATIONS_SMS_DIAGNOSTICS_R1.json`.
+
 ## Initiative R1.3 — first-contact introduction
 
 The first prepared participant daily message identifies KeythChat as an AI assistant and explicitly says Keyth asked for the introduction. It invites one small step at the participant's pace, retains the availability/delay wording and STOP control, and uses the same daily task rather than sending an extra welcome. Once an introduction has an accepted, delivered or unresolved SMS reservation, subsequent daily messages use the ordinary rotation. A definite unsent rejection without a native ID does not count as an introduction attempt. Existing consent, timing, pause, recipient and no-duplicate controls are unchanged. No message is sent merely by deploying this copy update.

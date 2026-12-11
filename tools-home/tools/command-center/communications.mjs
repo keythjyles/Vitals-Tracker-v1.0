@@ -52,7 +52,10 @@ function renderMessages() {
    const line = document.createElement('p'); line.className = 'receipt';
    const status = {SAVED: 'Saved in app', SENDING: 'Unconfirmed — check before resending', ACCEPTED: 'Accepted by provider',
     DELIVERED: 'Delivery confirmed by provider', FAILED: 'Not delivered', UNKNOWN: 'Delivery unconfirmed — check before resending', REJECTED: 'Rejected by provider'}[receipt.status] || receipt.status;
-   const detail = receipt.receiptConflict ? 'Delivery receipts disagree; check before resending' : receipt.error?.replaceAll('_', ' ');
+   const detail = receipt.receiptConflict ? 'Delivery receipts disagree; check before resending' :
+    [receipt.error?.replaceAll('_', ' '), receipt.providerReason,
+     receipt.providerReasonCode === 'textbelt_url_permission_required' ? 'Textbelt requires permission to send links. Send the link by email and keep the text link-free until activation is verified.' : '']
+     .filter(Boolean).join(' · ');
    line.textContent = [receipt.recipient, receipt.channel === 'smtp' ? 'email to text' : receipt.channel, status, detail].filter(Boolean).join(' · '); card.append(line);
   }
   root.append(card);

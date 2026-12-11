@@ -1,0 +1,51 @@
+{
+  "schema": "GS-Communications-SMS-Diagnostics-1",
+  "state": "REVIEWED_PENDING_CI",
+  "sessionId": "GS-A0-20261211T063157000Z-813E7F91",
+  "authorization": "Owner request December11: resolve Special Agent Textbelt rejection. Existing repository/app repair scope; actual external-send permission preserved.",
+  "baselineCommit": "713186c425519d79e2ab2469e9e09177ca598df8",
+  "asOf": "2026-12-11T06:41:42.609440+00:00",
+  "sourceSha256": {
+    "tools-home/services/previewlock-api/gs-comms-textbelt.mjs": "8ce29f04bedcb30db27497f879bb0aa3ee28c281daa628c9eaddd4a5eeb0db43",
+    "tools-home/services/previewlock-api/gs-comms.mjs": "45154ac0fa8cc98c2df4d20ce6849341d0436ce7f59a543a65d18e6d53530f1e",
+    "tools-home/services/previewlock-api/gs-comms.test.mjs": "89c9bf0d4dde2c5b915f4b9807ecb7ac6e47c89470242f203b7b25f348873c69",
+    "tools-home/tools/command-center/COMMUNICATIONS.md": "6f1f4faeccc2c112aea8641b5459d2c0e4b555d63cd81ecfd562bbdf00118ab8",
+    "tools-home/tools/command-center/communications.mjs": "f70f80db411c901f6060b5269d066896f7904ba5d8d60e9d6b6999ac9b4b205d",
+    "tools-home/tools/command-center/tests/communications.cjs": "925cb2de0655d4e9150a159f1002ac42988e150f36650ee194313a40c17f492b"
+  },
+  "independentReview": {
+    "path": "COMMUNICATIONS_SMS_DIAGNOSTICS_REVIEW_R1.json",
+    "sha256": "c672ff331bbda87a160430d446982c1a03bfa316036c24cce46ef33ad92bb8b3",
+    "verdict": "SOURCE_REVIEW_PASS",
+    "reviewer": "/root/sms_diagnostics_review"
+  },
+  "checks": {
+    "localFullBackend": {
+      "passed": 392,
+      "failed": 0
+    },
+    "localStoragePython": {
+      "passed": 19,
+      "failed": 0
+    },
+    "independentFocused": {
+      "passed": 54,
+      "failed": 0
+    },
+    "localPhoneBrowser": "UNAVAILABLE: bundled browser absent; system Chromium wrapper has no executable. Required existing fixture must pass in PR CI."
+  },
+  "behavior": [
+    "Bounded redacted provider reason and HTTP status retained only in existing private receipts",
+    "Explicit provider URL-permission reason produces email-link/link-free-SMS guidance",
+    "HTTP5xx/408, malformed responses and contradictory native IDs remain UNKNOWN",
+    "No automatic resend, no credentials/settings/contacts/permissions or worker changes",
+    "Original historical provider reason cannot be reconstructed; URL policy is a likely explanation only"
+  ],
+  "actualSms": "No SMS sent by this repair. Newly composed recovery was blocked before execution by automatic approval review; exact one-send question remains pending as of this checkpoint.",
+  "deploy": {
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "state": "NOT_DEPLOYED"
+  },
+  "rollback": "Restore only changed runtime source from baseline; preserve encrypted communications journal and all receipts."
+}

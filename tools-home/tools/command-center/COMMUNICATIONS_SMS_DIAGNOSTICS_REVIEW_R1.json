@@ -1,0 +1,82 @@
+{
+  "schema": "GS-Independent-Review-1",
+  "reviewer": "/root/sms_diagnostics_review",
+  "creator": "/root",
+  "at": "2026-12-11T06:40:59.792393+00:00",
+  "verdict": "SOURCE_REVIEW_PASS",
+  "releaseCondition": "Existing complete regression and actual communications phone-browser fixture must pass before live deployment.",
+  "files": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms-textbelt.mjs",
+      "sha256": "8ce29f04bedcb30db27497f879bb0aa3ee28c281daa628c9eaddd4a5eeb0db43"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms.mjs",
+      "sha256": "45154ac0fa8cc98c2df4d20ce6849341d0436ce7f59a543a65d18e6d53530f1e"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-comms.test.mjs",
+      "sha256": "89c9bf0d4dde2c5b915f4b9807ecb7ac6e47c89470242f203b7b25f348873c69"
+    },
+    {
+      "path": "tools-home/tools/command-center/communications.mjs",
+      "sha256": "f70f80db411c901f6060b5269d066896f7904ba5d8d60e9d6b6999ac9b4b205d"
+    },
+    {
+      "path": "tools-home/tools/command-center/tests/communications.cjs",
+      "sha256": "925cb2de0655d4e9150a159f1002ac42988e150f36650ee194313a40c17f492b"
+    },
+    {
+      "path": "tools-home/tools/command-center/COMMUNICATIONS.md",
+      "sha256": "6f1f4faeccc2c112aea8641b5459d2c0e4b555d63cd81ecfd562bbdf00118ab8"
+    }
+  ],
+  "whatWorks": [
+    "Textbelt provider reasons and HTTP status are retained only in private receipts; known sent key, phone and whole message are redacted before bounded plain-text display.",
+    "Actual provider URL-whitelist explanations receive practical email/link-free-SMS guidance; no historical cause is invented from a URL alone.",
+    "Malformed, contradictory/native-ID and HTTP408/5xx responses retain UNKNOWN; explicit success:false with no native ID remains REJECTED.",
+    "Existing durable send reservation, exact-operation idempotence, private encrypted storage, recipient consent, callback HMAC and sender connections remain intact.",
+    "UI uses textContent and existing overflow-wrap:anywhere; no diagnostic markup executes and no new control or layout layer is introduced.",
+    "Protocol distinguishes likely historical URL cause from observed provider evidence; deployment and reviewed drafts are not called delivery."
+  ],
+  "resolvedFindings": [
+    {
+      "severity": "medium",
+      "issue": "Non-JSON/null/object-only HTTP4xx body was treated as definite rejection despite uncertain provider outcome.",
+      "fix": "Explicit success:false is now required for definite 4xx rejection; malformed bodies remain UNKNOWN.",
+      "independentRecheck": "PASS for 15 malformed cases across HTTP200/400/408/429/503, all synthetic."
+    },
+    {
+      "severity": "medium",
+      "issue": "Key-first redaction changed overlapping submitted message text before its full-body removal.",
+      "fix": "Full message is redacted before phone/encoded key/key.",
+      "independentRecheck": "PASS for full messages containing the key or submitted destination, all synthetic."
+    }
+  ],
+  "unresolvedCodeIssues": [],
+  "verification": {
+    "focusedSuite": {
+      "tests": 54,
+      "passed": 54,
+      "failed": 0,
+      "files": [
+        "gs-comms.test.mjs",
+        "gs-comms-inbound.test.mjs",
+        "gs-initiative-delivery.test.mjs",
+        "gs-initiative.test.mjs",
+        "gs-sms-credits.test.mjs"
+      ],
+      "log": "/tmp/gs-sms-review-focused.log"
+    },
+    "syntaxChecks": "PASS adapter, communications router and browser client",
+    "adHocSyntheticChecks": "PASS overlapping private-value redaction and fifteen malformed-response cases",
+    "browserFixture": "NOT RUN: /usr/bin/chromium launcher failed because /usr/lib/chromium/chromium was absent; bundled Playwright also lacked its managed executable. No actual phone rendering PASS claimed.",
+    "firstAllServiceLog": "Initial failures include missing sparse-checkout dependency paths; that run does not establish SMS regressions. Full current suite is a root/CI release check."
+  },
+  "capabilityLimits": [
+    "No live SMS, provider mutation or credential retrieval performed.",
+    "No actual handset delivery, human acknowledgment, URL activation or historical rejection reason independently verified.",
+    "No independent screenshot/phone visual acceptance; actual fixture evidence remains required.",
+    "Recovery SMS remains outside this code review and subject to its current exact authorization/approval boundary."
+  ]
+}
