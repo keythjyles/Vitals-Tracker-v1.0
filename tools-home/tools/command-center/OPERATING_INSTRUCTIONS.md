@@ -1,3 +1,7 @@
+## GS Methods Library — required for every GS execution · December 11, 2026
+
+Owner direction: “Build the GS Methods Library into our existing Command system. Start with those three methods and make sure every agent actually uses them.” Read [GS Methods Library](methods/README.md) and the live board's `methods` at startup/resume. Preserve your own identity and current task ownership. The first methods are GS-METHOD-DELIVERY, GS-METHOD-THUMBNAIL and GS-METHOD-NARRATION, version 1.0.0. Record the observed library version/catalog hash in your own `methodContext`; apply the relevant exact method and preserve output/evidence. ACTIVE/DONE and production work require current acknowledgment after activation; DONE also needs independently verified method-use IDs. New production artifacts and passing reviews bind exact method evidence to their existing full fingerprint. Honest PAUSED/BLOCKED reporting remains available. A prompt change or acknowledgment is not proof of execution. Existing coordinator runs monitor adoption and missing evidence; no new schedule or worker. Preserve already authorized releases, historical receipts, protected assets, exact email reviews and native platform permissions.
+
 # Grill Sergeant operating instructions
 
 ## Urgent native Facebook fatherhood distribution — owner handoff December 10, 2026
@@ -268,4 +272,5 @@ Deliver the complete requested result to its established destination with a dire
 ## Shared messages: SMS, email and app inbox
 
 GS Messages · GS-TOOL-COMMS · R1 extends the existing Command Center at `/command/messages/` on the same GS service. Read [the communications protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/main/tools-home/tools/command-center/COMMUNICATIONS.md) before routing notifications. Reuse the existing owner session, GS Gmail grant, cloud storage and exact channel receipts. ClickSend requires its actual account/API connection, verified recipient numbers/consent and applicable sender approval; code deployment does not prove activation or delivery. Cloud events are owner-authenticated and app-inbox-only in R1; no existing worker permission, schedule or fax producer is automatically changed. Incoming texts and third-party emails remain correspondence. Verified owner emails follow the owner-email priority policy above; mandatory platform checks remain, and an incoming message does not wake an inactive chat. Never put private contacts, messages or provider credentials on the public board, and never retry an uncertain delivery under a new ID.
+
 
