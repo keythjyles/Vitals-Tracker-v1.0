@@ -21,6 +21,10 @@ The memory diagnostic reports actual process RSS and cgroup limit/current/anon/f
 
 The bundled FFmpeg 6.0/FFprobe 4.0.2 calibration recorded retained component maxima of 221,671,424 bytes for FFmpeg and 14,774,272 bytes for Python. Their rounded reserves are 224 MiB and 16 MiB, plus the unchanged 32 MiB safety and 32 MiB Node allocation margins: 304 MiB total. The 50 ms process-tree sample and retained periodic/phase records may miss shorter peaks and exclude unrelated live service caches; fresh live memory admission remains required.
 
+### Conditional 2 GiB capacity support — draft, not deployed
+
+This candidate only prepares the existing renderer for an owner-approved capacity change on the same service. It does not change a plan, start a deployment, create a worker or authorize spending. A finite cgroup limit would be honored up to a hard ceiling of 2 GiB. The existing numeric 512 MiB admission behavior is unchanged; unlimited cgroups retain the 512 MiB fallback, and unknown or malformed limits still block rendering. The 304 MiB reserve, protected memory classes, source-profile bounds and both launch checks remain unchanged. Actual capacity and job acceptance require fresh live readback after any separately approved change.
+
 Use the existing Drive connection for verified primary saves. A durable Dropbox working/recovery copy and private registry are separate from an independently verified Drive mirror. Missing or uncertain provider saves remain visible and can be reconciled by the exact original hash. No setup key or phone-local storage is required as the primary library.
 
 ## Review and preservation
