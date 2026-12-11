@@ -484,6 +484,33 @@
       ],
       "routingState": "Coordinator both exact signed routes persisted and independently read back",
       "ownerFacingResult": "Current watchdog result; acknowledgment unknown"
+    },
+    {
+      "key": "DADX_FIRST_PRODUCT_RECOVERY_L1",
+      "level": "OVERDUE",
+      "at": "2026-12-11T22:38:32Z",
+      "originalDue": "2026-12-11T16:24:49-06:00",
+      "owner": "storeBuilder+commerce",
+      "reason": "Fresh Shopify exact 0 products; no supplier import or checkout evidence.",
+      "recovery": "Original builder and commerce reconcile existing Collective installation/import and actual first product plus customer-facing checkout; park only concrete required merchant action, retain Printify link; no new spend.",
+      "routes": [
+        {
+          "eventId": "coord-dadx-first-product-l1-20261211-builder",
+          "commit": "2207ef14e8940ff2fc5b0ee544cbf645f18bd13c",
+          "run": 48890703853,
+          "job": 150356219055,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        {
+          "eventId": "coord-dadx-first-product-l1-20261211-commerce",
+          "commit": "1f1664c6de67bc6057216e2b34e48b00fac7e52e",
+          "run": 48890708985,
+          "job": 150356230130,
+          "persisted": true,
+          "readbackVerified": true
+        }
+      ]
     }
   ],
   "lastEvaluatedAt": "2026-12-11T18:36:12Z",
@@ -549,30 +576,32 @@
     "privateCheckpoint": "GS-RESOURCE-WATCHDOG-20261211T221902Z"
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T21:37:26Z",
+    "at": "2026-12-11T22:38:32Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261211-213349",
-    "boardRevision": "01662625e8fdc700000000338214c31",
-    "boardReadRun": 48880647664,
-    "boardReadJob": 150321046811,
-    "results": "Fresh connected Shopify Basic verified, exact catalog count 0/no next page. Prior trial sign-in blocker superseded, charge amount unverified; four critical gates unchanged. Recovery deadline Dec11 16:24:49 CT not yet due. Supplier installation/import and checkout unverified.",
-    "nextAction": "Original builder and commerce reconcile actual Collective installation and import; confirm first saleable product and checkout. Retain Printify link; no new spend.",
+    "runRef": "coordinator-20261211-223351",
+    "boardRevision": "01662634e837e450000000338214c31",
+    "boardReadRun": 48890334711,
+    "boardReadJob": 150354953775,
+    "results": "Fresh Shopify exact 0/no next page. Prior Basic activation verified, not re-requested. Original four gates CRITICAL; Dec11 16:24:49 CT first purchasable product recovery deadline missed. Supplier installation/import and checkout not reverified; no actual installed product ID.",
+    "nextAction": "Original builder and commerce reconcile existing Collective installation/import and actual first product plus customer-facing checkout; park only concrete required merchant action, retain Printify link; no new spend.",
     "routes": [
       {
-        "eventId": "coord-dadx-basic-20261211-builder",
-        "run": 48880922856,
-        "job": 150322076081,
+        "eventId": "coord-dadx-first-product-l1-20261211-builder",
+        "commit": "2207ef14e8940ff2fc5b0ee544cbf645f18bd13c",
+        "run": 48890703853,
+        "job": 150356219055,
         "persisted": true,
         "readbackVerified": true
       },
       {
-        "eventId": "coord-dadx-basic-20261211-commerce",
-        "run": 48880930467,
-        "job": 150322041481,
+        "eventId": "coord-dadx-first-product-l1-20261211-commerce",
+        "commit": "1f1664c6de67bc6057216e2b34e48b00fac7e52e",
+        "run": 48890708985,
+        "job": 150356230130,
         "persisted": true,
         "readbackVerified": true
       }
     ]
   },
-  "updatedAt": "2026-12-11T22:19:02Z"
+  "updatedAt": "2026-12-11T22:38:32Z"
 }
