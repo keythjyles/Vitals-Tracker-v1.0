@@ -1,0 +1,46 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r28-review-20261211T184602000Z",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.0.0",
+      "catalogSha256": "d6e65ded68a5e7845789701ed7723a624565d3e3b0f38f2ca3491a17a060deb6"
+    },
+    "useId": "gs05-method-use-20261211T184602000Z",
+    "fingerprint": "e85ff75d89b4c44d26d0eb15e5203819e1a880f80204cf560590a17f49f0a72f",
+    "readiness": "PASS",
+    "reviewRef": "GS002 R28 independent exact private JSON payload delivery inspection; creator blob 290657b9ae8f81a90e3401262e500d5225449c62; actual Command read PUSH48858818439/job150243927819 rev01662606ea104ba0000000338214c31; native document body and file/parent metadata directly read.",
+    "limits": [],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Exact native title/revision matched; saved target is inserted JSON payload (not terminal structural newline). Remove exactly one native terminal newline: 127328 UTF-8 bytes SHA256 15be1a12ca94616496ea0e5ffc34a83cc366067d970b2d6abd14380e85e92ea9; full body 127329 bytes SHA256 e54dedb74ff64bcaa0665ac2a2c73e7a077436d9ee8ebd6fed934854eee573ba. SHA256 abc vector passed; JSON parsed with three source keys."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Exact native revision matches creator receipt; destination and document identity match; direct parent GS_Performance_Metricool_Source_Inbox and file both shared=false with sole expected owner."
+      },
+      {
+        "criterion": 3,
+        "result": "PASS",
+        "evidenceRef": "Distinct registered GS002 reviewer independently retrieved exact payload and destination, matched current saved fingerprint and immutable creator request."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "DELIVERED is private JSON source preservation only. No ingestion, public release, fresh provider collection, or device acceptance claimed."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Original private non-media native source retained. Finished-media individual email not applicable; no extra backup or transmission claimed."
+      }
+    ]
+  }
+}
