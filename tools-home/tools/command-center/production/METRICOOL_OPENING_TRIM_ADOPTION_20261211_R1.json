@@ -45,7 +45,7 @@
         "https://static.metricool.com/planner/202612/7457339-file-14827257246239119145.mp4"
       ],
       "mediaOnly": true,
-      "status": "VALIDATION_FAILED_ORIGINAL_RECONCILED_UNCHANGED_CORRECTED_SCHEMA_READY",
+      "status": "UPDATED_MEDIA_AND_FRESH_QUEUE_CDN_EXACT_HASH_VERIFIED",
       "attempts": [
         {
           "at": "2026-12-11T09:56:41.129Z",
@@ -53,8 +53,29 @@
           "message": "networkData contains data for network 'twitter' not listed in providers",
           "mutationConfirmed": false,
           "freshReadbackExactOriginalUnchanged": true
+        },
+        {
+          "at": "2026-12-11T09:57:31.436Z",
+          "outcome": "SUCCESS",
+          "correctedUnlistedTwitterDataOmitted": true,
+          "currentId": 463672412,
+          "uuid": "3453751703726147812"
         }
-      ]
+      ],
+      "currentId": 463672412,
+      "currentMedia": [
+        "https://static.metricool.com/planner/202612/7457339-file-828669929207773642.mp4"
+      ],
+      "readbackAt": "2026-12-11T09:58:25.565Z",
+      "businessFieldsUnchanged": true,
+      "onlyChangedReadbackKeys": [
+        "id",
+        "creationDate",
+        "media"
+      ],
+      "hostedSha256": "82e5d26efe7e0d6d1ab2ef9009240fcae272ad53359f60dfab0ffaacbb69810f",
+      "hostedByteMatch": true,
+      "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7457339&openWithPostUuid=3453751703726147812"
     },
     {
       "id": 462999312,
@@ -134,7 +155,8 @@
     463335340
   ],
   "automaticReviewScope": "Existing native Facebook AI-label scheduling rejection remains parked. These already scheduled external-network records each retain explicit existing realistic-AI flags true; this operation does not attempt Facebook publishing or bypass its failed gate.",
-  "firstTargetOnlyUntilReadback": 462999276,
+  "firstTargetOnlyUntilReadback": null,
   "updatedAt": "2026-12-11T09:57:06.683Z",
-  "schemaCorrection": "getScheduledPosts returns default twitterData.type POST even when twitter is absent from providers; update rejects that extraneous block. Omit only unlisted twitterData while preserving all actual instagram/tiktok/youtube fields, dates, UUID, text, tags, disclosure settings. Different corrected input, never retry same failed request."
+  "schemaCorrection": "getScheduledPosts returns default twitterData.type POST even when twitter is absent from providers; update rejects that extraneous block. Omit only unlisted twitterData while preserving all actual instagram/tiktok/youtube fields, dates, UUID, text, tags, disclosure settings. Different corrected input, never retry same failed request.",
+  "nextTargetIndividually": 462999312
 }
