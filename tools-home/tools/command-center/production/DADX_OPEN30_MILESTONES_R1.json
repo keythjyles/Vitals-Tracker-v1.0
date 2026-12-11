@@ -549,14 +549,30 @@
     "nextAction": "Existing builder ED0C3557 and commerce 4FBB9E02 resume previously authorized supplier import and verify actual product IDs and customer-facing checkout. Suppress obsolete plan sign-in request, retain prior receipt. Keep Printify link until live saleability verified. Private handoff saved; no new board writer or spend."
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T20:33:49Z",
+    "at": "2026-12-11T21:37:26Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261211-203349",
-    "boardRevision": "0166261a05f80960000000338214c31",
-    "boardReadRun": 48870327481,
-    "boardReadJob": 150284883853,
-    "results": "Fresh connected Shopify inventory EXACT 0, no next page. Original four critical gates retained; recovery target Dec11 16:24:49 CT not yet due. Watchdog 20:25:08Z reports trial and concrete sign-in email already sent; activation/import/checkout not verified. No duplicate owner email or spending.",
-    "nextAction": "Original builder and commerce complete approved activation and supplier import, verify actual product IDs and checkout; preserve Printify link."
+    "runRef": "coordinator-20261211-213349",
+    "boardRevision": "01662625e8fdc700000000338214c31",
+    "boardReadRun": 48880647664,
+    "boardReadJob": 150321046811,
+    "results": "Fresh connected Shopify Basic verified, exact catalog count 0/no next page. Prior trial sign-in blocker superseded, charge amount unverified; four critical gates unchanged. Recovery deadline Dec11 16:24:49 CT not yet due. Supplier installation/import and checkout unverified.",
+    "nextAction": "Original builder and commerce reconcile actual Collective installation and import; confirm first saleable product and checkout. Retain Printify link; no new spend.",
+    "routes": [
+      {
+        "eventId": "coord-dadx-basic-20261211-builder",
+        "run": 48880922856,
+        "job": 150322076081,
+        "persisted": true,
+        "readbackVerified": true
+      },
+      {
+        "eventId": "coord-dadx-basic-20261211-commerce",
+        "run": 48880930467,
+        "job": 150322041481,
+        "persisted": true,
+        "readbackVerified": true
+      }
+    ]
   },
-  "updatedAt": "2026-12-11T21:18:50Z"
+  "updatedAt": "2026-12-11T21:37:26Z"
 }
