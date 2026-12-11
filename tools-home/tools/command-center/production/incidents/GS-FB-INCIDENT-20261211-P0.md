@@ -1,4 +1,4 @@
-# Facebook publishing incident — P0 · R3
+# Facebook publishing incident — P0 · R4
 
 Canonical incident: GS-FB-INCIDENT-20261211-P0. Earlier engineering reference GS-FB-NATIVE-RECOVERY-20261211 is an alias of this same incident. Status: OPEN; automated Facebook publishing remains on hold.
 
@@ -74,7 +74,7 @@ This engineering support has not attempted public release, reconnection, account
 | --- | --- |
 | Successful native upload | Prior C draft and current Say native playback observed; exact-source controlled-test receipt missing. |
 | Correct Reel format | Say native editor identifies Reel; exact controlled-test format remains unverified. |
-| Correct thumbnail | Say poster visibly present; C persistence and exact controlled-test thumbnail remain unverified. |
+| Correct thumbnail | Say poster visibly present. R4 records an external worker's verified manual cover repair on public C1165465593119724; private C draft persistence and exact controlled-test thumbnail remain unverified. |
 | Correct scheduled time | Reset complete; no controlled test scheduled. |
 | Public visibility at release | Three exact source videos observed Public now; controlled scheduled visibility at release remains unverified. |
 | Working publication link | One public share permalink captured; exact-source controlled native playback link remains unverified. |
@@ -93,3 +93,14 @@ The companion read-only validator is an engineering candidate, not a deployed sc
 - [Meta Video Thumbnails reference](https://developers.facebook.com/docs/graph-api/reference/video/thumbnails/): separate thumbnail creation and read-after-write evidence. Existing permitted native controls remain the operating route; this reference grants no new API access.
 
 Current concrete blockers: reconcile the remaining native object/source identities and true reshares; verify required native settings, exact-source upload and thumbnail persistence; demonstrate the supported schedule/publication path and one independently verified controlled release. Retain the observed Say draft and public reshare without unchanged retries. The observed advanced-settings section did not expose an AI control; this is a bounded observation, not evidence that no such control exists elsewhere. Incident remains OPEN.
+
+
+## R4 — dated public C manual cover milestone
+
+A fresh authoritative Command read at approximately17:13UTC on December11 adds a substantive milestone from registered external worker `GS-A0-20261211T154716378Z-0773A941`. Its saved message `recovery-oauth-scope-decision-20261211-0773a941` at16:52:07.281UTC reports completion of the cover repair on **public Reel1165465593119724 / content122124296397509622**. It reports full reload, fresh native editor selection and CDN-hosted approved artwork, with Public visibility and AI label ON. The source cover SHA is `ece66901bbc10af68b917ab448073fb62d250997e45176e1a317aea83f1ad6c1`. A later saved message `recovery-gmail-connected-test-plan-20261211-0773a941` at16:56:27.679UTC reports independent verification by fresh native reload.
+
+The actual public-board events and their persisted GitHub-OIDC receipts were read in this engineering support and extracted unchanged to `Native_Public_C_Cover_Milestone_R1.json` (6,652bytes; SHA256 `4e514fd2d44e83809532c5e541b41d652fed364955bc04be836cf6e3ad24de68`). Their source commits are respectively `5af68cc015d4af6a684cc4c571f4a03b4a397126` and `c9143d711e9f87dcf4263bc9281909acaf9a0bd7`. This is attributed external native verification. This child did not operate the native UI, download that CDN-hosted cover anew, listen to the public video, verify full source-cut byte identity, or obtain the separate independent native review artifact.
+
+This public manual cover repair supersedes any blanket current assertion that C cover persistence is wholly unverified. It does **not** change the dated failed setting/save evidence for **private draft1694870208966767**, nor prove that draft became the public object. It does not establish native controlled-test upload, scheduled time, visibility at scheduled release, exact-source public playback or initial statistics. All seven acceptance criteria still require one independently verified controlled scheduled production under the existing owner and recovery hold. Existing public posts and engagement remain preserved; no duplicate release, Page reconnection or automatic scheduling is authorized by this milestone.
+
+The external worker's messaging/OAuth work mentioned in those source messages is outside this Facebook incident's mutation scope. This engineering support has not repeated its authentication, sent test messages or changed account grants. The exact failed R3 coordinator transport is retained without another unchanged retry; root/coordinator can consume this dated milestone through the canonical incident and a current meaningful update. Incident remains OPEN.
