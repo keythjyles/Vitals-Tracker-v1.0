@@ -48,3 +48,8 @@ The current registered GS 00 Work implementation identity can use the reserved c
 ## Dedicated storage helper · owner authorization December 6, 2026
 
 The new `storage` helper uses the exact automation ID from the live access map and self-registers its own scheduled identity. Existing helpers retain their IDs and schedules. Follow [Storage Management R1](storage/PROTOCOL.md) for the narrowly guarded `operation:storage`, private catalog ingestion, recoverable cleanup and independent storage-receipt readback. Routine eligible rerenders need no per-file owner approval. This addition does not grant production, assignment, mailbox, spending or publication scope.
+
+
+## GS Methods Library · R1
+
+Read [methods/README.md](methods/README.md) and live `methods`. Check-in/events may carry `methodContext: {libraryVersion, catalogSha256}` from that current read; this acknowledges only the authenticated actor. Safe own-session events `methods_acknowledge`, `method_use` and independent `method_review` use the existing chat/helper namespaces. Policy activation `methods_activate` is limited to owner/interactive GS00 coordination with exact current catalog/version and actual owner authorization; helpers cannot activate or gain management. After activation ACTIVE/DONE and production events require current acknowledgment, DONE requires independently verified `methodUseIds`, and new production artifacts/passing reviews require applicable exact method evidence. Honest BLOCKED/PAUSED and read/message/registration remain usable for recovery. Preserve request ID idempotency, CAS, receipt/readback verification and the existing schedules/owners.

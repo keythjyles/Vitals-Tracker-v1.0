@@ -1,3 +1,7 @@
+## GS Methods Library — required for every GS execution · December 11, 2026
+
+Owner direction: “Build the GS Methods Library into our existing Command system. Start with those three methods and make sure every agent actually uses them.” Read [GS Methods Library](tools-home/tools/command-center/methods/README.md) and the live board's `methods` at startup/resume. Preserve your own identity and current task ownership. The first methods are GS-METHOD-DELIVERY, GS-METHOD-THUMBNAIL and GS-METHOD-NARRATION, version 1.0.0. Record the observed library version/catalog hash in your own `methodContext`; apply the relevant exact method and preserve output/evidence. ACTIVE/DONE and production work require current acknowledgment after activation; DONE also needs independently verified method-use IDs. New production artifacts and passing reviews bind exact method evidence to their existing full fingerprint. Honest PAUSED/BLOCKED reporting remains available. A prompt change or acknowledgment is not proof of execution. Existing coordinator runs monitor adoption and missing evidence; no new schedule or worker. Preserve already authorized releases, historical receipts, protected assets, exact email reviews and native platform permissions.
+
 ## Autonomous five-unit production
 
 For ordinary requests to produce a content batch, operate the existing Command Center's **Produce 5** workflow. Read [its canonical protocol](tools-home/tools/command-center/production/PROTOCOL.md), actual live production queue and reusable templates. Complete five independently verified postable packages; a specification or five renders alone is incomplete. Preserve existing worker identities/schedules/owners, source assets, exact publication scope and spending holds.
@@ -177,4 +181,5 @@ Before Render/Gemini/GS backend work, read [RENDER_SERVICE_MAP.json](tools-home/
 ## Studio shell design and cross-platform continuation — October 31, 2026
 
 Read the [portable GS Studio Master Handoff](tools-home/tools/studio/GS_STUDIO_MASTER_HANDOFF_2026-10-31.md) before studio/container work. It consolidates the existing tools, project/asset workflow, source/API map, implementation sequence and verification limits. The owner requested this document for reuse as instructions; creating it does not implement or approve a shell layout. Preserve the pending design discussion and never adopt the explicitly unapproved shell Site as the plan.
+
 

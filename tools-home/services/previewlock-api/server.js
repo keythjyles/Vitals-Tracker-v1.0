@@ -86,7 +86,7 @@ const server=http.createServer(async(req,res)=>{
  if(u.pathname.startsWith('/api/gs-performance')||u.pathname.startsWith('/tools/gs-performance')){
   try{if(await performanceExtra(req,res,u))return;if(await performanceRoute(req,res,u))return;}catch{return send(res,502,{error:'performance_unavailable'});}
  }
- if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',performanceMonitorVersion:2,lyricLockVersion:1,commandVersion:10.1,storageLifecycleVersion:1.1,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
+ if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',performanceMonitorVersion:2,lyricLockVersion:1,commandVersion:10.2,methodsLibraryVersion:'1.0.0',storageLifecycleVersion:1.1,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
  if(await driveManager.route(req,res,u))return;
  if(await scribe.route(req,res,u))return;
  if(await audioDrive.route(req,res,u))return;
@@ -251,3 +251,4 @@ const server=http.createServer(async(req,res)=>{
 
 // Existing service only; no separate worker, paid service or new recurring automation.
 performanceScheduler.start();
+

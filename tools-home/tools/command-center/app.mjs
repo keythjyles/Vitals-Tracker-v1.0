@@ -35,6 +35,7 @@ const describe = session => 'GS ' + session.role + ' · ' + session.label + ' ·
 function render(data) {
  $('#public-board').hidden = true;
  ledger = data.ledger; revision = data.rev;
+ renderMethods(data.methods);
  renderStorage(data.storage, ledger.storageJobs);
  renderProduction(ledger.production, ledger.sessions, true);
  $('#import-panel').hidden = Object.keys(ledger.sessions).length > 0 || ledger.events.length > 0 || ledger.imports.length > 0;
@@ -88,7 +89,28 @@ function appendBoardText(parent,value){
  parent.append(document.createTextNode(text.slice(at)));return parent;
 }
 
+function renderMethods(view) {
+ const list=$('#methods-catalog'), agents=$('#methods-agents'), uses=$('#methods-uses');
+ list.replaceChildren(); agents.replaceChildren(); uses.replaceChildren();
+ if(!view?.catalog){$('#methods-status').textContent='Methods are unavailable. Preserve an honest blocked checkpoint and retry through the existing Command read route.';$('#methods-coverage').textContent='Adoption is unverified.';return;}
+ $('#methods-status').textContent='Version '+view.libraryVersion+' · '+(view.policy?.enabled?'Required for new work':'Rollout verification in progress');
+ $('#methods-status').className=view.policy?.enabled?'method-pass':'';
+ const c=view.counts;
+ $('#methods-coverage').textContent=c.acknowledged+' of '+c.registered+' registered sessions acknowledged this version; '+c.recordedUses+' recorded uses, '+c.verifiedUses+' independently verified. '+c.productionArtifactsWithEvidence+' production artifacts carry method evidence. Dormant sessions adopt on their next execution.';
+ for(const method of view.catalog.methods){
+  const card=node('article',''); card.append(node('h3',method.title),node('p',method.version+' · '+method.status),node('p',method.scope));
+  for(const [title,items] of [['Required inputs',method.inputs],['Execution',method.steps],['Acceptance',method.acceptance],['Known failures',method.knownFailures]]){
+   const section=node('details','');section.append(node('summary',title));const rows=node(title==='Execution'?'ol':'ul','');for(const item of items)rows.append(node('li',item));section.append(rows);card.append(section);
+  }
+  const link=node('a','Read method and evidence format');link.href='https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/methods/'+method.document;link.target='_blank';link.rel='noopener noreferrer';card.append(link);list.append(card);
+ }
+ for(const s of [...view.sessions].sort((a,b)=>Number(b.current)-Number(a.current))){const row=node('p',s.label+' · '+(s.current?'Acknowledged '+new Date(s.acknowledgedAt).toLocaleString():'Pending next execution'));if(s.current)row.className='method-pass';agents.append(row);}
+ for(const u of [...view.uses].reverse().slice(0,20)){const row=node('article','');row.append(node('strong',u.methodId+' '+u.version+' · '+u.status),node('p',u.targetId),node('small','Creator '+u.creatorId+(u.reviewerId?' · Reviewer '+u.reviewerId:'')));uses.append(row);}
+ if(!view.uses.length)uses.append(node('p','No method-use evidence saved yet. A prompt update alone does not count.','muted'));
+}
+
 function renderPublic(data) {
+ renderMethods(data.methods);
  renderStorage(data.storage, data.storageJobs);
  renderProduction(data.production, data.sessions, false);
  $('#public-status').textContent = data.authority?.state === 'COMMAND' ? 'Current operations board. Check-ins show the latest saved reports.' : 'Migration checks are in progress. The existing board remains active.';
@@ -175,6 +197,7 @@ function renderProduction(production, sessions, connected) {
   card.append(node('p','New generation: '+(costs.length?'$'+costs.reduce((a,b)=>a+b,0).toFixed(2):'not incurred')+' · Work usage: '+(units.some(u=>Number.isFinite(u.costs?.workUsage))?'see unit records':'not exposed'),'muted'));
   for(const unit of units){
    const detail=node('details','','production-unit');detail.append(node('summary',unit.title+' · '+unit.status));
+   if(unit.methodVersions)detail.append(node('p','Methods: '+Object.entries(unit.methodVersions).map(([id,v])=>id+' '+v).join(' · ')));
    detail.append(node('p','Next: '+(unit.nextAction||productionStages[unit.stage]||unit.stage||'Audience and concept')));
    if(unit.blocker?.reason)detail.append(node('p',unit.blocker.reason,'stale'));
    detail.append(node('small','Owner: '+(sessions?.[unit.ownerId]?.label||unit.ownerId||'Unassigned')));
@@ -451,3 +474,4 @@ if (!location.hostname.endsWith('github.io')) refresh().then(() => {
  if (returned.has('mail')) { $('#mail-panel').open = true; checkMailConnection(); }
  if (returned.has('youtube')) { $('#youtube-panel').open = true; checkYouTubeConnection(); }
 });
+

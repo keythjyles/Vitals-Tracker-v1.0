@@ -1,6 +1,7 @@
 // Production orchestration shares Command's durable CAS ledger and identities.
 // No provider calls, credentials, timers, publication or paid generation occur here.
 import {createHash} from 'node:crypto';
+import {methodsEnforced, validateProductionMethods} from './gs-methods.mjs';
 
 export const PRODUCTION_EVENTS = Object.freeze(['production_start', 'production_checkpoint', 'production_artifact', 'production_reviewer', 'production_review', 'production_bottleneck', 'production_metrics']);
 export const PRODUCTION_STAGES = Object.freeze(['research', 'script', 'assets', 'method', 'narration_visuals', 'assembly_mix', 'graphics', 'packaging']);
@@ -143,15 +144,21 @@ export function applyProductionEvent(state, event, actor, now) {
   } else if (event.type === 'production_artifact') {
    permit(actor, unit, 'artifact');
    const a = artifact(event.artifact), c = costs(event.costs || {generationUsd:0});
+   const methodVersions = methodsEnforced(state) ? validateProductionMethods(a,now) : null;
    if (batch.units.some(u => u.id !== unit.id && u.artifact?.media.sha256 === a.media.sha256)) fail(409, 'production_distinct_finished_units_required');
    if (batch.units.reduce((n, u) => n + (u.id === unit.id ? c.generationUsd : u.costs.generationUsd), 0) > batch.budget.generationUsd) fail(403, 'production_budget_exceeded');
    const fingerprint = productionFingerprint(a);
    if (unit.review && (fingerprint !== unit.fingerprint || unit.creatorId !== who(actor))) { unit.reviewHistory.push(unit.review); unit.review = null; }
-   Object.assign(unit,{artifact:a,fingerprint,creatorId:who(actor),costs:c,artifactAt:now});
+   Object.assign(unit,{artifact:a,fingerprint,creatorId:who(actor),costs:c,artifactAt:now,...(methodVersions?{methodVersions}:{})});
   } else if (event.type === 'production_review') {
    if (who(actor) !== unit.reviewerId || (event.reviewerId !== undefined && event.reviewerId !== who(actor))) fail(403, 'production_assigned_reviewer_required');
    if (!unit.artifact || unit.creatorId === who(actor)) fail(403, 'production_independent_reviewer_required');
    if (event.fingerprint !== unit.fingerprint) fail(409, 'production_review_version_changed');
+   if (methodsEnforced(state) && event.review?.readiness === 'PASS') {
+    validateProductionMethods(unit.artifact,now);
+    const checks=event.review.methodChecks;
+    if (!checks || Object.keys(unit.artifact.methods).some(id=>checks[id]?.version!==unit.artifact.methods[id].version || checks[id]?.checked!==true || typeof checks[id]?.evidenceRef!=='string' || !checks[id].evidenceRef.trim())) fail(400,'methods_independent_production_checks_required');
+   }
    const result = review(event.review, unit.artifact.media.duration);
    if (unit.review) unit.reviewHistory.push(unit.review);
    unit.review = {...result,reviewerId:who(actor),fingerprint:unit.fingerprint,at:now};
@@ -191,6 +198,11 @@ export function applyProductionEvent(state, event, actor, now) {
 export function productionView(state) {
  if (!state.production) return {schema:'GS-Production-1',batches:{},work:[],standards:{forces:FORCES,minimumWeightedScore:85,minimumForceScore:7,automaticDucking:false}};
  const production = structuredClone(state.production), work = [];
+ for(const b of Object.values(production.batches))for(const u of b.units){
+  if(u.artifact?.methods)u.artifact.methods=Object.fromEntries(Object.entries(u.artifact.methods).map(([id,e])=>[id,{version:e.version,targetSha256:e.targetSha256,applicable:e.applicable!==false}]));
+  for(const c of Object.values(u.checkpoints || {}))if(c.evidence?.methods)c.evidence.methods='Recorded; full evidence is available through the authenticated ledger.';
+ }
  for (const b of Object.values(production.batches)) for (const u of b.units) if (u.status !== 'POSTABLE') work.push({batchId:b.id,unitId:u.id,status:u.status,stage:PRODUCTION_STAGES.find(s => !u.checkpoints[s]) || (u.artifact ? 'review' : 'artifact'),ownerId:u.ownerId,producerRole:u.producerRole,reviewerId:u.reviewerId,creatorId:u.creatorId,nextAction:u.nextAction,blocker:u.blocker});
  return {...production,work,standards:{forces:FORCES,minimumWeightedScore:85,minimumForceScore:7,automaticDucking:false}};
 }
+
