@@ -1,10 +1,10 @@
 {
   "schema": "GS-Communications-SMS-Diagnostics-1",
-  "state": "REVIEWED_PENDING_CI",
+  "state": "LIVE_DIAGNOSTICS_VERIFIED_RECOVERY_SMS_AWAITING_APPROVAL",
   "sessionId": "GS-A0-20261211T063157000Z-813E7F91",
   "authorization": "Owner request December11: resolve Special Agent Textbelt rejection. Existing repository/app repair scope; actual external-send permission preserved.",
   "baselineCommit": "713186c425519d79e2ab2469e9e09177ca598df8",
-  "asOf": "2026-12-11T06:41:42.609440+00:00",
+  "asOf": "2026-12-11T06:47:10.636315+00:00",
   "sourceSha256": {
     "tools-home/services/previewlock-api/gs-comms-textbelt.mjs": "8ce29f04bedcb30db27497f879bb0aa3ee28c281daa628c9eaddd4a5eeb0db43",
     "tools-home/services/previewlock-api/gs-comms.mjs": "45154ac0fa8cc98c2df4d20ce6849341d0436ce7f59a543a65d18e6d53530f1e",
@@ -32,7 +32,37 @@
       "passed": 54,
       "failed": 0
     },
-    "localPhoneBrowser": "UNAVAILABLE: bundled browser absent; system Chromium wrapper has no executable. Required existing fixture must pass in PR CI."
+    "localPhoneBrowser": "UNAVAILABLE: bundled browser absent; system Chromium wrapper has no executable. Required existing fixture must pass in PR CI.",
+    "prCI": {
+      "head": "5bb47afbe98b9ad1130e80289202eccedbdb5ddc",
+      "allPassed": true,
+      "runs": [
+        48730440651,
+        48730440692,
+        48730440674,
+        48730440711
+      ],
+      "commandJob": 149798224294,
+      "backendPassed": 392,
+      "pythonPassed": 19,
+      "communicationsPhoneWidths": [
+        390,
+        360,
+        320
+      ],
+      "independentlyVerifiedBy": "/root/sms_diagnostics_review",
+      "phoneFixtureOnly": "Synthetic provider/storage browser; no handset delivery claim."
+    },
+    "mainCI": {
+      "commit": "6da92e434d28521a2b631c1fbc658a5f86408f27",
+      "allPassed": true,
+      "runs": [
+        48730696839,
+        48730696804,
+        48730697062,
+        48730696847
+      ]
+    }
   },
   "behavior": [
     "Bounded redacted provider reason and HTTP status retained only in existing private receipts",
@@ -45,7 +75,34 @@
   "deploy": {
     "serviceId": "srv-dberk21srm7s73d4kqr0",
     "workspaceId": "tea-d6rno2aa214c73bjm3ag",
-    "state": "NOT_DEPLOYED"
+    "state": "LIVE",
+    "id": "dep-dcdpnq56e07s739vd9kg",
+    "trigger": "api",
+    "autoDeploySkipEvent": "evt-dcdpnl0u01pc73bflv5g",
+    "finishedAt": "2026-12-11T06:46:07.506091Z",
+    "codeCommit": "6da92e434d28521a2b631c1fbc658a5f86408f27"
   },
-  "rollback": "Restore only changed runtime source from baseline; preserve encrypted communications journal and all receipts."
+  "rollback": "Restore only changed runtime source from baseline; preserve encrypted communications journal and all receipts.",
+  "codeCommit": "5bb47afbe98b9ad1130e80289202eccedbdb5ddc",
+  "mergeCommit": "6da92e434d28521a2b631c1fbc658a5f86408f27",
+  "pr": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/99",
+  "mailWatch": {
+    "id": "6aeb6c867c488191be4f69c8225abd43",
+    "preventionRule": "GS-SMS-REPAIR-20261211-813E7F91",
+    "updatedAt": "2026-12-11T06:43:13.159290+00:00",
+    "independentPromptReadbackVerified": true,
+    "priorCharactersPreserved": 45935,
+    "sameIdEnabledScheduleTimezone": true,
+    "initialAppSpecificUpdate": "No change: not an MCP event subscription. Existing automation prompt route succeeded."
+  },
+  "liveVerification": {
+    "url": "https://gs-previewlock-api.onrender.com/command/messages/app.mjs",
+    "status": 200,
+    "sha256": "f70f80db411c901f6060b5269d066896f7904ba5d8d60e9d6b6999ac9b4b205d",
+    "bytes": 12447,
+    "hasNewReasonGuidance": true,
+    "sourceHashMatched": true,
+    "privateBrowser": "Existing owner session Messages ready; prior rejected/accepted/delivered receipts retained; no new outgoing SMS; recovery draft preserved separately.",
+    "at": "2026-12-11T06:47:10.636315+00:00"
+  }
 }
