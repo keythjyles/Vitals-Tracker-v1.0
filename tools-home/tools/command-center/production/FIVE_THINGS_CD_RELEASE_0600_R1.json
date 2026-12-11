@@ -490,5 +490,75 @@
     "inputMediaBytes": 315347113,
     "newSpendingActions": 0,
     "providerQuotaAndBilling": "Unknown; no separate purchase invoked."
+  },
+  "latestCoordinatorPublicationObservation": {
+    "at": "2026-12-11T12:33:50Z",
+    "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "runRef": "coordinator-20261211-123350",
+    "boardRevision": "016625ad4a9709f0000000338214c31",
+    "boardReadRun": 48783734773,
+    "boardReadJob": 149978592081,
+    "source": "Two fresh Metricool planner reads of protected IDs; actual native public URLs not independently opened.",
+    "records": [
+      {
+        "id": 463333852,
+        "providers": [
+          {
+            "network": "instagram",
+            "status": "PUBLISHED",
+            "publicUrl": "https://www.instagram.com/reel/DgzsBIVz8sB/"
+          },
+          {
+            "network": "tiktok",
+            "status": "PUBLISHED",
+            "publicUrl": "https://www.tiktok.com/@the.grill.sergeant/video/7718016203360341262"
+          },
+          {
+            "network": "youtube",
+            "status": "PUBLISHED",
+            "publicUrl": "https://www.youtube.com/shorts/bLiLS6tfwj4"
+          }
+        ]
+      },
+      {
+        "id": 463334672,
+        "providers": [
+          {
+            "network": "facebook",
+            "status": "ERROR",
+            "detailedStatus": "No Facebook page connected"
+          }
+        ]
+      },
+      {
+        "id": 463334823,
+        "providers": [
+          {
+            "network": "instagram",
+            "status": "PENDING"
+          },
+          {
+            "network": "tiktok",
+            "status": "PENDING"
+          },
+          {
+            "network": "youtube",
+            "status": "PENDING"
+          }
+        ]
+      },
+      {
+        "id": 463335340,
+        "providers": [
+          {
+            "network": "facebook",
+            "status": "PENDING"
+          }
+        ]
+      }
+    ],
+    "state": "C_PARTIAL_PROVIDER_PUBLISHED_FB_ERROR_D_PROTECTED",
+    "nextAction": "GS003 reconcile native Facebook exact C history and binding before authorized recovery; protect D Dec15 06:00 and other targets; no duplicate. Existing original schedule receipts unchanged.",
+    "escalationEventId": "coordinator-fivec-fb-error-20261211-123350"
   }
 }
