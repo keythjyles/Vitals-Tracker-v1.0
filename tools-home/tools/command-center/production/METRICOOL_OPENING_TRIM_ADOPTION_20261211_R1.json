@@ -45,7 +45,16 @@
         "https://static.metricool.com/planner/202612/7457339-file-14827257246239119145.mp4"
       ],
       "mediaOnly": true,
-      "status": "NOT_SUBMITTED"
+      "status": "VALIDATION_FAILED_ORIGINAL_RECONCILED_UNCHANGED_CORRECTED_SCHEMA_READY",
+      "attempts": [
+        {
+          "at": "2026-12-11T09:56:41.129Z",
+          "outcome": "INVALID_ARGUMENT_VALIDATION",
+          "message": "networkData contains data for network 'twitter' not listed in providers",
+          "mutationConfirmed": false,
+          "freshReadbackExactOriginalUnchanged": true
+        }
+      ]
     },
     {
       "id": 462999312,
@@ -125,5 +134,7 @@
     463335340
   ],
   "automaticReviewScope": "Existing native Facebook AI-label scheduling rejection remains parked. These already scheduled external-network records each retain explicit existing realistic-AI flags true; this operation does not attempt Facebook publishing or bypass its failed gate.",
-  "firstTargetOnlyUntilReadback": 462999276
+  "firstTargetOnlyUntilReadback": 462999276,
+  "updatedAt": "2026-12-11T09:57:06.683Z",
+  "schemaCorrection": "getScheduledPosts returns default twitterData.type POST even when twitter is absent from providers; update rejects that extraneous block. Omit only unlisted twitterData while preserving all actual instagram/tiktok/youtube fields, dates, UUID, text, tags, disclosure settings. Different corrected input, never retry same failed request."
 }
