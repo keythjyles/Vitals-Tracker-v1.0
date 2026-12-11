@@ -51,3 +51,7 @@ Existing coordinator and Resource Optimization executions monitor current acknow
 ## Individually designed poster recovery example
 
 Owner-directed December11 P0 recovery preserved the six winning fatherhood poster originals, signed source associations and new per-production prompts/crop fixes. Read [Individual cinematic posters: recovery and production example R1](examples/INDIVIDUAL_CINEMATIC_POSTERS_R1.md) before extending this treatment across the catalog. This independently reviewed example supplements GS-METHOD-THUMBNAIL1.0.0; it does not rewrite that used version, change the catalog hash or certify native installation/publication. Historical literal generation prompts/model settings were not recovered; exact winning image bytes and the current documented recreation steps were preserved separately.
+
+## Individual reply poster example
+
+[Individual gratitude reply posters R1](examples/INDIVIDUAL_GRATITUDE_REPLY_POSTERS_R1.md) records twelve distinct viewer replies, nineteen individual generations and preserved prompts, source identifiers, original and corrected images, exact crop reviews and actual owner attachment receipts. It supplements the unchanged thumbnail method 1.0.0 and retains source-video, historical-prompt and native-placement limits.
