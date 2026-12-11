@@ -1,7 +1,8 @@
 // Sanitized resource accounting for the existing 512 MiB service. No environment values.
 import {readFile} from 'node:fs/promises';
 export const DERIVATIVE_MEMORY_BUDGET=512*1024*1024;
-export const DERIVATIVE_RENDER_RESERVE=Object.freeze({ffmpegBytes:283484160,pythonBytes:12726272,safetyBytes:32*1024*1024,nodeAllocationBytes:32*1024*1024});
+// Bundled 6.0 retained maxima: FFmpeg 221671424 B; Python 14774272 B. Retain both 32 MiB margins.
+export const DERIVATIVE_RENDER_RESERVE=Object.freeze({ffmpegBytes:224*1024*1024,pythonBytes:16*1024*1024,safetyBytes:32*1024*1024,nodeAllocationBytes:32*1024*1024});
 const number=value=>{if(typeof value==='string'&&/^\d+$/.test(value.trim()))value=Number(value.trim());return Number.isSafeInteger(value)&&value>=0?value:null;};
 function statValues(text){const result={};for(const line of String(text).split('\n')){const m=line.match(/^([a-z_]+)\s+(\d+)$/);if(m)result[m[1]]=number(m[2]);}return result;}
 export async function readDerivativeMemory({read=readFile,rss=()=>process.memoryUsage().rss,now=Date.now}={}){
