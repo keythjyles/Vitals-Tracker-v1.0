@@ -1,4 +1,4 @@
-# Facebook publishing incident — P0 · R2
+# Facebook publishing incident — P0 · R3
 
 Canonical incident: GS-FB-INCIDENT-20261211-P0. Earlier engineering reference GS-FB-NATIVE-RECOVERY-20261211 is an alias of this same incident. Status: OPEN; automated Facebook publishing remains on hold.
 
@@ -24,11 +24,28 @@ Root's saved native observation is [Native_Facebook_Draft_Observations_R1.json](
 
 Together, the two source-bound native examples (prior C and current Say) support native uploaded Reel drafts, not a blanket URL-to-link conversion theory. The observed Say draft-selection setting explains its current draft treatment. The Metricool disconnection is separately confirmed. The exact root cause of every reported unusable link post, C's prior query error, and all other drafts is still unresolved.
 
+## Subsequent native reconciliation · R3
+
+At December 11 10:50:11 Central (16:50:11 UTC), root saved [Native_Facebook_Publication_Reconciliation_R1.json](https://chatgpt.com/library?file_id=libfile_fde3_f-85161c84f6bc8191acf794d3c947a962_9675f61bc11081918e656e6e56c81630&account_id=personal): 2876 bytes, SHA-256 `79b263c4987fe63411f4d209cb19511a6c972b4f256edfb3bc9b3170f2c0a237`. The read-only method searched exact IDs in native Published, opened object insights and inspected the feed preview, visible privacy, nested media link and duration. Four exact objects were inspected; no save or publication occurred.
+
+| Native share/post ID | Native date/time shown | Actual observed structure | Source identity and scope |
+| --- | --- | --- | --- |
+| 122123235957509622 | December 7, 08:24 | Public post sharing a public native video | Video2060364017987114, Five Things A, 1:02; source date December6 13:37. |
+| 122123521383509622 | December 8, 12:25 | Public post sharing an Instagram item through the public DadLife group | Five Things A caption match; exact Instagram link identity not extracted. This association is provisional. |
+| 122123642157509622 | December 9, 04:44 | Public post sharing a public native video | Video1636121514448568, Confession / Drop Dead Guilty, 1:01; source December9 04:40. |
+| 122124296967509622 | December 11, 10:01 | Public post sharing a public native video | Video1165465593119724, Before I Drop Dead, Son, 1:03; source December11 10:00. Exact final-cut bytes not downloaded. |
+
+Today's December11 wrapper and its nested video are public in the observed native preview. Its absent duration/no-activity row is the share wrapper, not proof of a dead or private underlying video. The captured wrapper permalink is [the observed December11 share](https://facebook.com/permalink.php?story_fbid=pfbid02eRfuW9Mt8vXL5HHYZCGBM347v2ijB91AwMrq5M9WF36SDzdSVbvhSg2MUHkvB7nol&id=61595288664671). It identifies that share; it does not establish a source-byte match or independently tested playback outside Suite.
+
+Treat share wrappers, native source videos and private drafts as distinct objects with separate IDs and statistics. Do not count an observed share as another uploaded production, delete a public share as a suspected duplicate, or infer that zero wrapper activity describes the native video's performance. These current public-source observations establish real publication milestones; they do not establish a repaired automated workflow, a successful controlled scheduled test, or source-cut hash acceptance. The retained private drafts remain separately unreleased.
+
+The current Save as draft selection in Say is configuration evidence. Its original creation action was not observed in this support, so it must not be used to attribute an earlier button click or explain every workflow failure. C's prior recorded private save and failed setting persistence remain separate source-bound facts. This targeted reconciliation is not an exhaustive seven-day/all-platform catalog audit.
+
 ## Latest recovery observations
 
 Root's current authenticated Business Suite read shows the same business/asset labeled Grill Sergeant. Scheduled tab, freshly reloaded: **No scheduled posts**. Drafts tab: eleven rows — five text lesson-copy rows and six Reel rows (C, Say What Matters, Hold Steady, Don't Wait, The Years Go By Fast, We Can Make It). No native content mutation was made during that read.
 
-Root also observed public-content rows 122124296397509622 (1:04, December 11 10:00 Central, 100 views, two interactions) and 122124296967509622 (10:01 Central, no shown duration). Their exact video/source/permalinks and relationship remain unverified here. The separately inspected December 4 reshare does not identify these December 11 rows. Preserve both; do not infer duplicates, author, or successful recovery from these rows.
+Root also observed public-content rows 122124296397509622 (1:04, December 11 10:00 Central, 100 views, two interactions) and 122124296967509622 (10:01 Central, no shown duration). At R1/R2, their exact source/permalink relationship was unverified. R3 identifies row122124296967509622 as a public share of public video1165465593119724; exact source-cut bytes and the relationship to the other December11 row remain unverified. Preserve both public rows and do not infer a duplicate upload or the publishing actor.
 
 Distribution removed Facebook from four future mixed-platform schedules and moved the Facebook-only future row to a disabled draft (`draft=true`, `autoPublish=false`, UUID `-7258500767228277787`, new ID 464171134). Independent review reported zero enabled Facebook schedules and unchanged non-Facebook settings. This is a schedule reset, not repaired publication capability. Captions, videos and covers were preserved before mutation in the recovery archive linked by the reset receipt.
 
@@ -59,9 +76,9 @@ This engineering support has not attempted public release, reconnection, account
 | Correct Reel format | Say native editor identifies Reel; exact controlled-test format remains unverified. |
 | Correct thumbnail | Say poster visibly present; C persistence and exact controlled-test thumbnail remain unverified. |
 | Correct scheduled time | Reset complete; no controlled test scheduled. |
-| Public visibility at release | No controlled-test release observed. |
-| Working publication link | No same-source controlled-test link verified. |
-| Verified initial performance | No same-source controlled-test statistics verified. |
+| Public visibility at release | Three exact source videos observed Public now; controlled scheduled visibility at release remains unverified. |
+| Working publication link | One public share permalink captured; exact-source controlled native playback link remains unverified. |
+| Verified initial performance | Wrapper no-activity is not native-video performance; no same-source controlled-test statistics verified. |
 
 The companion read-only validator is an engineering candidate, not a deployed scheduler integration or verified publishing method. It checks structured evidence and rejects the observed disconnected, private-draft, missing-cover and unverified-release cases. Its tests are mechanical checks; synthetic passing fixtures are not provider evidence. It never calls a provider, and every result retains `automaticPublishingMayResume: false`. Actual enforcement still depends on existing operators and coordinator following the saved hold; no new timer or provider automation is installed.
 
