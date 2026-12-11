@@ -47,6 +47,12 @@ function protectedReason(asset) {
  const artifact=asset.libraryArtifactType || asset.library_artifact_type || asset.artifactType;
  if(['deep_research_report','site'].includes(artifact) || asset.siteMetadata?.projectId || asset.site_metadata?.project_id ||
    (asset.backing_conversation_id && asset.widget_session_id && asset.widget_state)) return 'protected_native_artifact';
+ // Production families are permanent units. A stale D classification, a closed
+ // project or a byte-identical second copy cannot make a family member disposable.
+ if (asset.activeProductionFamily === true || asset.productionFamilyId || asset.familyId ||
+     typeof asset.rootProductionSha256 === 'string' && asset.rootProductionSha256.trim() ||
+     typeof asset.originalRootHash === 'string' && asset.originalRootHash.trim() ||
+     typeof asset.familyRole === 'string' && asset.familyRole.trim()) return 'protected_production_family';
  if (asset.protected === true || asset.personal === true || asset.household === true) return 'protected_asset';
  if (PROTECTED_TYPES.has(String(asset.recordType || asset.protectedType || '').toLowerCase())) return 'protected_record';
  if (asset.isConversation === true || /conversation(?:-history)?/i.test(asset.mimeType || '')) return 'protected_conversation';

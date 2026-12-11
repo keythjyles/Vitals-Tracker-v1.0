@@ -24,7 +24,7 @@ import subprocess
 import sys
 import tempfile
 
-ENGINE_VERSION = "1.2.0"
+ENGINE_VERSION = "1.3.0"
 ENGINE_CODE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 DEFAULT_FONT = os.environ.get("GS_DERIVATIVE_FONT_PATH", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 
@@ -288,9 +288,20 @@ def text_filters(cues, tmp, duration, width):
 
 
 def ensure_original(source, record):
+    digest=sha(source)
+    branch=bool(record and record.get("kind")=="explicit_derivative_branch")
+    if branch:
+        if record.get("explicit_branch") is not True or not str(record.get("branch_authorization_ref", "")).strip():
+            raise ValueError("An explicit derivative branch requires its actual authorization reference")
+        if record.get("immutable") is not True or record.get("name")!=source.name or record.get("parent_filename")!=source.name or record.get("parent_sha256")!=digest or record.get("sha256")!=digest:
+            raise ValueError("Exact branch parent filename and SHA-256 must match the selected bytes")
+        if not re.fullmatch(r"[a-f0-9]{64}",str(record.get("original_root_sha256", ""))) or not record.get("root_filename") or not record.get("parent_job_id"):
+            raise ValueError("A derivative branch must retain its original production family")
+        if not source.name.endswith(record["root_filename"]):
+            raise ValueError("A branch must retain the original production filename")
+        return digest
     if re.match(r"^\d+_",source.name):raise ValueError("Derivative filename rejected: choose the registered original master")
     if source.with_suffix(".manifest.json").exists():raise ValueError("Derivative sidecar detected: choose the registered original master")
-    digest=sha(source)
     if record is not None:
         if record.get("kind") not in ("original","original_master") or record.get("immutable") is not True:
             raise ValueError("Source record must identify an immutable original master")
@@ -330,7 +341,10 @@ def render(source, recipe, outdir, *, source_record=None, scenes=None, narration
     source=Path(source).resolve(); outdir=Path(outdir).resolve(); outdir.mkdir(parents=True,exist_ok=True)
     if not source.is_file():raise ValueError("Original source not found")
     source_hash=ensure_original(source,source_record)
-    r=normalized_recipe(recipe); data=inspect_source(source); info=data["probe"]
+    r=normalized_recipe(recipe)
+    if str(r["filename_prefix"]) != str(r["number"]):raise ValueError("Filename prefix must be the recipe number")
+    if source_record and source_record.get("kind")=="explicit_derivative_branch" and r["number"]==1:raise ValueError("Recipe 01 renders from the immutable original only")
+    data=inspect_source(source); info=data["probe"]
     fps=data["fps"]; w=int(data["video"]["width"]); h=int(data["video"]["height"])
     if w%2 or h%2:raise ValueError("Source dimensions must be even for H.264 yuv420p")
     if not Path(DEFAULT_FONT).exists() and r["text_overlays"]:raise ValueError("Configured bundled text font is missing")
@@ -427,6 +441,7 @@ def render(source, recipe, outdir, *, source_record=None, scenes=None, narration
                   "created_at":started,"completed_at":utcnow(),"recipe_number":r["number"],"recipe":r,
                   "render_strategy":"single_streaming_scene_masked_zoompan","resource_policy":{"decoder_threads":1,"encoder_threads":1,"filter_threads":1,"filter_complex_threads":1,"ken_burns_working_scale":2,"x264_rc_lookahead":8,"x264_sync_lookahead":0,"x264_lookahead_threads":1},
                   "source":source.name,"source_sha256":source_hash,"source_bytes":source.stat().st_size,
+                  "lineage":{"schema":"GS-Production-Lineage-1","root_filename":(source_record or {}).get("root_filename",source.name),"original_root_sha256":(source_record or {}).get("original_root_sha256",source_hash),"parent_filename":source.name,"parent_sha256":source_hash,"recipe_number":r["number"],"output_filename":dest.name,"output_sha256":output_hash,"output_bytes":pending.stat().st_size,"mode":"branch" if (source_record or {}).get("explicit_branch") else "direct","branch_authorization_ref":(source_record or {}).get("branch_authorization_ref")},
                   "source_registry":copy.deepcopy(source_record),"source_duration":float(info["format"]["duration"]),
                   "source_video_duration":data["video_duration"],"source_fps":fps,"source_decoded_frames":data["decoded_frames"],
                   "output":dest.name,"output_sha256":output_hash,"output_bytes":pending.stat().st_size,

@@ -5,7 +5,7 @@ import {readFile,writeFile,mkdtemp,rm,stat} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import {Readable,Transform} from 'node:stream';
 import {tmpdir} from 'node:os';
-import {join,dirname} from 'node:path';
+import {join,dirname,basename} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createDerivativeRoute,createDerivativeMemoryStore,createDerivativeDropboxStore,RECIPE_01} from './gs-derivative-route.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -13,7 +13,7 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const safeMemory=()=>({processRssBytes:50*1048576,cgroupLimitBytes:512*1048576,cgroupCurrentBytes:60*1048576,anonBytes:50*1048576,fileBytes:10*1048576,inactiveFileBytes:10*1048576});
 async function fixture(t,{store=createDerivativeMemoryStore(),executor:override,driveManager=null,authenticate,memoryProbe=safeMemory}={}){
  let active=0,maxActive=0,renders=0;
- const executor={async capabilities(){return {ready:true,python:true,ffmpeg:true,ffprobe:true,engine:true,publishing:false};},async profile(){return {width:180,height:320,fps:25,duration:2,packetCount:50,frameCount:50,codec:'h264',pixelFormat:'yuv420p',container:'mov,mp4'};},async imageProfile(){return {width:1080,height:1920,bitDepth:8,codec:'png',animated:false};},async inspect(){return {metadata:{fps:25,decoded_frames:50,width:180,height:320},scenes:[{start_frame:0,end_frame:50}]};},async render(a){active++;maxActive=Math.max(maxActive,active);renders++;assert.equal(a.source_record.immutable,true);assert.equal(sha(await readFile(a.source)),a.source_record.sha256);await pause(8);const bytes=Buffer.from('rendered-video-'+renders),path=join(a.outdir,a.recipe.number+'_Master.mp4');await writeFile(path,bytes);active--;return {output:path,manifest:{output_sha256:sha(bytes),source_sha256:a.source_record.sha256,source_duration:2,output_duration:1.36,qc:{visual_review:'PENDING',audio_review:'PENDING'}}};},async crops(path,dir){const bytes=await readFile(path),out=join(dir,'cover_square.png');await writeFile(out,Buffer.concat([bytes,Buffer.from('-crop')]));return [out];},...override};
+ const executor={async capabilities(){return {ready:true,python:true,ffmpeg:true,ffprobe:true,engine:true,publishing:false};},async profile(){return {width:180,height:320,fps:25,duration:2,packetCount:50,frameCount:50,codec:'h264',pixelFormat:'yuv420p',container:'mov,mp4'};},async imageProfile(){return {width:1080,height:1920,bitDepth:8,codec:'png',animated:false};},async inspect(){return {metadata:{fps:25,decoded_frames:50,width:180,height:320},scenes:[{start_frame:0,end_frame:50}]};},async render(a){active++;maxActive=Math.max(maxActive,active);renders++;assert.equal(a.source_record.immutable,true);assert.equal(sha(await readFile(a.source)),a.source_record.sha256);await pause(8);const bytes=Buffer.from('rendered-video-'+sha(await readFile(a.source))+'-'+JSON.stringify(a.recipe)),path=join(a.outdir,a.recipe.number+'_'+basename(a.source,'.mp4')+'.mp4');await writeFile(path,bytes);active--;return {output:path,manifest:{output_sha256:sha(bytes),source_sha256:a.source_record.sha256,source_duration:2,output_duration:1.36,qc:{visual_review:'PENDING',audio_review:'PENDING'}}};},async crops(path,dir){const bytes=await readFile(path),out=join(dir,'cover_square.png');await writeFile(out,Buffer.concat([bytes,Buffer.from('-crop')]));return [out];},...override};
  const route=createDerivativeRoute({authenticate:authenticate||((req)=>req.headers.authorization==='Bearer test-owner'?{kind:'owner',auth:'bearer'}:req.headers.authorization==='Bearer worker'?{kind:'worker',scopes:['command.manage']}:null),store,executor,driveManager,memoryProbe});
  const server=http.createServer(async(req,res)=>{if(!await route(req,res,new URL(req.url,'http://localhost'))){res.writeHead(404);res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));const base='http://127.0.0.1:'+server.address().port;
  async function call(path,method='GET',value,headers={}){const r=await fetch(base+'/api/gs-derivative'+path,{method,headers:{authorization:'Bearer test-owner',...(value&&!Buffer.isBuffer(value)?{'content-type':'application/json'}:{}),...headers},body:value===undefined?undefined:Buffer.isBuffer(value)?value:JSON.stringify(value)});const bytes=Buffer.from(await r.arrayBuffer());let data;try{data=JSON.parse(bytes.toString());}catch{}return {status:r.status,data,bytes,headers:r.headers};}
@@ -54,7 +54,7 @@ test('restart marks in-flight work for reconciliation and never repeats renderin
 });
 test('exact originals and outputs mirror only through the existing private Drive session',async t=>{
  const mirrored=[];const driveManager={derivativeStore(){return {async mirror(v){assert.ok(Buffer.isBuffer(v.bytes));assert.equal(sha(v.bytes),v.hash);mirrored.push(v.name);return {verified:true,id:'drive-fixture-'+mirrored.length,sha256:v.hash,bytes:v.bytes.length};}};}};
- const f=await fixture(t,{driveManager}),a=await f.asset(),r=await f.job(a.id),j=await f.terminal(r.data.job.id);assert.equal(a.driveMirror.verified,true);assert.ok(j.files.every(x=>x.driveMirror.verified));assert.equal(mirrored.length,3);
+ const f=await fixture(t,{driveManager}),a=await f.asset(),r=await f.job(a.id),j=await f.terminal(r.data.job.id);assert.equal(a.driveMirror.verified,true);assert.ok(j.files.every(x=>x.driveMirror.verified));assert.equal(mirrored.filter(n=>!n.includes('_lineage_r')).length,4);
 });
 test('an existing Drive original imports without a phone upload and preserves its verified identity',async t=>{
  const bytes=Buffer.from('verified-existing-Drive-master'),digest=sha(bytes);let name='DriveMaster.mp4';
@@ -117,4 +117,34 @@ test('memory growth during source preparation blocks the second gate before enco
 });
 test('unsupported hosted source or preset is preserved without full decoding or rendering',async t=>{
  let fullDecodes=0;const f=await fixture(t,{executor:{async profile(){return {width:3840,height:2160,fps:60,duration:120,packetCount:7200,frameCount:7200,codec:'h264',pixelFormat:'yuv420p',container:'mov,mp4'};},async inspect(){fullDecodes++;return {};}}}),a=await f.asset(),r=await f.job(a.id,'hosted-profile-bound-attempt'),j=await f.terminal(r.data.job.id);assert.equal(j.status,'BLOCKED_PROFILE');assert.equal(f.counters().renders,0);assert.equal(fullDecodes,0);assert.match(j.blocker,/supplied local runner/);const inspected=await f.call('/sources/'+a.id+'/scenes');assert.equal(inspected.status,409);assert.equal(fullDecodes,0);
+});
+test('production families keep direct and explicit branch parents exact, with immutable original bytes',async t=>{
+ const f=await fixture(t),a=await f.asset(),one=await f.job(a.id,'family-direct-first-0001'),j=await f.terminal(one.data.job.id);
+ const two=await f.job(a.id,'family-direct-second-0002',{...RECIPE_01,number:2});const k=await f.terminal(two.data.job.id);
+ const parent=j.files.find(x=>x.name.endsWith('.mp4')),direct=k.files.find(x=>x.name.endsWith('.mp4'));
+ assert.equal(parent.name,'1_Master.mp4');assert.equal(direct.name,'2_Master.mp4');assert.equal(parent.lineage.parent_sha256,a.sha256);assert.equal(direct.lineage.parent_sha256,a.sha256);assert.equal(direct.lineage.parent_filename,'Master.mp4');
+ const branch={sourceId:a.id,recipe:{...RECIPE_01,number:3},creatorId:'GS-CREATOR',idempotencyKey:'family-branch-attempt-0003',explicitBranch:true,parent:{jobId:j.id,filename:parent.name,sha256:parent.sha256},branchAuthorizationRef:'Explicit fixture branch requested by test owner'};
+ assert.equal((await f.call('/jobs','POST',{...branch,explicitBranch:false})).data.error,'explicit_branch_required');
+ assert.equal((await f.call('/jobs','POST',{...branch,parent:{...branch.parent,sha256:'0'.repeat(64)}})).data.error,'exact_branch_parent_not_verified');
+ assert.equal((await f.call('/jobs','POST',{...branch,recipe:{...RECIPE_01}})).data.error,'recipe_01_requires_immutable_original');
+ const submitted=await f.call('/jobs','POST',branch),b=await f.terminal(submitted.data.job.id),video=b.files.find(x=>x.name.endsWith('.mp4'));
+ assert.equal(b.status,'RENDERED');assert.equal(video.name,'3_1_Master.mp4');assert.equal(video.familyRelativePath,'branches/3_1_Master.mp4');assert.equal(video.lineage.parent_sha256,parent.sha256);assert.equal(video.lineage.original_root_sha256,a.sha256);assert.equal(video.lineage.parent_filename,'1_Master.mp4');
+ const family=(await f.call('/families/'+a.id)).data;assert.equal(family.root.filename,'Master.mp4');assert.equal(family.descendants.filter(x=>x.name.endsWith('.mp4')).length,3);assert.ok(family.descendants.every(x=>x.storagePath.startsWith(family.path+'/')));assert.equal(sha(f.store.files.get((await f.store.readState()).state.assets.find(x=>x.id===a.id).storagePath)),a.sha256);assert.equal(f.store.files.get(family.path+'/lineage.json')!==undefined,true);
+});
+test('same production name with different original bytes is refused before a provider write',async t=>{
+ const f=await fixture(t),a=await f.asset();const before=f.store.files.size;
+ const bad=await f.call('/assets?kind=original&name=Master.mp4','POST',Buffer.from('different original'));
+ assert.equal(bad.status,409);assert.equal(bad.data.error,'production_family_name_conflict');assert.equal(f.store.files.size,before);assert.equal(sha(f.store.files.get((await f.store.readState()).state.assets.find(x=>x.id===a.id).storagePath)),a.sha256);
+});
+test('download route sends an attachment of exact bytes and records server transfer without claiming Android save',async t=>{
+ const f=await fixture(t),a=await f.asset(),created=await f.job(a.id,'family-download-attempt-01'),j=await f.terminal(created.data.job.id),video=j.files.find(x=>x.name.endsWith('.mp4'));
+ const preview=await f.call(video.url.replace('/api/gs-derivative',''));assert.match(preview.headers.get('content-disposition'),/^inline;/);
+ const downloaded=await f.call(video.downloadUrl.replace('/api/gs-derivative',''));assert.equal(downloaded.status,200);assert.match(downloaded.headers.get('content-disposition'),/^attachment;/);assert.equal(sha(downloaded.bytes),video.sha256);assert.equal(downloaded.bytes.length,video.bytes);
+ let current;for(let i=0;i<100;i++){current=(await f.call('/jobs/'+j.id)).data.job;if(current.deliveryReceipts?.length)break;await pause(5);}
+ assert.equal(current.deliveryReceipts[0].outcome,'SERVER_TRANSFER_COMPLETED');assert.equal(current.deliveryReceipts[0].recipientDeviceSave,'UNOBSERVED');assert.equal(current.deliveryReceipts[0].sha256,video.sha256);assert.ok(current.files.some(x=>x.familyRelativePath.startsWith('delivery_receipts/')));assert.equal(sha(f.store.files.get((await f.store.readState()).state.assets.find(x=>x.id===a.id).storagePath)),a.sha256);
+});
+test('legacy family preservation copies exact existing media and retains old paths without any render',async t=>{
+ const store=createDerivativeMemoryStore(),bytes=Buffer.from('legacy-master'),output=Buffer.from('legacy-output'),id='original-legacy',old='/legacy/Master.mp4',oldOutput='/legacy/output/1_Master.mp4';await store.put(old,bytes);await store.put(oldOutput,output);
+ const snap=await store.readState();snap.state.assets.push({id,kind:'original',name:'Master.mp4',sha256:sha(bytes),bytes:bytes.length,immutable:true,storagePath:old,readbackVerified:true});snap.state.jobs.push({id:'job-legacy',sourceId:id,status:'RENDERED',recipe:RECIPE_01,creatorId:'old-creator',files:[{name:'1_Master.mp4',sha256:sha(output),bytes:output.length,storagePath:oldOutput,url:'/api/gs-derivative/jobs/job-legacy/files/1_Master.mp4',readbackVerified:true}]});await store.writeState(snap.state,snap.rev);
+ const f=await fixture(t,{store}),r=await f.call('/families/'+id+'/preserve','POST',{});assert.equal(r.status,200);assert.equal(r.data.copied,2);assert.equal(r.data.originalsDeleted,0);assert.equal(f.counters().renders,0);const family=r.data.family;assert.ok(family.root.storagePath.startsWith(family.path+'/'));assert.equal(sha(store.files.get(family.root.storagePath)),sha(bytes));assert.equal(sha(store.files.get(family.descendants[0].storagePath)),sha(output));assert.ok(store.files.has(old));assert.ok(store.files.has(oldOutput));assert.equal((await f.call('/families/'+id+'/preserve','POST',{})).data.copied,0);
 });

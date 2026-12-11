@@ -1,3 +1,7 @@
+## Active production-family protection · owner P0 December 11, 2026
+
+Every immutable original and its descendants, branches, covers, recipes, lineage and delivery receipts remain a permanent family. Active family members and containing ancestor folders are protected from routine Trash, cleanup, moves and synchronization removal even if a stale catalog labels them disposable or another object has identical bytes. Export, upload and preview never authorize deleting source. Apply [the current family/recovery procedure](../methods/PRODUCTION_FAMILY_DELIVERY_R1.md). Deletion or archival requires the established policy and an explicit recoverable disposition with exact identity/dependency evidence. Preserve originals and active deliverables. Review any provider operations against current family membership, not filename similarity; audit actual provider logs before attributing cause. Existing approved cleanup of independently verified unrelated waste remains within its exact policy. This extension creates no cleanup restart, new worker or schedule.
+
 # GS Storage Management · GS-TOOL-STORAGE · R1
 
 Owner direction: GS COMMAND HANDOFF — Storage Management & Asset Lifecycle Agent,

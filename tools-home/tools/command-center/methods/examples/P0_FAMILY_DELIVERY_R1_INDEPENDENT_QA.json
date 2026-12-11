@@ -1,0 +1,412 @@
+{
+  "schema": "GS-P0-Family-Delivery-Independent-QA-1",
+  "reviewerSessionId": "GS-A0-20261211T215902043Z-0E97EF55",
+  "creatorSessionId": "GS-A0-20261211T215757736Z-9502D80C",
+  "observedAt": "2026-12-11T22:17:53.767831+00:00",
+  "status": "READY_FOR_IMPLEMENTATION_RELEASE_WITH_RECORDED_LIMITS",
+  "independence": "Reviewer did not modify creator implementation or production assets; test artifacts and isolated fixtures only. Routine defects returned to creators.",
+  "checks": [
+    {
+      "requirement": "Source and multiple derivatives together",
+      "result": "PASS",
+      "evidence": "Actual_Multiple_Derivatives_Fixture/lineage.json: realFFmpeg two direct derivatives and one explicit branch beneath exact immutable source."
+    },
+    {
+      "requirement": "Numeric naming and exact parent lineage",
+      "result": "PASS",
+      "evidence": "1_ and2_ sourcechildren, branches/3_1_ sourcefamilybranch; actual source and outputSHA256 preserved in manifests."
+    },
+    {
+      "requirement": "Correct parent comparison",
+      "result": "PASS",
+      "evidence": "Wrong parent hash, wrong parent filename and missing branch authorization all rejected by actual engine; branch comparesactual1_ parenthash, directchildrenboth originalhash."
+    },
+    {
+      "requirement": "Original bytes unchanged",
+      "result": "PASS",
+      "evidence": "Independent real provider source58,275,786B SHA62df28..., final67,719,738B SHA146ec6...; isolatedfixtureoriginalunchangedafterallrenders/restores."
+    },
+    {
+      "requirement": "Actual MP4 download",
+      "result": "PASS_CONNECTED_OWNER_ROUTE_NATIVE_LIMITED",
+      "evidence": "Existing connectedownerDrive raw full-source+finaldownload each rehashed match, H2641080x1920; explicit/nativephone restrictions notexposed. Stable uc providerlink sign-inredirect, notnativepass."
+    },
+    {
+      "requirement": "Failed/trashed scenario recovery",
+      "result": "PASS_ISOLATED_FIXTURE",
+      "evidence": "Onlydisposablefixture childmovedtosimulatedTrash; archive restoredcompletefamilyexactly with0rerenders. Real active assetsnevertrashed."
+    },
+    {
+      "requirement": "Unauthorized cleanup prevention",
+      "result": "PASS_CODE_PROVIDER_FIXTURE",
+      "evidence": "48focused/adversarialguard tests; missingparentbypassfixed, member/ancestor/unknownprotectionheld, unrelatedsiblingoperationallowed; restoreparentsbeforechildrenpreservesIDs."
+    },
+    {
+      "requirement": "Whole production family restoration",
+      "result": "PASS",
+      "evidence": "Realproductionfamily archiveR2 SHA80bdcc940f93892885430ab713f9e19feb501429de8eea29ca76dd97b27cb797,136324701B,24files+4directoriesrestoredexact; sourceunchanged."
+    }
+  ],
+  "testGroups": [
+    {
+      "group": "HTTP derivative route, Drive adapter, actualFFmpeg E2E",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "group": "Actual engine recipes/branch tests",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "group": "Whole-family archive/corruption tests",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "group": "Storage protection creator+independentadversarial tests",
+      "passed": 48,
+      "failed": 0
+    },
+    {
+      "group": "Final Methods/Command/GitHub/Production plus independent adversarial cases",
+      "passed": 52,
+      "failed": 0
+    },
+    {
+      "group": "Independent mutable Drive lineage pointer, conditional update, historical preservation and wrong-root denial",
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "defects": [
+    {
+      "id": "QA-P0-01",
+      "severity": "HIGH",
+      "issue": "Provider omission ofprotectedsourceparentsallowedcontainingfolderTrash",
+      "status": "FIXED_INDEPENDENTLY_RECHECKED",
+      "evidence": "storage_guard_independent.test.mjs,48PASSafterfix8defa467..."
+    },
+    {
+      "id": "QA-P0-02",
+      "severity": "MODERATE",
+      "issue": "Emptybranchesdirectorylostduringwholefamilyrestoration",
+      "status": "FIXED_INDEPENDENTLY_RECHECKED",
+      "evidence": "real_family_r2_restore_result.json all24files+4dirsexact"
+    },
+    {
+      "id": "QA-P0-03",
+      "severity": "MODERATE",
+      "issue": "Method01evidenceacceptedcontradictoryaccelerating/disabledKB/scorereplacementcontrols",
+      "status": "FIXED_INDEPENDENTLY_RECHECKED",
+      "evidence": "Methods validator SHA58191d24eaec0a6b3092f95047355ce34196c1a24d9cfbfc566598cad009c155; 52 tests passed including three independent cases and actual normalized positive case."
+    }
+  ],
+  "realProviderDownload": {
+    "observedAt": "2026-12-11T22:06:08.841340+00:00",
+    "folderId": "1U3OaOH1HoD5fhr_9mA8tAH03p1pz3u3y",
+    "folderName": "Coach_Hank_Red_Line_Placement_R7",
+    "surface": "Existing connected owner Google Drive raw download, materialized exact bytes independently",
+    "source": {
+      "fileId": "1OTx0mxkU6LBmliW-n_IEa-jT4M_dgP_6",
+      "filename": "Coach_Hank_Red_Line_Placement_R7.mp4",
+      "bytes": 58275786,
+      "sha256": "62df28f24df1d7cec22ba55e288949e07e1b7d1b89bb5266941cb98159c13be7",
+      "hashMatch": true,
+      "activeFolderListed": true,
+      "canDownload": true,
+      "shared": false
+    },
+    "final": {
+      "fileId": "1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX",
+      "filename": "1_Coach_Hank_Red_Line_Placement_R7.mp4",
+      "bytes": 67719738,
+      "sha256": "146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848",
+      "hashMatch": true,
+      "activeFolderListed": true,
+      "canDownload": true,
+      "shared": false
+    },
+    "providerUrl": "https://drive.google.com/file/d/1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX/view",
+    "downloadUrlTest": {
+      "url": "https://drive.google.com/uc?export=download&id=1ioZ8eMOx9NhaelDrsLNq1fQL-7FAtiUX",
+      "role": "Unauthenticated browser-equivalent HTTP request",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "redirectOrigin": "https://accounts.google.com/v3/signin/identifier",
+      "mp4": false,
+      "result": "SIGNIN_REQUIRED_NOT_A_VERIFIED_NATIVE_DOWNLOAD"
+    },
+    "limits": [
+      "Connector gives temporary signed intermediate URLs only, not stable provider webContentLink",
+      "No signed-in native browser download test",
+      "Physical Android save unobserved",
+      "Raw trashed/downloadRestrictions fields omitted by metadata normalization; active listing and can_download are observed, explicit native Trash flag remains unknown"
+    ]
+  },
+  "trashAudit": {
+    "actor": "UNKNOWN",
+    "ledgerSha256": "dbd39c76a8e58c8d3d9a0f98d7ebd8429271b33e7bff960864995006e7ee5746",
+    "observedTransactions": [
+      {
+        "id": "storage-native-trash-20261206-bee01",
+        "provider": "library",
+        "action": "TRASH",
+        "status": "COMPLETED",
+        "verified": true,
+        "sizeBytes": 22600083,
+        "at": "2026-12-06T18:39:12Z"
+      },
+      {
+        "id": "storage-local-compressed-20261206-16490",
+        "provider": "scratch",
+        "action": "QUARANTINE",
+        "status": "COMPLETED",
+        "verified": true,
+        "sizeBytes": 12542636,
+        "at": "2026-12-06T19:02:03.128142+00:00"
+      }
+    ],
+    "responsibleOperation": "NOT_ESTABLISHED",
+    "coverage": "ExactprivateStorageledger,current25automationsandselectedprompts/source/Drivecontentrevisionrecords; external/unloggedorprovideractivitynotexposed."
+  },
+  "scopeLimits": [
+    "No physicalAndroidsaveobserved",
+    "Native signed-inDrivebrowserdownloadnotavailable; publicdownloadURLredirectstosign-in",
+    "No attributionofaTrashactororclaimofuniversalinterceptionofexternalmanual/provideractions",
+    "No new continuous listening, perceptual lip-sync or native-platform overlay acceptance. Exact saved phone and three platform-shape file crops were visually inspected.",
+    "Live deployment, final exactheadCI and newcatalogactivation/adoption areseparate observations forroot"
+  ],
+  "artifacts": {
+    "audit": "audit_evidence.json",
+    "multipleMedia": "multiple_derivatives_result.json",
+    "realRestore": "real_family_r2_restore_result.json"
+  },
+  "cropReview": {
+    "files": [
+      {
+        "path": "/workspace/scratch/96427aebe2d5/production/Coach_Hank_Red_Line_Placement_R7/covers/1_Coach_Hank_Red_Line_Placement_R7_3x4_Preview.png",
+        "sha256": "010b6a67d8495ae3a0cfe829c484412a649226b2b80502b6a785e826968dea0e",
+        "bytes": 490681,
+        "width": 390,
+        "height": 520,
+        "reviewed": true
+      },
+      {
+        "path": "/workspace/scratch/96427aebe2d5/production/Coach_Hank_Red_Line_Placement_R7/covers/1_Coach_Hank_Red_Line_Placement_R7_4x5_Preview.png",
+        "sha256": "ac9b09333d4d223cf61e40881d078a050f0348b5457fdceeecb23744792006c7",
+        "bytes": 456437,
+        "width": 390,
+        "height": 488,
+        "reviewed": true
+      },
+      {
+        "path": "/workspace/scratch/96427aebe2d5/production/Coach_Hank_Red_Line_Placement_R7/covers/1_Coach_Hank_Red_Line_Placement_R7_Cover.png",
+        "sha256": "f601eaeae22a3ffb597c37889969824866598edbfecb7272514d92940d2cfdad",
+        "bytes": 4984735,
+        "width": 1080,
+        "height": 1920,
+        "reviewed": false
+      },
+      {
+        "path": "/workspace/scratch/96427aebe2d5/production/Coach_Hank_Red_Line_Placement_R7/covers/1_Coach_Hank_Red_Line_Placement_R7_Phone_Preview.png",
+        "sha256": "c94aaf5bf98f0b8aa8b0b7d0be50ab0f825d15602481d5de3b68c64705be93fc",
+        "bytes": 678554,
+        "width": 390,
+        "height": 694,
+        "reviewed": true
+      },
+      {
+        "path": "/workspace/scratch/96427aebe2d5/production/Coach_Hank_Red_Line_Placement_R7/covers/1_Coach_Hank_Red_Line_Placement_R7_Preserved_Original_Generated_Poster.png",
+        "sha256": "25c0ee5c2bf2a7df33ae249e9717fac8f66edd0949d5c2c83515ae9f303c9ef7",
+        "bytes": 3018031,
+        "width": 941,
+        "height": 1671,
+        "reviewed": false
+      },
+      {
+        "path": "/workspace/scratch/96427aebe2d5/production/Coach_Hank_Red_Line_Placement_R7/covers/1_Coach_Hank_Red_Line_Placement_R7_Square_Preview.png",
+        "sha256": "7b7eebee03a608b993809ccfa143601c7b4cca339e065556ac3cce2ec944d8c4",
+        "bytes": 353938,
+        "width": 390,
+        "height": 390,
+        "reviewed": true
+      }
+    ],
+    "review": "Actual390px phone and square/4:5/3:4 file crops visually inspected. All required words remain large, readable, yellow/white and inside each crop. Square omits some outer scene/cap context as expected; no native platform overlay test. Original art and media remain unchanged."
+  },
+  "nativeFileFallback": {
+    "libraryFileId": "libfile_fde3_f-75e78eaf725c81919b42e860158a3cb0_9675f61bc11081918e656e6e56c81630",
+    "fileId": "file_000000001e748212984ee637f44f1cce",
+    "version": 0,
+    "filename": "1_Coach_Hank_Red_Line_Placement_R7.mp4",
+    "bytes": 67719738,
+    "sha256": "146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848",
+    "independentReadback": "PASS: exact pinned saved version materialized with the bundled transfer helper, expected SHA matched, Library identity/version xattrs verified.",
+    "documentedOwnerDownloadUrl": "https://chatgpt.com/api/library/files/libfile_fde3_f-75e78eaf725c81919b42e860158a3cb0_9675f61bc11081918e656e6e56c81630/download",
+    "physicalAndroid": "UNOBSERVED",
+    "limit": "Saved-file byte readback establishes retention and exact accessible bytes. Owner-account app tap/save itself was not observed."
+  },
+  "remainingOperationalVerification": [
+    "Verify actual deployed commit and new catalog activation through Command readback.",
+    "Each existing responsible actor must acknowledge current 1.1.0 and save actual use; a configured prompt or message is not adoption.",
+    "Retain native Drive sign-in and physical Android limitations; never promote internal API readback into owner-phone success.",
+    "No responsible Trash actor has been established from available activity evidence."
+  ],
+  "exactReviewedFiles": [
+    {
+      "path": "tools-home/services/previewlock-api/server.js",
+      "bytes": 26649,
+      "sha256": "2815682f772f5c007e39254dab969e46c885384b23ecb39747768a7005cb95f9"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/drive-manager.mjs",
+      "bytes": 56196,
+      "sha256": "e9714772c65ab43df34a95254b9b5eb01a8154e63aef6ecab7b230c0160b0524"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/storage-lifecycle.mjs",
+      "bytes": 24618,
+      "sha256": "09c06db38f39fc6bf6520077406114af69f317ec566f42e96e386c1667b9c9c8"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-production-family.mjs",
+      "bytes": 5543,
+      "sha256": "1c31436bee9981ba89cf2e50a7d35080dd1e780ce2d77dd7bfa9612b36dd1c9f"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-derivative-route.mjs",
+      "bytes": 57254,
+      "sha256": "176e34bf21cc637c58e838470304f79ffbabe6809649158bde8de8c530ba8c56"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-methods.mjs",
+      "bytes": 23614,
+      "sha256": "58191d24eaec0a6b3092f95047355ce34196c1a24d9cfbfc566598cad009c155"
+    },
+    {
+      "path": "tools-home/tools/derivative-engine/engine.py",
+      "bytes": 32457,
+      "sha256": "6515152de6d88c3f21ce90e3f81e4fcabe68580ee4da8ecda43a6a46d3ac24f3"
+    },
+    {
+      "path": "tools-home/tools/derivative-engine/family_archive.py",
+      "bytes": 6727,
+      "sha256": "5094f3d2398751feae71311f3ffd4cbb52ad7424035cab7891638e4ca5d252cd"
+    },
+    {
+      "path": "tools-home/tools/derivative-engine/app.mjs",
+      "bytes": 37566,
+      "sha256": "1d3774fb97e0ecf3ff0f53c86ff88949d664024f84d8d1d493460c7f6618c6ed"
+    },
+    {
+      "path": "tools-home/tools/derivative-engine/index.html",
+      "bytes": 13911,
+      "sha256": "97bd49b9c62af23d1d4c18db84546d95a46485a37c40e1b1b742b0cd1556c715"
+    },
+    {
+      "path": "tools-home/tools/command-center/methods/catalog.json",
+      "bytes": 17197,
+      "sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89"
+    },
+    {
+      "path": "tools-home/tools/command-center/methods/versions/catalog-1.0.0.json",
+      "bytes": 11758,
+      "sha256": "5ffeaeee9fceac3fd044f512231efe8ed3e5bd161ddffa5327b5fc67cdd3bf35"
+    },
+    {
+      "path": "tools-home/tools/command-center/methods/DELIVERY_R2.md",
+      "bytes": 2404,
+      "sha256": "166601760cdfa13c71d2ba02cd5fdcb510faf69c42bc36f532ef29d45a9810a1"
+    },
+    {
+      "path": "tools-home/tools/command-center/methods/DERIVATIVE_R2.md",
+      "bytes": 1945,
+      "sha256": "6568b82a1e1a400397a8c0a1c336e9b92499c10fc2f2605c8bd74edb8cb52470"
+    },
+    {
+      "path": "tools-home/tools/command-center/methods/PRODUCTION_FAMILY_DELIVERY_R1.md",
+      "bytes": 5330,
+      "sha256": "a3c48427e3c00e2d7dde8a4cf96fd5f5720bc95a5490b7a28c8119ee53671a38"
+    },
+    {
+      "path": "tools-home/tools/command-center/methods/README.md",
+      "bytes": 9240,
+      "sha256": "e01f8fc87d846e1bd4517a3c993d2ffc026a0309c4d506ef5800482e597cca48"
+    },
+    {
+      "path": "tools-home/tools/command-center/methods/examples/ACTIVE_PRODUCTION_FAMILIES_R1.json",
+      "bytes": 958,
+      "sha256": "ec7c1d3402ebd4d51f293d845b1a8415cc3eefdb85eda592f0f68638ddfced9d"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 98125,
+      "sha256": "52e2c4649cc83fb5cc521dd136940ed00fd50402f4a55c2aa1513bd009e93871"
+    },
+    {
+      "path": "AI_MUST_READ.md",
+      "bytes": 33648,
+      "sha256": "e18f134fabf6edd4f9401f7ee61c108f3bf566e4f2e408d655447a2f4b28ac27"
+    },
+    {
+      "path": "tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md",
+      "bytes": 70535,
+      "sha256": "80c602225b14b6a7c7ebdcfef6e202432d1322a0d22d90ef26bcda98bf921c5f"
+    },
+    {
+      "path": "tools-home/tools/command-center/storage/PROTOCOL.md",
+      "bytes": 17210,
+      "sha256": "6375aba2b33d46f879df6c6279b0f88f9f907feb2bf325a97e3486b9f4bce91c"
+    }
+  ],
+  "finalLocalProductionRetention": [
+    {
+      "name": "Coach_Hank_Red_Line_Placement_R7.mp4",
+      "bytes": 58275786,
+      "sha256": "62df28f24df1d7cec22ba55e288949e07e1b7d1b89bb5266941cb98159c13be7"
+    },
+    {
+      "name": "1_Coach_Hank_Red_Line_Placement_R7.mp4",
+      "bytes": 67719738,
+      "sha256": "146ec6d93d98f6c35098fca1c2ec44a046d0b7d310f7d0e6922168fbfe7de848"
+    }
+  ],
+  "evidenceArtifacts": [
+    {
+      "name": "audit_evidence.json",
+      "sha256": "286a32cfbb59f1f314e48c9705f484f2c742285d51cec8db7f7913527441df29",
+      "bytes": 7853
+    },
+    {
+      "name": "multiple_derivatives_result.json",
+      "sha256": "21b935166a4609648e6c2f4364a81c03251b45579e34aaed5549912dbbafc586",
+      "bytes": 4864
+    },
+    {
+      "name": "real_family_r2_restore_result.json",
+      "sha256": "c58d03b9c2f93bb39b62515836b1bbd8da59eb247717361e9dcbe29a43f6c569",
+      "bytes": 790
+    },
+    {
+      "name": "crop_identity_review.json",
+      "sha256": "d94d8d6e184769d152e82cba2d0cbfe972b28adf43256f0fc34f14c84adfca85",
+      "bytes": 2350
+    },
+    {
+      "name": "storage_guard_independent.test.mjs",
+      "sha256": "f97dde035d8fa981b344e6c366d65435e927596599f0f5aa3fed373899361850",
+      "bytes": 1707
+    },
+    {
+      "name": "drive_lineage_independent.test.mjs",
+      "sha256": "9e54ff21a338cb9da012e399dbf228782adbfdb8845c759dbda28d2eb6753a3c",
+      "bytes": 10229
+    },
+    {
+      "name": "methods_independent.test.mjs",
+      "sha256": "ea73683a600395298fe99f2efc25212bc68ff5064060a26c7639859ced6a62ee",
+      "bytes": 2416
+    }
+  ]
+}

@@ -122,5 +122,26 @@ class EngineIntegration(unittest.TestCase):
         with self.assertRaises(ValueError):engine.render(derivative,self.recipe,self.root/'derived')
         self.results.append({'guards':'PASS','tested':['locked_recipe_01','source_hash','mixed_master_score_refusal','derivative_refusal','overwrite_refusal']})
 
+    def test_06_explicit_branch_keeps_exact_parent_and_root(self):
+        parent = self.root/'output_1'/'1_authorized_master.mp4'
+        record = {'kind':'explicit_derivative_branch','immutable':True,'explicit_branch':True,
+                  'branch_authorization_ref':'Explicit independent regression fixture branch',
+                  'name':parent.name,'sha256':engine.sha(parent),'parent_filename':parent.name,
+                  'parent_sha256':engine.sha(parent),'parent_job_id':'fixture-parent-01',
+                  'root_filename':self.source.name,'original_root_sha256':self.record['sha256']}
+        recipe = copy.deepcopy(self.recipe)
+        recipe.update(number=6, filename_prefix='6')
+        output, manifest = engine.render(parent, recipe, self.root/'branch', source_record=record)
+        self.assertEqual(output.name, '6_1_authorized_master.mp4')
+        self.assertEqual(manifest['lineage']['parent_sha256'], engine.sha(parent))
+        self.assertEqual(manifest['lineage']['original_root_sha256'], self.record['sha256'])
+        self.assertEqual(engine.sha(self.source), self.record['sha256'])
+        for bad in [{**record,'parent_sha256':'0'*64}, {**record,'explicit_branch':False},
+                    {**record,'branch_authorization_ref':''}]:
+            with self.assertRaises(ValueError):
+                engine.render(parent, recipe, self.root/'bad_branch', source_record=bad)
+        with self.assertRaises(ValueError):
+            engine.render(parent, self.recipe, self.root/'recipe01_branch', source_record=record)
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

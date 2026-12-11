@@ -1,0 +1,111 @@
+{
+  "sourceAndTwoDirectAndBranch": {
+    "schema": "GS-Independent-Actual-Family-1",
+    "root": {
+      "kind": "original",
+      "immutable": true,
+      "sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+      "name": "Actual_Multiple_Derivatives_Fixture.mp4",
+      "bytes": 238960
+    },
+    "members": [
+      {
+        "file": "1_Actual_Multiple_Derivatives_Fixture.mp4",
+        "sha256": "159babba10459adda75dd229025c4f5a1bedefbd1dcf18138c91c5e550722c01",
+        "bytes": 166734,
+        "source": "Actual_Multiple_Derivatives_Fixture.mp4",
+        "source_sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+        "recipe_number": 1,
+        "lineage": {
+          "schema": "GS-Production-Lineage-1",
+          "root_filename": "Actual_Multiple_Derivatives_Fixture.mp4",
+          "original_root_sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+          "parent_filename": "Actual_Multiple_Derivatives_Fixture.mp4",
+          "parent_sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+          "recipe_number": 1,
+          "output_filename": "1_Actual_Multiple_Derivatives_Fixture.mp4",
+          "output_sha256": "159babba10459adda75dd229025c4f5a1bedefbd1dcf18138c91c5e550722c01",
+          "output_bytes": 166734,
+          "mode": "direct",
+          "branch_authorization_ref": null
+        }
+      },
+      {
+        "file": "2_Actual_Multiple_Derivatives_Fixture.mp4",
+        "sha256": "88d7fbc22be0c4747000aaa858f3037f9b818bb1f54d8bea492cc504dfcc8d13",
+        "bytes": 180852,
+        "source": "Actual_Multiple_Derivatives_Fixture.mp4",
+        "source_sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+        "recipe_number": 2,
+        "lineage": {
+          "schema": "GS-Production-Lineage-1",
+          "root_filename": "Actual_Multiple_Derivatives_Fixture.mp4",
+          "original_root_sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+          "parent_filename": "Actual_Multiple_Derivatives_Fixture.mp4",
+          "parent_sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+          "recipe_number": 2,
+          "output_filename": "2_Actual_Multiple_Derivatives_Fixture.mp4",
+          "output_sha256": "88d7fbc22be0c4747000aaa858f3037f9b818bb1f54d8bea492cc504dfcc8d13",
+          "output_bytes": 180852,
+          "mode": "direct",
+          "branch_authorization_ref": null
+        }
+      },
+      {
+        "file": "branches/3_1_Actual_Multiple_Derivatives_Fixture.mp4",
+        "sha256": "a71488ef67958cb199ad1924dfa58713adb27cde42583b245f943b2961e51380",
+        "bytes": 159719,
+        "source": "1_Actual_Multiple_Derivatives_Fixture.mp4",
+        "source_sha256": "159babba10459adda75dd229025c4f5a1bedefbd1dcf18138c91c5e550722c01",
+        "recipe_number": 3,
+        "lineage": {
+          "schema": "GS-Production-Lineage-1",
+          "root_filename": "Actual_Multiple_Derivatives_Fixture.mp4",
+          "original_root_sha256": "c13515a9659da8d1dd7bb5d1556eca94bcfc165024b0b760ae11a8ebaceeb1e0",
+          "parent_filename": "1_Actual_Multiple_Derivatives_Fixture.mp4",
+          "parent_sha256": "159babba10459adda75dd229025c4f5a1bedefbd1dcf18138c91c5e550722c01",
+          "recipe_number": 3,
+          "output_filename": "3_1_Actual_Multiple_Derivatives_Fixture.mp4",
+          "output_sha256": "a71488ef67958cb199ad1924dfa58713adb27cde42583b245f943b2961e51380",
+          "output_bytes": 159719,
+          "mode": "branch",
+          "branch_authorization_ref": "Keyth P0 explicit isolated branch/recovery verification; root direct request for independent tests"
+        }
+      }
+    ],
+    "original_unchanged": true
+  },
+  "parentMismatchDenials": [
+    {
+      "case": "wrong_parent_sha256",
+      "denied": true,
+      "reason": "Exact branch parent filename and SHA-256 must match the selected bytes"
+    },
+    {
+      "case": "wrong_parent_filename",
+      "denied": true,
+      "reason": "Exact branch parent filename and SHA-256 must match the selected bytes"
+    },
+    {
+      "case": "missing_branch_authorization",
+      "denied": true,
+      "reason": "An explicit derivative branch requires its actual authorization reference"
+    }
+  ],
+  "simulatedFailedDelivery": {
+    "onlyIsolatedFixtureChanged": true,
+    "canonicalFileAbsent": true,
+    "recoveryRerenders": 0,
+    "fullRestorationExact": true
+  },
+  "archive": {
+    "schema": "GS-Production-Family-Archive-1",
+    "family": "Actual_Multiple_Derivatives_Fixture",
+    "source_removed": false,
+    "archive": "/workspace/scratch/96427aebe2d5/independent_qa/multiple_fixture.zip",
+    "sha256": "c8a91536c07ff1be21c73609acec142c8bbb909660f0102ece49b3449b5d0eba",
+    "bytes": 770363,
+    "verified": true
+  },
+  "originalFamilyUnchanged": true
+}

@@ -266,3 +266,16 @@ test('quarantined assets and an authoritative failed current plan cannot remain 
  const assets=[asset({assetId:'removed',providerId:'id:removed',state:'QUARANTINED',retentionStatus:'ELIGIBLE',cleanupEligible:true}),asset({assetId:'held',providerId:'id:held',retentionStatus:'ELIGIBLE',cleanupEligible:false})];
  const measured=summarizeStorage({assets,now:NOW});assert.equal(measured.providers.dropbox.cleanupCandidates,0);assert.equal(measured.providers.dropbox.recoverableStorageBytes,0);
 });
+
+
+test('production-family identity overrides stale temporary completion and duplicate classifications',()=>{
+ const familyVariants=[{familyRole:'original'},{familyRole:'derivative'},{familyRole:'cover'},{familyRole:'delivery-package'},{rootProductionSha256:SHA},{originalRootHash:SHA},{productionFamilyId:'family-test'},{familyId:'family-test'},{activeProductionFamily:true}];
+ for(const patch of familyVariants){
+  const current=asset(patch),result=plan(current);
+  assert.equal(classifyAsset(current).protected,true);assert.equal(reason(result),'protected_production_family');assert.equal(result.eligible.length,0);
+ }
+ const original=asset({assetId:'original',providerId:'original',familyRole:'original'}),derivative=asset({assetId:'derivative',providerId:'derivative',familyRole:'derivative'});
+ assert.equal(duplicateGroups([original,derivative]).length,1);assert.equal(planCleanup({assets:[original,derivative],projects:[project()],now:NOW}).eligible.length,0);
+ // Eligible unrelated intermediates keep the established retention/dependency path.
+ assert.equal(plan(asset()).eligible.length,1);
+});

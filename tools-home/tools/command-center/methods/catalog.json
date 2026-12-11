@@ -1,8 +1,8 @@
 {
   "schema": "GS-Methods-Catalog-1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "GS Methods Library",
-  "authorizationRef": "Keyth, December 11 2026: Build the GS Methods Library into our existing Command system; start with completion/delivery, thumbnails and narration preservation; ensure every agent uses them.",
+  "authorizationRef": "Keyth, December 11 2026 P0: enforce permanent production-family lineage, exact-parent derivatives, active-asset Trash protection and actual tested download delivery in the existing Command and Methods Library.",
   "effectivePolicy": "Apply on the next execution. Preserve historical records and already authorized exact releases. Acknowledgment, use, independent verification and audience results are separate evidence.",
   "lifecycle": [
     "experimental",
@@ -13,11 +13,11 @@
   "methods": [
     {
       "id": "GS-METHOD-DELIVERY",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Completion and verified delivery",
       "status": "experimental",
       "scope": "Every GS deliverable, handoff, publication and completion claim.",
-      "document": "DELIVERY_R1.md",
+      "document": "DELIVERY_R2.md",
       "inputs": [
         "Exact authorized scope and expected destination/outcome.",
         "Original owner and creator identities; independent reviewer.",
@@ -27,9 +27,9 @@
       "steps": [
         "Read current Command authority, owner instructions and this exact method version; reconcile prior uncertain operations before retry.",
         "Define the requested outcome and its evidence before execution. Keep prepared, exported, reviewed, delivered, scheduled and published states separate.",
-        "Preserve originals, final and reusable components, recipe and index in the existing destinations; follow project backup requirements.",
+        "Preserve originals and every descendant, cover, recipe, lineage and delivery receipt beneath the permanent root production folder. Protect active family assets and containing folders from routine Trash, cleanup and synchronization removal.",
         "Bind independent review to exact output/hash plus associated cover and metadata; send routine defects to the creator and recheck the corrected version.",
-        "Verify the destination save/identity and independent readback against exact source bytes; public board records carry only sanitized references.",
+        "For media, verify the exact active provider file and permanent-family folder, SHA256, bytes, filename and explicit non-Trash state; verify intended-recipient download rights; complete a real download-route test and bind its full bytes/hash to the output. A preview or successful upload/API read is not owner download success.",
         "For finished GS media, send the individual product through the existing authorized owner-email workflow and retain its actual receipt. Preserve exact email draft review requirements.",
         "Record the actual outcome and per-destination receipts. A social release requires real native/provider IDs and visibility; a private draft or pending scheduler row is not published.",
         "At interruption save exact completed work, pending operation, stable attempt ID, blocker and next action. Reconcile outcome before retry."
@@ -39,14 +39,20 @@
         "Destination, provider object/receipt and independent readback are recorded.",
         "Independent exact-version review passed within stated capability limits.",
         "Requested outcome is supported by real evidence; pending dependencies remain explicit.",
-        "Individual completion email and required backups are separately evidenced where applicable."
+        "Individual completion email and required backups are separately evidenced where applicable.",
+        "Media has an exact active production-family location, explicit non-Trash observation and intended-recipient download permission.",
+        "The clickable actual download route was fully tested against exact bytes/hash; Android save is observed separately or explicitly UNOBSERVED.",
+        "Provider file/folder IDs, the download test and protected preserved delivery receipt are recorded."
       ],
       "knownFailures": [
         "Completion claimed from a saved prompt, render, link or submitted request.",
         "Private draft or scheduled post reported as live.",
         "Creator review passed off as independent review.",
         "Unknown delivery retried with a new ID, creating duplicates.",
-        "Old review or receipt applied to revised bytes; originals or rebuild kit omitted."
+        "Old review or receipt applied to revised bytes; originals or rebuild kit omitted.",
+        "Active delivery or an ancestor folder moved to Trash after export/upload.",
+        "A view-only player URL or authenticated internal API read misrepresented as recipient download success.",
+        "Recovery rerenders or repeats an already failed link rather than locating exact saved bytes."
       ],
       "examples": [
         {
@@ -73,6 +79,22 @@
           "DELIVERED",
           "SCHEDULED",
           "PUBLISHED"
+        ],
+        "mediaRequired": [
+          "productionFamily",
+          "providerFileId",
+          "providerFolderId",
+          "activeFolderVerified",
+          "trashed",
+          "trashEvidenceRef",
+          "trashObservedAt",
+          "recipientRole",
+          "downloadAllowed",
+          "downloadPermissionRef",
+          "downloadUrl",
+          "downloadTest",
+          "physicalAndroid",
+          "deliveryReceiptRef"
         ]
       }
     },
@@ -211,6 +233,70 @@
           "notes"
         ]
       }
+    },
+    {
+      "id": "GS-METHOD-DERIVATIVE",
+      "version": "1.1.0",
+      "title": "Permanent production-family lineage and numbered recipes",
+      "status": "experimental",
+      "scope": "Every video derivative or explicitly requested derivative branch; direct derivatives always use the immutable original.",
+      "document": "DERIVATIVE_R2.md",
+      "inputs": [
+        "Exact registered immutable original filename, bytes and SHA256.",
+        "Exact actual parent filename/hash, root production and numbered recipe.",
+        "Current owner scope and explicit branch authorization when cascading.",
+        "Actual output, source preservation, family lineage and independent verification."
+      ],
+      "steps": [
+        "Resolve the exact production family from its registered immutable root, never from similar titles, runtimes or aliases.",
+        "Direct derivatives decode the immutable original. Recipe01 trims seven decoded frames from each end, applies Ken Burns to every scene including B-roll, uses104% pitch-preserved playback and clean export metadata.",
+        "Name a direct result N_original-name.mp4. An explicit branch names N_parent-name.mp4 under branches and records the actual parent. Preserve the root production name in every descendant.",
+        "Keep originals, descendants, covers, recipes, lineage.json and delivery_receipts together under one permanent root folder. Preserve complete family on transfer/archive.",
+        "Record exact root/parent/output hashes, filenames, numeric recipe, exact parameters/hash, relative path and original unchanged readback. Compare only with that recorded actual parent.",
+        "Independent reviewer tests exact parent selection, unchanged original, multiple children, names, actual downloadable MP4, recoverable failure and complete-family restoration.",
+        "Preserve every active source/deliverable and receipt; export/upload/preview never authorizes Trash or source deletion. Repair delivery using original bytes, never an unnecessary rerender."
+      ],
+      "acceptance": [
+        "Exact immutable original filename/hash and unchanged-byte readback are present.",
+        "Actual parent filename/hash, root hash, recipe number/parameters/hash and output filename/hash are bound together.",
+        "Numeric naming and complete descendant path retain the original production name under one permanent family folder.",
+        "Direct derivation uses the immutable root; a cascading branch has explicit source-bound authorization and its real parent.",
+        "Recipe01 retains seven-frame end trims, every-scene Ken Burns,104% pitch-preserved speed, changed runtime and clean metadata.",
+        "Independent exact-version review and complete-family transfer/restore evidence state observed results and capability limits."
+      ],
+      "knownFailures": [
+        "Comparing a derivative with a similarly titled unrelated file.",
+        "Reprocessing a derivative implicitly and degrading quality.",
+        "Renaming recovery copies to unrelated aliases without retaining canonical lineage.",
+        "Splitting source and derivative outputs into unrelated job folders.",
+        "Deleting active family media because another copy previews or hashes alike."
+      ],
+      "examples": [
+        {
+          "ref": "DERIVATIVE_R1.md",
+          "note": "Preserved experimental1.0.0 history."
+        },
+        {
+          "ref": "PRODUCTION_FAMILY_DELIVERY_R1.md",
+          "note": "Required family, Trash-protection and recovery procedure."
+        }
+      ],
+      "evidence": {
+        "required": [
+          "version",
+          "targetSha256",
+          "observedAt",
+          "productionSha256",
+          "lineage",
+          "recipe",
+          "originalUnchanged",
+          "originalReadbackRef",
+          "comparisonParentSha256",
+          "familyReceiptRef",
+          "independentReviewRef"
+        ]
+      }
     }
-  ]
+  ],
+  "previousCatalog": "versions/catalog-1.0.0.json"
 }
