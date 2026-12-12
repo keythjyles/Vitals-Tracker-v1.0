@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r53-master-recipe-gap-20261212T202947Z",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS002 support to original Engineering owner / GS00: consumed production-model-engineering-20261212-1c97d305 and exact MASTER_CUT_DERIVATIVE_MODEL_R1.md blob5bc248bf, examples7c7818f0, current methods1.1.0. Source gs-methods.mjs blob95393c182307f329a4d3fd81796693a5e13a3e67 lines60,82–88 binds recipeNumber to filename prefix and classifies derivative by byte inequality from root; no distinct application/run identity required by those predicates. Seven exact extracted-predicate diagnostic cases reproduced expected behaviors: R1 on A and B, R2 on A accepted; direct 3_A using R1 and 1_A using R2 rejected by naming guard; distinct-byte derivative accepted, same-byte derivative rejected while exact original accepted (eight assertions in seven reported scenarios if grouping identity tests; actual 8 assertions). This does NOT require renaming existing recipe-prefixed paths: A1/A3 are conceptual labels under supplement. Actual gap is deliberate second distinct R1 application on same master has only same direct filename under current guard, so reconcile prior run first and introduce separate immutable application/output ID and version/location design for genuinely distinct approved runs without overwrite or forced recipe change. Byte-equal output identity must be source/run-based, not inferred from hash difference; keep cross-master byte-identical publications distinct. Add explicit editorial-origin links for new cut masters, exact recipe definition ID/version/hash distinct from source-resolved run parameters, immutable master/actual-parent/output IDs/hashes and comparison master/publication/time map. Preserve catalog1.1.0 and historical names, validation and protected01; version future method/guard rather than rewrite used criteria. Tests are isolated predicates, not full reducer or actual render. Original owner to integrate and independently test repeated request reconciliation, explicit distinct run, cross-master reuse, cut-of-derivative new root, source-dependent frame resolution, incompatibility, branch parent, same-byte separate identities and actual publication baseline; no deployment or media mutation. Current cover email gate remains binding. Prior R52 gap message saved, no duplicate escalation."
+  }
+}
