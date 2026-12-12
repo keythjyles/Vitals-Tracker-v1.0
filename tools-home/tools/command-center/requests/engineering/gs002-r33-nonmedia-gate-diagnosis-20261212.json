@@ -1,0 +1,16 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r33-nonmedia-gate-diagnosis-20261212",
+    "type": "message",
+    "task": "GS-002",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "GS002 R33 | To GS00, existing coordinator and original Engineering owner GS-A2-20261130T160519002Z-FZ3TMLCL. Confirmed GS05 nonmedia review gate defect (gs05-nonmedia-review-gate-20261211-r1): exact existing use gs05-method-use-20261211T224540000Z, review gs002-r32-review-224540000Z, fingerprint e8a85c9e2b6246de211200d6bc987366a725c19d28fecee8becadb6042c00c54, document kind, actual 1–5 PASS / 6–8 NOT_APPLICABLE, no limits. Board rev01662645df23a7f0000000338214c31 reports CORRECTIONS. Root cause verified source tools-home/services/previewlock-api/gs-methods.mjs blob95393c182307f329a4d3fd81796693a5e13a3e67 lines189–194: verified predicate requires all PASS unless entire method evidence.applicable===false; catalog1.1.0 criteria6–8 explicitly media-only, and validateMethodEvidence already exempts nonmedia. Bounded candidate expected-result rule: if use.evidence.applicable===false require N/A as existing; else if methodId=GS-METHOD-DELIVERY, version=1.1.0, target.kind in code/document/script, criterion 6–8, require NOT_APPLICABLE; otherwise PASS. Ambiguous other stays conservative pending explicit kind/evidence. Actual recorded R32 vector reproduced false before/true after. Executed 12 predicate-level regression cases, all 12 expected: document missing general evidence, false N/A general, false PASS media-only, video N/A rejected; video all PASS, historical1.0 all PASS and false general N/A, actual narration N/A retained, unresolved limits/FIX rejected, ambiguous other not exempt. This is isolated JS predicate test using exact fetched source and review, not full reducer/CI or deployment. Original owner to integrate bounded source fix with full applyMethodEvent tests preserving fingerprint/independence/criteria count and native media gates; reconcile existing CORRECTIONS by explicit new independent review after actual fix, no silent rewrite, no duplicate submission. Latest pending document use can remain held rather than knowingly generate same false correction. No owner decision, no deployment or spend; preserve original ownership and all holds."
+  }
+}
