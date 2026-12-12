@@ -15,9 +15,9 @@ Used [catalog1.0.0](versions/catalog-1.0.0.json), [original guide](versions/READ
 
 ## Required analytics method
 
-- [GS performance grid — strict rendering requirement R1](PERFORMANCE_GRID_R1.md), **GS-METHOD-PERFORMANCE-GRID 1.0.0**: mandatory for every social-media screenshot update. Render the compact native interactive six-column grid, sortable headers, platform colors, final TOTAL row and measured Gain/VPM chart. Preserve rolling publication history and exact comparable-baseline/interval calculations. If the interface cannot render it, report that limitation; never substitute a Markdown/text table or claim interactivity.
+- [GS Live Performance Monitor — Permanent Interactive Grid Specification R2](PERFORMANCE_GRID_R2.md), **GS-METHOD-PERFORMANCE-GRID 2.0.0**: automatic native six-column grid,8px outer margins, all six visible on phones without scrolling, compact single-line rows, R2 platform/velocity colors, working sorting and All/FB/IG filters, recalculated TOTAL·count, measured chart and brief analysis. Preserve rolling publication history, exact consecutive velocity intervals and compatible aggregate totals; state real interface limits rather than substituting text.
 
-Authority: Keyth's direct December 12, 2026 instruction, reference **GS-GRID-STRICT-20261212-C2D7B4E9**. The exact owner contract and output-validation checklist are preserved in the linked method. This analytics operating supplement is listed here without rewriting the activated media evidence catalog1.1.0 or claiming native runtime implementation. Apply it on the next relevant execution under existing ownership and schedules.
+Authority: Keyth's direct updated plan, December12,2026, reference **GS-GRID-R2-20261212-C2D7B4E9**. [R1](PERFORMANCE_GRID_R1.md) remains immutable history. R2 supersedes its scrolling allowance, palette and zero-velocity handling. This mandatory analytics operating method leaves activated media catalog1.1.0 and existing owners/schedules unchanged.
 
 ## Start every execution
 
