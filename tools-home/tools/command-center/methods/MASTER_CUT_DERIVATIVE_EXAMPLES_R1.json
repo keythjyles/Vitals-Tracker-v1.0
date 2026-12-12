@@ -1,0 +1,98 @@
+{
+  "schema": "GS-Master-Cut-Derivative-Examples-1",
+  "reference": "GS-PRODUCTION-MODEL-20261212-1C97D305",
+  "exampleOnly": true,
+  "executable": false,
+  "authority": "Keyth direct clarification December 12, 2026",
+  "protectedProductionRecipe01Changed": false,
+  "masters": [
+    {
+      "masterId": "example-master-A",
+      "label": "Master A",
+      "rootHash": null,
+      "composition": "Established composition A"
+    },
+    {
+      "masterId": "example-master-B",
+      "label": "Master B",
+      "rootHash": null,
+      "composition": "Independent established composition B"
+    },
+    {
+      "masterId": "example-master-C",
+      "label": "Master C",
+      "rootHash": null,
+      "composition": "New deliberate editorial cut of A1",
+      "editorialOrigin": {
+        "sourceArtifactId": "example-derivative-A1",
+        "sourceMasterId": "example-master-A",
+        "sourceHash": null
+      },
+      "newMasterFamily": true
+    }
+  ],
+  "recipes": [
+    {
+      "recipeId": "example-R1",
+      "version": "1",
+      "definitionHash": null,
+      "reusableAcrossMasters": true
+    },
+    {
+      "recipeId": "example-R2",
+      "version": "1",
+      "definitionHash": null,
+      "reusableAcrossMasters": true
+    }
+  ],
+  "derivatives": [
+    {
+      "derivativeId": "example-derivative-A1",
+      "masterId": "example-master-A",
+      "actualParentId": "example-master-A",
+      "recipeId": "example-R1",
+      "recipeVersion": "1",
+      "baselineMasterId": "example-master-A",
+      "outputHash": null
+    },
+    {
+      "derivativeId": "example-derivative-B1",
+      "masterId": "example-master-B",
+      "actualParentId": "example-master-B",
+      "recipeId": "example-R1",
+      "recipeVersion": "1",
+      "baselineMasterId": "example-master-B",
+      "outputHash": null
+    },
+    {
+      "derivativeId": "example-derivative-A2",
+      "masterId": "example-master-A",
+      "actualParentId": "example-master-A",
+      "recipeId": "example-R2",
+      "recipeVersion": "1",
+      "baselineMasterId": "example-master-A",
+      "outputHash": null
+    },
+    {
+      "derivativeId": "example-derivative-C1",
+      "masterId": "example-master-C",
+      "actualParentId": "example-master-C",
+      "recipeId": "example-R1",
+      "recipeVersion": "1",
+      "baselineMasterId": "example-master-C",
+      "outputHash": null
+    }
+  ],
+  "publicationMeasurements": [],
+  "implementationAssertions": [
+    "Recipe identity does not infer or alter lineage",
+    "Each derivative/master/publication remains separately identified",
+    "Editorial cut creates a new master and preserves source provenance",
+    "Automated derivative execution does not grant release approval"
+  ],
+  "limits": [
+    "Illustrative data only: null hashes are intentional placeholders, not valid executable or release-ready source records",
+    "Does not establish existing engine field support, real renders, live releases or measured performance"
+  ]
+}
+
