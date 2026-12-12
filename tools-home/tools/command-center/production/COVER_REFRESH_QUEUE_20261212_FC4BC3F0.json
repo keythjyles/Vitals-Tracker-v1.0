@@ -1,15 +1,15 @@
 {
   "schema": "GS-Existing-Page-Cover-Refresh-Queue-1",
   "authorizationRef": "GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0",
-  "updatedAtUtc": "2026-12-12T23:05:23.618Z",
+  "updatedAtUtc": "2026-12-12T23:13:36.433Z",
   "status": "SUPERSEDED_FIRST_PAGE_ONLY_KEEP_CURRENT_SIX",
   "ownerSession": "GS-A3-20261130T161537265Z-C6AA8759",
   "existingWorkerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
   "calendarEngineAction": "distribution",
   "existingCalendarEventId": "597d93a27b1f41f1a00242054c89aae3",
   "newScheduleCreated": false,
-  "method": "methods/UNIQUE_PUBLICATION_POSTERS_AND_OBSERVATIONS_R1.md",
-  "lettering": "methods/GS_POSTER_LETTERING_R1.md",
+  "method": "methods/THUMBNAIL_R1.md",
+  "lettering": "Individual integrated poster lettering; previous GS_POSTER_LETTERING_R1.md was rejected, not an accepted brand template",
   "coverage": {
     "profile": "https://www.facebook.com/profile.php?id=61595288664671&sk=reels_tab",
     "publicTilesObservedAtLeast": 110,
@@ -25,14 +25,30 @@
     "1476659634572929",
     "3751900174968517"
   ],
-  "next": [],
+  "next": [
+    {
+      "replaceVideoId": "1182287124167669",
+      "replaceNativePostId": "122124326775509622",
+      "retainVideoId": "1072593079211386",
+      "retainNativePostId": "122124325881509622",
+      "sourceScreenshot": "upload/25332.jpg",
+      "sourceMembership": "Top partial row614/1196; current live grid both use DROP DEAD SON / LESSON1 cover",
+      "actualSourceInspection": {
+        "bothDurationSeconds": 13.119274,
+        "content": "Same black football jersey12 athlete rising/helmet sequence; subtitle One failing doesn't make you a failure; both GET BACK UP SON captions",
+        "confidence": "Observed matching sequence/runtime; source byte equality and immutable master lineage UNVERIFIED"
+      },
+      "action": "Prepare ONE individual poster, independently review exact art and phone crop. Keep counterpart and prior six untouched.",
+      "status": "SOURCE_MATCHED_ART_NOT_GENERATED"
+    }
+  ],
   "requiredNextPass": [
-    "Reconcile current queue/checkpoints and actual current native cover before any retry; do not re-create or resend completed artwork",
-    "Resolve actual caption/native account/post/video and prechange metrics; preserve current native cover and version confidence",
-    "Create ONE original art-directed poster at a time; keep owner-approved typography vocabulary with unique scene/composition, independent exact-file/crop review and individual owner email",
-    "Apply cover-only native edit where supported, then independent saved-public-grid verification; preserve video/caption/post/date/engagement/visibility",
-    "Expand native public-grid inventory to the true older end and mark already-unique accepted art separately from changes; Instagram edits remain blocked only where no native editor is exposed",
-    "Record per-publication observations after swaps using exact scope; rounded/mixed-change readings are not causal evidence"
+    "Match ONLY supplied first-page repeated video pair to actual native posts/source. Same character or cover alone is not proof of video equivalence.",
+    "Retain all six already changed covers. No rollback, re-replacement, archive expansion, plain-frame upgrade or Farm/Fowl/Pighead work in this scope.",
+    "Create ONE individually art-directed poster using actual source, original established design references, large bright yellow/pure white lettering, no border; distinct concept, material, palette and type treatment.",
+    "Independently inspect exact artwork/hash and actual intended phone crop for artistic fit, source match, scope, readability and hierarchy. Technical crop or hash checks alone do not establish quality.",
+    "Only an exact accepted first-page candidate may receive a cover-only edit; preserve video/caption/post/date/engagement/visibility and retain its counterpart unchanged.",
+    "Record exact before/after observations; no source-byte identity or causal viewership claim without evidence."
   ],
   "technicalGate": {
     "implemented": false,
@@ -132,5 +148,6 @@
       "priority": 2,
       "reason": "Plain pighead oil-frame cover; individual unique poster required"
     }
-  ]
+  ],
+  "originalDesignProcess": "methods/examples/UPGRADED_THUMBNAIL_PROCESS_DETAILED_R1.md"
 }
