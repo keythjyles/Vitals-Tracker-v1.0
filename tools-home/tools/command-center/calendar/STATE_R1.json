@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 8,
+  "revision": 9,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -73,6 +73,31 @@
         "independentReviewer": "/root/thumbnail_method_report_review",
         "scope": "Verifies campaigns Calendar adoption/processing and honestBLOCKED result; not downstream source counts/ingestion/ad suspension"
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-12T22:07:00.000Z": {
+      "claimId": "storage-calendar-claim-20261212-r51-bzs2n9c6",
+      "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+      "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T22:24:50Z",
+      "leaseUntil": "2026-12-12T22:44:50.000Z",
+      "providerEventId": "c2e502d5957d43a5b739852c2111e49b_20261212",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-12T22:07:00.000Z",
+      "inputEventVersion": "\"3594222714036798\"",
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "sourceStateBlobBeforeClaim": "f5edab1441f2d7768605a5d7ecc2cc20d38e6266",
+      "scope": "Existing Storage and Delivery action only; cleanup restart/preservation holds retained",
+      "nativeRunId": "93b14fe6-ba58-832c-b1d3-c8a8201c31f1",
+      "scan": {
+        "from": "2026-12-12T21:45:31.734Z",
+        "through": "2026-12-12T22:23:08Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": null,
+      "baselineNote": "First own Calendar execution;22:07is first elapsed storage hourly phase after activation21:45:31.734Z. Earlier21:07preactivation is ineligible."
     }
   },
   "dispatches": {
@@ -159,6 +184,14 @@
       "registryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
       "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T21:47:00.000Z",
       "nativeRunId": "71cf2cd8-ebe4-832a-8979-5ccddc5a8a53"
+    },
+    "Automation_69a3147511408191a0cc3b00a5c89c2c": {
+      "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+      "observedAt": "2026-12-12T22:24:50Z",
+      "registryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "readmeBlob": "48f44aaa618c14408dbaa3b8f40e4810e7aca7a4",
+      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-12T22:07:00.000Z",
+      "nativeRunId": "93b14fe6-ba58-832c-b1d3-c8a8201c31f1"
     }
   },
   "notes": [
