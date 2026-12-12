@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-Authorization-1",
   "reference": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "status": "AWAITING_GOOGLE_CALENDAR_SIGNIN",
+  "status": "RESOLVED",
   "actualOwnerAuthorization": "Current direct chat explicitly permits new calendars and Calendar-led processing. No new general approval required.",
   "createdBy": "GS-A0-20261210T200202000Z-1C97D305",
   "createdAt": "2026-12-12T21:56:30.888Z",
@@ -26,7 +26,7 @@
     "safeTargetOrigin": "https://calendar.google.com",
     "browserId": "1",
     "tabId": "1326793597",
-    "controlStatus": "SECURE_ACCOUNT_CHOICE_REQUEST_PREPARED"
+    "controlStatus": "SIGNIN_AND_FIVE_CALENDAR_CREATIONS_VERIFIED"
   },
   "email": {
     "status": "SENT",
@@ -47,7 +47,7 @@
     }
   },
   "followUp": {
-    "status": "GOOGLE_CALENDAR_EVENT_VERIFIED",
+    "status": "RESOLVED_NO_FURTHER_ESCALATION",
     "responseWindowMinutes": 30,
     "rule": "Actual Sent+30minutes; next actual surviving agent check, not exact-minute guarantee; current WAIT/CANCEL/NO TEXT and fresh verifiedresolution suppress escalation",
     "calendarId": "kjiles71@gmail.com",
@@ -55,14 +55,66 @@
     "eventStart": "2026-12-12T17:26:34-05:00",
     "deadlineAt": "2026-12-12T22:26:33.581Z",
     "providerUrl": "https://www.google.com/calendar/event?eid=ZWE1NjUyNmJlOTg3NGY5ZGI0MDY3ZTA5YTc2Y2JjMzEga2ppbGVzNzFAbQ",
-    "actionId": "calendar-signin-followup"
+    "actionId": "calendar-signin-followup",
+    "lastActualExecution": {
+      "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "nativeRunId": "38c62d0b-076c-8328-aabd-29afab8cc243",
+      "result": "BLOCKED_CREATION_SMS_ROUTE_UNAVAILABLE",
+      "completedAt": "2026-12-12T22:38:46.343Z",
+      "effects": {
+        "sms": 0,
+        "email": 0,
+        "calendarCreation": 0
+      },
+      "note": "Historical actual check; current creation now verified. Do not replay this slot."
+    }
   },
   "sms": {
-    "status": "NOT_SENT",
+    "status": "NOT_SENT_RESOLVED",
     "recipientHandle": "keyth",
     "text": "Keyth, the five private calendars are still unverified. Your approval is recorded. Please check my Calendar setup email. - GS00",
     "reviewedNeutralWording": true
   },
   "oldGeminiIncident": "CANCELLED_UNCHANGED",
-  "lastUpdatedAt": "2026-12-12T22:04:48.979Z"
+  "lastUpdatedAt": "2026-12-12T22:59:59.934Z",
+  "resolvedAt": "2026-12-12T22:59:59.934Z",
+  "resolutionEvidence": {
+    "googleCalendarSignedInAccount": "kjiles71@gmail.com",
+    "browserTab": "1326793597",
+    "liveAccountAndOwnerObserved": true,
+    "calendars": [
+      {
+        "name": "GS — Command & Recovery",
+        "id": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+        "timeZone": "America/Chicago",
+        "accessRole": "owner"
+      },
+      {
+        "name": "GS — Production & Research",
+        "id": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+        "timeZone": "America/Chicago",
+        "accessRole": "owner"
+      },
+      {
+        "name": "DadX — Commerce & Growth",
+        "id": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+        "timeZone": "America/Chicago",
+        "accessRole": "owner"
+      },
+      {
+        "name": "GS — Distribution & Community",
+        "id": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+        "timeZone": "America/Chicago",
+        "accessRole": "owner"
+      },
+      {
+        "name": "GS — Storage & Delivery",
+        "id": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+        "timeZone": "America/Chicago",
+        "accessRole": "owner"
+      }
+    ],
+    "uiPrivacy": "All5 settings independently read by creator: public checkboxOFF, Sharedwithonlyowner, CentralTimeChicago",
+    "providerListComplete": true
+  }
 }
