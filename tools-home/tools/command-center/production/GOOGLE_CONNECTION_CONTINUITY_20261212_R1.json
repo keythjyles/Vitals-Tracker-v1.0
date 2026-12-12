@@ -48,6 +48,14 @@
       ],
       "deliveryVerified": true,
       "humanReadVerified": false
+    },
+    "offlineCorrection": {
+      "stableReference": "GS-GOOGLE-CONTINUITY-OFFLINE-20261212-1C97D305",
+      "status": "REVIEWED_READY_NOT_SENT",
+      "reviewer": "/root/thumbnail_method_report_review",
+      "reviewResult": "PASS; original deadline retained; SMS revised to name actual browser disconnect",
+      "messageId": null,
+      "threadId": "bb7d2951-e947-4911-89b0-09dfd9bfbba4"
     }
   },
   "deadlineAt": "2026-12-12T21:02:38.906Z",
@@ -72,11 +80,11 @@
     "status": "NOT_SENT",
     "recipientHandle": "keyth",
     "subject": "GS Google authorization escalation 20261212 1C97D305",
-    "text": "Keyth, Google/Gemini sign-in is still unverified. Please check my authorization email and the secure sign-in step in ChatGPT. - GS00",
+    "text": "Keyth, the working browser disconnected; Google/Gemini login is unverified. Your approval is recorded. Check my latest status email. - GS00",
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:36:22.170Z",
+  "lastUpdatedAt": "2026-12-12T20:37:57.009Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
   "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed.",
   "preflightHistory": [
@@ -127,6 +135,7 @@
     "ownerPermissionRequired": false,
     "authorizationReaffirmed": true,
     "availableFallback": "Gmail/GitHub/AgentMail connectors continue; no available existing-browser control route found; no new profile/plugin/account created",
-    "nextCondition": "Existing working browser/tool becomes available; then secure sign-in choice and live target-domain verification"
+    "nextCondition": "Existing working browser/tool becomes available; then secure sign-in choice and live target-domain verification",
+    "notificationBehavior": "Preserve existing deadline; SMS names actual browser disconnect only if actual route available. No invented authorization card/permission hold; no text claim before native receipt."
   }
 }
