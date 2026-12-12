@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 34,
+  "revision": 35,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -791,7 +791,7 @@
     },
     "coord-campaigns-recovery-20261212-224700": {
       "reservationId": "coord-campaigns-recovery-20261212-224700",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "campaigns",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T22:47:00.000Z",
       "eventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -813,7 +813,26 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing mapped due worker only; preserve all stops and no spending/publication.",
-      "priorReservationReconciliation": null
+      "priorReservationReconciliation": null,
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "f88a80ba-44e4-832a-a3cf-5506e69bb093",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:47:00Z",
+        "started_at": "2026-12-12T22:43:02.327404Z",
+        "completed_at": "2026-12-12T22:45:43.211587Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18a6ab-feb4-83e9-ad3c-b47a42a47500"
+        }
+      },
+      "result": "Inline instructions returned; target run unchanged. No campaign ownership assumed or provider action attempted.",
+      "nextCondition": "Actual target must claim due action; preserve uncertain effects and do not reinvoke this slot."
     }
   },
   "uncertaintyBarriers": {},
@@ -1117,7 +1136,7 @@
     },
     "Automation_b88fcf6b34388191a53721a624c7ea7b": {
       "reservationId": "coord-campaigns-recovery-20261212-224700",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "campaigns",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T22:47:00.000Z",
       "eventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -1139,7 +1158,26 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing mapped due worker only; preserve all stops and no spending/publication.",
-      "priorReservationReconciliation": null
+      "priorReservationReconciliation": null,
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "f88a80ba-44e4-832a-a3cf-5506e69bb093",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:47:00Z",
+        "started_at": "2026-12-12T22:43:02.327404Z",
+        "completed_at": "2026-12-12T22:45:43.211587Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18a6ab-feb4-83e9-ad3c-b47a42a47500"
+        }
+      },
+      "result": "Inline instructions returned; target run unchanged. No campaign ownership assumed or provider action attempted.",
+      "nextCondition": "Actual target must claim due action; preserve uncertain effects and do not reinvoke this slot."
     }
   },
   "actionCursors": {
