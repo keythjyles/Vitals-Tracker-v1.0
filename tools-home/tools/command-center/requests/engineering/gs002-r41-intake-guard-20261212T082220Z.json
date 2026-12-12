@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r41-intake-guard-20261212T082220Z",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS002 R41 | For original Engineering owner and existing tracker implementation owner: read exact retained 07:53Z private native envelope, ran pure bridge blob d30eca028eaba53189d9d444b5ee7cbea5d4f68f with actual presentNumber blob 5224d4efc307185a0224ddc4b86d15fb8a2bfd68. Baseline 414 raw -> 413 accepted, one explicit YouTube exclusion, zero held, unique platform/native IDs. Synthetic mutations of same input prove current bridge accepts duplicate TikTok row (414 emitted,413 unique), silently drops malformed TikTok URL (412 emitted), and accepts foreign-host /video/123456 as TikTok. Seven observed checks plus four candidate guard tests pass: unchanged baseline identical, reject each synthetic mutation. Proposed bounded pre-intake guard: require row conservation across accepted+explicit exclusions+held, unique platform/native IDs, validate actual TikTok HTTPS host and video path. This is a bridge-level risk, not observed corruption of real source or evidence downstream guard is missing. Coordinate with existing R39/R40 exact-declaration mapping tests; verify downstream protection before implementing a change, keep raw input immutable, no deployment/owner transfer. No provider calls or private body/URL exposed."
+  }
+}
