@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 4,
+  "revision": 5,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32,7 +32,7 @@
       "claimId": "gs05-calendar-20261212-214700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-12T21:49:58.010Z",
       "leaseUntil": "2026-12-12T22:09:58.010Z",
       "providerEventId": "e6659bb5e3984ba680ad0355244bf00e_20261212",
@@ -41,7 +41,29 @@
       "inputEventVersion": "\"3594222707472926\"",
       "sourceRegistryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
       "sourceStateBlobBeforeClaim": "38960b6e5d16cf80ccf4fb44bd4396ef83821bac",
-      "scope": "Existing GS05 campaign and private performance collection; no spend or release."
+      "scope": "Existing GS05 campaign and private performance collection; no spend or release.",
+      "completedAt": "2026-12-12T21:51:41.726Z",
+      "result": "Mapped collection executed; 416 raw rows unchanged, three queries; source preservation exact native readback verified. No broader completion claim.",
+      "sourceReceipt": {
+        "documentId": "1czimDK_ItoVHpadnU-5U1OlrueADQxdiShn3tBVtZtk",
+        "revision": "AHj4eMQSKNuQ9UyhnUCZhzBZUu7UiaP74CVB-UTfGErxo9S2LJtFqhVZVLJjzcWM9AfMmEr0s6oBSTMSVqaLtTUdhkjpX7DzvDrSAEviel0",
+        "observedAt": "2026-12-12T21:50:43.275Z",
+        "bytes": 130991,
+        "sha256": "9ee266e614768b0ca8cd39d35dd1fdffe8c771da3868d7195db988b696446a3a",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 3
+      },
+      "boardRequests": {
+        "methodUseCommit": "edb092d3313a4c555ffe53523a97cbd110ae99cd",
+        "checkinCommit": "25d9715a82801a5452eca763b42ac5ea8e6b2be9",
+        "delivery": "PENDING_READBACK"
+      },
+      "blockers": [
+        "Independent method review and tracker ingestion receipt missing; native ad suspension unverified."
+      ],
+      "nextCondition": "Reconcile actual intake and independent review; never repeat this slot. Next new due Calendar observation remains subject to current authority and action-wide uncertainty barriers.",
+      "releaseGate": "Unique cover/verified exact owner email required; no release or spend occurred."
     }
   },
   "dispatches": {},
