@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 37,
+  "revision": 38,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -483,6 +483,31 @@
         "rev": "0166278349b22320000000338214c31",
         "lastCheckin": "2026-12-12T23:31:14.557Z"
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-12T22:42:00.000Z": {
+      "claimId": "turkey-calendar-claim-20261212-224200-r66",
+      "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+      "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T23:40:09.815Z",
+      "leaseUntil": "2026-12-13T00:00:09.815Z",
+      "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-12T22:42:00.000Z",
+      "inputEventVersion": "\"3594233540146558\"",
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "sourceStateBlobBeforeClaim": "b2acc58ca411820bee45b7ba5e4728c1eb1d0463",
+      "scope": "Existing GS04 production support only; all release/owner email/cover/no-spend/ownership holds retained",
+      "nativeRunId": "ca23b6ec-c664-8322-8363-a70e515b0f87",
+      "scan": {
+        "from": "2026-12-12T22:40:03Z",
+        "through": "2026-12-12T23:38:27Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": null,
+      "baselineNote": "22:42 first eligible elapsed slot; prior actual run started 22:40:02Z and completed 22:42:18Z with READ_NO_DUE, no prior claim. Coordinator inline dispatch did not wake target; current actual distinct native run started 23:38:27Z. Recovery 23:17:58 already recorded BLOCKED; actual coordinator run 4344c28b completed 23:32:03Z; no duplicate dispatch."
     }
   },
   "dispatches": {
@@ -925,19 +950,20 @@
     },
     "Automation_175571b5dff081919f4a6cbf0bc5fa25": {
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
-      "observedAt": "2026-12-12T22:40:03Z",
-      "registryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "observedAt": "2026-12-12T23:40:09.815Z",
+      "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "readmeBlob": "48f44aaa618c14408dbaa3b8f40e4810e7aca7a4",
-      "status": "READ_NO_DUE",
-      "providerEventId": "80bb983b6c61465f8544db1842d4bc78_20261212",
-      "inputEventVersion": "\"3594222720672670\"",
+      "status": "READ_DUE_CLAIMED",
+      "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
+      "inputEventVersion": "\"3594233540146558\"",
       "firstEligibleSlot": "2026-12-12T22:42:00.000Z",
       "scan": {
-        "from": "2026-12-12T21:45:31.734Z",
-        "through": "2026-12-12T22:40:03Z",
-        "complete": true
+        "from": "2026-12-12T22:40:03Z",
+        "through": "2026-12-12T23:38:27Z",
+        "complete": true,
+        "nextPageToken": null
       },
-      "nativeRunId": null,
+      "nativeRunId": "ca23b6ec-c664-8322-8363-a70e515b0f87",
       "limit": "Native automation get returned 404 for own and coordinator run details. Coordinator current recovery occurrence already recorded BLOCKED; no duplicate invocation. No production slot elapsed at run snapshot."
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
@@ -1232,7 +1258,7 @@
     "engineering": "2026-12-12T23:23:57Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-12T23:25:05Z",
-    "turkey": "2026-12-12T22:40:03Z",
+    "turkey": "2026-12-12T23:38:27Z",
     "resources": "2026-12-12T23:18:51Z"
   },
   "pendingDated": {
