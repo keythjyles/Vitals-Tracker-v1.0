@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 35,
+  "revision": 36,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -417,7 +417,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-12T23:25:05Z",
       "leaseUntil": "2026-12-12T23:45:05Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -436,7 +436,49 @@
         "complete": true,
         "nextPageToken": null
       },
-      "coalescedRoutineRange": null
+      "coalescedRoutineRange": null,
+      "completedAt": "2026-12-12T23:30:52Z",
+      "result": "Actual coordinator recovery initiated by Storage's native asynchronous request and a new real coordinator run. All five private domain calendars and nine current registry mappings confirmed; seven live daily containers verified against exact registered descriptions; catalog/farm no due occurrences. Storage and Engineering actual mapped claims completed BLOCKED. Distribution, Resources, Turkey and Campaigns each received one reserved run_now; all returned inline only with unchanged target native run IDs. No cross-owner execution or provider effects.",
+      "sourceCoverage": {
+        "completeCalendarScanThrough": "2026-12-12T23:25:05Z",
+        "boardRead": {
+          "commit": "e7ffc84a893a1daf02677a471ce47ee15816ce55",
+          "workflowRun": 49040213111,
+          "job": 150844585191,
+          "rev": "016627826e712870000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "bootstrapPreviouslyDone": true
+      },
+      "dispatchRefs": [
+        "storage-recovery-20261212-231758-r52",
+        "coord-distribution-recovery-20261212-223700",
+        "coord-resources-recovery-20261212-232326",
+        "coord-turkey-recovery-20261212-224200",
+        "coord-campaigns-recovery-20261212-224700"
+      ],
+      "blockers": [
+        "Four target requests returned inline without starting native worker runs; due actions remain unclaimed. Distribution's latest due queue check not independently verified."
+      ],
+      "nextCondition": "Reconcile actual native coordinator completion and preserve target reservation until terminal run receipt; actual owners claim due work. No replay of these exact target dispatches. Existing Engineering/GS00 investigate mixed invocation outcomes.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "dailyReport": "Not due at 17:30 Central; no send.",
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261212-231758",
+        "commit": "572e87a037ff8dc63be9b2564b979d67e0930f71",
+        "workflowRun": 49040518533,
+        "job": 150845620488,
+        "status": "PENDING_READBACK"
+      }
     }
   },
   "dispatches": {
