@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-Authorization-1",
   "reference": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "status": "GOOGLE_CALENDAR_SIGNIN_PREPARED",
+  "status": "AWAITING_GOOGLE_CALENDAR_SIGNIN",
   "actualOwnerAuthorization": "Current direct chat explicitly permits new calendars and Calendar-led processing. No new general approval required.",
   "createdBy": "GS-A0-20261210T200202000Z-1C97D305",
   "createdAt": "2026-12-12T21:56:30.888Z",
@@ -29,19 +29,34 @@
     "controlStatus": "PREPARED_NOT_REQUESTED"
   },
   "email": {
-    "status": "DRAFT_REVIEWED_NOT_SENT",
+    "status": "SENT",
     "draftId": "5f8289ba-8ca0-4722-8d30-651ab914da8b",
-    "reviewer": "/root/thumbnail_method_report_review"
+    "reviewer": "/root/thumbnail_method_report_review",
+    "messageId": "<010001a26c41fd4b-0d8c3fc9-8d31-4256-b433-47ae0868a72b-000000@email.amazonses.com>",
+    "threadId": "6aa1b25e-085f-4a47-8d27-3f1549c5f317",
+    "sentAt": "2026-12-12T21:56:33.581Z",
+    "receiptLabels": [
+      "sent",
+      "gs-calendar-engine",
+      "gs-calendar-signin"
+    ]
   },
   "followUp": {
-    "status": "NOT_CREATED",
+    "status": "GOOGLE_CALENDAR_EVENT_VERIFIED",
     "responseWindowMinutes": 30,
-    "rule": "Actual Sent+30minutes; next actual surviving agent check, not exact-minute guarantee; current WAIT/CANCEL/NO TEXT and fresh verifiedresolution suppress escalation"
+    "rule": "Actual Sent+30minutes; next actual surviving agent check, not exact-minute guarantee; current WAIT/CANCEL/NO TEXT and fresh verifiedresolution suppress escalation",
+    "calendarId": "kjiles71@gmail.com",
+    "eventId": "ea56526be9874f9db4067e09a76cbc31",
+    "eventStart": "2026-12-12T17:26:34-05:00",
+    "deadlineAt": "2026-12-12T22:26:33.581Z",
+    "providerUrl": "https://www.google.com/calendar/event?eid=ZWE1NjUyNmJlOTg3NGY5ZGI0MDY3ZTA5YTc2Y2JjMzEga2ppbGVzNzFAbQ",
+    "actionId": "calendar-signin-followup"
   },
   "sms": {
     "status": "NOT_SENT",
     "recipientHandle": "keyth",
     "text": "Keyth, the five Google calendars still need sign-in. Your approval is recorded. Please check my Calendar setup email. - GS00"
   },
-  "oldGeminiIncident": "CANCELLED_UNCHANGED"
+  "oldGeminiIncident": "CANCELLED_UNCHANGED",
+  "lastUpdatedAt": "2026-12-12T21:59:19.459Z"
 }
