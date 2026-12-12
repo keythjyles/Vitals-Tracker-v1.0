@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 2,
+  "revision": 3,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9,7 +9,7 @@
       "actorSessionId": "GS-A0-20261210T200202000Z-1C97D305",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "executionMode": "INLINE_SUPPORT",
-      "state": "RUNNING",
+      "state": "DONE",
       "claimedAt": "2026-12-12T21:46:44.422Z",
       "leaseUntil": "2026-12-12T22:06:44.422Z",
       "providerEventId": "6e274fcc8a0a4b6989e3c462229b71e8",
@@ -22,7 +22,11 @@
         "success": true,
         "outcome": "INLINE_RUN_RETURNED",
         "didWakeBackgroundWorker": false
-      }
+      },
+      "completedAt": "2026-12-12T21:49:09.980Z",
+      "receiptPath": "tools-home/tools/command-center/calendar/BOOTSTRAP_RECEIPT_R1.json",
+      "receiptCommit": "6eea10f3e88086e05cc36124bc87bd1979b3b9bb",
+      "result": "Actual Calendar-driven read-only processing completed under real inline GS00 identity"
     }
   },
   "dispatches": {},
@@ -34,7 +38,7 @@
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
       "reservationId": "calendar-bootstrap-dispatch-20261212-1c97d305",
-      "state": "INLINE_EXECUTION",
+      "state": "COMPLETE_INLINE",
       "actionId": "bootstrap-proof",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z",
       "eventId": "6e274fcc8a0a4b6989e3c462229b71e8",
@@ -54,7 +58,10 @@
       },
       "scope": "Exact Calendar read-only bootstrap only; no external communication or production",
       "actualActorSessionId": "GS-A0-20261210T200202000Z-1C97D305",
-      "claimId": "bootstrap-proof-claim-20261212-1c97d305"
+      "claimId": "bootstrap-proof-claim-20261212-1c97d305",
+      "resolvedAt": "2026-12-12T21:49:09.980Z",
+      "didWakeBackgroundWorker": false,
+      "receiptPath": "tools-home/tools/command-center/calendar/BOOTSTRAP_RECEIPT_R1.json"
     }
   },
   "actionCursors": {},
