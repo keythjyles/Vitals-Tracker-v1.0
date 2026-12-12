@@ -536,7 +536,15 @@
           "commit": "8555598b6cff5ee47f6239b37193c1b8aadcfc69",
           "run": 48899404121,
           "job": 150386281893,
-          "state": "HTTP502_PERSISTENCE_UNCONFIRMED"
+          "state": "HTTP502_PERSISTENCE_UNCONFIRMED",
+          "reconciliation": {
+            "at": "2026-12-12T01:38:35Z",
+            "boardRevision": "0166265cc3b5c1e0000000338214c31",
+            "previous502Verified": true,
+            "boundedEventAndReceiptMatch": false,
+            "rerunJobId": 150436575712,
+            "state": "RERUN_ACCEPTED_FINAL_RECEIPT_PENDING"
+          }
         }
       ],
       "routingState": "Original builder confirmed; commerce request returned 502, reconcile exact ID before retry."
@@ -605,16 +613,16 @@
     "nextAction": "Original builder ED0C3557 and commerce4FBB9E02 reconcile merchant Collective install/import requirement and prior notice, verify actual supplier-linked product and checkout without order. Coordinator reconcile exact commerce L2 event before retry; retain current Printify link and no new sign-in/spend."
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-12T00:40:16Z",
+    "at": "2026-12-12T01:38:35Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261212-003348",
-    "boardRevision": "0166264deb261140000000338214c31",
-    "boardReadRun": 48906937744,
-    "boardReadJob": 150412220044,
+    "runRef": "coordinator-20261212-013349",
+    "boardRevision": "0166265cc3b5c1e0000000338214c31",
+    "boardReadRun": 48913758314,
+    "boardReadJob": 150435496218,
     "count": 0,
     "precision": "EXACT",
     "hasNextPage": false,
-    "result": "Fresh Shopify count EXACT 0; M0-M3 critical, first-product recovery L2 builder confirmed in current board; commerce L2 502 still no matching current receipt, no replay. Basic active per watchdog 00:18:50Z, supplier apps absent per 23:18Z audit; no fresh app/checkout verification. No new generic approval request."
+    "result": "Fresh connected Shopify exact count 0; M0–M3 CRITICAL, first product recovery L2 builder verified, commerce original 502 and absence in current bounded board event/receipt view reconciled; same exact idempotent request job rerun once, 150436575712 pending. Basic activation previously confirmed; supplier/admin sign-in prompt aborted by owner per current board C72143A3; no duplicate sign-in or permission request. No new app/checkout acceptance."
   },
-  "updatedAt": "2026-12-12T00:40:16Z"
+  "updatedAt": "2026-12-12T01:38:35Z"
 }
