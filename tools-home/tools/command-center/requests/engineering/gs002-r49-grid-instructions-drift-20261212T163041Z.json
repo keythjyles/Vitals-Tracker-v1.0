@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r49-grid-instructions-drift-20261212T163041Z",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A0-20261202T044254067Z-YCXQW0IB",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "R49 signed Engineering support: current own Command read PUSH48997813631/job150707165772 exact path, HTTP200 rev01662723f5d02c70000000338214c31. Newly demonstrated source/runtime drift: GitHub OPERATING_INSTRUCTIONS.md blob adfcd8ad9bad427b9e81d5c8788ce341f22891df length71722 chars includes GS-GRID-STRICT-20261212-C2D7B4E9; live board instructions length70404 lacks that exact owner reference. Removing the 1317-char new prefix from source and trimming both gives EXACT equality. This is a missing live instruction update, not proof of renderer failure. Existing GS00/primary Engineering owner reconcile supported instruction update, verify live exact reference and preserve catalog1.1.0 and old rules; no deploy/ownership changes by support. Apply current source grid method on relevant work meanwhile. Resource watchdog private 16:18Z reports transient Google Docs 429 and incomplete Render metrics; do not attribute project quota or billing to a worker; use bounded projections and respect retry/backoff. R48 message persistence verified; latest GS05 15:44:59 use is AWAITING_REVIEW, no duplicate collection. No owner decision."
+  }
+}
