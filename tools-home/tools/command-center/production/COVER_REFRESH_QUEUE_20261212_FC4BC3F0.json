@@ -1,8 +1,8 @@
 {
   "schema": "GS-Existing-Page-Cover-Refresh-Queue-1",
   "authorizationRef": "GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0",
-  "updatedAtUtc": "2026-12-12T23:33:52.582Z",
-  "status": "FOOTBALL_C4_COMPLETE_FINAL_REPEAT_CURRENT_SESSION_IN_PROGRESS",
+  "updatedAtUtc": "2026-12-12T23:40:45.692Z",
+  "status": "ONE_REMAINING_FIRST_PAGE_COVER_BLOCKED_EXACT_OWNER_APPROVAL",
   "ownerSession": "GS-A3-20261130T161537265Z-C6AA8759",
   "existingWorkerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
   "calendarEngineAction": "distribution",
@@ -31,13 +31,17 @@
       "videoId": "1484609286967361",
       "nativePostId": "122122987665509622",
       "retainCounterpart": "2060364017987114",
-      "status": "IN_PROGRESS_BY_CURRENT_SESSION_DO_NOT_GENERATE_SEND_OR_EDIT_CONCURRENTLY",
+      "status": "BLOCKED_AUTOMATIC_APPROVAL_REVIEW_DO_NOT_ATTEMPT_UPLOAD_OR_NATIVE_SAVE",
       "activeOperator": "GS-A0-20261212T191853741Z-FC4BC3F0",
       "source": "Partialbottomleft25332.jpg; both62.398708sec matchingactualHankKeepYourWordopening andchairflagBEFOREIDROPDEADSONcover",
       "candidate": "WoodcutC2",
       "candidateSha256": "f25416bc23854176d652dab2bf77abf2e9f9944795e25cacec82f9def8779a18",
-      "step": "Independent exact art/crop/email review pending before one owneremail andnativecoveronlysave",
-      "condition": "Reconcile current actual native result and latest same-session checkpoint before any later retry. Do not touch footballC4 or six retained covers."
+      "step": "ExactC2art/crop/emailreviewPASS; emailedfullPNG+proofverified. Fileuploadrejected, noShare/save.",
+      "condition": "Reconcile current actual native result and latest same-session checkpoint before any later retry. Do not touch footballC4 or six retained covers.",
+      "approvalRef": "GS-FIRSTPAGE-GREEN-COVER-APPROVAL-20261212-FC4BC3F0",
+      "checkpoint": "production/GREEN_COVER_APPROVAL_CHECKPOINT_20261212_FC4BC3F0.json",
+      "ownerEmailMessageId": "1a26c9bcc3d3fe72",
+      "resumeCondition": "Actualexactownerapproval withsource/scope mustberecorded; refreshnativeoriginalpost/coverandpendingstatebeforeonlysameC2attempt. Neverinferapprovalfromtimeout/emaildelivery/reviewerPASS/generaloldauthority. Noindirectworkaround."
     }
   ],
   "requiredNextPass": [
