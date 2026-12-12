@@ -84,7 +84,7 @@
     "payoutReadiness": "UNKNOWN",
     "livePortfolioRestored": false
   },
-  "updatedAt": "2026-12-12T00:18:50Z",
+  "updatedAt": "2026-12-12T00:40:16Z",
   "deliveries": [
     {
       "fileName": "Grill_Sergeant_Media_Kit_R1.pdf",
@@ -119,34 +119,13 @@
     "pipelineLedger": "tools-home/tools/command-center/production/COMMERCIAL_OPPORTUNITY_LEDGER_R1.json"
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T23:38:55Z",
+    "at": "2026-12-12T00:40:16Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261211-233349",
-    "boardRevision": "01662640ce0208c0000000338214c31",
-    "boardReadRun": 48899034450,
-    "boardReadJob": 150385030763,
-    "results": "M1 critical; M2 prepared only; M3 original Dec11 16:55 CT elapsed, OVERDUE; native live portfolio/crop/discovery/payout not verified. M4 due Dec12 unchanged; 34 qualified prior ledger. Private Shared Operations read; no fresh native access. L1 routing partial verified. Subsequent receipt reconciliation: Both original commercial owner and Distribution persisted/readback verified.",
-    "nextAction": "Original commercial owner and GS003 reconcile native editor and installation, verify discovery/crop/readback. Reconcile original L1 receipt; no duplicate outreach.",
-    "routes": [
-      {
-        "eventId": "COMMERCIAL_M3_L1-owner",
-        "commit": "91c1e8349fc566d17e9ba930f7a27adaaca64d94",
-        "workflowRunId": 48899387181,
-        "jobId": 150386251494,
-        "state": "BOARD_DELIVERY_VERIFIED",
-        "persisted": true,
-        "readbackVerified": true
-      },
-      {
-        "eventId": "COMMERCIAL_M3_L1-distribution",
-        "commit": "337945e45534c9feb6294793e64976f726ad5115",
-        "workflowRunId": 48899393623,
-        "jobId": 150386240243,
-        "state": "BOARD_DELIVERY_VERIFIED",
-        "persisted": true,
-        "readbackVerified": true
-      }
-    ]
+    "runRef": "coordinator-20261212-003348",
+    "boardRevision": "0166264deb261140000000338214c31",
+    "boardReadRun": 48906937744,
+    "boardReadJob": 150412220044,
+    "result": "M1 critical; M2 prepared only; M3 critical, L2 routes verified; M4 due Dec12 16:55 CT, 34 qualified prior, native monitoring incomplete. No current native editor/partner discovery/payout read."
   },
   "escalations": [
     {
@@ -250,8 +229,28 @@
       "reason": "Next hourly watchdog check after L1; verified L1 routes persisted to both original owners, but no native live-save, intended mobile crop, partner-discovery or payout acceptance evidence in available records. Native operator unavailable in this execution; do not infer ineligibility.",
       "completed": "Five-page media kit, four-page proposed rate card, companion HTML, installation copy, complete source bundle saved; independent reviewer READY for exact prepared versions.",
       "recovery": "Original commercial owner and GS003 reconcile existing permitted native editor and exact prepared artwork/copy, verify actual live save/readback and discovery/payout settings; isolate any genuinely required native consent. Coordinator route exact signed L2 to original owners, reconcile before retry. No spend or account change.",
-      "routingState": "Private watchdog handoff and ledger only; no mapped board writer; L2 board delivery and owner acknowledgement pending.",
-      "privateCheckpoint": "GS-RESOURCE-WATCHDOG-20261212T001850Z"
+      "routingState": "Both L2 board routes persisted/readback verified; recipient acknowledgment not observed.",
+      "privateCheckpoint": "GS-RESOURCE-WATCHDOG-20261212T001850Z",
+      "routes": [
+        {
+          "eventId": "COMMERCIAL_M3_L2-owner",
+          "commit": "f7f0d9001a1297a08df1bc76aec9dcae7cc219c9",
+          "workflowRunId": 48907327070,
+          "jobId": 150413595347,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "persisted": true,
+          "readbackVerified": true
+        },
+        {
+          "eventId": "COMMERCIAL_M3_L2-distribution",
+          "commit": "fd59833f1b62ad1f649a2acaac44144bf5205aa0",
+          "workflowRunId": 48907334125,
+          "jobId": 150413596097,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "persisted": true,
+          "readbackVerified": true
+        }
+      ]
     }
   ],
   "lastWatchdogEvaluation": {
