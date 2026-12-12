@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 40,
+  "revision": 41,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -527,7 +527,18 @@
         "checkinBlob": "8c340ac94c0cd613475228f3055b20e1433fd9d7",
         "eventId": "gs04-calendar-checkin-20261212-r66",
         "pushRun": 49041539650,
-        "delivery": "PENDING_READBACK"
+        "delivery": "PERSISTED_READBACK_VERIFIED",
+        "receipt": {
+          "jobId": 150848908384,
+          "sourceCommit": "a6e0e673360aa98b34de3df2a75ebd8e4a1bc6fc",
+          "eventId": "gs04-calendar-checkin-20261212-r66",
+          "persisted": true,
+          "readbackVerified": true,
+          "revision": "01662785b036b780000000338214c31",
+          "savedLastCheckin": "2026-12-12T23:41:58.550Z",
+          "observedAt": "2026-12-12T23:42:26.995Z",
+          "scope": "Check-in receipt only; not production completion"
+        }
       },
       "blockers": [
         "Strong Enough: exact local-byte-to-file_uri delivery capability previously denied; same connector contract observed, no new verified binding; preserve rejected R3 and saved recipe, no repeat render.",
