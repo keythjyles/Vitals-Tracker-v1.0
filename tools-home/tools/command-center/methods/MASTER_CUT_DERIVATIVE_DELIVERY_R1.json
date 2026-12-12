@@ -1,0 +1,50 @@
+{
+  "schema": "GS-Production-Model-Documentation-Delivery-1",
+  "reference": "GS-PRODUCTION-MODEL-20261212-1C97D305",
+  "observedAt": "2026-12-12T19:44:07.185Z",
+  "sourceModelSha256": "152183295c59b7a25e532b38ec82a9adec036cbc1ccc01d831b492eff928f556",
+  "reviewSha256": "dbbf6df3d0f55f33a225f51d805a770902da04335b1a499dad5fe764340aa94f",
+  "boardReceipts": [
+    {
+      "eventId": "master-cut-derivative-doc-preserved-20261212-1c97d305",
+      "type": "checkin",
+      "actor": "GS-A0-20261210T200202000Z-1C97D305",
+      "at": "2026-12-12T19:39:39.449Z",
+      "kind": "github-oidc",
+      "commit": "997252a495b69c9775a5ee1c3a9affc843534027",
+      "runId": "49017368631",
+      "requestPath": "tools-home/tools/command-center/requests/chat/master-cut-derivative-doc-preserved-20261212-1c97d305.json",
+      "delegatedBy": "github-repository-owner"
+    },
+    {
+      "eventId": "production-model-engineering-20261212-1c97d305",
+      "type": "message",
+      "actor": "GS-A0-20261210T200202000Z-1C97D305",
+      "at": "2026-12-12T19:41:16.852Z",
+      "kind": "github-oidc",
+      "commit": "f077a164e950d14f2cb500aa57fb1f4d98200bb3",
+      "runId": "49017364783",
+      "requestPath": "tools-home/tools/command-center/requests/chat/production-model-engineering-20261212-1c97d305.json",
+      "delegatedBy": "github-repository-owner"
+    },
+    {
+      "eventId": "production-model-coordinator-20261212-1c97d305",
+      "type": "message",
+      "actor": "GS-A0-20261210T200202000Z-1C97D305",
+      "at": "2026-12-12T19:42:39.659Z",
+      "kind": "github-oidc",
+      "commit": "a888956bc39ac9c5d8e35922ce4f7975cda3c4e7",
+      "runId": "49017366732",
+      "requestPath": "tools-home/tools/command-center/requests/chat/production-model-coordinator-20261212-1c97d305.json",
+      "delegatedBy": "github-repository-owner"
+    }
+  ],
+  "exactSourceReadbackVerified": true,
+  "methodIndexReferenceVerified": true,
+  "operatingSourceReferenceVerified": true,
+  "publicCopiedGuideHasSection": false,
+  "transportReconciliation": "Initial Engineering/coordinator delivery jobs failed before mutation with board_snapshot_unavailable. Fresh public read confirmed those stable IDs absent; each existing failed run was retried once, sequentially, with unchanged IDs/payloads. Both now persisted/readbackVerified and independently confirmed in current public receipts. The prior stopping check-in's delivered wording preceded transport confirmation; this receipt records the actual later verified delivery chronology.",
+  "implementationStatus": "DOCUMENTATION_REVIEWED_AND_PRESERVED; ENGINE_RECONCILIATION_NOT_CERTIFIED",
+  "workerConsumption": "Messages do not wake inactive chats or prove adoption; existing Engineering/coordinator retain their actual runs",
+  "noPipelineOrReleaseAction": true
+}
