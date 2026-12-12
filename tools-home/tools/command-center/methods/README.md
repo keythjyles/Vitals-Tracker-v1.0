@@ -23,6 +23,12 @@ Authority: Keyth's direct updated plan, December12,2026, reference **GS-GRID-R2-
 
 Apply [Unique covers, email approval and release monitoring R1](RELEASE_COVER_EMAIL_APPROVAL_R1.md), reference **GS-RELEASE-COVER-APPROVAL-20261212-FC4BC3F0**. Every new release requires newly made unique method-generated cover art, independent phone/crop review and verified owner email approval of the exact package BEFORE scheduling. Current14futureMetricoolentries/30destinations are held. The existing hourly Distribution worker checks accessible pending queues; every scheduling action also has immediate preflight. Unapproved pending schedules may be held reversibly; live posts are never removed without separate instruction. Preserve the current media catalog1.1.0 and all old method versions, owners, workers, schedules and canceled old-thumbnail batch. A scheduled monitor is not universal native interception.
 
+## Required production model
+
+[Masters, editorial cuts, derivatives and reusable recipes R1](MASTER_CUT_DERIVATIVE_MODEL_R1.md), reference **GS-PRODUCTION-MODEL-20261212-1C97D305**, records Keyth's December 12 clarification: source master determines lineage; a reusable recipe is an independent processing choice. Cuts deliberately establish new masters. Derivative execution is the automation objective; independent verification and applicable release permissions remain. See [non-executable examples](MASTER_CUT_DERIVATIVE_EXAMPLES_R1.json) and the [exact independent documentation review](MASTER_CUT_DERIVATIVE_REVIEW_R1.json). Existing used versions/catalog1.1.0 and protected Recipe01 remain unchanged; documentation does not certify runtime implementation.
+
+
+
 ## Start every execution
 
 1. Read live Command authority/instructions and `methods` from `/api/gs-command/public`, or the verified GitHub read fallback. The dedicated read endpoint is `/api/gs-command/methods`.
