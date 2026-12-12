@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 22,
+  "revision": 23,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -324,6 +324,29 @@
       },
       "coalescedRoutineRange": null,
       "scope": "Existing storage action under migrated dedicated Calendar; prior22:07BLOCKED not replayed"
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-12T22:27:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "gs002-calendar-r56-20261212-222700",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "nativeRunId": null,
+      "nativeRunLimit": "Actual scheduled execution; native automation get returned 404. Prior dispatch COMPLETE_INLINE and prior actual R55 no work; no unresolved external effect.",
+      "actionId": "engineering",
+      "slotStart": "2026-12-12T22:27:00.000Z",
+      "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "eventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261212",
+      "inputEventVersion": "\"3594233528139198\"",
+      "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "claimedAt": "2026-12-12T23:25:12Z",
+      "leaseUntil": "2026-12-12T23:45:12Z",
+      "scan": {
+        "from": "2026-12-12T22:25:02Z",
+        "through": "2026-12-12T23:23:57Z",
+        "complete": true
+      },
+      "scope": "Read-only engineering verification, no provider mutation, no rebuild, no deployment."
     }
   },
   "dispatches": {
@@ -541,16 +564,16 @@
     },
     "Automation_7ebde98803f48191b502df06cf696bd9": {
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
-      "observedAt": "2026-12-12T22:25:02Z",
-      "registryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
-      "readmeBlob": "48f44aaa618c14408dbaa3b8f40e4810e7aca7a4",
-      "status": "READ_NO_DUE",
-      "providerEventId": "20e428655d2d443ab3c686821d9b6c8c_20261212",
-      "inputEventVersion": "\"3594222711633694\"",
+      "observedAt": "2026-12-12T23:23:57Z",
+      "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "status": "READ_DUE_CLAIMED",
+      "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261212",
+      "inputEventVersion": "\"3594233528139198\"",
       "firstEligibleSlot": "2026-12-12T22:27:00.000Z",
       "scan": {
-        "from": "2026-12-12T21:45:31.734Z",
-        "through": "2026-12-12T22:25:02Z",
+        "from": "2026-12-12T22:25:02Z",
+        "through": "2026-12-12T23:23:57Z",
         "complete": true
       },
       "nativeRunId": null,
@@ -717,7 +740,7 @@
   "actionCursors": {
     "campaigns": "2026-12-12T22:43:02Z",
     "storage": "2026-12-12T22:23:08.000Z",
-    "engineering": "2026-12-12T22:25:02Z",
+    "engineering": "2026-12-12T23:23:57Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-12T22:33:48Z",
     "turkey": "2026-12-12T22:40:03Z",
