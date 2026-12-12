@@ -83,3 +83,8 @@ Reference GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0. Apply [Unique publica
 
 
 Current poster style and continuation: [GS poster lettering R1](GS_POSTER_LETTERING_R1.md); [six native-publication histories and observations](../production/PUBLICATION_POSTER_REFRESH_20261212_FC4BC3F0.json); [remaining individual-art refresh queue](../production/COVER_REFRESH_QUEUE_20261212_FC4BC3F0.json). Actual native art, individual owner email and future release approval are separate receipts. Existing Calendar/Distribution ownership remains.
+
+
+## Current owner correction — first-page covers only
+
+Reference GS-FIRST-PAGE-COVERS-CORRECTION-20261212-FC4BC3F0. Keyth rejected the six new December12 cover designs, then expressly directed keeping the six currently installed covers and moving forward. Do not restore or automatically replace those six again. Only remaining repeated-video pairs in the exact supplied first-page screenshot are in scope, one new cover per pair; do not expand into older catalog or plain-frame upgrades. The prior GS_POSTER_LETTERING_R1 guide and broad refresh continuation below are historical rejected-direction evidence, not an owner-approved template or active archive queue. Use the original THUMBNAIL_R1.md and examples/UPGRADED_THUMBNAIL_PROCESS_DETAILED_R1.md: individual complete poster concepts, distinct materials/palettes/lettering, large lemon-yellow and neutral-white, and independent actual art/source/scope review at the intended phone crop. Hash/native matching alone does not establish artistic acceptance. The current narrowed queue and per-publication owner dispositions are in the production records linked below. Existing future-release email gates, original owners, Calendar driver and schedules remain.
