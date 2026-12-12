@@ -65,7 +65,7 @@
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:33:10.499Z",
+  "lastUpdatedAt": "2026-12-12T20:33:45.110Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
   "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed.",
   "preflightHistory": [
@@ -100,7 +100,12 @@
     "tabId": "1326793596",
     "targetOrigin": "https://gemini.google.com",
     "targetConversation": "https://gemini.google.com/app/bc7a36d22d14f173",
-    "controlStatus": "SECURE_ACCOUNT_CHOICE_PREPARED_NOT_YET_REQUESTED",
+    "controlStatus": "REQUESTING_SECURE_GOOGLE_ACCOUNT_CHOICE",
     "scope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat."
+  },
+  "ownerAuthorizationReaffirmed": {
+    "source": "Current direct chat: Need permissiin? You are authorized",
+    "observedAt": "2026-12-12T20:33:45.110Z",
+    "scope": "Existing Google connection repair and routine continuation within exact existing scope; no redundant general approval."
   }
 }
