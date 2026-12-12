@@ -7,9 +7,8 @@
   "createdBy": "GS-A0-20261210T200202000Z-1C97D305",
   "authorization": "Current direct owner instruction: create calendars as needed, calendar initiates required processing; one surviving check-in recovers action.",
   "timezone": "America/Chicago",
-  "primaryBootstrapCalendar": "kjiles71@gmail.com",
   "dedicatedCalendars": {
-    "status": "CREATED_PROVIDER_AND_UI_VERIFIED",
+    "status": "CREATED_AND_ACTIVE_FOR_PROCESSING",
     "createdAt": "2026-12-12T23:00:01.343Z",
     "owner": "kjiles71@gmail.com",
     "calendars": [
@@ -73,9 +72,9 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "e1855130b8ee4f119346ab937924b296",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "eventId": "92c5b75399c240fc9dccade3cb858d44",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
       "error": {
         "error": "ActionError: Google Calendar `create_event` failed: event could not be created. HTTP status: 400.",
@@ -102,12 +101,12 @@
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-13",
-      "providerUrl": "https://www.google.com/calendar/event?eid=ZTE4NTUxMzBiOGVlNGYxMTkzNDZhYjkzNzkyNGIyOTZfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+      "providerUrl": "https://www.google.com/calendar/event?eid=OTJjNWI3NTM5OWMyNDBmYzlkY2NhZGUzY2I4NThkNDRfMjAyNjEyMTIgOGRjOGIxNjlhMjc3MzFkY2E1MjRhMWM2MzA0OGFkOGZhMDBiNWJlYjRmMzMwYzNhZDFlNmZiYjE0OTAxZTYyMkBn",
       "providerStart": "2026-12-12T00:00:00",
       "providerEnd": "2026-12-13T00:00:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.880Z",
+        "at": "2026-12-12T23:06:09.254Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -117,8 +116,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233537202430\""
     },
     {
       "actionId": "storage",
@@ -130,9 +132,9 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "c2e502d5957d43a5b739852c2111e49b",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+      "eventId": "359276b883484197a4aecd92ddc1ceba",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
       "error": {
         "error": "ActionError: Google Calendar `create_event` failed: event could not be created. HTTP status: 400.",
@@ -159,12 +161,12 @@
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-13",
-      "providerUrl": "https://www.google.com/calendar/event?eid=YzJlNTAyZDU5NTdkNDNhNWI3Mzk4NTJjMjExMWU0OWJfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+      "providerUrl": "https://www.google.com/calendar/event?eid=MzU5Mjc2Yjg4MzQ4NDE5N2E0YWVjZDkyZGRjMWNlYmFfMjAyNjEyMTIgYmNjNjg2MzE0MWI3OWFjOGY4MzEzYzM3MGNhNDBiMWNjM2MxYzQ0ODQ2YmYyMjQ1MDNhYzMzNTZiMDA3MmE1NEBn",
       "providerStart": "2026-12-12T00:00:00",
       "providerEnd": "2026-12-13T00:00:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.880Z",
+        "at": "2026-12-12T23:06:06.730Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -174,8 +176,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233532433726\""
     },
     {
       "actionId": "resources",
@@ -187,9 +192,9 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "9f6fee005e404eaf870af6d63c70a369",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "eventId": "7bcc0a0e20aa490ab7261b5e863ce6c4",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
       "error": {
         "error": "ActionError: Google Calendar `create_event` failed: event could not be created. HTTP status: 400.",
@@ -216,12 +221,12 @@
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-13",
-      "providerUrl": "https://www.google.com/calendar/event?eid=OWY2ZmVlMDA1ZTQwNGVhZjg3MGFmNmQ2M2M3MGEzNjlfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+      "providerUrl": "https://www.google.com/calendar/event?eid=N2JjYzBhMGUyMGFhNDkwYWI3MjYxYjVlODYzY2U2YzRfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
       "providerStart": "2026-12-12T00:00:00",
       "providerEnd": "2026-12-13T00:00:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.880Z",
+        "at": "2026-12-12T23:06:07.783Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -231,8 +236,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233534592702\""
     },
     {
       "actionId": "engineering",
@@ -244,9 +252,9 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "20e428655d2d443ab3c686821d9b6c8c",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "eventId": "be1be9bdf9ab4db8af9023c549e35fb2",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
       "error": {
         "error": "ActionError: Google Calendar `create_event` failed: event could not be created. HTTP status: 400.",
@@ -273,12 +281,12 @@
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-13",
-      "providerUrl": "https://www.google.com/calendar/event?eid=MjBlNDI4NjU1ZDJkNDQzYWIzYzY4NjgyMWQ5YjZjOGNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+      "providerUrl": "https://www.google.com/calendar/event?eid=YmUxYmU5YmRmOWFiNGRiOGFmOTAyM2M1NDllMzVmYjJfMjAyNjEyMTIgOGRjOGIxNjlhMjc3MzFkY2E1MjRhMWM2MzA0OGFkOGZhMDBiNWJlYjRmMzMwYzNhZDFlNmZiYjE0OTAxZTYyMkBn",
       "providerStart": "2026-12-12T00:00:00",
       "providerEnd": "2026-12-13T00:00:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.880Z",
+        "at": "2026-12-12T23:06:04.477Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -288,8 +296,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233528139198\""
     },
     {
       "actionId": "distribution",
@@ -301,9 +312,9 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "597d93a27b1f41f1a00242054c89aae3",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "eventId": "8fe11fd18aa34c69b2e9789cd081ff85",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
       "error": {
         "error": "ActionError: Google Calendar `create_event` failed: event could not be created. HTTP status: 400.",
@@ -330,12 +341,12 @@
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-13",
-      "providerUrl": "https://www.google.com/calendar/event?eid=NTk3ZDkzYTI3YjFmNDFmMWEwMDI0MjA1NGM4OWFhZTNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+      "providerUrl": "https://www.google.com/calendar/event?eid=OGZlMTFmZDE4YWEzNGM2OWIyZTk3ODljZDA4MWZmODVfMjAyNjEyMTIgMmQzYTI5MTFiZGRlOGM2YmRmZGY5NDE0YzJlODc4NjJkYWM5ZDViNDljNmEzNTVhM2ViMTc0YmVkNTM4M2Q2ZEBn",
       "providerStart": "2026-12-12T00:00:00",
       "providerEnd": "2026-12-13T00:00:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.880Z",
+        "at": "2026-12-12T23:06:00.078Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -345,8 +356,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233519101822\""
     },
     {
       "actionId": "turkey",
@@ -358,9 +372,9 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "80bb983b6c61465f8544db1842d4bc78",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "eventId": "a39a03a3b0724a82ba04d409334c7489",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
       "error": {
         "error": "ActionError: Google Calendar `create_event` failed: event could not be created. HTTP status: 400.",
@@ -387,12 +401,12 @@
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-13",
-      "providerUrl": "https://www.google.com/calendar/event?eid=ODBiYjk4M2I2YzYxNDY1Zjg1NDRkYjE4NDJkNGJjNzhfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+      "providerUrl": "https://www.google.com/calendar/event?eid=YTM5YTAzYTNiMDcyNGE4MmJhMDRkNDA5MzM0Yzc0ODlfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
       "providerStart": "2026-12-12T00:00:00",
       "providerEnd": "2026-12-13T00:00:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.881Z",
+        "at": "2026-12-12T23:06:10.599Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -402,8 +416,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233540146558\""
     },
     {
       "actionId": "campaigns",
@@ -415,9 +432,9 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "e6659bb5e3984ba680ad0355244bf00e",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "eventId": "4e5275a4de7e4fa4927aaaafedece19e",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
       "error": {
         "error": "ActionError: Google Calendar `create_event` failed: event could not be created. HTTP status: 400.",
@@ -444,12 +461,12 @@
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-13",
-      "providerUrl": "https://www.google.com/calendar/event?eid=ZTY2NTliYjVlMzk4NGJhNjgwYWQwMzU1MjQ0YmYwMGVfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+      "providerUrl": "https://www.google.com/calendar/event?eid=NGU1Mjc1YTRkZTdlNGZhNDkyN2FhYWFmZWRlY2UxOWVfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
       "providerStart": "2026-12-12T00:00:00",
       "providerEnd": "2026-12-13T00:00:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.881Z",
+        "at": "2026-12-12T23:06:03.419Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -459,8 +476,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233525727486\""
     },
     {
       "actionId": "catalog",
@@ -472,16 +492,16 @@
       "recurrence": [
         "RRULE:FREQ=DAILY"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "7299de231bb1449a865d231d7be1b3c1",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+      "eventId": "74bdda75ccd740869c7c5b4501afc20a",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
-      "providerUrl": "https://www.google.com/calendar/event?eid=NzI5OWRlMjMxYmIxNDQ5YTg2NWQyMzFkN2JlMWIzYzFfMjAyNjEyMTNUMDAzMDAwWiBramlsZXM3MUBt",
-      "providerStart": "2026-12-12T19:30:00-05:00",
-      "providerEnd": "2026-12-12T19:35:00-05:00",
+      "providerUrl": "https://www.google.com/calendar/event?eid=NzRiZGRhNzVjY2Q3NDA4NjljN2M1YjQ1MDFhZmMyMGFfMjAyNjEyMTNUMDAzMDAwWiBjMDljY2M0OGUzOTllZjdhOWI5MGNhM2E4ZDk0NDFjMzAzYzZhZWUzMWU3NDI3OTI1OTE1NDkzYzIxZTU0MDQ3QGc",
+      "providerStart": "2026-12-12T18:30:00-06:00",
+      "providerEnd": "2026-12-12T18:35:00-06:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.881Z",
+        "at": "2026-12-12T23:06:05.729Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=DAILY"
@@ -491,8 +511,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233530580350\""
     },
     {
       "actionId": "farm",
@@ -504,16 +527,16 @@
       "recurrence": [
         "RRULE:FREQ=WEEKLY;BYDAY=MO"
       ],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "20ab40b97eb6430782123b159b5233be",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "eventId": "9bb134c01d114f85a69f9ab5dd74ff3d",
+      "status": "PROVIDER_VERIFIED_ACTIVE_MAPPING",
       "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"farm\",\n  \"runnerAutomationId\": \"Automation_4e145c1dafc08191821034be965324ae\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
-      "providerUrl": "https://www.google.com/calendar/event?eid=MjBhYjQwYjk3ZWI2NDMwNzgyMTIzYjE1OWI1MjMzYmVfMjAyNjEyMTRUMDcwMDAwWiBramlsZXM3MUBt",
-      "providerStart": "2026-12-14T02:00:00-05:00",
-      "providerEnd": "2026-12-14T02:05:00-05:00",
+      "providerUrl": "https://www.google.com/calendar/event?eid=OWJiMTM0YzAxZDExNGY4NWE2OWY5YWI1ZGQ3NGZmM2RfMjAyNjEyMTRUMDcwMDAwWiA1YWU3MDk2NjJmN2VkYTU2MDUwNjMyNWIzMDU2ZWE4NWY4MjA4M2VhNzY0N2MzZDRkNjZmOTI3MWQ1ZGI1MWU2QGc",
+      "providerStart": "2026-12-14T01:00:00-06:00",
+      "providerEnd": "2026-12-14T01:05:00-06:00",
       "readback": {
         "verified": true,
-        "at": "2026-12-12T21:38:08.881Z",
+        "at": "2026-12-12T23:06:01.330Z",
         "status": "confirmed",
         "recurrence": [
           "RRULE:FREQ=WEEKLY;BYDAY=MO"
@@ -523,62 +546,11 @@
           "use_default": false,
           "overrides": []
         },
-        "organizerSelf": true
-      }
-    },
-    {
-      "actionId": "bootstrap-proof",
-      "title": "GS Engine — prove Calendar starts action",
-      "runnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "domain": "Command & Recovery",
-      "kind": "READ_ONLY_ENGINE_TEST",
-      "start": "2026-12-12T21:33:25.341Z",
-      "recurrence": [],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "6e274fcc8a0a4b6989e3c462229b71e8",
-      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
-      "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"bootstrap-proof\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"READ_ONLY_ENGINE_TEST\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"bootstrap\": \"Read this exact event, verify registry+Calendar state, record one actual execution receipt. No external messages, media or publication.\"\n}\nEND_GS_ACTION_JSON",
-      "providerUrl": "https://www.google.com/calendar/event?eid=NmUyNzRmY2M4YTBhNGI2OTg5ZTNjNDYyMjI5YjcxZTgga2ppbGVzNzFAbQ",
-      "providerStart": "2026-12-12T16:33:25-05:00",
-      "providerEnd": "2026-12-12T16:38:25-05:00",
-      "readback": {
-        "verified": true,
-        "at": "2026-12-12T21:38:08.881Z",
-        "status": "confirmed",
-        "recurrence": null,
-        "visibility": "private",
-        "reminders": {
-          "use_default": false,
-          "overrides": []
-        },
-        "organizerSelf": true
-      }
-    },
-    {
-      "actionId": "calendar-signin-followup",
-      "title": "GS Engine — follow up private-calendar sign-in",
-      "runnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "domain": "Command & Recovery",
-      "kind": "OWNER_AUTH_FOLLOWUP",
-      "start": "2026-12-12T17:26:34-05:00",
-      "providerStart": "2026-12-12T17:26:34-05:00",
-      "recurrence": [],
-      "calendarId": "kjiles71@gmail.com",
-      "eventId": "ea56526be9874f9db4067e09a76cbc31",
-      "providerUrl": "https://www.google.com/calendar/event?eid=ZWE1NjUyNmJlOTg3NGY5ZGI0MDY3ZTA5YTc2Y2JjMzEga2ppbGVzNzFAbQ",
-      "description": "REQUIRED PROCESSING — Calendar sign-in follow-up after the actual owner-email response window.\nThis event starts the check on the next actual authorized agent execution; exact-minute delivery is not guaranteed.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"calendar-signin-followup\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"OWNER_AUTH_FOLLOWUP\",\n  \"authorizationFile\": \"tools-home/tools/command-center/calendar/AUTHORIZATION_R1.json\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"deadlineAt\": \"2026-12-12T22:26:33.581Z\",\n  \"emailSentAt\": \"2026-12-12T21:56:33.581Z\",\n  \"scope\": \"Follow up only five private Google Calendar creations requested by Keyth. Existing owner approval is recorded; this is an actual sign-in step, not broad permission. Do not restart the canceled Gemini incident.\",\n  \"instructions\": \"Verify actual email Sent+30min and current owner replies. WAIT/CANCEL/NO TEXT controls. Check actual dedicated-calendar creation/live session evidence. If unresolved, one saved-owner link-free SMS only through the existing supported route after fresh SENDING reservation and prior-send reconciliation. UNKNOWN/native ID never repeats. No new numbers/consent/key/credits/sharing/spend. If unavailable record exact BLOCKED binding. Preserve all per-target/occurrence claims and actual actor identity.\",\n  \"emailReceiptLocation\": \"tools-home/tools/command-center/calendar/AUTHORIZATION_R1.json#email\"\n}\nEND_GS_ACTION_JSON",
-      "status": "PROVIDER_VERIFIED",
-      "responseWindowMinutes": 30,
-      "deadlineAt": "2026-12-12T22:26:33.581Z",
-      "readback": {
-        "verified": true,
-        "at": "2026-12-12T21:59:17.817Z",
-        "status": "confirmed",
-        "visibility": "private",
-        "inputEventVersion": "\"3594225514254430\"",
-        "scopeJSONExact": true,
-        "descriptionCanonicalized": true
-      }
+        "organizerSelf": true,
+        "source": "Actual new domain-calendar provider readback"
+      },
+      "mappingVersion": 2,
+      "inputEventVersion": "\"3594233521631006\""
     }
   ],
   "providerVerifiedAt": "2026-12-12T21:38:08.881Z",
@@ -604,7 +576,7 @@
   },
   "migration": {
     "id": "calendar-domains-migration-20261212-1c97d305",
-    "status": "ALL_NINE_REPLACEMENTS_VERIFIED_PENDING_ATOMIC_CUTOVER",
+    "status": "CUTOVER_COMPLETE",
     "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
     "startedAt": "2026-12-12T23:00:01.343Z",
     "stableIdentityRule": "engineId/actionId/providerSlotUtc remains independent of Calendar/event ID; keep all existing claims/receipts",
@@ -830,7 +802,56 @@
     ],
     "retirement": "Registry cutover disables old aliases for new claims. Existing running claims may finish against their pinned old source; retain old provider records until safely archived.",
     "authority": "Current owner authorized dedicated calendars; native sign-in completed to correct account",
-    "errors": []
+    "errors": [],
+    "cutoverAt": "2026-12-12T23:12:55.149Z",
+    "activeMappings": [
+      {
+        "actionId": "recovery",
+        "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+        "eventId": "92c5b75399c240fc9dccade3cb858d44"
+      },
+      {
+        "actionId": "storage",
+        "calendarId": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+        "eventId": "359276b883484197a4aecd92ddc1ceba"
+      },
+      {
+        "actionId": "resources",
+        "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+        "eventId": "7bcc0a0e20aa490ab7261b5e863ce6c4"
+      },
+      {
+        "actionId": "engineering",
+        "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+        "eventId": "be1be9bdf9ab4db8af9023c549e35fb2"
+      },
+      {
+        "actionId": "distribution",
+        "calendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+        "eventId": "8fe11fd18aa34c69b2e9789cd081ff85"
+      },
+      {
+        "actionId": "turkey",
+        "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+        "eventId": "a39a03a3b0724a82ba04d409334c7489"
+      },
+      {
+        "actionId": "campaigns",
+        "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+        "eventId": "4e5275a4de7e4fa4927aaaafedece19e"
+      },
+      {
+        "actionId": "catalog",
+        "calendarId": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+        "eventId": "74bdda75ccd740869c7c5b4501afc20a"
+      },
+      {
+        "actionId": "farm",
+        "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+        "eventId": "9bb134c01d114f85a69f9ab5dd74ff3d"
+      }
+    ],
+    "oldMappingsEligibleForNewClaims": false
   },
   "ownerGeminiReconnectionAuthorization": {
     "source": "Authenticated owner email received21:59:49Z",
@@ -839,6 +860,206 @@
     "scope": "Establish existing Gemini connections now; no new account/client/spend, no private-source sharing expansion. Old canceled timer stays canceled.",
     "receivedText": "I want you to establish these connections to Gemini now not later now",
     "acknowledgedBy": "GS-A0-20261210T200202000Z-1C97D305",
-    "acknowledgedAt": "2026-12-12T23:00:01.344Z"
-  }
+    "acknowledgedAt": "2026-12-12T23:00:01.344Z",
+    "status": "CURRENT_ROOT_BROWSER_BOTH_EXISTING_LANES_VERIFIED",
+    "verifiedAt": "2026-12-12T23:12:55.149Z"
+  },
+  "retiredActions": [
+    {
+      "actionId": "bootstrap-proof",
+      "title": "GS Engine — prove Calendar starts action",
+      "runnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "domain": "Command & Recovery",
+      "kind": "READ_ONLY_ENGINE_TEST",
+      "start": "2026-12-12T21:33:25.341Z",
+      "recurrence": [],
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "6e274fcc8a0a4b6989e3c462229b71e8",
+      "status": "PROVIDER_VERIFIED_PENDING_ACTIVATION",
+      "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"bootstrap-proof\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"READ_ONLY_ENGINE_TEST\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"bootstrap\": \"Read this exact event, verify registry+Calendar state, record one actual execution receipt. No external messages, media or publication.\"\n}\nEND_GS_ACTION_JSON",
+      "providerUrl": "https://www.google.com/calendar/event?eid=NmUyNzRmY2M4YTBhNGI2OTg5ZTNjNDYyMjI5YjcxZTgga2ppbGVzNzFAbQ",
+      "providerStart": "2026-12-12T16:33:25-05:00",
+      "providerEnd": "2026-12-12T16:38:25-05:00",
+      "readback": {
+        "verified": true,
+        "at": "2026-12-12T21:38:08.881Z",
+        "status": "confirmed",
+        "recurrence": null,
+        "visibility": "private",
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "organizerSelf": true
+      },
+      "executionEnabled": false,
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "reason": "Exact proof completed with retained immutable receipt"
+    },
+    {
+      "actionId": "calendar-signin-followup",
+      "title": "GS Engine — follow up private-calendar sign-in",
+      "runnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "domain": "Command & Recovery",
+      "kind": "OWNER_AUTH_FOLLOWUP",
+      "start": "2026-12-12T17:26:34-05:00",
+      "providerStart": "2026-12-12T17:26:34-05:00",
+      "recurrence": [],
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "ea56526be9874f9db4067e09a76cbc31",
+      "providerUrl": "https://www.google.com/calendar/event?eid=ZWE1NjUyNmJlOTg3NGY5ZGI0MDY3ZTA5YTc2Y2JjMzEga2ppbGVzNzFAbQ",
+      "description": "REQUIRED PROCESSING — Calendar sign-in follow-up after the actual owner-email response window.\nThis event starts the check on the next actual authorized agent execution; exact-minute delivery is not guaranteed.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"calendar-signin-followup\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"OWNER_AUTH_FOLLOWUP\",\n  \"authorizationFile\": \"tools-home/tools/command-center/calendar/AUTHORIZATION_R1.json\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"deadlineAt\": \"2026-12-12T22:26:33.581Z\",\n  \"emailSentAt\": \"2026-12-12T21:56:33.581Z\",\n  \"scope\": \"Follow up only five private Google Calendar creations requested by Keyth. Existing owner approval is recorded; this is an actual sign-in step, not broad permission. Do not restart the canceled Gemini incident.\",\n  \"instructions\": \"Verify actual email Sent+30min and current owner replies. WAIT/CANCEL/NO TEXT controls. Check actual dedicated-calendar creation/live session evidence. If unresolved, one saved-owner link-free SMS only through the existing supported route after fresh SENDING reservation and prior-send reconciliation. UNKNOWN/native ID never repeats. No new numbers/consent/key/credits/sharing/spend. If unavailable record exact BLOCKED binding. Preserve all per-target/occurrence claims and actual actor identity.\",\n  \"emailReceiptLocation\": \"tools-home/tools/command-center/calendar/AUTHORIZATION_R1.json#email\"\n}\nEND_GS_ACTION_JSON",
+      "status": "PROVIDER_VERIFIED",
+      "responseWindowMinutes": 30,
+      "deadlineAt": "2026-12-12T22:26:33.581Z",
+      "readback": {
+        "verified": true,
+        "at": "2026-12-12T21:59:17.817Z",
+        "status": "confirmed",
+        "visibility": "private",
+        "inputEventVersion": "\"3594225514254430\"",
+        "scopeJSONExact": true,
+        "descriptionCanonicalized": true
+      },
+      "executionEnabled": false,
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "reason": "Sign-in followup executed with BLOCKED route; actualfivecalendarcreationlaterverifiedRESOLVED; no SMS sent"
+    }
+  ],
+  "retiredMappings": [
+    {
+      "actionId": "recovery",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "e1855130b8ee4f119346ab937924b296",
+      "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "storage",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "c2e502d5957d43a5b739852c2111e49b",
+      "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "resources",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "9f6fee005e404eaf870af6d63c70a369",
+      "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "engineering",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "20e428655d2d443ab3c686821d9b6c8c",
+      "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "distribution",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "597d93a27b1f41f1a00242054c89aae3",
+      "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "turkey",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "80bb983b6c61465f8544db1842d4bc78",
+      "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "campaigns",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "e6659bb5e3984ba680ad0355244bf00e",
+      "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "catalog",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "7299de231bb1449a865d231d7be1b3c1",
+      "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    },
+    {
+      "actionId": "farm",
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "20ab40b97eb6430782123b159b5233be",
+      "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"farm\",\n  \"runnerAutomationId\": \"Automation_4e145c1dafc08191821034be965324ae\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+      "executionEligibility": "HISTORY_ONLY_NO_NEW_CLAIMS",
+      "retiredAt": "2026-12-12T23:12:55.149Z",
+      "preservePinnedRunningClaims": true,
+      "providerRecordRetained": true
+    }
+  ],
+  "registeredCalendars": [
+    {
+      "id": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "name": "GS — Command & Recovery",
+      "timeZone": "America/Chicago",
+      "accessRole": "owner",
+      "purpose": "ACTIVE_PROCESSING"
+    },
+    {
+      "id": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "name": "GS — Production & Research",
+      "timeZone": "America/Chicago",
+      "accessRole": "owner",
+      "purpose": "ACTIVE_PROCESSING"
+    },
+    {
+      "id": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+      "name": "DadX — Commerce & Growth",
+      "timeZone": "America/Chicago",
+      "accessRole": "owner",
+      "purpose": "ACTIVE_PROCESSING"
+    },
+    {
+      "id": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "name": "GS — Distribution & Community",
+      "timeZone": "America/Chicago",
+      "accessRole": "owner",
+      "purpose": "ACTIVE_PROCESSING"
+    },
+    {
+      "id": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+      "name": "GS — Storage & Delivery",
+      "timeZone": "America/Chicago",
+      "accessRole": "owner",
+      "purpose": "ACTIVE_PROCESSING"
+    }
+  ],
+  "bootstrapHistoryCalendar": {
+    "id": "kjiles71@gmail.com",
+    "purpose": "HISTORY_ONLY",
+    "executionEligible": false
+  },
+  "configRevision": 2,
+  "transportMode": "DEDICATED_GOOGLE_CALENDARS"
 }
