@@ -1,9 +1,30 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1,
+  "revision": 2,
   "createdAt": "2026-12-12T21:38:08.881Z",
-  "occurrences": {},
+  "occurrences": {
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
+      "claimId": "bootstrap-proof-claim-20261212-1c97d305",
+      "actorSessionId": "GS-A0-20261210T200202000Z-1C97D305",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "executionMode": "INLINE_SUPPORT",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T21:46:44.422Z",
+      "leaseUntil": "2026-12-12T22:06:44.422Z",
+      "providerEventId": "6e274fcc8a0a4b6989e3c462229b71e8",
+      "providerOccurrenceStart": "2026-12-12T16:33:25-05:00",
+      "sourceRegistryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
+      "sourceStateBlobBeforeClaim": "797fd46edbcc101e71b437852c3e70a082f4be39",
+      "scope": "Exact read-only Calendar engine proof only",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "outcome": "INLINE_RUN_RETURNED",
+        "didWakeBackgroundWorker": false
+      }
+    }
+  },
   "dispatches": {},
   "uncertaintyBarriers": {},
   "adoption": {},
@@ -13,7 +34,7 @@
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
       "reservationId": "calendar-bootstrap-dispatch-20261212-1c97d305",
-      "state": "DISPATCH_REQUESTED",
+      "state": "INLINE_EXECUTION",
       "actionId": "bootstrap-proof",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z",
       "eventId": "6e274fcc8a0a4b6989e3c462229b71e8",
@@ -31,7 +52,9 @@
           "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
         }
       },
-      "scope": "Exact Calendar read-only bootstrap only; no external communication or production"
+      "scope": "Exact Calendar read-only bootstrap only; no external communication or production",
+      "actualActorSessionId": "GS-A0-20261210T200202000Z-1C97D305",
+      "claimId": "bootstrap-proof-claim-20261212-1c97d305"
     }
   },
   "actionCursors": {},
