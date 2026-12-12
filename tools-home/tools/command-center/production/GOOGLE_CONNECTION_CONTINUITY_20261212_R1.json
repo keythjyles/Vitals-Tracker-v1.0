@@ -1,0 +1,44 @@
+{
+  "schema": "GS-Google-Connection-Continuity-1",
+  "reference": "GS-GOOGLE-CONTINUITY-20261212-1C97D305",
+  "ownerAuthorization": "Current direct chat: maintain existing Google connection; acknowledge receipt or report missing message; email actual authorizations, timed response before SMS escalation; get working. Explicit one-shot timer authorized by this instruction.",
+  "createdAt": "2026-12-12T20:16:59.995Z",
+  "createdBy": "GS-A0-20261210T200202000Z-1C97D305",
+  "sourceOwnerMessage": {
+    "gmailMessageId": "1a26bcc43a900e3f",
+    "agentMailMessageId": "<CAPjP-2CQRADbbiKci4WRxYHMGB=xmc_E6i4F_wAfWbPXE=HBig@mail.gmail.com>",
+    "receivedAt": "2026-12-12T19:47:58Z",
+    "agentReceiptConfirmed": true,
+    "forwardedMessageId": "<010001a26bcdf13a-e6ac7f6c-0b4e-4b92-a7be-e621607c24e9-000000@email.amazonses.com>"
+  },
+  "bindings": {
+    "personalGmailConnector": "READ_OK_THIS_RUN",
+    "operationalGSReplyEmail": "LIVE_RELOAD_SHOWS_EMAIL_VERIFIED_AND_REPLIES_EMAIL",
+    "googleGeminiBrowser": "EXISTING_CHROME1_ACCOUNT_CHOOSER_ALL3_SAVED_GOOGLE_ACCOUNTS_SIGNED_OUT"
+  },
+  "status": "SIGNIN_REQUIRED_PREPARED",
+  "authScope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat.",
+  "blockedWork": "Reconcile existing Gemini Pro conversation and send already authorized bounded assignment-acknowledgment request once; no duplicate jobs.",
+  "responseWindowMinutes": 30,
+  "email": {
+    "status": "NOT_SENT",
+    "messageId": null,
+    "threadId": null,
+    "sentAt": null
+  },
+  "deadlineAt": null,
+  "timer": {
+    "status": "PREFLIGHT_REQUESTED"
+  },
+  "sms": {
+    "status": "NOT_SENT",
+    "recipientHandle": "keyth",
+    "subject": "GS Google authorization escalation 20261212 1C97D305",
+    "text": "Keyth, Google/Gemini sign-in is still unverified. Please check my authorization email and the secure sign-in step in ChatGPT. - GS00",
+    "receiptId": null
+  },
+  "resolutionEvidence": null,
+  "lastUpdatedAt": "2026-12-12T20:16:59.996Z",
+  "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
+  "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed."
+}
