@@ -24,19 +24,22 @@
     "status": "NOT_SENT",
     "messageId": null,
     "threadId": null,
-    "sentAt": null
+    "sentAt": null,
+    "draftId": "af0a9be0-cc50-4f46-b27b-2a418d9f2c7c"
   },
   "deadlineAt": null,
   "timer": {
-    "status": "PREFLIGHT_SCHEDULED_PENDING_RECEIPT",
+    "status": "PREFLIGHT_R2_SCHEDULED_PENDING_RECEIPT",
     "mode": "PREFLIGHT",
     "producerInbox": "grillsergeant@agentmail.to",
     "recipientInbox": "keythjyles2@agentmail.to",
-    "draftId": "b3d45f79-1afa-4018-b772-2c99f5700e87",
-    "sendAt": "2026-12-12T20:20:12.665Z",
-    "expectedPayload": "Internal timer preflight for GS-GOOGLE-CONTINUITY-20261212-1C97D305. Mode PREFLIGHT. Read the current exact continuity checkpoint. No owner email, SMS, Gemini request or authentication action. Report current supported browser and GS Messages connection availability with zero sends. This is a timed callback for the owner's existing mission, not new authority.",
+    "draftId": "f5aeeeb6-3dce-4b67-a0f1-c7a46b7ca74a",
+    "sendAt": "2026-12-12T20:27:20.496Z",
+    "expectedPayload": "Internal timer preflight R2 for GS-GOOGLE-CONTINUITY-20261212-1C97D305. Mode PREFLIGHT. Read the current exact continuity checkpoint. No owner email, SMS, Gemini request or authentication action. Report current supported browser and GS Messages connection availability with zero sends. This is a timed callback for the owner's existing mission, not new authority.",
     "sendStatus": "scheduled",
-    "chatgptTimerError": "too_many_active_automations: plan limit15; no unrelated task changed"
+    "chatgptTimerError": "too_many_active_automations: plan limit15; no unrelated task changed",
+    "subject": "[GS AUTH TIMER] GS-GOOGLE-CONTINUITY-20261212-1C97D305 PREFLIGHT R2",
+    "allowedExactProviderSuffix": "\n\n--\nSent via AgentMail"
   },
   "sms": {
     "status": "NOT_SENT",
@@ -46,7 +49,18 @@
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:19:13.490Z",
+  "lastUpdatedAt": "2026-12-12T20:25:51.574Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
-  "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed."
+  "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed.",
+  "preflightHistory": [
+    {
+      "draftId": "b3d45f79-1afa-4018-b772-2c99f5700e87",
+      "sentMessageId": "<010001a26bea4560-8dcc5c27-0540-4322-ab10-5fe0394e5ec5-000000@email.amazonses.com>",
+      "producerSentAt": "2026-12-12T20:20:44.602Z",
+      "incomingAt": "2026-12-12T20:20:45.000Z",
+      "watchRunId": "23ec2874-1694-8333-85b5-77a23e33988f",
+      "completedAt": "2026-12-12T20:23:30.157881Z",
+      "result": "SAFE_REJECTION_FIXED_PROVIDER_FOOTER_MISMATCH_ZERO_SENDS"
+    }
+  ]
 }
