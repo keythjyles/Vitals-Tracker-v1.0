@@ -16,7 +16,7 @@
     "operationalGSReplyEmail": "LIVE_RELOAD_SHOWS_EMAIL_VERIFIED_AND_REPLIES_EMAIL",
     "googleGeminiBrowser": "EXISTING_CHROME1_ACCOUNT_CHOOSER_ALL3_SAVED_GOOGLE_ACCOUNTS_SIGNED_OUT"
   },
-  "status": "SIGNIN_REQUIRED_PREPARED",
+  "status": "SIGNIN_REQUIRED_EMAIL_READY",
   "authScope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat.",
   "blockedWork": "Reconcile existing Gemini Pro conversation and send already authorized bounded assignment-acknowledgment request once; no duplicate jobs.",
   "responseWindowMinutes": 30,
@@ -25,11 +25,12 @@
     "messageId": null,
     "threadId": null,
     "sentAt": null,
-    "draftId": "af0a9be0-cc50-4f46-b27b-2a418d9f2c7c"
+    "draftId": "af0a9be0-cc50-4f46-b27b-2a418d9f2c7c",
+    "reviewedBodySha256": "9a1b71e016c7c322376b93d4529d9762a3f443527d4ac8bf3b5bda90de13b635"
   },
   "deadlineAt": null,
   "timer": {
-    "status": "PREFLIGHT_R2_SCHEDULED_PENDING_RECEIPT",
+    "status": "PREFLIGHT_R2_VERIFIED_COMPLETE",
     "mode": "PREFLIGHT",
     "producerInbox": "grillsergeant@agentmail.to",
     "recipientInbox": "keythjyles2@agentmail.to",
@@ -49,7 +50,7 @@
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:25:51.574Z",
+  "lastUpdatedAt": "2026-12-12T20:32:36.228Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
   "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed.",
   "preflightHistory": [
@@ -61,6 +62,30 @@
       "watchRunId": "23ec2874-1694-8333-85b5-77a23e33988f",
       "completedAt": "2026-12-12T20:23:30.157881Z",
       "result": "SAFE_REJECTION_FIXED_PROVIDER_FOOTER_MISMATCH_ZERO_SENDS"
+    },
+    {
+      "draftId": "f5aeeeb6-3dce-4b67-a0f1-c7a46b7ca74a",
+      "sentMessageId": "<010001a26bf0a768-c3bed361-683f-4148-9671-1dd7fe91feff-000000@email.amazonses.com>",
+      "producerSentAt": "2026-12-12T20:27:42.897Z",
+      "incomingAt": "2026-12-12T20:27:43.000Z",
+      "watchRunId": "ac7e4ef4-3b88-8323-8df5-ea63771c3999",
+      "completedAt": "2026-12-12T20:31:22.980819Z",
+      "result": "PASS_ZERO_SENDS_BROWSER_AVAILABLE_GOOGLE_SIGNED_OUT_GS_EMAIL_VERIFIED_SMS_CONFIGURED",
+      "exactWorkerResult": "Preflight verified: browser available; Gemini signed out; GS Messages email verified, SMS configured and app inbox ready. A transient connection error recovered on one reload. No email, SMS, Gemini prompt or authentication request was sent."
     }
-  ]
+  ],
+  "policy": {
+    "path": "tools-home/tools/command-center/methods/GOOGLE_CONNECTION_CONTINUITY_R1.md",
+    "sha256": "923c3c89a815c4c904e8105c20ec8101ebcdf163a352a1ee0731618b7b3845db",
+    "review": "production/GOOGLE_CONNECTION_CONTINUITY_REVIEW_20261212_R1.json"
+  },
+  "pendingOwnerAction": {
+    "reason": "Google account chooser explicitly shows all3 saved accounts signed out. Existing sign-in needed; not a missing broad permission.",
+    "browserId": "1",
+    "tabId": "1326793596",
+    "targetOrigin": "https://gemini.google.com",
+    "targetConversation": "https://gemini.google.com/app/bc7a36d22d14f173",
+    "controlStatus": "SECURE_ACCOUNT_CHOICE_PREPARED_NOT_YET_REQUESTED",
+    "scope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat."
+  }
 }
