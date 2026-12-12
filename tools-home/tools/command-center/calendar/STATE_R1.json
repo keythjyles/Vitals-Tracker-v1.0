@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 39,
+  "revision": 40,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -489,7 +489,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-12T23:40:09.815Z",
       "leaseUntil": "2026-12-13T00:00:09.815Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
@@ -507,7 +507,40 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "baselineNote": "22:42 first eligible elapsed slot; prior actual run started 22:40:02Z and completed 22:42:18Z with READ_NO_DUE, no prior claim. Coordinator inline dispatch did not wake target; current actual distinct native run started 23:38:27Z. Recovery 23:17:58 already recorded BLOCKED; actual coordinator run 4344c28b completed 23:32:03Z; no duplicate dispatch."
+      "baselineNote": "22:42 first eligible elapsed slot; prior actual run started 22:40:02Z and completed 22:42:18Z with READ_NO_DUE, no prior claim. Coordinator inline dispatch did not wake target; current actual distinct native run started 23:38:27Z. Recovery 23:17:58 already recorded BLOCKED; actual coordinator run 4344c28b completed 23:32:03Z; no duplicate dispatch.",
+      "completedAt": "2026-12-12T23:42:01.904Z",
+      "result": "Actual mapped production support action attempted. Current Command recovered after one read-only 502 retry; current authority, queue, own acknowledgment, prior R65 receipt, methods and operating instructions verified. Four CORRECTIONS and one BLOCKED remain. No eligible corrected source/export evidence; no new media artifact, delivery, approval or provider effect.",
+      "boardRead": {
+        "commit": "1feecb057e3c8a7b18616259c4085ca00fcea231",
+        "pushRun": 49041313599,
+        "firstJob": 150848169986,
+        "firstStatus": 502,
+        "retryJob": 150848492792,
+        "verified": true,
+        "revision": "0166278552a9ff80000000338214c31",
+        "catalogVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "ownAcknowledgmentCurrent": true
+      },
+      "boardRequests": {
+        "checkinCommit": "a6e0e673360aa98b34de3df2a75ebd8e4a1bc6fc",
+        "checkinBlob": "8c340ac94c0cd613475228f3055b20e1433fd9d7",
+        "eventId": "gs04-calendar-checkin-20261212-r66",
+        "pushRun": 49041539650,
+        "delivery": "PENDING_READBACK"
+      },
+      "blockers": [
+        "Strong Enough: exact local-byte-to-file_uri delivery capability previously denied; same connector contract observed, no new verified binding; preserve rejected R3 and saved recipe, no repeat render.",
+        "Confession B: exact active-family and recipient download-route evidence remains pending; Five Things B: exact finished version and independent acceptance remain pending per retained records."
+      ],
+      "nextCondition": "Reconcile actual own check-in receipt and changed original creator/Storage/reviewer evidence. No same-slot replay; next action must be due and independently authorized. Preserve stops, original owners, exact release/email approval, and no-spend/no-ad.",
+      "recoveryObservation": {
+        "nativeCoordinatorRun": "4344c28b-8970-832a-b070-9cabb741b8e7",
+        "completedAt": "2026-12-12T23:32:03.328544Z",
+        "occurrenceState": "BLOCKED",
+        "duplicateDispatch": false
+      },
+      "releaseGate": "No cover generation, publication, scheduling or expenditure. Current unique cover and verified exact owner email gate, narrowed retrospective cover scope, and manual Facebook hold preserved."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-12T23:37:00.000Z": {
       "claimId": "distribution-calendar-20261212-233700-r275",
@@ -976,10 +1009,10 @@
     },
     "Automation_175571b5dff081919f4a6cbf0bc5fa25": {
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
-      "observedAt": "2026-12-12T23:40:09.815Z",
+      "observedAt": "2026-12-12T23:42:01.904Z",
       "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "readmeBlob": "48f44aaa618c14408dbaa3b8f40e4810e7aca7a4",
-      "status": "READ_DUE_CLAIMED",
+      "status": "READ_DUE_EXECUTED_BLOCKED",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
       "inputEventVersion": "\"3594233540146558\"",
       "firstEligibleSlot": "2026-12-12T22:42:00.000Z",
@@ -990,7 +1023,8 @@
         "nextPageToken": null
       },
       "nativeRunId": "ca23b6ec-c664-8322-8363-a70e515b0f87",
-      "limit": "Native automation get returned 404 for own and coordinator run details. Coordinator current recovery occurrence already recorded BLOCKED; no duplicate invocation. No production slot elapsed at run snapshot."
+      "limit": "Native automation get returned 404 for own and coordinator run details. Coordinator current recovery occurrence already recorded BLOCKED; no duplicate invocation. No production slot elapsed at run snapshot.",
+      "claimId": "turkey-calendar-claim-20261212-224200-r66"
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "observedAt": "2026-12-12T23:18:51Z",
