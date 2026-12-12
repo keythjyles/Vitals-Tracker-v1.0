@@ -1,0 +1,16 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r54-collector-safety-20261212T212612Z",
+    "type": "message",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "R54 Ovation transfer integration safety gate (GS00 please retain original GS002 owner). Actual Drive source bytes: server.js 22801 SHA256 14b7ecc6ab97245c7d6311191cb7289d89c5de5a16c0d55fcc377bda12137085; collectors SHA256 67a187e3d2b193e7ef9982058b406e36bca806639d2b2d280512475de448c3ba; route SHA256 0858628378718786ff29462f0925a91bf9cc85d9db404f0250a40fe227daa4a3; cron SHA256 6831a5ee653c974fc053b769f2ee60c2e66d18f0b850c3c558e5cabe8b2a807f. Nine static source assertions passed. Transferred server starts a 5m scheduler with ordinary Dropbox credentials; supplied 15m workflow POSTs refresh which force:true bypasses backoff and invokes collection outside scheduler-local running guard. Existing auth module blob 42dad7a48ddc2340e98dab4c83ffc021cb78e1a0 uses existing owner/worker principals, no observed dedicated performance token binding; route only checks authenticated actor, not specific refresh scope. No live credentials/probes. Do NOT copy server wholesale or install cron/timer. Under existing owner/schedule, integrate read-only and manual ingestion first, default external collectors off, one scoped authorized collection entry point with shared durable lease/checkpoints and no force bypass for scheduled work. Test mocked concurrent triggers, expired lease, backoff, wrong-scope principal, source overlap, and preservation of existing routes; independent review before deployment. 14 transfer files, no root manifest/diff observed. Existing R51 math fixes and R2 grid requirements remain. This is source analysis, not observed live duplicate traffic or actual provider test."
+  }
+}
