@@ -1,7 +1,7 @@
 {
   "schema": "GS-Publication-Video-Cover-Register-1",
   "ownerDirective": "GS-FIRST-PAGE-COVERS-CORRECTION-20261212-FC4BC3F0",
-  "asOfUtc": "2026-12-12T23:33:04.311Z",
+  "asOfUtc": "2026-12-12T23:40:45.692Z",
   "scope": "Only remaining repeated-video covers in the owner's exact supplied first-page Facebook Content Library screenshot upload/25332.jpg. Keep all six current replacements; no rollback or automatic re-replacement.",
   "futurePolicy": {
     "distinctVerifiedVideoPerNativePublication": true,
@@ -473,6 +473,56 @@
       },
       "currentOwnerDisposition": "KEEP_CURRENT_NATIVE_COVER_NO_ROLLBACK_OR_REREPLACEMENT",
       "ownerArtisticAcceptance": "REJECTED_SIX_NEW_COVERS; existing technical/native evidence retained as historical"
+    },
+    {
+      "publicationId": "facebook:1375923085607491:122124326775509622",
+      "platform": "facebook",
+      "accountId": "1375923085607491",
+      "nativePostId": "122124326775509622",
+      "nativeVideoId": "1182287124167669",
+      "productionLabel": "Get Back Up — observed13.119274s football lesson",
+      "status": "EXISTING_COVER_CHANGED_AND_INDEPENDENTLY_NATIVE_VERIFIED",
+      "currentOwnerDisposition": "KEEP_CURRENT_C4_NO_REPLAY",
+      "sourceIdentity": {
+        "durationSeconds": 13.119274,
+        "masterId": null,
+        "sourceSha256": null,
+        "relationship": "Observed matching sequence/runtime to1072593079211386; exactbyteslineageUNVERIFIED"
+      },
+      "sameVideoAsOtherPublication": {
+        "status": "OBSERVED_MATCHING_SEQUENCE_RUNTIME_NOT_BYTE_PROOF",
+        "candidate": "facebook:1375923085607491:122124325881509622",
+        "retainCounterpart": true
+      },
+      "covers": [
+        {
+          "variantId": "FB-1182287124167669-PRIOR",
+          "description": "Matching original GETBACKUPSON/DROPDEADLESSON1cover",
+          "sha256": null,
+          "status": "OBSERVED_PRECHANGE"
+        },
+        {
+          "variantId": "FB-1182287124167669-SCREENPRINT-C4",
+          "sha256": "1cd9d46f0c8c5dd3d166766ea218c9a7aaefd602b0fcd22360f0651b5b999ab6",
+          "bytes": 2942567,
+          "fileName": "Get_Back_Up_FB_1182287124167669_Screenprint_C4.png",
+          "artIndependentQa": "Get_Back_Up_FB_1182287124167669_Screenprint_C4_Independent_QA.json",
+          "nativeIndependentQa": "Get_Back_Up_FB_1182287124167669_C4_Native_Grid_Independent_QA.json",
+          "ownerEmailMessageId": "1a26c925703c0a05",
+          "savedAtUtc": "2026-12-12T23:25:01.125Z",
+          "publicGridVerifiedAtUtc": "2026-12-12T23:28:31Z",
+          "ownerArtisticResponse": "Unobserved; independentartPASSisnotownerapproval"
+        }
+      ],
+      "observations": [
+        {
+          "source": "Actual publicFacebookprofiletile",
+          "observedAtUtc": "2026-12-12T23:26:20.753Z",
+          "viewsDisplay": "630",
+          "coverVariant": "C4",
+          "effect": "No causalviewershipclaim; earlierpublic619duringrunnotimmediatebaseline, BSS843crosspostedscopeunresolved"
+        }
+      ]
     }
   ],
   "pendingInventory": [
@@ -783,7 +833,7 @@
     "status": "SOURCE_MATCHED_ART_NOT_GENERATED"
   },
   "currentFirstPageProgress": {
-    "status": "FOOTBALL_C4_SAVED_FINAL_REPEAT_ART_READY_FOR_REVIEW",
+    "status": "FOOTBALL_C4_NATIVE_COMPLETE_GREEN_C2_BLOCKED_PENDING_EXACT_APPROVAL",
     "completed": {
       "schema": "GS-Native-Cover-Save-Receipt-1",
       "observedAtUtc": "2026-12-12T23:26:20.753Z",
@@ -849,7 +899,13 @@
       "candidate": "WoodcutC2",
       "sha256": "f25416bc23854176d652dab2bf77abf2e9f9944795e25cacec82f9def8779a18",
       "nativeInstalled": false,
-      "scope": "Only this remaining pair; retain pinned counterpart, footballC4 and prior six."
+      "scope": "Only this remaining pair; retain pinned counterpart, footballC4 and prior six.",
+      "status": "BLOCKED_AUTOMATIC_APPROVAL_REVIEW",
+      "ownerEmailMessageId": "1a26c9bcc3d3fe72",
+      "ownerEmailExactBodyAndAttachmentsVerified": true,
+      "approvalCheckpoint": "production/GREEN_COVER_APPROVAL_CHECKPOINT_20261212_FC4BC3F0.json",
+      "decisionRef": "GS-FIRSTPAGE-GREEN-COVER-APPROVAL-20261212-FC4BC3F0",
+      "blockedReason": "Exact emailed art approval not observed; auto-review rejected upload. No workaround or furthernativeattempt untilactualexactapproval."
     }
   }
 }
