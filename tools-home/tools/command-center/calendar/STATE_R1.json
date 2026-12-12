@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 30,
+  "revision": 31,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -701,7 +701,7 @@
     },
     "coord-resources-recovery-20261212-232326": {
       "reservationId": "coord-resources-recovery-20261212-232326",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "resources",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-12T23:23:26.000Z",
       "eventId": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261212",
@@ -723,7 +723,26 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing mapped due worker only; preserve all stops and no spending/publication.",
-      "priorReservationReconciliation": "Prior inline outcome preserved; different actual completed run observed before new slot."
+      "priorReservationReconciliation": "Prior inline outcome preserved; different actual completed run observed before new slot.",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "c0588e2f-94c4-8325-991f-2f031c66a12c",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T23:23:26Z",
+        "started_at": "2026-12-12T23:18:50.956368Z",
+        "completed_at": "2026-12-12T23:21:13.310829Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b1a44a3-2904-83ea-8cf7-6b97f866e4b5"
+        }
+      },
+      "outcome": "BLOCKED",
+      "result": "Inline instructions only; no target ownership or provider execution assumed.",
+      "nextCondition": "Reconcile actual target state; do not repeat exact slot."
     }
   },
   "uncertaintyBarriers": {},
@@ -842,7 +861,7 @@
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261212-232326",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "resources",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-12T23:23:26.000Z",
       "eventId": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261212",
@@ -864,7 +883,26 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing mapped due worker only; preserve all stops and no spending/publication.",
-      "priorReservationReconciliation": "Prior inline outcome preserved; different actual completed run observed before new slot."
+      "priorReservationReconciliation": "Prior inline outcome preserved; different actual completed run observed before new slot.",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "c0588e2f-94c4-8325-991f-2f031c66a12c",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T23:23:26Z",
+        "started_at": "2026-12-12T23:18:50.956368Z",
+        "completed_at": "2026-12-12T23:21:13.310829Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b1a44a3-2904-83ea-8cf7-6b97f866e4b5"
+        }
+      },
+      "outcome": "BLOCKED",
+      "result": "Inline instructions only; no target ownership or provider execution assumed.",
+      "nextCondition": "Reconcile actual target state; do not repeat exact slot."
     },
     "Automation_7ebde98803f48191b502df06cf696bd9": {
       "reservationId": "coord-engineering-recovery-20261212-222700",
