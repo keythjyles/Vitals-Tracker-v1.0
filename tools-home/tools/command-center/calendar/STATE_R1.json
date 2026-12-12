@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 13,
+  "revision": 14,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -281,7 +281,7 @@
     },
     "coord-resources-recovery-20261212-222326": {
       "reservationId": "coord-resources-recovery-20261212-222326",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "resources",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-12T22:23:26.000Z",
       "eventId": "9f6fee005e404eaf870af6d63c70a369_20261212",
@@ -302,7 +302,29 @@
         }
       },
       "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
-      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending"
+      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true,
+        "didWakeBackgroundWorker": false
+      },
+      "nativeAfterRun": {
+        "id": "b7350e3f-bd78-8325-a08d-7d3cb9d648a8",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:23:26Z",
+        "started_at": "2026-12-12T22:18:50.095893Z",
+        "completed_at": "2026-12-12T22:21:02.934431Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b1a44a3-2904-83ea-8cf7-6b97f866e4b5"
+        }
+      },
+      "result": "Inline instructions returned, not a background worker wake; no other actor identity or work borrowed.",
+      "nextCondition": "Actual target must claim own due occurrence under its identity; do not reinvoke exact slot.",
+      "resolvedAt": "2026-12-12T22:38:14.287Z"
     },
     "coord-engineering-recovery-20261212-222700": {
       "reservationId": "coord-engineering-recovery-20261212-222700",
@@ -426,7 +448,7 @@
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261212-222326",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "resources",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-12T22:23:26.000Z",
       "eventId": "9f6fee005e404eaf870af6d63c70a369_20261212",
@@ -447,7 +469,29 @@
         }
       },
       "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
-      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending"
+      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true,
+        "didWakeBackgroundWorker": false
+      },
+      "nativeAfterRun": {
+        "id": "b7350e3f-bd78-8325-a08d-7d3cb9d648a8",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:23:26Z",
+        "started_at": "2026-12-12T22:18:50.095893Z",
+        "completed_at": "2026-12-12T22:21:02.934431Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b1a44a3-2904-83ea-8cf7-6b97f866e4b5"
+        }
+      },
+      "result": "Inline instructions returned, not a background worker wake; no other actor identity or work borrowed.",
+      "nextCondition": "Actual target must claim own due occurrence under its identity; do not reinvoke exact slot.",
+      "resolvedAt": "2026-12-12T22:38:14.287Z"
     },
     "Automation_7ebde98803f48191b502df06cf696bd9": {
       "reservationId": "coord-engineering-recovery-20261212-222700",
