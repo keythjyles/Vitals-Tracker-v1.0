@@ -75,3 +75,8 @@ Existing coordinator and Resource Optimization executions monitor current acknow
 - [December11 Drive incident](examples/DRIVE_DOWNLOAD_RECOVERY_20261211.json) preserves old/current file IDs and distinguishes observed download permission from unconfirmed phone save. The [exact supplement review](examples/DRIVE_DOWNLOAD_DELIVERY_R1_REVIEW.json) is a text/evidence review, not a phone-download certification.
 - [Derivative1.0.0](DERIVATIVE_R1.md) retains the original experimental recipe, source-preservation and individual-cover process. Its historical three-method catalog statement describes that initial version; current applicability is the table above.
 
+
+
+## Individual art for every publication — owner update December 12, 2026
+
+Reference GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0. Apply [Unique publication videos, posters and cover observations R1](UNIQUE_PUBLICATION_POSTERS_AND_OBSERVATIONS_R1.md) alongside the existing release/email gate and production-lineage model. Existing public videos get distinct new cover variants in place; every future native publication requires a distinct verified video version and newly created poster. Preserve exact publication/video/cover identities and comparable observations, original numbered owners and current Calendar processing. Used catalog and method versions are unchanged.
