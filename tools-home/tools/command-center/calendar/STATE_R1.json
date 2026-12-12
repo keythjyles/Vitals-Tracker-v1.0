@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 23,
+  "revision": 24,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -520,7 +520,7 @@
     },
     "storage-recovery-20261212-231758-r52": {
       "reservationId": "storage-recovery-20261212-231758-r52",
-      "state": "DISPATCH_REQUESTED",
+      "state": "DISPATCHED_RUNNING",
       "actionId": "recovery",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T23:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -542,7 +542,24 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing coordinator due recovery only; no role transfer/release/spend",
-      "priorReservationReconciliation": "Prior22:17inline preserved; fresh actual coordinator run38c62d0b started22:33:48 completed22:40:23 independently proves later real execution. New23:17slot only."
+      "priorReservationReconciliation": "Prior22:17inline preserved; fresh actual coordinator run38c62d0b started22:33:48 completed22:40:23 independently proves later real execution. New23:17slot only.",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "message": "Immediate run requested. The saved schedule is unchanged.",
+        "asynchronous": true,
+        "inlineRunReturned": false
+      },
+      "nativeAfterRun": {
+        "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
+        "recorded_status": "in_progress",
+        "scheduled_for": "2026-12-12T23:25:02.565291Z",
+        "started_at": "2026-12-12T23:25:04.956301Z",
+        "completed_at": null,
+        "chat_ref": null
+      },
+      "result": "One native request followed by actual NEW in_progress target4344c28b started23:25:04.956301Z; no completion/delivery claim. Preserve lock until native reconciliation.",
+      "nextCondition": "Actual coordinator owns recovery processing; do not reinvoke while in_progress or uncertain."
     }
   },
   "uncertaintyBarriers": {},
@@ -618,7 +635,7 @@
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
       "reservationId": "storage-recovery-20261212-231758-r52",
-      "state": "DISPATCH_REQUESTED",
+      "state": "DISPATCHED_RUNNING",
       "actionId": "recovery",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T23:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -640,7 +657,24 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing coordinator due recovery only; no role transfer/release/spend",
-      "priorReservationReconciliation": "Prior22:17inline preserved; fresh actual coordinator run38c62d0b started22:33:48 completed22:40:23 independently proves later real execution. New23:17slot only."
+      "priorReservationReconciliation": "Prior22:17inline preserved; fresh actual coordinator run38c62d0b started22:33:48 completed22:40:23 independently proves later real execution. New23:17slot only.",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "message": "Immediate run requested. The saved schedule is unchanged.",
+        "asynchronous": true,
+        "inlineRunReturned": false
+      },
+      "nativeAfterRun": {
+        "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
+        "recorded_status": "in_progress",
+        "scheduled_for": "2026-12-12T23:25:02.565291Z",
+        "started_at": "2026-12-12T23:25:04.956301Z",
+        "completed_at": null,
+        "chat_ref": null
+      },
+      "result": "One native request followed by actual NEW in_progress target4344c28b started23:25:04.956301Z; no completion/delivery claim. Preserve lock until native reconciliation.",
+      "nextCondition": "Actual coordinator owns recovery processing; do not reinvoke while in_progress or uncertain."
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261212-222326",
