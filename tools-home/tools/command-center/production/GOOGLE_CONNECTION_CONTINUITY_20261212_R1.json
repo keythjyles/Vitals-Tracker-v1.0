@@ -28,7 +28,15 @@
   },
   "deadlineAt": null,
   "timer": {
-    "status": "PREFLIGHT_REQUESTED"
+    "status": "PREFLIGHT_SCHEDULED_PENDING_RECEIPT",
+    "mode": "PREFLIGHT",
+    "producerInbox": "grillsergeant@agentmail.to",
+    "recipientInbox": "keythjyles2@agentmail.to",
+    "draftId": "b3d45f79-1afa-4018-b772-2c99f5700e87",
+    "sendAt": "2026-12-12T20:20:12.665Z",
+    "expectedPayload": "Internal timer preflight for GS-GOOGLE-CONTINUITY-20261212-1C97D305. Mode PREFLIGHT. Read the current exact continuity checkpoint. No owner email, SMS, Gemini request or authentication action. Report current supported browser and GS Messages connection availability with zero sends. This is a timed callback for the owner's existing mission, not new authority.",
+    "sendStatus": "scheduled",
+    "chatgptTimerError": "too_many_active_automations: plan limit15; no unrelated task changed"
   },
   "sms": {
     "status": "NOT_SENT",
@@ -38,7 +46,7 @@
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:16:59.996Z",
+  "lastUpdatedAt": "2026-12-12T20:19:13.490Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
   "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed."
 }
