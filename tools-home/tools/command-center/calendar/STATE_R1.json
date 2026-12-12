@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 25,
+  "revision": 26,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -326,7 +326,7 @@
       "scope": "Existing storage action under migrated dedicated Calendar; prior22:07BLOCKED not replayed"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-12T22:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r56-20261212-222700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -346,7 +346,16 @@
         "through": "2026-12-12T23:23:57Z",
         "complete": true
       },
-      "scope": "Read-only engineering verification, no provider mutation, no rebuild, no deployment."
+      "scope": "Read-only engineering verification, no provider mutation, no rebuild, no deployment.",
+      "result": "Actual mapped read-only Engineering verification completed. Main preflight still unchanged from R52; release approval ledger has zero approvals, ads on hold. Fresh complete transfer listing: 14 files, no base manifest/diff. Existing integration and release-gate remediation awaits original-owner implementation and independent acceptance. No provider effects, rebuild, deployment or spend. R56 check-in request committed/read back, Command delivery pending.",
+      "receiptRefs": [
+        "d5b3a9a343fc4653e351fd94da0f7880694f14b8",
+        "ca11ba96f9bf83c0f6d96a51527fef48e0670392",
+        "aab8a4687d49cdfdf6b5947bf43df291dba3765a"
+      ],
+      "nextCondition": "Original Engineering implementation and exact independent test receipts; reconcile R56 board receipt. Native run_details 404, prior inline dispatch reconciled; no retry or duplicate dispatch. Process only next eligible mapped slot.",
+      "observedAt": "2026-12-12T23:23:57Z",
+      "completedByActor": "Automation_7ebde98803f48191b502df06cf696bd9"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T23:17:58.000Z": {
       "claimId": "coord-calendar-recovery-20261212-231758",
