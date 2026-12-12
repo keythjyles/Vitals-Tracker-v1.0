@@ -1,0 +1,26 @@
+{
+  "schema": "GS-Calendar-Independent-Review-1",
+  "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
+  "reviewer": "/root/thumbnail_method_report_review",
+  "at": "2026-12-12T21:45:30.252Z",
+  "status": "PASS_CONFIGURATION_READY_FOR_EXACT_READ_ONLY_BOOTSTRAP",
+  "reviewed": {
+    "readmeBlob": "15541b4ca8e2eb48787b260bb4e1060c9020531d",
+    "preparedRegistryBlob": "c60a178d02b2bf92a96556532559069f4b178b92",
+    "stateBlob": "d66503bd4c65622ff6374db3be5def6a6cefd3c0",
+    "liveCalendarEvents": 10,
+    "liveWorkerPrefixes": 9
+  },
+  "findings": [
+    "All10 exact Calendar IDs confirmed/private/owner-only/remindersoff; exact descriptions/recurrences match",
+    "Full-outage cursors and unresolved dated work retained",
+    "Unresolved running/dispatch/provider effects block later slots until reconciled",
+    "One CAS reservation per target shared across survivors; dispatch separate from executor claim",
+    "ClaimId and actual actor ownership checked before final write",
+    "Catalog18:30Chicago/farmMonday01:00 preserved across2027DST; hourly UTC keys distinguish repeated fall hour"
+  ],
+  "limits": [
+    "No actual Calendar runner execution certified yet",
+    "Original pre-prefix bytes/settings preservation creator-verified; independent current prefix/count checks only, no independent before-snapshot"
+  ]
+}
