@@ -605,32 +605,16 @@
     "nextAction": "Original builder ED0C3557 and commerce4FBB9E02 reconcile merchant Collective install/import requirement and prior notice, verify actual supplier-linked product and checkout without order. Coordinator reconcile exact commerce L2 event before retry; retain current Printify link and no new sign-in/spend."
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-11T23:38:55Z",
+    "at": "2026-12-12T00:40:16Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261211-233349",
-    "boardRevision": "01662640ce0208c0000000338214c31",
-    "boardReadRun": 48899034450,
-    "boardReadJob": 150385030763,
-    "results": "Fresh Shopify EXACT 0/no next page; M0–M3 remain CRITICAL. First-product recovery L2 submitted, delivery receipts not verified. No new merchant action or spending. Subsequent receipt reconciliation: Original builder confirmed; commerce request returned 502, reconcile exact ID before retry.",
-    "nextAction": "Existing builder and commerce reconcile supplier import and checkout; verify exact L2 receipts before any retry.",
-    "routes": [
-      {
-        "eventId": "coord-dadx-first-product-l2-20261211-builder",
-        "commit": "b9913422179fe65b107c83ec615572ec53849109",
-        "run": 48899398886,
-        "job": 150386294962,
-        "state": "BOARD_DELIVERY_VERIFIED",
-        "persisted": true,
-        "readbackVerified": true
-      },
-      {
-        "eventId": "coord-dadx-first-product-l2-20261211-commerce",
-        "commit": "8555598b6cff5ee47f6239b37193c1b8aadcfc69",
-        "run": 48899404121,
-        "job": 150386281893,
-        "state": "HTTP502_PERSISTENCE_UNCONFIRMED"
-      }
-    ]
+    "runRef": "coordinator-20261212-003348",
+    "boardRevision": "0166264deb261140000000338214c31",
+    "boardReadRun": 48906937744,
+    "boardReadJob": 150412220044,
+    "count": 0,
+    "precision": "EXACT",
+    "hasNextPage": false,
+    "result": "Fresh Shopify count EXACT 0; M0-M3 critical, first-product recovery L2 builder confirmed in current board; commerce L2 502 still no matching current receipt, no replay. Basic active per watchdog 00:18:50Z, supplier apps absent per 23:18Z audit; no fresh app/checkout verification. No new generic approval request."
   },
-  "updatedAt": "2026-12-12T00:18:50Z"
+  "updatedAt": "2026-12-12T00:40:16Z"
 }
