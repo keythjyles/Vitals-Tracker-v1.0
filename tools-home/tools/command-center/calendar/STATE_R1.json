@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 3,
+  "revision": 4,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27,11 +27,33 @@
       "receiptPath": "tools-home/tools/command-center/calendar/BOOTSTRAP_RECEIPT_R1.json",
       "receiptCommit": "6eea10f3e88086e05cc36124bc87bd1979b3b9bb",
       "result": "Actual Calendar-driven read-only processing completed under real inline GS00 identity"
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T21:47:00.000Z": {
+      "claimId": "gs05-calendar-20261212-214700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T21:49:58.010Z",
+      "leaseUntil": "2026-12-12T22:09:58.010Z",
+      "providerEventId": "e6659bb5e3984ba680ad0355244bf00e_20261212",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-12T21:47:00.000Z",
+      "inputEventVersion": "\"3594222707472926\"",
+      "sourceRegistryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
+      "sourceStateBlobBeforeClaim": "38960b6e5d16cf80ccf4fb44bd4396ef83821bac",
+      "scope": "Existing GS05 campaign and private performance collection; no spend or release."
     }
   },
   "dispatches": {},
   "uncertaintyBarriers": {},
-  "adoption": {},
+  "adoption": {
+    "Automation_b88fcf6b34388191a53721a624c7ea7b": {
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "observedAt": "2026-12-12T21:49:58.010Z",
+      "registryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
+      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T21:47:00.000Z"
+    }
+  },
   "notes": [
     "PREPARED; no calendar action executed yet. Prior Gemini connection incident remains canceled."
   ],
@@ -64,6 +86,8 @@
       "receiptPath": "tools-home/tools/command-center/calendar/BOOTSTRAP_RECEIPT_R1.json"
     }
   },
-  "actionCursors": {},
+  "actionCursors": {
+    "campaigns": "2026-12-12T21:48:30Z"
+  },
   "pendingDated": {}
 }
