@@ -80,3 +80,6 @@ Existing coordinator and Resource Optimization executions monitor current acknow
 ## Individual art for every publication — owner update December 12, 2026
 
 Reference GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0. Apply [Unique publication videos, posters and cover observations R1](UNIQUE_PUBLICATION_POSTERS_AND_OBSERVATIONS_R1.md) alongside the existing release/email gate and production-lineage model. Existing public videos get distinct new cover variants in place; every future native publication requires a distinct verified video version and newly created poster. Preserve exact publication/video/cover identities and comparable observations, original numbered owners and current Calendar processing. Used catalog and method versions are unchanged.
+
+
+Current poster style and continuation: [GS poster lettering R1](GS_POSTER_LETTERING_R1.md); [six native-publication histories and observations](../production/PUBLICATION_POSTER_REFRESH_20261212_FC4BC3F0.json); [remaining individual-art refresh queue](../production/COVER_REFRESH_QUEUE_20261212_FC4BC3F0.json). Actual native art, individual owner email and future release approval are separate receipts. Existing Calendar/Distribution ownership remains.
