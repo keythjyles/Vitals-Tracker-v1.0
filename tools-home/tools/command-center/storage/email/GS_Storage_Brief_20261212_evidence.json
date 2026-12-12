@@ -1,0 +1,121 @@
+{
+  "reportId": "GS-STORAGE-20261212-D01",
+  "observationAt": "2026-12-12T20:23:10Z",
+  "reportPeriodEnd": "2026-12-12T20:23:10Z",
+  "boardRev": "01662755c077b780000000338214c31",
+  "storageRev": "0166264d8c8f3030000000338214c31",
+  "storageUpdatedAt": "2026-12-12T00:25:31.731Z",
+  "totals": {
+    "totalIndexedFiles": 42875,
+    "indexedBytes": null,
+    "knownIndexedBytes": 172664498493,
+    "cleanupCandidates": 0,
+    "recoverableStorageBytes": 0,
+    "storageReclaimedBytes": 11268096,
+    "quarantinedAssets": 2,
+    "permanentAssetsPreserved": 1242,
+    "unresolvedClassificationIssues": 2671,
+    "crossProviderDuplicateGroups": 16,
+    "verifiedReclaimedBytes": 11268096,
+    "actualReclaimedBytes": null
+  },
+  "catalogTotals": {
+    "totalIndexedFiles": 6733,
+    "indexedBytes": null,
+    "knownIndexedBytes": 51309078513,
+    "cleanupCandidates": 0,
+    "recoverableStorageBytes": 0,
+    "storageReclaimedBytes": 11268096,
+    "quarantinedAssets": 2,
+    "permanentAssetsPreserved": 1242,
+    "unresolvedClassificationIssues": 2671,
+    "crossProviderDuplicateGroups": 16
+  },
+  "providers": {
+    "library": {
+      "gsIndexedFiles": 2431,
+      "gsIndexedBytes": 29072239184,
+      "observedAt": "2026-12-06T18:30:59.212948+00:00",
+      "scope": "Reachable recursive root live listing; prior versions, trash and hidden provider storage not enumerated",
+      "capacityBytes": null,
+      "totalStorageUsedBytes": null
+    },
+    "dropbox": {
+      "gsIndexedFiles": 2280,
+      "gsIndexedBytes": 688463664,
+      "observedAt": "2026-12-06T19:30:02.897Z",
+      "scope": "Reachable account recursive root; prior revisions and Trash excluded",
+      "capacityBytes": null,
+      "totalStorageUsedBytes": null
+    },
+    "google_drive": {
+      "gsIndexedFiles": 431,
+      "gsIndexedBytes": 20282826887,
+      "observedAt": "2026-12-06T18:41:41.711041+00:00",
+      "scope": "Exhaustive paginated recursive My Drive traversal for both connected accounts, plus exact current five-unit shared review container. No shared drives returned. Arbitrary shared-with-me, orphaned or trashed items outside known trees are not claimed exhaustive.",
+      "capacityBytes": null,
+      "totalStorageUsedBytes": null
+    },
+    "scratch": {
+      "gsIndexedFiles": 202,
+      "gsIndexedBytes": 784797844,
+      "observedAt": "2026-12-06T18:36:14.458900+00:00",
+      "scope": "Visible regular files under /workspace/scratch and /tmp, excluding hidden files/directories, installed dependencies, caches, build outputs and symlinks; used/capacity refers to entire shared machine filesystem, not GS-onlyquota.",
+      "capacityBytes": 20957446144,
+      "totalStorageUsedBytes": 6451064832
+    },
+    "github": {
+      "gsIndexedFiles": 1236,
+      "gsIndexedBytes": 480750934,
+      "observedAt": "2026-12-06T18:54:22.725499+00:00",
+      "scope": "Current main commit tree only; history, LFS, workflow artifacts and billed quota excluded.",
+      "capacityBytes": null,
+      "totalStorageUsedBytes": null
+    },
+    "render": {
+      "gsIndexedFiles": 0,
+      "gsIndexedBytes": 0,
+      "observedAt": "2026-12-06T18:54:22.725499+00:00",
+      "scope": "Existing GS media and voice services identified. No provider disk/file inventory API exposed by the connected Render tools.",
+      "capacityBytes": null,
+      "totalStorageUsedBytes": null
+    },
+    "descript": {
+      "gsIndexedFiles": 69,
+      "gsIndexedBytes": null,
+      "observedAt": "2026-12-06T18:52:04.199819+00:00",
+      "scope": "All32 listed projects inspected. Media identity is local to a project/display path; no file ID or content hash exposes global deduplication. Drive media outside projects not exhaustively enumerated.",
+      "capacityBytes": null,
+      "totalStorageUsedBytes": null
+    },
+    "heygen": {
+      "gsIndexedFiles": 84,
+      "gsIndexedBytes": null,
+      "observedAt": "2026-12-06T18:52:04.199819+00:00",
+      "scope": "Generated videos, lipsync/translation/clipping jobs, private avatar groups/looks and voices enumerated. Lipsync and translation lists expose the same auxiliary jobID and are counted once. Uploaded asset-library contents and generated still images without an enumerator are not claimed complete.",
+      "capacityBytes": null,
+      "totalStorageUsedBytes": null
+    }
+  },
+  "previousDaily": {
+    "records": 6727,
+    "knownBytes": 51032650103
+  },
+  "delta": {
+    "records": 6,
+    "knownBytes": 276428410
+  },
+  "cleanupCandidateManifest": "storage-plan-20261212-r29-bzs2n9c6; empty0files/0bytes",
+  "retainedProductionCumulativeSavings": null,
+  "today": {
+    "removedFiles": 0,
+    "measuredReclamationBytes": 0,
+    "newSpendingUSD": 0
+  },
+  "sentReconciliation": "Actual Sent subject list since Dec12 midnight Central0; stable full-text GS-STORAGE-20261212 search0; no pagination",
+  "limits": [
+    "Historical provider scopes, not fresh account scans",
+    "No client rendering test",
+    "Independent review/send/method verification tracked separately"
+  ]
+}
