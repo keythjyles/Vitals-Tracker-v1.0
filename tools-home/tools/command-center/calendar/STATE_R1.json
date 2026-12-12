@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 28,
+  "revision": 29,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -653,7 +653,7 @@
     },
     "coord-distribution-recovery-20261212-223700": {
       "reservationId": "coord-distribution-recovery-20261212-223700",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "distribution",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-12T22:37:00.000Z",
       "eventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261212",
@@ -675,7 +675,29 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing Distribution due action only; current first-page scope and exact release approvals remain; no transfer",
-      "coalescedRoutineRange": "2026-12-12T22:37:00Z latest due at observation; earlier preactivation excluded"
+      "coalescedRoutineRange": "2026-12-12T22:37:00Z latest due at observation; earlier preactivation excluded",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true,
+        "didWakeBackgroundWorker": false
+      },
+      "nativeAfterRun": {
+        "id": "3f88ebb3-f9c0-8328-ae9d-aeb0baa36628",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T21:37:00Z",
+        "started_at": "2026-12-12T21:39:18.783534Z",
+        "completed_at": "2026-12-12T21:41:38.728674Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18f7ab-ff44-83ea-972a-6260f1a1d517"
+        }
+      },
+      "result": "Inline request returned without new native run; no Distribution identity adopted or provider action attempted.",
+      "nextCondition": "Actual Distribution runner must claim current due work; no repeat of this exact dispatch slot.",
+      "resolvedAt": "2026-12-12T23:29:00Z"
     }
   },
   "uncertaintyBarriers": {},
@@ -888,7 +910,7 @@
     },
     "Automation_ce7f857340408191b2b8aaa5debbfd60": {
       "reservationId": "coord-distribution-recovery-20261212-223700",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "distribution",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-12T22:37:00.000Z",
       "eventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261212",
@@ -910,7 +932,29 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "scope": "Existing Distribution due action only; current first-page scope and exact release approvals remain; no transfer",
-      "coalescedRoutineRange": "2026-12-12T22:37:00Z latest due at observation; earlier preactivation excluded"
+      "coalescedRoutineRange": "2026-12-12T22:37:00Z latest due at observation; earlier preactivation excluded",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true,
+        "didWakeBackgroundWorker": false
+      },
+      "nativeAfterRun": {
+        "id": "3f88ebb3-f9c0-8328-ae9d-aeb0baa36628",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T21:37:00Z",
+        "started_at": "2026-12-12T21:39:18.783534Z",
+        "completed_at": "2026-12-12T21:41:38.728674Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18f7ab-ff44-83ea-972a-6260f1a1d517"
+        }
+      },
+      "result": "Inline request returned without new native run; no Distribution identity adopted or provider action attempted.",
+      "nextCondition": "Actual Distribution runner must claim current due work; no repeat of this exact dispatch slot.",
+      "resolvedAt": "2026-12-12T23:29:00Z"
     }
   },
   "actionCursors": {
