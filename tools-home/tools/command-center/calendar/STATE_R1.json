@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 43,
+  "revision": 44,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -627,7 +627,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-12T23:50:26.028Z",
       "leaseUntil": "2026-12-13T00:10:26.028Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -646,7 +646,29 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-12T22:47:00.000Z missed routine slot; coalesced to 23:47Z",
-      "recovery": "Latest recovery slot already terminal BLOCKED; existing prior campaign dispatch COMPLETE_INLINE with no provider effects; no duplicate invocation."
+      "recovery": "Latest recovery slot already terminal BLOCKED; existing prior campaign dispatch COMPLETE_INLINE with no provider effects; no duplicate invocation.",
+      "completedAt": "2026-12-12T23:51:46.600Z",
+      "result": "Three mapped queries executed, all 416 raw rows unchanged; private native document exact text/hash and ownership verified. No broader completion claim.",
+      "sourceReceipt": {
+        "documentId": "1kJHNeFa5WOWi2Fy-K7NPjph9N513iNTQF642GMdC-QI",
+        "revision": "AIABs59vAI32rSdqMyD4hMUHp8zy0za1q79NIZXcNq2WC-OhrXkAeRWkx9GeOkPqgHxhz2VJ6wiWCCBbYsVp2IGe73H9y-od6X0qcpC5Q_8",
+        "observedAt": "2026-12-12T23:50:52.376Z",
+        "bytes": 130991,
+        "sha256": "563544a7217d8272175524fa016f77d989576f586dcabbc50e6622c4ffb6d35c",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 3
+      },
+      "boardRequests": {
+        "methodUseCommit": "46241775e0e965a3f2b9b5e588463371ec92a230",
+        "checkinCommit": "ff07c9de0aac98df54df0383ec677658b38504e5",
+        "delivery": "PENDING_READBACK"
+      },
+      "blockers": [
+        "Tracker ingestion and independent method review not verified; native advertising suspension unverified."
+      ],
+      "nextCondition": "Reconcile intake/review and board receipts; do not repeat this slot. Next new Calendar-authorized slot only.",
+      "releaseGate": "Unique-cover and verified owner email; no release or spend."
     }
   },
   "dispatches": {
