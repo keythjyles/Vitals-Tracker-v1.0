@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 0,
+  "revision": 1,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {},
   "dispatches": {},
@@ -10,7 +10,30 @@
   "notes": [
     "PREPARED; no calendar action executed yet. Prior Gemini connection incident remains canceled."
   ],
-  "targetDispatches": {},
+  "targetDispatches": {
+    "6b0d936a65a48191bdf9d232a41e426e": {
+      "reservationId": "calendar-bootstrap-dispatch-20261212-1c97d305",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "bootstrap-proof",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z",
+      "eventId": "6e274fcc8a0a4b6989e3c462229b71e8",
+      "actorSessionId": "GS-A0-20261210T200202000Z-1C97D305",
+      "targetAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedAt": "2026-12-12T21:45:35.585Z",
+      "nativeBeforeRun": {
+        "id": "50b45e8e-bbe0-8331-939e-5bb040095eca",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T21:17:58Z",
+        "started_at": "2026-12-12T21:33:48.218740Z",
+        "completed_at": "2026-12-12T21:37:54.362991Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "scope": "Exact Calendar read-only bootstrap only; no external communication or production"
+    }
+  },
   "actionCursors": {},
   "pendingDated": {}
 }
