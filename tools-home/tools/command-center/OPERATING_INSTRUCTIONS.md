@@ -1,3 +1,14 @@
+## Masters, cuts, derivatives and reusable recipes — owner clarification December 12, 2026
+
+Reference **GS-PRODUCTION-MODEL-20261212-1C97D305**. Follow [Masters, editorial cuts, derivatives and reusable recipes R1](methods/MASTER_CUT_DERIVATIVE_MODEL_R1.md) and its [illustrative lineage examples](methods/MASTER_CUT_DERIVATIVE_EXAMPLES_R1.json).
+
+A master is an established editorial composition. A material editorial cut creates a new master while retaining exact source provenance. A derivative is the automated application of a selected recipe to an exact master. Recipes are reusable processing instructions, independent of lineage: A1 from Master A and B1 from Master B may use the same R1 or different recipes, with separate source identities and publication baselines.
+
+The automation goal covers source/recipe resolution, application, render, validation, lineage preservation and finished-artifact production without routine manual editing. Editorial cut decisions stay with the existing editorial owner. Independent quality verification and current release permissions remain; render success or reused recipe approval does not authorize scheduling/publication.
+
+Preserve immutable sources, used catalog/method versions, protected Recipe01 and existing families, owners, workers and schedules. This is an owner-defined methods supplement; actual engine field support and complete automation still require implementation evidence and independent verification by existing Engineering.
+
+
 ## P0 unique covers and email approval before scheduling — owner update December 12, 2026
 
 Reference **GS-RELEASE-COVER-APPROVAL-20261212-FC4BC3F0**. Keyth directly orders: every release needs NEW UNIQUE cover art through the preserved individual cinematic poster method; email each exact release WITH its cover and obtain verified owner email approval BEFORE scheduling/restoring or agent publication. Apply [Unique covers, email approval and release monitoring R1](methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md) and the [existing release approval register](production/RELEASE_EMAIL_APPROVAL_REGISTER_R1.json). Approval binds exact video/cover versions and hashes, copy, destinations/accounts and Central time or approved window; material changes invalidate it. An older blanket approval, email send, QA pass or timeout is not the new email approval.
