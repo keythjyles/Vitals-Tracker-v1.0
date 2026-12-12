@@ -16,7 +16,7 @@
     "operationalGSReplyEmail": "LIVE_RELOAD_SHOWS_EMAIL_VERIFIED_AND_REPLIES_EMAIL",
     "googleGeminiBrowser": "LAST_VERIFIED_SIGNED_OUT_IN_R2_PREFLIGHT_COMPLETED_2026-12-12T20:31:22.980819Z; CURRENT_BROWSER_ACCESS_UNAVAILABLE_NO_NEW_LOGIN_OBSERVATION"
   },
-  "status": "BROWSER_UNAVAILABLE_SIGNIN_NOT_REQUESTED",
+  "status": "BROWSER_RUNTIME_UNAVAILABLE_SIGNIN_NOT_REQUESTED",
   "authScope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat.",
   "blockedWork": "Reconcile existing Gemini Pro conversation and send already authorized bounded assignment-acknowledgment request once; no duplicate jobs.",
   "responseWindowMinutes": 30,
@@ -90,7 +90,7 @@
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:39:05.371Z",
+  "lastUpdatedAt": "2026-12-12T20:43:39.328Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
   "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed.",
   "preflightHistory": [
@@ -125,7 +125,7 @@
     "tabId": "1326793596",
     "targetOrigin": "https://gemini.google.com",
     "targetConversation": "https://gemini.google.com/app/bc7a36d22d14f173",
-    "controlStatus": "NOT_DISPLAYED_BROWSER_CONTROLS_REMOVED_ENVIRONMENT_OFFLINE",
+    "controlStatus": "NOT_DISPLAYED_BROWSER_HELPER_CANNOT_START",
     "scope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat."
   },
   "ownerAuthorizationReaffirmed": {
@@ -134,14 +134,28 @@
     "scope": "Existing Google connection repair and routine continuation within exact existing scope; no redundant general approval."
   },
   "runtimeBlocker": {
-    "observedAt": "2026-12-12T20:36:22.169Z",
-    "environmentStatus": "offline",
-    "browserToolStatus": "mcp__cua_repl namespace explicitly removed",
+    "observedAt": "2026-12-12T20:43:39.328Z",
+    "environmentStatus": "Selected workspace and browser tool re-advertised after earlier offline state",
+    "browserToolStatus": "Available again but getState initialization fails: failed to start helper: No such file or directory (os error 2)",
     "impact": "Cannot display secure account choice or verify Google/Gemini login in the existing working browser",
     "ownerPermissionRequired": false,
     "authorizationReaffirmed": true,
     "availableFallback": "Gmail/GitHub/AgentMail connectors continue; no available existing-browser control route found; no new profile/plugin/account created",
-    "nextCondition": "Existing working browser/tool becomes available; then secure sign-in choice and live target-domain verification",
-    "notificationBehavior": "Preserve existing deadline; SMS names actual browser disconnect only if actual route available. No invented authorization card/permission hold; no text claim before native receipt."
+    "nextCondition": "Supported browser helper starts and existing browser/profile/tab is reachable; then mandatory secure Google account choice/sign-in and live intended Gemini verification",
+    "notificationBehavior": "Preserve existing deadline; SMS names actual browser disconnect only if actual route available. No invented authorization card/permission hold; no text claim before native receipt.",
+    "history": [
+      {
+        "at": "2026-12-12T20:36:22.169Z",
+        "environmentStatus": "offline",
+        "browserToolStatus": "mcp__cua_repl namespace explicitly removed"
+      }
+    ],
+    "recoveryEvidence": {
+      "initialGetState": "FAILED_HELPER_STARTUP",
+      "singleLowRiskRecovery": "Reset JS kernel only; does not clear browser cookies/profile",
+      "postResetGetState": "SAME_HELPER_STARTUP_FAILURE",
+      "signInRequests": 0,
+      "manualTakeovers": 0
+    }
   }
 }
