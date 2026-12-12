@@ -266,5 +266,16 @@
   "completedProofAndAuthRetained": true,
   "noNewChatGPTTasks": true,
   "privacyEvidence": "Creator separately inspected all5 live settings: public access OFF; Shared with only owner; Central Time Chicago. Connected Calendar independently exposes owner/timezone but not ACL.",
-  "independentReview": "PENDING_EXACT_CUTOVER_REVIEW"
+  "independentReview": {
+    "result": "PASS",
+    "reviewPath": "tools-home/tools/command-center/calendar/CUTOVER_REVIEW_R1.json",
+    "reviewerTask": "/root/thumbnail_method_report_review",
+    "reviewedRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+    "recordedAt": "2026-12-12T23:22:26.178Z",
+    "limits": [
+      "Reviewer browser did not expose creator Calendar settings or Gemini tabs; ACL/public-off and Gemini labels are not independently UI-certified",
+      "Calendar ownership API does not expose public ACL",
+      "Does not certify all worker adoption, cross-worker Gemini bindings, Gemini usage balances or completion of downstream assignments"
+    ]
+  }
 }
