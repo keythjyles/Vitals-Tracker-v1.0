@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 12,
+  "revision": 13,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -278,6 +278,56 @@
       "actualActorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
       "result": "Bounded recovery reads completed. Actual coordinator native run ID remained unchanged after invocation; inline prompt does not authorize resource worker to act as coordinator. Recovery occurrence remains due and unclaimed; no provider effects or duplicate dispatch.",
       "nextCondition": "Existing coordinator actually executes under its own identity, or supported native background invocation becomes available. Do not re-invoke this exact slot."
+    },
+    "coord-resources-recovery-20261212-222326": {
+      "reservationId": "coord-resources-recovery-20261212-222326",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "resources",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-12T22:23:26.000Z",
+      "eventId": "9f6fee005e404eaf870af6d63c70a369_20261212",
+      "inputEventVersion": "\"3594222718445982\"",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "targetAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "requestedAt": "2026-12-12T22:37:52.661Z",
+      "nativeBeforeRun": {
+        "id": "b7350e3f-bd78-8325-a08d-7d3cb9d648a8",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:23:26Z",
+        "started_at": "2026-12-12T22:18:50.095893Z",
+        "completed_at": "2026-12-12T22:21:02.934431Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b1a44a3-2904-83ea-8cf7-6b97f866e4b5"
+        }
+      },
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending"
+    },
+    "coord-engineering-recovery-20261212-222700": {
+      "reservationId": "coord-engineering-recovery-20261212-222700",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "engineering",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-12T22:27:00.000Z",
+      "eventId": "20e428655d2d443ab3c686821d9b6c8c_20261212",
+      "inputEventVersion": "\"3594222711633694\"",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "targetAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "requestedAt": "2026-12-12T22:37:54.636Z",
+      "nativeBeforeRun": {
+        "id": "57fb02ad-a0dc-8322-88e4-8bf0a3a5b981",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:27:00Z",
+        "started_at": "2026-12-12T22:25:01.665256Z",
+        "completed_at": "2026-12-12T22:28:01.785847Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18d984-124c-83ea-abfa-0251a9e8b4f6"
+        }
+      },
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending"
     }
   },
   "uncertaintyBarriers": {},
@@ -373,6 +423,56 @@
       "actualActorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
       "result": "Bounded recovery reads completed. Actual coordinator native run ID remained unchanged after invocation; inline prompt does not authorize resource worker to act as coordinator. Recovery occurrence remains due and unclaimed; no provider effects or duplicate dispatch.",
       "nextCondition": "Existing coordinator actually executes under its own identity, or supported native background invocation becomes available. Do not re-invoke this exact slot."
+    },
+    "Automation_c245a99b58bc8191afc935720dc544c1": {
+      "reservationId": "coord-resources-recovery-20261212-222326",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "resources",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-12T22:23:26.000Z",
+      "eventId": "9f6fee005e404eaf870af6d63c70a369_20261212",
+      "inputEventVersion": "\"3594222718445982\"",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "targetAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "requestedAt": "2026-12-12T22:37:52.661Z",
+      "nativeBeforeRun": {
+        "id": "b7350e3f-bd78-8325-a08d-7d3cb9d648a8",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:23:26Z",
+        "started_at": "2026-12-12T22:18:50.095893Z",
+        "completed_at": "2026-12-12T22:21:02.934431Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b1a44a3-2904-83ea-8cf7-6b97f866e4b5"
+        }
+      },
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending"
+    },
+    "Automation_7ebde98803f48191b502df06cf696bd9": {
+      "reservationId": "coord-engineering-recovery-20261212-222700",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "engineering",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-12T22:27:00.000Z",
+      "eventId": "20e428655d2d443ab3c686821d9b6c8c_20261212",
+      "inputEventVersion": "\"3594222711633694\"",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "targetAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "requestedAt": "2026-12-12T22:37:54.636Z",
+      "nativeBeforeRun": {
+        "id": "57fb02ad-a0dc-8322-88e4-8bf0a3a5b981",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:27:00Z",
+        "started_at": "2026-12-12T22:25:01.665256Z",
+        "completed_at": "2026-12-12T22:28:01.785847Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18d984-124c-83ea-abfa-0251a9e8b4f6"
+        }
+      },
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "scope": "Mapped existing due worker action only; no ownership transfer, no stopped work, release or spending"
     }
   },
   "actionCursors": {
