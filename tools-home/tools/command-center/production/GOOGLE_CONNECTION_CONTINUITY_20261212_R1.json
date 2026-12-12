@@ -90,7 +90,7 @@
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:43:39.328Z",
+  "lastUpdatedAt": "2026-12-12T20:44:26.706Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
   "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed.",
   "preflightHistory": [
@@ -157,5 +157,27 @@
       "signInRequests": 0,
       "manualTakeovers": 0
     }
+  },
+  "boardDeliveryEvidence": {
+    "ownPausedEvent": "google-continuity-runtime-paused-20261212-1c97d305",
+    "ownPausedSavedAt": "2026-12-12T20:39:39.951Z",
+    "ownCheckinPublicReadVerified": true,
+    "coordinatorHandoffEvent": "google-continuity-offline-handoff-20261212-1c97d305",
+    "firstHandoffAttempt": {
+      "workflowRun": 49023523608,
+      "httpStatus": 502,
+      "error": "github_board_unavailable",
+      "persisted": false
+    },
+    "reconciliation": "Independent fresh board read revision0166275cf00b0180000000338214c31 found no handoff receipt before retry",
+    "sameIdPayloadRetry": {
+      "workflowRun": 49023523608,
+      "jobId": 150791389063,
+      "persisted": true,
+      "readbackVerified": true,
+      "savedAt": "2026-12-12T20:42:41.0068182Z",
+      "revision": "0166275d91d538c0000000338214c31"
+    },
+    "doesNotProve": "Coordinator execution or chat wake-up; existing scheduled owner reads on its actual next run."
   }
 }
