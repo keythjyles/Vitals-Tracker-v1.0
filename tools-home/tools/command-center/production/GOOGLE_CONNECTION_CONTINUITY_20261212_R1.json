@@ -16,7 +16,7 @@
     "operationalGSReplyEmail": "LIVE_RELOAD_SHOWS_EMAIL_VERIFIED_AND_REPLIES_EMAIL",
     "googleGeminiBrowser": "LAST_VERIFIED_SIGNED_OUT_IN_R2_PREFLIGHT_COMPLETED_2026-12-12T20:31:22.980819Z; CURRENT_BROWSER_ACCESS_UNAVAILABLE_NO_NEW_LOGIN_OBSERVATION"
   },
-  "status": "BROWSER_RUNTIME_UNAVAILABLE_SIGNIN_NOT_REQUESTED",
+  "status": "CANCELLED",
   "authScope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat.",
   "blockedWork": "Reconcile existing Gemini Pro conversation and send already authorized bounded assignment-acknowledgment request once; no duplicate jobs.",
   "responseWindowMinutes": 30,
@@ -66,7 +66,7 @@
   },
   "deadlineAt": "2026-12-12T21:02:38.906Z",
   "timer": {
-    "status": "ARMED_PROVIDER_SCHEDULED_NOT_YET_FIRED",
+    "status": "CANCELLED_UNSENT_DRAFT_DELETED",
     "mode": "DEADLINE",
     "producerInbox": "grillsergeant@agentmail.to",
     "recipientInbox": "keythjyles2@agentmail.to",
@@ -83,14 +83,14 @@
     "deadlineRule": "Actual owner-email Sent time+30minutes, now>=computed dueAt; fresh replies/login check; SENDING reserved by CAS before one SMS; UNKNOWN never replayed"
   },
   "sms": {
-    "status": "NOT_SENT",
+    "status": "CANCELLED_NOT_SENT",
     "recipientHandle": "keyth",
     "subject": "GS Google authorization escalation 20261212 1C97D305",
     "text": "Keyth, the working browser disconnected; Google/Gemini login is unverified. Your approval is recorded. Check my latest status email. - GS00",
     "receiptId": null
   },
   "resolutionEvidence": null,
-  "lastUpdatedAt": "2026-12-12T20:44:26.706Z",
+  "lastUpdatedAt": "2026-12-12T20:46:11.044Z",
   "continuityRule": "Reuse existing saved browser/profile/tabs and existing grants; do not sign out, clear cookies, remove accounts or silently create fresh profiles. Browser sign-in and durable API grants remain separate. A Google reauthentication requirement must be reported with exact observed evidence; no perpetual-login guarantee.",
   "uncertaintyRule": "Reconcile existing mailbox/thread/draft/task/native receipt before any retry; elapsed deadline is never approval; unknown/sending/accepted SMS is never replayed.",
   "preflightHistory": [
@@ -125,7 +125,7 @@
     "tabId": "1326793596",
     "targetOrigin": "https://gemini.google.com",
     "targetConversation": "https://gemini.google.com/app/bc7a36d22d14f173",
-    "controlStatus": "NOT_DISPLAYED_BROWSER_HELPER_CANNOT_START",
+    "controlStatus": "CANCELLED_NO_ACTION_REQUESTED",
     "scope": "Existing Google/Gemini web session only, selected existing account. No new account/OAuth client/scopes/subscription, no security weakening, no secret in email/chat."
   },
   "ownerAuthorizationReaffirmed": {
@@ -179,5 +179,11 @@
       "revision": "0166275d91d538c0000000338214c31"
     },
     "doesNotProve": "Coordinator execution or chat wake-up; existing scheduled owner reads on its actual next run."
+  },
+  "cancelledAt": "2026-12-12T20:46:11.044Z",
+  "cancellation": {
+    "source": "Owner direct chat: Stop.",
+    "scope": "Stop this Google/Gemini repair work and its pending authorization/SMS follow-up. Preserve unrelated existing workers and duties.",
+    "pendingFollowupCancelled": true
   }
 }
