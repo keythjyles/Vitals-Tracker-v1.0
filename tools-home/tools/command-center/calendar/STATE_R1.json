@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 5,
+  "revision": 6,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -63,7 +63,16 @@
         "Independent method review and tracker ingestion receipt missing; native ad suspension unverified."
       ],
       "nextCondition": "Reconcile actual intake and independent review; never repeat this slot. Next new due Calendar observation remains subject to current authority and action-wide uncertainty barriers.",
-      "releaseGate": "Unique cover/verified exact owner email required; no release or spend occurred."
+      "releaseGate": "Unique cover/verified exact owner email required; no release or spend occurred.",
+      "observerNativeRunEvidence": {
+        "runId": "71cf2cd8-ebe4-832a-8979-5ccddc5a8a53",
+        "scheduledFor": "2026-12-12T21:47:00Z",
+        "startedAt": "2026-12-12T21:48:30.362921Z",
+        "completedAt": "2026-12-12T21:51:57.007118Z",
+        "observedBy": "GS-A0-20261210T200202000Z-1C97D305",
+        "independentReviewer": "/root/thumbnail_method_report_review",
+        "scope": "Verifies campaigns Calendar adoption/processing and honestBLOCKED result; not downstream source counts/ingestion/ad suspension"
+      }
     }
   },
   "dispatches": {},
@@ -73,11 +82,12 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "observedAt": "2026-12-12T21:49:58.010Z",
       "registryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
-      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T21:47:00.000Z"
+      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T21:47:00.000Z",
+      "nativeRunId": "71cf2cd8-ebe4-832a-8979-5ccddc5a8a53"
     }
   },
   "notes": [
-    "PREPARED; no calendar action executed yet. Prior Gemini connection incident remains canceled."
+    "ACTIVE; actual inline bootstrap DONE; one real campaigns scheduled adoption independently verified. This does not certify all workers or campaign downstream completion."
   ],
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
@@ -111,5 +121,11 @@
   "actionCursors": {
     "campaigns": "2026-12-12T21:48:30Z"
   },
-  "pendingDated": {}
+  "pendingDated": {},
+  "historicalNotes": [
+    {
+      "text": "PREPARED; no calendar action executed yet. Prior Gemini connection incident remains canceled.",
+      "validOnlyDuring": "Initial PREPARED state before activation"
+    }
+  ]
 }
