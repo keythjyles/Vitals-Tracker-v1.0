@@ -1,0 +1,110 @@
+{
+  "schema": "GS-Render-Suspension-Recovery-Verification-1",
+  "reference": "GS-RENDER-RECOVERY-20261212-1C97D305",
+  "actor": "GS-A0-20261210T200202000Z-1C97D305",
+  "observedAt": "2026-12-12T14:45:55.949Z",
+  "ownerRequest": "Received suspension notification, believes fixed, asks confirmation",
+  "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+  "confirmedCause": {
+    "type": "WORKSPACE_FREE_BANDWIDTH_ALLOWANCE_EXHAUSTED",
+    "noticeMessageId": "1a26a2b59a15306a",
+    "noticeAtUtc": "2026-12-12T12:12:34Z",
+    "includedGB": 5
+  },
+  "services": [
+    {
+      "id": "srv-dberk21srm7s73d4kqr0",
+      "name": "gs-previewlock-api",
+      "suspended": "not_suspended",
+      "suspenders": [],
+      "providerUpdatedAt": "2026-12-12T14:39:45.004781Z",
+      "url": "https://gs-previewlock-api.onrender.com",
+      "computePlan": "free"
+    },
+    {
+      "id": "srv-dbdui3vb9u1s73bir8kg",
+      "name": "jokelet-api",
+      "suspended": "not_suspended",
+      "suspenders": [],
+      "providerUpdatedAt": "2026-12-12T14:39:44.965295Z",
+      "url": "https://jokelet-api.onrender.com",
+      "computePlan": "free"
+    },
+    {
+      "id": "srv-d6rnut4r85hc73ehc12g",
+      "name": "lex-backend",
+      "suspended": "not_suspended",
+      "suspenders": [],
+      "providerUpdatedAt": "2026-12-12T14:39:45.039483Z",
+      "url": "https://lex-backend-y0bm.onrender.com",
+      "computePlan": "free"
+    }
+  ],
+  "http": {
+    "observedAt": "2026-12-12T14:44:52.112607+00:00",
+    "checks": [
+      {
+        "name": "GS Command",
+        "url": "https://gs-previewlock-api.onrender.com/command/",
+        "status": 200,
+        "seconds": 6.73,
+        "contentType": "text/html; charset=utf-8",
+        "sample": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<title>GS Command Center"
+      },
+      {
+        "name": "GS API health",
+        "url": "https://gs-previewlock-api.onrender.com/health",
+        "status": 200,
+        "seconds": 6.68,
+        "contentType": "application/json",
+        "sample": "{\"service\":\"gs-previewlock-api\",\"status\":\"ok\",\"performanceMonitorVersion\":2,\"lyricLockVersion\":1,\"commandVersion\":10.2,\"methodsLibraryVersion\":\"1.0.0\",\"storageLifecycleVersion\":1.1,\"commandOwnerAuthCo"
+      },
+      {
+        "name": "Voice API health",
+        "url": "https://jokelet-api.onrender.com/health",
+        "status": 200,
+        "seconds": 37.83,
+        "contentType": "application/json; charset=utf-8",
+        "sample": "{\"service\":\"jokelet-api\",\"status\":\"ok\",\"elevenLabsConfigured\":true,\"generationEnabled\":true}"
+      },
+      {
+        "name": "VA backend health",
+        "url": "https://lex-backend-y0bm.onrender.com/health",
+        "status": 404,
+        "seconds": 47.33,
+        "sample": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /health</pre>\n</body>\n</html>\n"
+      }
+    ]
+  },
+  "conclusion": "All3 provider suspension flags cleared. GSCommand/page and GSAPIhealth200; voiceAPIhealth200/statusok. LegacyVAbackendrespondsapplication404 at /health; inspected deployedserver.js does not define ahealth route, so no full legacyappfunctionality claim.",
+  "ownerScreenshotUsage": {
+    "instanceHoursUsed": 202.95,
+    "instanceHoursIncluded": 750,
+    "pipelineMinutesUsed": 26,
+    "pipelineMinutesIncluded": 500,
+    "servicesUsed": 3,
+    "servicesIncluded": 25,
+    "bandwidthGBUsed": 14.08,
+    "bandwidthGBIncluded": 5,
+    "serviceInitiatedGB": 12.13,
+    "httpResponsesGB": 1.94,
+    "monthToDateChargeUSD": 1.5,
+    "projectedDecemberChargeShownUSD": 1.5,
+    "workspacePlanShown": "Hobby",
+    "paymentMethodPresent": true,
+    "snapshotOnly": true
+  },
+  "restorationMechanism": "Adding a payment method is consistent with the observed recovery and provider instructions; exact billing-write event not exposed/read, do not attribute it to an agent action.",
+  "agentMutations": {
+    "restart": 0,
+    "deploy": 0,
+    "planChange": 0,
+    "paymentChange": 0,
+    "newService": 0
+  },
+  "limits": [
+    "HTTP health checks verify stated surfaces, not every workflow/integration, all private data or future uptime.",
+    "Billing projection is the screenshot's displayed estimate, not a fixed end-of-month charge.",
+    "No payment identifiers or billing address retained."
+  ]
+}
