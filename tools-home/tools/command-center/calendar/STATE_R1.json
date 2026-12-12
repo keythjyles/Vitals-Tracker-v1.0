@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 38,
+  "revision": 39,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -508,6 +508,32 @@
       },
       "coalescedRoutineRange": null,
       "baselineNote": "22:42 first eligible elapsed slot; prior actual run started 22:40:02Z and completed 22:42:18Z with READ_NO_DUE, no prior claim. Coordinator inline dispatch did not wake target; current actual distinct native run started 23:38:27Z. Recovery 23:17:58 already recorded BLOCKED; actual coordinator run 4344c28b completed 23:32:03Z; no duplicate dispatch."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-12T23:37:00.000Z": {
+      "claimId": "distribution-calendar-20261212-233700-r275",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T23:40:20Z",
+      "leaseUntil": "2026-12-13T00:00:20Z",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261212",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-12T23:37:00.000Z",
+      "inputEventVersion": "\"3594233519101822\"",
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "sourceStateBlobBeforeClaim": "b8289fec50baf6ef119781fa7865957fb0391846",
+      "nativeRunId": null,
+      "nativeRunLimit": "Actual scheduled run context; native automation get returned 404. Previous target dispatch COMPLETE_INLINE, no provider effects reported. Read-only work only.",
+      "scan": {
+        "from": "2026-12-12T21:45:31.734Z",
+        "through": "2026-12-12T23:39:49Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": "22:37 UTC missed routine slot; latest elapsed 23:37 UTC. No dated commitment coalesced.",
+      "scope": "Existing Distribution read-only monitoring, preserve all holds and current active cover operator; no mutation without fresh evidence."
     }
   },
   "dispatches": {
@@ -972,6 +998,15 @@
       "readmeBlob": "d27eb39c142e0f1653c8bee2df32a4b14a7b4117",
       "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-12T22:23:26.000Z",
       "nativeRunId": "c0588e2f-94c4-8325-991f-2f031c66a12c"
+    },
+    "Automation_ce7f857340408191b2b8aaa5debbfd60": {
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "observedAt": "2026-12-12T23:39:49Z",
+      "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-12T23:37:00.000Z",
+      "nativeRunId": null,
+      "limit": "Actual scheduled run context; native automation get returned 404. Previous target dispatch COMPLETE_INLINE, no provider effects reported. Read-only work only."
     }
   },
   "notes": [
@@ -1259,7 +1294,8 @@
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-12T23:25:05Z",
     "turkey": "2026-12-12T23:38:27Z",
-    "resources": "2026-12-12T23:18:51Z"
+    "resources": "2026-12-12T23:18:51Z",
+    "distribution": "2026-12-12T23:39:49Z"
   },
   "pendingDated": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/calendar-signin-followup/2026-12-12T22:26:34.000Z": {
