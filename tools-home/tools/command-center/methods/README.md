@@ -53,6 +53,8 @@ Existing coordinator and Resource Optimization executions monitor current acknow
 
 ## Preserved examples and incident evidence
 
+- [Detailed original thumbnail creation process and preservation report R1](examples/UPGRADED_THUMBNAIL_PROCESS_DETAILED_R1.md), [exact-file manifest](examples/UPGRADED_THUMBNAIL_PROCESS_MANIFEST_R1.json) and [independent document review](examples/UPGRADED_THUMBNAIL_PROCESS_REVIEW_R1.json) preserve the original five individual art directions, owner revision sequence, crop calculations and reconstructed prompt template. Literal historical prompts/model/seed remain unavailable; Say R3 and later R5 stay distinct. This documentation does not restart canceled old-thumbnail work or change manual Facebook publishing.
+
 - [Individually designed cinematic posters](examples/INDIVIDUAL_CINEMATIC_POSTERS_R1.md) and [individual gratitude reply posters](examples/INDIVIDUAL_GRATITUDE_REPLY_POSTERS_R1.md) preserve exact art/source/crop evidence with their actual historical limits.
 - [December11 Drive incident](examples/DRIVE_DOWNLOAD_RECOVERY_20261211.json) preserves old/current file IDs and distinguishes observed download permission from unconfirmed phone save. The [exact supplement review](examples/DRIVE_DOWNLOAD_DELIVERY_R1_REVIEW.json) is a text/evidence review, not a phone-download certification.
 - [Derivative1.0.0](DERIVATIVE_R1.md) retains the original experimental recipe, source-preservation and individual-cover process. Its historical three-method catalog statement describes that initial version; current applicability is the table above.
