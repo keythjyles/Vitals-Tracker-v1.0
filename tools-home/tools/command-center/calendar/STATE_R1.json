@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 41,
+  "revision": 42,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -558,7 +558,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-12T23:40:20Z",
       "leaseUntil": "2026-12-13T00:00:20Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261212",
@@ -577,7 +577,50 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "22:37 UTC missed routine slot; latest elapsed 23:37 UTC. No dated commitment coalesced.",
-      "scope": "Existing Distribution read-only monitoring, preserve all holds and current active cover operator; no mutation without fresh evidence."
+      "scope": "Existing Distribution read-only monitoring, preserve all holds and current active cover operator; no mutation without fresh evidence.",
+      "result": "Calendar adoption and bounded mapped monitor attempted. Metricool 15 exact held drafts/31 destinations, zero enabled; vidIQ zero pending or uncertain destinations, no cursor, 0 credits; exact approvals empty. First-page correction root reports C4 already saved, final green C2 awaiting exact approval; no concurrent mutation or resend. Missed window16 response catch-up blocked by unavailable native controls; no replies or reactions attempted. No native queue coverage. No provider effects or spend.",
+      "sourceCoverage": {
+        "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+        "boardRead": {
+          "commit": "d2c641af93e6fe74e9a56892e2c7256ca58f6728",
+          "workflowRun": 49041457246,
+          "job": 150848629813,
+          "rev": "0166278552a9ff80000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "coverQueueBlob": "f49e0acb16ba3523a79ed800b401b8746da1f83e",
+        "greenApprovalCheckpointBlob": "bc83e1ab96b55c3140228970c466b044bde55ee4",
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "responsePass": {
+        "date": "2026-12-12",
+        "window": 16,
+        "catchUp": true,
+        "observedLocal": "2026-12-12T17:39:49-06:00",
+        "status": "BLOCKED_CAPABILITY",
+        "postsInspected": 0,
+        "replies": [],
+        "reactions": [],
+        "remainingBacklog": "Unobserved; preserve prior32 receipts, no uncertain sends"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261212-233700-r275",
+        "commit": "3edf2bf1d43d212f132b2b654a65ceff42403b77",
+        "blob": "65aca2e98615bdb1fa1f215e1fa78c7114f21cae",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Native supported signed-in control in actual Distribution worker; no observed new auth challenge. Original current operator reconciles approval for green C2. Existing coordinator previously routed capability gap. Verify final board receipt; next due action only."
     }
   },
   "dispatches": {
@@ -1051,7 +1094,8 @@
       "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
       "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-12T23:37:00.000Z",
       "nativeRunId": null,
-      "limit": "Actual scheduled run context; native automation get returned 404. Previous target dispatch COMPLETE_INLINE, no provider effects reported. Read-only work only."
+      "limit": "Actual scheduled run context; native automation get returned 404. Previous target dispatch COMPLETE_INLINE, no provider effects reported. Read-only work only.",
+      "status": "READ_DUE_CLAIMED_BLOCKED"
     }
   },
   "notes": [
