@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 26,
+  "revision": 27,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -305,7 +305,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-12T23:24:28Z",
       "leaseUntil": "2026-12-12T23:44:28.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261212",
@@ -323,7 +323,62 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "scope": "Existing storage action under migrated dedicated Calendar; prior22:07BLOCKED not replayed"
+      "scope": "Existing storage action under migrated dedicated Calendar; prior22:07BLOCKED not replayed",
+      "completedAt": "2026-12-12T23:27:50Z",
+      "result": "Mapped storage action actually processed under current dedicated Calendar; ledger remains unchanged, no candidate clearance. Recovery reservation resulted in actual coordinator native4344c28b and own coordinator RUNNING claim observed; no completion asserted.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261212-r52-bzs2n9c6",
+        "commit": "71b23d436fca7c1ffe4f3780ad217ed23f9a1fd0",
+        "runId": 49040077030,
+        "jobId": 150844137647,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "016627822f71e3b0000000338214c31",
+        "savedAt": "2026-12-12T23:26:17.664Z"
+      },
+      "privateOpsRead": {
+        "initial": "429project-read-quota",
+        "boundedRetry": "SUCCESS",
+        "revision": "AHj4eMRCjMSRJVk3zNEDL-3gqPbl9FWqsjC853Wc8CswbZ94Jze6bj9of_zNE31s9pESIK-3pv4YuWC83-XzxXJFUMa-qWteUEp46OMotIE"
+      },
+      "sourceStorage": {
+        "rev": "0166264d8c8f3030000000338214c31",
+        "catalogCount": 6733,
+        "knownLogicalBytes": 51309078513,
+        "eligibleFiles": 0,
+        "eligibleBytes": 0,
+        "pendingJobs": 4,
+        "unresolvedClassification": 2671
+      },
+      "recoveryRead": {
+        "reservationId": "storage-recovery-20261212-231758-r52",
+        "nativeRunId": "4344c28b-8970-832a-b070-9cabb741b8e7",
+        "nativeStateObserved": "in_progress",
+        "actualCoordinatorClaim": "coord-calendar-recovery-20261212-231758",
+        "coordinatorClaimStateObserved": "RUNNING",
+        "completionObserved": false,
+        "reinvoked": false
+      },
+      "reporting": {
+        "reportId": "GS-STORAGE-20261212-D01",
+        "alreadyDelivered": true,
+        "gmailReceiptId": "1a26befc8a0c8e45",
+        "sentAgain": false
+      },
+      "blockers": [
+        "Cleanup-specific restart not verified",
+        "Exact source/final preservation, dependencies/retention and independent manifest clearance missing",
+        "Dec11/12 full delivery-method reviews pending original independent owner"
+      ],
+      "nextCondition": "Existing GS00/original editorial owners resolve R50 source-bound evidence and exact restart scope; Storage requires current identity/hash/preservation/dependency/retention plus independent candidate clearance before mutation. Next new mapped Calendar slot only. Preserve coordinator's current claim/reservation; no duplicate recovery or email.",
+      "providerEffects": {
+        "cleanup": 0,
+        "newEmail": 0,
+        "mediaGeneration": 0,
+        "spending": 0,
+        "release": 0
+      },
+      "finalWriteReconciliation": "Initial finalization409CAS rejected with no update; reread registry/state, verified same own RUNNINGclaim, preserved all intervening coordinator/resource changes; sameclaim finalization only."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-12T22:27:00.000Z": {
       "state": "BLOCKED",
@@ -808,7 +863,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-12T22:43:02Z",
-    "storage": "2026-12-12T22:23:08.000Z",
+    "storage": "2026-12-12T23:23:08.000Z",
     "engineering": "2026-12-12T23:23:57Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-12T23:25:05Z",
