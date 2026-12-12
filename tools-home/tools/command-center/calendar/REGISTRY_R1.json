@@ -516,6 +516,32 @@
         },
         "organizerSelf": true
       }
+    },
+    {
+      "actionId": "calendar-signin-followup",
+      "title": "GS Engine — follow up private-calendar sign-in",
+      "runnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "domain": "Command & Recovery",
+      "kind": "OWNER_AUTH_FOLLOWUP",
+      "start": "2026-12-12T17:26:34-05:00",
+      "providerStart": "2026-12-12T17:26:34-05:00",
+      "recurrence": [],
+      "calendarId": "kjiles71@gmail.com",
+      "eventId": "ea56526be9874f9db4067e09a76cbc31",
+      "providerUrl": "https://www.google.com/calendar/event?eid=ZWE1NjUyNmJlOTg3NGY5ZGI0MDY3ZTA5YTc2Y2JjMzEga2ppbGVzNzFAbQ",
+      "description": "REQUIRED PROCESSING — Calendar sign-in follow-up after the actual owner-email response window.\nThis event starts the check on the next actual authorized agent execution; exact-minute delivery is not guaranteed.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"calendar-signin-followup\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"OWNER_AUTH_FOLLOWUP\",\n  \"authorizationFile\": \"tools-home/tools/command-center/calendar/AUTHORIZATION_R1.json\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"deadlineAt\": \"2026-12-12T22:26:33.581Z\",\n  \"emailSentAt\": \"2026-12-12T21:56:33.581Z\",\n  \"scope\": \"Follow up only five private Google Calendar creations requested by Keyth. Existing owner approval is recorded; this is an actual sign-in step, not broad permission. Do not restart the canceled Gemini incident.\",\n  \"instructions\": \"Verify actual email Sent+30min and current owner replies. WAIT/CANCEL/NO TEXT controls. Check actual dedicated-calendar creation/live session evidence. If unresolved, one saved-owner link-free SMS only through the existing supported route after fresh SENDING reservation and prior-send reconciliation. UNKNOWN/native ID never repeats. No new numbers/consent/key/credits/sharing/spend. If unavailable record exact BLOCKED binding. Preserve all per-target/occurrence claims and actual actor identity.\",\n  \"emailReceiptLocation\": \"tools-home/tools/command-center/calendar/AUTHORIZATION_R1.json#email\"\n}\nEND_GS_ACTION_JSON",
+      "status": "PROVIDER_VERIFIED",
+      "responseWindowMinutes": 30,
+      "deadlineAt": "2026-12-12T22:26:33.581Z",
+      "readback": {
+        "verified": true,
+        "at": "2026-12-12T21:59:17.817Z",
+        "status": "confirmed",
+        "visibility": "private",
+        "inputEventVersion": "\"3594225514254430\"",
+        "scopeJSONExact": true,
+        "descriptionCanonicalized": true
+      }
     }
   ],
   "providerVerifiedAt": "2026-12-12T21:38:08.881Z",
