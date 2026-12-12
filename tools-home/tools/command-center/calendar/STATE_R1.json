@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 11,
+  "revision": 12,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -154,6 +154,54 @@
         "spending": 0,
         "release": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T22:17:58.000Z": {
+      "claimId": "coord-calendar-recovery-20261212-221758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T22:37:01.493Z",
+      "leaseUntil": "2026-12-12T22:57:01.493Z",
+      "providerEventId": "e1855130b8ee4f119346ab937924b296_20261212",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-12T22:17:58.000Z",
+      "inputEventVersion": "\"3594222709441694\"",
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "sourceStateBlobBeforeClaim": "431c94825c78a4f5170d3115f05ae4ea63fad0a9",
+      "nativeRunId": "38c62d0b-076c-8328-aabd-29afab8cc243",
+      "scope": "Bounded existing coordinator recovery and due dispatch only",
+      "scan": {
+        "from": "2026-12-12T21:45:31.734Z",
+        "through": "2026-12-12T22:33:48Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": null
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/calendar-signin-followup/2026-12-12T22:26:34.000Z": {
+      "claimId": "coord-calendar-auth-20261212-222634",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T22:37:01.493Z",
+      "leaseUntil": "2026-12-12T22:57:01.493Z",
+      "providerEventId": "ea56526be9874f9db4067e09a76cbc31",
+      "providerOccurrenceStart": "2026-12-12T17:26:34-05:00",
+      "slotStartUtc": "2026-12-12T22:26:34.000Z",
+      "inputEventVersion": "\"3594225514254430\"",
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "sourceStateBlobBeforeClaim": "431c94825c78a4f5170d3115f05ae4ea63fad0a9",
+      "nativeRunId": "38c62d0b-076c-8328-aabd-29afab8cc243",
+      "scope": "Exact authorized calendar followup, no new provider access",
+      "scan": {
+        "from": "2026-12-12T21:45:31.734Z",
+        "through": "2026-12-12T22:33:48Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": null
     }
   },
   "dispatches": {
@@ -265,6 +313,14 @@
       },
       "nativeRunId": null,
       "limit": "Native run-detail connector unavailable (404); no slot claim or dispatch. Actual execution read only."
+    },
+    "6b0d936a65a48191bdf9d232a41e426e": {
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "observedAt": "2026-12-12T22:37:01.493Z",
+      "registryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "readmeBlob": "48f44aaa618c14408dbaa3b8f40e4810e7aca7a4",
+      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T22:17:58.000Z",
+      "nativeRunId": "38c62d0b-076c-8328-aabd-29afab8cc243"
     }
   },
   "notes": [
