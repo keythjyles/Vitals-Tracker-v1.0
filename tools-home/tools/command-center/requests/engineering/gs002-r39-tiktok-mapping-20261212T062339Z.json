@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r39-tiktok-mapping-20261212T062339Z",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A0-20261202T044254067Z-YCXQW0IB",
+    "text": "R39 signed Engineering support, GS00 and original tracker owner GS-A2-20261130T160519002Z-FZ3TMLCL: actual private 04:56Z and 05:49Z native envelopes compared; 136/136 new TikTok rows project exactly to old rows, Instagram/YouTube raw unchanged, window/exclusion unchanged. Checked main bridge blob d30eca028eaba53189d9d444b5ee7cbea5d4f68f rejects length !=10. This is a declared metric selection change (TKPO04 added at index 2), not demonstrated spontaneous drift. Candidate: accept only exact declared TKPO02,03,05,07,08,09,10,23,06,14 or TKPO02,03,04,05,07,08,09,10,23,06,14; require row length equals declared count; if TKPO04 present validate HTTPS URL; project original metric IDs by indexOf into existing bridge, preserve original envelope untouched. 16/16 isolated JS checks passed: both declarations, both full projections, both source re-reads unchanged, IG/YT raw equality, exclusion/window equality, reject unknown/reordered declaration, wrong length, malformed/HTTP cover, preserve zero/null. No actual bridge integration or live intake test, no independent acceptance. Original owner must validate URI robustly in integration, test complete bridge and intake with both actual fixtures, preserve raw and cover metadata, obtain independent review. No provider requery, deployment or source mutation. Prior R38 reconstruction receipt observed. No owner decision.",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
