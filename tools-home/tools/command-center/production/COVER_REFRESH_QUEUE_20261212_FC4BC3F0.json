@@ -1,8 +1,8 @@
 {
   "schema": "GS-Existing-Page-Cover-Refresh-Queue-1",
   "authorizationRef": "GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0",
-  "updatedAtUtc": "2026-12-12T22:28:36.981Z",
-  "status": "SIX_PRIORITY_FACEBOOK_COVERS_COMPLETE_REMAINING_BACKFILL_AUTHORIZED",
+  "updatedAtUtc": "2026-12-12T23:05:23.618Z",
+  "status": "SUPERSEDED_FIRST_PAGE_ONLY_KEEP_CURRENT_SIX",
   "ownerSession": "GS-A3-20261130T161537265Z-C6AA8759",
   "existingWorkerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
   "calendarEngineAction": "distribution",
@@ -25,7 +25,55 @@
     "1476659634572929",
     "3751900174968517"
   ],
-  "next": [
+  "next": [],
+  "requiredNextPass": [
+    "Reconcile current queue/checkpoints and actual current native cover before any retry; do not re-create or resend completed artwork",
+    "Resolve actual caption/native account/post/video and prechange metrics; preserve current native cover and version confidence",
+    "Create ONE original art-directed poster at a time; keep owner-approved typography vocabulary with unique scene/composition, independent exact-file/crop review and individual owner email",
+    "Apply cover-only native edit where supported, then independent saved-public-grid verification; preserve video/caption/post/date/engagement/visibility",
+    "Expand native public-grid inventory to the true older end and mark already-unique accepted art separately from changes; Instagram edits remain blocked only where no native editor is exposed",
+    "Record per-publication observations after swaps using exact scope; rounded/mixed-change readings are not causal evidence"
+  ],
+  "technicalGate": {
+    "implemented": false,
+    "owner": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "required": "Persist and validate distinct creative video version, new cover fingerprint, exact owner-email approval/copy/account/time and QA/crop references at every automated release boundary; independent negative/positive tests; preserve used recipe lineage"
+  },
+  "holds": {
+    "newReleaseOwnerEmailApprovalBeforeScheduling": true,
+    "distinctVideoAndPosterPerFutureNativePublication": true,
+    "noLiveTakedownWithoutExactInstruction": true,
+    "noNewWorkersOrSchedules": true,
+    "noAdSpend": true
+  },
+  "distributionPromptInstallation": {
+    "receipt": "Distribution_Worker_Refresh_Installation_Receipt_R1.json",
+    "verifiedAtUtc": "2026-12-12T22:37:24.413Z",
+    "sameWorker": true,
+    "sameCalendarDriver": true,
+    "sameScheduleAndEnabledState": true,
+    "actualFutureRunAdoptionVerified": false,
+    "independentQa": {
+      "file": "Distribution_Worker_Refresh_Installation_Independent_QA_R1.json",
+      "sha256": "ecff0e4ec4263c205748daae192801098c5e12a4cafc0fb80d19ca242ba708c4",
+      "readiness": "PASS_EXACT_PROMPT_AND_EXPOSED_SETTINGS"
+    }
+  },
+  "monitorReadback": {
+    "metricool": "Metricool_Release_Holds_Manual_Readback_R1.json",
+    "native": "Native_Business_Suite_Scheduled_Queue_Readback_R1.json",
+    "recovery": "Existing_Monitor_Run_And_Recovery_Readback_R1.json",
+    "futureUnattendedAdoptionVerified": false
+  },
+  "previousStatus": "SIX_PRIORITY_FACEBOOK_COVERS_COMPLETE_REMAINING_BACKFILL_AUTHORIZED",
+  "ownerCorrection": {
+    "atUtc": "2026-12-12T23:05:23.618Z",
+    "source": "Direct owner messages in this conversation after rejection of the six new designs",
+    "scope": "Exact supplied first-page grid only. Replace one cover per remaining repeated-video pair. Keep all six current covers; no rollback or re-replacement.",
+    "rejectedDesignsDoNotBecomeBrandTemplate": true,
+    "remainingPairsRequireActualScreenshotMembershipAndNativeMapping": true
+  },
+  "cancelledBroadTargets": [
     {
       "videoId": "1072593079211386",
       "viewsDisplayAtPriorRead": "1.2K",
@@ -84,44 +132,5 @@
       "priority": 2,
       "reason": "Plain pighead oil-frame cover; individual unique poster required"
     }
-  ],
-  "requiredNextPass": [
-    "Reconcile current queue/checkpoints and actual current native cover before any retry; do not re-create or resend completed artwork",
-    "Resolve actual caption/native account/post/video and prechange metrics; preserve current native cover and version confidence",
-    "Create ONE original art-directed poster at a time; keep owner-approved typography vocabulary with unique scene/composition, independent exact-file/crop review and individual owner email",
-    "Apply cover-only native edit where supported, then independent saved-public-grid verification; preserve video/caption/post/date/engagement/visibility",
-    "Expand native public-grid inventory to the true older end and mark already-unique accepted art separately from changes; Instagram edits remain blocked only where no native editor is exposed",
-    "Record per-publication observations after swaps using exact scope; rounded/mixed-change readings are not causal evidence"
-  ],
-  "technicalGate": {
-    "implemented": false,
-    "owner": "GS-A2-20261130T160519002Z-FZ3TMLCL",
-    "required": "Persist and validate distinct creative video version, new cover fingerprint, exact owner-email approval/copy/account/time and QA/crop references at every automated release boundary; independent negative/positive tests; preserve used recipe lineage"
-  },
-  "holds": {
-    "newReleaseOwnerEmailApprovalBeforeScheduling": true,
-    "distinctVideoAndPosterPerFutureNativePublication": true,
-    "noLiveTakedownWithoutExactInstruction": true,
-    "noNewWorkersOrSchedules": true,
-    "noAdSpend": true
-  },
-  "distributionPromptInstallation": {
-    "receipt": "Distribution_Worker_Refresh_Installation_Receipt_R1.json",
-    "verifiedAtUtc": "2026-12-12T22:37:24.413Z",
-    "sameWorker": true,
-    "sameCalendarDriver": true,
-    "sameScheduleAndEnabledState": true,
-    "actualFutureRunAdoptionVerified": false,
-    "independentQa": {
-      "file": "Distribution_Worker_Refresh_Installation_Independent_QA_R1.json",
-      "sha256": "ecff0e4ec4263c205748daae192801098c5e12a4cafc0fb80d19ca242ba708c4",
-      "readiness": "PASS_EXACT_PROMPT_AND_EXPOSED_SETTINGS"
-    }
-  },
-  "monitorReadback": {
-    "metricool": "Metricool_Release_Holds_Manual_Readback_R1.json",
-    "native": "Native_Business_Suite_Scheduled_Queue_Readback_R1.json",
-    "recovery": "Existing_Monitor_Run_And_Recovery_Readback_R1.json",
-    "futureUnattendedAdoptionVerified": false
-  }
+  ]
 }
