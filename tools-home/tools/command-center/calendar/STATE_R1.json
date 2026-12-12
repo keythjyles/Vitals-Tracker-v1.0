@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 18,
+  "revision": 19,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57,7 +57,28 @@
       "boardRequests": {
         "methodUseCommit": "edb092d3313a4c555ffe53523a97cbd110ae99cd",
         "checkinCommit": "25d9715a82801a5452eca763b42ac5ea8e6b2be9",
-        "delivery": "PENDING_READBACK"
+        "delivery": "PENDING_READBACK",
+        "reconciliation": {
+          "methodUse": {
+            "priorJob": 150814102838,
+            "priorStatus": 502,
+            "retryJob": 150831190848,
+            "sourceCommit": "edb092d3313a4c555ffe53523a97cbd110ae99cd",
+            "eventId": "gs05-calendar-method-use-20261212-214700",
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01662778fe728a90000000338214c31"
+          },
+          "checkin": {
+            "job": 150814147926,
+            "sourceCommit": "25d9715a82801a5452eca763b42ac5ea8e6b2be9",
+            "eventId": "gs05-calendar-checkin-20261212-214700",
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-12T21:52:00.955Z"
+          },
+          "scope": "Board receipts only; independent review and tracker intake remain unverified."
+        }
       },
       "blockers": [
         "Independent method review and tracker ingestion receipt missing; native ad suspension unverified."
