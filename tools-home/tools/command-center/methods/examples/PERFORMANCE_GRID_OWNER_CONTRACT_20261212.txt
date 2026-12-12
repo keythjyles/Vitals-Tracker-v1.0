@@ -1,0 +1,81 @@
+GS PERFORMANCE GRID — STRICT RENDERING REQUIREMENT
+
+Every social-media screenshot update MUST produce an actual rendered, interactive, compact six-column data grid.
+
+Never output a Markdown table, pipe-separated text, CSV, code block, or simulated table.
+
+Six columns — exact order
+
+Title | Qty | Gain | Growth % | VPM | VPM Δ%
+
+Rendering
+
+Use native interactive UI components to construct the grid.
+
+- Render each publication as one compact row.
+- Use 0–2 px vertical padding.
+- Use 2–4 px horizontal padding.
+- Use the smallest legible font.
+- No blank space between rows.
+- All six columns must remain accessible on mobile.
+- Use horizontal scrolling if required.
+- Column headers must be sortable.
+- Default sort: Gain descending.
+- Facebook rows: dark blue.
+- Instagram rows: burgundy.
+- No redundant platform labels.
+- All supplied publications must be included.
+- Keep separate publications and derivatives separate.
+- A bold TOTAL row must always be the last row.
+
+Do not substitute plain text when the native grid is available.
+
+Calculations
+
+Gain = Current Qty − Previous Qty
+
+Growth % = Gain ÷ Previous Qty × 100
+
+VPM = Gain ÷ minutes since previous matching snapshot
+
+VPM Δ% = (Current VPM − Previous VPM) ÷ Previous VPM × 100
+
+VPM requires two observations. VPM Δ% requires two consecutive measured intervals, normally three observations.
+
+Maintain a rolling history of each publication's measurements.
+
+Never use midnight as the default baseline.
+
+Totals
+
+- Total Qty: sum of all displayed current views.
+- Total Gain: sum of comparable gains.
+- Total Growth %: aggregate gain divided by aggregate comparable baseline.
+- Total VPM: sum of row VPM only when measurement intervals are identical.
+- Total VPM Δ%: compare aggregate velocities across comparable intervals.
+- Never sum percentages.
+- Show unavailable values as —.
+
+Mandatory chart
+
+After the grid, render a compact chart showing measured Gain or VPM for the included publications.
+
+Use Facebook blue and Instagram burgundy where supported.
+
+Output validation
+
+Before sending, confirm:
+
+1. The output is a rendered grid, not raw Markdown.
+2. All six columns exist.
+3. Every identifiable publication is included.
+4. Rows are tightly packed.
+5. Colors distinguish platforms.
+6. Sorting works.
+7. Totals appear at the bottom.
+8. The chart is present.
+
+If the available interface cannot render an interactive grid, explicitly report that limitation. Do not pretend a text table is interactive.
+
+The rendered grid is mandatory. Commentary is secondary.
+

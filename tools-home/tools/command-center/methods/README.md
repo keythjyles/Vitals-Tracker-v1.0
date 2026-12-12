@@ -13,6 +13,12 @@ Read [Permanent production families, protected storage and recovery](PRODUCTION_
 
 Used [catalog1.0.0](versions/catalog-1.0.0.json), [original guide](versions/README-1.0.0.md), method documents, fingerprints, use records and reviews remain immutable history. Historical reviews use their actual old version's acceptance criteria. New uses require the current applicable version; changing the catalog does not rewrite an older receipt or claim that every dormant agent adopted it.
 
+## Required analytics method
+
+- [GS performance grid — strict rendering requirement R1](PERFORMANCE_GRID_R1.md), **GS-METHOD-PERFORMANCE-GRID 1.0.0**: mandatory for every social-media screenshot update. Render the compact native interactive six-column grid, sortable headers, platform colors, final TOTAL row and measured Gain/VPM chart. Preserve rolling publication history and exact comparable-baseline/interval calculations. If the interface cannot render it, report that limitation; never substitute a Markdown/text table or claim interactivity.
+
+Authority: Keyth's direct December 12, 2026 instruction, reference **GS-GRID-STRICT-20261212-C2D7B4E9**. The exact owner contract and output-validation checklist are preserved in the linked method. This analytics operating supplement is listed here without rewriting the activated media evidence catalog1.1.0 or claiming native runtime implementation. Apply it on the next relevant execution under existing ownership and schedules.
+
 ## Start every execution
 
 1. Read live Command authority/instructions and `methods` from `/api/gs-command/public`, or the verified GitHub read fallback. The dedicated read endpoint is `/api/gs-command/methods`.
@@ -58,3 +64,4 @@ Existing coordinator and Resource Optimization executions monitor current acknow
 - [Individually designed cinematic posters](examples/INDIVIDUAL_CINEMATIC_POSTERS_R1.md) and [individual gratitude reply posters](examples/INDIVIDUAL_GRATITUDE_REPLY_POSTERS_R1.md) preserve exact art/source/crop evidence with their actual historical limits.
 - [December11 Drive incident](examples/DRIVE_DOWNLOAD_RECOVERY_20261211.json) preserves old/current file IDs and distinguishes observed download permission from unconfirmed phone save. The [exact supplement review](examples/DRIVE_DOWNLOAD_DELIVERY_R1_REVIEW.json) is a text/evidence review, not a phone-download certification.
 - [Derivative1.0.0](DERIVATIVE_R1.md) retains the original experimental recipe, source-preservation and individual-cover process. Its historical three-method catalog statement describes that initial version; current applicability is the table above.
+
