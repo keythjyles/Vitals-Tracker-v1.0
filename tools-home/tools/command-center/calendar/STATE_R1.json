@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 31,
+  "revision": 32,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -743,6 +743,32 @@
       "outcome": "BLOCKED",
       "result": "Inline instructions only; no target ownership or provider execution assumed.",
       "nextCondition": "Reconcile actual target state; do not repeat exact slot."
+    },
+    "coord-turkey-recovery-20261212-224200": {
+      "reservationId": "coord-turkey-recovery-20261212-224200",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "turkey",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-12T22:42:00.000Z",
+      "eventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
+      "inputEventVersion": "\"3594233540146558\"",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "targetAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "requestedAt": "2026-12-12T23:29:02Z",
+      "nativeBeforeRun": {
+        "id": "bbc241dd-20dc-8322-bce0-3a3e347f1ad1",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:42:00Z",
+        "started_at": "2026-12-12T22:40:02.795615Z",
+        "completed_at": "2026-12-12T22:42:18.731451Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18f7e4-825c-83ea-b4e8-ebd6e4841913"
+        }
+      },
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "scope": "Existing mapped due worker only; preserve all stops and no spending/publication.",
+      "priorReservationReconciliation": null
     }
   },
   "uncertaintyBarriers": {},
@@ -998,6 +1024,32 @@
       "result": "Inline request returned without new native run; no Distribution identity adopted or provider action attempted.",
       "nextCondition": "Actual Distribution runner must claim current due work; no repeat of this exact dispatch slot.",
       "resolvedAt": "2026-12-12T23:29:00Z"
+    },
+    "Automation_175571b5dff081919f4a6cbf0bc5fa25": {
+      "reservationId": "coord-turkey-recovery-20261212-224200",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "turkey",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-12T22:42:00.000Z",
+      "eventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
+      "inputEventVersion": "\"3594233540146558\"",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "targetAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "requestedAt": "2026-12-12T23:29:02Z",
+      "nativeBeforeRun": {
+        "id": "bbc241dd-20dc-8322-bce0-3a3e347f1ad1",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T22:42:00Z",
+        "started_at": "2026-12-12T22:40:02.795615Z",
+        "completed_at": "2026-12-12T22:42:18.731451Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18f7e4-825c-83ea-b4e8-ebd6e4841913"
+        }
+      },
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "scope": "Existing mapped due worker only; preserve all stops and no spending/publication.",
+      "priorReservationReconciliation": null
     }
   },
   "actionCursors": {
