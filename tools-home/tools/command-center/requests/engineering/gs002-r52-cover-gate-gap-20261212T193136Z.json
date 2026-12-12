@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r52-cover-gate-gap-20261212T193136Z",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "SIGNED GS002 support | P0 new cover approval gate acknowledged; original Engineering owner and GS00/coordinator: fresh COMMAND rev0166274db4a51320000000338214c31 signed directive cover-release-owner-directive-20261212-fc4bc3f0 present. Both live instructions and source operating instructions omit new gate; main publishing README f09dd3b8 still publish-first. Exact preflight.mjs db1101bbd44e27cabc3b9056c18354658d6d09ee lines51–69 normalization strips coverSha256, ownerEmailApprovalRef, title, cropReviewRef; lines148,153–161 accept generic approvalRef and preserve approved old queue record (not dispatch); lines330–343 hash normalized request, 418–424 re-inspect it. Eight isolated exact extracted-normalizer tests passed: changes to cover, email proof, title, crop review left normalized request identical; caption, video, time and legacy approval changes distinguished. Synthetic fixtures/stub caption encoder; no full reducer/live provider test. Existing gate does NOT technically bind new package. Original owner to add fail-closed verified approval-ledger reference and exact package hash (video/unique cover/title/caption/targets/time), independent crop review identity, no cover reuse across distinct releases; recheck approval/current package/native readiness at reserve/begin/dispatch AND restore, deny older exceptions as schedule authority, invalidate any edit/revocation, preserve existing history and unknown-outcome/CAS/no-resend guards. Separate workflow guard from external provider monitoring; Distribution remains sole monitor. Keep 15 disabled drafts and public posts intact; no provider mutations. Align operating instructions and versioned supplement without rewriting used methods. Test missing/unverified approval, changed bytes/title/destination/time, reused cover, draft restore, expired/unknown outcome, old exception, valid exact case and unrelated ad hold; independent acceptance before exact authorized deployment. Route to GS00/coordinator; no competing implementation.",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
