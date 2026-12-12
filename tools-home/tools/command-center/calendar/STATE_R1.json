@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 6,
+  "revision": 7,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -75,22 +75,8 @@
       }
     }
   },
-  "dispatches": {},
-  "uncertaintyBarriers": {},
-  "adoption": {
-    "Automation_b88fcf6b34388191a53721a624c7ea7b": {
-      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
-      "observedAt": "2026-12-12T21:49:58.010Z",
-      "registryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
-      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T21:47:00.000Z",
-      "nativeRunId": "71cf2cd8-ebe4-832a-8979-5ccddc5a8a53"
-    }
-  },
-  "notes": [
-    "ACTIVE; actual inline bootstrap DONE; one real campaigns scheduled adoption independently verified. This does not certify all workers or campaign downstream completion."
-  ],
-  "targetDispatches": {
-    "6b0d936a65a48191bdf9d232a41e426e": {
+  "dispatches": {
+    "calendar-bootstrap-dispatch-20261212-1c97d305": {
       "reservationId": "calendar-bootstrap-dispatch-20261212-1c97d305",
       "state": "COMPLETE_INLINE",
       "actionId": "bootstrap-proof",
@@ -116,6 +102,45 @@
       "resolvedAt": "2026-12-12T21:49:09.980Z",
       "didWakeBackgroundWorker": false,
       "receiptPath": "tools-home/tools/command-center/calendar/BOOTSTRAP_RECEIPT_R1.json"
+    }
+  },
+  "uncertaintyBarriers": {},
+  "adoption": {
+    "Automation_b88fcf6b34388191a53721a624c7ea7b": {
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "observedAt": "2026-12-12T21:49:58.010Z",
+      "registryBlob": "8b6e5923f8e103f1b0dcbe7707acd834397864bf",
+      "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-12T21:47:00.000Z",
+      "nativeRunId": "71cf2cd8-ebe4-832a-8979-5ccddc5a8a53"
+    }
+  },
+  "notes": [
+    "ACTIVE; actual inline bootstrap DONE; one real campaigns scheduled adoption independently verified. This does not certify all workers or campaign downstream completion."
+  ],
+  "targetDispatches": {
+    "6b0d936a65a48191bdf9d232a41e426e": {
+      "reservationId": "resources-recovery-20261212-221758",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "recovery",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T22:17:58.000Z",
+      "eventId": "e1855130b8ee4f119346ab937924b296_20261212",
+      "inputEventVersion": "\"3594222709441694\"",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "targetAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedAt": "2026-12-12T22:18:50Z",
+      "nativeBeforeRun": {
+        "id": "50b45e8e-bbe0-8331-939e-5bb040095eca",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T21:17:58Z",
+        "started_at": "2026-12-12T21:33:48.218740Z",
+        "completed_at": "2026-12-12T21:37:54.362991Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "sourceRegistryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
+      "scope": "Existing coordinator due recovery only; no ownership transfer or release approval"
     }
   },
   "actionCursors": {
