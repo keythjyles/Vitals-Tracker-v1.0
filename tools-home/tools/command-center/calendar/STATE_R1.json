@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 24,
+  "revision": 25,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -347,6 +347,32 @@
         "complete": true
       },
       "scope": "Read-only engineering verification, no provider mutation, no rebuild, no deployment."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T23:17:58.000Z": {
+      "claimId": "coord-calendar-recovery-20261212-231758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-12T23:25:05Z",
+      "leaseUntil": "2026-12-12T23:45:05Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-12T23:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "sourceStateBlobBeforeClaim": "a986b3d5832ce28ad7cb76a92a7e96eb80b0b7c2",
+      "nativeRunId": "4344c28b-8970-832a-b070-9cabb741b8e7",
+      "dispatchRef": "storage-recovery-20261212-231758-r52",
+      "scope": "Bounded existing coordinator recovery and due dispatch only",
+      "scan": {
+        "from": "2026-12-12T22:33:48Z",
+        "through": "2026-12-12T23:25:05Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": null
     }
   },
   "dispatches": {
@@ -598,11 +624,11 @@
     },
     "6b0d936a65a48191bdf9d232a41e426e": {
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
-      "observedAt": "2026-12-12T22:37:01.493Z",
-      "registryBlob": "1067989fa62440ba4937c42e8681e696f43b9bff",
-      "readmeBlob": "48f44aaa618c14408dbaa3b8f40e4810e7aca7a4",
+      "observedAt": "2026-12-12T23:25:05Z",
+      "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
       "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T22:17:58.000Z",
-      "nativeRunId": "38c62d0b-076c-8328-aabd-29afab8cc243"
+      "nativeRunId": "4344c28b-8970-832a-b070-9cabb741b8e7"
     },
     "Automation_175571b5dff081919f4a6cbf0bc5fa25": {
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
@@ -776,7 +802,7 @@
     "storage": "2026-12-12T22:23:08.000Z",
     "engineering": "2026-12-12T23:23:57Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-12T22:33:48Z",
+    "recovery": "2026-12-12T23:25:05Z",
     "turkey": "2026-12-12T22:40:03Z",
     "resources": "2026-12-12T23:18:51Z"
   },
