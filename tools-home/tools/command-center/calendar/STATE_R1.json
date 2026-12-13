@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 275,
+  "revision": 276,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -7525,16 +7525,20 @@
       "boardRequests": {
         "methodUseCommit": "1163e5957dac703db55c17497c00e2a54020bcc2",
         "checkinCommit": "62a4b2a15c92e81f07b79283213cc959b684f8f4",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED",
         "receipts": {
-          "methodUseCommit": {
+          "methodUse": {
             "run": 49124031653,
-            "status": "in_progress"
+            "job": 151111647697,
+            "persisted": true,
+            "readbackVerified": true
           },
-          "checkinCommit": {
+          "checkin": {
             "run": 49124035894,
             "job": 151111625816,
-            "status": "queued"
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-13T14:52:11.365Z"
           }
         }
       }
@@ -9002,6 +9006,64 @@
         "email": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "gs05-calendar-20261213-154247",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-13T14:48:52Z",
+        "through": "2026-12-13T15:42:47Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+        "inputEventVersion": "\"3594233525727486\""
+      },
+      "latestElapsed": "2026-12-13T14:47:00.000Z",
+      "nextSlot": "2026-12-13T15:47:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "a329b422ca37f13ee38a40066a50759191bbd9e9",
+        "run": 49128735125,
+        "job": 151126585738,
+        "rev": "0166285ac8c13eb0000000338214c31"
+      },
+      "priorReceipt": {
+        "methodUse": {
+          "run": 49124031653,
+          "job": 151111647697,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "checkin": {
+          "run": 49124035894,
+          "job": 151111625816,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-13T14:52:11.365Z"
+        }
+      },
+      "checkin": {
+        "eventId": "gs05-calendar-checkin-20261213-154247",
+        "commit": "872828432aeee422c48c83726e4d041c69996541",
+        "blob": "399878dc3fca41bb23449255a387fa32b323c9d8",
+        "status": "GITHUB_VERIFIED_BOARD_PENDING"
+      },
+      "recovery": {
+        "dueSlot": "2026-12-13T15:17:58.000Z",
+        "coordinatorRunId": "0687cc03-0484-832f-9756-a12eea294d85",
+        "nativeStatus": "completed",
+        "dispatch": "WITHHELD_ALREADY_TERMINAL"
+      },
+      "providerEffects": {
+        "analyticsQueries": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "nextCondition": "Original Engineering owner implements R72 FB/IG importer fix; no replay of prior collection."
     }
   ],
   "targetDispatches": {
@@ -9320,7 +9382,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T14:48:52Z",
+    "campaigns": "2026-12-13T15:42:47Z",
     "storage": "2026-12-13T15:23:08.000Z",
     "engineering": "2026-12-13T15:28:02Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
