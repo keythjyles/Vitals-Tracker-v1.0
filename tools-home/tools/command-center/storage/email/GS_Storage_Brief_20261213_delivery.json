@@ -1,7 +1,7 @@
 {
   "schema": "GS-Storage-Email-Intent-1",
   "reportId": "GS-STORAGE-20261213-D01",
-  "state": "SENDING",
+  "state": "SENT_READBACK_VERIFIED",
   "actor": "GS-A0-20261206T192519252Z-BZS2N9C6",
   "authorizationSource": "Keyth direct instruction: Send me email reports of your progress and our stats; existing daily owner-only reporting route. GS-STORAGE-EMAIL-R1 presentation refinement.",
   "scope": "Owner-only daily storage report; existing sender/recipient privately verified; no other recipients.",
@@ -39,5 +39,27 @@
     ],
     "timestamp": "2026-12-13T20:29:07Z",
     "search": "Exact RFC822 message ID in intended recipient account"
+  },
+  "messageId": "<010001a271184cc9-26786bd9-14ae-43cc-974f-353d2731bd9f-000000@email.amazonses.com>",
+  "threadId": "f9b2f415-9cd2-4379-9d6f-ae00f20192c2",
+  "sentAt": "2026-12-13T20:29:07.580Z",
+  "sentLabels": [
+    "sent",
+    "gs-storage-20261213-d01"
+  ],
+  "exactTextPrefixVerified": true,
+  "htmlTransportLimit": "Provider strips role/scope attributes and adds branding; independent coordinator review confirms plaintext delivery and exact source hashes, client rendering/accessibility unobserved.",
+  "reconciliation": {
+    "at": "2026-12-13 21:29:40 UTC",
+    "reason": "A prior source-fingerprint correction had retained stale SENDING state. Reconciled actual original provider message and corrected the journal, no resend.",
+    "originalCalendarReceipt": "R73 recipient Gmail1a271184f8708dc3 INBOX verified at20:29Z"
+  },
+  "independentMethodReview": {
+    "state": "CORRECTIONS",
+    "reviewer": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "fingerprint": "ae300433b94012b3fab6a403e9c81483e4bc07991e053bdc323dfa2ce9d5d842",
+    "reviewRef": "requests/coordinator/coord-storage-review-20261213-d01-exact.json",
+    "criterion3": "UNOBSERVED client rendering/accessibility; remaining applicable criteria PASS",
+    "noResend": true
   }
 }
