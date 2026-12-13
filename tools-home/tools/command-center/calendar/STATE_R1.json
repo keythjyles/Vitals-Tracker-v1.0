@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 220,
+  "revision": 221,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5975,6 +5975,37 @@
         "scheduling": 0
       },
       "completionTimeBasis": "After verified Command read at 11:40:08Z; no independently measured completion timestamp."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-13T11:47:00.000Z": {
+      "claimId": "gs05-calendar-20261213-114700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T11:51:30.198Z",
+      "leaseUntil": "2026-12-13T12:11:30.198Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-13T11:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "70ddeb7e986aa134c83c9cd31151853ce587ad46",
+      "scope": "Due FB/IG source collection only; all release and spending holds",
+      "scan": {
+        "from": "2026-12-13T10:44:27.005Z",
+        "through": "2026-12-13T11:49:52Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": "10:47Z routine slot coalesced to 11:47Z; no dated work coalesced",
+      "recovery": "11:17:58Z recovery terminal BLOCKED; prior inline-only dispatch not repeated",
+      "boardRead": {
+        "commit": "7fe01366a410b8af37e273f9b5bbd8c35acc5909",
+        "run": 49105996777,
+        "job": 151054650854,
+        "rev": "0166282684e6c320000000338214c31"
+      }
     }
   },
   "dispatches": {
@@ -7262,7 +7293,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T10:44:27.005Z",
+    "campaigns": "2026-12-13T11:49:52Z",
     "storage": "2026-12-13T11:23:08.000Z",
     "engineering": "2026-12-13T11:27:06Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
