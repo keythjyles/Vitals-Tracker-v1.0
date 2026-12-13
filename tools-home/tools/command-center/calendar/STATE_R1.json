@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 175,
+  "revision": 176,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -4383,7 +4383,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T08:39:40Z",
       "leaseUntil": "2026-12-13T08:59:40Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261213",
@@ -4400,7 +4400,88 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Accessible release monitor; no new community window; no provider mutation without exact authority."
+      "scope": "Accessible release monitor; no new community window; no provider mutation without exact authority.",
+      "completedAt": "2026-12-13T08:39:40Z",
+      "completionTimeBasis": "Run observation lower bound; exact final save timestamp not separately observed.",
+      "result": "Accessible release audit completed. All 15 held UUIDs/31 targets, zero enabled, zero approved packages; vidIQ no pending/uncertain dated targets, no cursor, zero credits. Native FB controls absent from available callable tools; no observed sign-in challenge. Prior 200 aggregate invitations retained; no new community window. First-page correction complete. Coordinator native run in progress when checked; no duplicate dispatch. No provider mutation.",
+      "sourceCoverage": {
+        "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+        "boardRead": {
+          "commit": "a4679672e83eafd643da6a37c1cc8980a2b1382d",
+          "workflowRun": 49088329427,
+          "job": 150998911578,
+          "rev": "016627fdd07e35b0000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "platformPolicyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T02:39:40-06:00",
+          "to": "2027-03-21T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "destinations": {
+            "instagram": 10,
+            "facebook": 1,
+            "youtube": 10,
+            "tiktok": 10
+          }
+        },
+        "vidIQ": {
+          "from": "2026-12-12T08:39:40Z",
+          "to": "2027-03-21T08:39:40Z",
+          "pendingOrUncertain": 0,
+          "nextCursor": null,
+          "credits": 0
+        }
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Tool discovery for browser/computer/Facebook comment/invite returned no native controls; Metricool scheduler and vidIQ read available.",
+        "authChallengeObserved": false
+      },
+      "invitationReconciliation": {
+        "status": "STANDING_AUTH_APPROVED",
+        "priorConfirmedAggregate": 200,
+        "individualIds": null,
+        "attemptedThisRun": 0,
+        "nativeConfirmedThisRun": 0,
+        "nextWindow": "2026-12-13 08:00 America/Chicago",
+        "backlog": "Unobserved"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-083700-r284",
+        "commit": "45ba020a9cae691211f598b716c5262d93f94929",
+        "blob": "30c8725738ee1a1c4d03336f230d510fb6447173",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "previousBoardReceipt": {
+        "eventId": "distribution-calendar-checkin-20261213-073700-r283",
+        "commit": "eb516ee68f00325e6adc1c4ccdfa3f303354a8d7",
+        "workflowRun": 49083097264,
+        "lastCheckin": "2026-12-13T07:41:52.758Z",
+        "observedMatchingSession": true
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator native binding repair; next eligible Calendar action only. All current holds preserved."
     }
   },
   "dispatches": {
@@ -5604,7 +5685,7 @@
     "recovery": "2026-12-13T08:33:48Z",
     "turkey": "2026-12-13T07:43:58Z",
     "resources": "2026-12-13T08:18:51Z",
-    "distribution": "2026-12-13T07:39:15Z"
+    "distribution": "2026-12-13T08:39:40Z"
   },
   "pendingDated": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/calendar-signin-followup/2026-12-12T22:26:34.000Z": {
