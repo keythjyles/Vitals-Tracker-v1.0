@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 298,
+  "revision": 299,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -8576,7 +8576,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T17:33:49Z",
       "leaseUntil": "2026-12-13T17:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -8592,6 +8592,42 @@
         "through": "2026-12-13T17:33:49Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "result": "Actual recovery executed: five domain windows complete, seven matching live instances, exact own event and CAS claim. Three AgentMail threads (5 messages) and four Gmail bridges (7 messages) reconciled; no new feedback or release approval; prior correction resolved, R7 review open. Private checkpoint CAS and readback recovered. Dec12 daily report exact Sent verified; no duplicate. Fresh Command public read confirms R74 held importer version skip defect and existing owner handoff; implementation and live replay remain unverified. Prior check-in returned HTTP502 and fresh board lastCheckin remains earlier; no same-event retry. No duplicate dispatch.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T17:33:49Z",
+        "boardRead": {
+          "commit": "7d5cf0e2c8df793fc49db7d0e698c2e9e4f3ff40",
+          "run": 49141522473,
+          "job": 151167364715,
+          "rev": "016628744d643ed0000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-173349",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "FB/IG importer and controlled held-source replay implementation",
+        "R2 grid/velocity, organic FB data and physical Android acceptance",
+        "Native activation timing",
+        "Independent daily report review"
+      ],
+      "nextAction": "Original owners implement parser and exact-source controlled replay; preserve all holds; new authenticated feedback only after shared claim.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-171758",
+        "commit": "b7b64bb9789871b2eada0c9e3c852d75d00b058a",
+        "status": "GITHUB_SAVED_BOARD_PENDING"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T16:37:00.000Z": {
@@ -10310,7 +10346,7 @@
     "storage": "2026-12-13T17:23:08.000Z",
     "engineering": "2026-12-13T17:24:59Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T16:33:49Z",
+    "recovery": "2026-12-13T17:33:49Z",
     "turkey": "2026-12-13T16:45:28Z",
     "resources": "2026-12-13T17:18:50Z",
     "distribution": "2026-12-13T17:35:05Z"
