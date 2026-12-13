@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 243,
+  "revision": 244,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -6765,7 +6765,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T13:33:49Z",
       "leaseUntil": "2026-12-13T13:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -6783,6 +6783,43 @@
         "through": "2026-12-13T13:33:49Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "result": "Own due recovery executed; five domains scanned for recovery window, seven matching live instances, no pagination. Three registered AgentMail threads (5 messages) and four Gmail bridges (7 messages) fully reconciled; no new feedback, original correction resolved, R7 open. Private CAS checkpoint verified; Dec12 Sent report readback verified, no duplicate. Current Command read verified, previous check-in present in saved session. Engineering R70 native source inspection confirms missing paired interval fields and six-column grid; no implementation. Distribution R289 pre-phase only. Native automation get returned 404; no dispatch under unknown state.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T13:33:49Z",
+        "boardRead": {
+          "commit": "396dd701f9171fd491891c4ca04052ed3c139e0a",
+          "run": 49116251562,
+          "job": 151087100545,
+          "rev": "0166283fea54aaf0000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-133349",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent readback verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "Native run metadata unavailable; native activation and overdue catalog",
+        "Organic Facebook data and native controls",
+        "R2 implementation and physical Android acceptance",
+        "Independent daily report review"
+      ],
+      "nextAction": "Existing owners continue eligible actions; process new authenticated feedback only after shared claim; preserve release/spend holds.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-131758",
+        "commit": "bb0ba7496e32f720b9b7b96931d309b2bf085b37",
+        "workflowRun": 49116478082,
+        "status": "GITHUB_SAVED_BOARD_PENDING"
       }
     }
   },
@@ -8135,7 +8172,7 @@
     "storage": "2026-12-13T13:23:10.000Z",
     "engineering": "2026-12-13T13:27:19Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T12:33:48Z",
+    "recovery": "2026-12-13T13:33:49Z",
     "turkey": "2026-12-13T12:39:39Z",
     "resources": "2026-12-13T13:18:50Z",
     "distribution": "2026-12-13T12:37:23.612Z"
