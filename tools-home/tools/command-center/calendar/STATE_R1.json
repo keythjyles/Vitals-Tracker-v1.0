@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 166,
+  "revision": 167,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3868,7 +3868,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T07:33:48Z",
       "leaseUntil": "2026-12-13T07:53:48Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -3884,7 +3884,18 @@
         "through": "2026-12-13T07:33:48Z",
         "complete": true,
         "nextPageToken": null
-      }
+      },
+      "reconciledAt": "2026-12-13T08:18:51Z",
+      "nativeReconciliation": {
+        "id": "87d5cbf4-4d08-8325-82e8-e4c72f684c81",
+        "recorded_status": "completed",
+        "started_at": "2026-12-13T07:33:48.388143Z",
+        "completed_at": "2026-12-13T07:38:08.194881Z",
+        "source": "Native peek exact matching start and scheduled slot; coordinator result and private creator delivery checkpoint read."
+      },
+      "result": "Reconciled by Resource Optimization as completed native recovery run; coordinator latest result confirms R7 delivery and Engineering comparison; private creator final checkpoint corroborates delivery. Original coordinator full claim finalization and board receipt not established; no new dispatch or replay.",
+      "nextCondition": "Original coordinator reconciles its own detailed receipt and next eligible recovery; native run_now inline defect not retried.",
+      "reconciledByAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T07:37:00.000Z": {
       "claimId": "distribution-calendar-20261213-073700-r283",
@@ -4169,6 +4180,28 @@
       ],
       "nextCondition": "Original authorized account and Engineering owners reconcile FB coverage and importer. Verify exact pending PUSH receipts, no duplicate submission or same-slot replay.",
       "releaseGate": "Manual Facebook, exact distinct video and new unique cover and verified owner email; no release/spend."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-13T07:23:26.000Z": {
+      "state": "RUNNING",
+      "claimId": "resources-calendar-20261213-3361c482",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "3361c482-ff68-8325-b369-9def4d0cfcee",
+      "actionId": "resources",
+      "slotStart": "2026-12-13T07:23:26.000Z",
+      "calendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "eventId": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261213",
+      "inputEventVersion": "\"3594233534592702\"",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "sourceStateBlobBeforeClaim": "0ee2ea82705373df492f9c62a399e6e4f6554b8d",
+      "claimedAt": "2026-12-13T08:18:51Z",
+      "leaseUntil": "2026-12-13T08:38:51Z",
+      "scan": {
+        "from": "2026-12-13T07:18:50Z",
+        "through": "2026-12-13T08:18:51Z",
+        "complete": true
+      },
+      "scope": "Own resource oversight only. Coordinator native completed recently; prior inline dispatch defect unchanged, no repeat."
     }
   },
   "dispatches": {
@@ -5319,7 +5352,7 @@
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T06:33:49Z",
     "turkey": "2026-12-13T07:43:58Z",
-    "resources": "2026-12-13T07:18:50Z",
+    "resources": "2026-12-13T08:18:51Z",
     "distribution": "2026-12-13T07:39:15Z"
   },
   "pendingDated": {
