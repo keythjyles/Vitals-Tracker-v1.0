@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 134,
+  "revision": 135,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3140,7 +3140,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T05:48:52.642Z",
       "leaseUntil": "2026-12-13T06:08:52.642Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -3157,7 +3157,61 @@
         "through": "2026-12-13T05:47:35Z",
         "complete": true,
         "nextPageToken": null
-      }
+      },
+      "completedAt": "2026-12-13T05:50:19.713Z",
+      "recovery": "Latest 05:17:58Z coordinator occurrence terminal BLOCKED; no duplicate dispatch.",
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "result": "Two due FB/IG queries completed. FB Reel 0 returned rows and IG159 unchanged; private source preserved with exact readback, hash and sole owner verified. Previous method-use and check-in receipts confirmed. No duplicate escalation, publication, spending or YT/TT query.",
+      "sourceReceipt": {
+        "documentId": "1Nm5wClHg6ugH8YaYNA__49pcTwWYUy45DigixJSTzDI",
+        "revision": "AIABs5_gcIR_5qPqDgiGVYtjYTFf7I5LsGL8fZWNUQMAl-0ZBJFLNfyR-mIeNVJOxNEvfdSl7QnWpZrhmhLCVj3Y_eQrtXt1nWpuBKbH_xk",
+        "started": "2026-12-13T05:49:12.817Z",
+        "observedAt": "2026-12-13T05:49:14.088Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-13T05:49:13.465Z",
+          "instagram": "2026-12-13T05:49:14.088Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 159
+        },
+        "bytes": 53593,
+        "sha256": "5fe1af47588bf74d5975431c357a9631c5fea669e86f72b1138227ff21e947a6",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "boardRead": {
+        "commit": "b6d190436c4e35afac2cc905f9ff2a626335474c",
+        "job": 150951998491,
+        "rev": "016627d658d9efd0000000338214c31"
+      },
+      "boardRequests": {
+        "methodUseCommit": "2da01c4f1c73a8f36b266a105ad1e9bdf6d04b49",
+        "checkinCommit": "6e2a1f91e43498f0b244dfc0b272e6febaaf2388",
+        "delivery": "PENDING_READBACK",
+        "previousUseAndCheckinVerified": true
+      },
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-054700",
+        "verified": true
+      },
+      "blockers": [
+        "Previously routed organic Facebook Page binding gap and importer omission remain unresolved.",
+        "Tracker intake, independent method review and native ad suspension unverified."
+      ],
+      "nextCondition": "Original account and Engineering owners reconcile FB binding/importer; preserve sources. No same-slot replay or duplicate escalation.",
+      "releaseGate": "Manual Facebook; exact new cover and owner email approval; no release/spend."
     }
   },
   "dispatches": {
