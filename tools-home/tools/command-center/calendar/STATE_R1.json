@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 246,
+  "revision": 247,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -6563,7 +6563,17 @@
       "boardRequests": {
         "methodUseCommit": "d239ca6e84a6fda008916d380ef32d63fc4d43e9",
         "checkinCommit": "be49b86de81486732c931750f9ab54d4d37aaf4f",
-        "delivery": "PENDING_READBACK"
+        "delivery": "PARTIAL_VERIFIED",
+        "methodUse": {
+          "job": 151072714313,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "checkin": {
+          "job": 151072733365,
+          "error": "board_snapshot_unavailable",
+          "persisted": false
+        }
       },
       "platformFocus": {
         "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
@@ -6882,6 +6892,39 @@
         "scheduling": 0
       },
       "completionTimeBasis": "After authenticated Command read and observed coordinator check-in at 13:38:40.270Z; exact completion time not measured."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-13T13:47:00.000Z": {
+      "claimId": "gs05-calendar-20261213-134700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T13:51:15.038Z",
+      "leaseUntil": "2026-12-13T14:11:15.038Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-13T13:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "edd55b15ce0fcf4eb9585e6c569d8379604b4aad",
+      "scope": "FB/IG private source collection only; no publication or spending",
+      "scan": {
+        "from": "2026-12-13T12:47:32Z",
+        "through": "2026-12-13T13:49:25Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "boardRead": {
+        "commit": "636760f0e27d64b839b73f19a33805b17b7c9aa7",
+        "job": 151091622592,
+        "rev": "0166284127fd9ee0000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "recovery": "Existing coordinator checkpoint observed; previous inline-only route not repeated."
     }
   },
   "dispatches": {
@@ -8229,7 +8272,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T12:47:32Z",
+    "campaigns": "2026-12-13T13:49:25Z",
     "storage": "2026-12-13T13:23:10.000Z",
     "engineering": "2026-12-13T13:27:19Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
