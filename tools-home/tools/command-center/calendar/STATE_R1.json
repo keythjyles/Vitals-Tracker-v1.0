@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 49,
+  "revision": 50,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -746,7 +746,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T00:24:44Z",
       "leaseUntil": "2026-12-13T00:44:44.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261212",
@@ -772,6 +772,52 @@
         "existingReservation": "resources-recovery-20261213-001758-r11",
         "existingAttemptState": "COMPLETE_INLINE",
         "sameSlotReinvoked": false
+      },
+      "completedAt": "2026-12-13T00:26:27Z",
+      "result": "Due storage action processed: unchanged evidence/clearance; no new provider action. Existing exact R50diagnostic and owner evidence routes retained, no duplicate status escalation.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r53-bzs2n9c6",
+        "commit": "35f65b4c8620370567e246804c417ca60b5f5684",
+        "runId": 49045524336,
+        "jobId": 150861896878,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "0166278f6dcc25c0000000338214c31",
+        "savedAt": "2026-12-13T00:25:33.254Z"
+      },
+      "privateOpsRead": {
+        "revision": "AHj4eMQg_nWKL8dXmdBfvys9WemGuoOpax1z5WKawfCTA7H2iN4kz7WHUfo8GBKgTl5GSC8QMbn7eS6Eh76FybUcSycecX0nxfLwxj1ljoA",
+        "latestCheckpoint": "GS05-CALENDAR-20261212-234700",
+        "newStorageClearance": false
+      },
+      "sourceStorage": {
+        "rev": "0166264d8c8f3030000000338214c31",
+        "eligibleFiles": 0,
+        "eligibleBytes": 0,
+        "catalogCount": 6733,
+        "knownLogicalBytes": 51309078513,
+        "pendingJobs": 4,
+        "unresolvedClassification": 2671
+      },
+      "blockers": [
+        "Cleanup-specific restart scope remains unverified",
+        "Exact source/final preservation, dependency/retention and independent candidate clearance missing",
+        "Dec11/12method reviews pending existing independent owner"
+      ],
+      "nextCondition": "Original GS00/editorial owners resolve R50 source-bound evidence and exact restart. Storage rechecks current identity/hash/protection/dependency/retention plus independent exact-manifest clearance before mutation. Next due own slot only; no same-slot recovery retry or unchanged dailyemail.",
+      "providerEffects": {
+        "cleanup": 0,
+        "newEmail": 0,
+        "mediaGeneration": 0,
+        "spending": 0,
+        "release": 0
+      },
+      "reporting": {
+        "localDate": "2026-12-12",
+        "reportId": "GS-STORAGE-20261212-D01",
+        "alreadyDelivered": true,
+        "gmailReceiptId": "1a26befc8a0c8e45",
+        "sentAgain": false
       }
     }
   },
@@ -1577,7 +1623,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-12T23:48:57Z",
-    "storage": "2026-12-12T23:23:08.000Z",
+    "storage": "2026-12-13T00:23:15.000Z",
     "engineering": "2026-12-13T00:22:10Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-12T23:25:05Z",
