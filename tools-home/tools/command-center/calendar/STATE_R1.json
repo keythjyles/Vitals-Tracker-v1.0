@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 204,
+  "revision": 205,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5064,13 +5064,20 @@
         "eventId": "gs04-calendar-checkin-20261213-r76",
         "checkinCommit": "ab5d2302021d6317822094009cf1a6c8e17e9da3",
         "checkinBlob": "7722c482c0e73043b6f90208e8fa38cc54f42a84",
-        "delivery": "COMMITTED_EXACT_READBACK_LIVE_RECEIPT_PENDING",
+        "delivery": "PERSISTED_READBACK_VERIFIED",
         "priorR75": {
           "runId": 49088844589,
           "jobId": 151000512276,
           "persisted": true,
           "readbackVerified": true,
           "savedLastCheckin": "2026-12-13T08:46:13.105Z"
+        },
+        "receipt": {
+          "runId": 49094310918,
+          "jobId": 151017706696,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-13T09:44:49.805Z"
         }
       },
       "blockers": [
@@ -5082,6 +5089,13 @@
         "publication": 0,
         "spending": 0,
         "scheduling": 0
+      },
+      "boardReadReconciliation": {
+        "commit": "d15f924e0ae5181fb2fb1ec990c2d78da8028f9c",
+        "pushRun": 49094249077,
+        "jobId": 151017498588,
+        "verified": true,
+        "revision": "0166280b3abb4650000000338214c31"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-13T09:47:00.000Z": {
@@ -6303,6 +6317,51 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "gs04-calendar-r77-20261213-104042",
+      "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+      "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "scan": {
+        "from": "2026-12-13T09:42:43Z",
+        "through": "2026-12-13T10:40:42Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261213",
+        "inputEventVersion": "\"3594233540146558\""
+      },
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "latestElapsed": "2026-12-13T09:42:00.000Z",
+      "nextSlot": "2026-12-13T10:42:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "e88fd141b49aa2495ba9ba02126881e03ffd473f",
+        "run": 49099131982,
+        "job": 151032998223,
+        "rev": "0166281750a4d2e0000000338214c31",
+        "ownAcknowledgmentCurrent": true
+      },
+      "checkin": {
+        "eventId": "gs04-calendar-checkin-20261213-r77",
+        "commit": "056ad4e2e71f604bcc5438bf8497e42cae2a2d85",
+        "blob": "02c3e8ce50a590c43df02b49ba4b4b66348865ce",
+        "status": "GITHUB_VERIFIED_BOARD_PENDING"
+      },
+      "recovery": {
+        "nativeRunId": "5b75313d-b070-8320-aeee-e68fa4776bfd",
+        "status": "completed",
+        "completedAt": "2026-12-13T10:39:20.248172Z",
+        "dueSlot": "2026-12-13T10:17:58.000Z",
+        "dispatch": "WITHHELD_ALREADY_TERMINAL"
+      },
+      "providerEffects": {
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      }
     }
   ],
   "targetDispatches": {
@@ -6626,7 +6685,7 @@
     "engineering": "2026-12-13T10:29:47Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T10:33:49Z",
-    "turkey": "2026-12-13T09:42:43Z",
+    "turkey": "2026-12-13T10:40:42Z",
     "resources": "2026-12-13T10:18:51Z",
     "distribution": "2026-12-13T09:37:40.830Z"
   },
