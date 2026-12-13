@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 118,
+  "revision": 119,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -2280,6 +2280,26 @@
           "job": 150904186403,
           "accepted": true,
           "delivery": "PENDING_READBACK"
+        },
+        "reconciliation": {
+          "methodUse": {
+            "eventId": "gs05-calendar-method-use-20261213-034700",
+            "presentOnFreshBoard": true
+          },
+          "checkin": {
+            "eventId": "gs05-calendar-checkin-20261213-034700",
+            "presentOnFreshBoard": true,
+            "lastCheckin": "2026-12-13T03:51:45.926Z"
+          },
+          "coordinatorMessage": {
+            "eventId": "gs05-facebook-binding-gap-20261213-034700",
+            "presentOnFreshBoard": true
+          },
+          "priorMethodUseRetry": {
+            "eventId": "gs05-calendar-method-use-20261213-024700",
+            "presentOnFreshBoard": true
+          },
+          "rev": "016627c9c3db5940000000338214c31"
         }
       },
       "sharedOperations": {
@@ -2644,7 +2664,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T04:47:56.491Z",
       "leaseUntil": "2026-12-13T05:07:56.491Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -2672,7 +2692,49 @@
           "youtube",
           "tiktok"
         ]
-      }
+      },
+      "completedAt": "2026-12-13T04:49:27.940Z",
+      "result": "Two due FB/IG queries completed; FB 0 rows and IG159 identical to prior. Native private source verified, no changed coverage. Previous method uses and gap message confirmed in current Command. No repeat escalation. No release/spend or routine YT/TT query.",
+      "sourceReceipt": {
+        "documentId": "1eMjbWzdZYffCtWKvkqRJ9vH298I3C9Q3m4NHXiMOdKw",
+        "revision": "AHj4eMTDGYNyIV4FoixFy_SJMjjsn85XI5mJj7cBRPtHIZ57YtRmHBgxQEW0Py4kusN6SSrWccXv1qpCPzljJfF5G10Jea_FcdlGN5BxAho",
+        "started": "2026-12-13T04:48:13.552Z",
+        "observedAt": "2026-12-13T04:48:14.717Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-13T04:48:14.030Z",
+          "instagram": "2026-12-13T04:48:14.717Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 159
+        },
+        "bytes": 53593,
+        "sha256": "57f559ec774f8b2b9895e1af8b74bc58a224cef022e67b90ed5f9330e6bdb19c",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "boardRead": {
+        "commit": "9b35df7abe20ec61d38e1de9dac05be582af8698",
+        "job": 150935798391,
+        "rev": "016627c9c3db5940000000338214c31"
+      },
+      "boardRequests": {
+        "methodUseCommit": "4a58b18e0253013222f88764c940d021da92d5b1",
+        "checkinCommit": "359fb7e8982f937ed6da90b66424a7184e9ef8ca",
+        "delivery": "PENDING_READBACK"
+      },
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-044700",
+        "verified": true
+      },
+      "blockers": [
+        "Previously reported organic FB Page binding gap and importer omission remain unresolved.",
+        "Tracker intake, independent method review and native ad suspension unverified."
+      ],
+      "nextCondition": "Original authorized account and Engineering owners reconcile source binding and FB importer; no duplicate source collection or escalation. Next new due slot only.",
+      "releaseGate": "Manual Facebook, unique reviewed cover and verified exact owner email; no release/spend.",
+      "lesson": "Hash helper failed after successful native document write; recovered exact readback with self-tested UTF8 SHA256 without recreating or requerying. Use runtime-compatible hashing."
     }
   },
   "dispatches": {
