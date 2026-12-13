@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 366,
+  "revision": 367,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -11338,7 +11338,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T22:38:16Z",
       "claimTimeBasis": "Run context observation, save follows",
       "leaseUntil": "2026-12-13T22:58:16Z",
@@ -11355,7 +11355,104 @@
         "through": "2026-12-13T22:38:16Z",
         "complete": true,
         "allFiveDomainsRead": true
-      }
+      },
+      "completionTimeBasis": "Actual request commit and exact readback; no precise end timestamp asserted.",
+      "result": "Release audit 15 exact held drafts,31 destinations,zero approved releases. Original actor final partial checkpoint reconciled:2372 new invites minimum,121 replies, supplemental body email independently verified. Own 16:00 community pass blocked native controls; no sends.",
+      "recovery": {
+        "coordinatorRunId": "5b2a6140-3900-832e-9745-5a38da42be89",
+        "nativeStatus": "completed",
+        "dispatch": "NOT_DUE_LATEST_NATIVE_RUN_COMPLETED"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "b126585bc606b511fcdd93838f7bd1dd7f5746db",
+          "job": 151270557121,
+          "rev": "016628b84a19c3f0000000338214c31"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "platformPolicyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T00:00:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          }
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Current tool discovery exposes no native Facebook browser/reply/invite/pin/planner, Metricool brand only Facebook ads binding.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "communityCatchup": {
+        "localWindow": "2026-12-13 16:00 America/Chicago",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "confirmed": 0,
+        "backlog": "UNOBSERVED",
+        "originalActor": {
+          "session": "GS-A0-20261212T204424963Z-65558BE3",
+          "lastCheckin": "2026-12-13T21:53:29.441Z",
+          "status": "PAUSED_PARTIAL",
+          "newReplies": 121,
+          "newInvitesMinimum": 2372,
+          "newBulk": 921,
+          "newIndividual": 1451,
+          "uncertainAdditionalMax": 85,
+          "cumulativeMinimum": 2572,
+          "clearedReactorSources": [
+            "3751900174968517",
+            "1165465593119724"
+          ],
+          "replyLedger": {
+            "commit": "beb5795b245c1cd879f39759b8d7213bc0b11ba6",
+            "blob": "d5907362374b8490b75909cab54da93b3b89dfb2",
+            "uniqueCompleteRows": 121
+          },
+          "deltaEmail": {
+            "gmailId": "1a27163509f1a2db",
+            "inboxVerified": true,
+            "bothExactTextsIdsLinksMatched": true,
+            "attachments": 0
+          },
+          "remainingOtherSources": true
+        }
+      },
+      "priorReceipt": {
+        "job": 151251005002,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T21:42:34.632Z"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-223700-r298",
+        "commit": "49d88e20580fcc05c399b13cbe18340c06ae4c4d",
+        "blob": "9490c6efb71c20efe7f45159778525e5a8a455d9",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator repair native binding; respect stopped foreground operation; reconcile remaining sources and uncertain groups before future eligible sends. No repeat email, no release changes."
     }
   },
   "dispatches": {
