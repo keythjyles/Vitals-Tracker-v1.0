@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 294,
+  "revision": 295,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -8509,7 +8509,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T16:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r74-20261213-162700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -8532,7 +8532,44 @@
         "allFiveDomainsRead": true
       },
       "scope": "Existing owner source-bound test/integration support; no rebuild/deployment/generation, spending or provider mutation",
-      "recovery": "Coordinator last completed 16:39:23Z, inline-only route unchanged; no duplicate native invocation."
+      "recovery": "Coordinator last completed 16:39:23Z, inline-only route unchanged; no duplicate native invocation.",
+      "completedAt": "2026-12-13T17:28:41.839Z",
+      "result": "New R74 source-bound historical replay defect: exact held versions in driveSourceHeld are included in the seen set, so previously rejected FB/IG source versions will remain skipped even after parser fix. Four synthetic exact-expression cases tested; unsupported-platform held version incorrectly remains skipped relative to recovery requirement; processed/invalid/new cases match. Actual live held population, parser repair, full runtime, Android acceptance unobserved. Signed replay regression plan and separate check-in immutable readback verified; PUSH receipts pending. R73 exact PUSH persisted/readback and saved session confirmed. Fresh private operations and current board read. No new native dispatch or provider effects.",
+      "receiptRefs": [
+        "15af53c94e6899f05d6488861a5274050029934d",
+        "0a17e3f71ea22c6cb1c40651f6a45683d4ee1d42"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016628739a361fb0000000338214c31",
+        "boardReadJob": 151163913323,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "parserBlob": "bd681eda0707a800bc87d791a9bb163924de15a6",
+        "sourceLines": [
+          128,
+          135,
+          144,
+          156
+        ],
+        "priorCheckinJob": 151143468121,
+        "priorCheckinPersisted": true,
+        "priorCheckinSavedAt": "2026-12-13T16:26:28.291Z",
+        "messageJob": 151164423654,
+        "messageRun": 49140603897,
+        "checkinRun": 49140630742,
+        "messageDelivery": "PENDING",
+        "checkinDelivery": "PENDING"
+      },
+      "nextCondition": "Original owner integrates parser repair and version-specific replay from verified private archive; preserve historical hold evidence, exact time and hashes, atomic dedup; no blanket retry. Independently verify runtime and physical Android. Reconcile exact matching PUSH receipts.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
