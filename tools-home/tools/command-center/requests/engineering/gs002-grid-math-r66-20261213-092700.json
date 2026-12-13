@@ -1,0 +1,16 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-grid-math-r66-20261213-092700",
+    "type": "message",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "R66 exact main math blob 4260bc3dab42fd3649e029b89027b9d46db1ab77 versus R2 spec blob 438ac900977c6855356ae9d6f7fee43656885215. Extracted source expressions evaluated with synthetic fixtures (not full module/UI): direct helper unknown previous null/current100 over10m falsely gives10 VPM (normal series filters numeric, direct helper remains unsafe); 100->80 over10m gives null instead of retained signed -2 REV; 0->0 VPM change returns null instead of 0.0%; unknown current null can invent -100 delta/revision even though VPM null. Actual zero, prior-positive to zero (-100%) pass; prior-zero/current-positive percentage correctly null, renewedActivity must render NEW. Lifecycle latest.vpm||0 collapses unknown into zero, so preserve explicit revision/unknown guard without treating revisions as traffic. Add grid-specific signed revision field while preserving current breakout/forecast suppression, numeric guard at entry, explicit 0->0 vs missing, aligned-cohort totals, and regression cases; avoid wholesale replacement. R65 check-in persisted on live board. No actual runtime code change, new analytics or deployment; original GS002 implementation and independent device review pending."
+  }
+}
