@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 297,
+  "revision": 298,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -8600,7 +8600,7 @@
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "nativeRunId": "df84a1cf-e000-8324-8d7c-f11f43818e26",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T17:35:05.323Z",
       "claimTimeBasis": "Actual native run start/observation; CAS save follows",
       "leaseUntil": "2026-12-13T17:55:05.323Z",
@@ -8630,7 +8630,113 @@
         "persisted": true,
         "readbackVerified": true,
         "lastCheckin": "2026-12-13T16:38:58.187Z"
-      }
+      },
+      "completedAt": "2026-12-13T17:36:24.806Z",
+      "completionTimeBasis": "Last verified provider clock observation; final audit/save follows observation, actual final time not asserted",
+      "result": "Accessible release audit complete. 14 future rows/28 pending targets held; elapsed WeCan draft reconciled by midnight query (15 total held rows/31 targets). No approved package or enabled queue entry. Original owner-chat new invite intent outstanding, no new native send by this worker. Native binding unavailable.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "c1f7135e0a4044dca62ad4ccd9bd99e09adeb942",
+          "workflowRun": 49141445139,
+          "job": 151167113513,
+          "rev": "016628744d643ed0000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "platformPolicyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "pinQueueBlob": "6e315c1c59987ac62cd81b656141e1c66dd30b9f"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T11:35:05-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "futureRows": 14,
+          "futureDestinations": 28,
+          "broaderFrom": "2026-12-13T00:00:00-06:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "destinations": {
+            "instagram": 10,
+            "facebook": 1,
+            "youtube": 10,
+            "tiktok": 10
+          },
+          "elapsedDraft": {
+            "id": 465515876,
+            "uuid": "3453751703726147812",
+            "dateTime": "2026-12-13T11:00:00-06:00",
+            "draft": true,
+            "autoPublish": false,
+            "targets": 3
+          }
+        },
+        "vidIQ": {
+          "from": "2026-12-12T17:35:05Z",
+          "to": "2027-03-21T17:35:05Z",
+          "pendingOrUncertain": 0,
+          "nextCursor": null,
+          "credits": 0
+        }
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "No browser/computer/Facebook reply/invite/pin actions in callable tools; Metricool brand exposes Facebook Ads but not organic binding; vidIQ comment permission is YouTube only.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "communityCatchup": {
+        "date": "2026-12-13",
+        "hourCentral": 8,
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "invitation": {
+          "attempted": 0,
+          "confirmed": 0,
+          "priorConfirmedAggregate": 200,
+          "originalOwnerChatIntent": {
+            "eventId": "hank-fb-all-invite001-20261213-65558be3",
+            "observedAt": "2026-12-13T17:29:31.589Z",
+            "selected": 100,
+            "state": "PRE_SEND_INTENT_OUTCOME_NOT_OBSERVED",
+            "actor": "GS-A0-20261212T204424963Z-65558BE3",
+            "nextCondition": "Reconcile actual original native actor receipt before any further submission."
+          },
+          "backlog": "UNOBSERVED"
+        },
+        "comments": {
+          "attempted": 0,
+          "confirmed": 0,
+          "priorVerifiedReplies": 32,
+          "backlog": "UNOBSERVED"
+        },
+        "pin": {
+          "probes": 0,
+          "changes": 0
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-163700-r293",
+        "commit": "60d8fd1bc3b307e495d6be9e94e40b88a117bca4",
+        "blob": "9881cd3a373c49506b94c81ffc47960ee9d4e4ca",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Original owner-chat new invite intent must be reconciled against native receipt before any later invitation. Existing Engineering/coordinator native binding repair; preserve release holds and completed first-page scope."
     }
   },
   "dispatches": {
