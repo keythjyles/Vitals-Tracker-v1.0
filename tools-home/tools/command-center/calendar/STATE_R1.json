@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 48,
+  "revision": 49,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -694,7 +694,7 @@
       "coalescedRoutineRange": null
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-12T23:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r57-20261212-232700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -715,7 +715,31 @@
         "nextPageToken": null
       },
       "scope": "Existing engineering read-only recovery evidence analysis; no deployment, spend, or publication.",
-      "recovery": "Coordinator current slot already has COMPLETE_INLINE reservation; no duplicate dispatch. Native peek now exposes own real in-progress run and coordinator last completed run."
+      "recovery": "Coordinator current slot already has COMPLETE_INLINE reservation; no duplicate dispatch. Native peek now exposes own real in-progress run and coordinator last completed run.",
+      "completedAt": "2026-12-13T00:26:02.052Z",
+      "result": "Native timing evidence independently read from actual automation run histories. Engineering 6/24, Turkey 5/24, Resources 21/24 and Distribution 2/23 completed sampled runs finished before their nominal schedule. Own active native run confirmed. Mixed native/inline invocation root cause and implementation remain unverified. Existing recovery slot already reserved COMPLETE_INLINE; no repeat. Signed findings and separate check-in committed and exact GitHub readback verified; Command delivery pending.",
+      "receiptRefs": [
+        "0d222818a5a65f5873e8890bbb6ba90000a2be3b",
+        "4978493c135c18b203834af9d77a8b75d7ccb71e",
+        "9119d17f5635998665ab0124534724391afd4ed3"
+      ],
+      "sourceCoverage": {
+        "boardRev": "0166278cb4f1d3a0000000338214c31",
+        "boardReadJob": 150861236496,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "priorCheckinPersisted": true
+      },
+      "nextCondition": "Original coordinator/GS00 reconcile actual wake transport; preserve existing reservations and schedules. Use native peek run_details and elapsed Calendar slots only; independent actual recovery/implementation acceptance pending.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T00:07:00.000Z": {
       "claimId": "storage-calendar-claim-20261213-r53-bzs2n9c6",
