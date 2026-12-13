@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 268,
+  "revision": 269,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -7665,7 +7665,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T15:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r72-20261213-152700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -7689,7 +7689,42 @@
       },
       "coalescedRoutineRange": "14:27Z unclaimed; latest 15:27Z only",
       "scope": "Existing engineering support, source-bound test/integration plan only; no rebuild, deployment, spending, publication.",
-      "recovery": "Coordinator enabled, last actual run completed 14:38:31Z; prior inline-only invocation route unchanged, no duplicate dispatch."
+      "recovery": "Coordinator enabled, last actual run completed 14:38:31Z; prior inline-only invocation route unchanged, no duplicate dispatch.",
+      "completedAt": "2026-12-13T15:32:39.350Z",
+      "result": "R72 identified exact current source parser/mapper incompatibility. Current actual private saved FB+IG envelope observed14:50:47.052Z contains 160 IG rows and no returned FB rows. Main parser requires IG+TT and disallows FB; evaluated exact platform guard against observed input keys, reject=true. Old bridge lacks Facebook parameter/mapper. Five isolated guard cases tested; not actual HTTP import or full module test. Signed source-bound regression/repair plan and separate own check-in committed and immutable readback verified. Both new PUSH delivery jobs in progress, logs not yet available; do not replay. R71 actual PUSH receipt and current own Command read verified. Existing original owner retains repair. No provider writes or duplicate native dispatch. Initial oversized output narrowed; guessed file paths corrected using actual source imports, unsupported TextEncoder diagnostic corrected via supported isolated predicate evaluation.",
+      "receiptRefs": [
+        "7185393bdc10ad406ae4983b8767ce438daf7d4c",
+        "c4db13665714480a3a022c4a618188f8f8dc6d92"
+      ],
+      "sourceCoverage": {
+        "boardRev": "0166285889b4e180000000338214c31",
+        "boardReadJob": 151124067178,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "privateSourceHashRecorded": "fc9a2341fa3fb2f096577d331f7190e6b03411511f5c45b27841ef6156b745f9",
+        "sourceObservedAtUtc": "2026-12-13T14:50:47.052Z",
+        "privateSourceHashIndependentlyRecomputed": false,
+        "driveParserBlob": "bd681eda0707a800bc87d791a9bb163924de15a6",
+        "metricoolBridgeBlob": "d30eca028eaba53189d9d444b5ee7cbea5d4f68f",
+        "ingestBlob": "bd7c383c715e7342fb61a37c596393675aa60de7",
+        "priorCheckinPersisted": true,
+        "priorCheckinJob": 151102968782,
+        "priorCheckinSavedAt": "2026-12-13T14:25:40.364Z",
+        "messageJob": 151125051035,
+        "checkinJob": 151125153010,
+        "messageDelivery": "PENDING",
+        "checkinDelivery": "PENDING"
+      },
+      "nextCondition": "Existing GS002 owner adds exact current FB+IG envelope support with historical replay compatibility, no YT/TT collection dependency, preserves existing consent/private folder/hash/dedupe and explicit missing coverage, verifies positive FB mapper semantics on actual source, tests current exact envelope and idempotence before independent live/device acceptance. Reconcile exact existing message/check-in PUSH receipts without resubmission.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
