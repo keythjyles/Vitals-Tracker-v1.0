@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 350,
+  "revision": 351,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -10667,7 +10667,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T21:33:48Z",
       "leaseUntil": "2026-12-13T21:53:48Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -10684,6 +10684,45 @@
         "through": "2026-12-13T21:33:48Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "completedAt": "2026-12-13T21:38:51.978Z",
+      "result": "Actual mapped recovery executed: five live domain windows and exact own provider event read; CAS claim; three AgentMail threads (5 messages) and four Gmail bridges (7 messages) reconciled with existing private records. No new feedback or approval. Previous correction resolved by R7 delivery; R7 open. Private revision-guarded checkpoint and previous daily Sent verified. Fresh Command R78 reports two of four interval-alignment fixtures failed, original owner already routed; R74 Storage completed native Library metadata inventory (9399 rows) and reconciled stale journal against prior Sent, no resend. Prior holds and critical escalations remain. No external sends, release, spend or duplicate dispatch.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T21:33:48Z",
+        "boardRead": {
+          "commit": "2c3406cba3c1935c8d15050c74b186d9e6f251c6",
+          "run": 49167067962,
+          "job": 151248993137,
+          "rev": "016628ab77412340000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-213348",
+        "privateReadback": true,
+        "dailyReport": "Dec12 actual Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "Engineering FB/IG ingestion and interval-aligned velocity implementation; Android acceptance",
+        "Missing organic FB/native platform coverage",
+        "Supplier installation and commercial native monitoring",
+        "Storage report actual client accessibility unobserved"
+      ],
+      "nextAction": "Existing owners retain implementation and independent review; no replay of unchanged inline-only dispatch; preserve release/cleanup/spending holds; reconcile new owner feedback under shared claim only.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-211758",
+        "commit": "33b754bbc766f89b32192972f841f491be9e15bd",
+        "workflowRun": 49167301577,
+        "job": 151249746267,
+        "status": "PENDING_READBACK"
       }
     }
   },
@@ -12526,7 +12565,7 @@
     "storage": "2026-12-13T21:23:08Z",
     "engineering": "2026-12-13T21:32:51Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T20:33:49Z",
+    "recovery": "2026-12-13T21:33:48Z",
     "turkey": "2026-12-13T20:39:24Z",
     "resources": "2026-12-13T21:18:50Z",
     "distribution": "2026-12-13T20:36:18Z"
