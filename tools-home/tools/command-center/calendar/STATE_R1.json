@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 240,
+  "revision": 241,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -6703,6 +6703,34 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T13:27:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "gs002-calendar-r70-20261213-132700",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "nativeRunId": null,
+      "nativeRunLimit": "Automation get returned HTTP404 prior to action; actual scheduled execution context available, native ID unobserved.",
+      "actionId": "engineering",
+      "slotStart": "2026-12-13T13:27:00.000Z",
+      "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "eventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261213",
+      "inputEventVersion": "\"3594233528139198\"",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "sourceStateBlobBeforeClaim": "7e06f34b7b133a5e06ee0f8c665942e9807d0a0e",
+      "claimedAt": "2026-12-13T13:29:06.434Z",
+      "leaseUntil": "2026-12-13T13:49:06.434Z",
+      "scan": {
+        "from": "2026-12-13T12:25:57Z",
+        "through": "2026-12-13T13:27:19Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true
+      },
+      "coalescedRoutineRange": "12:27Z unclaimed; latest elapsed 13:27Z only",
+      "scope": "Source-bound Engineering test/integration planning only; no rebuild/deploy/spend/release",
+      "recovery": "Native automation get unavailable HTTP404; no dispatch while native status unknown. Existing terminal inline-only route retained."
     }
   },
   "dispatches": {
@@ -8052,7 +8080,7 @@
   "actionCursors": {
     "campaigns": "2026-12-13T12:47:32Z",
     "storage": "2026-12-13T13:23:10.000Z",
-    "engineering": "2026-12-13T12:25:57Z",
+    "engineering": "2026-12-13T13:27:19Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T12:33:48Z",
     "turkey": "2026-12-13T12:39:39Z",
