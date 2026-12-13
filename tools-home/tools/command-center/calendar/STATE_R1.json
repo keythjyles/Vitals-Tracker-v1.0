@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 65,
+  "revision": 66,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1075,7 +1075,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T01:24:47Z",
       "leaseUntil": "2026-12-13T01:44:47.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261212",
@@ -1099,6 +1099,55 @@
         "sameSlotOrNewSlotDispatched": false,
         "nextCondition": "Original coordinator reconciles actual result in same ownedclaim before later recovery dispatch",
         "catalogObservedDue": "74bdda75ccd740869c7c5b4501afc20a_20261213T003000Z; not claimed or executed by Storage"
+      },
+      "completedAt": "2026-12-13T01:26:30Z",
+      "result": "Own due storage check executed,0clearedcandidates; current platform focus consumed as preservation boundary, not cleanup permission. Recovery action-wide staleRUNNING barrier remains, no new invoke.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r54-bzs2n9c6",
+        "commit": "b53cb760db4f32823c27e8a8228bcda8541e3b76",
+        "runId": 49050974843,
+        "jobId": 150879742704,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "0166279ce1a29b20000000338214c31",
+        "savedAt": "2026-12-13T01:25:44.058Z"
+      },
+      "privateOpsRead": {
+        "revision": "AIABs5953FYbjgEQ7q1d6TMq5tjkgt1zAGi_28yEsKby6B_kCVtqrk6KaDFmIrLOasEXqeb36oEPV4uCdcY0vWU-mOO8YoNkVWhZlQKtxjQ",
+        "lastCheckpoint": "GS-RESOURCE-WATCHDOG-20261213T011850Z",
+        "newStorageClearance": false
+      },
+      "sourceStorage": {
+        "rev": "0166264d8c8f3030000000338214c31",
+        "eligibleFiles": 0,
+        "eligibleBytes": 0,
+        "catalogCount": 6733,
+        "knownLogicalBytes": 51309078513,
+        "pendingJobs": 4,
+        "unresolvedClassification": 2671
+      },
+      "policyRead": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "operatingGuideBlob": "a344cbc2f1ff050a4dfb329a8c3243a7d094f719",
+        "storageApplication": "FB/IGpriority and routineYT/TT suspension do not dispose source/requiredvariant/history/receipt families; no asset deletion or accountchange"
+      },
+      "blockers": [
+        "Storage cleanup restart scope not verified",
+        "Exact preservation/dependency/retention/independent candidate clearance incomplete",
+        "Original coordinator must reconcile00:17:58RUNNING ledger claim against nativecompletedf5e11bc8 before later recovery dispatch"
+      ],
+      "nextCondition": "Existing GS00/editorial owners supply R50 exact source/final/dependency disposition plus cleanup-specific restart. Storage rechecks identity/hash/protection/retention and independent exact manifest before mutation. Original coordinator finalizes/reconciles its own claim. Next new mapped storage slot only; no same-slot replay, unchangedemail or broadscan.",
+      "reporting": {
+        "localDate": "2026-12-12",
+        "dailyReportAlreadyDelivered": "GS-STORAGE-20261212-D01",
+        "sentAgain": false
+      },
+      "providerEffects": {
+        "cleanup": 0,
+        "newEmail": 0,
+        "mediaGeneration": 0,
+        "spending": 0,
+        "release": 0
       }
     }
   },
@@ -1989,7 +2038,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T00:47:12Z",
-    "storage": "2026-12-13T00:23:15.000Z",
+    "storage": "2026-12-13T01:23:09.000Z",
     "engineering": "2026-12-13T00:22:10Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-12T23:25:05Z",
