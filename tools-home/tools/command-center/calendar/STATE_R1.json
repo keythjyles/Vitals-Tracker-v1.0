@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 83,
+  "revision": 84,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -2196,7 +2196,7 @@
     },
     "engineering-recovery-20261213-021758-r59": {
       "reservationId": "engineering-recovery-20261213-021758-r59",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "recovery",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T02:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -2218,7 +2218,26 @@
       },
       "sourceRegistryBlob": "b8e8189e841df1fcb1f7330ae299909dcc515a38",
       "scope": "Bounded existing coordinator recovery only; no ownership change, release, spend or other provider effects.",
-      "priorReservationReconciliation": "Prior inline terminal, subsequent native coordinator run completed; no current slot claim or dispatch at fresh read."
+      "priorReservationReconciliation": "Prior inline terminal, subsequent native coordinator run completed; no current slot claim or dispatch at fresh read.",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "1b6ab2e8-3ec8-8333-b7c1-05d815a8fcfd",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-13T01:17:58Z",
+        "started_at": "2026-12-13T01:33:48.374591Z",
+        "completed_at": "2026-12-13T01:41:52.278693Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "result": "Inline response only; native coordinator run unchanged. No target ownership or native execution claimed.",
+      "nextCondition": "No replay of exact slot; actual coordinator claims its own work; native activation repair remains pending."
     }
   },
   "uncertaintyBarriers": {},
@@ -2335,7 +2354,7 @@
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
       "reservationId": "engineering-recovery-20261213-021758-r59",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "recovery",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T02:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -2357,7 +2376,26 @@
       },
       "sourceRegistryBlob": "b8e8189e841df1fcb1f7330ae299909dcc515a38",
       "scope": "Bounded existing coordinator recovery only; no ownership change, release, spend or other provider effects.",
-      "priorReservationReconciliation": "Prior inline terminal, subsequent native coordinator run completed; no current slot claim or dispatch at fresh read."
+      "priorReservationReconciliation": "Prior inline terminal, subsequent native coordinator run completed; no current slot claim or dispatch at fresh read.",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "1b6ab2e8-3ec8-8333-b7c1-05d815a8fcfd",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-13T01:17:58Z",
+        "started_at": "2026-12-13T01:33:48.374591Z",
+        "completed_at": "2026-12-13T01:41:52.278693Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "result": "Inline response only; native coordinator run unchanged. No target ownership or native execution claimed.",
+      "nextCondition": "No replay of exact slot; actual coordinator claims its own work; native activation repair remains pending."
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261213-012326",
@@ -2631,7 +2669,7 @@
   "actionCursors": {
     "campaigns": "2026-12-13T01:51:09Z",
     "storage": "2026-12-13T02:23:09.000Z",
-    "engineering": "2026-12-13T01:31:25Z",
+    "engineering": "2026-12-13T02:25:45Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T01:33:48Z",
     "turkey": "2026-12-13T01:46:15Z",
