@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 357,
+  "revision": 358,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -10904,7 +10904,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T21:47:40.351Z",
       "leaseUntil": "2026-12-13T22:07:40.351Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -10931,7 +10931,74 @@
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
       },
-      "recovery": "Coordinator completed 21:39:27Z; no new recovery slot at observation; known inline-only route not replayed."
+      "recovery": "Coordinator completed 21:39:27Z; no new recovery slot at observation; known inline-only route not replayed.",
+      "completedAt": "2026-12-13T21:49:35.927Z",
+      "sourceReceipt": {
+        "documentId": "1j1jvTIy7LsMucYEEaUBaSSTnv0C7LHI7phR7Vu1MK0k",
+        "title": "GS05 private Metricool source 20261213T214820627Z",
+        "revision": "AHj4eMRwl4llYHIER3MOR-T2_0dk7N9m0IX6UPkcJmFFuZ9KmZqIpDOnCyjCRUcy7JcHJpxf16XcAJxQzBLXkIE35Q_qcnQWd0y7_DAImnM",
+        "started": "2026-12-13T21:48:20.627Z",
+        "observedAt": "2026-12-13T21:48:22.549Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-13T21:48:21.573Z",
+          "instagram": "2026-12-13T21:48:22.549Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 160
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54018,
+        "sha256": "dc4c9e3bbf809a97e9449b45c50e59134b08d646f9bec2c8213173649f32ccf7",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 81772,
+        "matched": 160,
+        "matchedGain": 0,
+        "matchedBaselineQty": 81772,
+        "elapsedObservationMinutes": 117.9469,
+        "observedVpm": 0,
+        "limit": "Unchanged provider responses; actual native activity unknown."
+      },
+      "result": "Due FB/IG collection completed and private native source/Shared Operations verified. Prior no-due check-in workflow failed; earlier source method/check-in receipts verified. Current Command request delivery pending. No publishing, spending or YT/TT work.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-214700",
+        "revision": "AHj4eMSVqO-CfQYhrykl08b99JV8X1geRlqQ-P6EnD4rOt2RVU-mOt1yeqEtSLBjf4_EbD_gHrwJjHOu30QPY6WJ_F2XwgANd4MFT9loMHw",
+        "verified": true
+      },
+      "blockers": [
+        "Existing FB organic coverage, importer correction, tracker intake, independent review and native ad suspension unverified."
+      ],
+      "nextCondition": "Original Engineering and authorized account owners reconcile importer/FB coverage and source intake; reconcile exact current Command receipts. No replay.",
+      "boardRequests": {
+        "methodUseCommit": "b45006b0741a73c9aa692fa24a126a3e018dce22",
+        "checkinCommit": "d1c429b97c30c4167b685bceb33552dd52e979aa",
+        "delivery": "PENDING"
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
