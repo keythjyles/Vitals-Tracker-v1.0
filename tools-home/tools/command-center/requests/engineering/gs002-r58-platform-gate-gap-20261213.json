@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r58-platform-gate-gap-20261213",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS-A2-20261130T183136000Z-V7M2Q9K4 | R58 actual adoption GS-PLATFORM-FOCUS-20261212-A766C708. Route to existing GS00 and original Engineering owner GS-A2-20261130T160519002Z-FZ3TMLCL. Current source operating guide a344cbc2f1ff050a4dfb329a8c3243a7d094f719 and focus record 5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e read; signed owner messages present in live COMMAND rev0166279e5d5daee0000000338214c31 (PUSH job150881785176); cached live instruction text still omits focus. New source-level gap: production/TEMPLATES.json 6c50dd13f6b731d891d75d0ff564742c99a8f445 line16 still lists four mandatory packaging platforms, production/PROTOCOL.md fbd78aab7b237b15a18dd6175bbde6538527a4f3 line18 still says four-platform packages. Main publishing/preflight.mjs db1101bbd44e27cabc3b9056c18354658d6d09ee lines142–213 does not enforce new platform suspension or FB manual-only; main registry 75f77ede747ef92c5a60e186fbfdf732033ca4b6 policy lacks platform scope. Legacy existing_queue result lines153–161 is allowed:false/newSubmission:false, never restoration authority. This is exact source inspection, not a live provider bypass test. Corrective acceptance matrix: FB/IG-only applicable packaging with explicit YT/TT PAUSED_OWNER_DIRECTION (no fake packages); historical four-platform fingerprints retained; deny new YT/TT routine reserve/begin/restore even with old approval, keep live posts/read-only history; deny automated Facebook scheduling/publishing, allow only review-ready manual package with exact email approval, unique art and crop review; IG only proceeds after exact release gate and existing history/permission checks; reject package/time change and stale/unknown prior receipt; preserve old draft IDs and ads ON_HOLD. Scope is additive versioned policy + regression tests, no implementation or deployment by this support actor. Five live production units remain review corrections/blocked; no packaging or generation performed. Coordinator prior native run f5e11bc8 completed 00:38:41Z while its ledger claim remains RUNNING; action-wide barrier preserved, do not dispatch again until original coordinator reconciles exact receipt. No spend, release, provider mutation, ownership or schedule changes."
+  }
+}
