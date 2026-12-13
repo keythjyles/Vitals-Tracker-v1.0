@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 76,
+  "revision": 77,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -922,8 +922,14 @@
         "checkinBlob": "e6c41f2fe27e139593417385b954a30b429de836",
         "eventId": "gs04-calendar-checkin-20261213-r67",
         "pushRun": 49047106468,
-        "delivery": "PENDING_READBACK",
-        "receipt": null
+        "delivery": "PERSISTED_READBACK_VERIFIED",
+        "receipt": {
+          "jobId": 150867083706,
+          "persisted": true,
+          "readbackVerified": true,
+          "revision": "016627934b6b93d0000000338214c31",
+          "savedLastCheckin": "2026-12-13T00:42:52.150Z"
+        }
       },
       "blockers": [
         "Strong Enough exact owner-rejected R3: existing private export binding still unresolved in current production queue.",
@@ -1297,7 +1303,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T01:46:15Z",
       "leaseUntil": "2026-12-13T02:06:15Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
@@ -1316,7 +1322,52 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-13T00:42:00.000Z older routine slot coalesced to 01:42Z; prior inline dispatch terminal with no native wake or provider effects",
-      "recoveryObservation": "Coordinator actual native run completed 01:41:52Z; no duplicate invocation."
+      "recoveryObservation": "Coordinator actual native run completed 01:41:52Z; no duplicate invocation.",
+      "completedAt": "2026-12-13T01:48:37.251Z",
+      "result": "Actual mapped production support executed. FB/IG priority adopted; new routine YT/TT packaging and releases suspended. Four CORRECTIONS and one BLOCKED remain; no changed exact corrected artifact or acceptance. No new media or provider effects.",
+      "boardRead": {
+        "commit": "edd0a1529731bb5824a527cd30f16d14c28392a6",
+        "pushRun": 49052945314,
+        "jobId": 150886074482,
+        "revision": "016627a1bcce72e0000000338214c31",
+        "verified": true,
+        "catalogVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "ownAcknowledgmentCurrent": true
+      },
+      "boardRequests": {
+        "checkinCommit": "adb57322301cff542467e792b204dabd807169f0",
+        "checkinBlob": "6691150a3a5c95245f19c490d00a0151b4f0a9d2",
+        "eventId": "gs04-calendar-checkin-20261213-r68",
+        "delivery": "PENDING_READBACK"
+      },
+      "blockers": [
+        "Strong Enough R3 rejected; actual private export binding remains blocked.",
+        "Confession B active-family and recipient download evidence and Five Things B exact independent final acceptance remain pending.",
+        "Legacy four-platform package gate requires reconciliation under newer FB/IG scope, not suspended-platform package preparation."
+      ],
+      "nextCondition": "Changed exact original-creator/Storage export, delivery and independent acceptance evidence on an eligible due action; coordinator/Engineering reconcile legacy platform gate. No same-slot replay.",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "status": "ACTUAL_ADOPTION",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ],
+        "policyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "manualFacebook": true,
+        "existingPublicationsUntouched": true
+      }
     }
   },
   "dispatches": {
@@ -2033,22 +2084,37 @@
     },
     "Automation_175571b5dff081919f4a6cbf0bc5fa25": {
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
-      "observedAt": "2026-12-12T23:42:01.904Z",
+      "observedAt": "2026-12-13T01:48:37.251Z",
       "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
-      "readmeBlob": "48f44aaa618c14408dbaa3b8f40e4810e7aca7a4",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
       "status": "READ_DUE_EXECUTED_BLOCKED",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
       "inputEventVersion": "\"3594233540146558\"",
       "firstEligibleSlot": "2026-12-12T22:42:00.000Z",
       "scan": {
-        "from": "2026-12-12T22:40:03Z",
-        "through": "2026-12-12T23:38:27Z",
+        "from": "2026-12-13T00:40:12Z",
+        "through": "2026-12-13T01:46:15Z",
         "complete": true,
         "nextPageToken": null
       },
-      "nativeRunId": "ca23b6ec-c664-8322-8363-a70e515b0f87",
+      "nativeRunId": "3ba151a8-d130-8322-b751-0369f2c1ec64",
       "limit": "Native automation get returned 404 for own and coordinator run details. Coordinator current recovery occurrence already recorded BLOCKED; no duplicate invocation. No production slot elapsed at run snapshot.",
-      "claimId": "turkey-calendar-claim-20261212-224200-r66"
+      "claimId": "turkey-calendar-claim-20261213-014200-r68",
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "status": "ACTUAL_ADOPTION",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ],
+        "policyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "manualFacebook": true,
+        "existingPublicationsUntouched": true
+      }
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "observedAt": "2026-12-12T23:18:51Z",
