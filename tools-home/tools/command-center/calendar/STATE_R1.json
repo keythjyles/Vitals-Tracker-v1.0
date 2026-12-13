@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 231,
+  "revision": 232,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -6315,7 +6315,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T12:37:23.923Z",
       "leaseUntil": "2026-12-13T12:57:23.923Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261213",
@@ -6332,7 +6332,93 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Accessible release monitor only; no new community window due; preserve holds; native automation run detail unavailable from current tool."
+      "scope": "Accessible release monitor only; no new community window due; preserve holds; native automation run detail unavailable from current tool.",
+      "completedAt": "2026-12-13T12:38:33.807Z",
+      "result": "Accessible release monitor verified exact 15 held UUIDs/31 destinations, zero enabled, empty approval register; no new community window due; native Facebook controls unavailable. No provider mutations.",
+      "sourceCoverage": {
+        "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+        "boardRead": {
+          "commit": "0f6b2139b9db7d14ab81e82065c3614fcb08f33d",
+          "workflowRun": 49110403828,
+          "job": 151068619087,
+          "rev": "01662831af4b8390000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "platformPolicyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T06:37:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "destinations": {
+            "instagram": 10,
+            "facebook": 1,
+            "youtube": 10,
+            "tiktok": 10
+          }
+        },
+        "vidIQ": {
+          "from": "2026-12-12T12:37:00Z",
+          "to": "2027-03-21T12:37:00Z",
+          "pendingOrUncertain": 0,
+          "nextCursor": null,
+          "credits": 0
+        }
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "No browser/computer/native Facebook comments/invitations callable controls found; Metricool settings omit organic Facebook binding.",
+        "authChallengeObserved": false
+      },
+      "invitationReconciliation": {
+        "status": "STANDING_AUTH_APPROVED",
+        "priorConfirmedAggregate": 200,
+        "individualIds": null,
+        "attemptedThisRun": 0,
+        "nativeConfirmedThisRun": 0,
+        "backlog": "Unobserved",
+        "nextWindow": "2026-12-13 08:00 America/Chicago"
+      },
+      "recovery": {
+        "coordinatorClaim": "RUNNING observed; native run details call returned 404",
+        "dispatch": "WITHHELD_UNKNOWN_NATIVE_STATUS"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-123700-r288",
+        "commit": "6c946fd3ea94d6ecaec6a414a10c7390000c2fc8",
+        "blob": "fe117e7a4a0ffee0b82221f788e83ffb469d30d6",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "previousBoardReceipt": {
+        "eventId": "distribution-calendar-checkin-20261213-113700-r287",
+        "commit": "0ca43a3bf386aa600c2c79f2a16756515dfa5b08",
+        "workflowRun": 49104971137,
+        "job": 151051407491,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T11:39:57.202Z"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator native binding repair; next mapped due action only. Preserve all holds."
     }
   },
   "dispatches": {
