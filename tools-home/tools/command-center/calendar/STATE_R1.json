@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 221,
+  "revision": 222,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5981,7 +5981,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T11:51:30.198Z",
       "leaseUntil": "2026-12-13T12:11:30.198Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -6005,7 +6005,81 @@
         "run": 49105996777,
         "job": 151054650854,
         "rev": "0166282684e6c320000000338214c31"
-      }
+      },
+      "sourceReceipt": {
+        "documentId": "1fkvXi-P8c2MZd92hT9wTAGY83B7awT3DgVf1Rg2oP0w",
+        "title": "GS05 private Metricool source 20261213T115204067Z",
+        "revision": "AHj4eMRShVKkAWd3Dk2zaaeTXjmyI-WctJye2HdgJ5ZyjCWiDsb-1FaZ-i2oi9g4DvjL_mTp-JpKK0dARyHFcReh89suqeKaww3aBiKRb5Y",
+        "started": "2026-12-13T11:52:04.067Z",
+        "observedAt": "2026-12-13T11:52:05.247Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-13T11:52:04.576Z",
+          "instagram": "2026-12-13T11:52:05.247Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 160
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54018,
+        "sha256": "0c08a67b3f3d05556bb0f92d17764f57469aad9294b9d2b8e5bd9c8194eab8d2",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "matched": 160,
+        "currentQty": 81772,
+        "matchedBaselineQty": 81772,
+        "matchedGain": 0,
+        "newRowQty": 0,
+        "elapsedObservationMinutes": 122.74206666666667,
+        "observedVpm": 0,
+        "top": [
+          {
+            "id": "17959908039335346",
+            "qty": 355,
+            "baseline": 355,
+            "gain": 0
+          },
+          {
+            "id": "18006014724041678",
+            "qty": 259,
+            "baseline": 259,
+            "gain": 0
+          },
+          {
+            "id": "18101500073121105",
+            "qty": 1909,
+            "baseline": 1909,
+            "gain": 0
+          },
+          {
+            "id": "18102517025667652",
+            "qty": 234,
+            "baseline": 234,
+            "gain": 0
+          },
+          {
+            "id": "18278195284305608",
+            "qty": 206,
+            "baseline": 206,
+            "gain": 0
+          }
+        ],
+        "limit": "Provider reporting timestamp unknown; retrieval interval is not instantaneous audience pace."
+      },
+      "completedAt": "2026-12-13T11:52:09.067Z",
+      "result": "Due FB/IG two-query collection; source preserved with native readback. No YT/TT, publication or spending.",
+      "blockers": [
+        "Existing organic Facebook coverage/importer, tracker intake, independent method review and native ad suspension remain unverified."
+      ],
+      "nextCondition": "Verify current source intake and Command receipts; original owners reconcile Facebook coverage/importer; no duplicate queries."
     }
   },
   "dispatches": {
