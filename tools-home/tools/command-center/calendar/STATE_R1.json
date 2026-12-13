@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 135,
+  "revision": 136,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3200,7 +3200,17 @@
         "methodUseCommit": "2da01c4f1c73a8f36b266a105ad1e9bdf6d04b49",
         "checkinCommit": "6e2a1f91e43498f0b244dfc0b272e6febaaf2388",
         "delivery": "PENDING_READBACK",
-        "previousUseAndCheckinVerified": true
+        "previousUseAndCheckinVerified": true,
+        "jobs": {
+          "methodUse": {
+            "run": 49073584887,
+            "job": 150952480014
+          },
+          "checkin": {
+            "run": 49073587521,
+            "job": 150952487588
+          }
+        }
       },
       "sharedOperations": {
         "marker": "GS05-CALENDAR-20261213-054700",
@@ -3211,7 +3221,8 @@
         "Tracker intake, independent method review and native ad suspension unverified."
       ],
       "nextCondition": "Original account and Engineering owners reconcile FB binding/importer; preserve sources. No same-slot replay or duplicate escalation.",
-      "releaseGate": "Manual Facebook; exact new cover and owner email approval; no release/spend."
+      "releaseGate": "Manual Facebook; exact new cover and owner email approval; no release/spend.",
+      "receiptNote": "Current matching PUSH board-delivery jobs still in progress at observation; reconcile exact jobs, do not duplicate. Prior 044700 exact receipts persisted/readback true."
     }
   },
   "dispatches": {
