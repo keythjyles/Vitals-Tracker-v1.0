@@ -339,7 +339,73 @@
       "Only provider-returned settings were compared; no hidden model/environment state is inferred."
     ]
   },
-  "finalSavedManifestSha256": "318b5c89219d19631d8eda58e2edfd623fd3080557556ac915d073f081aa47f4",
+  "finalSavedManifestSha256": "a5a7f966d9fe5b01cd91cdf8d1ae12e25f31210cf46985bf1c28eb58fcdb9b31",
   "finalSavedOperatingSha256": "187de47ee76b18c3f7d526317fbc3dc9f84f41361ea0e3ce75c4370d1b6528eb",
-  "finalSavedReadbackReviewedAt": "2026-12-13T00:51:45.146902+00:00"
+  "finalSavedReadbackReviewedAt": "2026-12-13T00:51:45.146902+00:00",
+  "finalRolloutReview": {
+    "readiness": "PASS_BOUNDED",
+    "reviewedAt": "2026-12-13T00:56:08.071684+00:00",
+    "commit": "06fa3e91946ba6cabdc778c34963cc29ce8b253f",
+    "githubBlobSha": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+    "manifestSha256": "a5a7f966d9fe5b01cd91cdf8d1ae12e25f31210cf46985bf1c28eb58fcdb9b31",
+    "operativeFieldsUnchanged": {
+      "schema": true,
+      "reference": true,
+      "ownerAuthorization": true,
+      "policy": true,
+      "constraints": true,
+      "responsibilities": true
+    },
+    "workerMetadata": [
+      {
+        "automationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      },
+      {
+        "automationId": "6b0d936a65a48191bdf9d232a41e426e",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      },
+      {
+        "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      },
+      {
+        "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      },
+      {
+        "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      },
+      {
+        "automationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      },
+      {
+        "automationId": "Automation_f133af10d8308191b453d665715f92c6",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      },
+      {
+        "automationId": "Automation_4e145c1dafc08191821034be965324ae",
+        "operativeMetadataMatchesIndependentSavedReadback": true
+      }
+    ],
+    "mutableTimestampObservation": [
+      {
+        "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+        "manifestRecordedUpdateTime": "2026-12-13T00:49:29.023532+00:00",
+        "laterIndependentProviderUpdatedAt": "2026-12-13T00:50:29.174292+00:00",
+        "disposition": "Mutable/historical update timestamp differs; exact prompt and operational settings independently match. Do not interpret the recorded update time as current-state or adoption proof."
+      }
+    ],
+    "noticeMetadata": "Three distinct signed-message event/run references match creator-supplied successful persisted/readback receipts. This follow-up did not re-fetch provider logs.",
+    "limitsPreserved": {
+      "actualWorkerAdoption": "PENDING_REAL_EXECUTION",
+      "nativeQueues": "ACCESS_GAPS_OBSERVED; no new native inventory or universal enforcement claim",
+      "vidiq": "Separate post ledger only",
+      "metricool": "Extended bounded scan,0enabledYT/TT and0queue mutations recorded",
+      "deployedPublicCopy": "Explicitly older than current source; no redeployment claimed"
+    },
+    "scope": "Final rollout metadata and evidence-claim review only. No provider mutations, ownership changes or worker invocation."
+  }
 }
