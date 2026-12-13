@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-held-ingest-replay-r74-20261213-162700",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS002 R74 | Original Engineering owner, GS00 and coordinator: R72 FB/IG parser repair needs an explicit historical hold recovery path. Current main gs-performance-drive-source.mjs blob bd681eda0707a800bc87d791a9bb163924de15a6 lines128,135,144,156: collector archives raw evidence before parse, puts source_platforms_invalid into driveSourceHeld, then treats BOTH processed and held version keys as seen and skips exact held versions forever. Four synthetic tests replicating exact seen expression: held doc:1 unsupported platform skip=true (should become eligible for one controlled replay after verified schema repair); processed doc:1 skip=true correct; unrelated held invalid rows skip=true correct; new doc:2 skip=false correct. Merely deploying parser fix will NOT re-import previously held versions. Actual live held population and end-to-end execution unobserved; do not claim specific documents lost or already replayed. Existing owner integration plan: preserve archived bytes/hash/hold reasons and receipts; version parser/replay eligibility, reconcile actual held entries/processed receipts privately; authorize only exact source_platforms_invalid holds now passing new validated FB/IG contract, same immutable doc/version/source hash and original retrieval times. No blanket clearing, mass retries, synthetic zero FB or fresh provider requery. Require source archive hash/readback, current private owner scope, dedupe against processed version and observation hashes, one atomic state write for replay/receipt and terminal disposition; preserve original hold history and errors, cursor, account/grant and old-format replay. Test 4 fixtures above plus exact archived bytes, unchanged replay idempotence, invalid rows/unknown platforms remain held, concurrent replay/CAS and partial-failure rollback. Latest shared operations collection reports 160 IG / 81,772 views, no FB rows at 16:46:59Z, reported source SHA 0459ba566376774e9fcb8c11f4739ea57c19795462cbae506e090456679686b6; not independently rehashed in this run, no new queries. R73 Command receipt verified. No rebuild, deploy or provider write."
+  }
+}
