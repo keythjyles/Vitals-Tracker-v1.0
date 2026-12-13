@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 322,
+  "revision": 323,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9701,7 +9701,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T19:33:49Z",
       "leaseUntil": "2026-12-13T19:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -9712,7 +9712,73 @@
       "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
       "sourceStateBlobBeforeClaim": "708f32679763c96ffd45c6561fd92d77a33e150b",
       "scope": "Existing recovery and registered production review reconciliation",
-      "nativeRunId": "c41124ca-ecd8-8333-85b2-b829456588f4"
+      "nativeRunId": "c41124ca-ecd8-8333-85b2-b829456588f4",
+      "result": "Actual due Calendar recovery claimed and five domain scans performed; registered AgentMail 5 messages and four Gmail bridges 7 messages read; no new qualifying feedback or approval. Prior correction resolved by R7 delivery; R7 remains open. Private feedback checkpoint CAS/readback verified, Dec12 daily email actual Sent verified. Fresh Command read confirmed R76 accounting defect and Distribution R295 audit. R295 reporting correction routed to existing actor, exact persisted/readback receipt verified. Commercial M4 current critical escalation routed to both original owners, exact persisted/readback receipts and ledger update verified. Weekly worker completed 13:00 check; care portion prepared, expenses pending per current private record. No duplicate sends or native invocation on unchanged inline-only route.",
+      "scan": {
+        "from": "2026-12-13T18:33:48Z",
+        "through": "2026-12-13T19:33:49Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T19:33:49Z",
+        "boardRead": {
+          "commit": "7b4359ee822658289b796c87331430bd8f62c232",
+          "run": 49154469462,
+          "job": 151208692919,
+          "rev": "01662890cac4f5a0000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-193349",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "FB/IG parser and held-source replay implementation",
+        "R2 grid/velocity, same-platform accounting, physical Android acceptance",
+        "Organic FB analytics/native scheduled access",
+        "Native activation phase and overdue catalog",
+        "Supplier installation, commercial native partnership and collection mailbox coverage",
+        "Weekly expense facts still pending"
+      ],
+      "nextAction": "Original owners continue implementation and independent verification. Preserve review holds and shared CAS. Existing original engagement actor includes evidence link in next incremental report. No replay of unchanged inline invocation. Weekly worker keeps existing deadline and confirmed-source fallback.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-191758",
+        "commit": "b1947661a9fdf71119ddab2629b97410c0f6d0e5",
+        "status": "GITHUB_SAVED_BOARD_PENDING"
+      },
+      "recovery": {
+        "commercialM4": {
+          "routes": [
+            "COMMERCIAL_M4_L2-owner",
+            "COMMERCIAL_M4_L2-opportunity"
+          ],
+          "jobs": [
+            151210003928,
+            151210020646
+          ],
+          "readbackVerified": true,
+          "ledgerCommit": "78557716fc77d25fad5259e11fe7ed6acb71dc97"
+        },
+        "distribution": {
+          "reference": "coord-distribution-reply-receipt-r295-20261213",
+          "job": 151210036272,
+          "readbackVerified": true
+        },
+        "engineering": "R76 actual completed; implementation pending",
+        "weekly": "Existing 13:00 native run completed; private expense gap retained",
+        "catalog": "Existing enabled native last completed Dec11 local; unchanged inline recovery route not repeated"
+      }
     }
   },
   "dispatches": {
@@ -11421,7 +11487,7 @@
     "storage": "2026-12-13T19:23:08Z",
     "engineering": "2026-12-13T19:28:32Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T18:33:48Z",
+    "recovery": "2026-12-13T19:33:49Z",
     "turkey": "2026-12-13T17:43:49Z",
     "resources": "2026-12-13T19:18:50Z",
     "distribution": "2026-12-13T18:41:17Z"
