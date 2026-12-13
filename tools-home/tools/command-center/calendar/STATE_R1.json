@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 64,
+  "revision": 65,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1068,6 +1068,37 @@
         "media": 0,
         "publication": 0,
         "spending": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T01:07:00.000Z": {
+      "claimId": "storage-calendar-claim-20261213-r54-bzs2n9c6",
+      "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+      "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T01:24:47Z",
+      "leaseUntil": "2026-12-13T01:44:47.000Z",
+      "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261212",
+      "providerCalendarId": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-13T01:07:00.000Z",
+      "inputEventVersion": "\"3594233532433726\"",
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "sourceStateBlobBeforeClaim": "daae66f1ef956cb187751ca42e627c96e9677515",
+      "nativeRunId": "0e382ae5-cba0-832c-8146-ee783c857dde",
+      "scan": {
+        "from": "2026-12-13T00:23:15.000Z",
+        "through": "2026-12-13T01:23:09Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": null,
+      "scope": "Own storage19:07CT action only",
+      "recoveryRead": {
+        "actionWideBarrier": "Coordinator00:17:58claim stillRUNNING despite native f5e11bc8 completed00:38:41.035444Z; no lease expiry bypass",
+        "sameSlotOrNewSlotDispatched": false,
+        "nextCondition": "Original coordinator reconciles actual result in same ownedclaim before later recovery dispatch",
+        "catalogObservedDue": "74bdda75ccd740869c7c5b4501afc20a_20261213T003000Z; not claimed or executed by Storage"
       }
     }
   },
