@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 82,
+  "revision": 83,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -2193,6 +2193,32 @@
       },
       "result": "Inline instructions only; no new native worker or target ownership adopted.",
       "nextCondition": "Actual owner processes eligible Calendar action; no repeat of exact dispatch."
+    },
+    "engineering-recovery-20261213-021758-r59": {
+      "reservationId": "engineering-recovery-20261213-021758-r59",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "recovery",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T02:17:58.000Z",
+      "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
+      "inputEventVersion": "\"3594233537202430\"",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "targetAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedAt": "2026-12-13T02:25:45Z",
+      "nativeBeforeRun": {
+        "id": "1b6ab2e8-3ec8-8333-b7c1-05d815a8fcfd",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-13T01:17:58Z",
+        "started_at": "2026-12-13T01:33:48.374591Z",
+        "completed_at": "2026-12-13T01:41:52.278693Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "sourceRegistryBlob": "b8e8189e841df1fcb1f7330ae299909dcc515a38",
+      "scope": "Bounded existing coordinator recovery only; no ownership change, release, spend or other provider effects.",
+      "priorReservationReconciliation": "Prior inline terminal, subsequent native coordinator run completed; no current slot claim or dispatch at fresh read."
     }
   },
   "uncertaintyBarriers": {},
@@ -2308,47 +2334,30 @@
   ],
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
-      "reservationId": "resources-recovery-20261213-001758-r11",
-      "state": "COMPLETE_INLINE",
+      "reservationId": "engineering-recovery-20261213-021758-r59",
+      "state": "DISPATCH_REQUESTED",
       "actionId": "recovery",
-      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T00:17:58.000Z",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T02:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
       "inputEventVersion": "\"3594233537202430\"",
-      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "targetAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "requestedAt": "2026-12-13T00:18:51Z",
+      "requestedAt": "2026-12-13T02:25:45Z",
       "nativeBeforeRun": {
-        "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
+        "id": "1b6ab2e8-3ec8-8333-b7c1-05d815a8fcfd",
         "recorded_status": "completed",
-        "scheduled_for": "2026-12-12T23:25:02.565291Z",
-        "started_at": "2026-12-12T23:25:04.956301Z",
-        "completed_at": "2026-12-12T23:32:03.328544Z",
+        "scheduled_for": "2026-12-13T01:17:58Z",
+        "started_at": "2026-12-13T01:33:48.374591Z",
+        "completed_at": "2026-12-13T01:41:52.278693Z",
         "chat_ref": {
           "type": "chatgpt",
           "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
         }
       },
-      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
-      "scope": "Existing coordinator due recovery only; no transfer, spend or publication",
-      "outcome": "BLOCKED",
-      "nativeInvocation": {
-        "success": true,
-        "message": "Ready to run in this conversation.",
-        "inlineRunReturned": true
-      },
-      "nativeAfterRun": {
-        "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
-        "recorded_status": "completed",
-        "scheduled_for": "2026-12-12T23:25:02.565291Z",
-        "started_at": "2026-12-12T23:25:04.956301Z",
-        "completed_at": "2026-12-12T23:32:03.328544Z",
-        "chat_ref": {
-          "type": "chatgpt",
-          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
-        }
-      },
-      "result": "No new native run; no coordinator identity adopted. Bounded own support only.",
-      "nextCondition": "Existing coordinator executes own current recovery; no same-slot retry."
+      "sourceRegistryBlob": "b8e8189e841df1fcb1f7330ae299909dcc515a38",
+      "scope": "Bounded existing coordinator recovery only; no ownership change, release, spend or other provider effects.",
+      "priorReservationReconciliation": "Prior inline terminal, subsequent native coordinator run completed; no current slot claim or dispatch at fresh read."
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261213-012326",
