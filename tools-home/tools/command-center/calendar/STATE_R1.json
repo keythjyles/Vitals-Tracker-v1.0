@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 362,
+  "revision": 363,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -10660,6 +10660,24 @@
         "media": 0,
         "publication": 0,
         "spending": 0
+      },
+      "deliveryReconciliation": {
+        "message": {
+          "job": 151248730728,
+          "eventId": "gs002-aligned-velocity-r78-20261213-212700",
+          "sourceCommit": "2ac232c41a65616bfeeb22c4e8266532fe5a1d13",
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "checkin": {
+          "job": 151248749021,
+          "eventId": "gs002-checkin-r78-20261213-212700",
+          "sourceCommit": "9827ec955c43cc99aae17d73e36a9d1d3c0dc47f",
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-13T21:35:55.433Z"
+        },
+        "scope": "Delivery verification only; implementation remains blocked."
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T21:17:58.000Z": {
@@ -11067,7 +11085,7 @@
       "scope": "Own existing metadata continuation; protect cleanup holds and prior actual report receipt"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T22:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r79-20261213-222700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -11090,7 +11108,34 @@
         "nextPageToken": null
       },
       "scope": "Existing source-bound integration/test support only; no deployment, rebuild, publishing or spend.",
-      "recovery": "Coordinator enabled, last native run completed 21:39:27Z; existing inline-only route unchanged; no duplicate dispatch."
+      "recovery": "Coordinator enabled, last native run completed 21:39:27Z; existing inline-only route unchanged; no duplicate dispatch.",
+      "completedAt": "2026-12-13T22:31:03.727Z",
+      "result": "R79 source-bound chart gap defect confirmed in current main app.mjs: Number(null) plotted as zero, rolling revision prints null VPM. Six isolated exact-expression fixtures, four fail; actual live effect and browser/device acceptance unobserved. Original owner integration guidance and own check-in committed and immutable readback verified. R78 exact message/check-in PUSH persisted and verified. Current Command fallback verified. No deployment, rebuild, spending, publishing or duplicate dispatch. Public route unavailable; temporary pending log 404 recovered on completed job; oversized output narrowed.",
+      "receiptRefs": [
+        "9be500d82f1246e0254e5aa27166362ed0704774",
+        "a12da9833e58160b233e95f8166dc930206ff080"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016628af4eaa12d0000000338214c31",
+        "boardReadJob": 151266943981,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "appBlob": "aa1ca4f2d933559d84e54dddc65744e50740c698",
+        "messageBlob": "34bead9d2b351a0989d504f3bd793eaea9cf5c29",
+        "checkinBlob": "d33963656ee831020fbee03dbe056a6cea05aa74",
+        "messageDelivery": "PENDING",
+        "checkinDelivery": "PENDING"
+      },
+      "nextCondition": "Original GS002 owner integrates existing R2 fixes and chart gap/revision handling, positive Facebook input, actual full-module/browser tests and independent physical Android acceptance. Reconcile exact R79 PUSH receipts without replay.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
