@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 119,
+  "revision": 120,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -2722,7 +2722,19 @@
       "boardRequests": {
         "methodUseCommit": "4a58b18e0253013222f88764c940d021da92d5b1",
         "checkinCommit": "359fb7e8982f937ed6da90b66424a7184e9ef8ca",
-        "delivery": "PENDING_READBACK"
+        "delivery": "PENDING_READBACK",
+        "jobs": {
+          "methodUse": {
+            "run": 49068506495,
+            "job": 150936389120
+          },
+          "checkin": {
+            "run": 49068508450,
+            "job": 150936418460
+          }
+        },
+        "receiptNote": "Actual PUSH jobs matched and still in_progress; logs initially 404 BlobNotFound. Reconcile these exact jobs, no duplicate submit.",
+        "previousUseReview": "024700 and 034700 AWAITING_REVIEW confirmed from live board."
       },
       "sharedOperations": {
         "marker": "GS05-CALENDAR-20261213-044700",
