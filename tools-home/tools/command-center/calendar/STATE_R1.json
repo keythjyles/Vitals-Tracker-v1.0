@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 340,
+  "revision": 341,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9898,7 +9898,22 @@
       "boardRequests": {
         "methodUseCommit": "aedd4aa5c4f1c45e63a42f2d119645c32036b8e0",
         "checkinCommit": "a7d3f16d345f62da6c931f73b87eee3dc37c9079",
-        "delivery": "PENDING_READBACK"
+        "delivery": "VERIFIED",
+        "receipts": {
+          "methodUse": {
+            "run": 49155799526,
+            "job": 151212953729,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "run": 49155802658,
+            "job": 151212951834,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-13T19:51:31.441Z"
+          }
+        }
       },
       "platformFocus": {
         "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
@@ -11817,6 +11832,46 @@
         "spending": 0,
         "scheduling": 0
       }
+    },
+    {
+      "id": "gs05-calendar-recovery-20261213-204202",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-13T19:48:17Z",
+        "through": "2026-12-13T20:42:02Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+        "inputEventVersion": "\"3594233525727486\""
+      },
+      "latestElapsed": "2026-12-13T19:47:00.000Z",
+      "nextSlot": "2026-12-13T20:47:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "a9db30d04ce5305271fcc48cc1a5728a346d03f0",
+        "job": 151230729158,
+        "status": "PENDING"
+      },
+      "checkin": {
+        "eventId": "gs05-calendar-checkin-20261213-204202",
+        "commit": "223762b2b57464e65da9981821e6ddd32869d6eb",
+        "blob": "34d9de4b2b55fbfed1e5de5c8cbfc2678157d63a",
+        "status": "GITHUB_VERIFIED_BOARD_PENDING"
+      },
+      "recovery": {
+        "coordinatorRunId": "108d6b4f-efbc-832c-9e36-4712f34077f4",
+        "nativeStatus": "in_progress",
+        "dispatch": "WITHHELD_ACTIVE_RUN"
+      },
+      "providerEffects": {
+        "newCollectionQueries": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   ],
   "targetDispatches": {
@@ -12135,7 +12190,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T19:48:17Z",
+    "campaigns": "2026-12-13T20:42:02Z",
     "storage": "2026-12-13T20:23:09Z",
     "engineering": "2026-12-13T20:22:46Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
