@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 151,
+  "revision": 152,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3613,7 +3613,19 @@
         "methodUseCommit": "4f1013f9924f79c89ca043f0859a7da8dbf1edb0",
         "checkinCommit": "12add742640e656fa3cf67921ab69559531e7d8b",
         "delivery": "PENDING_READBACK",
-        "previousUseAndCheckinVerified": true
+        "previousUseAndCheckinVerified": true,
+        "jobs": {
+          "methodUse": {
+            "run": 49078912092,
+            "job": 150969245735,
+            "status": "queued"
+          },
+          "checkin": {
+            "run": 49078914542,
+            "job": 150969250023,
+            "status": "queued"
+          }
+        }
       },
       "boardRead": {
         "commit": "c16b0631e032894d5fd3ea24402dd96b15c0ac53",
@@ -3628,7 +3640,7 @@
       "nextCondition": "Original account and Engineering owners reconcile FB binding/importer; no same-slot replay or duplicate escalation.",
       "releaseGate": "Manual Facebook, exact new unique cover and verified owner email; no release/spend.",
       "completedAt": "2026-12-13T06:53:07.677Z",
-      "receiptNote": "Current method-use and check-in submitted; exact matching PUSH job receipt reconciliation pending."
+      "receiptNote": "Exact current PUSH board-delivery jobs queued; reconcile these job IDs without duplicate submission."
     }
   },
   "dispatches": {
