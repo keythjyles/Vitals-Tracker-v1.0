@@ -31,12 +31,14 @@
       "source": "Same native reactor tool after complete fresh reload",
       "differentDisplayNames": true,
       "selected": 100,
-      "additionalSent": 0,
+      "additionalSent": 100,
       "blockedBy": "Automatic approval review",
       "reason": "Second100externalFacebookinvitations could duplicate a completed batch and lack explicit authorization for another send",
       "reconciliation": "Tool rejected before action; fresh UI still showed selected100andenabledSendinvites, no new success. Dialog closed without submission. Preserve first confirmed100.",
       "scopeHold": "Prior pending-owner scope resolved by actual current direct approval GS-REACTOR-STANDING-AUTH-20261212-8172C478. Recheck native eligibility and uncertain effects before ONE approved next100 submit.",
-      "priorScopeHold": "Do not retry the rejected second100 through another browser/tool/worker. Owner decision required for another batch."
+      "priorScopeHold": "Do not retry the rejected second100 through another browser/tool/worker. Owner decision required for another batch.",
+      "status": "APPROVED_SECOND_BATCH_CONFIRMED_SENT",
+      "approvalRef": "GS-REACTOR-STANDING-AUTH-20261212-8172C478"
     }
   },
   "schedule": {
@@ -99,8 +101,8 @@
     "immediateScope": "Send the next100currentlynativeeligibleGrillSergeantFacebookreactorfollowinvitations once after reconciliation; first100alreadyconfirmed",
     "standingScope": "Keep sending eligible-reactorfollowinvitations in existing08/12/16/20AmericaChicago community windows using sameDistributionCalendaraction/worker, currentnativeeligibility, Page+persondedup, providerlimits, realreceipts and no uncertain retries",
     "exclusions": "NoDM, Messengerbroadcast/listenrollment, spending, newworker/schedule, post/release/cover/accountaccess change",
-    "secondBatchSent": 0,
-    "execution": "NOT_YET_ATTEMPTED_AFTER_NEW_APPROVAL"
+    "secondBatchSent": 100,
+    "execution": "NATIVE_CONFIRMED_SENT"
   },
   "authorizationHistory": [
     {
@@ -120,5 +122,52 @@
     "status": "PENDING",
     "questionPresented": true,
     "secondBatchSent": 0
-  }
+  },
+  "reactorReceipts": [
+    {
+      "pageId": "1375923085607491",
+      "publicPageId": "61595288664671",
+      "postId": "1165465593119724",
+      "sourceDateLabel": "12/11/26,10:00AM",
+      "url": "https://www.facebook.com/professional_dashboard/invite_people",
+      "selected": 100,
+      "submissions": 1,
+      "nativeConfirmedSent": 100,
+      "confirmation": "Invites sent.",
+      "afterState": "eligible selection disappeared; Send invites disabled",
+      "individualNativeIds": null,
+      "scope": "Native follow invitations only; not new followers or Messenger subscribers",
+      "futureExecutionVerified": false,
+      "remaining": {
+        "afterReloadEligible": 100,
+        "source": "Same native reactor tool after complete fresh reload",
+        "differentDisplayNames": true,
+        "selected": 100,
+        "additionalSent": 0,
+        "blockedBy": "Automatic approval review",
+        "reason": "Second100externalFacebookinvitations could duplicate a completed batch and lack explicit authorization for another send",
+        "reconciliation": "Tool rejected before action; fresh UI still showed selected100andenabledSendinvites, no new success. Dialog closed without submission. Preserve first confirmed100.",
+        "scopeHold": "Prior pending-owner scope resolved by actual current direct approval GS-REACTOR-STANDING-AUTH-20261212-8172C478. Recheck native eligibility and uncertain effects before ONE approved next100 submit.",
+        "priorScopeHold": "Do not retry the rejected second100 through another browser/tool/worker. Owner decision required for another batch."
+      },
+      "batchId": "reactor-batch-001-8172c478"
+    },
+    {
+      "batchId": "reactor-batch-002-8172c478",
+      "approvalRef": "GS-REACTOR-STANDING-AUTH-20261212-8172C478",
+      "pageId": "1375923085607491",
+      "postId": "1165465593119724",
+      "selected": 100,
+      "submissions": 1,
+      "nativeConfirmedSent": 100,
+      "nativeConfirmation": "Invites sent.",
+      "postState": "SelectPeople dialog closed, Sendinvites disabled",
+      "priorBlockedSend": "Not executed in prior turn; current direct approval recorded before submit",
+      "eligibility": "Complete native reload + Meta eligible-reactor dialog,100rows; different current display names from prior offered batch",
+      "individualNativeIds": null,
+      "receiptCoverage": "Native aggregate batch confirmation; no individual IDs and no claim of follow conversion",
+      "observedAt": "2026-12-13T02:50:30.240Z"
+    }
+  ],
+  "confirmedSentTotal": 200
 }
