@@ -600,31 +600,50 @@
       "otherWorkerChanges": 0
     },
     "boardMessages": {
-      "status": "DISTRIBUTION_AND_COORDINATOR_SAVED_READBACK_VERIFIED_GS00_SAME_EVENT_RETRY",
+      "status": "ALL_THREE_SAVED_READBACK_VERIFIED",
+      "verifiedAt": "2026-12-13T00:54:22.691Z",
       "events": [
         {
           "eventId": "fbig-priority-distribution-20261213-a766c708",
-          "recipientSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
-          "requestCommit": "00c20392982cd7e60de3712bd5fdd334910a5905",
           "runId": 49047858712,
-          "status": "SAVED_READBACK_VERIFIED"
+          "ok": true,
+          "persisted": true,
+          "rev": "016627952d340ab0000000338214c31",
+          "status": 200,
+          "operation": "message",
+          "actor": "GS-A0-20261213T004357000Z-A766C708",
+          "sourceCommit": "00c20392982cd7e60de3712bd5fdd334910a5905",
+          "readbackVerified": true,
+          "recipientSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8"
         },
         {
           "eventId": "fbig-priority-coordinator-20261213-a766c708",
-          "recipientSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
-          "requestCommit": "8753e32731ff6b58ee2141247d416d669a2c6148",
           "runId": 49047860829,
-          "status": "SAVED_READBACK_VERIFIED"
+          "ok": true,
+          "persisted": true,
+          "rev": "0166279552139540000000338214c31",
+          "status": 200,
+          "operation": "message",
+          "actor": "GS-A0-20261213T004357000Z-A766C708",
+          "sourceCommit": "8753e32731ff6b58ee2141247d416d669a2c6148",
+          "readbackVerified": true,
+          "recipientSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX"
         },
         {
           "eventId": "fbig-priority-gs00-20261213-a766c708",
-          "recipientSessionId": "GS-A0-20261201T093044453Z-Z2IL7GL3",
-          "requestCommit": "cdeb74330953b236ab433680026d5e85c46233a6",
           "runId": 49047862611,
-          "status": "INITIAL_502_RECONCILED_NOT_SAVED_SAME_ID_RETRY"
+          "ok": true,
+          "persisted": true,
+          "rev": "01662795b0bea9f0000000338214c31",
+          "status": 200,
+          "operation": "message",
+          "actor": "GS-A0-20261213T004357000Z-A766C708",
+          "sourceCommit": "cdeb74330953b236ab433680026d5e85c46233a6",
+          "readbackVerified": true,
+          "recipientSessionId": "GS-A0-20261201T093044453Z-Z2IL7GL3"
         }
       ],
-      "reconciliation": "Fresh public read rev016627956958ac60000000338214c31 confirms Distribution/coordinator receipts/messages and no GS00 event. Retry uses the same exact idempotent event via failed-job rerun; no new notice ID."
+      "reconciliation": "Initial GS00 delivery returned502 and was confirmed absent on a fresh public read; the same exact idempotent event then succeeded through the existing failed-job rerun. No duplicate notice ID."
     },
     "actualWorkerAdoption": "PENDING_REAL_EXECUTION",
     "newSchedules": 0,
