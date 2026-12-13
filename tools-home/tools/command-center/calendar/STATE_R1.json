@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 157,
+  "revision": 158,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3779,7 +3779,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T07:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r64-20261213-072700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -3802,7 +3802,45 @@
       },
       "coalescedRoutineRange": "06:27Z unclaimed; latest elapsed 07:27Z only",
       "scope": "Read-only source-bound comparison/test planning under existing Engineering support; no rebuild/deploy/spend.",
-      "recovery": "Coordinator last native run completed; prior repeated inline-only route unchanged. No duplicate invocation."
+      "recovery": "Coordinator last native run completed; prior repeated inline-only route unchanged. No duplicate invocation.",
+      "completedAt": "2026-12-13T07:34:48.279Z",
+      "result": "All 14 raw-byte transfer files compared against current main file blobs: 3 equal (schema, manifest, icon), 10 different, one poll workflow main404. Main server has derivative/protection, performance extra/ingest/private Drive source and communications integration hooks absent in transfer; main app adds enhancements absent in transfer. No whole-file overlay or duplicate polling workflow. Source-bound regression plan and signed message plus separate own check-in committed/readback verified; current live board read and R63 persistence confirmed. New R64 Command receipt pending. Diagnostic oversized output and JSON trailer corrected; split transfer comparison after tool-call limit, all 14 completed.",
+      "receiptRefs": [
+        "7790ca2039e71d7e55925fc205efbbff9cebd50e",
+        "e821760a6fbd0b2ea77e569c57b786e670222282"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016627ed45a03a90000000338214c31",
+        "boardReadJob": 150979747916,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "mainFileBlobs": {
+          "math": "4260bc3dab42fd3649e029b89027b9d46db1ab77",
+          "test": "7c2a5b759d72ace4d512993ac8f13240a6cdaa1c",
+          "server": "f70f99811f8c69902b110dec889718f22bf14aa0",
+          "route": "2d969c5fe792f7002a9424de598ea5d4aed0de5b",
+          "collectors": "d323c1f9e5c83ef83797797e7834a61fd73a5086",
+          "store": "ce951d912c448f3d6906239fbd4431796b791c5d",
+          "schema": "502b78dfc8ceeeb586fcef40e0b9204b3b3050a6",
+          "app": "aa1ca4f2d933559d84e54dddc65744e50740c698",
+          "index": "af4ce375d879a45ec0ea37cdd8c6dee339c003a1",
+          "manifest": "e7764dbdfa253e0f9ac1ccd825c2bebcf8a1cdee",
+          "style": "623df081130aeadf6570a1195ad54c967c90e175",
+          "sw": "ea538c12caf489c82e28d261539accb9d143dea1",
+          "icon": "0796d52f311bdd1c070f8c64a7fe7d74c484b54f"
+        },
+        "priorCheckinPersisted": true
+      },
+      "nextCondition": "Original owner implements narrowly scoped R2 changes on verified main baseline, preserve newer integrations and existing schema, reconcile ancestry separately; independent regression/device acceptance required. No duplicate poll, analytics or native dispatch. Preserve exact approval and spending holds.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
