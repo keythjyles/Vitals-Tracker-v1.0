@@ -1,7 +1,7 @@
 {
   "schema": "GS-Storage-Email-Intent-1",
   "reportId": "GS-STORAGE-20261213-D01",
-  "state": "SENT_READBACK_VERIFIED",
+  "state": "SENDING",
   "actor": "GS-A0-20261206T192519252Z-BZS2N9C6",
   "authorizationSource": "Keyth direct instruction: Send me email reports of your progress and our stats; existing daily owner-only reporting route. GS-STORAGE-EMAIL-R1 presentation refinement.",
   "scope": "Owner-only daily storage report; existing sender/recipient privately verified; no other recipients.",
@@ -9,26 +9,35 @@
   "label": "gs-storage-20261213-d01",
   "html": {
     "path": "tools-home/tools/command-center/storage/email/GS_Storage_Brief_20261213.html",
-    "bytes": 8349,
-    "sha256": "0bcd11e8e4927864c05742ff73518a0cf62a706c73cc92b74a82974d9a622ae8",
+    "bytes": 8348,
+    "sha256": "d79dd1d901ebdfb5a1fbce870a6ca9acce17a984b9c0e6c05295c7765ab53ba6",
     "commit": "657f555beb5519d5ed56bf7e031e87b13a714036"
   },
   "text": {
-    "bytes": 4333,
-    "sha256": "6e52ccc2512c1bc0365860d6225f0923137e730cd1233ed482eef5c8e329b34c",
+    "bytes": 4332,
+    "sha256": "da343c16d73cca9aea420f7d7cef776f45aa2ca2832b1ece4ac96701d8c275ec",
     "commit": "f34ebe5e74083d529c96121c6d65828939fdbe73"
   },
   "sentReconciliation": "Actual Sent since local midnight has1unrelated message/no next page; exact full-text reportID search0/no next page. Recheck before one send; any uncertainty reconciles this ID before retry.",
   "checks": "Existing reviewed layout retained with refreshed dated data. Current source numeric/HTML/plain-text/privacy check only; current independent delivery-method review pending, actual client/phone rendering unobserved; no DONE.",
   "observedAt": "2026-12-13T20:28:26Z",
-  "messageId": "<010001a271184cc9-26786bd9-14ae-43cc-974f-353d2731bd9f-000000@email.amazonses.com>",
-  "threadId": "f9b2f415-9cd2-4379-9d6f-ae00f20192c2",
-  "sentAt": "2026-12-13T20:29:07.580Z",
-  "sentLabels": [
-    "sent",
-    "gs-storage-20261213-d01"
-  ],
-  "exactTextPrefixVerified": true,
-  "htmlTransportLimit": "Provider strips presentation roles/serializes HTML and adds branding; source hash does not identify transported bytes. No client rendering or exact HTML transport equality claimed.",
-  "independentMethodReview": "PENDING original coordinator, no self-review or DONE"
+  "sourceFingerprintCorrection": {
+    "reason": "Scratch patch added a final LF absent from actual committed/submitted strings; initial declared fingerprints off by one byte. Sent body unchanged; no resend.",
+    "originalHtml": {
+      "bytes": 8349,
+      "sha256": "0bcd11e8e4927864c05742ff73518a0cf62a706c73cc92b74a82974d9a622ae8"
+    },
+    "originalText": {
+      "bytes": 4333,
+      "sha256": "6e52ccc2512c1bc0365860d6225f0923137e730cd1233ed482eef5c8e329b34c"
+    }
+  },
+  "recipientReceipt": {
+    "gmailMessageId": "1a271184f8708dc3",
+    "labels": [
+      "INBOX"
+    ],
+    "timestamp": "2026-12-13T20:29:07Z",
+    "search": "Exact RFC822 message ID in intended recipient account"
+  }
 }
