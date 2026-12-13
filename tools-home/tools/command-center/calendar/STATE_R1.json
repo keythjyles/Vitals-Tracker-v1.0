@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 92,
+  "revision": 93,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1042,7 +1042,23 @@
       "boardRequests": {
         "methodUseCommit": "f20520f47ec42ac8e0201eb25f2ae8aafcab6a76",
         "checkinCommit": "51511557c19caba94ec886e49edc0b32091b5cfa",
-        "delivery": "PENDING_READBACK"
+        "delivery": "PENDING_READBACK",
+        "reconciliation": {
+          "methodUse": {
+            "run": 49047786954,
+            "job": 150869355550,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "run": 49047790684,
+            "job": 150869327167,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-13T00:50:53.455Z"
+          },
+          "scope": "Board receipts only; independent review and ingestion not established."
+        }
       },
       "blockers": [
         "Tracker intake, independent review and native advertising suspension not verified."
@@ -1778,7 +1794,22 @@
         "methodUseCommit": "ad679d61aac39200456bf80831ac9b3d9a95a195",
         "checkinCommit": "c8b0eacb7129a84d02776f65d44c5c0313046d68",
         "coordinatorMessageCommit": "f1474b23b76c3a3c923720f89aa78fc9cea4ba6d",
-        "delivery": "PENDING_READBACK"
+        "delivery": "PENDING_READBACK",
+        "jobs": {
+          "methodUse": {
+            "run": 49058466793,
+            "job": 150904186403
+          },
+          "checkin": {
+            "run": 49058469605,
+            "job": 150904188236
+          },
+          "coordinatorMessage": {
+            "run": 49058472818,
+            "job": 150904211154
+          }
+        },
+        "receiptNote": "PUSH jobs identified; in progress then log fetch 404 BlobNotFound before final receipt. Reconcile these exact jobs, do not replay."
       },
       "sharedOperations": {
         "marker": "GS05-CALENDAR-20261213-024700",
