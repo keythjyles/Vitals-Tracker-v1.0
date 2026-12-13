@@ -1,8 +1,8 @@
 {
   "schema": "GS-Existing-Page-Cover-Refresh-Queue-1",
   "authorizationRef": "GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0",
-  "updatedAtUtc": "2026-12-12T23:40:45.692Z",
-  "status": "ONE_REMAINING_FIRST_PAGE_COVER_BLOCKED_EXACT_OWNER_APPROVAL",
+  "updatedAtUtc": "2026-12-13T01:21:11.337Z",
+  "status": "FIRST_PAGE_REMAINING_TWO_COVERS_SAVED_GREEN_INDEPENDENT_QA_PENDING",
   "ownerSession": "GS-A3-20261130T161537265Z-C6AA8759",
   "existingWorkerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
   "calendarEngineAction": "distribution",
@@ -24,26 +24,10 @@
     "2147338232655554",
     "1476659634572929",
     "3751900174968517",
-    "1182287124167669"
+    "1182287124167669",
+    "1484609286967361"
   ],
-  "next": [
-    {
-      "videoId": "1484609286967361",
-      "nativePostId": "122122987665509622",
-      "retainCounterpart": "2060364017987114",
-      "status": "BLOCKED_AUTOMATIC_APPROVAL_REVIEW_DO_NOT_ATTEMPT_UPLOAD_OR_NATIVE_SAVE",
-      "activeOperator": "GS-A0-20261212T191853741Z-FC4BC3F0",
-      "source": "Partialbottomleft25332.jpg; both62.398708sec matchingactualHankKeepYourWordopening andchairflagBEFOREIDROPDEADSONcover",
-      "candidate": "WoodcutC2",
-      "candidateSha256": "f25416bc23854176d652dab2bf77abf2e9f9944795e25cacec82f9def8779a18",
-      "step": "ExactC2art/crop/emailreviewPASS; emailedfullPNG+proofverified. Fileuploadrejected, noShare/save.",
-      "condition": "Reconcile current actual native result and latest same-session checkpoint before any later retry. Do not touch footballC4 or six retained covers.",
-      "approvalRef": "GS-FIRSTPAGE-GREEN-COVER-APPROVAL-20261212-FC4BC3F0",
-      "checkpoint": "production/GREEN_COVER_APPROVAL_CHECKPOINT_20261212_FC4BC3F0.json",
-      "ownerEmailMessageId": "1a26c9bcc3d3fe72",
-      "resumeCondition": "Actualexactownerapproval withsource/scope mustberecorded; refreshnativeoriginalpost/coverandpendingstatebeforeonlysameC2attempt. Neverinferapprovalfromtimeout/emaildelivery/reviewerPASS/generaloldauthority. Noindirectworkaround."
-    }
-  ],
+  "next": [],
   "requiredNextPass": [
     "Match ONLY supplied first-page repeated video pair to actual native posts/source. Same character or cover alone is not proof of video equivalence.",
     "Retain all six already changed covers. No rollback, re-replacement, archive expansion, plain-frame upgrade or Farm/Fowl/Pighead work in this scope.",
@@ -162,6 +146,52 @@
       "emailMessageId": "1a26c925703c0a05",
       "retainedCounterpart": "1072593079211386",
       "replayForbidden": true
+    },
+    {
+      "videoId": "1484609286967361",
+      "nativePostId": "122122987665509622",
+      "sha256": "f25416bc23854176d652dab2bf77abf2e9f9944795e25cacec82f9def8779a18",
+      "savedSubmittedAtUtc": "2026-12-13T01:17:52.763Z",
+      "publicGridVerifiedAtUtc": "2026-12-13T01:18:58.236Z",
+      "ownerApproval": {
+        "status": "APPROVED_FOR_THIS_EXACT_EXISTING_POST_COVER_ONLY",
+        "source": "Latest direct owner chat response to exact pending question/final request",
+        "verbatim": "Yes",
+        "recordedAtUtc": "2026-12-13T01:15:35.554Z",
+        "scope": "Apply ONLY exact green C2 cover to existing FB reel1484609286967361/post122122987665509622; retain pinned206, footballC4 and previoussix; no newrelease, video, caption, schedule, spend or takedown.",
+        "coverSha256": "f25416bc23854176d652dab2bf77abf2e9f9944795e25cacec82f9def8779a18",
+        "approvalIsFutureVideoReleaseApproval": false,
+        "priorEmailDelivered": "1a26c9bcc3d3fe72",
+        "emailApprovalReply": "Not claimed; owner explicitly approved the exact existing-post cover-only action in current chat"
+      },
+      "emailMessageId": "1a26c9bcc3d3fe72",
+      "retainedCounterpart": "2060364017987114",
+      "replayForbidden": true,
+      "nativeIndependentQa": "PENDING"
     }
-  ]
+  ],
+  "resolvedPending": [
+    {
+      "videoId": "1484609286967361",
+      "nativePostId": "122122987665509622",
+      "retainCounterpart": "2060364017987114",
+      "status": "BLOCKED_AUTOMATIC_APPROVAL_REVIEW_DO_NOT_ATTEMPT_UPLOAD_OR_NATIVE_SAVE",
+      "activeOperator": "GS-A0-20261212T191853741Z-FC4BC3F0",
+      "source": "Partialbottomleft25332.jpg; both62.398708sec matchingactualHankKeepYourWordopening andchairflagBEFOREIDROPDEADSONcover",
+      "candidate": "WoodcutC2",
+      "candidateSha256": "f25416bc23854176d652dab2bf77abf2e9f9944795e25cacec82f9def8779a18",
+      "step": "ExactC2art/crop/emailreviewPASS; emailedfullPNG+proofverified. Fileuploadrejected, noShare/save.",
+      "condition": "Reconcile current actual native result and latest same-session checkpoint before any later retry. Do not touch footballC4 or six retained covers.",
+      "approvalRef": "GS-FIRSTPAGE-GREEN-COVER-APPROVAL-20261212-FC4BC3F0",
+      "checkpoint": "production/GREEN_COVER_APPROVAL_CHECKPOINT_20261212_FC4BC3F0.json",
+      "ownerEmailMessageId": "1a26c9bcc3d3fe72",
+      "resumeCondition": "Actualexactownerapproval withsource/scope mustberecorded; refreshnativeoriginalpost/coverandpendingstatebeforeonlysameC2attempt. Neverinferapprovalfromtimeout/emaildelivery/reviewerPASS/generaloldauthority. Noindirectworkaround."
+    }
+  ],
+  "currentReview": {
+    "step": "Readonlyindependentnativegreenreview",
+    "operator": "GS-A0-20261212T191853741Z-FC4BC3F0",
+    "reviewer": "GS-A0-20261212T192814122Z-3ED840C4",
+    "newArtOrNativeActionAuthorized": false
+  }
 }
