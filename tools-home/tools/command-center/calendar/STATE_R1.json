@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 163,
+  "revision": 164,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3631,7 +3631,7 @@
       "boardRequests": {
         "methodUseCommit": "4f1013f9924f79c89ca043f0859a7da8dbf1edb0",
         "checkinCommit": "12add742640e656fa3cf67921ab69559531e7d8b",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED",
         "previousUseAndCheckinVerified": true,
         "jobs": {
           "methodUse": {
@@ -3643,6 +3643,20 @@
             "run": 49078914542,
             "job": 150969250023,
             "status": "queued"
+          }
+        },
+        "verifiedAt": "2026-12-13T07:48:42.429Z",
+        "receiptVerification": {
+          "methodUse": {
+            "persisted": true,
+            "readbackVerified": true,
+            "job": 150969245735
+          },
+          "checkin": {
+            "persisted": true,
+            "readbackVerified": true,
+            "job": 150969250023,
+            "lastCheckin": "2026-12-13T06:53:56.456Z"
           }
         }
       },
@@ -4040,6 +4054,46 @@
         "scheduling": 0
       },
       "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708"
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-13T07:47:00.000Z": {
+      "claimId": "gs05-calendar-20261213-074700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T07:48:42.429Z",
+      "leaseUntil": "2026-12-13T08:08:42.429Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-13T07:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "54b4812b38dd3cd50e078d5c12e4c65c0e00ca68",
+      "scope": "Due FB/IG performance collection; no YT/TT, spending, publication or ownership changes",
+      "scan": {
+        "from": "2026-12-13T06:50:02Z",
+        "through": "2026-12-13T07:47:01Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "recovery": "Coordinator current claim RUNNING and native status unavailable (404); no dispatch.",
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "boardRead": {
+        "commit": "a639076c6524cfa05562e73448bf3808e0e3c8a6",
+        "job": 150984100757,
+        "rev": "016627f1fb132730000000338214c31"
+      }
     }
   },
   "dispatches": {
@@ -5184,7 +5238,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T06:50:02Z",
+    "campaigns": "2026-12-13T07:47:01Z",
     "storage": "2026-12-13T07:23:08.000Z",
     "engineering": "2026-12-13T07:30:51Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
