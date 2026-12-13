@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 216,
+  "revision": 217,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5452,7 +5452,11 @@
         "eventId": "coord-calendar-recovery-checkin-20261213-101758",
         "commit": "9b0e84a0cc50961069152d44b4f15cd965e865aa",
         "workflowRun": 49099344058,
-        "status": "GITHUB_SAVED_BOARD_PENDING"
+        "status": "BOARD_READBACK_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "016628242d9e3260000000338214c31",
+        "lastCheckin": "2026-12-13T10:39:03.024Z"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T10:37:00.000Z": {
@@ -5755,7 +5759,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T11:36:32Z",
       "leaseUntil": "2026-12-13T11:56:32Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -5771,6 +5775,44 @@
         "through": "2026-12-13T11:33:48Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "nativeRunId": "fa59067d-d614-832b-92ae-daad62e5c098",
+      "completedAt": "2026-12-13T11:39:22.064Z",
+      "result": "Five registered domains scanned with 15 matching instances, no pagination; recovery exact event and CAS verified. Seven review threads (5 AgentMail, 7 Gmail messages) complete with no new feedback; R4 resolved, R7 open. Private reconciliation CAS/readback verified. Dec12 report exact Sent readback; no duplicate. Prior coordinator check-in confirmed from current board. Engineering R68 recovered preserved Android overlay APK and source, historical 65-test emulator pass; latest R2/live sources/physical phone unverified. Resource owner reconciled previously collected Pro006; no duplicate. Native Distribution in progress; other registered run states inspected, overdue catalog and pre-phase Resource run unresolved; prior inline-only invocation route unchanged, no duplicate dispatch.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T11:33:48Z",
+        "boardRead": {
+          "commit": "145a2a55f8a4d34d82966804539c1ab33ccbd6b8",
+          "run": 49104642252,
+          "job": 151050374286,
+          "rev": "016628242d9e3260000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-113348",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "Native activation timing and overdue catalog",
+        "Organic Facebook source and native controls",
+        "R2 grid/cohort/velocity implementation and physical Android acceptance",
+        "Independent daily report review"
+      ],
+      "nextAction": "Original owners retain due processing; GS002 integrates R2 into existing Android and web application, no duplicate wrapper; only new authenticated review feedback triggers action. Preserve release and spending holds.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-111758",
+        "commit": "9f2cc04c729d02552efd71fef8c4e8065fa63142",
+        "status": "GITHUB_SAVED_BOARD_PENDING"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T11:37:00.000Z": {
@@ -7080,7 +7122,7 @@
     "storage": "2026-12-13T11:23:08.000Z",
     "engineering": "2026-12-13T11:27:06Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T10:33:49Z",
+    "recovery": "2026-12-13T11:33:48Z",
     "turkey": "2026-12-13T10:40:42Z",
     "resources": "2026-12-13T11:18:51Z",
     "distribution": "2026-12-13T10:42:00Z"
