@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 193,
+  "revision": 194,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -4548,7 +4548,14 @@
         "eventId": "gs04-calendar-checkin-20261213-r75",
         "checkinCommit": "1bdfff72f5477eb06ef6c85c8ace5caa156843a0",
         "checkinBlob": "f390b6f4158834c92a5ae0dae5c37833a63484d8",
-        "delivery": "COMMITTED_EXACT_READBACK_LIVE_RECEIPT_PENDING"
+        "delivery": "PERSISTED_READBACK_VERIFIED",
+        "receipt": {
+          "runId": 49088844589,
+          "jobId": 151000512276,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-13T08:46:13.105Z"
+        }
       },
       "blockers": [
         "Strong Enough exact private local-byte export binding unavailable; rejected R3 preserved.",
@@ -5024,7 +5031,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T09:42:43Z",
       "leaseUntil": "2026-12-13T10:02:43Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261213",
@@ -5044,7 +5051,38 @@
       },
       "recoveryObservation": "Coordinator native run ef81c6cc-120c-8327-a71e-884297b1179b completed at 09:40:04Z; no duplicate dispatch.",
       "nativeRunId": "71fd5d5f-7c70-8322-aa42-7608dadeedc4",
-      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708"
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "result": "Current Command authoritative public read inaccessible; fallback submitted, actual PUSH job still running and logs returned 404 BlobNotFound. No fresh queue or runtime acknowledgment verified. Current source methods and shared operations read; prior R75 check-in receipt reconciled. No external production effects.",
+      "boardRead": {
+        "commit": "d15f924e0ae5181fb2fb1ec990c2d78da8028f9c",
+        "pushRun": 49094249077,
+        "jobId": 151017498588,
+        "verified": false,
+        "status": "IN_PROGRESS_LOG_UNAVAILABLE"
+      },
+      "boardRequests": {
+        "eventId": "gs04-calendar-checkin-20261213-r76",
+        "checkinCommit": "ab5d2302021d6317822094009cf1a6c8e17e9da3",
+        "checkinBlob": "7722c482c0e73043b6f90208e8fa38cc54f42a84",
+        "delivery": "COMMITTED_EXACT_READBACK_LIVE_RECEIPT_PENDING",
+        "priorR75": {
+          "runId": 49088844589,
+          "jobId": 151000512276,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-13T08:46:13.105Z"
+        }
+      },
+      "blockers": [
+        "Current Command queue read pending; last verified production dependencies retained, not freshly certified."
+      ],
+      "nextCondition": "Reconcile exact pending Command read and check-in receipt; resume changed accepted source/export/delivery or independent review evidence.",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      }
     }
   },
   "dispatches": {
