@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 44,
+  "revision": 45,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -842,7 +842,7 @@
     },
     "storage-recovery-20261212-231758-r52": {
       "reservationId": "storage-recovery-20261212-231758-r52",
-      "state": "DISPATCHED_RUNNING",
+      "state": "COMPLETE_NATIVE",
       "actionId": "recovery",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T23:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -874,14 +874,18 @@
       },
       "nativeAfterRun": {
         "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
-        "recorded_status": "in_progress",
+        "recorded_status": "completed",
         "scheduled_for": "2026-12-12T23:25:02.565291Z",
         "started_at": "2026-12-12T23:25:04.956301Z",
-        "completed_at": null,
-        "chat_ref": null
+        "completed_at": "2026-12-12T23:32:03.328544Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
       },
-      "result": "One native request followed by actual NEW in_progress target4344c28b started23:25:04.956301Z; no completion/delivery claim. Preserve lock until native reconciliation.",
-      "nextCondition": "Actual coordinator owns recovery processing; do not reinvoke while in_progress or uncertain."
+      "result": "Native run completed; coordinator occurrence records BLOCKED after actual processing. Prior effects reconciled; no retry of prior slot.",
+      "nextCondition": "Actual coordinator owns recovery processing; do not reinvoke while in_progress or uncertain.",
+      "outcome": "BLOCKED"
     },
     "coord-distribution-recovery-20261212-223700": {
       "reservationId": "coord-distribution-recovery-20261212-223700",
@@ -1065,6 +1069,30 @@
       },
       "result": "Inline instructions returned; target run unchanged. No campaign ownership assumed or provider action attempted.",
       "nextCondition": "Actual target must claim due action; preserve uncertain effects and do not reinvoke this slot."
+    },
+    "resources-recovery-20261213-001758-r11": {
+      "reservationId": "resources-recovery-20261213-001758-r11",
+      "state": "DISPATCH_REQUESTED",
+      "actionId": "recovery",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T00:17:58.000Z",
+      "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
+      "inputEventVersion": "\"3594233537202430\"",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "targetAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedAt": "2026-12-13T00:18:51Z",
+      "nativeBeforeRun": {
+        "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T23:25:02.565291Z",
+        "started_at": "2026-12-12T23:25:04.956301Z",
+        "completed_at": "2026-12-12T23:32:03.328544Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "scope": "Existing coordinator due recovery only; no transfer, spend or publication"
     }
   },
   "uncertaintyBarriers": {},
@@ -1151,47 +1179,28 @@
   ],
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
-      "reservationId": "storage-recovery-20261212-231758-r52",
-      "state": "DISPATCHED_RUNNING",
+      "reservationId": "resources-recovery-20261213-001758-r11",
+      "state": "DISPATCH_REQUESTED",
       "actionId": "recovery",
-      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T23:17:58.000Z",
+      "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T00:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
       "inputEventVersion": "\"3594233537202430\"",
-      "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
-      "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
       "targetAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "requestedAt": "2026-12-12T23:24:28Z",
+      "requestedAt": "2026-12-13T00:18:51Z",
       "nativeBeforeRun": {
-        "id": "38c62d0b-076c-8328-aabd-29afab8cc243",
+        "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
         "recorded_status": "completed",
-        "scheduled_for": "2026-12-12T22:17:58Z",
-        "started_at": "2026-12-12T22:33:48.649059Z",
-        "completed_at": "2026-12-12T22:40:23.751512Z",
+        "scheduled_for": "2026-12-12T23:25:02.565291Z",
+        "started_at": "2026-12-12T23:25:04.956301Z",
+        "completed_at": "2026-12-12T23:32:03.328544Z",
         "chat_ref": {
           "type": "chatgpt",
           "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
         }
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
-      "scope": "Existing coordinator due recovery only; no role transfer/release/spend",
-      "priorReservationReconciliation": "Prior22:17inline preserved; fresh actual coordinator run38c62d0b started22:33:48 completed22:40:23 independently proves later real execution. New23:17slot only.",
-      "nativeInvocation": {
-        "tool": "automations.run_now",
-        "success": true,
-        "message": "Immediate run requested. The saved schedule is unchanged.",
-        "asynchronous": true,
-        "inlineRunReturned": false
-      },
-      "nativeAfterRun": {
-        "id": "4344c28b-8970-832a-b070-9cabb741b8e7",
-        "recorded_status": "in_progress",
-        "scheduled_for": "2026-12-12T23:25:02.565291Z",
-        "started_at": "2026-12-12T23:25:04.956301Z",
-        "completed_at": null,
-        "chat_ref": null
-      },
-      "result": "One native request followed by actual NEW in_progress target4344c28b started23:25:04.956301Z; no completion/delivery claim. Preserve lock until native reconciliation.",
-      "nextCondition": "Actual coordinator owns recovery processing; do not reinvoke while in_progress or uncertain."
+      "scope": "Existing coordinator due recovery only; no transfer, spend or publication"
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261212-232326",
