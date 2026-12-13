@@ -119,13 +119,10 @@
     "pipelineLedger": "tools-home/tools/command-center/production/COMMERCIAL_OPPORTUNITY_LEDGER_R1.json"
   },
   "lastCoordinatorEvaluation": {
-    "at": "2026-12-12T17:33:48Z",
+    "at": "2026-12-13T19:43:22Z",
     "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
-    "runRef": "coordinator-20261212-173348",
-    "boardRevision": "01662731be00f230000000338214c31",
-    "boardReadRun": 49004655898,
-    "boardReadJob": 150729300443,
-    "result": "M1/M3 critical prior L2 routes retained; M2 prepared-only; M4 original Dec12 16:55 Central deadline not yet elapsed. Existing 34 qualified prospects. Both connected Gmail subject searches returned zero/no next page, three AgentMail inbox bounded listing since 12:01:44Z returned 0,2,0 messages, no commercial subject matches or next pages. Native partnership controls and separate collection mailbox unobserved; no outreach or new escalation."
+    "result": "M4 critical routing recovered with both exact board receipts. Latest Resource Optimization reports 34 qualified prospects, native and separate collection mailbox coverage missing. M1/M3 critical, M2 prepared only. No new outreach or revenue receipt.",
+    "nextAction": "Existing owners reconcile native and mailbox coverage, preserve original deadlines and scope."
   },
   "escalations": [
     {
@@ -275,8 +272,28 @@
       "reason": "Next actual hourly watchdog check after L1: native Partnership Messages/Discover Projects and separate collection mailbox coverage still unverified. Two connected Gmail subject searches and three accessible AgentMail inbox scans from 23:18:51Z through 00:25:55Z produced no matching commercial subjects; no native acceptance evidence.",
       "completed": "34 unique qualified actionable prospects:5 core paid pitch routes,2 conditional paid routes,27 affiliate programs; searchable HTML and CSV/JSON parity checked. Connected primary Gmail bounded query and general GS AgentMail sponsorship/collaboration queries returned0; no send/application/award or revenue receipt.",
       "recovery": "Original commercial owner and opportunity owner reconcile permitted native partnership controls and separate collection mailbox, capture initial/last successful polls and exact coverage; existing coordinator reconcile L1 before routing deduplicated L2. No outreach, terms acceptance, new spend or ownership transfer.",
-      "routingState": "Watchdog ledger/private coordination only; no mapped signed board writer. L1 signed route unverified; no duplicate invocation of coordinator's current recovery slot.",
-      "privateCheckpoint": "GS-RESOURCE-WATCHDOG-20261213T002555Z"
+      "routingState": "Current critical escalation routed to both existing owners and verified; prior overdue L1 remains private historical evidence, no stale duplicate notice; recipient acknowledgment not observed.",
+      "privateCheckpoint": "GS-RESOURCE-WATCHDOG-20261213T002555Z",
+      "routes": [
+        {
+          "eventId": "COMMERCIAL_M4_L2-owner",
+          "commit": "c90c00836e9c9906e875c31e36ee3d9a6e6bca25",
+          "workflowRunId": 49154882200,
+          "jobId": 151210003928,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "persisted": true,
+          "readbackVerified": true
+        },
+        {
+          "eventId": "COMMERCIAL_M4_L2-opportunity",
+          "commit": "e209be7c84a8171fd76d8491c17d33b1ad72671b",
+          "workflowRunId": 49154887358,
+          "jobId": 151210020646,
+          "state": "BOARD_DELIVERY_VERIFIED",
+          "persisted": true,
+          "readbackVerified": true
+        }
+      ]
     }
   ],
   "lastWatchdogEvaluation": {
