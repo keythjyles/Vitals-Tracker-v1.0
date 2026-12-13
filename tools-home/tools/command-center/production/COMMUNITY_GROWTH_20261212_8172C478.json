@@ -35,7 +35,8 @@
       "blockedBy": "Automatic approval review",
       "reason": "Second100externalFacebookinvitations could duplicate a completed batch and lack explicit authorization for another send",
       "reconciliation": "Tool rejected before action; fresh UI still showed selected100andenabledSendinvites, no new success. Dialog closed without submission. Preserve first confirmed100.",
-      "scopeHold": "Do not retry the rejected second100 through another browser/tool/worker. Owner decision required for another batch."
+      "scopeHold": "Prior pending-owner scope resolved by actual current direct approval GS-REACTOR-STANDING-AUTH-20261212-8172C478. Recheck native eligibility and uncertain effects before ONE approved next100 submit.",
+      "priorScopeHold": "Do not retry the rejected second100 through another browser/tool/worker. Owner decision required for another batch."
     }
   },
   "schedule": {
@@ -64,7 +65,8 @@
       "futureExecutionVerified": false,
       "holdAddedAfterReview": true,
       "independentlyVerifiedConfigRevision": 3,
-      "creatorVerifiedConfigRevision": 4
+      "creatorVerifiedConfigRevision": 4,
+      "authorizationStatus": "APPROVED_STANDING"
     },
     "reviewHold": "\n\n[GS_INVITATION_REVIEW_HOLD_20261212_8172C478]\nActual automatic approval review rejected a SECOND100 native Facebook follow-invitation submission in the owner chat because of possible duplicate invitations and missing explicit authorization for another send. First100 were native-confirmed sent; second100 were NOT sent. Preserve this real rejection; do not retry that second batch or route it through another worker/tool. Before any invitation send read the current exact checkpoint tools-home/tools/command-center/production/COMMUNITY_GROWTH_20261212_8172C478.json and current owner approval. Pending exact next100 decision is required; silence/timeouts are not approval. Continue allowed read-only eligibility/dedup/connection checks and ordinary existing comment duties. This scoped hold supersedes the sending clause above until the actual owner response is recorded within its exact scope; a next100 approval does not authorize unlimited additional batches. Do not disable the worker or create another timer. Report only substantive changed blockers.\n[/GS_INVITATION_REVIEW_HOLD_20261212_8172C478]"
   },
@@ -88,6 +90,32 @@
     "configurationScope": "Independent provider reads verified revision3; creator provider readbacks verified revision4 hold. Final document review covers exact final bytes and honest limits."
   },
   "ownerDecision": {
+    "reference": "GS-REACTOR-STANDING-AUTH-20261212-8172C478",
+    "status": "APPROVED",
+    "source": "Current direct owner message in this conversation",
+    "quote": "Yes, send the next 100. Make sure we keep inviting eligible reactors on the schedule.",
+    "recordedAt": "2026-12-13T02:48:44.402Z",
+    "approvedBy": "Keyth",
+    "immediateScope": "Send the next100currentlynativeeligibleGrillSergeantFacebookreactorfollowinvitations once after reconciliation; first100alreadyconfirmed",
+    "standingScope": "Keep sending eligible-reactorfollowinvitations in existing08/12/16/20AmericaChicago community windows using sameDistributionCalendaraction/worker, currentnativeeligibility, Page+persondedup, providerlimits, realreceipts and no uncertain retries",
+    "exclusions": "NoDM, Messengerbroadcast/listenrollment, spending, newworker/schedule, post/release/cover/accountaccess change",
+    "secondBatchSent": 0,
+    "execution": "NOT_YET_ATTEMPTED_AFTER_NEW_APPROVAL"
+  },
+  "authorizationHistory": [
+    {
+      "reference": "GS-REACTOR-STANDING-AUTH-20261212-8172C478",
+      "status": "APPROVED",
+      "source": "Current direct owner message in this conversation",
+      "quote": "Yes, send the next 100. Make sure we keep inviting eligible reactors on the schedule.",
+      "recordedAt": "2026-12-13T02:48:44.402Z",
+      "approvedBy": "Keyth",
+      "immediateScope": "Send the next100currentlynativeeligibleGrillSergeantFacebookreactorfollowinvitations once after reconciliation; first100alreadyconfirmed",
+      "standingScope": "Keep sending eligible-reactorfollowinvitations in existing08/12/16/20AmericaChicago community windows using sameDistributionCalendaraction/worker, currentnativeeligibility, Page+persondedup, providerlimits, realreceipts and no uncertain retries",
+      "exclusions": "NoDM, Messengerbroadcast/listenrollment, spending, newworker/schedule, post/release/cover/accountaccess change"
+    }
+  ],
+  "priorOwnerDecision": {
     "scope": "Next100nativeeligibleFacebookfollowinvitations",
     "status": "PENDING",
     "questionPresented": true,
