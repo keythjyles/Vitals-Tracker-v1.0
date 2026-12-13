@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 96,
+  "revision": 97,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1940,7 +1940,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T03:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r60-20261213-032700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -1963,7 +1963,31 @@
       },
       "coalescedRoutineRange": "02:27Z unclaimed; latest elapsed 03:27Z only",
       "scope": "Read-only engineering support; current FB/IG importer compatibility and source evidence, no rebuild/deploy/spend.",
-      "recovery": "Coordinator actual prior native run completed, terminal BLOCKED. Previous repeated run_now returned inline only; no changed supported wake route; no duplicate invocation or target identity."
+      "recovery": "Coordinator actual prior native run completed, terminal BLOCKED. Previous repeated run_now returned inline only; no changed supported wake route; no duplicate invocation or target identity.",
+      "result": "Actual private FB/IG source inspection and source-bound diagnostic verification completed. FB0 returned rows, IG159; empty response not zero views. Four isolated exact-source importer diagnostics reproduced silent discard of nonempty FB input, empty/absent equivalence and missing coverage status. Existing intake instructions lack FB. Signed engineering correction and separate check-in committed exact readback; live board delivery pending. No native analytics collection repeated or runtime implementation accepted.",
+      "receiptRefs": [
+        "87a66fd06d2aef32661b7d53c55c00a2338e00df",
+        "77398a65395fdaccd526626a0e9484fcf6985eb8"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016627b7ac941950000000338214c31",
+        "boardReadJob": 150915009855,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "importerBlob": "d30eca028eaba53189d9d444b5ee7cbea5d4f68f",
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "priorCheckinPersisted": true
+      },
+      "nextCondition": "Existing Engineering owner and GS05 verify FB connected scope and semantics, implement and independently accept compatible versioned parser and source-coverage reporting. No duplicate queries or deployment by support worker. Reconcile board receipt; next eligible slot only.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
