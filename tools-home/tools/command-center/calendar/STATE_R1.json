@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 321,
+  "revision": 322,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9468,7 +9468,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T19:25:07Z",
       "leaseUntil": "2026-12-13T19:45:07.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
@@ -9486,7 +9486,157 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "scope": "Own due weekly metadata reconciliation under original provider scopes; cleanup mutation remains held"
+      "scope": "Own due weekly metadata reconciliation under original provider scopes; cleanup mutation remains held",
+      "completedAt": "2026-12-13T19:41:33Z",
+      "result": "Own due weekly metadata reconciliation executed and sanitized provider statistics saved/readback verified. Four providers retain explicit private continuation; complete current scoped GitHub/scratch and Descript reference metadata read. Cleanup remains blocked, not worker inactivity. No cleanup/removal, new measured production reclamation, media fetch/generation, email, publication, spend, identity/schedule/enabled-state change. No DONE claim.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r72-bzs2n9c6",
+        "commit": "9441272edc00d399ee72cb3d79e3ca329a77053a",
+        "runId": 49154709147,
+        "jobId": 151209451992,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "01662891aee41d00000000338214c31",
+        "savedAt": "2026-12-13T19:40:57.249Z"
+      },
+      "statsReceipt": {
+        "id": "storage-weekly-stats-20261213-r72-bzs2n9c6",
+        "commit": "a38963c5e28c350cfeebfd3078d80893e05e51f7",
+        "runId": 49154558453,
+        "jobId": 151208973325,
+        "persisted": true,
+        "readbackVerified": true,
+        "storageRev": "01662891637c8530000000338214c31",
+        "providersUpdated": 7,
+        "assetsIngested": 0,
+        "jobsCreated": []
+      },
+      "privateCheckpoint": {
+        "id": "1YPocg9bgHEt2KNDQ5f_P3IaYY_oshkFJ",
+        "provider": "google_drive",
+        "bytes": 5675956,
+        "sha256": "f747b8bbfece1536c33fd4cbc4d58fbd6e172b5f26a36260976e29d4c1c2b533",
+        "hashSizeReadbackVerified": true,
+        "shared": false,
+        "soleOwnerVerified": true,
+        "contentScope": "Metadata and opaque continuation only; no media copies; unrelated details remain private"
+      },
+      "weeklyCoverage": {
+        "library": {
+          "files": 7954,
+          "knownLogicalBytes": 57407897209,
+          "pages": 40,
+          "complete": false,
+          "privateCursorSaved": true
+        },
+        "google_drive": {
+          "files": 1438,
+          "knownLogicalBytes": 6503950547,
+          "unknownSizeFiles": 5,
+          "pages": 26,
+          "queuedFolders": 108,
+          "complete": false,
+          "privateQueuesSaved": true
+        },
+        "scratch": {
+          "files": 2205,
+          "knownLogicalBytes": 2969337064,
+          "completeWithinStatedScope": true,
+          "freshHashes": false,
+          "quotaMeasured": false
+        },
+        "github": {
+          "files": 1458,
+          "knownLogicalBytes": 484007847,
+          "mainTree": "959d1d053f7e204e40e2749424927781e89ad25c",
+          "completeWithinCurrentTree": true,
+          "historyLfsArtifactsExcluded": true
+        },
+        "descript": {
+          "projects": 34,
+          "projectDetails": 34,
+          "mediaReferences": 41,
+          "compositions": 40,
+          "publishes": 3,
+          "physicalBytes": null,
+          "physicalInventoryComplete": false,
+          "retryErrorsRemaining": 0
+        },
+        "heygen": {
+          "nativeVideoFirstPage": 10,
+          "privateAvatarGroups": 9,
+          "privateVoices": 7,
+          "auxiliaryJobDeduplicate": 1,
+          "complete": false,
+          "privateCursorSaved": true
+        },
+        "render": {
+          "serviceMetadataOnly": true,
+          "diskInventory": false,
+          "physicalBytes": null
+        },
+        "dropbox": {
+          "files": 1962,
+          "knownLogicalBytes": 663793055,
+          "pages": 1,
+          "complete": false,
+          "privateCursorSaved": true
+        }
+      },
+      "dropboxReconciliation": {
+        "operationId": "storage-weekly-dropbox-20261213-p01-bzs2n9c6",
+        "sourceCommit": "e24c8ea9642281810190dbd9a524a46ed6501fe9",
+        "workflowRun": 49153810075,
+        "workflowJob": 151206609531,
+        "transport": "TimeoutError after COMMITTED; no replay",
+        "operationStatus": "COMPLETED",
+        "operationFingerprint": "120c962b52f91341845e8c111200a003d9b050d6dace84e7a76c19d93acf9a14",
+        "operationAt": "2026-12-13T19:33:37.238Z",
+        "indexReadbackRev": "016628900db7edc0000000338214c31",
+        "independentPrivateOperationRead": true,
+        "publicStorageReceiptObserved": true,
+        "maxPages": 1,
+        "nextPage": "p02 only, after re-reading existing cursor/receipt; never retry p01 or original Dec6 committed scan",
+        "uncertainEffectRemaining": false
+      },
+      "privateOpsRead": {
+        "modifiedAt": "2026-12-13T19:21:11.955Z",
+        "revision": "AHj4eMS7eyQM1YKigVNi23fcAjxmSjR-BfKWi7u919S3Z-MkAlyo10s38p0BBQjrhxi6E1x3VPG6GkRHjAg6TpV0QMtJOWZfCoKR20joVl0",
+        "newStorageClearance": false
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "blockers": [
+        "Storage-specific cleanup restart unverified",
+        "Exact original source/final/clean narration/recipe/dependency crosswalk and independent candidate manifest missing",
+        "Original Dec11/12 report independent method reviews pending",
+        "Library/Drive/HeyGen/Dropbox inventories remain partial; provider quota and production reclamation unknown"
+      ],
+      "nextCondition": "Continue saved Library cursor and Drive folder queues, HeyGen video cursor/avatar look coverage. Continue reconciled Dropbox scan p02 with maxPages1; no p01 retry. Cleanup remains held pending worker-specific restart scope and exact independently reviewed preservation/dependency manifest. Daily email next existing run at/after14CT; reconcile Sent first.",
+      "recoveryRead": {
+        "nativeRunId": "4c60d2b8-2c6c-8328-ae85-c57a715a88eb",
+        "completedAt": "2026-12-13T18:43:37.128908Z",
+        "priorClaimState": "BLOCKED",
+        "duplicateInvocation": false
+      },
+      "reporting": {
+        "localDate": "2026-12-13",
+        "dailyNotDueBefore": "2026-12-13T20:00:00Z",
+        "priorDelivered": "GS-STORAGE-20261212-D01",
+        "sentAgain": false
+      },
+      "providerEffects": {
+        "cleanup": 0,
+        "newVerifiedProductionReclaimedBytes": 0,
+        "historicalFixtureSavingsExcluded": true,
+        "readOnlyWeeklyDropboxPages": 1,
+        "newEmail": 0,
+        "mediaGeneration": 0,
+        "publication": 0,
+        "spending": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T19:27:00.000Z": {
       "state": "BLOCKED",
@@ -11268,7 +11418,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T18:51:59Z",
-    "storage": "2026-12-13T18:23:16.000Z",
+    "storage": "2026-12-13T19:23:08Z",
     "engineering": "2026-12-13T19:28:32Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T18:33:48Z",
