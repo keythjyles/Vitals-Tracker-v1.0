@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 170,
+  "revision": 171,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -4227,7 +4227,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T08:24:34Z",
       "leaseUntil": "2026-12-13T08:44:34.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
@@ -4245,7 +4245,72 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "scope": "Own due storage evidence reconciliation; cleanup mutation hold remains"
+      "scope": "Own due storage evidence reconciliation; cleanup mutation hold remains",
+      "completedAt": "2026-12-13T08:26:51Z",
+      "result": "Own mapped due storage action processed. Current authority/methods, original-owner progress, catalog/review queue and cleanup holds reconciled. Reported completed R7 delivery does not clear active production-family assets for cleanup. No new eligible candidates or verified production savings. Own check-in actual persisted/readback verified and independently confirmed live.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r61-bzs2n9c6",
+        "commit": "c9ace448445424485984caadaba7c87dd709ad39",
+        "runId": 49086932021,
+        "jobId": 150994478770,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "016627fab0142a60000000338214c31",
+        "independentReadbackRev": "016627fac4f62480000000338214c31",
+        "savedAt": "2026-12-13T08:25:25.217Z"
+      },
+      "privateOpsRead": {
+        "revision": "AHj4eMQvxtb_1DC-gmIKApSz0MVxEz2WNvsxFUt6USVSe61KCJvQJITzT38BZJZdhkVdKVWcD64v1cY3TLDtH4lLxLfD0abxlT2Oeomvyho",
+        "lastCheckpoint": "GS-RESOURCE-WATCHDOG-20261213T081851Z",
+        "newStorageClearance": false,
+        "originalR7DeliveryReported": true,
+        "activeProductionFamilyProtected": true
+      },
+      "recoveryRead": {
+        "nativeRunId": "87d5cbf4-4d08-8325-82e8-e4c72f684c81",
+        "completedAt": "2026-12-13T07:38:08.194881Z",
+        "sharedRecordState": "BLOCKED",
+        "sharedRecordReconciledByResource": true,
+        "originalCoordinatorFullReceiptUnestablished": true,
+        "duplicateInvocation": false,
+        "otherActorClaimUnmodified": true
+      },
+      "sourceStorage": {
+        "rev": "0166264d8c8f3030000000338214c31",
+        "catalogCount": 6733,
+        "knownLogicalBytes": 51309078513,
+        "unknownSizeFiles": 153,
+        "eligibleFiles": 0,
+        "eligibleBytes": 0,
+        "pendingJobs": 4,
+        "unresolvedClassification": 2671,
+        "verifiedNewProductionReclaimedBytes": 0,
+        "historicalFixtureSavingsExcluded": true
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "blockers": [
+        "Storage-specific cleanup restart unverified",
+        "Original editorial exact source/final/clean audio/recipe/dependency crosswalk and independently reviewed manifest missing",
+        "Original independent Dec11/12 report delivery-method reviews pending"
+      ],
+      "nextCondition": "Next new mapped slot checks changed original-owner evidence. Preserve R50 CH03/R58 ambient leads and all active original/descendant/cover/narration/core-kit/receipt families. Weekly Dropbox interval Dec13 13:30:02.898 Central: reconcile current private scan/index revision, cursor and original stable receipts before one newly scoped maxPages:1 request; never retry original committed scan. Daily owner brief first existing run at/after14:00 Central after Sent reconciliation, <=100-word main body and linked details. Cleanup only after verified worker restart and current exact identity/hash/preservation/dependency/retention plus independent manifest clearance.",
+      "reporting": {
+        "localDate": "2026-12-13",
+        "dailyNotDueBefore": "2026-12-13T20:00:00Z",
+        "priorDelivered": "GS-STORAGE-20261212-D01",
+        "sentAgain": false
+      },
+      "providerEffects": {
+        "cleanup": 0,
+        "newScan": 0,
+        "newEmail": 0,
+        "mediaGeneration": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
@@ -5443,7 +5508,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T07:47:01Z",
-    "storage": "2026-12-13T07:23:08.000Z",
+    "storage": "2026-12-13T08:23:08.000Z",
     "engineering": "2026-12-13T08:22:54Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T06:33:49Z",
