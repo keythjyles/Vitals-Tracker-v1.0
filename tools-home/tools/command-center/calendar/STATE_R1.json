@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 311,
+  "revision": 312,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9171,7 +9171,7 @@
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "nativeRunId": "8fefc4e6-59b0-8324-8792-fe5b28a78a20",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T18:41:17.156094Z",
       "claimTimeBasis": "Actual native run observation; save follows",
       "leaseUntil": "2026-12-13T19:01:17.156Z",
@@ -9195,7 +9195,122 @@
         "coordinatorRunId": "4c60d2b8-2c6c-8328-ae85-c57a715a88eb",
         "nativeStatus": "in_progress",
         "dispatch": "WITHHELD_ACTIVE_RUN"
-      }
+      },
+      "completedAt": "2026-12-13T18:42:58.806589Z",
+      "completionTimeBasis": "Last explicit provider-clock observation during run; subsequent checks and final save followed; exact end not asserted.",
+      "result": "Release audit verified all 15 exact held drafts/31 targets; no approved package, no enabled accessible releases. Original owner's interactive actor reports 977 new confirmed invitations and 47 new public replies; up to 20 additional interrupted sends excluded. Worker native capability remains blocked; no new submissions.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "543fd05624b5a26cae44da4eb2814452b21edeeb",
+          "workflowRun": 49148506525,
+          "job": 151189764289,
+          "rev": "01662884924ef4e0000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "platformPolicyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "pinQueueBlob": "6e315c1c59987ac62cd81b656141e1c66dd30b9f"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T00:00:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          }
+        },
+        "vidIQ": {
+          "from": "2026-12-12T18:41:17Z",
+          "to": "2027-03-21T18:41:17Z",
+          "pendingOrUncertain": 0,
+          "nextCursor": null,
+          "credits": 0
+        }
+      },
+      "priorReceipt": {
+        "commit": "60d8fd1bc3b307e495d6be9e94e40b88a117bca4",
+        "job": 151167666842,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T17:38:01.093Z"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Callable tool discovery lacks native FB browser/reply/invite/pin; Metricool brand exposes FB ads only, no organic FB binding.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "communityWindow": {
+        "date": "2026-12-13",
+        "hourCentral": 12,
+        "observedAt": "2026-12-13T18:41:17Z",
+        "coalescedMissedMorning": true,
+        "invitation": {
+          "status": "BLOCKED_NATIVE_CONTROL",
+          "attempted": 0,
+          "confirmed": 0,
+          "skipped": null,
+          "backlog": "UNOBSERVED",
+          "providerLimit": "UNOBSERVED",
+          "originalActorReport": {
+            "actor": "GS-A0-20261212T204424963Z-65558BE3",
+            "savedAt": "2026-12-13T18:14:09.795Z",
+            "newBulk": 890,
+            "newIndividual": 87,
+            "newConfirmedMinimum": 977,
+            "priorConfirmed": 200,
+            "additionalUncertainMax": 20,
+            "bulkQueueEmptyAtObservation": true,
+            "individualWorkContinuing": true,
+            "nativeIndependentVerificationByThisWorker": false
+          }
+        },
+        "comments": {
+          "status": "BLOCKED_NATIVE_CONTROL",
+          "attempted": 0,
+          "confirmed": 0,
+          "reactions": 0,
+          "postsCovered": [],
+          "backlog": "UNOBSERVED",
+          "originalActorNewReported": 47,
+          "priorVerifiedReplies": 32
+        },
+        "pin": {
+          "probes": 0,
+          "changes": 0
+        },
+        "catchupRequired": true
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-183700-r294",
+        "commit": "6c389da5cb72d6437e112f1db5e930bc066b9788",
+        "blob": "f072663a2d8ec6949d10e9341039d836c29ede72",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "jobId": 151190165968
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Preserve original actor's completed sends and interrupted-group uncertainty; reconcile exact native IDs and active original actor before any further send. Existing Engineering/coordinator binding repair; no duplicate dispatch or approval; release holds remain."
     }
   },
   "dispatches": {
