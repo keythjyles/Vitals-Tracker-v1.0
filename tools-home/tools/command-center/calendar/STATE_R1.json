@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 59,
+  "revision": 60,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -917,7 +917,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T00:41:30Z",
       "leaseUntil": "2026-12-13T01:01:30Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261212",
@@ -936,7 +936,41 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "scope": "Existing Distribution monitor, first-page correction and response safeguards; no provider mutation without exact approval and fresh evidence."
+      "scope": "Existing Distribution monitor, first-page correction and response safeguards; no provider mutation without exact approval and fresh evidence.",
+      "result": "Actual due monitoring complete on accessible schedulers: Metricool 15 exact held UUIDs/31 destinations, zero enabled pending through March21, previous published GetBackUp untouched. vidIQ zero pending/uncertain, no pagination, zero credits. Approval register empty. Native controls unavailable; no new auth challenge. Exact green C2 approval still pending; original operator archived sources, no new edit. Window16 already attempted; window20 not yet due. No coordinator dispatch because current recovery claim RUNNING.",
+      "completedAt": "2026-12-13T00:41:30Z",
+      "completionTimeBasis": "Run observation timestamp, not independently timed provider completion.",
+      "sourceCoverage": {
+        "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+        "boardRead": {
+          "commit": "151b69d1e7d2b35818c91ea2e46208c3150ed02f",
+          "workflowRun": 49047084901,
+          "job": 150867047736,
+          "rev": "0166278f987982d0000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "coverQueueBlob": "039d7c9d96df37f90b4d7176fb1113cebafed02e",
+        "greenApprovalCheckpointBlob": "23f84045f2028d2addfa7015c5c4895705d7e3da",
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-003700-r276",
+        "commit": "2cf99fbc480e4c37f425a4c8618d964a04cf641d",
+        "blob": "1ffe1203c18aa4d9dbb1ddddf8461e5c234f6362",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Next eligible mapped action; native signed-in control capability and exact approval under original operator. Prior escalation remains; do not duplicate."
     }
   },
   "dispatches": {
