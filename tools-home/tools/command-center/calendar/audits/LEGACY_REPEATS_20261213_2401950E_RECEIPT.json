@@ -1,0 +1,2623 @@
+{
+  "schema": "GS-Calendar-Legacy-Repeats-Receipt-1",
+  "actorSessionId": "GS-A0-20261213T004613000Z-2401950E",
+  "sourcePreparedAuditPath": "tools-home/tools/command-center/calendar/audits/LEGACY_REPEATS_20261213_2401950E_PREPARED.json",
+  "sourcePreparedAuditCommit": "ce8f78fc2deafb2c29628a1b862ab98f044abc8d",
+  "sourcePreparedAuditLocalSha256": "a38f6f1a71395e17502e273d015a095343afd1ba0db1580295e7f11c46bc409b",
+  "preflight": {
+    "ok": true,
+    "activePairChanged": false,
+    "blockedClaims": [],
+    "oldChanged": false,
+    "registrySha": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+    "stateSha": "efe0a3891ea8c88e513545086f37d110581a5a44"
+  },
+  "changes": [
+    {
+      "actionId": "recovery",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "e1855130b8ee4f119346ab937924b296",
+          "summary": "GS Engine — command and recovery",
+          "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245849089758\"",
+          "sequence": 0,
+          "i_cal_uid": "e1855130b8ee4f119346ab937924b296@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:35:54Z",
+          "updated": "2026-12-13T00:48:44.544000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "e1855130b8ee4f119346ab937924b296",
+          "summary": "GS Engine — command and recovery",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=ZTE4NTUxMzBiOGVlNGYxMTkzNDZhYjkzNzkyNGIyOTZfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261212"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=ZTE4NTUxMzBiOGVlNGYxMTkzNDZhYjkzNzkyNGIyOTZfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "display_title": "GS Engine — command and recovery"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "storage",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "c2e502d5957d43a5b739852c2111e49b",
+          "summary": "GS Engine — storage and delivery",
+          "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245882794974\"",
+          "sequence": 0,
+          "i_cal_uid": "c2e502d5957d43a5b739852c2111e49b@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:35:56Z",
+          "updated": "2026-12-13T00:49:01.397000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "c2e502d5957d43a5b739852c2111e49b",
+          "summary": "GS Engine — storage and delivery",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=YzJlNTAyZDU5NTdkNDNhNWI3Mzk4NTJjMjExMWU0OWJfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261212"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=YzJlNTAyZDU5NTdkNDNhNWI3Mzk4NTJjMjExMWU0OWJfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "display_title": "GS Engine — storage and delivery"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "resources",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "9f6fee005e404eaf870af6d63c70a369",
+          "summary": "GS Engine — Gemini work lanes",
+          "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245886178110\"",
+          "sequence": 0,
+          "i_cal_uid": "9f6fee005e404eaf870af6d63c70a369@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:35:58Z",
+          "updated": "2026-12-13T00:49:03.089000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "9f6fee005e404eaf870af6d63c70a369",
+          "summary": "GS Engine — Gemini work lanes",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=OWY2ZmVlMDA1ZTQwNGVhZjg3MGFmNmQ2M2M3MGEzNjlfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261212"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=OWY2ZmVlMDA1ZTQwNGVhZjg3MGFmNmQ2M2M3MGEzNjlfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "display_title": "GS Engine — Gemini work lanes"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "engineering",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "20e428655d2d443ab3c686821d9b6c8c",
+          "summary": "GS Engine — engineering work",
+          "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245890004254\"",
+          "sequence": 0,
+          "i_cal_uid": "20e428655d2d443ab3c686821d9b6c8c@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:35:55Z",
+          "updated": "2026-12-13T00:49:05.002000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "20e428655d2d443ab3c686821d9b6c8c",
+          "summary": "GS Engine — engineering work",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=MjBlNDI4NjU1ZDJkNDQzYWIzYzY4NjgyMWQ5YjZjOGNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261212"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=MjBlNDI4NjU1ZDJkNDQzYWIzYzY4NjgyMWQ5YjZjOGNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "display_title": "GS Engine — engineering work"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "distribution",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "597d93a27b1f41f1a00242054c89aae3",
+          "summary": "GS Engine — distribution and community",
+          "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245893409918\"",
+          "sequence": 0,
+          "i_cal_uid": "597d93a27b1f41f1a00242054c89aae3@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:35:57Z",
+          "updated": "2026-12-13T00:49:06.704000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "597d93a27b1f41f1a00242054c89aae3",
+          "summary": "GS Engine — distribution and community",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=NTk3ZDkzYTI3YjFmNDFmMWEwMDI0MjA1NGM4OWFhZTNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261212"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=NTk3ZDkzYTI3YjFmNDFmMWEwMDI0MjA1NGM4OWFhZTNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "display_title": "GS Engine — distribution and community"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "turkey",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "80bb983b6c61465f8544db1842d4bc78",
+          "summary": "GS Engine — existing production work",
+          "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245896341598\"",
+          "sequence": 0,
+          "i_cal_uid": "80bb983b6c61465f8544db1842d4bc78@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:35:59Z",
+          "updated": "2026-12-13T00:49:08.170000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "80bb983b6c61465f8544db1842d4bc78",
+          "summary": "GS Engine — existing production work",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=ODBiYjk4M2I2YzYxNDY1Zjg1NDRkYjE4NDJkNGJjNzhfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261212"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=ODBiYjk4M2I2YzYxNDY1Zjg1NDRkYjE4NDJkNGJjNzhfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "display_title": "GS Engine — existing production work"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "campaigns",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "e6659bb5e3984ba680ad0355244bf00e",
+          "summary": "GS Engine — organic campaigns",
+          "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245899330750\"",
+          "sequence": 0,
+          "i_cal_uid": "e6659bb5e3984ba680ad0355244bf00e@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:35:53Z",
+          "updated": "2026-12-13T00:49:09.665000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "e6659bb5e3984ba680ad0355244bf00e",
+          "summary": "GS Engine — organic campaigns",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=ZTY2NTliYjVlMzk4NGJhNjgwYWQwMzU1MjQ0YmYwMGVfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261212"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=ZTY2NTliYjVlMzk4NGJhNjgwYWQwMzU1MjQ0YmYwMGVfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+          "display_title": "GS Engine — organic campaigns"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "catalog",
+      "operation": "TRIM_LEGACY_SERIES_AFTER_2026-12-12",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "7299de231bb1449a865d231d7be1b3c1",
+          "summary": "DadX Engine — live catalog growth",
+          "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "start": "2026-12-12T19:30:00-05:00",
+          "end": "2026-12-12T19:35:00-05:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "color_id": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "visibility": "private",
+          "transparency": "transparent",
+          "hangout_link": null,
+          "conference_id": null,
+          "conference_status": null,
+          "conference_solution_type": null
+        },
+        "isError": false
+      },
+      "readback": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "etag": "\"3594245902883326\"",
+          "sequence": 0,
+          "i_cal_uid": "7299de231bb1449a865d231d7be1b3c1@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T21:34:50Z",
+          "updated": "2026-12-13T00:49:11.441000Z",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "7299de231bb1449a865d231d7be1b3c1",
+          "summary": "DadX Engine — live catalog growth",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T19:30:00-05:00",
+          "end": "2026-12-12T19:35:00-05:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": true
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=NzI5OWRlMjMxYmIxNDQ5YTg2NWQyMzFkN2JlMWIzYzFfMjAyNjEyMTNUMDAzMDAwWiBramlsZXM3MUBt",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY;UNTIL=20261213T055959Z"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=NzI5OWRlMjMxYmIxNDQ5YTg2NWQyMzFkN2JlMWIzYzFfMjAyNjEyMTNUMDAzMDAwWiBramlsZXM3MUBt",
+          "display_title": "DadX Engine — live catalog growth"
+        },
+        "isError": false
+      }
+    },
+    {
+      "actionId": "farm",
+      "operation": "CANCEL_UNSTARTED_LEGACY_SERIES",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "canonicalPostReadbacks": {
+    "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com": {
+      "responses": [
+        {
+          "etag": "\"3594233537202430\"",
+          "sequence": 0,
+          "i_cal_uid": "92c5b75399c240fc9dccade3cb858d44@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:07Z",
+          "updated": "2026-12-12T23:06:08.601000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "92c5b75399c240fc9dccade3cb858d44",
+          "summary": "GS Engine — command and recovery",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+            "display_name": "GS — Command & Recovery"
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=OTJjNWI3NTM5OWMyNDBmYzlkY2NhZGUzY2I4NThkNDRfMjAyNjEyMTIgOGRjOGIxNjlhMjc3MzFkY2E1MjRhMWM2MzA0OGFkOGZhMDBiNWJlYjRmMzMwYzNhZDFlNmZiYjE0OTAxZTYyMkBn",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=OTJjNWI3NTM5OWMyNDBmYzlkY2NhZGUzY2I4NThkNDRfMjAyNjEyMTIgOGRjOGIxNjlhMjc3MzFkY2E1MjRhMWM2MzA0OGFkOGZhMDBiNWJlYjRmMzMwYzNhZDFlNmZiYjE0OTAxZTYyMkBn",
+          "display_title": "GS Engine — command and recovery"
+        },
+        {
+          "etag": "\"3594233528139198\"",
+          "sequence": 0,
+          "i_cal_uid": "be1be9bdf9ab4db8af9023c549e35fb2@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:03Z",
+          "updated": "2026-12-12T23:06:04.069000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "be1be9bdf9ab4db8af9023c549e35fb2",
+          "summary": "GS Engine — engineering work",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+            "display_name": "GS — Command & Recovery"
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=YmUxYmU5YmRmOWFiNGRiOGFmOTAyM2M1NDllMzVmYjJfMjAyNjEyMTIgOGRjOGIxNjlhMjc3MzFkY2E1MjRhMWM2MzA0OGFkOGZhMDBiNWJlYjRmMzMwYzNhZDFlNmZiYjE0OTAxZTYyMkBn",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=YmUxYmU5YmRmOWFiNGRiOGFmOTAyM2M1NDllMzVmYjJfMjAyNjEyMTIgOGRjOGIxNjlhMjc3MzFkY2E1MjRhMWM2MzA0OGFkOGZhMDBiNWJlYjRmMzMwYzNhZDFlNmZiYjE0OTAxZTYyMkBn",
+          "display_title": "GS Engine — engineering work"
+        }
+      ]
+    },
+    "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com": {
+      "responses": [
+        {
+          "etag": "\"3594233532433726\"",
+          "sequence": 0,
+          "i_cal_uid": "359276b883484197a4aecd92ddc1ceba@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:05Z",
+          "updated": "2026-12-12T23:06:06.216000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "359276b883484197a4aecd92ddc1ceba",
+          "summary": "GS Engine — storage and delivery",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+            "display_name": "GS — Storage & Delivery"
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=MzU5Mjc2Yjg4MzQ4NDE5N2E0YWVjZDkyZGRjMWNlYmFfMjAyNjEyMTIgYmNjNjg2MzE0MWI3OWFjOGY4MzEzYzM3MGNhNDBiMWNjM2MxYzQ0ODQ2YmYyMjQ1MDNhYzMzNTZiMDA3MmE1NEBn",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=MzU5Mjc2Yjg4MzQ4NDE5N2E0YWVjZDkyZGRjMWNlYmFfMjAyNjEyMTIgYmNjNjg2MzE0MWI3OWFjOGY4MzEzYzM3MGNhNDBiMWNjM2MxYzQ0ODQ2YmYyMjQ1MDNhYzMzNTZiMDA3MmE1NEBn",
+          "display_title": "GS Engine — storage and delivery"
+        }
+      ]
+    },
+    "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com": {
+      "responses": [
+        {
+          "etag": "\"3594233534592702\"",
+          "sequence": 0,
+          "i_cal_uid": "7bcc0a0e20aa490ab7261b5e863ce6c4@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:06Z",
+          "updated": "2026-12-12T23:06:07.296000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "7bcc0a0e20aa490ab7261b5e863ce6c4",
+          "summary": "GS Engine — Gemini work lanes",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+            "display_name": "GS — Production & Research"
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=N2JjYzBhMGUyMGFhNDkwYWI3MjYxYjVlODYzY2U2YzRfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=N2JjYzBhMGUyMGFhNDkwYWI3MjYxYjVlODYzY2U2YzRfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
+          "display_title": "GS Engine — Gemini work lanes"
+        },
+        {
+          "etag": "\"3594233540146558\"",
+          "sequence": 0,
+          "i_cal_uid": "a39a03a3b0724a82ba04d409334c7489@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:09Z",
+          "updated": "2026-12-12T23:06:10.073000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "a39a03a3b0724a82ba04d409334c7489",
+          "summary": "GS Engine — existing production work",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+            "display_name": "GS — Production & Research"
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=YTM5YTAzYTNiMDcyNGE4MmJhMDRkNDA5MzM0Yzc0ODlfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=YTM5YTAzYTNiMDcyNGE4MmJhMDRkNDA5MzM0Yzc0ODlfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
+          "display_title": "GS Engine — existing production work"
+        },
+        {
+          "etag": "\"3594233525727486\"",
+          "sequence": 0,
+          "i_cal_uid": "4e5275a4de7e4fa4927aaaafedece19e@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:02Z",
+          "updated": "2026-12-12T23:06:02.863000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "4e5275a4de7e4fa4927aaaafedece19e",
+          "summary": "GS Engine — organic campaigns",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+            "display_name": "GS — Production & Research"
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=NGU1Mjc1YTRkZTdlNGZhNDkyN2FhYWFmZWRlY2UxOWVfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=NGU1Mjc1YTRkZTdlNGZhNDkyN2FhYWFmZWRlY2UxOWVfMjAyNjEyMTIgNWFlNzA5NjYyZjdlZGE1NjA1MDYzMjViMzA1NmVhODVmODIwODNlYTc2NDdjM2Q0ZDY2ZjkyNzFkNWRiNTFlNkBn",
+          "display_title": "GS Engine — organic campaigns"
+        },
+        {
+          "etag": "\"3594233521631006\"",
+          "sequence": 0,
+          "i_cal_uid": "9bb134c01d114f85a69f9ab5dd74ff3d@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:00Z",
+          "updated": "2026-12-12T23:06:00.815000Z",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "9bb134c01d114f85a69f9ab5dd74ff3d",
+          "summary": "GS Engine — weekly farm release review",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+            "display_name": "GS — Production & Research"
+          },
+          "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"farm\",\n  \"runnerAutomationId\": \"Automation_4e145c1dafc08191821034be965324ae\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-14T01:00:00-06:00",
+          "end": "2026-12-14T01:05:00-06:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=OWJiMTM0YzAxZDExNGY4NWE2OWY5YWI1ZGQ3NGZmM2RfMjAyNjEyMTRUMDcwMDAwWiA1YWU3MDk2NjJmN2VkYTU2MDUwNjMyNWIzMDU2ZWE4NWY4MjA4M2VhNzY0N2MzZDRkNjZmOTI3MWQ1ZGI1MWU2QGc",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=WEEKLY;BYDAY=MO"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=OWJiMTM0YzAxZDExNGY4NWE2OWY5YWI1ZGQ3NGZmM2RfMjAyNjEyMTRUMDcwMDAwWiA1YWU3MDk2NjJmN2VkYTU2MDUwNjMyNWIzMDU2ZWE4NWY4MjA4M2VhNzY0N2MzZDRkNjZmOTI3MWQ1ZGI1MWU2QGc",
+          "display_title": "GS Engine — weekly farm release review"
+        }
+      ]
+    },
+    "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com": {
+      "responses": [
+        {
+          "etag": "\"3594233519101822\"",
+          "sequence": 0,
+          "i_cal_uid": "8fe11fd18aa34c69b2e9789cd081ff85@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:05:58Z",
+          "updated": "2026-12-12T23:05:59.550000Z",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "8fe11fd18aa34c69b2e9789cd081ff85",
+          "summary": "GS Engine — distribution and community",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+            "display_name": "GS — Distribution & Community"
+          },
+          "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T00:00:00",
+          "end": "2026-12-13T00:00:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=OGZlMTFmZDE4YWEzNGM2OWIyZTk3ODljZDA4MWZmODVfMjAyNjEyMTIgMmQzYTI5MTFiZGRlOGM2YmRmZGY5NDE0YzJlODc4NjJkYWM5ZDViNDljNmEzNTVhM2ViMTc0YmVkNTM4M2Q2ZEBn",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=OGZlMTFmZDE4YWEzNGM2OWIyZTk3ODljZDA4MWZmODVfMjAyNjEyMTIgMmQzYTI5MTFiZGRlOGM2YmRmZGY5NDE0YzJlODc4NjJkYWM5ZDViNDljNmEzNTVhM2ViMTc0YmVkNTM4M2Q2ZEBn",
+          "display_title": "GS Engine — distribution and community"
+        }
+      ]
+    },
+    "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com": {
+      "responses": [
+        {
+          "etag": "\"3594233530580350\"",
+          "sequence": 0,
+          "i_cal_uid": "74bdda75ccd740869c7c5b4501afc20a@google.com",
+          "last_modified_by": "unknown",
+          "created": "2026-12-12T23:06:04Z",
+          "updated": "2026-12-12T23:06:05.290000Z",
+          "guests_can_modify": null,
+          "locked": null,
+          "id": "74bdda75ccd740869c7c5b4501afc20a",
+          "summary": "DadX Engine — live catalog growth",
+          "status": "confirmed",
+          "creator": {
+            "email": "kjiles71@gmail.com",
+            "display_name": null
+          },
+          "organizer": {
+            "is_self": true,
+            "email": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+            "display_name": "DadX — Commerce & Growth"
+          },
+          "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+          "location": null,
+          "color_id": null,
+          "event_label_id": null,
+          "start": "2026-12-12T18:30:00-06:00",
+          "end": "2026-12-12T18:35:00-06:00",
+          "attendees": [
+            {
+              "email": "kjiles71@gmail.com",
+              "response_status": "accepted",
+              "display_name": null,
+              "resource": null,
+              "optional": false,
+              "is_self": null
+            }
+          ],
+          "url": "https://www.google.com/calendar/event?eid=NzRiZGRhNzVjY2Q3NDA4NjljN2M1YjQ1MDFhZmMyMGFfMjAyNjEyMTNUMDAzMDAwWiBjMDljY2M0OGUzOTllZjdhOWI5MGNhM2E4ZDk0NDFjMzAzYzZhZWUzMWU3NDI3OTI1OTE1NDkzYzIxZTU0MDQ3QGc",
+          "hangout_link": null,
+          "event_type": "default",
+          "transparency": "transparent",
+          "visibility": "private",
+          "attachments": null,
+          "reminders": {
+            "use_default": false,
+            "overrides": []
+          },
+          "recurrence": [
+            "RRULE:FREQ=DAILY"
+          ],
+          "recurring_event_id": null,
+          "original_start_time": null,
+          "display_url": "https://www.google.com/calendar/event?eid=NzRiZGRhNzVjY2Q3NDA4NjljN2M1YjQ1MDFhZmMyMGFfMjAyNjEyMTNUMDAzMDAwWiBjMDljY2M0OGUzOTllZjdhOWI5MGNhM2E4ZDk0NDFjMzAzYzZhZWUzMWU3NDI3OTI1OTE1NDkzYzIxZTU0MDQ3QGc",
+          "display_title": "DadX Engine — live catalog growth"
+        }
+      ]
+    }
+  },
+  "futureExpanded": {
+    "events": [
+      {
+        "etag": "\"3594233541416062\"",
+        "sequence": 0,
+        "i_cal_uid": "359276b883484197a4aecd92ddc1ceba@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:05Z",
+        "updated": "2026-12-12T23:06:10.708000Z",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-14",
+        "organizer": {
+          "is_self": null,
+          "email": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+          "display_name": "GS — Storage & Delivery"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "359276b883484197a4aecd92ddc1ceba_20261213",
+        "summary": "GS Engine — storage and delivery",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T00:00:00",
+        "end": "2026-12-14T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=MzU5Mjc2Yjg4MzQ4NDE5N2E0YWVjZDkyZGRjMWNlYmFfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "359276b883484197a4aecd92ddc1ceba",
+        "original_start_time": "2026-12-13T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=MzU5Mjc2Yjg4MzQ4NDE5N2E0YWVjZDkyZGRjMWNlYmFfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — storage and delivery"
+      },
+      {
+        "etag": "\"3594233536228446\"",
+        "sequence": 0,
+        "i_cal_uid": "4e5275a4de7e4fa4927aaaafedece19e@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:02Z",
+        "updated": "2026-12-12T23:06:08.114000Z",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-14",
+        "organizer": {
+          "is_self": null,
+          "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+          "display_name": "GS — Production & Research"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+        "summary": "GS Engine — organic campaigns",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T00:00:00",
+        "end": "2026-12-14T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=NGU1Mjc1YTRkZTdlNGZhNDkyN2FhYWFmZWRlY2UxOWVfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "4e5275a4de7e4fa4927aaaafedece19e",
+        "original_start_time": "2026-12-13T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=NGU1Mjc1YTRkZTdlNGZhNDkyN2FhYWFmZWRlY2UxOWVfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — organic campaigns"
+      },
+      {
+        "etag": "\"3594233551434750\"",
+        "sequence": 0,
+        "i_cal_uid": "7bcc0a0e20aa490ab7261b5e863ce6c4@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:06Z",
+        "updated": "2026-12-12T23:06:15.717000Z",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-14",
+        "organizer": {
+          "is_self": null,
+          "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+          "display_name": "GS — Production & Research"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261213",
+        "summary": "GS Engine — Gemini work lanes",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T00:00:00",
+        "end": "2026-12-14T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=N2JjYzBhMGUyMGFhNDkwYWI3MjYxYjVlODYzY2U2YzRfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "7bcc0a0e20aa490ab7261b5e863ce6c4",
+        "original_start_time": "2026-12-13T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=N2JjYzBhMGUyMGFhNDkwYWI3MjYxYjVlODYzY2U2YzRfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — Gemini work lanes"
+      },
+      {
+        "etag": "\"3594233540347422\"",
+        "sequence": 0,
+        "i_cal_uid": "8fe11fd18aa34c69b2e9789cd081ff85@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:05:58Z",
+        "updated": "2026-12-12T23:06:10.173000Z",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-14",
+        "organizer": {
+          "is_self": null,
+          "email": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+          "display_name": "GS — Distribution & Community"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "8fe11fd18aa34c69b2e9789cd081ff85_20261213",
+        "summary": "GS Engine — distribution and community",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T00:00:00",
+        "end": "2026-12-14T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=OGZlMTFmZDE4YWEzNGM2OWIyZTk3ODljZDA4MWZmODVfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "8fe11fd18aa34c69b2e9789cd081ff85",
+        "original_start_time": "2026-12-13T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=OGZlMTFmZDE4YWEzNGM2OWIyZTk3ODljZDA4MWZmODVfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — distribution and community"
+      },
+      {
+        "etag": "\"3594233548532414\"",
+        "sequence": 0,
+        "i_cal_uid": "92c5b75399c240fc9dccade3cb858d44@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:07Z",
+        "updated": "2026-12-12T23:06:14.266000Z",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-14",
+        "organizer": {
+          "is_self": null,
+          "email": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+          "display_name": "GS — Command & Recovery"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "92c5b75399c240fc9dccade3cb858d44_20261213",
+        "summary": "GS Engine — command and recovery",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T00:00:00",
+        "end": "2026-12-14T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=OTJjNWI3NTM5OWMyNDBmYzlkY2NhZGUzY2I4NThkNDRfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "92c5b75399c240fc9dccade3cb858d44",
+        "original_start_time": "2026-12-13T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=OTJjNWI3NTM5OWMyNDBmYzlkY2NhZGUzY2I4NThkNDRfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — command and recovery"
+      },
+      {
+        "etag": "\"3594233546862718\"",
+        "sequence": 0,
+        "i_cal_uid": "a39a03a3b0724a82ba04d409334c7489@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:09Z",
+        "updated": "2026-12-12T23:06:13.431000Z",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-14",
+        "organizer": {
+          "is_self": null,
+          "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+          "display_name": "GS — Production & Research"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "a39a03a3b0724a82ba04d409334c7489_20261213",
+        "summary": "GS Engine — existing production work",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T00:00:00",
+        "end": "2026-12-14T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=YTM5YTAzYTNiMDcyNGE4MmJhMDRkNDA5MzM0Yzc0ODlfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "a39a03a3b0724a82ba04d409334c7489",
+        "original_start_time": "2026-12-13T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=YTM5YTAzYTNiMDcyNGE4MmJhMDRkNDA5MzM0Yzc0ODlfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — existing production work"
+      },
+      {
+        "etag": "\"3594233533873406\"",
+        "sequence": 0,
+        "i_cal_uid": "be1be9bdf9ab4db8af9023c549e35fb2@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:03Z",
+        "updated": "2026-12-12T23:06:06.936000Z",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-14",
+        "organizer": {
+          "is_self": null,
+          "email": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+          "display_name": "GS — Command & Recovery"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "be1be9bdf9ab4db8af9023c549e35fb2_20261213",
+        "summary": "GS Engine — engineering work",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T00:00:00",
+        "end": "2026-12-14T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=YmUxYmU5YmRmOWFiNGRiOGFmOTAyM2M1NDllMzVmYjJfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "be1be9bdf9ab4db8af9023c549e35fb2",
+        "original_start_time": "2026-12-13T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=YmUxYmU5YmRmOWFiNGRiOGFmOTAyM2M1NDllMzVmYjJfMjAyNjEyMTMga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — engineering work"
+      },
+      {
+        "etag": "\"3594233547900766\"",
+        "sequence": 0,
+        "i_cal_uid": "74bdda75ccd740869c7c5b4501afc20a@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:04Z",
+        "updated": "2026-12-12T23:06:13.950000Z",
+        "organizer": {
+          "is_self": null,
+          "email": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+          "display_name": "DadX — Commerce & Growth"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "74bdda75ccd740869c7c5b4501afc20a_20261214T003000Z",
+        "summary": "DadX Engine — live catalog growth",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-13T18:30:00-06:00",
+        "end": "2026-12-13T18:35:00-06:00",
+        "url": "https://www.google.com/calendar/event?eid=NzRiZGRhNzVjY2Q3NDA4NjljN2M1YjQ1MDFhZmMyMGFfMjAyNjEyMTRUMDAzMDAwWiBramlsZXM3MUBt&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "74bdda75ccd740869c7c5b4501afc20a",
+        "original_start_time": "2026-12-13T18:30:00-06:00",
+        "display_url": "https://www.google.com/calendar/event?eid=NzRiZGRhNzVjY2Q3NDA4NjljN2M1YjQ1MDFhZmMyMGFfMjAyNjEyMTRUMDAzMDAwWiBramlsZXM3MUBt&ctz=America/Chicago",
+        "display_title": "DadX Engine — live catalog growth"
+      },
+      {
+        "etag": "\"3594233541416062\"",
+        "sequence": 0,
+        "i_cal_uid": "359276b883484197a4aecd92ddc1ceba@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:05Z",
+        "updated": "2026-12-12T23:06:10.708000Z",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-15",
+        "organizer": {
+          "is_self": null,
+          "email": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+          "display_name": "GS — Storage & Delivery"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "359276b883484197a4aecd92ddc1ceba_20261214",
+        "summary": "GS Engine — storage and delivery",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T00:00:00",
+        "end": "2026-12-15T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=MzU5Mjc2Yjg4MzQ4NDE5N2E0YWVjZDkyZGRjMWNlYmFfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "359276b883484197a4aecd92ddc1ceba",
+        "original_start_time": "2026-12-14T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=MzU5Mjc2Yjg4MzQ4NDE5N2E0YWVjZDkyZGRjMWNlYmFfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — storage and delivery"
+      },
+      {
+        "etag": "\"3594233536228446\"",
+        "sequence": 0,
+        "i_cal_uid": "4e5275a4de7e4fa4927aaaafedece19e@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:02Z",
+        "updated": "2026-12-12T23:06:08.114000Z",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-15",
+        "organizer": {
+          "is_self": null,
+          "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+          "display_name": "GS — Production & Research"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+        "summary": "GS Engine — organic campaigns",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T00:00:00",
+        "end": "2026-12-15T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=NGU1Mjc1YTRkZTdlNGZhNDkyN2FhYWFmZWRlY2UxOWVfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "4e5275a4de7e4fa4927aaaafedece19e",
+        "original_start_time": "2026-12-14T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=NGU1Mjc1YTRkZTdlNGZhNDkyN2FhYWFmZWRlY2UxOWVfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — organic campaigns"
+      },
+      {
+        "etag": "\"3594233551434750\"",
+        "sequence": 0,
+        "i_cal_uid": "7bcc0a0e20aa490ab7261b5e863ce6c4@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:06Z",
+        "updated": "2026-12-12T23:06:15.717000Z",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-15",
+        "organizer": {
+          "is_self": null,
+          "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+          "display_name": "GS — Production & Research"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261214",
+        "summary": "GS Engine — Gemini work lanes",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T00:00:00",
+        "end": "2026-12-15T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=N2JjYzBhMGUyMGFhNDkwYWI3MjYxYjVlODYzY2U2YzRfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "7bcc0a0e20aa490ab7261b5e863ce6c4",
+        "original_start_time": "2026-12-14T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=N2JjYzBhMGUyMGFhNDkwYWI3MjYxYjVlODYzY2U2YzRfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — Gemini work lanes"
+      },
+      {
+        "etag": "\"3594233540347422\"",
+        "sequence": 0,
+        "i_cal_uid": "8fe11fd18aa34c69b2e9789cd081ff85@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:05:58Z",
+        "updated": "2026-12-12T23:06:10.173000Z",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-15",
+        "organizer": {
+          "is_self": null,
+          "email": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+          "display_name": "GS — Distribution & Community"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "8fe11fd18aa34c69b2e9789cd081ff85_20261214",
+        "summary": "GS Engine — distribution and community",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T00:00:00",
+        "end": "2026-12-15T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=OGZlMTFmZDE4YWEzNGM2OWIyZTk3ODljZDA4MWZmODVfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "8fe11fd18aa34c69b2e9789cd081ff85",
+        "original_start_time": "2026-12-14T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=OGZlMTFmZDE4YWEzNGM2OWIyZTk3ODljZDA4MWZmODVfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — distribution and community"
+      },
+      {
+        "etag": "\"3594233548532414\"",
+        "sequence": 0,
+        "i_cal_uid": "92c5b75399c240fc9dccade3cb858d44@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:07Z",
+        "updated": "2026-12-12T23:06:14.266000Z",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-15",
+        "organizer": {
+          "is_self": null,
+          "email": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+          "display_name": "GS — Command & Recovery"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "92c5b75399c240fc9dccade3cb858d44_20261214",
+        "summary": "GS Engine — command and recovery",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T00:00:00",
+        "end": "2026-12-15T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=OTJjNWI3NTM5OWMyNDBmYzlkY2NhZGUzY2I4NThkNDRfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "92c5b75399c240fc9dccade3cb858d44",
+        "original_start_time": "2026-12-14T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=OTJjNWI3NTM5OWMyNDBmYzlkY2NhZGUzY2I4NThkNDRfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — command and recovery"
+      },
+      {
+        "etag": "\"3594233546862718\"",
+        "sequence": 0,
+        "i_cal_uid": "a39a03a3b0724a82ba04d409334c7489@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:09Z",
+        "updated": "2026-12-12T23:06:13.431000Z",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-15",
+        "organizer": {
+          "is_self": null,
+          "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+          "display_name": "GS — Production & Research"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "a39a03a3b0724a82ba04d409334c7489_20261214",
+        "summary": "GS Engine — existing production work",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T00:00:00",
+        "end": "2026-12-15T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=YTM5YTAzYTNiMDcyNGE4MmJhMDRkNDA5MzM0Yzc0ODlfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "a39a03a3b0724a82ba04d409334c7489",
+        "original_start_time": "2026-12-14T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=YTM5YTAzYTNiMDcyNGE4MmJhMDRkNDA5MzM0Yzc0ODlfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — existing production work"
+      },
+      {
+        "etag": "\"3594233533873406\"",
+        "sequence": 0,
+        "i_cal_uid": "be1be9bdf9ab4db8af9023c549e35fb2@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:03Z",
+        "updated": "2026-12-12T23:06:06.936000Z",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-15",
+        "organizer": {
+          "is_self": null,
+          "email": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+          "display_name": "GS — Command & Recovery"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+        "summary": "GS Engine — engineering work",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T00:00:00",
+        "end": "2026-12-15T00:00:00",
+        "url": "https://www.google.com/calendar/event?eid=YmUxYmU5YmRmOWFiNGRiOGFmOTAyM2M1NDllMzVmYjJfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "be1be9bdf9ab4db8af9023c549e35fb2",
+        "original_start_time": "2026-12-14T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=YmUxYmU5YmRmOWFiNGRiOGFmOTAyM2M1NDllMzVmYjJfMjAyNjEyMTQga2ppbGVzNzFAbQ&ctz=America/Chicago",
+        "display_title": "GS Engine — engineering work"
+      },
+      {
+        "etag": "\"3594233529777438\"",
+        "sequence": 0,
+        "i_cal_uid": "9bb134c01d114f85a69f9ab5dd74ff3d@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:00Z",
+        "updated": "2026-12-12T23:06:04.888000Z",
+        "organizer": {
+          "is_self": null,
+          "email": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+          "display_name": "GS — Production & Research"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "9bb134c01d114f85a69f9ab5dd74ff3d_20261214T070000Z",
+        "summary": "GS Engine — weekly farm release review",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T01:00:00-06:00",
+        "end": "2026-12-14T01:05:00-06:00",
+        "url": "https://www.google.com/calendar/event?eid=OWJiMTM0YzAxZDExNGY4NWE2OWY5YWI1ZGQ3NGZmM2RfMjAyNjEyMTRUMDcwMDAwWiBramlsZXM3MUBt&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"farm\",\n  \"runnerAutomationId\": \"Automation_4e145c1dafc08191821034be965324ae\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "9bb134c01d114f85a69f9ab5dd74ff3d",
+        "original_start_time": "2026-12-14T01:00:00-06:00",
+        "display_url": "https://www.google.com/calendar/event?eid=OWJiMTM0YzAxZDExNGY4NWE2OWY5YWI1ZGQ3NGZmM2RfMjAyNjEyMTRUMDcwMDAwWiBramlsZXM3MUBt&ctz=America/Chicago",
+        "display_title": "GS Engine — weekly farm release review"
+      },
+      {
+        "etag": "\"3594233547900766\"",
+        "sequence": 0,
+        "i_cal_uid": "74bdda75ccd740869c7c5b4501afc20a@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T23:06:04Z",
+        "updated": "2026-12-12T23:06:13.950000Z",
+        "organizer": {
+          "is_self": null,
+          "email": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+          "display_name": "DadX — Commerce & Growth"
+        },
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "74bdda75ccd740869c7c5b4501afc20a_20261215T003000Z",
+        "summary": "DadX Engine — live catalog growth",
+        "status": "confirmed",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "event_type": "default",
+        "start": "2026-12-14T18:30:00-06:00",
+        "end": "2026-12-14T18:35:00-06:00",
+        "url": "https://www.google.com/calendar/event?eid=NzRiZGRhNzVjY2Q3NDA4NjljN2M1YjQ1MDFhZmMyMGFfMjAyNjEyMTVUMDAzMDAwWiBramlsZXM3MUBt&ctz=America/Chicago",
+        "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+        "my_response_status": "accepted",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "recurring_event_id": "74bdda75ccd740869c7c5b4501afc20a",
+        "original_start_time": "2026-12-14T18:30:00-06:00",
+        "display_url": "https://www.google.com/calendar/event?eid=NzRiZGRhNzVjY2Q3NDA4NjljN2M1YjQ1MDFhZmMyMGFfMjAyNjEyMTVUMDAzMDAwWiBramlsZXM3MUBt&ctz=America/Chicago",
+        "display_title": "DadX Engine — live catalog growth"
+      }
+    ],
+    "next_page_token": null
+  },
+  "pastLegacyInstances": {
+    "responses": [
+      {
+        "etag": "\"3594245849089758\"",
+        "sequence": 0,
+        "i_cal_uid": "e1855130b8ee4f119346ab937924b296@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:35:54Z",
+        "updated": "2026-12-13T00:48:44.544000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-13",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "e1855130b8ee4f119346ab937924b296_20261212",
+        "summary": "GS Engine — command and recovery",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — run each hourly slot at :17:58 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"recovery\",\n  \"runnerAutomationId\": \"6b0d936a65a48191bdf9d232a41e426e\",\n  \"kind\": \"RECOVER_AND_DISPATCH\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 17,\n    \"second\": 58,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T00:00:00",
+        "end": "2026-12-13T00:00:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=ZTE4NTUxMzBiOGVlNGYxMTkzNDZhYjkzNzkyNGIyOTZfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "e1855130b8ee4f119346ab937924b296",
+        "original_start_time": "2026-12-12T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=ZTE4NTUxMzBiOGVlNGYxMTkzNDZhYjkzNzkyNGIyOTZfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "display_title": "GS Engine — command and recovery"
+      },
+      {
+        "etag": "\"3594245882794974\"",
+        "sequence": 0,
+        "i_cal_uid": "c2e502d5957d43a5b739852c2111e49b@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:35:56Z",
+        "updated": "2026-12-13T00:49:01.397000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-13",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "c2e502d5957d43a5b739852c2111e49b_20261212",
+        "summary": "GS Engine — storage and delivery",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — run each hourly slot at :07:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"storage\",\n  \"runnerAutomationId\": \"Automation_69a3147511408191a0cc3b00a5c89c2c\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 7,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T00:00:00",
+        "end": "2026-12-13T00:00:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=YzJlNTAyZDU5NTdkNDNhNWI3Mzk4NTJjMjExMWU0OWJfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "c2e502d5957d43a5b739852c2111e49b",
+        "original_start_time": "2026-12-12T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=YzJlNTAyZDU5NTdkNDNhNWI3Mzk4NTJjMjExMWU0OWJfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "display_title": "GS Engine — storage and delivery"
+      },
+      {
+        "etag": "\"3594245886178110\"",
+        "sequence": 0,
+        "i_cal_uid": "9f6fee005e404eaf870af6d63c70a369@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:35:58Z",
+        "updated": "2026-12-13T00:49:03.089000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-13",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "9f6fee005e404eaf870af6d63c70a369_20261212",
+        "summary": "GS Engine — Gemini work lanes",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — run each hourly slot at :23:26 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"resources\",\n  \"runnerAutomationId\": \"Automation_c245a99b58bc8191afc935720dc544c1\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 23,\n    \"second\": 26,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T00:00:00",
+        "end": "2026-12-13T00:00:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=OWY2ZmVlMDA1ZTQwNGVhZjg3MGFmNmQ2M2M3MGEzNjlfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "9f6fee005e404eaf870af6d63c70a369",
+        "original_start_time": "2026-12-12T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=OWY2ZmVlMDA1ZTQwNGVhZjg3MGFmNmQ2M2M3MGEzNjlfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "display_title": "GS Engine — Gemini work lanes"
+      },
+      {
+        "etag": "\"3594245890004254\"",
+        "sequence": 0,
+        "i_cal_uid": "20e428655d2d443ab3c686821d9b6c8c@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:35:55Z",
+        "updated": "2026-12-13T00:49:05.002000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-13",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "20e428655d2d443ab3c686821d9b6c8c_20261212",
+        "summary": "GS Engine — engineering work",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — run each hourly slot at :27:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"engineering\",\n  \"runnerAutomationId\": \"Automation_7ebde98803f48191b502df06cf696bd9\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 27,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T00:00:00",
+        "end": "2026-12-13T00:00:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=MjBlNDI4NjU1ZDJkNDQzYWIzYzY4NjgyMWQ5YjZjOGNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "20e428655d2d443ab3c686821d9b6c8c",
+        "original_start_time": "2026-12-12T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=MjBlNDI4NjU1ZDJkNDQzYWIzYzY4NjgyMWQ5YjZjOGNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "display_title": "GS Engine — engineering work"
+      },
+      {
+        "etag": "\"3594245893409918\"",
+        "sequence": 0,
+        "i_cal_uid": "597d93a27b1f41f1a00242054c89aae3@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:35:57Z",
+        "updated": "2026-12-13T00:49:06.704000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-13",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "597d93a27b1f41f1a00242054c89aae3_20261212",
+        "summary": "GS Engine — distribution and community",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — run each hourly slot at :37:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"distribution\",\n  \"runnerAutomationId\": \"Automation_ce7f857340408191b2b8aaa5debbfd60\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 37,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T00:00:00",
+        "end": "2026-12-13T00:00:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=NTk3ZDkzYTI3YjFmNDFmMWEwMDI0MjA1NGM4OWFhZTNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "597d93a27b1f41f1a00242054c89aae3",
+        "original_start_time": "2026-12-12T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=NTk3ZDkzYTI3YjFmNDFmMWEwMDI0MjA1NGM4OWFhZTNfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "display_title": "GS Engine — distribution and community"
+      },
+      {
+        "etag": "\"3594245896341598\"",
+        "sequence": 0,
+        "i_cal_uid": "80bb983b6c61465f8544db1842d4bc78@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:35:59Z",
+        "updated": "2026-12-13T00:49:08.170000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-13",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "80bb983b6c61465f8544db1842d4bc78_20261212",
+        "summary": "GS Engine — existing production work",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — run each hourly slot at :42:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"turkey\",\n  \"runnerAutomationId\": \"Automation_175571b5dff081919f4a6cbf0bc5fa25\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 42,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T00:00:00",
+        "end": "2026-12-13T00:00:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=ODBiYjk4M2I2YzYxNDY1Zjg1NDRkYjE4NDJkNGJjNzhfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "80bb983b6c61465f8544db1842d4bc78",
+        "original_start_time": "2026-12-12T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=ODBiYjk4M2I2YzYxNDY1Zjg1NDRkYjE4NDJkNGJjNzhfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "display_title": "GS Engine — existing production work"
+      },
+      {
+        "etag": "\"3594245899330750\"",
+        "sequence": 0,
+        "i_cal_uid": "e6659bb5e3984ba680ad0355244bf00e@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:35:53Z",
+        "updated": "2026-12-13T00:49:09.665000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-13",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "e6659bb5e3984ba680ad0355244bf00e_20261212",
+        "summary": "GS Engine — organic campaigns",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — run each hourly slot at :47:00 America/Chicago.\nThis daily Calendar occurrence is the action container; cadence below determines due processing. Existing agent wake-ups only read and execute due Calendar instructions. Do not require Google Tasks completion.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"campaigns\",\n  \"runnerAutomationId\": \"Automation_b88fcf6b34388191a53721a624c7ea7b\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\",\n  \"cadence\": {\n    \"frequency\": \"HOURLY\",\n    \"minute\": 47,\n    \"second\": 0,\n    \"timeZone\": \"America/Chicago\"\n  }\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T00:00:00",
+        "end": "2026-12-13T00:00:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=ZTY2NTliYjVlMzk4NGJhNjgwYWQwMzU1MjQ0YmYwMGVfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "e6659bb5e3984ba680ad0355244bf00e",
+        "original_start_time": "2026-12-12T00:00:00",
+        "display_url": "https://www.google.com/calendar/event?eid=ZTY2NTliYjVlMzk4NGJhNjgwYWQwMzU1MjQ0YmYwMGVfMjAyNjEyMTIga2ppbGVzNzFAbQ",
+        "display_title": "GS Engine — organic campaigns"
+      },
+      {
+        "etag": "\"3594245902883326\"",
+        "sequence": 0,
+        "i_cal_uid": "7299de231bb1449a865d231d7be1b3c1@google.com",
+        "last_modified_by": "unknown",
+        "created": "2026-12-12T21:34:50Z",
+        "updated": "2026-12-13T00:49:11.441000Z",
+        "guests_can_modify": null,
+        "locked": null,
+        "id": "7299de231bb1449a865d231d7be1b3c1_20261213T003000Z",
+        "summary": "DadX Engine — live catalog growth",
+        "status": "confirmed",
+        "creator": {
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "organizer": {
+          "is_self": true,
+          "email": "kjiles71@gmail.com",
+          "display_name": null
+        },
+        "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"catalog\",\n  \"runnerAutomationId\": \"Automation_f133af10d8308191b453d665715f92c6\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+        "location": null,
+        "color_id": null,
+        "event_label_id": null,
+        "start": "2026-12-12T19:30:00-05:00",
+        "end": "2026-12-12T19:35:00-05:00",
+        "attendees": [
+          {
+            "email": "kjiles71@gmail.com",
+            "response_status": "accepted",
+            "display_name": null,
+            "resource": null,
+            "optional": false,
+            "is_self": true
+          }
+        ],
+        "url": "https://www.google.com/calendar/event?eid=NzI5OWRlMjMxYmIxNDQ5YTg2NWQyMzFkN2JlMWIzYzFfMjAyNjEyMTNUMDAzMDAwWiBramlsZXM3MUBt",
+        "hangout_link": null,
+        "event_type": "default",
+        "transparency": "transparent",
+        "visibility": "private",
+        "attachments": null,
+        "reminders": {
+          "use_default": false,
+          "overrides": []
+        },
+        "recurrence": null,
+        "recurring_event_id": "7299de231bb1449a865d231d7be1b3c1",
+        "original_start_time": "2026-12-12T19:30:00-05:00",
+        "display_url": "https://www.google.com/calendar/event?eid=NzI5OWRlMjMxYmIxNDQ5YTg2NWQyMzFkN2JlMWIzYzFfMjAyNjEyMTNUMDAzMDAwWiBramlsZXM3MUBt",
+        "display_title": "DadX Engine — live catalog growth"
+      }
+    ]
+  },
+  "legacyFarmPost": {
+    "etag": "\"3594234252950238\"",
+    "sequence": 1,
+    "i_cal_uid": "20ab40b97eb6430782123b159b5233be@google.com",
+    "last_modified_by": "unknown",
+    "created": "2026-12-12T21:34:53Z",
+    "updated": "2026-12-13T00:49:18.388000Z",
+    "guests_can_modify": null,
+    "locked": null,
+    "id": "20ab40b97eb6430782123b159b5233be",
+    "summary": "GS Engine — weekly farm release review",
+    "status": "cancelled",
+    "creator": {
+      "email": "kjiles71@gmail.com",
+      "display_name": null
+    },
+    "organizer": {
+      "is_self": true,
+      "email": "kjiles71@gmail.com",
+      "display_name": null
+    },
+    "description": "REQUIRED PROCESSING — Calendar controls when this work is due.\nExisting scheduled agent wake-ups are transport and recovery checks.\n\nBEGIN_GS_ACTION_JSON\n{\n  \"schema\": \"GS-Calendar-Action-1\",\n  \"engineId\": \"GS-CALENDAR-ENGINE-20261212-1C97D305\",\n  \"actionId\": \"farm\",\n  \"runnerAutomationId\": \"Automation_4e145c1dafc08191821034be965324ae\",\n  \"kind\": \"EXISTING_WORKER\",\n  \"registry\": \"tools-home/tools/command-center/calendar/REGISTRY_R1.json\",\n  \"state\": \"tools-home/tools/command-center/calendar/STATE_R1.json\",\n  \"instructions\": \"tools-home/tools/command-center/calendar/README.md\",\n  \"authorizationRef\": \"Keyth direct chat December12: calendar initiates required processing; one surviving agent can recover coordination.\",\n  \"scope\": \"Existing authorized task ownership and current Command directions only. Required processing; Google Tasks is not the execution queue.\",\n  \"holds\": \"Preserve all stops, native/owner cover-email approval, manual-Facebook, source-sharing, no-ad/no-spend and exact provider permissions. Calendar is not new release approval.\",\n  \"receipt\": \"Claim once with fresh GitHub SHA; actual actor identity and provider receipts. Event creation/dispatch is not completion. Unknown sends are reconciled before retry.\",\n  \"missed\": \"Coalesce missed routine checks to latest due occurrence; never silently coalesce an explicit dated commitment or release.\"\n}\nEND_GS_ACTION_JSON",
+    "location": null,
+    "color_id": null,
+    "event_label_id": null,
+    "start": "2026-12-14T02:00:00-05:00",
+    "end": "2026-12-14T02:05:00-05:00",
+    "attendees": [
+      {
+        "email": "kjiles71@gmail.com",
+        "response_status": "accepted",
+        "display_name": null,
+        "resource": null,
+        "optional": false,
+        "is_self": true
+      }
+    ],
+    "url": "https://www.google.com/calendar/event?eid=MjBhYjQwYjk3ZWI2NDMwNzgyMTIzYjE1OWI1MjMzYmVfMjAyNjEyMTRUMDcwMDAwWiBramlsZXM3MUBt",
+    "hangout_link": null,
+    "event_type": "default",
+    "transparency": "transparent",
+    "visibility": "private",
+    "attachments": null,
+    "reminders": {
+      "use_default": false,
+      "overrides": []
+    },
+    "recurrence": [
+      "RRULE:FREQ=WEEKLY;BYDAY=MO"
+    ],
+    "recurring_event_id": null,
+    "original_start_time": null,
+    "display_url": "https://www.google.com/calendar/event?eid=MjBhYjQwYjk3ZWI2NDMwNzgyMTIzYjE1OWI1MjMzYmVfMjAyNjEyMTRUMDcwMDAwWiBramlsZXM3MUBt",
+    "display_title": "GS Engine — weekly farm release review"
+  },
+  "checks": {
+    "futureFullyPaged": true,
+    "legacyFutureOccurrences": 0,
+    "canonicalAllUnchanged": true,
+    "pastLegacyEightConfirmed": true,
+    "unstartedLegacyFarmCancelled": true,
+    "exactCounts": {
+      "2026-12-13": {
+        "storage": 1,
+        "campaigns": 1,
+        "resources": 1,
+        "distribution": 1,
+        "recovery": 1,
+        "turkey": 1,
+        "engineering": 1,
+        "catalog": 1
+      },
+      "2026-12-14": {
+        "storage": 1,
+        "campaigns": 1,
+        "resources": 1,
+        "distribution": 1,
+        "recovery": 1,
+        "turkey": 1,
+        "engineering": 1,
+        "farm": 1,
+        "catalog": 1
+      }
+    }
+  },
+  "intention": "Canonical nine actions on five dedicated calendars. Existing schedules are wake transport. Old visible repeats do not establish duplicate execution; retired registry aliases already excluded.",
+  "limits": [
+    "Provider readback verification; physical Android Calendar display not inspected",
+    "This cleanup does not certify all worker processing or background invocation; existing execution barriers remain"
+  ],
+  "status": "EXECUTED_AWAITING_INDEPENDENT_POST_REVIEW"
+}
