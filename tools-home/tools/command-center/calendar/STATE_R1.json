@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 138,
+  "revision": 139,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3271,6 +3271,31 @@
       },
       "scope": "Existing Engineering bounded read-only integration and source recovery; no rebuild, deploy, generation, spending or publishing.",
       "recovery": "Coordinator previous completed native run; earlier supported invocation repeatedly returned inline only. No changed wake route, no duplicate invocation."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T06:07:00.000Z": {
+      "claimId": "storage-calendar-claim-20261213-r59-bzs2n9c6",
+      "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+      "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T06:27:17Z",
+      "leaseUntil": "2026-12-13T06:47:17.000Z",
+      "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
+      "providerCalendarId": "bcc6863141b79ac8f8313c370ca40b1cc3c1c44846bf224503ac3356b0072a54@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-13T06:07:00.000Z",
+      "inputEventVersion": "\"3594233532433726\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "91f7312e4ba88d3ca6a0395e0b1273e34d919108",
+      "nativeRunId": "0d5e3695-fe40-832c-a220-14c3abb1fb8c",
+      "scan": {
+        "from": "2026-12-13T05:23:08.000Z",
+        "through": "2026-12-13T06:23:09Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": null,
+      "scope": "Own new local day storage action; bounded current evidence and inventory contract reconciliation; no cleanup mutation"
     }
   },
   "dispatches": {
