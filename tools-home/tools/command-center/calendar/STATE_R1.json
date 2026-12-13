@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 346,
+  "revision": 347,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -10415,7 +10415,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T21:24:34Z",
       "leaseUntil": "2026-12-13T21:44:34.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
@@ -10432,7 +10432,174 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Own incomplete weekly metadata continuation; cleanup held"
+      "scope": "Own incomplete weekly metadata continuation; cleanup held",
+      "completedAt": "2026-12-13T21:34:10Z",
+      "result": "Own due inventory continuation processed. Native Library pagination completed47pages; Drive and HeyGen private continuations advanced; Dropboxp03 committed and reconciled after timeout without replay. Sanitized stats and own check-in saved/readback verified. Prior daily report actual original Sent reconciled against stale journal and repaired without sending. Cleanup remains blocked; current full report method acceptance has independent CORRECTIONS for unobserved client rendering/accessibility. No cleanup, new production reclamation, media fetch/generation, publication, spending or settings/identity/enabled/schedule change. No DONE.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r74-bzs2n9c6",
+        "commit": "e86a1b7b392bb0f51d52e95a696ffb54fb212091",
+        "runId": 49166665490,
+        "jobId": 151247691548,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "016628aab444b830000000338214c31",
+        "savedAt": "2026-12-13T21:32:55.031Z"
+      },
+      "statsReceipt": {
+        "eventId": "storage-weekly-stats-20261213-r74-bzs2n9c6",
+        "commit": "296739b76d754da1ac1b123d3dead844d3de3087",
+        "runId": 49166448332,
+        "jobId": 151247067507,
+        "persisted": true,
+        "readbackVerified": true,
+        "publicStorageReceiptObserved": true,
+        "storageRev": "016628aa47a37e40000000338214c31",
+        "providersUpdated": 3,
+        "assetsIngested": 0,
+        "jobsCreated": []
+      },
+      "privateCheckpoint": {
+        "provider": "google_drive",
+        "id": "1YPocg9bgHEt2KNDQ5f_P3IaYY_oshkFJ",
+        "bytes": 6782368,
+        "sha256": "b31d8cc005f190a31eb3f47ed76a639ef4b0e2f4dcd48b3e5240fda9ea3ef099",
+        "hashSizeReadbackVerified": true,
+        "shared": false,
+        "soleOwnerVerified": true,
+        "metadataOnly": true,
+        "opaqueCursorsKeptPrivate": true
+      },
+      "weeklyCoverage": {
+        "library": {
+          "newPages": 7,
+          "newMetadataRows": 1399,
+          "totalPages": 47,
+          "totalRows": 9399,
+          "uniqueRows": 9399,
+          "files": 9352,
+          "folders": 47,
+          "knownLogicalBytes": 69962324140,
+          "unknownSizeFiles": 0,
+          "complete": true,
+          "cursorPresent": false,
+          "scope": "Native recursive listing completed; non-atomic metadata observation, excludes versions/Trash/hidden storage and external mounted providers",
+          "noHashesOrQuota": true
+        },
+        "google_drive": {
+          "newPagesPerAccount": 12,
+          "totalPagesPerAccount": 25,
+          "primaryFiles": 386,
+          "secondaryFiles": 1357,
+          "files": 1743,
+          "knownLogicalBytes": 7144848850,
+          "unknownSizeFiles": 5,
+          "pendingFolderQueues": 121,
+          "complete": false,
+          "privateQueuesSaved": true
+        },
+        "heygen": {
+          "videoPages": 2,
+          "listedVideoReferences": 20,
+          "videoComplete": false,
+          "videoCursorPrivate": true,
+          "privateAvatarLooks": 14,
+          "privateAvatarLookListingComplete": true,
+          "physicalBytes": null,
+          "noGeneration": true
+        }
+      },
+      "dropboxReconciliation": {
+        "operationId": "storage-weekly-dropbox-20261213-p03-bzs2n9c6",
+        "sourceCommit": "1d69dbc51628ec4fe285a3dc6d89139d9c132da3",
+        "workflowRun": 49166004831,
+        "workflowJob": 151245613049,
+        "transport": "Timeout after COMMITTED; intermediate page persisted before final operation journal; final exact operation freshly independently read",
+        "operationStatus": "COMPLETED",
+        "operationAt": "2026-12-13T21:28:06.129Z",
+        "operationFingerprint": "120c962b52f91341845e8c111200a003d9b050d6dace84e7a76c19d93acf9a14",
+        "privateFinalOperationRead": true,
+        "publicStorageReceiptObserved": true,
+        "pages": 3,
+        "indexedFileCount": 5960,
+        "indexedKnownBytes": 736342996,
+        "unknownSizeFiles": 0,
+        "complete": false,
+        "cursorPrivate": true,
+        "maxPagesPerRequest": 1,
+        "uncertainEffectRemaining": false,
+        "neverReplay": [
+          "Dec6 original scan",
+          "weeklyp01",
+          "weeklyp02",
+          "weeklyp03"
+        ]
+      },
+      "reportReconciliation": {
+        "reportId": "GS-STORAGE-20261213-D01",
+        "newEmailSent": false,
+        "actualMessageId": "<010001a271184cc9-26786bd9-14ae-43cc-974f-353d2731bd9f-000000@email.amazonses.com>",
+        "actualThreadId": "f9b2f415-9cd2-4379-9d6f-ae00f20192c2",
+        "originalSentAt": "2026-12-13T20:29:07.580Z",
+        "freshOriginalSentLabelsBodyRefVerified": true,
+        "staleJournalState": "SENDING left by prior fingerprint correction",
+        "journalState": "SENT_READBACK_VERIFIED",
+        "journalRepairCommit": "424a29c49bbecc5329c931a724c93a1ed06e07e9",
+        "journalReadbackVerified": true,
+        "priorRecipientGmailReceipt": "1a271184f8708dc3",
+        "neverResend": true,
+        "methodUseId": "storage-report-method-use-20261213-d01-exact-bzs2n9c6",
+        "fingerprint": "ae300433b94012b3fab6a403e9c81483e4bc07991e053bdc323dfa2ce9d5d842",
+        "independentReviewStatus": "CORRECTIONS",
+        "independentReviewer": "GS-AC-20261201T020138000Z-R7N4K2QX",
+        "reviewSource": "tools-home/tools/command-center/requests/coordinator/coord-storage-review-20261213-d01-exact.json",
+        "passed": [
+          "manifest exact source hash/bytes",
+          "actual plaintext recipient delivery",
+          "outcome evidence",
+          "individual email and saved sources"
+        ],
+        "unobserved": [
+          "criterion3 actual recipient client rendering and transport accessibility semantics"
+        ],
+        "invalidPriorLfUseRemainsInvalid": true,
+        "noSelfReviewOrDone": true
+      },
+      "sourceStorage": {
+        "catalogRecords": 10391,
+        "knownLogicalBytes": 51312236133,
+        "cleanupCandidates": 0,
+        "pendingJobs": 4,
+        "unresolvedClassification": 6329,
+        "noWasteOrQuotaInferred": true
+      },
+      "privateOpsRead": {
+        "modifiedAt": "2026-12-13T21:20:51.618Z",
+        "revision": "AHj4eMTC7y3TPWnVFnLcmZWlDpU3eeFckw7iQAOmdR8ssvz8q7N7aMhelmzGn54DdKgo6HArBWMCYqMdhQRb4BYtvpZ_V1Jv20ooGfpIvrg",
+        "storageRestartVerified": false
+      },
+      "recoveryRead": {
+        "nativeRunId": "108d6b4f-efbc-832c-9e36-4712f34077f4",
+        "completedAt": "2026-12-13T20:44:35.125405Z",
+        "knownInlineLimitationUnchanged": true,
+        "duplicateInvocation": false
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "blockers": "Cleanup-specific restart and exact original editorial preservation/dependency/retention/independent manifest remain missing. Report full independent method acceptance held on unobserved recipient client rendering/accessibility. Drive/HeyGen/Dropbox inventories partial; quota unknown.",
+      "nextCondition": "Native Library weekly scan complete47pages; avoid repeat until changed scope/next weekly interval. Resume Drive121privatefolderqueues and HeyGen video token; privateavatarlook enumeration complete14. Reconcile p03 original COMPLETEDreceipt/currentprivateindex then nextscopedDropboxp04maxPages1; neverreplayoldoperations. No Dec13D01 resend. GS00 retains exact cleanup restart/evidence decisions; existing independent reviewer retains actual client/accessibility limitation, no selfreview or DONE.",
+      "providerEffects": {
+        "cleanup": 0,
+        "newVerifiedProductionReclaimedBytes": 0,
+        "currentCumulativeRetainedProductionSavings": null,
+        "historicalFixtureSavingsExcluded": true,
+        "mediaDownloads": 0,
+        "newEmail": 0,
+        "spending": 0,
+        "generation": 0,
+        "publication": 0
+      }
     }
   },
   "dispatches": {
@@ -12271,7 +12438,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T20:42:02Z",
-    "storage": "2026-12-13T20:23:09Z",
+    "storage": "2026-12-13T21:23:08Z",
     "engineering": "2026-12-13T20:22:46Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T20:33:49Z",
