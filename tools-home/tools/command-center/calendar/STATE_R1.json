@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 261,
+  "revision": 262,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -7372,7 +7372,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T14:50:13.180Z",
       "leaseUntil": "2026-12-13T15:10:13.180Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -7421,7 +7421,7 @@
         "sha256": "fc9a2341fa3fb2f096577d331f7190e6b03411511f5c45b27841ef6156b745f9",
         "hashSelfTest": true,
         "exactReadback": true,
-        "privateOwnerParentVerified": false,
+        "privateOwnerParentVerified": true,
         "queryCount": 2
       },
       "performance": {
@@ -7485,7 +7485,41 @@
         ],
         "limit": "Retrieval interval is not native reporting timestamp."
       },
-      "result": "Due FB/IG retrieval and native source preservation; independent review and tracker ingestion not established."
+      "result": "Due FB/IG collection and exact private source/Shared Operations readback verified. Both raw responses unchanged. Prior method and check-in receipts verified. No new spending, publishing or YT/TT work.",
+      "metadataCorrection": "Initial local comparison used email_address instead of returned emailAddress; fresh metadata confirmed sole owner and exact private parent. No duplicate source calls.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-144700",
+        "verified": true
+      },
+      "priorReceipts": {
+        "methodUse": {
+          "job": 151092324286,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "checkin": {
+          "job": 151092350439,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-13T13:53:22.355Z"
+        }
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "completedAt": "2026-12-13T14:51:35.005Z",
+      "blockers": [
+        "Existing Facebook coverage, tracker intake, independent review and native advertising suspension unverified."
+      ],
+      "nextCondition": "Original owners reconcile remaining source/importer and intake; verify exact current Command receipts. No repeat of this slot."
     }
   },
   "dispatches": {
