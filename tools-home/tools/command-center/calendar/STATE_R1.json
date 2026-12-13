@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 116,
+  "revision": 117,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -2186,12 +2186,19 @@
         "eventId": "gs04-calendar-checkin-20261213-r70",
         "checkinCommit": "16dfea9f5e17b96bb9caae83bb5a449f0c2b59be",
         "checkinBlob": "d6934f9531b68312cc1c88da4eee8b65f57ff26f",
-        "delivery": "PENDING_READBACK",
+        "delivery": "PERSISTED_READBACK_VERIFIED",
         "priorR69": {
           "persisted": true,
           "readbackVerified": true,
           "run": 49058265512,
           "job": 150903539220
+        },
+        "receipt": {
+          "runId": 49063047752,
+          "jobId": 150918936721,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-13T03:44:53.135Z"
         }
       },
       "blockers": [
@@ -2575,7 +2582,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T04:44:28Z",
       "leaseUntil": "2026-12-13T05:04:28Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
@@ -2592,7 +2599,45 @@
         "complete": true,
         "nextPageToken": null
       },
-      "recoveryObservation": "Coordinator latest due recovery slot already terminal BLOCKED in state; native get 404 Action not found. No dispatch."
+      "recoveryObservation": "Coordinator latest due recovery slot already terminal BLOCKED in state; native get 404 Action not found. No dispatch.",
+      "completedAt": "2026-12-13T04:46:24.218Z",
+      "result": "Current Command queue and own acknowledgment reviewed; four CORRECTIONS/one BLOCKED, no changed accepted output. Current methods and platform policy, shared operations and empty release approval register checked. No new creative work or provider submission; existing delivery, private export and review prerequisites unchanged. Coordinator recovery already terminal; native lookup 404.",
+      "boardRead": {
+        "commit": "270e34bc325b9806c10adb435dde3902aa905657",
+        "pushRun": 49068165582,
+        "jobId": 150935305561,
+        "revision": "016627c88e68fdb0000000338214c31",
+        "verified": true,
+        "catalogVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "ownAcknowledgmentCurrent": true
+      },
+      "boardRequests": {
+        "eventId": "gs04-calendar-checkin-20261213-r71",
+        "checkinCommit": "b31d0f0f8cc765324aeeec1d387527856f6c21d6",
+        "checkinBlob": "00425cb2e012d37c5a79900b8298ebafacd28212",
+        "delivery": "PENDING_READBACK",
+        "priorR70": {
+          "runId": 49063047752,
+          "jobId": 150918936721,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-13T03:44:53.135Z"
+        }
+      },
+      "blockers": [
+        "Original Strong Enough private local-byte export binding missing; rejected R3 preserved.",
+        "Confession B active family and recipient download proof; Five Things B independent exact audiovisual acceptance pending.",
+        "No newly accepted corrected artifact; native recovery inspection unavailable."
+      ],
+      "nextCondition": "Changed original creator/export/delivery/review evidence; no denied export retry or same-slot replay.",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      },
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708"
     }
   },
   "dispatches": {
