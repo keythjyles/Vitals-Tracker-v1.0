@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 376,
+  "revision": 377,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -11711,7 +11711,7 @@
       "scope": "Own incomplete metadata continuation; preserve completed native inventory and delivered report; cleanup held"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T23:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r80-20261213-232700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -11735,7 +11735,35 @@
       },
       "coalescedRoutineRange": null,
       "scope": "Existing source-bound integration/test support only; no rebuild, deployment, publication or spend",
-      "recovery": "Coordinator actual native run completed 22:36:43Z; unchanged inline-only dispatch route; no duplicate invocation."
+      "recovery": "Coordinator actual native run completed 22:36:43Z; unchanged inline-only dispatch route; no duplicate invocation.",
+      "result": "Actual R80 read-only source and receipt reconciliation completed. R79 message persisted and current board verified, separate R79 checkin 502 and absent in current board. Four source blobs unchanged, no implementation acceptance. Current checkin immutable GitHub verified; board-delivery job queued. Coordinator earlier RUNNING claim remains unreconciled despite native run completed, no dispatch. No provider effects.",
+      "receiptRefs": [
+        "39fa1bebb142c105666ef86c6cab560a7966876b",
+        "9efa3249f30add5493be1aea6c2f0f3848417104"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016628bc187066d0000000338214c31",
+        "boardReadJob": 151287972524,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "parserBlob": "bd681eda0707a800bc87d791a9bb163924de15a6",
+        "mapperBlob": "d30eca028eaba53189d9d444b5ee7cbea5d4f68f",
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "appBlob": "aa1ca4f2d933559d84e54dddc65744e50740c698",
+        "checkinBlob": "6916475fbe857d432b0ece06ff16f2c4cab83ab5",
+        "checkinJob": 151288553451,
+        "checkinDelivery": "PENDING"
+      },
+      "nextCondition": "Original owner integrates existing fixes; independent actual FB input and physical Android acceptance. Reconcile exact R80 checkin PUSH receipt; coordinator original actor reconcile prior recovery claim. No replay or duplicate dispatch.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
