@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 306,
+  "revision": 307,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9002,7 +9002,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T18:25:18Z",
       "leaseUntil": "2026-12-13T18:45:18.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
@@ -9020,7 +9020,86 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "scope": "Own due storage evidence/queue and per-provider weekly interval reconciliation; cleanup held"
+      "scope": "Own due storage evidence/queue and per-provider weekly interval reconciliation; cleanup held",
+      "completedAt": "2026-12-13T18:27:29Z",
+      "result": "Own due storage action processed. Fresh authority/exact methods/private operations/current queue reconciled. Exact per-provider weekly refresh intervals recovered from current panel; no provider interval elapsed at initial12:23:16Central snapshot. No changed cleanup restart, candidate clearance or new verified production reclamation. Actual own check-in saved/readback verified and independently confirmed live. No duplicate provider operation or owner report.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r71-bzs2n9c6",
+        "commit": "fcf9878cdc52035be21a0bc12ec2595387c8290f",
+        "runId": 49146738319,
+        "jobId": 151184095492,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "01662880f92e6460000000338214c31",
+        "savedAt": "2026-12-13T18:26:11.696Z"
+      },
+      "privateOpsRead": {
+        "revision": "AHj4eMTEthi27ak7Z-_M0-dQuIYDCk12rmzbgaUpnSU23dG0kbT8FhHRhetC2ZQDuplF4AuD1cBV3-EJdeGYTLfPJJuly-MbSEpoYdoS6Gg",
+        "lastCheckpoint": "GS-RESOURCE-WATCHDOG-20261213T181850Z",
+        "newStorageClearance": false,
+        "activeProductionFamilyProtected": true
+      },
+      "recoveryRead": {
+        "nativeRunId": "e4a3245f-bd44-8331-80df-815f53ee49a8",
+        "completedAt": "2026-12-13T17:39:44.036328Z",
+        "priorClaimState": "BLOCKED",
+        "duplicateInvocation": false,
+        "otherActorUncertainBoardWriteUnmodified": true
+      },
+      "sourceStorage": {
+        "rev": "0166264d8c8f3030000000338214c31",
+        "catalogCount": 6733,
+        "knownLogicalBytes": 51309078513,
+        "unknownSizeFiles": 153,
+        "eligibleFiles": 0,
+        "eligibleBytes": 0,
+        "pendingJobs": 4,
+        "unresolvedClassification": 2671,
+        "verifiedNewProductionReclaimedBytes": 0,
+        "historicalFixtureSavingsExcluded": true
+      },
+      "weeklyReadiness": {
+        "state": "NOT_STARTED",
+        "source": "Actual current Command provider observationAt/observedAt, original scopes/access gaps preserved",
+        "intervalsUtc": {
+          "library": "2026-12-13T18:30:59.212948Z",
+          "scratch": "2026-12-13T18:36:14.458900Z",
+          "google_drive": "2026-12-13T18:41:41.711041Z",
+          "descript": "2026-12-13T18:52:04.199819Z",
+          "heygen": "2026-12-13T18:52:04.199819Z",
+          "github": "2026-12-13T18:54:22.725499Z",
+          "render": "2026-12-13T18:54:22.725499Z",
+          "dropbox": "2026-12-13T19:30:02.897Z"
+        },
+        "originalDropboxScanCompletedAt": "2026-12-06T19:30:02.898Z",
+        "noNewInventoryClaimed": true,
+        "providerQuotaUnknownPreserved": true,
+        "nextCondition": "On next actual mapped due execution, reconcile original private checkpoints/operation receipts and start due bounded metadata reconciliation per original accessible scope. Persist private pagination and new scoped stable operation IDs, GS-only sanitized public aggregates. MaxPages1 for Dropbox; do not restart original committed scan or borrow scopes; no media copies/classification by title. Preserve source/family/dependency protections and cleanup hold."
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "blockers": [
+        "Storage-specific cleanup restart unverified",
+        "Original editorial exact source/final/clean audio/recipe/dependency evidence and independent reviewed manifest missing",
+        "Original independent Dec11/12 report delivery-method reviews pending"
+      ],
+      "nextCondition": "Next mapped slot checks changed owner evidence and starts due weekly metadata reconciliation from original scopes, retaining full private cursors and honest inaccessible-provider limits. Preserve R50 CH03/R58 ambient leads and all active original/descendant/cover/narration/core-kit/receipt packages. Reconcile exact private index/scan and original stable receipts before Dropbox maxPages:1; never retry original committed scan. Daily <=100-word main brief with linked detail first existing run at/after14:00 Central after actual Sent reconciliation. Cleanup requires verified worker restart plus current exact identity/hash/preservation/dependency/retention and independent reviewed manifest.",
+      "reporting": {
+        "localDate": "2026-12-13",
+        "dailyNotDueBefore": "2026-12-13T20:00:00Z",
+        "priorDelivered": "GS-STORAGE-20261212-D01",
+        "sentAgain": false
+      },
+      "providerEffects": {
+        "cleanup": 0,
+        "newScan": 0,
+        "newEmail": 0,
+        "mediaGeneration": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
@@ -10653,7 +10732,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T17:47:24.423Z",
-    "storage": "2026-12-13T17:23:08.000Z",
+    "storage": "2026-12-13T18:23:16.000Z",
     "engineering": "2026-12-13T18:24:09Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T17:33:49Z",
