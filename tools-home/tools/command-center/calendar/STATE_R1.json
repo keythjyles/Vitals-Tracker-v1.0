@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 213,
+  "revision": 214,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5695,7 +5695,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T11:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r68-20261213-112700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -5718,7 +5718,37 @@
         "allFiveDomainsRead": true
       },
       "scope": "Existing Engineering support: source-bound test/integration planning and bounded recovery; no deployment, rebuild, release or spend.",
-      "recovery": "Prior coordinator native completed at 10:39:20Z; prior inline-only route unchanged, no duplicate invocation."
+      "recovery": "Prior coordinator native completed at 10:39:20Z; prior inline-only route unchanged, no duplicate invocation.",
+      "completedAt": "2026-12-13T11:30:49.026Z",
+      "result": "R68 actual source recovery and existing Android verification: recovered R2 branch behind main 37, zero ahead, merge base bf3b2cf076c6250cc288f4e35d1f2a6ad5ed17a2. Main and accepted Dec10 CI source share identical 61843-byte production APK Git blob2706ec17258b8ce425792634e9190441b74c00af. Historical actual GitHub CI job149396062182 succeeded; logs contain PASS overlay above another application and OK (65 acceptance checks), artifact16436684351; independent review documents exact APK and emulator fixture. Physical owner device, current R2 grid and live FB/IG pairing remain unverified. No new wrapper, rebuild, deployment, analytics, provider dispatch or installation. R67 persisted/readback verified. Signed message and separate check-in committed with immutable readback. New live delivery pending. Direct DNS failure recovered by verified PUSH read, temporary logs404 later recovered, JSON trailer/oversized string diagnostic corrected by bounded type-aware extraction.",
+      "receiptRefs": [
+        "80d3380d616806f8e6f7685e7c0d1801a7af87be",
+        "b1dc424a363e805e870ee97f322ed05fbf65df5d"
+      ],
+      "sourceCoverage": {
+        "boardRev": "01662822e2351a60000000338214c31",
+        "boardReadJob": 151048055872,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "mainBase": "959d1d053f7e204e40e2749424927781e89ad25c",
+        "historicalOverlayCommit": "bf3b2cf076c6250cc288f4e35d1f2a6ad5ed17a2",
+        "overlayJob": 149396062182,
+        "overlayRun": 48614651091,
+        "overlayArtifact": 16436684351,
+        "apkBlob": "2706ec17258b8ce425792634e9190441b74c00af",
+        "independentReviewBlob": "7f33546679316181151f6c1874aba3473b783bbc",
+        "priorCheckinPersisted": true
+      },
+      "nextCondition": "Original owner integrates current grid requirements into existing native and web surfaces, preserves previous exact APK and harness; separately verify current source/build/live data/physical owner installation and pairing. Original transfer ancestry and FB binding/importer remain unresolved. No duplicate dispatch or rebuild.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
