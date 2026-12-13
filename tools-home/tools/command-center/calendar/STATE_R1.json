@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 312,
+  "revision": 313,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -8942,7 +8942,22 @@
       "boardRequests": {
         "methodUseCommit": "5169a58df5d539b6b1396862457ce9d427727387",
         "checkinCommit": "589f7c0f72c0193296ccefee62677ba5cfb4dae2",
-        "delivery": "PENDING_READBACK"
+        "delivery": "VERIFIED",
+        "receipts": {
+          "methodUse": {
+            "run": 49142889836,
+            "job": 151171716438,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "run": 49142894089,
+            "job": 151171734077,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-13T17:50:36.289Z"
+          }
+        }
       },
       "platformFocus": {
         "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
@@ -9311,6 +9326,39 @@
         "spending": 0
       },
       "nextCondition": "Preserve original actor's completed sends and interrupted-group uncertainty; reconcile exact native IDs and active original actor before any further send. Existing Engineering/coordinator binding repair; no duplicate dispatch or approval; release holds remain."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-13T18:47:00.000Z": {
+      "claimId": "gs05-calendar-20261213-184700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T18:53:30.717Z",
+      "leaseUntil": "2026-12-13T19:13:30.717Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-13T18:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "734682bb154c89ed6a3231e0ac730819defec54b",
+      "scope": "Due Facebook/Instagram private source collection, no spend or publication",
+      "scan": {
+        "from": "2026-12-13T17:47:24.423Z",
+        "through": "2026-12-13T18:51:59Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "boardRead": {
+        "commit": "46e96a7594667b8cd1da133946b3514bf441655f",
+        "job": 151193179610,
+        "rev": "01662885a7406e10000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "recovery": "Latest coordinator 18:17:58Z terminal BLOCKED; existing inline-only route not repeated."
     }
   },
   "dispatches": {
@@ -10942,7 +10990,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T17:47:24.423Z",
+    "campaigns": "2026-12-13T18:51:59Z",
     "storage": "2026-12-13T18:23:16.000Z",
     "engineering": "2026-12-13T18:24:09Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
