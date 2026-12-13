@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 162,
+  "revision": 163,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3517,13 +3517,20 @@
         "eventId": "gs04-calendar-checkin-20261213-r73",
         "checkinCommit": "5f88580457fa8caeab26cd8ea430417015fa599b",
         "checkinBlob": "64c909290ad044f0a6b8dbb3c8bab1cba7f4c171",
-        "delivery": "COMMITTED_EXACT_READBACK_LIVE_RECEIPT_PENDING",
+        "delivery": "PERSISTED_READBACK_VERIFIED",
         "priorR72": {
           "runId": 49072955407,
           "jobId": 150950509247,
           "persisted": true,
           "readbackVerified": true,
           "savedLastCheckin": "2026-12-13T05:42:50.374Z"
+        },
+        "receipt": {
+          "runId": 49077827885,
+          "jobId": 150965864235,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-13T06:40:50.956Z"
         }
       },
       "blockers": [
@@ -3976,7 +3983,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T07:43:58Z",
       "leaseUntil": "2026-12-13T08:03:58Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261213",
@@ -3994,7 +4001,45 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-13T06:42:00Z superseded by latest due 07:42:00Z",
-      "recoveryObservation": "Coordinator 07:17:58Z recovery slot RUNNING at observation; no dispatch."
+      "recoveryObservation": "Coordinator 07:17:58Z recovery slot RUNNING at observation; no dispatch.",
+      "completionTimeBasis": "Actual execution after 07:43:58Z observation, before final CAS; no independently measured completion timestamp.",
+      "result": "Live Command and exact independent review records inspected. Four CORRECTIONS, one BLOCKED. No changed accepted corrected artifact or cleared source/export/delivery binding. No provider effects.",
+      "boardRead": {
+        "commit": "05e3e7675fa7028cb0714676213a36168205f99b",
+        "pushRun": 49083398841,
+        "jobId": 150983306358,
+        "revision": "016627f0f4a2c8b0000000338214c31",
+        "verified": true,
+        "catalogVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "ownAcknowledgmentCurrent": true
+      },
+      "boardRequests": {
+        "eventId": "gs04-calendar-checkin-20261213-r74",
+        "checkinCommit": "0109ed2f905713e5cec0ad282d2c06052405cb38",
+        "checkinBlob": "f9fa6ce766e7a3b0382f03ad432be02145df1834",
+        "delivery": "COMMITTED_EXACT_READBACK_LIVE_RECEIPT_PENDING",
+        "priorR73": {
+          "runId": 49077827885,
+          "jobId": 150965864235,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-13T06:40:50.956Z"
+        }
+      },
+      "blockers": [
+        "Strong Enough original private local-byte-to-file_uri export binding missing; rejected R3 preserved.",
+        "Confession B active family and recipient-download proof; Five Things B independent exact acceptance pending per retained checkpoint.",
+        "Units1/2/3/5 actual listening and full motion review gaps; no accepted corrected output."
+      ],
+      "nextCondition": "Changed exact creator/export/delivery/review evidence; no denied route retry or same-slot replay.",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      },
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708"
     }
   },
   "dispatches": {
