@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 201,
+  "revision": 202,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5314,7 +5314,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T10:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r67-20261213-102700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -5336,7 +5336,33 @@
         "nextPageToken": null
       },
       "scope": "Source-bound Engineering support; targeted test/integration planning, no rebuild/deploy/spend or release.",
-      "recovery": "Five domains read, coordinator last native run completed; unchanged inline-only invocation outcome retained; no duplicate dispatch."
+      "recovery": "Five domains read, coordinator last native run completed; unchanged inline-only invocation outcome retained; no duplicate dispatch.",
+      "completedAt": "2026-12-13T10:32:41Z",
+      "result": "R67 source-bound accounting cohort diagnostic; main route delegates aggregateNativeVpm to widgetSummary; current accounting sums latest per-row velocities without matching interval boundaries, and dailyDelta is a daily not consecutive baseline. Four extracted sum fixtures, three match intended numeric behavior, mixed boundaries yield15 instead of unavailable. Signed corrective message and separate own check-in committed and immutable file readbacks verified. R66 own lastCheckin and receipt verified from matching current live board PUSH read. R67 live board delivery pending. Direct HTTP inaccessible; GitHub fallback worked. Initial fetch_commit parameter error corrected via exact schema. No duplicate native invocation, analytics, runtime implementation, deployment or publication.",
+      "receiptRefs": [
+        "0857a92d7145800906c84bf8d3b1a73f1a5ec97f",
+        "9de211329d261a8eee8b22dab2c0c3ff70d40b9b"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016628157f1daf70000000338214c31",
+        "boardReadJob": 151031242051,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "mainAccountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "mainRouteBlob": "2d969c5fe792f7002a9424de598ea5d4aed0de5b",
+        "gridSpecBlob": "438ac900977c6855356ae9d6f7fee43656885215",
+        "priorCheckinPersisted": true
+      },
+      "nextCondition": "Original owner implements grid-specific cohort alignment, matched baseline growth and exact interval metadata, preserving existing daily widget and source-scope guards; independent device and regression acceptance required. No further unchanged diagnosis or duplicate dispatch.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
