@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 332,
+  "revision": 333,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9709,6 +9709,24 @@
         "media": 0,
         "publication": 0,
         "spending": 0
+      },
+      "deliveryReconciliation": {
+        "message": {
+          "job": 151206189655,
+          "eventId": "gs002-meta-scope-r76-20261213-192700",
+          "sourceCommit": "6b781f46249235aeaa5c3d20ad7c3f58e07f2075",
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "checkin": {
+          "job": 151206261578,
+          "eventId": "gs002-checkin-r76-20261213-192700",
+          "sourceCommit": "0847175dd24687ebf98f42dafd86bf8bf335744c",
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-13T19:31:58.440Z"
+        },
+        "scope": "Receipt reconciliation only; implementation remains blocked."
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T19:17:58.000Z": {
@@ -11413,6 +11431,47 @@
         "spending": 0
       },
       "nextCondition": "No new due action at observation; original actor continues exact native audits; preserve prior uncertain group and receipt reporting defect, no duplicate email; scheduled native binding repair unchanged. Do not advance other cursors."
+    },
+    {
+      "id": "gs002-calendar-r77-recovery-20261213-202246",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-13T19:28:32Z",
+        "through": "2026-12-13T20:22:46Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261213",
+        "inputEventVersion": "\"3594233528139198\""
+      },
+      "latestElapsed": "2026-12-13T19:27:00.000Z",
+      "nextSlot": "2026-12-13T20:27:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "ownRequestCommit": "71d1d92f23644918297481787cdabf166adf33ae",
+        "ownJob": 151224087686,
+        "ownResult": "board_snapshot_unavailable",
+        "priorVerifiedJob": 151212276583,
+        "rev": "01662892de408e3000000338214c31"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r77-20261213-202246",
+        "commit": "e2977c22577cb2b32b5e8a9f1cff4e8e0900411f",
+        "status": "GITHUB_VERIFIED_BOARD_PENDING"
+      },
+      "recovery": {
+        "coordinatorLastRunId": "c41124ca-ecd8-8333-85b2-b829456588f4",
+        "lastRunStatus": "completed",
+        "lastCompletedAt": "2026-12-13T19:47:33.978892Z",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE",
+        "nativeGet": "404",
+        "nativePeek": "SUCCESS",
+        "nextCondition": "Actual coordinator run or changed supported native invocation route."
+      },
+      "limits": "No new own due work, no source mutations, publication, implementation or expenditure. Own current board snapshot failed; prior verified read only. Large instruction keys output truncated; narrowed actual fields."
     }
   ],
   "targetDispatches": {
@@ -11733,7 +11792,7 @@
   "actionCursors": {
     "campaigns": "2026-12-13T19:48:17Z",
     "storage": "2026-12-13T19:23:08Z",
-    "engineering": "2026-12-13T19:28:32Z",
+    "engineering": "2026-12-13T20:22:46Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T19:33:49Z",
     "turkey": "2026-12-13T20:06:51.000Z",
