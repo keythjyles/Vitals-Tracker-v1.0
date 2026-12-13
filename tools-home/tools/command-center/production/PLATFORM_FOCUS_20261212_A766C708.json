@@ -437,7 +437,18 @@
         "disposition": "PUBLISHED on Instagram/TikTok/YouTube; no mutation requested or performed."
       },
       "recordedAt": "2026-12-13T00:45:35.308Z",
-      "observationTiming": "Queue read preceded this checkpoint during the same execution; no fabricated exact retrieval timestamp."
+      "observationTiming": "Queue read preceded this checkpoint during the same execution; no fabricated exact retrieval timestamp.",
+      "finalScan": {
+        "recordedAt": "2026-12-13T00:51:14.382Z",
+        "from": "2026-12-12T00:00:00-06:00",
+        "to": "2027-12-31T23:59:59-06:00",
+        "returned": 16,
+        "heldFutureRecords": 15,
+        "youtubeHeldTargets": 10,
+        "tiktokHeldTargets": 10,
+        "enabledFutureYT_TT": 0,
+        "queueMutations": 0
+      }
     },
     "nativeQueues": {
       "status": "ACCESS_GAPS_OBSERVED",
@@ -452,19 +463,181 @@
       },
       "providerMutations": 0,
       "nextAction": "Existing Distribution uses its own existing authorized native access to reconcile pending queues on a real due Calendar execution; preserve the verified Metricool draft holds and report exact native coverage. No sign-in loop or new access grant initiated."
+    },
+    "vidiq": {
+      "recordedAt": "2026-12-13T00:52:31.911Z",
+      "window": {
+        "from": "2026-12-12T06:00:00.000Z",
+        "to": "2027-03-21T05:00:00.000Z"
+      },
+      "platforms": [
+        "YOUTUBE",
+        "TIKTOK"
+      ],
+      "statuses": [
+        "scheduled",
+        "draft",
+        "submitted",
+        "inProgress",
+        "reconciliationRequired"
+      ],
+      "returnedDestinations": 0,
+      "nextCursor": null,
+      "costCredits": 0,
+      "scopeLimit": "vidIQ-connected post ledger only; not a substitute for native account queue access."
     }
   },
   "rollout": {
-    "operatingInstructions": "READY_FOR_SAVE",
-    "workerInstructions": "PREPARED",
-    "boardMessages": "PREPARED",
+    "operatingInstructions": {
+      "status": "SAVED_READBACK_EXACT",
+      "commit": "c3b85b164db723a90bb856b98774c027193fb861",
+      "blobSha": "a344cbc2f1ff050a4dfb329a8c3243a7d094f719",
+      "verification": "Exact prefix plus original entire operating guide unchanged."
+    },
+    "workerInstructions": {
+      "status": "SAVED_READBACK_EXACT",
+      "verifiedAt": "2026-12-13T00:51:14.382Z",
+      "workers": [
+        {
+          "id": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+          "title": "GS Distribution Worker",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART:20261130T103700\nRRULE:FREQ=HOURLY;BYMINUTE=37\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:46.267695+00:00"
+        },
+        {
+          "id": "6b0d936a65a48191bdf9d232a41e426e",
+          "title": "GS Agent Board Watch",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART:20261130T151758Z\nRRULE:FREQ=HOURLY\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:47.581808+00:00"
+        },
+        {
+          "id": "Automation_c245a99b58bc8191afc935720dc544c1",
+          "title": "GS Resource Optimization",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART:20261209T222326Z\nRRULE:FREQ=HOURLY\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:48.189969+00:00"
+        },
+        {
+          "id": "Automation_7ebde98803f48191b502df06cf696bd9",
+          "title": "GS Engineering Worker",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART:20261130T102700\nRRULE:FREQ=HOURLY;BYMINUTE=27\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:49.438218+00:00"
+        },
+        {
+          "id": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+          "title": "GS Advertising Campaign Worker",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART:20261130T104700\nRRULE:FREQ=HOURLY;BYMINUTE=47\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:29.023532+00:00"
+        },
+        {
+          "id": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+          "title": "GS Turkey Production Worker",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART:20261130T104200\nRRULE:FREQ=HOURLY;BYMINUTE=42\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:51.380827+00:00"
+        },
+        {
+          "id": "Automation_f133af10d8308191b453d665715f92c6",
+          "title": "GS Daily Catalog Growth",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART:20261210T183000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:52.446559+00:00"
+        },
+        {
+          "id": "Automation_4e145c1dafc08191821034be965324ae",
+          "title": "Maintain weekly farm releases",
+          "promptExact": true,
+          "oldPromptPreserved": true,
+          "calendarFirst": true,
+          "settingsChanged": [],
+          "enabled": true,
+          "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20261130T010000\nRRULE:FREQ=WEEKLY;BYDAY=MO;BYHOUR=1;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+          "updatedAt": "2026-12-13T00:49:54.703719+00:00"
+        }
+      ],
+      "settingsPreserved": [
+        "identity",
+        "title",
+        "enabled state",
+        "schedule",
+        "timing mode",
+        "timezone",
+        "conversation",
+        "environment selection"
+      ],
+      "otherWorkerChanges": 0
+    },
+    "boardMessages": {
+      "status": "DISTRIBUTION_AND_COORDINATOR_SAVED_READBACK_VERIFIED_GS00_SAME_EVENT_RETRY",
+      "events": [
+        {
+          "eventId": "fbig-priority-distribution-20261213-a766c708",
+          "recipientSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+          "requestCommit": "00c20392982cd7e60de3712bd5fdd334910a5905",
+          "runId": 49047858712,
+          "status": "SAVED_READBACK_VERIFIED"
+        },
+        {
+          "eventId": "fbig-priority-coordinator-20261213-a766c708",
+          "recipientSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+          "requestCommit": "8753e32731ff6b58ee2141247d416d669a2c6148",
+          "runId": 49047860829,
+          "status": "SAVED_READBACK_VERIFIED"
+        },
+        {
+          "eventId": "fbig-priority-gs00-20261213-a766c708",
+          "recipientSessionId": "GS-A0-20261201T093044453Z-Z2IL7GL3",
+          "requestCommit": "cdeb74330953b236ab433680026d5e85c46233a6",
+          "runId": 49047862611,
+          "status": "INITIAL_502_RECONCILED_NOT_SAVED_SAME_ID_RETRY"
+        }
+      ],
+      "reconciliation": "Fresh public read rev016627956958ac60000000338214c31 confirms Distribution/coordinator receipts/messages and no GS00 event. Retry uses the same exact idempotent event via failed-job rerun; no new notice ID."
+    },
     "actualWorkerAdoption": "PENDING_REAL_EXECUTION",
     "newSchedules": 0,
     "independentCandidateReview": {
-      "status": "PASS_WITH_TIMING_FIELD_CORRECTION_APPLIED",
+      "status": "PASS_BOUNDED_NO_OPEN_ISSUES",
       "path": "production/PLATFORM_FOCUS_REVIEW_20261212_A766C708.json",
-      "limits": "Policy and exact prompt insertion only; native queue enforcement, saved prompt readback and real adoption require their separate evidence."
+      "commit": "a85a8532f5f4cd4a59e2395115d509a35096aa49",
+      "scope": "Exact operative policy prefix, original source preservation, eight exact saved provider prompts and returned settings; no claim of native queue enforcement or worker execution."
+    },
+    "publicInstructionCopy": {
+      "status": "SOURCE_GUIDE_NEWER_THAN_DEPLOYED_PUBLIC_COPY",
+      "mitigation": "Current direction is saved in source and eight existing worker prompts, with signed live board notices submitted; no redeployment or claim that cached public instructions changed."
     }
   },
-  "nextAction": "Verify saved policy and existing-worker prompt changes; deliver signed board notices through own identity; Distribution reconciles accessible native pending queues and records actual adoption on its next authorized Calendar run."
+  "nextAction": "Existing Distribution reconciles native YT/TT pending queues through its established access and records actual policy adoption on the next due Calendar execution; coordinator checks real outputs and directs recovered work to BFIDS, permitted posters, derivative tests and DadX. Preserve all current release holds."
 }
