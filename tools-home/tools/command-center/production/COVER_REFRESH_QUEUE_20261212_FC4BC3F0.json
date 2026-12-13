@@ -1,8 +1,8 @@
 {
   "schema": "GS-Existing-Page-Cover-Refresh-Queue-1",
   "authorizationRef": "GS-UNIQUE-PUBLICATION-POSTERS-20261212-FC4BC3F0",
-  "updatedAtUtc": "2026-12-13T01:21:11.337Z",
-  "status": "FIRST_PAGE_REMAINING_TWO_COVERS_SAVED_GREEN_INDEPENDENT_QA_PENDING",
+  "updatedAtUtc": "2026-12-13T01:26:00.262Z",
+  "status": "COMPLETE_SELECTED_FIRST_PAGE_DUPLICATE_COVERS_NO_FURTHER_REFRESH",
   "ownerSession": "GS-A3-20261130T161537265Z-C6AA8759",
   "existingWorkerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
   "calendarEngineAction": "distribution",
@@ -167,7 +167,12 @@
       "emailMessageId": "1a26c9bcc3d3fe72",
       "retainedCounterpart": "2060364017987114",
       "replayForbidden": true,
-      "nativeIndependentQa": "PENDING"
+      "nativeIndependentQa": {
+        "file": "greenC2_Native_Grid_Independent_QA.json",
+        "sha256": "83b621b38e1c73daa1c7a8ceb22a5930e1e3ae58f83dd0bbd27ca4cadd881583",
+        "observedAtUtc": "2026-12-13T01:21:29.318Z",
+        "status": "PASS_NATIVE_VISUAL_MATCH_FOR_GREEN_C2_AND_RETAINED_SCOPE"
+      }
     }
   ],
   "resolvedPending": [
@@ -175,7 +180,7 @@
       "videoId": "1484609286967361",
       "nativePostId": "122122987665509622",
       "retainCounterpart": "2060364017987114",
-      "status": "BLOCKED_AUTOMATIC_APPROVAL_REVIEW_DO_NOT_ATTEMPT_UPLOAD_OR_NATIVE_SAVE",
+      "status": "RESOLVED_EXACT_OWNER_APPROVAL_AND_NATIVE_SAVE",
       "activeOperator": "GS-A0-20261212T191853741Z-FC4BC3F0",
       "source": "Partialbottomleft25332.jpg; both62.398708sec matchingactualHankKeepYourWordopening andchairflagBEFOREIDROPDEADSONcover",
       "candidate": "WoodcutC2",
@@ -185,13 +190,24 @@
       "approvalRef": "GS-FIRSTPAGE-GREEN-COVER-APPROVAL-20261212-FC4BC3F0",
       "checkpoint": "production/GREEN_COVER_APPROVAL_CHECKPOINT_20261212_FC4BC3F0.json",
       "ownerEmailMessageId": "1a26c9bcc3d3fe72",
-      "resumeCondition": "Actualexactownerapproval withsource/scope mustberecorded; refreshnativeoriginalpost/coverandpendingstatebeforeonlysameC2attempt. Neverinferapprovalfromtimeout/emaildelivery/reviewerPASS/generaloldauthority. Noindirectworkaround."
+      "resumeCondition": null,
+      "ownerApprovalSource": "CurrentchatYes",
+      "nativeIndependentQa": {
+        "file": "greenC2_Native_Grid_Independent_QA.json",
+        "sha256": "83b621b38e1c73daa1c7a8ceb22a5930e1e3ae58f83dd0bbd27ca4cadd881583",
+        "observedAtUtc": "2026-12-13T01:21:29.318Z",
+        "status": "PASS_NATIVE_VISUAL_MATCH_FOR_GREEN_C2_AND_RETAINED_SCOPE"
+      }
     }
   ],
   "currentReview": {
-    "step": "Readonlyindependentnativegreenreview",
-    "operator": "GS-A0-20261212T191853741Z-FC4BC3F0",
-    "reviewer": "GS-A0-20261212T192814122Z-3ED840C4",
-    "newArtOrNativeActionAuthorized": false
+    "status": "COMPLETE_NATIVE_VISUAL_PASS",
+    "qa": {
+      "file": "greenC2_Native_Grid_Independent_QA.json",
+      "sha256": "83b621b38e1c73daa1c7a8ceb22a5930e1e3ae58f83dd0bbd27ca4cadd881583",
+      "observedAtUtc": "2026-12-13T01:21:29.318Z",
+      "status": "PASS_NATIVE_VISUAL_MATCH_FOR_GREEN_C2_AND_RETAINED_SCOPE"
+    },
+    "noFurtherArtOrNativeEdits": true
   }
 }
