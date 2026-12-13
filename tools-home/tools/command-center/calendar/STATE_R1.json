@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 247,
+  "revision": 248,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -6898,7 +6898,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T13:51:15.038Z",
       "leaseUntil": "2026-12-13T14:11:15.038Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -6924,7 +6924,68 @@
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
       },
-      "recovery": "Existing coordinator checkpoint observed; previous inline-only route not repeated."
+      "recovery": "Existing coordinator checkpoint observed; previous inline-only route not repeated.",
+      "completedAt": "2026-12-13T13:52:40.987Z",
+      "sourceReceipt": {
+        "documentId": "1wbFzvJqd35nigCwOTv7S6DrkKozmlvbqfb6dYbW-e_Y",
+        "title": "GS05 private Metricool source 20261213T135147233Z",
+        "revision": "AIABs5_CkKEb6ZdVmEhK5NEyHYw3zspv7Xga4_XQrRhCFfqly5i5vdCxM5I6BkWoOwxFZXJVeGW2Kj0Bg-Aw3CfxFapjSTsTOfnyYnuQg-g",
+        "started": "2026-12-13T13:51:47.233Z",
+        "observedAt": "2026-12-13T13:51:49.569Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-13T13:51:48.996Z",
+          "instagram": "2026-12-13T13:51:49.569Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 160
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54018,
+        "sha256": "1b897ce1a791bc069d082594ed364909f0c4b7861e908ea888d266a2e05caae4",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "matched": 160,
+        "currentQty": 81772,
+        "matchedBaselineQty": 81772,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 62.21966666666667,
+        "observedVpm": 0,
+        "limit": "Identical provider responses; actual audience activity unknown."
+      },
+      "result": "Two due FB/IG queries; private source and Shared Operations readback verified; both raw responses unchanged. Prior method-use verified; prior check-in failed board_snapshot_unavailable. No YT/TT, spend, publication or native dispatch.",
+      "blockers": [
+        "Existing organic Facebook coverage/importer, tracker intake, independent method review and native advertising suspension unverified."
+      ],
+      "nextCondition": "Original owners reconcile outstanding source/importer and intake; verify current exact Command receipts, no repeat queries.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-134700",
+        "verified": true
+      },
+      "boardRequests": {
+        "methodUseCommit": "bdaafca08e18b9f042ddfd443fa80dec330b3259",
+        "checkinCommit": "478a75ccd06c7a2549f95d1092bed5e43cc18e1c",
+        "delivery": "PENDING_READBACK"
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      }
     }
   },
   "dispatches": {
