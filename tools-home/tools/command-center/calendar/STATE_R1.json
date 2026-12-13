@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 68,
+  "revision": 69,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -848,7 +848,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T00:33:48.474861Z",
       "leaseUntil": "2026-12-13T00:53:48.474861Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -866,7 +866,20 @@
         "complete": true,
         "nextPageToken": null
       },
-      "coalescedRoutineRange": null
+      "coalescedRoutineRange": null,
+      "reconciliation": {
+        "at": "2026-12-13T01:37:00Z",
+        "nativeRunId": "f5e11bc8-2e74-8328-9434-44d99aee35f1",
+        "nativeCompletedAt": "2026-12-13T00:38:41.035444Z",
+        "source": "Native peek recent runs and previous actual run result; terminal inline dispatch records",
+        "dispatchRefs": [
+          "coord-engineering-recovery-20261213-002700",
+          "coord-catalog-recovery-20261213-003000"
+        ],
+        "finding": "Previous native run completed; its two saved dispatches were inline-only with unchanged target native IDs; previous result reports no expenditure, releases or schedule changes. No unresolved dispatch intent identified. Reconciled by same coordinator in later actual run; no replay and no claim of target execution."
+      },
+      "result": "Previous native run completed but final state write was absent; recovered terminal BLOCKED outcome from actual native result and dispatch receipts.",
+      "nextCondition": "Original owners claim eligible work; activation repair remains pending."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-12T23:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261212-234200-r67",
@@ -1199,6 +1212,29 @@
         "spending": 0
       },
       "completedAt": "2026-12-13T01:35:22.600Z"
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T01:17:58.000Z": {
+      "claimId": "coord-calendar-recovery-20261213-011758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T01:37:00Z",
+      "leaseUntil": "2026-12-13T01:57:00Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
+      "providerOccurrenceStart": "2026-12-12T00:00:00",
+      "slotStartUtc": "2026-12-13T01:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
+      "sourceStateBlobBeforeClaim": "56451d9e5fab93f26223147548d6909afd6c03a2",
+      "nativeRunId": "1b6ab2e8-3ec8-8333-b7c1-05d815a8fcfd",
+      "scope": "Bounded coordinator recovery; no cross-owner execution",
+      "scan": {
+        "from": "2026-12-12T21:45:31.734Z",
+        "through": "2026-12-13T01:33:48Z",
+        "complete": true,
+        "nextPageToken": null
+      }
     }
   },
   "dispatches": {
