@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 254,
+  "revision": 255,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -7122,7 +7122,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T14:33:49Z",
       "leaseUntil": "2026-12-13T14:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -7138,6 +7138,43 @@
         "through": "2026-12-13T14:33:49Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "nativeRunId": "3f690f69-a538-8324-8add-a550c8ba4ad7",
+      "result": "Own recovery executed: five current domain scans, seven matching live instances, complete pages; exact recovery instance and CAS verified. Registered 3 AgentMail threads (5 messages) and 4 Gmail bridges (7 messages) reconciled; no new feedback, R4 resolved, R7 open. Private checkpoint CAS readback verified. Dec12 daily report Sent reread, no duplicate. Fresh Command read and previous coordinator check-in saved verified. Native run metadata available via peek; Engineering R71 pre-phase only, original owner implementation pending; catalog overdue and inline-only invocation unchanged, no new dispatch.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T14:33:49Z",
+        "boardRead": {
+          "commit": "2e0c6f8eda400ad43b70822a8b59eb60c7766897",
+          "run": 49122455872,
+          "job": 151106649809,
+          "rev": "0166284bf4494e30000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-143349",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "R2 implementation and physical Android acceptance",
+        "Organic Facebook source/native controls",
+        "Overdue catalog and native activation phase",
+        "Independent daily report review"
+      ],
+      "nextAction": "Original owners process eligible work; new authenticated owner correction only after shared claim; no duplicate dispatch; preserve release/spending holds.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-141758",
+        "commit": "17e52947a7224e8058f75e510da846eadeb0cffa",
+        "status": "GITHUB_SAVED_BOARD_PENDING"
       }
     }
   },
@@ -8544,7 +8581,7 @@
     "storage": "2026-12-13T14:23:09.000Z",
     "engineering": "2026-12-13T14:23:21Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T13:33:49Z",
+    "recovery": "2026-12-13T14:33:49Z",
     "turkey": "2026-12-13T13:37:43Z",
     "resources": "2026-12-13T14:18:51Z",
     "distribution": "2026-12-13T12:37:23.612Z"
