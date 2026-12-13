@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 283,
+  "revision": 284,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -7808,7 +7808,9 @@
       "boardCheckin": {
         "eventId": "coord-calendar-recovery-checkin-20261213-151758",
         "commit": "0d5b0118e8fa0c93ce7ffb1993f17650aa5a3da8",
-        "status": "GITHUB_SAVED_BOARD_PENDING"
+        "status": "BOARD_READBACK_VERIFIED",
+        "workflowRun": 49128929153,
+        "readbackRef": "151127208680"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-13T14:42:00.000Z": {
@@ -7998,7 +8000,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T16:33:49Z",
       "leaseUntil": "2026-12-13T16:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -8015,6 +8017,41 @@
         "through": "2026-12-13T16:33:49Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "result": "Actual own due recovery: seven registered live instances across five domains, exact own event and CAS claim. Three AgentMail threads (5 messages) and four Gmail bridges (7 messages) reconciled; no new feedback or release approval; prior correction resolved, R7 open. Prior daily report Sent verified. Previous board check-in exact PUSH receipt verified; fresh board confirms Engineering R73 pre-phase recovery, R72 implementation remains pending. Fresh private Docs revision read returned HTTP429; private append/readback not verified; preserve prior feedback cursor. No duplicate send or dispatch.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T16:33:49Z",
+        "boardRead": {
+          "commit": "6f2c79fcbc55f079487339ab287b2fde48de41f6",
+          "run": 49135147807,
+          "job": 151147119349,
+          "rev": "01662866358b4810000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-153349",
+        "feedbackCursorUnchanged": true,
+        "privateReadback": false,
+        "dailyReport": "Dec12 Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "Transient Docs read quota HTTP429: fresh revision/checkpoint append not verified",
+        "FB/IG importer and R2 grid implementation, organic FB/native controls, Android acceptance, native activation timing, independent daily report review"
+      ],
+      "nextAction": "Fresh private revision and reconcile without advancing old feedback cursor until verified. Original owners continue corrective work; no duplicate dispatch or release.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-161758",
+        "commit": "ee7f111d349b852984d41f0ba2b4f180ee77ce3e",
+        "status": "GITHUB_SAVED_BOARD_PENDING"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T15:37:00.000Z": {
@@ -9716,7 +9753,7 @@
     "storage": "2026-12-13T16:23:08.000Z",
     "engineering": "2026-12-13T16:23:52Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T15:33:49Z",
+    "recovery": "2026-12-13T16:33:49Z",
     "turkey": "2026-12-13T15:39:27Z",
     "resources": "2026-12-13T15:18:51Z",
     "distribution": "2026-12-13T16:35:48Z"
