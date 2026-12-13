@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 383,
+  "revision": 384,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12023,7 +12023,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T23:50:52.059Z",
       "leaseUntil": "2026-12-14T00:10:52.059Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -12086,6 +12086,37 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-13T23:52:12.201Z",
+      "result": "Due FB/IG collection completed 23:51:32.746Z. Two queries; Facebook returned no rows (coverage missing, not zero views), Instagram 160 Reels/81,772 reported views; both exact responses unchanged over 62.64 minutes; actual audience activity unknown. Private source and Shared Operations verified, 54,018 UTF8 bytes and SHA256 4ec85f3a73d2e89a90d8e454051593d40d9dc98666b5a94d8b408441ca0c493b. Previous method and check-in PUSH receipts both persisted/readback verified. Current Command read verified; no assigned production review. No publication, spending or YT/TT work.",
+      "blockers": [
+        "Existing Facebook organic coverage, importer correction, tracker intake, independent review and native ad suspension remain unverified."
+      ],
+      "nextCondition": "Existing Engineering and authorized account owners retain importer, source intake and Facebook coverage repair; reconcile exact current Command receipts. No replay.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-234700",
+        "revision": "AHj4eMSObpQ4aeEtldgRXW-UUlxLs1KJ1tzzmTgVMAhHO_0-4K0-uxIF6PX-2uI32WF5rnK1SjeFdwifkfHBWyH8Bo4xasmofzgJbDm1zO4",
+        "verified": true
+      },
+      "boardRequests": {
+        "methodUseCommit": "713e56e9c44dadf07082c5772c493639ec9c7f71",
+        "checkinCommit": "a2b72da3b8ab1573c16cffd2ef0b4e6ad02f313e",
+        "delivery": "PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
       }
     }
   },
