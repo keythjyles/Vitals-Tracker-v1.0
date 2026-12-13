@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-aligned-velocity-r78-20261213-212700",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "SIGNED GS002 R78 | Original engineering owner, coordinator/GS00: verified main accounting, source parser and Metricool bridge remain at exact R76/R72/R74 blobs. New R2 integration defect: gs-performance-accounting.mjs blob 5224d4efc307185a0224ddc4b86d15fb8a2bfd68 widgetSummary lines49–69 exposes individual VPM but discards interval start and sums any recent row velocities unconditionally; R2 grid blob438ac900977c6855356ae9d6f7fee43656885215 requires aligned comparable intervals and same cohort for velocity changes. Four synthetic tests of exact numericSum expression: aligned 2+3=5 correct; disjoint 21:00–21:10 and 20:00–20:20 returns5 instead of unavailable; 2+missing returns2 without identifying partial cohort, not valid full-cohort total; all missing returns null correctly. This is isolated-expression evidence, not full-module/live test. Preserve each exact interval start/end, source/definition, prior interval, baseline and revision marker from math blob4260bc3dab42fd3649e029b89027b9d46db1ab77; compute all/FB/IG totals only on compatible aligned cohort; separately label valid partial/platform totals, unavailable mixed interval total, and matched cohort VPM delta. Do not alter historic receipts or current daily summary semantics by silently calling midnight gain grid Gain. R2 also requires 0→0 as neutral 0.0% and actual negative revisions retained with REV; preserve existing non-traffic revision guards and separate raw signed velocity from ordinary audience rate. Integrate alongside R70/R72/R74/R76, retain legacy widget contract and Stars; add exact aligned/disjoint/missing/zero/revision fixture and native/web interaction tests. No implementation, full runtime or live/device acceptance. R77 check-in persisted/readback verified job151224436468; current Command read exact job151248163382. No expenditure or duplicate dispatch.",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
