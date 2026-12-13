@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 73,
+  "revision": 74,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1218,7 +1218,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T01:37:00Z",
       "leaseUntil": "2026-12-13T01:57:00Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261212",
@@ -1234,6 +1234,56 @@
         "through": "2026-12-13T01:33:48Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "completedAt": "2026-12-13T01:41:05.123Z",
+      "result": "Actual bounded coordinator recovery executed. Reconciled previous completed native run and its stale RUNNING claim as BLOCKED, claimed current recovery. All five calendars scanned, eight matching confirmed current instances, future farm not due. Resource and GS04 requests returned inline with unchanged native run IDs. Catalog same-slot prior inline request preserved without replay. Current Storage/Engineering actual claims BLOCKED; Distribution in progress at observation, no dispatch. No borrowed ownership or external participant/media/publication/spending action.",
+      "sourceCoverage": {
+        "completeCalendarScanThrough": "2026-12-13T01:33:48Z",
+        "boardRead": {
+          "commit": "149ea5733a74c52333ead718752988f77775c740",
+          "workflowRun": 49051966808,
+          "job": 150882938347,
+          "rev": "0166279f2d029b50000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "bootstrapPreviouslyDone": true,
+        "platformFocus": {
+          "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+          "ownAdoption": true,
+          "observedOtherAdoption": [
+            "resources",
+            "storage",
+            "engineering"
+          ],
+          "engineeringGapEvent": "gs002-r58-platform-gate-gap-20261213"
+        },
+        "firstPageResolution": "green-cover-approved-saved-20261213-fc4bc3f0",
+        "dadxDecisionRef": "dadx-exact-decisions-20261213-250528a9"
+      },
+      "dispatchRefs": [
+        "coord-resources-recovery-20261213-012326",
+        "coord-turkey-recovery-20261213-004200"
+      ],
+      "blockers": [
+        "Target activation returns inline only; catalog unclaimed",
+        "Runtime platform gate mismatch and native queue coverage gaps"
+      ],
+      "nextCondition": "Original mapped owners claim eligible work; existing Engineering/GS00 repair activation and enforce FB/IG priority in actual preflight, preserve all approval/spend holds.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "dailyReport": "Not yet due at this run's observation; no send.",
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-011758",
+        "commit": "686748a3ca4c6dc384e1a41a8b5fc325fb5e060b",
+        "status": "PENDING_RECEIPT"
       }
     }
   },
@@ -2307,7 +2357,7 @@
     "storage": "2026-12-13T01:23:09.000Z",
     "engineering": "2026-12-13T01:31:25Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-12T23:25:05Z",
+    "recovery": "2026-12-13T01:33:48Z",
     "turkey": "2026-12-13T00:40:12Z",
     "resources": "2026-12-13T01:18:50Z",
     "distribution": "2026-12-13T00:41:30Z"
