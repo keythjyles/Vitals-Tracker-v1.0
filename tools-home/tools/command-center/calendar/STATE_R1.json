@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 61,
+  "revision": 62,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -990,7 +990,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T00:48:40.465Z",
       "leaseUntil": "2026-12-13T01:08:40.465Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -1007,7 +1007,29 @@
         "complete": true,
         "nextPageToken": null
       },
-      "recovery": "Coordinator native run completed 00:38:41Z; existing due recovery claim still RUNNING in state, no duplicate invocation; preserve for owner reconciliation."
+      "recovery": "Coordinator native run completed 00:38:41Z; existing due recovery claim still RUNNING in state, no duplicate invocation; preserve for owner reconciliation.",
+      "completedAt": "2026-12-13T00:50:14.773Z",
+      "result": "Three mapped queries completed; all 416 raw rows unchanged. Exact native private source readback verified. No broader completion claim.",
+      "sourceReceipt": {
+        "documentId": "1EZOGp7GhtvrRa3iqcI2T9oEWhUI-cXNleLwbW9YBBbQ",
+        "revision": "AIABs59xqJuL1VrcAx2c8dOB4IpXRyBjK09wcW7TvrchW7hKG_Vt5JskN2pxjh7A3eAeJOLU52bD03J5C4rmJTCkpMIDWRlrdSxNHCc7Kdw",
+        "observedAt": "2026-12-13T00:49:17.923Z",
+        "bytes": 130991,
+        "sha256": "e0cdb675fbb906821fc5be2ad2ccf9d04565549c499b5a23b9981e5ce3ae7699",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 3
+      },
+      "boardRequests": {
+        "methodUseCommit": "f20520f47ec42ac8e0201eb25f2ae8aafcab6a76",
+        "checkinCommit": "51511557c19caba94ec886e49edc0b32091b5cfa",
+        "delivery": "PENDING_READBACK"
+      },
+      "blockers": [
+        "Tracker intake, independent review and native advertising suspension not verified."
+      ],
+      "nextCondition": "Reconcile actual tracker intake and review; never repeat this slot. Next eligible new Calendar slot only.",
+      "releaseGate": "Unique cover and exact owner email approval; no release or spending."
     }
   },
   "dispatches": {
