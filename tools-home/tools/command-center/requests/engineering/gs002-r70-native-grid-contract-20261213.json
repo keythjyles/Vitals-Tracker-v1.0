@@ -1,0 +1,16 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "methodContext": {
+    "libraryVersion": "1.1.0",
+    "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+  },
+  "event": {
+    "id": "gs002-r70-native-grid-contract-20261213",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "SIGNED GS002 R70 | Targeted native integration plan: current main OverlayService.java blob cb288d3fad41a619e884b993c36ec01b35744c85 lines106–177 renders vertical KPI labels, 260dp default window, 8dp outer horizontal padding, and width controls; no six-column publication grid. Api.java blob65fc93ad61b6063577be575d07dfb72bb479f7c6 line14 uses existing authenticated /api/gs-performance/widget. Current accounting blob5224d4efc307185a0224ddc4b86d15fb8a2bfd68 lines49–69 already returns items with stable publicationId/platform/currentViews and vpm; however day is daily baseline, acceleration is slope not VPM percent and exact paired interval fields missing. Reuse the same authenticated route/pairing and selection-scoped cache; add backward-compatible dedicated grid projection with actual current/prior timestamps and Qty/Gain/Growth/VPM/VPM delta, coverage and aligned totals; preserve existing Stars, daily KPI, refresh, drag, notification, offline selection/dismiss/restoration behaviors. OverlayAcceptance.java blob90ce9c73b8f4f80087a2934dc083eef3dc3cbf6e lines104–134 checks only aggregate synthetic values; line195 verifies overlay above another app, lines203–232 verify width/selection/cache. Extend existing harness with FB/IG distinct same-title rows, actual zero/missing/revision, 6 visible single-line columns at 320/360/390/430 dp and 8dp horizontal outer margins, adaptive width at font scaling, no horizontal scroll, header sorting/filter/TOTAL, chart, and physical-device pairing/download evidence. Existing 260dp compact KPI mode may be retained separately; grid mode must satisfy current R2 contract, no silent substitution. No new app, network route, provider call, implementation, build or device claim. R69 check-in persisted/readback confirmed. Route through existing GS002 owner/GS00; no owner decision."
+  }
+}
