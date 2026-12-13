@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 250,
+  "revision": 251,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -8057,6 +8057,60 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "gs002-calendar-r71-recovery-20261213-142321",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "nativeRunId": "969a43ed-3b38-8332-8588-3e4e6144db5c",
+      "scan": {
+        "from": "2026-12-13T13:27:19Z",
+        "through": "2026-12-13T14:23:21Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true
+      },
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "latestElapsed": "2026-12-13T13:27:00.000Z",
+      "nextSlot": "2026-12-13T14:27:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "e079e1d549b64b95e8a988c8f8bca91daaedb0fe",
+        "run": 49121205085,
+        "job": 151102763077,
+        "status": "PENDING",
+        "priorVerifiedCoordinatorJob": 151087100545,
+        "priorVerifiedRev": "0166283fea54aaf0000000338214c31"
+      },
+      "priorReceipt": {
+        "commit": "a9e927d1830586edc3a672d51a77301b05e31724",
+        "job": 151085272784,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T13:30:47.155Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r71-20261213-142321",
+        "commit": "30587df506d46d92e99b48804155e01fb2e8930e",
+        "blob": "1644cd786ff8431986c893d1fb06cf088c81d196",
+        "status": "GITHUB_VERIFIED_BOARD_PENDING"
+      },
+      "recovery": {
+        "dueSlot": "2026-12-13T14:17:58Z",
+        "coordinatorLastRunId": "010c1065-0200-832d-9954-d2c722df315e",
+        "lastRunStatus": "completed",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE",
+        "nextCondition": "Actual coordinator run or changed supported native invocation route; no duplicate dispatch."
+      },
+      "lesson": "Native peek recovered exact run metadata after earlier get404. Bound state output before emission to avoid truncation. Initial own PUSH read logs404 while job in progress; no duplicate request.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   ],
   "targetDispatches": {
@@ -8377,7 +8431,7 @@
   "actionCursors": {
     "campaigns": "2026-12-13T13:49:25Z",
     "storage": "2026-12-13T13:23:10.000Z",
-    "engineering": "2026-12-13T13:27:19Z",
+    "engineering": "2026-12-13T14:23:21Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T13:33:49Z",
     "turkey": "2026-12-13T13:37:43Z",
