@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 225,
+  "revision": 226,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -7126,6 +7126,66 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "gs002-calendar-r69-recovery-20261213-122557",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "nativeRunId": "682397e1-59d0-8332-af62-45511031b7d9",
+      "scan": {
+        "from": "2026-12-13T11:27:06Z",
+        "through": "2026-12-13T12:25:57Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261213",
+        "inputEventVersion": "\"3594233528139198\""
+      },
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "latestElapsed": "2026-12-13T11:27:00.000Z",
+      "nextSlot": "2026-12-13T12:27:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "c29bcd44e09434bed8c9f1a43219a685b18d33a4",
+        "run": 49109410512,
+        "job": 151065508418,
+        "rev": "016628293d516640000000338214c31",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "note": "Live read verified after PAUSED check-in request; no new method use or adoption assertion in that submitted request."
+      },
+      "priorReceipt": {
+        "commit": "b1dc424a363e805e870ee97f322ed05fbf65df5d",
+        "job": 151048796163,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T11:31:02.698Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r69-20261213-122557",
+        "commit": "875da88da2b0adf92dcad8b499be2c166a8d9eee",
+        "blob": "56064a78f17318c72eb87878f16df690502541d1",
+        "status": "GITHUB_VERIFIED_BOARD_PENDING",
+        "workflowRun": 49109493884
+      },
+      "recovery": {
+        "dueSlot": "2026-12-13T12:17:58Z",
+        "coordinatorLastRunId": "fa59067d-d614-832b-92ae-daad62e5c098",
+        "lastRunStatus": "completed",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE",
+        "nextCondition": "Actual coordinator run or changed supported native invocation route; no duplicate dispatch."
+      },
+      "lesson": "Initial raw registry/state response oversized and truncated; corrected by separate README and selective field summaries. Direct HTTP DNS failed, matched PUSH fallback completed. No substantive legacy work before next due slot.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   ],
   "targetDispatches": {
@@ -7446,7 +7506,7 @@
   "actionCursors": {
     "campaigns": "2026-12-13T11:49:52Z",
     "storage": "2026-12-13T11:23:08.000Z",
-    "engineering": "2026-12-13T11:27:06Z",
+    "engineering": "2026-12-13T12:25:57Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T11:33:48Z",
     "turkey": "2026-12-13T11:38:48Z",
