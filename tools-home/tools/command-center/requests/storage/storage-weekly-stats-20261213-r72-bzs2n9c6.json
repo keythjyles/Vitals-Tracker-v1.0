@@ -1,0 +1,164 @@
+{
+  "schema": "GS-Command-Request-1",
+  "operation": "storage",
+  "automationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+  "sessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+  "event": {
+    "id": "storage-weekly-stats-20261213-r72-bzs2n9c6",
+    "type": "message",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Own R72 weekly metadata reconciliation; PARTIAL provider coverage, not cleanup completion. Dropbox p01 timeout reconciled to exact private COMPLETED operation fingerprint120c962b52f91341845e8c111200a003d9b050d6dace84e7a76c19d93acf9a14 and current public receiptId; do not replay. Private owner-only checkpoint Drive1YPocg9bgHEt2KNDQ5f_P3IaYY_oshkFJ,5675956B,SHA256f747b8bbfece1536c33fd4cbc4d58fbd6e172b5f26a36260976e29d4c1c2b533 independently read back,sharedfalse/soleowner. All provider metadata and exact cursors remain private; public aggregate counts only. Cleanup restart remains unverified: no removal, zero new measured production reclamation; historical11268096B fixture/restored amount excluded from production savings. Current scopes differ from Dec6 baselines: no growth/savings trend inferred. Preserve all active families, sources/finals/narration/covers/dependencies. Resume saved cursors on next own due action; daily report next existing run at/after14CT after Sent reconciliation."
+  },
+  "storage": {
+    "action": "ingest",
+    "data": {
+      "providers": {
+        "library": {
+          "totalStorageUsedBytes": null,
+          "availableCapacityBytes": null,
+          "capacityBytes": null,
+          "observedAt": "2026-12-13T19:23:08Z",
+          "quotaEvidence": "Logical metadata only; no current account quota, allocation reclamation or comparable savings trend measured.",
+          "indexComplete": false,
+          "access": "metadata-read-verified",
+          "scope": "Fresh weekly partial native Library listing:40 pages/7954 files; exact continuation private. Mounted external providers excluded; prior complete Dec6 scope is historical.",
+          "indexedFileCount": 7954,
+          "indexedKnownBytes": 57407897209,
+          "unknownSizeFiles": 0,
+          "scanCursorPresent": true,
+          "inventoryTotals": {
+            "files": 7954,
+            "knownBytes": 57407897209,
+            "unknownSizeFiles": 0,
+            "complete": false
+          },
+          "accessGaps": [
+            "Partial listing; remaining pages not inspected",
+            "No hashes, prior versions, Trash or quota inspected",
+            "No classification, preservation or cleanup eligibility inferred"
+          ]
+        },
+        "google_drive": {
+          "totalStorageUsedBytes": null,
+          "availableCapacityBytes": null,
+          "capacityBytes": null,
+          "observedAt": "2026-12-13T19:23:08Z",
+          "quotaEvidence": "Logical metadata only; no current account quota, allocation reclamation or comparable savings trend measured.",
+          "indexComplete": false,
+          "access": "metadata-read-verified",
+          "scope": "Fresh partial recursive My Drive metadata:13 pages/account,93+1345 unique files,33+75 pending folders/queues. Both shared-drive lists empty; not all shared/orphan/trash storage.",
+          "indexedFileCount": 1438,
+          "indexedKnownBytes": 6503950547,
+          "unknownSizeFiles": 5,
+          "scanCursorPresent": true,
+          "inventoryTotals": {
+            "files": 1438,
+            "knownBytes": 6503950547,
+            "unknownSizeFiles": 5,
+            "complete": false
+          },
+          "accessGaps": [
+            "108 folder queues remain private; traversal incomplete",
+            "Listing does not expose content hashes; no media fetched",
+            "Historical master-folder access hold and production preservation checks unchanged"
+          ]
+        },
+        "scratch": {
+          "totalStorageUsedBytes": null,
+          "availableCapacityBytes": null,
+          "capacityBytes": null,
+          "observedAt": "2026-12-13T19:23:08Z",
+          "quotaEvidence": "Logical metadata only; no current account quota, allocation reclamation or comparable savings trend measured.",
+          "indexComplete": true,
+          "access": "current-local-metadata-only",
+          "scope": "Visible regular files under /workspace/scratch and /tmp; excludes hidden paths,symlinks,dependencies,caches,build outputs.2205 files,2.969337064 decimal GB; metadata only, no fresh hashes.",
+          "indexedFileCount": 2205,
+          "indexedKnownBytes": 2969337064,
+          "unknownSizeFiles": 0,
+          "inventoryTotals": {
+            "files": 2205,
+            "knownBytes": 2969337064,
+            "unknownSizeFiles": 0,
+            "complete": true
+          },
+          "accessGaps": [
+            "Ephemeral/shared scope differs from historical host; no storage savings/trend inferred",
+            "No current machine quota or allocation reclamation measured",
+            "Historical11268096B fixture/restored amount is not production savings"
+          ]
+        },
+        "github": {
+          "totalStorageUsedBytes": null,
+          "availableCapacityBytes": null,
+          "capacityBytes": null,
+          "observedAt": "2026-12-13T19:23:08Z",
+          "quotaEvidence": "Logical metadata only; no current account quota, allocation reclamation or comparable savings trend measured.",
+          "indexComplete": true,
+          "access": "current-tree-metadata-verified",
+          "scope": "Current main tree959d1d053f7e204e40e2749424927781e89ad25c only;1458 blobs,484007847 logical bytes; tree not truncated.",
+          "indexedFileCount": 1458,
+          "indexedKnownBytes": 484007847,
+          "unknownSizeFiles": 0,
+          "inventoryTotals": {
+            "files": 1458,
+            "knownBytes": 484007847,
+            "unknownSizeFiles": 0,
+            "complete": true
+          },
+          "accessGaps": [
+            "Git history,LFS object contents,workflow artifacts and billed quota excluded"
+          ]
+        },
+        "render": {
+          "totalStorageUsedBytes": null,
+          "availableCapacityBytes": null,
+          "capacityBytes": null,
+          "observedAt": "2026-12-13T19:23:08Z",
+          "quotaEvidence": "Logical metadata only; no current account quota, allocation reclamation or comparable savings trend measured.",
+          "indexComplete": false,
+          "access": "service-metadata-only",
+          "scope": "Existing accessible GS service metadata rechecked; unrelated private service metadata excluded.",
+          "accessGaps": [
+            "No connected disk/file inventory or quota surface; storage remains unknown",
+            "No service mutation,deploy or spend"
+          ]
+        },
+        "descript": {
+          "totalStorageUsedBytes": null,
+          "availableCapacityBytes": null,
+          "capacityBytes": null,
+          "observedAt": "2026-12-13T19:23:08Z",
+          "quotaEvidence": "Logical metadata only; no current account quota, allocation reclamation or comparable savings trend measured.",
+          "indexComplete": false,
+          "access": "project-and-media-reference-metadata-verified",
+          "scope": "Complete current34-project list and34 detail reads;41 media references,40 compositions,3 publishes. References are not unique physical file accounting; bytes/quota unknown.",
+          "accessGaps": [
+            "Nine initial rate limits resolved by one sequential read-only retry",
+            "Provider references do not expose physical bytes/hashes/quota",
+            "No transcripts or media fetched; original narration/source packages retained"
+          ]
+        },
+        "heygen": {
+          "totalStorageUsedBytes": null,
+          "availableCapacityBytes": null,
+          "capacityBytes": null,
+          "observedAt": "2026-12-13T19:23:08Z",
+          "quotaEvidence": "Logical metadata only; no current account quota, allocation reclamation or comparable savings trend measured.",
+          "indexComplete": false,
+          "access": "bounded-metadata-read-verified",
+          "scope": "Native video first10 with continuation;9 private avatar groups;7 private voices complete;1 auxiliary job appears on lipsync/translation surfaces and must be deduplicated. New project/file surfaces returned empty but do not prove account empty.",
+          "scanCursorPresent": true,
+          "accessGaps": [
+            "Native video continuation and avatar-look enumeration pending",
+            "Provider physical sizes/hashes/quota unavailable",
+            "No generation,downloads or credit spending"
+          ]
+        }
+      }
+    }
+  }
+}
