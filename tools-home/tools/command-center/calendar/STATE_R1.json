@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 194,
+  "revision": 195,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5083,6 +5083,48 @@
         "spending": 0,
         "scheduling": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-13T09:47:00.000Z": {
+      "claimId": "gs05-calendar-20261213-094700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T09:48:56.914Z",
+      "leaseUntil": "2026-12-13T10:08:56.914Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-13T09:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "cb38eeadd65c9de27db11e60b750ebc75285356a",
+      "scope": "Due FB/IG source collection only; no YT/TT, spending or publication",
+      "scan": {
+        "from": "2026-12-13T08:47:13.390Z",
+        "through": "2026-12-13T09:47:28Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "recovery": "Coordinator 09:17:58 slot terminal BLOCKED; unchanged inline-only dispatch route not repeated.",
+      "boardRead": {
+        "commit": "017ddd21b19ad005e4990c8fefef1e74328a61b5",
+        "job": 151018789897,
+        "rev": "0166280c6f64fdc0000000338214c31"
+      },
+      "priorReceipts": {
+        "methodUse": {
+          "job": 151001434525,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "checkin": {
+          "job": 151001456440,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-13T08:49:52.909Z"
+        }
+      }
     }
   },
   "dispatches": {
@@ -6279,7 +6321,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T08:47:13.390Z",
+    "campaigns": "2026-12-13T09:47:28Z",
     "storage": "2026-12-13T09:23:09.000Z",
     "engineering": "2026-12-13T09:30:57Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
