@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-grid-cohort-r67-20261213-102700",
+    "type": "message",
+    "task": "GS-002",
+    "supportOnly": true,
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "R67 signed Engineering support for original owner/GS00: current main accounting blob 5224d4efc307185a0224ddc4b86d15fb8a2bfd68, route blob 2d969c5fe792f7002a9424de598ea5d4aed0de5b. widgetSummary returns only latest observedAtUtc, vpm and acceleration (slope, not percent), then numericSum(items.map(x=>x.vpm)) without interval alignment. /summary labels this aggregateNativeVpm. Existing dailyDelta uses midnight/partial day, not preceding matching observation; do not reuse it as R2 Gain. Synthetic extracted sum fixtures: [{\"case\":\"aligned\",\"intervals\":[[\"10:00\",\"10:10\"],[\"10:00\",\"10:10\"]],\"values\":[10,5],\"expected\":15,\"actual\":15},{\"case\":\"different boundaries\",\"intervals\":[[\"10:00\",\"10:10\"],[\"10:05\",\"10:15\"]],\"values\":[10,5],\"expected\":null,\"actual\":15},{\"case\":\"actual zero\",\"intervals\":[[\"10:00\",\"10:10\"],[\"10:00\",\"10:10\"]],\"values\":[0,0],\"expected\":0,\"actual\":0},{\"case\":\"unknown excluded\",\"intervals\":[[\"10:00\",\"10:10\"],null],\"values\":[10,null],\"expected\":10,\"actual\":10}]. Mixed boundaries falsely yield 15 where R2 combined VPM requires unavailable; actual zero retained, known subset requires coverage disclosure. This is an extracted-expression diagnostic, not full-module runtime or device acceptance. Preserve disjoint scope/source selection and daily widget semantics; add dedicated grid cohort data with exact previous/current interval boundaries, count coverage, aligned current and preceding cohort, signed revisions, explicit 0/NEW/unknown, and matching-baseline growth. Do not merge different sources or convert slope to VPM delta percent. Original owner must implement/test, with no rebuild/deploy or provider effects in this run."
+  }
+}
