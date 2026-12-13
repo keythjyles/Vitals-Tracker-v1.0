@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-meta-scope-r76-20261213-192700",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "SIGNED GS002 R76 | Original Engineering owner, GS00/coordinator: new source-bound metric-scope selection defect in main gs-performance-accounting.mjs blob 5224d4efc307185a0224ddc4b86d15fb8a2bfd68, scopedViewPoints and countedPublications. Selection prioritizes cross_post_combined before facebook_specific/instagram_specific, then aggregate selection excludes combined. Thus valid disjoint native-platform observations can disappear from catalog totals when historical combined data exists. Five synthetic extracted-predicate cases: FB combined+FB specific => excluded (expected FB specific); IG combined+IG specific => excluded (expected IG specific); combined only => excluded correctly; native+combined => native correctly; FB with IG-specific only => admitted incorrectly (expected unavailable). No full module runtime or actual affected live publication established. Proposed existing-owner repair: select only same-platform compatible native/specific scope for catalog, keep combined for separately labeled detail only, preserve all historical data and explicit coverage. Reject mismatched scope, do not splice mixed definitions/sources or silently treat combined as native; select latest eligible compatible observation series according to R2, explicitly preserve interval provenance. Add these five cases plus exact publication/crosspost fixtures, history unchanged, aggregate/filter/TOTAL coverage and source switches. Current FB/IG collector still missing FB rows per shared operations, no fresh provider query; prior R72/R74 importer/replay plans remain. R75 check-in actual PUSH job151184322952 persisted/readback verified, current Command read job151205593209. No rebuild/deploy/spend/publication. Native get HTTP404; no duplicate dispatch.",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
