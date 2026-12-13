@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 318,
+  "revision": 319,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9489,7 +9489,7 @@
       "scope": "Own due weekly metadata reconciliation under original provider scopes; cleanup mutation remains held"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T19:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r76-20261213-192700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -9514,7 +9514,37 @@
       },
       "coalescedRoutineRange": "18:27Z unclaimed; latest elapsed 19:27Z only; R74 mismatch retained.",
       "scope": "Source-bound engineering integration/test plan only, no rebuild/deploy/generation or provider write",
-      "recovery": "Native get HTTP404; no dispatch while state unknown; prior inline route unchanged."
+      "recovery": "Native get HTTP404; no dispatch while state unknown; prior inline route unchanged.",
+      "completedAt": "2026-12-13T19:31:22.023Z",
+      "result": "R76 source-bound scope selection defect: combined Meta scope takes priority over platform-specific data, then combined excluded in aggregate; wrong-platform specific scope admitted. Five synthetic extracted-predicate fixtures, three failures. No full-module test or live affected population established. Signed plan and separate check-in committed with immutable readback. R75 check-in receipt persisted/readback verified. Current Command read verified. No provider writes, deployment, spending or native dispatch; native status route HTTP404. Oversized tool output narrowed after truncation.",
+      "receiptRefs": [
+        "6b781f46249235aeaa5c3d20ad7c3f58e07f2075",
+        "0847175dd24687ebf98f42dafd86bf8bf335744c"
+      ],
+      "sourceCoverage": {
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "boardRev": "0166288783db36d0000000338214c31",
+        "boardReadJob": 151205593209,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "priorCheckinJob": 151184322952,
+        "priorCheckinPersisted": true,
+        "priorCheckinSavedAt": "2026-12-13T18:26:48.896Z",
+        "messageBlob": "1be540bde119a44572a5b0c34a740a08842fe04d",
+        "checkinBlob": "389a5d7d2cc83a52dcadb2fe00face3aac28ce61",
+        "messageDelivery": "PENDING",
+        "checkinDelivery": "PENDING"
+      },
+      "nextCondition": "Original owner implements platform-compatible metric scope selection together with FB/IG ingestion and held-source replay, R2 grid and independent live/device acceptance; reconcile exact R76 PUSH receipts without replay. No duplicate dispatch.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
