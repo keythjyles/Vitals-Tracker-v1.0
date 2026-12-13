@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-r75-20261213-182409",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "text": "R75 bounded recovery only. Five private calendar domains read through native execution boundary 18:24:09Z, complete pages; current engineering daily instance and hourly cadence match. Latest elapsed phase 17:27Z; prior R74 actually claimed17:27:27Z and completed17:28:41Z in native run scheduled17:27Z, but its stored occurrence key says16:27Z. Preserve original terminal evidence; do not repeat R74 or claim a future18:27Z slot from this earlier scan. Record additive mismatch reconciliation in shared state. R74 signed replay-defect message exact PUSH persisted/readback verified job151164423654 and current Command event observed; separate check-in job151164520471 cancelled, current own lastCheckin remains R73. Fresh Command read job151183887346 rev0166287e48d18720000000338214c31; current methods read. Coordinator actual native completed17:39:44Z; existing inline-only recovery route unchanged, no dispatch. Fresh private operations record read; current collection still lacks FB rows. No implementation, provider write or expenditure. Direct HTTP failed, verified GitHub fallback succeeded; large board output narrowed using actual object types.",
+    "blockers": "Original GS002 implementation and independent acceptance pending; R74 occurrence key mismatch retained with additive reconciliation, and R74 check-in cancelled. No native activation route change.",
+    "nextAction": "Original owner implements exact FB/IG schema and held-source replay, then R2 native/web grid and independent acceptance. Future calendar claims compute latest elapsed phase from fresh scan and verify key, slotStart and actual claim time before CAS; preserve original historical receipts. Verify this exact new check-in without replaying the canceled R74 event.",
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
