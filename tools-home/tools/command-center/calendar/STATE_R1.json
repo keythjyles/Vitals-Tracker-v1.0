@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 377,
+  "revision": 378,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -11691,7 +11691,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "RECONCILE",
       "claimedAt": "2026-12-13T23:24:33Z",
       "leaseUntil": "2026-12-13T23:44:33.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
@@ -11708,7 +11708,162 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Own incomplete metadata continuation; preserve completed native inventory and delivered report; cleanup held"
+      "scope": "Own incomplete metadata continuation; preserve completed native inventory and delivered report; cleanup held",
+      "completedAt": "2026-12-13T23:34:14Z",
+      "result": "Own due metadata continuation partly completed: Drive96folder pages and10moreHeyGen video records saved/readback verified. Dropboxp05 delivery timed out; saved native listing reached complete5pages/cursornull, but original final operation journal and public receipt remain absent across repeated exact reads. Preserve action-wide uncertainty barrier; no retry, no p06/newrootlisting or further storage-index writes. Current new provider aggregates staged privately, not claimed ingested. Own check-in saved/readback verified. Cleanup/report method holds retained. No media download/generation, cleanup, new measured production savings, email, spending, publication, settings/identity/enabled/schedule changes; no DONE.",
+      "actionWideBarrier": true,
+      "barrierReason": "Known p05 page-save/root-listing completion with absent final original operation receipt; lease expiry/new slot never clears this.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r76-bzs2n9c6",
+        "commit": "9560e8937ae2077619abe20f003f9ca0f0525977",
+        "runId": 49179266374,
+        "jobId": 151288054575,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "016628c5694d4ef0000000338214c31",
+        "savedAt": "2026-12-13T23:32:23.281Z"
+      },
+      "privateCheckpoint": {
+        "provider": "google_drive",
+        "id": "1YPocg9bgHEt2KNDQ5f_P3IaYY_oshkFJ",
+        "bytes": 14516332,
+        "sha256": "8f651a24bb70c37749a9b0a0ae6fa4102faffb36076dc00a6dcc6e2d0ee7d3f7",
+        "hashSizeReadbackVerified": true,
+        "shared": false,
+        "soleOwnerVerified": true,
+        "metadataOnly": true,
+        "opaqueCursorsAndUnrelatedMetadataPrivate": true,
+        "pendingProviderAggregatesSaved": true
+      },
+      "weeklyCoverage": {
+        "library": {
+          "files": 9352,
+          "pages": 47,
+          "complete": true,
+          "notRepeated": true,
+          "scope": "Previously completed native listing only"
+        },
+        "google_drive": {
+          "newPagesPerAccount": 48,
+          "pagesPerAccount": 97,
+          "totalPages": 194,
+          "primaryFiles": 12885,
+          "secondaryFiles": 1543,
+          "combinedUniqueFiles": 14428,
+          "knownLogicalBytes": 80002423881,
+          "unknownSizeFiles": 5,
+          "pendingFolderQueues": 256,
+          "complete": false,
+          "privateQueuesSaved": true,
+          "noMediaDownloadsOrFreshHashes": true,
+          "noQuotaGrowthSavingsInference": true
+        },
+        "heygen": {
+          "newListedVideoReferences": 10,
+          "listedVideoReferences": 40,
+          "videoPages": 4,
+          "complete": false,
+          "privateCursorSaved": true,
+          "physicalBytes": null,
+          "noGeneration": true
+        }
+      },
+      "pendingProviderStats": {
+        "storagePanelUpdated": false,
+        "ingestAttempted": false,
+        "reason": "Same-index writes held pending original p05 final-operation reconciliation",
+        "google_drive": {
+          "files": 14428,
+          "knownLogicalBytes": 80002423881,
+          "unknownSizeFiles": 5,
+          "complete": false
+        },
+        "heygen": {
+          "listedVideoReferences": 40,
+          "complete": false
+        }
+      },
+      "dropboxFinalizationGap": {
+        "operationId": "storage-weekly-dropbox-20261213-p05-bzs2n9c6",
+        "requestPath": "tools-home/tools/command-center/requests/storage/storage-weekly-dropbox-20261213-p05-bzs2n9c6.json",
+        "sourceCommit": "51504a9d3f201ad3410aba2acc000f1e5e8ccd34",
+        "workflowRun": 49178616118,
+        "workflowJob": 151285911650,
+        "workflowResult": "TimeoutError23:26:57Z; no rerun",
+        "maxPages": 1,
+        "priorP04CompletedVerifiedBeforeCall": true,
+        "knownPageSaveEffect": true,
+        "listingPages": 5,
+        "listingFiles": 9569,
+        "listingKnownLogicalBytes": 834189651,
+        "listingComplete": true,
+        "cursorPresent": false,
+        "observedIndexRev": "016628c44d25abe0000000338214c31",
+        "indexUpdatedAt": "2026-12-13T23:27:26.772Z",
+        "indexProviderModifiedAt": "2026-12-13T23:27:29Z",
+        "sameRevisionConfirmedThrough": "2026-12-13T23:32:01Z",
+        "finalOperationPresent": false,
+        "publicStorageReceiptPresent": false,
+        "exactPrivateAndPublicReadsRepeated": true,
+        "priorP01P04AndDec6ReceiptsPreserved": true,
+        "neverReplay": [
+          "originalDec6scan",
+          "weeklyp01",
+          "weeklyp02",
+          "weeklyp03",
+          "weeklyp04",
+          "weeklyp05"
+        ],
+        "doNotStartP06OrRestartCompletedRootListing": true,
+        "nextCondition": "Bounded original-operation reconciliation only: inspect exact workflow/source intent, current private operation journal and publicreceiptIds. Establish supported finalization/effect receipt without scan_dropbox/restart; retain RECONCILE if absent. Existing GS00/Engineering may repair exact idempotent finalization within original roles; never fabricate receipt or bypass barrier."
+      },
+      "sourceStorage": {
+        "catalogRecords": 13995,
+        "knownLogicalBytes": 51398423873,
+        "cleanupCandidates": 0,
+        "noWasteOrQuotaInferred": true
+      },
+      "reporting": {
+        "reportId": "GS-STORAGE-20261213-D01",
+        "priorVerifiedSentReceiptPreserved": true,
+        "priorRecipientGmailId": "1a271184f8708dc3",
+        "newEmail": 0,
+        "neverResend": true,
+        "independentMethodReview": "CORRECTIONS: actual recipient client rendering/accessibility remains UNOBSERVED; plaintext delivery and exact sources previously passed",
+        "noSelfReviewOrDone": true
+      },
+      "privateOpsRead": {
+        "modifiedAt": "2026-12-13T23:21:04.316Z",
+        "revision": "AHj4eMR3xJc8CNXjll8rvt3PPuq9XwgktkkzEPVoWnzHIj-Q-2rJAETegZmG6CboCdviNK7Y2E91X_sNTtW6LlhnyaavprRdeGgFbmW7mcc",
+        "storageRestartVerified": false
+      },
+      "recoveryRead": {
+        "nativeRunId": "5b2a6140-3900-832e-9745-5a38da42be89",
+        "completedAt": "2026-12-13T22:36:43.443096Z",
+        "priorRecoveryClaimStillRunningAtSource": true,
+        "preserveOriginalActorReconciliation": true,
+        "knownInlineLimitationUnchanged": true,
+        "duplicateInvocation": false
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "blockers": "Original Dropboxp05 final operation receipt missing despite page5/root-listing completion persisted. Storage index writes and later storage slots stay RECONCILE until exact original operation/effects finalized by supported reconciliation; never restart. Cleanup-specific restart/preservation/dependency/retention/independentmanifest still absent. Drive/HeyGen inventories partial; accountquota unknown.",
+      "nextCondition": "Bounded recovery first: read originalp05request/workflow and current privateindex/publicreceiptIds. Exactp05operation must be reconciled without calling scan_dropbox again; completed listing5pages9569files/cursornull prohibits p05/p06/root-restart as a recovery shortcut. Retain known saved-page effect and pending final journal; use existing GS00/Engineering only if supported finalization repair is needed, no fabricated receipt or new worker. After barrier actually resolves, synchronize staged Drive14428files80002423881knownB and HeyGen40references stats, then resume saved Drive256queues/HeyGen token. NativeLibrary complete. Preserve cleanup holds, actual Dec13D01receipt/no resend and independentreport client/accessibility limits.",
+      "providerEffects": {
+        "newEmail": 0,
+        "mediaDownloads": 0,
+        "generation": 0,
+        "cleanup": 0,
+        "newVerifiedProductionReclaimedBytes": 0,
+        "currentCumulativeRetainedProductionSavings": null,
+        "historicalFixtureSavingsExcluded": true,
+        "spending": 0,
+        "publication": 0
+      },
+      "automationStatePreserved": true,
+      "transientRecoveryPending": true
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T23:27:00.000Z": {
       "state": "BLOCKED",
@@ -13602,7 +13757,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T22:47:21.117Z",
-    "storage": "2026-12-13T22:23:08Z",
+    "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-13T23:30:53Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T21:33:48Z",
