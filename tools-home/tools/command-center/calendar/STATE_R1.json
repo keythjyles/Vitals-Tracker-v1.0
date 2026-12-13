@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 319,
+  "revision": 320,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -10858,6 +10858,79 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "distribution-r295-recovery-20261213-193350",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "nativeRunId": "dc826244-c774-8324-b884-0fc5499bbaba",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-13T18:41:17Z",
+        "through": "2026-12-13T19:33:50Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true
+      },
+      "latestElapsed": "2026-12-13T18:37:00.000Z",
+      "nextSlot": "2026-12-13T19:37:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "87881c7a9ef4f896e6920b9d078f0da018409bfe",
+        "run": 49154090804,
+        "job": 151207486105,
+        "rev": "0166288fd0de7af0000000338214c31"
+      },
+      "priorReceipt": {
+        "job": 151190165968,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T18:44:10.898Z"
+      },
+      "recovery": {
+        "coordinatorRunId": "c41124ca-ecd8-8333-85b2-b829456588f4",
+        "nativeStatus": "in_progress",
+        "dispatch": "WITHHELD_ACTIVE_RUN"
+      },
+      "originalActorReceipt": {
+        "actor": "GS-A0-20261212T204424963Z-65558BE3",
+        "observedCheckin": "2026-12-13T19:32:31.837Z",
+        "newInvitesMinimum": 1298,
+        "priorInvites": 200,
+        "uncertainAdditionalMax": 20,
+        "newReplies": 119,
+        "receiptBlob": "2b7b6ab3bc4776e754dd89f7b19ae702b0750c8d",
+        "uniqueReplyIds": 119,
+        "completeReceiptRows": 119,
+        "emailReadback": {
+          "inbox": true,
+          "noAttachment": true,
+          "replyTextsMatched": 119,
+          "exactReplyIdsInPlainBody": 0
+        },
+        "originalActorAuditOngoing": true
+      },
+      "checkin": {
+        "eventId": "distribution-recovery-checkin-20261213-193350-r295",
+        "commit": "a815b8431857b667c1a77c3597aeeffbf5a9b1b7",
+        "blob": "f685e81ac66112d59a866040db673c2e6726607a",
+        "jobId": 151207903908,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "coordination": {
+        "eventId": "distribution-reply-receipt-audit-20261213-r295",
+        "commit": "8456815891851dcb935fd84c3c619708bc6da89d",
+        "status": "REQUEST_SUBMITTED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "replies": 0,
+        "invitations": 0,
+        "publication": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "No new due action at observation; original actor continues exact native audits; preserve prior uncertain group and receipt reporting defect, no duplicate email; scheduled native binding repair unchanged. Do not advance other cursors."
     }
   ],
   "targetDispatches": {
