@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 53,
+  "revision": 54,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1657,7 +1657,7 @@
     },
     "Automation_f133af10d8308191b453d665715f92c6": {
       "reservationId": "coord-catalog-recovery-20261213-003000",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "catalog",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/catalog/2026-12-13T00:30:00.000Z",
       "eventId": "74bdda75ccd740869c7c5b4501afc20a_20261213T003000Z",
@@ -1674,7 +1674,26 @@
         "completed_at": "2026-12-12T00:56:55.208585Z"
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
-      "scope": "Mapped existing social catalog monitoring only; no Shopify listing ownership, release or spending."
+      "scope": "Mapped existing social catalog monitoring only; no Shopify listing ownership, release or spending.",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "c67fae3b-6cf4-832b-9dac-5665efc46eeb",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-12T00:30:00Z",
+        "started_at": "2026-12-12T00:54:02.311141Z",
+        "completed_at": "2026-12-12T00:56:55.208585Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b1b46f3-4d10-83e9-a893-22d68e5f07d9"
+        }
+      },
+      "result": "Inline instructions returned; coordinator did not adopt catalog owner identity or perform target substantive work.",
+      "nextCondition": "Actual catalog runner must claim this due occurrence; no duplicate invocation of exact slot."
     }
   },
   "actionCursors": {
