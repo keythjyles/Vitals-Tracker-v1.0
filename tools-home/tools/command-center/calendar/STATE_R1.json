@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 153,
+  "revision": 154,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -3655,7 +3655,7 @@
       "receiptNote": "Exact current PUSH board-delivery jobs queued; reconcile these job IDs without duplicate submission."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-13T06:23:26.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "resources-calendar-20261213-bacc82c1",
       "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
       "nativeRunId": "bacc82c1-fc24-8325-9d2b-e8f0571bb4ef",
@@ -3674,7 +3674,24 @@
         "through": "2026-12-13T07:18:50Z",
         "complete": true
       },
-      "scope": "Own resource oversight; prior exact claim reconciled by native completed receipt and private checkpoint; coordinator last native completion 06:40:39Z, no changed inline-only activation route; no duplicate invocation."
+      "scope": "Own resource oversight; prior exact claim reconciled by native completed receipt and private checkpoint; coordinator last native completion 06:40:39Z, no changed inline-only activation route; no duplicate invocation.",
+      "observedAt": "2026-12-13T07:18:50Z",
+      "completedByActor": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "result": "Mapped oversight executed; prior stale claim reconciled against exact native completed receipt and private checkpoint. vidIQ 496 unchanged, Shopify exact 0, commercial M4 CRITICAL 34 leads and native/collection coverage gap. Two Gmail and two GS AgentMail bounded reads no matches. Original Blue Angels creator produced R7 preserving continuous picture stream; final same-job review submitted, still in progress at 07:04Z, owner-selected cover under review. No duplicate submission. Own Gemini browser binding unavailable and direct board read inaccessible; current repository instructions/methods read and private checkpoint verified. FB/IG scope and holds retained.",
+      "receiptRefs": [
+        "GS-RESOURCE-WATCHDOG-20261213T071850Z",
+        "Shared Operations second-account readback revision AHj4eMT4XLuWV7Iep3eVzjzwrl4NIHEDnmjtMgPN0hKW5qNndzvgLOVNLUIdOazEWbNH4Q4Ta7x2g6MuHJxxsAsQPMxMB942rhIjE38yBsY",
+        "Claim commit 4c96c25c1335e4ffb6c8b539933cae0877f74da2"
+      ],
+      "nextCondition": "Original creator returns exact review and delivery; existing engineering/analytics/commercial owners resolve source, supplier and monitoring gaps; own permitted Gemini binding. No repeat of known inline-only coordinator invocation.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
