@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 91,
+  "revision": 92,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1721,7 +1721,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T02:49:27.805Z",
       "leaseUntil": "2026-12-13T03:09:27.805Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -1751,7 +1751,46 @@
           "youtube",
           "tiktok"
         ]
-      }
+      },
+      "completedAt": "2026-12-13T02:51:11.309Z",
+      "result": "FB/IG scope applied; 2 data queries, FB Reels zero returned rows (not zero audience), IG159 raw rows identical to 00:47Z. Private native source exact JSON/readback/sole ownership verified. No broader completion claim.",
+      "sourceReceipt": {
+        "documentId": "1mEVkE4qOXeGYZkcb0iMq66qHaKitEKS7d5bY_4Ykrgc",
+        "revision": "AIABs58wweT7KVhesVEkNwXRz6KXoUaa4466QqGph36AAuFVJVceIDwADRT2rErXH6khp3Gfh_9vdrJmMl-Hy1diT9vA6t_eeSfmpYfLQ-Q",
+        "started": "2026-12-13T02:49:58.025Z",
+        "observedAt": "2026-12-13T02:49:58.919Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-13T02:49:58.467Z",
+          "instagram": "2026-12-13T02:49:58.919Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 159
+        },
+        "bytes": 53593,
+        "sha256": "3194088c1bb251d8652a97a48b3aff303621b04cc2605b31c7da11f5c9b078f4",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2,
+        "metadataQueryCount": 1
+      },
+      "boardRequests": {
+        "methodUseCommit": "ad679d61aac39200456bf80831ac9b3d9a95a195",
+        "checkinCommit": "c8b0eacb7129a84d02776f65d44c5c0313046d68",
+        "coordinatorMessageCommit": "f1474b23b76c3a3c923720f89aa78fc9cea4ba6d",
+        "delivery": "PENDING_READBACK"
+      },
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-024700",
+        "verified": true
+      },
+      "blockers": [
+        "Facebook source returned no rows despite available definitions.",
+        "Current main importer has no FB mapping; actual source intake and independent review unverified.",
+        "Native advertising suspension unverified."
+      ],
+      "nextCondition": "Original tracker/Engineering owner verify actual Facebook connected coverage, compatible FB/IG intake and independent tests; preserve existing historical YT/TT; never replay this exact source observation.",
+      "releaseGate": "Manual Facebook, new unique cover and verified exact owner email; no publication, schedule restoration or spending."
     }
   },
   "dispatches": {
