@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 199,
+  "revision": 200,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -5233,7 +5233,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T10:24:25Z",
       "leaseUntil": "2026-12-13T10:44:25.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
@@ -5251,7 +5251,67 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "scope": "Own due storage authority/evidence/queue reconciliation; cleanup held"
+      "scope": "Own due storage authority/evidence/queue reconciliation; cleanup held",
+      "completedAt": "2026-12-13T10:26:31Z",
+      "result": "Own due storage action processed. Fresh authority, exact methods, private operations and catalog/review queue checked. No changed cleanup restart, independent candidate clearance or verified production reclamation. Actual own board check-in persisted/readback verified and independently confirmed live. Existing precise evidence routes retained; no duplicate or broader completion claim.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r63-bzs2n9c6",
+        "commit": "3ff28890291badb4d34d73500b152b70a1849c3e",
+        "runId": 49098063455,
+        "jobId": 151029598671,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "016628157f1daf70000000338214c31",
+        "savedAt": "2026-12-13T10:25:21.336Z"
+      },
+      "privateOpsRead": {
+        "revision": "AHj4eMRHc48vctRNHth5UynCK2wQImxP2Ac5p9AQW9iQiRFXjQ-GWAM4hUiMGKAVK4ryHa13jWXKrslBB2ybMhpPjG0vh0oWjUShTX9xfS4",
+        "lastCheckpoint": "GS-RESOURCE-WATCHDOG-20261213T101851Z",
+        "newStorageClearance": false,
+        "activeProductionFamilyProtected": true
+      },
+      "recoveryRead": {
+        "nativeRunId": "ef81c6cc-120c-8327-a71e-884297b1179b",
+        "completedAt": "2026-12-13T09:40:04.438686Z",
+        "priorClaimState": "BLOCKED",
+        "duplicateInvocation": false
+      },
+      "sourceStorage": {
+        "rev": "0166264d8c8f3030000000338214c31",
+        "catalogCount": 6733,
+        "knownLogicalBytes": 51309078513,
+        "unknownSizeFiles": 153,
+        "eligibleFiles": 0,
+        "eligibleBytes": 0,
+        "pendingJobs": 4,
+        "unresolvedClassification": 2671,
+        "verifiedNewProductionReclaimedBytes": 0,
+        "historicalFixtureSavingsExcluded": true
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "blockers": [
+        "Storage-specific cleanup restart unverified",
+        "Original editorial exact source/final/clean audio/recipe/dependency crosswalk and independent manifest clearance missing",
+        "Original independent Dec11/12 report delivery-method reviews pending"
+      ],
+      "nextCondition": "Next new mapped slot checks changed original-owner evidence. Preserve R50 CH03/R58 ambient leads and all active source/descendant/cover/narration/core-kit/receipt packages. Weekly Dropbox interval Dec13 13:30:02.898 Central: reconcile current private index/scan revision, cursor and original stable receipts before newly scoped maxPages:1 request; never retry original committed scan. Daily <=100-word owner brief and linked details first existing run at/after14:00 Central after actual Sent reconciliation. Cleanup only after verified worker restart and current exact identity/hash/preservation/dependency/retention plus independent reviewed manifest.",
+      "reporting": {
+        "localDate": "2026-12-13",
+        "dailyNotDueBefore": "2026-12-13T20:00:00Z",
+        "priorDelivered": "GS-STORAGE-20261212-D01",
+        "sentAgain": false
+      },
+      "providerEffects": {
+        "cleanup": 0,
+        "newScan": 0,
+        "newEmail": 0,
+        "mediaGeneration": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
@@ -6449,7 +6509,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T09:47:28Z",
-    "storage": "2026-12-13T09:23:09.000Z",
+    "storage": "2026-12-13T10:23:08.000Z",
     "engineering": "2026-12-13T09:30:57Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T09:33:49Z",
