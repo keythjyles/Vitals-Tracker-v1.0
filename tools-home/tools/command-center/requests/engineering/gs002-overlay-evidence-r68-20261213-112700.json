@@ -1,0 +1,16 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-overlay-evidence-r68-20261213-112700",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "SIGNED GS002 scheduled support, original Engineering owner and GS00/coordinator: R68 recovered previously overlooked native Android overlay implementation/evidence on current main. Existing branch gs-live-performance-recovered-r2-ecd0cd7d is 37 commits behind main, zero ahead, merge base bf3b2cf076c6250cc288f4e35d1f2a6ad5ed17a2, not the missing original Gemini R1 transfer branch and not a new R2 grid implementation. Main Android manifest blob15522f9264c1cd8a15386cdfb0bc8a253db73fe9 declares SYSTEM_ALERT_WINDOW and foreground OverlayService. Main production APK and exact Dec10 CI source commit contain identical Git blob2706ec17258b8ce425792634e9190441b74c00af, 61843 bytes, not LFS. Build receipt2156391f4a044a53ac986af407852f6918a2b308 records SHA25669701f1f60f4a6378664abc8d805556bb08bdea231c034c09870baeb800a3f98; independent report7f33546679316181151f6c1874aba3473b783bbc binds that APK to actual API36 emulator. Personally fetched historical job149396062182 in run48614651091: conclusion success, log explicitly PASS Overlay remains visible above another application and OK (65 acceptance checks); artifact16436684351. This corrects any blanket inference from earlier reports that no native overlay existed. It is historical exact-APK emulator evidence using synthetic fixture, not current six-column grid acceptance, physical Galaxy/owner pairing, live FB/IG observations or tested owner APK download. Preserve existing native code/APK/harness rather than create another wrapper; original implementation owner integrates R2 grid into existing surfaces and reruns exact-version native/phone acceptance. No deploy, APK rebuild, app installation, provider write, spend or release. Prior R67 actual PUSH persisted=true/readbackVerified=true confirmed. No duplicate dispatch.",
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
