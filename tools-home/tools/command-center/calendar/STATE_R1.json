@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 348,
+  "revision": 349,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -10602,7 +10602,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T21:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r78-20261213-212700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -10626,7 +10626,41 @@
       },
       "coalescedRoutineRange": "20:27Z unclaimed, latest due 21:27Z only",
       "scope": "Source-bound test/integration support only, no rebuild/deployment/generation/spend/release",
-      "recovery": "Coordinator actual native run completed 20:44:35Z; existing inline-only invocation route unchanged, no dispatch."
+      "recovery": "Coordinator actual native run completed 20:44:35Z; existing inline-only invocation route unchanged, no dispatch.",
+      "completedAt": "2026-12-13T21:35:42.462Z",
+      "result": "R78 source-bound R2 aggregate velocity alignment defect isolated: existing widgetSummary sums unrelated recent VPM intervals and omits row interval starts. Four exact-expression synthetic fixtures, two fail full-cohort R2 contract. Source parser/mapper/accounting blobs unchanged since prior findings; no actual implementation or live/device test. Current Command fallback verified; R77 exact PUSH receipt persisted/readback verified. New signed engineering handoff and separate checkin immutable GitHub readback verified; live delivery pending. Public HTTP failed, GitHub fallback succeeded. Oversized outputs narrowed. No duplicate dispatch or provider effects.",
+      "receiptRefs": [
+        "2ac232c41a65616bfeeb22c4e8266532fe5a1d13",
+        "9827ec955c43cc99aae17d73e36a9d1d3c0dc47f"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016628aab444b830000000338214c31",
+        "boardReadJob": 151248163382,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "priorCheckinJob": 151224436468,
+        "priorCheckinPersisted": true,
+        "priorCheckinSavedAt": "2026-12-13T20:25:06.542Z",
+        "parserBlob": "bd681eda0707a800bc87d791a9bb163924de15a6",
+        "mapperBlob": "d30eca028eaba53189d9d444b5ee7cbea5d4f68f",
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "mathBlob": "4260bc3dab42fd3649e029b89027b9d46db1ab77",
+        "gridSpecBlob": "438ac900977c6855356ae9d6f7fee43656885215",
+        "messageBlob": "164087bea1641598e73d4c6047552bbacd93b943",
+        "checkinBlob": "d419004573c6873a5c99322023167e22e0777ca0",
+        "messageDelivery": "PENDING",
+        "checkinDelivery": "PENDING"
+      },
+      "nextCondition": "Original GS002 owner integrates parser/replay/scope and R2 aligned cohort changes, native/web tests, actual positive Facebook input and independent physical Android acceptance; reconcile exact existing PUSH receipts without replay.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
