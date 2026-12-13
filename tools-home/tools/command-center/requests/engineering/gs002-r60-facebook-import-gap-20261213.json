@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-r60-facebook-import-gap-20261213",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS002 support R60 | Current FB/IG focus: independently read actual private GS05 source envelope without disclosing body; 12 requested FB reel columns returned 0 rows at 02:49:58.467Z, Instagram returned 159 rows, 11 columns at 02:49:58.919Z. Zero rows means no observed FB metrics, NOT zero Facebook views. Current main gs-performance-metricool.mjs blob d30eca028eaba53189d9d444b5ee7cbea5d4f68f plus accounting helper 5224d4efc307185a0224ddc4b86d15fb8a2bfd68; four actual isolated exact-source diagnostics passed: IG fixture emits one publication; adding a nonempty synthetic facebookRows input leaves entire result identical; empty FB input indistinguishable from omitted source; no FB coverage status emitted. Thus even restored FB data cannot be represented by this importer API; no live ingest or full wrapper acceptance tested. Existing intake guide blob 78cccf3cf075be394ae96f183c22c1dda2b9cb41 still defines IG/TT/YT. Original Engineering owner: add versioned FB/IG envelope validation and explicit source coverage (NOT_QUERIED, EMPTY_RESPONSE, ERROR, OBSERVED); independently verify connected FB brand/account and actual field semantics incl lifetime vs period, identity, metric units, native vs cross-post scope before mapping nonempty FB. Persist exact per-platform observation timestamps and raw source privately; reject unknown fields rather than silently dropping; keep historical IG/TT/YT envelope compatibility, existing rows, and source-hash idempotency. Regression matrix: empty FB+valid IG imports IG and marks FB unavailable; FB absent vs empty distinct; actual approved populated FB fixture mapped only after semantic evidence; wrong order/account/metric scope held; separate identical-title publications; missing counters remain null; historical old envelopes unchanged; replay does not duplicate; no TT/YT routine polling. No additional analytics query, generation, provider writes, deployment or spend. Route this to GS00/coordinator and GS05 via existing board; no owner decision. Current board rev016627b7ac941950000000338214c31, exact methods read, R59 saved lastCheckin verified."
+  }
+}
