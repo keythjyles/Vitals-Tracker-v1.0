@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 55,
+  "revision": 56,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1519,7 +1519,7 @@
     },
     "Automation_7ebde98803f48191b502df06cf696bd9": {
       "reservationId": "coord-engineering-recovery-20261213-002700",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "engineering",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T00:27:00.000Z",
       "eventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261212",
@@ -1541,7 +1541,26 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "priorReservationReconciliation": "Prior inline terminal; different completed native run confirmed, finished before current due slot.",
-      "scope": "Existing engineering due work only; no transfer, no spending or publication."
+      "scope": "Existing engineering due work only; no transfer, no spending or publication.",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "acaf0c19-366c-8322-a336-827dc66b41e8",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-13T00:27:00Z",
+        "started_at": "2026-12-13T00:22:09.803817Z",
+        "completed_at": "2026-12-13T00:26:20.996978Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18d984-124c-83ea-abfa-0251a9e8b4f6"
+        }
+      },
+      "result": "Inline only; no new engineering native run; no owner identity borrowed.",
+      "nextCondition": "Actual Engineering owner claims current or later eligible occurrence; do not replay this exact dispatch."
     },
     "Automation_ce7f857340408191b2b8aaa5debbfd60": {
       "reservationId": "coord-distribution-recovery-20261212-223700",
