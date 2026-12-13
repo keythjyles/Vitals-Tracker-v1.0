@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-r74-20261213-162700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "R74 claimed latest elapsed Engineering slot 16:27Z on actual native run 3386da0e-8008-8332-8885-e29a99a7fcf1 (started17:24:58.642Z); five private domain scans from current applicable cursors/baseline completed, eight registered instances, no pagination, exact engineering and recovery instances verified. Current Command PUSH board read job151163913323 rev016628739a361fb0000000338214c31; R73 prior receipt job151143468121 persisted/readback true and lastCheckin16:26:28.291Z. Current methods and platform direction read. Shared operations record read. New R74 source-bound defect: collector lines128,135,144,156 in main blob bd681eda0707a800bc87d791a9bb163924de15a6 permanently skips exact held versions, including source_platforms_invalid; parser fix alone does not recover prior held observations. Four synthetic exact-expression tests, one mismatches required post-repair replay. Signed regression/replay handoff saved commit15af53c94e6899f05d6488861a5274050029934d and immutable readback verified. No actual held population or full-module runtime verified; latest collection aggregate only recorded from shared operations, not independently rehashed. Direct board read unavailable, fallback verified. Initial oversized output corrected with bounded extraction. Native coordinator last completed16:39:23Z; known inline-only invocation limitation unchanged; no duplicate dispatch. No provider effects, deployment, spending or generation.",
+    "blockers": "Existing FB/IG parser, controlled historical hold replay, R2 native/web grid implementation and independent live/physical Android acceptance pending; live hold population not observed.",
+    "nextAction": "Original owner implements exact bounded replay with archived bytes/hash and atomic version/observation dedupe; no blanket hold clearing or new provider requery. Reconcile matching PUSH receipts; preserve scope, holds and existing owners."
+  }
+}
