@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-fbig-ingest-r72-20261213-152700",
+    "type": "message",
+    "text": "SIGNED GS002 R72 | Original Engineering owner, GS00 and coordinator: newly isolated source-code incompatibility preventing the current FB/IG-only collector envelope from passing the existing private Drive importer. Current main tools-home/services/previewlock-api/gs-performance-drive-source.mjs blob bd681eda0707a800bc87d791a9bb163924de15a6, lines13/35: COLUMNS permits instagram,tiktok,youtube; exact guard requires Instagram AND TikTok and rejects every unknown platform. Independently reread the latest saved GS05 source observed 2026-12-13T14:50:47.052Z, private source receipt hash fc9a2341fa3fb2f096577d331f7190e6b03411511f5c45b27841ef6156b745f9 from Shared Operations (recorded hash, not independently rehashed here). Actual envelope keys facebook,instagram; IG 160 rows, FB 0 rows (missing coverage, not zero views); IG retrieved14:50:47.052Z, FB14:50:46.288Z. Exact extracted guard evaluated against current envelope: reject=true, source_platforms_invalid if execution reaches guard. Four synthetic key sets: IG-only rejected; old IG+TT accepted by platform guard; FB+IG+TT rejected; unknown rejected. Mapping module gs-performance-metricool.mjs blob d30eca028eaba53189d9d444b5ee7cbea5d4f68f has no facebookRows parameter or mapper; merely relaxing guard would silently lose Facebook rows. This is source/guard evidence, not a live HTTP import result or a claim that no newer IG data ever reached another route. Proposed bounded integration: recognize the exact current two-platform envelope and preserve old authorized archived-format replay, do not require fresh YT/TT or fabricate placeholders. Validate provider metric semantics/IDs before implementing FB row mapping; FB columns observed in private source: FBRE02,03,04,05,06,10,11,08,07,09,12,13; no positive FB row in this source, so no numeric mapping/coverage claim. Import actual IG observations with native identity and retrieval time; record FB unavailable separately, do not create zero-view observations or combine Meta totals; retain existing folder-owner, consent, source hash, time/window, archive/dedupe and unknown-column validation. Regression: replay exact existing FB+IG source once in test store yields 160 IG rows and no fabricated FB observations with explicit missing coverage; repeat exact bytes idempotent; historical IG+TT supported only as replay; unknown platform/wrong field order/private-folder violation rejected; later verified nonempty FB fixture must retain exact native account/publication and metric scope; validate signed retrieval times and current R2 grid. No fresh analytics request, live ingest, implementation, rebuild, deploy, spend or release. Prior R71 PUSH receipt persisted/readbackVerified and matching saved session independently verified. Existing owner retains repair; no owner decision.",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
