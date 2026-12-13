@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 379,
+  "revision": 380,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -11934,7 +11934,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T23:33:49Z",
       "leaseUntil": "2026-12-13T23:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -11951,6 +11951,51 @@
         "through": "2026-12-13T23:33:49Z",
         "complete": true,
         "coalescedPriorSlot": "2026-12-13T22:17:58.000Z"
+      },
+      "completedAt": "2026-12-13T23:40:24Z",
+      "result": "Actual mapped recovery completed bounded reconciliation; previous interrupted claim resolved without replay, both registered mail provider threads unchanged; private feedback CAS checkpoint and daily Sent verified. Storage original p05 timeout and absent finalization verified, original Engineering route persisted and readback verified. Engineering R79 new chart defect already routed, R80 implementation pending. Existing private weekly and commercial oversight records reviewed; no new provider action. Additional private administrative checkpoint hit transient Docs read rate limit; preserve original private evidence and retry only on changed access.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T23:33:49Z",
+        "boardRead": {
+          "commit": "fd30adbbf948240176c032c665785d639cc3c52f",
+          "run": 49179737367,
+          "job": 151289525973,
+          "rev": "016628c5c1522c90000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-233349",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "storageHandoff": {
+          "eventId": "coord-storage-p05-finalization-20261213",
+          "commit": "a2b03aceecb280c76571ecced85362abdeed8c91",
+          "job": 151290561147,
+          "persisted": true,
+          "readbackVerified": true
+        }
+      },
+      "blockers": [
+        "Storage original p05 final receipt absent; action-wide barrier retained",
+        "Engineering FB/IG ingress, aligned velocity and chart gap implementation, Android acceptance",
+        "Commercial/supplier and native platform coverage",
+        "Transient private administrative checkpoint Docs rate limit"
+      ],
+      "nextAction": "Existing owners reconcile exact p05 finalization without scan restart and implement Engineering corrections; preserve all holds and existing weekly deadline; private administrative observation retained in original source pending new CAS checkpoint.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-231758",
+        "commit": "c61334b6685cfd8e948506c3fd4a042317d6cd54",
+        "workflowRun": 49180247694,
+        "status": "PENDING_READBACK"
       }
     }
   },
@@ -13793,7 +13838,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-13T23:30:53Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T21:33:48Z",
+    "recovery": "2026-12-13T23:33:49Z",
     "turkey": "2026-12-13T22:42:14.437Z",
     "resources": "2026-12-13T23:18:50Z",
     "distribution": "2026-12-13T22:38:16Z"
