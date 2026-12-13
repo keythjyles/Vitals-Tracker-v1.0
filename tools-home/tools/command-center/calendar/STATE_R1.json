@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 241,
+  "revision": 242,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -6705,7 +6705,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-13T13:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r70-20261213-132700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -6730,7 +6730,35 @@
       },
       "coalescedRoutineRange": "12:27Z unclaimed; latest elapsed 13:27Z only",
       "scope": "Source-bound Engineering test/integration planning only; no rebuild/deploy/spend/release",
-      "recovery": "Native automation get unavailable HTTP404; no dispatch while native status unknown. Existing terminal inline-only route retained."
+      "recovery": "Native automation get unavailable HTTP404; no dispatch while native status unknown. Existing terminal inline-only route retained.",
+      "completedAt": "2026-12-13T13:30:29.171Z",
+      "result": "R70 current main native overlay and widget source inspected. Existing API includes publication items; native overlay uses aggregate vertical metrics and default 260dp width, not R2 grid. Existing acceptance tests verify aggregate synthetic fixture, overlay, width, selection cache; add exact R2 six-column fixture and interval projection, retaining existing functionality. Signed engineering message and own check-in exact immutable GitHub readback verified; live delivery pending. R69 actual PUSH persisted/readback verified. Current Command read successful. No runtime implementation, build, provider call or physical acceptance. Native get unavailable HTTP404; no dispatch with unknown native run-state. Oversized output corrected by bounded field extraction.",
+      "receiptRefs": [
+        "bda21a0dc0b65501bdcad5a8a9c4d81d08788579",
+        "a9e927d1830586edc3a672d51a77301b05e31724"
+      ],
+      "sourceCoverage": {
+        "boardRev": "0166283db566e740000000338214c31",
+        "boardReadJob": 151084681849,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "overlayBlob": "cb288d3fad41a619e884b993c36ec01b35744c85",
+        "apiBlob": "65fc93ad61b6063577be575d07dfb72bb479f7c6",
+        "acceptanceBlob": "90ce9c73b8f4f80087a2934dc083eef3dc3cbf6e",
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "gridSpecBlob": "438ac900977c6855356ae9d6f7fee43656885215",
+        "priorCheckinPersisted": true
+      },
+      "nextCondition": "Original GS002 implementation of backward-compatible grid projection and native/web R2; retain existing APK, cache/auth/Stars/overlay protections; verify live FB data and physical Android independent acceptance. Reconcile exact new PUSH receipts; no duplicate native dispatch.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
