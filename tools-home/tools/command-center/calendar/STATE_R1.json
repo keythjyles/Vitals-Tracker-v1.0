@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 233,
+  "revision": 234,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -6425,7 +6425,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T12:40:58.339Z",
       "leaseUntil": "2026-12-13T13:00:58.339Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261213",
@@ -6445,7 +6445,40 @@
       },
       "recoveryObservation": "Coordinator native run 4638978b-cadc-8322-9c23-6b76fb704fbe completed 12:38:29.828650Z; no duplicate dispatch.",
       "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
-      "claimTimeBasis": "Provider error timestamp 12:40:58.3397277Z immediately preceding claim; slot computed at run observation."
+      "claimTimeBasis": "Provider error timestamp 12:40:58.3397277Z immediately preceding claim; slot computed at run observation.",
+      "result": "Fresh authenticated Command read confirms four CORRECTIONS and one BLOCKED. No new accepted creator artifact or review coverage; all five reviews report continuousPlayback=false and audioListened=false. Unit 4 original private export remains the blocker. Current methods catalog and own acknowledgment verified. R78 live receipt reconciled. No new media or external production effects; existing recovery coordinator has already completed its native run.",
+      "boardRead": {
+        "commit": "01d268e41200052ea3362eb064f074b45b4bbd97",
+        "pushRun": 49110723756,
+        "jobId": 151069682348,
+        "revision": "016628334c69dae0000000338214c31",
+        "verified": true,
+        "catalogVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "ownAcknowledgmentCurrent": true
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261213-r78",
+        "commit": "560525a5dc6fda4cdff5a7ce596bd178bdea82b6",
+        "runId": 49105118632,
+        "jobId": 151051879808,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T11:41:30.795Z"
+      },
+      "blockers": [
+        "Strong Enough private local-byte-to-file_uri export capability",
+        "Exact independent actual listening and continuous playback for units 1/2/3/5",
+        "Retained Confession B active-family and recipient-download proof; Five Things B acceptance not newly tested"
+      ],
+      "nextCondition": "Changed exact creator export, delivery or reviewer evidence; preserve existing owners and do not repeat denied route.",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      },
+      "completionTimeBasis": "After authenticated Command read at 12:41:02.9143022Z; exact completion time not independently measured."
     }
   },
   "dispatches": {
