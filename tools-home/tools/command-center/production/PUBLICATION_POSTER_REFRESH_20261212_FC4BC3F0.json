@@ -1,7 +1,7 @@
 {
   "schema": "GS-Publication-Video-Cover-Register-1",
   "ownerDirective": "GS-FIRST-PAGE-COVERS-CORRECTION-20261212-FC4BC3F0",
-  "asOfUtc": "2026-12-13T01:21:10.146Z",
+  "asOfUtc": "2026-12-13T01:25:59.176Z",
   "scope": "Only remaining repeated-video covers in the owner's exact supplied first-page Facebook Content Library screenshot upload/25332.jpg. Keep all six current replacements; no rollback or automatic re-replacement.",
   "futurePolicy": {
     "distinctVerifiedVideoPerNativePublication": true,
@@ -531,7 +531,7 @@
       "nativePostId": "122122987665509622",
       "nativeVideoId": "1484609286967361",
       "productionLabel": "Before I Drop Dead Son — observed62.398708s originalfatherlylesson",
-      "status": "EXISTING_COVER_CHANGED_NATIVE_INDEPENDENT_REVIEW_PENDING",
+      "status": "EXISTING_COVER_CHANGED_AND_INDEPENDENTLY_NATIVE_VERIFIED",
       "currentOwnerDisposition": "KEEP_APPROVED_GREEN_C2_NO_REPLAY",
       "sourceIdentity": {
         "durationSeconds": 62.398708,
@@ -633,9 +633,20 @@
             },
             "effectClaim": "No immediateviewchange orcausalcovereffectclaimed",
             "nativeImageByteEquality": false,
-            "independentNativeReview": "PENDING_separatereviewerreadback"
+            "independentNativeReview": {
+              "file": "greenC2_Native_Grid_Independent_QA.json",
+              "sha256": "83b621b38e1c73daa1c7a8ceb22a5930e1e3ae58f83dd0bbd27ca4cadd881583",
+              "observedAtUtc": "2026-12-13T01:21:29.318Z",
+              "status": "PASS_NATIVE_VISUAL_MATCH_FOR_GREEN_C2_AND_RETAINED_SCOPE"
+            }
           },
-          "changeTimingLimit": "01:17:52.763Zsave submission; exactprovidercommitinstant unavailable. Publicnativevisualreadback01:18:58.236Z."
+          "changeTimingLimit": "01:17:52.763Zsave submission; exactprovidercommitinstant unavailable. Publicnativevisualreadback01:18:58.236Z.",
+          "nativeIndependentQa": {
+            "file": "greenC2_Native_Grid_Independent_QA.json",
+            "sha256": "83b621b38e1c73daa1c7a8ceb22a5930e1e3ae58f83dd0bbd27ca4cadd881583",
+            "observedAtUtc": "2026-12-13T01:21:29.318Z",
+            "status": "PASS_NATIVE_VISUAL_MATCH_FOR_GREEN_C2_AND_RETAINED_SCOPE"
+          }
         }
       ],
       "observations": [
@@ -963,7 +974,7 @@
     "status": "COMPLETE_C4_SAVED_NO_REPLAY"
   },
   "currentFirstPageProgress": {
-    "status": "BOTH_REMAINING_FIRST_PAGE_COVERS_SAVED_GREEN_INDEPENDENT_NATIVE_REVIEW_PENDING",
+    "status": "COMPLETE_BOTH_SELECTED_FIRST_PAGE_REPEATED_COVER_CORRECTIONS",
     "completed": {
       "schema": "GS-Native-Cover-Save-Receipt-1",
       "observedAtUtc": "2026-12-12T23:26:20.753Z",
@@ -1030,7 +1041,7 @@
       "sha256": "f25416bc23854176d652dab2bf77abf2e9f9944795e25cacec82f9def8779a18",
       "nativeInstalled": true,
       "scope": "Only this remaining pair; retain pinned counterpart, footballC4 and prior six.",
-      "status": "APPROVED_NATIVE_SAVED_INDEPENDENT_REVIEW_PENDING",
+      "status": "APPROVED_NATIVE_SAVED_INDEPENDENTLY_VERIFIED",
       "ownerEmailMessageId": "1a26c9bcc3d3fe72",
       "ownerEmailExactBodyAndAttachmentsVerified": true,
       "approvalCheckpoint": "production/GREEN_COVER_APPROVAL_CHECKPOINT_20261212_FC4BC3F0.json",
@@ -1102,8 +1113,20 @@
         },
         "effectClaim": "No immediateviewchange orcausalcovereffectclaimed",
         "nativeImageByteEquality": false,
-        "independentNativeReview": "PENDING_separatereviewerreadback"
+        "independentNativeReview": {
+          "file": "greenC2_Native_Grid_Independent_QA.json",
+          "sha256": "83b621b38e1c73daa1c7a8ceb22a5930e1e3ae58f83dd0bbd27ca4cadd881583",
+          "observedAtUtc": "2026-12-13T01:21:29.318Z",
+          "status": "PASS_NATIVE_VISUAL_MATCH_FOR_GREEN_C2_AND_RETAINED_SCOPE"
+        }
+      },
+      "nativeIndependentQa": {
+        "file": "greenC2_Native_Grid_Independent_QA.json",
+        "sha256": "83b621b38e1c73daa1c7a8ceb22a5930e1e3ae58f83dd0bbd27ca4cadd881583",
+        "observedAtUtc": "2026-12-13T01:21:29.318Z",
+        "status": "PASS_NATIVE_VISUAL_MATCH_FOR_GREEN_C2_AND_RETAINED_SCOPE"
       }
-    }
+    },
+    "noFurtherNativeOrArtActionInThisScope": true
   }
 }
