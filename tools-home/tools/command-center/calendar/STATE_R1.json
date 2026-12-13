@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 100,
+  "revision": 101,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -2053,7 +2053,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T03:40:33Z",
       "leaseUntil": "2026-12-13T04:00:33Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261212",
@@ -2070,7 +2070,56 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Existing release monitor and standing community scope; no repeat of completed or previously attempted window20 work."
+      "scope": "Existing release monitor and standing community scope; no repeat of completed or previously attempted window20 work.",
+      "result": "Due accessible release monitor completed: 15 held drafts/31 destinations (10IG/1FB/10YT/10TT), zero enabled, zero vidIQ pending/uncertain, no approved release packages; no provider changes. Current standing invitation approval reconciled, two original operator native-confirmed batches total200, neither repeated. Previous window20 passes already attempted; no new community window due. Current tools expose no signed-in native Facebook controls; no fresh sign-in challenge. Current coordinator recovery slot already executed terminal BLOCKED, native run completed; no duplicate dispatch. First-page corrections complete, no additional art.",
+      "sourceCoverage": {
+        "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+        "boardRead": {
+          "commit": "89c7701272a945f6c8b846a1d4ed1add88634f4c",
+          "workflowRun": 49062796789,
+          "job": 150918134716,
+          "rev": "016627babc391020000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c"
+      },
+      "invitationReconciliation": {
+        "status": "STANDING_AUTH_APPROVED",
+        "reference": "GS-REACTOR-STANDING-AUTH-20261212-8172C478",
+        "priorConfirmedAggregate": 200,
+        "individualIds": null,
+        "attemptedThisRun": 0,
+        "nativeConfirmedThisRun": 0,
+        "window20PreviouslyAttempted": true,
+        "nextWindow": "2026-12-13 08:00 America/Chicago",
+        "backlog": "Unobserved; native binding required"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Current callable tool discovery: Metricool scheduler only; no native browser/computer tool; vidIQ no FB-specific comment list or invitation operation",
+        "authChallengeObserved": false
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-033700-r279",
+        "commit": "2f3e64dea2d2aed2e7968ec664b7a4eb175e7904",
+        "blob": "cdd795dbcc46a049fda9a3c591cffb79089e13f2",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator repair native access; next mapped due action. No unresolved generic invitation approval hold. Preserve all current release holds."
     }
   },
   "dispatches": {
