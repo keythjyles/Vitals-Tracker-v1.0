@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 378,
+  "revision": 379,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -11347,7 +11347,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T22:33:48Z",
       "leaseUntil": "2026-12-13T22:53:48Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -11362,7 +11362,16 @@
         "from": "2026-12-13T21:33:48Z",
         "through": "2026-12-13T22:33:48Z",
         "complete": true
-      }
+      },
+      "completedAt": "2026-12-13T23:33:49Z",
+      "nativeRunId": "5b2a6140-3900-832e-9745-5a38da42be89",
+      "reconciliation": {
+        "nativeCompletedAt": "2026-12-13T22:36:43.443096Z",
+        "observedAt": "2026-12-13T23:33:49Z",
+        "result": "Native run ended but final receipt absent. Exact registered feedback threads unchanged, no new private feedback claim, no AgentMail or primary Gmail Sent during prior execution, no target dispatch reservation during prior run, exact prior check-in request absent. No evidence of external effect in mapped review/recovery scope; do not replay prior slot. Other unobserved provider effects not asserted absent."
+      },
+      "result": "Prior incomplete execution checkpoint reconciled; no verified completed review work credited to interrupted run.",
+      "nextAction": "Current slot may perform bounded read-only reconciliation; no retry of prior external actions."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T22:37:00.000Z": {
       "claimId": "distribution-calendar-20261213-223700-r298",
@@ -11918,6 +11927,30 @@
         "media": 0,
         "publication": 0,
         "spending": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T23:17:58.000Z": {
+      "claimId": "coord-calendar-recovery-20261213-231758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-13T23:33:49Z",
+      "leaseUntil": "2026-12-13T23:53:49Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-13T23:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "228cb5ce1d10092b7f6e20d136b41ca9be8f2a1a",
+      "nativeRunId": "2504f7e6-3808-8325-83a4-ac5057203686",
+      "scope": "Existing coordinator recovery and registered production-review reconciliation; no replay of prior slot",
+      "scan": {
+        "from": "2026-12-13T21:33:48Z",
+        "through": "2026-12-13T23:33:49Z",
+        "complete": true,
+        "coalescedPriorSlot": "2026-12-13T22:17:58.000Z"
       }
     }
   },
