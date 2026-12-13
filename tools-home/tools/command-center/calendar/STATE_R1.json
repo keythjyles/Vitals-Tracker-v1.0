@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 334,
+  "revision": 335,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -10027,7 +10027,7 @@
       "actorSessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
       "actorAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
       "requestedRunnerAutomationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T20:25:26Z",
       "leaseUntil": "2026-12-13T20:45:26.000Z",
       "providerEventId": "359276b883484197a4aecd92ddc1ceba_20261213",
@@ -10045,7 +10045,134 @@
         "nextPageToken": null
       },
       "scope": "Own inventory continuation and due daily owner storage summary; cleanup held",
-      "timestampCorrection": "Corrected initially entered future claimedAt to actual observed clock before provider operations"
+      "timestampCorrection": "Corrected initially entered future claimedAt to actual observed clock before provider operations",
+      "completedAt": "2026-12-13T20:34:28Z",
+      "result": "Own due storage processing executed: weekly Dropbox page2 continuation committed and independently reconciled after transport timeout, private cursor checkpoint updated/readback verified, requested daily owner report sent once and independently found in recipient Gmail INBOX. Cleanup remains held; inventories continue across runs. No media fetch/generation/removal, new measured production savings, publication/spend/settings change. Full independent report method review pending; no DONE.",
+      "boardReceipt": {
+        "eventId": "storage-calendar-checkin-20261213-r73-bzs2n9c6",
+        "commit": "0a42624d2c5489f36da533a76467930bef838835",
+        "runId": 49160187126,
+        "jobId": 151227032456,
+        "persisted": true,
+        "readbackVerified": true,
+        "boardRev": "0166289d3277b220000000338214c31"
+      },
+      "privateCheckpoint": {
+        "id": "1YPocg9bgHEt2KNDQ5f_P3IaYY_oshkFJ",
+        "provider": "google_drive",
+        "bytes": 5743306,
+        "sha256": "422656ef2f9465247d4786ed18f98e25addfb5bce016bb052a99a9ff9a4fbf82",
+        "readbackVerified": true,
+        "shared": false,
+        "soleOwnerVerified": true,
+        "exactOpaqueCursorsPrivate": true
+      },
+      "dropboxReconciliation": {
+        "operationId": "storage-weekly-dropbox-20261213-p02-bzs2n9c6",
+        "sourceCommit": "b3fedf29eacc71f85878f9cadbc3a28fe3e9c5e4",
+        "workflowRun": 49159480837,
+        "workflowJob": 151224764613,
+        "workflowResult": "TimeoutError after actual COMMITTED",
+        "operationStatus": "COMPLETED",
+        "operationAt": "2026-12-13T20:27:00.941Z",
+        "operationFingerprint": "120c962b52f91341845e8c111200a003d9b050d6dace84e7a76c19d93acf9a14",
+        "privateOperationIndependentlyRead": true,
+        "publicStorageReceiptIndependentlyObserved": true,
+        "pages": 2,
+        "indexedFileCount": 3960,
+        "indexedKnownBytes": 733841073,
+        "unknownSizeFiles": 0,
+        "complete": false,
+        "cursorPresent": true,
+        "maxPagesPerRequest": 1,
+        "uncertainEffectRemaining": false,
+        "doNotReplay": [
+          "original Dec6 committed scan",
+          "weekly p01",
+          "weekly p02"
+        ]
+      },
+      "reporting": {
+        "reportId": "GS-STORAGE-20261213-D01",
+        "status": "SENT_RECIPIENT_INBOX_VERIFIED",
+        "sentAt": "2026-12-13T20:29:07.580Z",
+        "messageId": "<010001a271184cc9-26786bd9-14ae-43cc-974f-353d2731bd9f-000000@email.amazonses.com>",
+        "threadId": "f9b2f415-9cd2-4379-9d6f-ae00f20192c2",
+        "label": "gs-storage-20261213-d01",
+        "recipientGmailMessageId": "1a271184f8708dc3",
+        "recipientInboxVerified": true,
+        "exactPlaintextPrefixReadback": true,
+        "htmlTransport": "Provider strips presentation attributes and adds footer; source and transport bytes differ",
+        "sourceHtml": {
+          "bytes": 8348,
+          "sha256": "d79dd1d901ebdfb5a1fbce870a6ca9acce17a984b9c0e6c05295c7765ab53ba6",
+          "commit": "657f555beb5519d5ed56bf7e031e87b13a714036"
+        },
+        "sourceText": {
+          "bytes": 4332,
+          "sha256": "da343c16d73cca9aea420f7d7cef776f45aa2ca2832b1ece4ac96701d8c275ec",
+          "commit": "f34ebe5e74083d529c96121c6d65828939fdbe73"
+        },
+        "sentCount": 1,
+        "neverResend": true,
+        "methodUse": {
+          "id": "storage-report-method-use-20261213-d01-exact-bzs2n9c6",
+          "fingerprint": "ae300433b94012b3fab6a403e9c81483e4bc07991e053bdc323dfa2ce9d5d842",
+          "status": "AWAITING_REVIEW",
+          "commit": "5515278e25d69ebea9b461d95bfa60b3270a73fe",
+          "runId": 49160117587,
+          "jobId": 151226801245,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "invalidPriorUse": {
+          "id": "storage-report-method-use-20261213-d01-bzs2n9c6",
+          "fingerprint": "7b8abdf6de457973c54554a5135512e232be0e6e4722373619f57a33e72c03ee",
+          "reason": "Scratch patch final LF absent from submitted/committed bytes; offbyone fingerprint, must not pass review; error history retained"
+        },
+        "independentReviewRoute": {
+          "eventId": "storage-report-review-request-20261213-d01-bzs2n9c6",
+          "commit": "6cf41292cd38b7144a97bf4ac7969790861424cc",
+          "runId": 49160284220,
+          "jobId": 151227346464,
+          "persisted": true,
+          "readbackVerified": true,
+          "reviewExecutionObserved": false
+        },
+        "clientRendering": "UNOBSERVED; current source checks creator-only; prior reviewed layout retained, current independent method review pending"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "privateOpsRead": {
+        "modifiedAt": "2026-12-13T20:20:52.800Z",
+        "revision": "AHj4eMRJDQp_j2AS2WWz1hfa9yvDs_Zxc0TffQ5i4t5uMV_21N5_TEWSwQa54Wih1KqgOR8WB1D0Yf0npA0DizCWB3j5LyNS4zV0GSnnbyg",
+        "storageRestartVerified": false
+      },
+      "recoveryRead": {
+        "nativeRunId": "c41124ca-ecd8-8333-85b2-b829456588f4",
+        "completedAt": "2026-12-13T19:47:33.978892Z",
+        "knownInlineLimitationUnchanged": true,
+        "duplicateInvocation": false
+      },
+      "blockers": [
+        "Storage-specific cleanup restart scope unverified",
+        "Original exact editorial source/final/narration/recipe/dependency crosswalk and independent candidate manifest missing",
+        "Independent exact report delivery-method reviews pending",
+        "Library/Drive/HeyGen/Dropbox inventory partial; current provider quota and retained-production savings unknown"
+      ],
+      "nextCondition": "Continue existing private Library/Drive/HeyGen queues and Dropboxp03 maxPages1 after reading exact current cursor/COMPLETEDp02receipt; neverretryuncertain operations. Existing GS00 verifies cleanup-specific restart and exact preservation/dependency evidence. Reconcile corrected report method fingerprint, keep erroneous prior use unverified, then original independent reviewer records exact review. Do not resend Dec13D01.",
+      "providerEffects": {
+        "readOnlyDropboxContinuationPages": 1,
+        "emailReportsSent": 1,
+        "cleanup": 0,
+        "newVerifiedProductionReclamationBytes": 0,
+        "historicalFixtureSavingsExcluded": true,
+        "spending": 0,
+        "mediaGeneration": 0,
+        "publication": 0
+      }
     }
   },
   "dispatches": {
@@ -11792,7 +11919,7 @@
   },
   "actionCursors": {
     "campaigns": "2026-12-13T19:48:17Z",
-    "storage": "2026-12-13T19:23:08Z",
+    "storage": "2026-12-13T20:23:09Z",
     "engineering": "2026-12-13T20:22:46Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T19:33:49Z",
