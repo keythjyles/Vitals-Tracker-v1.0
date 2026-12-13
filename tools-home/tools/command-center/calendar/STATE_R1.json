@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 326,
+  "revision": 327,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -9803,7 +9803,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T19:49:39.227Z",
       "leaseUntil": "2026-12-13T20:09:39.227Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -9865,6 +9865,37 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-13T19:51:09.927Z",
+      "result": "Due FB/IG collection completed: both exact provider responses unchanged, private native source and Shared Operations readback verified. Prior Command method/check-in verified. Current Command delivery pending. No publication, spending or YT/TT work.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-194700",
+        "revision": "AHj4eMRdu6gfVKiEtTXNxtTXYLVtkSIvNyL4WuKLNDsHZswqig5fsfdG1I5nXMtuEvFEK2qKTyJ8UQ6JIuAcVER8sLCAwsrNAIpXTkIjU2o",
+        "verified": true
+      },
+      "blockers": [
+        "Existing FB organic source coverage, importer correction, tracker intake, independent review and native ad suspension unverified."
+      ],
+      "nextCondition": "Existing Engineering and authorized account owners reconcile importer, held source replay and FB coverage; verify actual receipts and intake. No replay.",
+      "boardRequests": {
+        "methodUseCommit": "aedd4aa5c4f1c45e63a42f2d119645c32036b8e0",
+        "checkinCommit": "a7d3f16d345f62da6c931f73b87eee3dc37c9079",
+        "delivery": "PENDING_READBACK"
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0
       }
     }
   },
