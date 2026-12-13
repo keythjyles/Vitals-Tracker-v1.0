@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 172,
+  "revision": 173,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -4317,7 +4317,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T08:33:48Z",
       "leaseUntil": "2026-12-13T08:53:48Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -4334,6 +4334,44 @@
         "through": "2026-12-13T08:33:48Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "result": "Actual due recovery executed. Five domains, 15 live matching instances incl catalog, complete returned pages. Three AgentMail and four Gmail threads reconciled; prior Blue Angels feedback handled after R7 exact independently reviewed delivery; new R7 open, no new human feedback. Dec12 report prior Sent verified. Current board confirms R64 comparison and R7 private delivery corroborated. Resources and Engineering native runs completed before current phases; catalog overdue. No changed native activation route; no repeated invocation or other actor's claim. Distribution latest native result: 15 disabled drafts, 31 destinations, zero enabled future releases or approved packages; native FB unavailable.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-13T08:33:48Z",
+        "boardRead": {
+          "commit": "6037ab18df855b60aa8f0c611f604ca7255c3a05",
+          "run": 49088028604,
+          "job": 150997974810,
+          "rev": "016627fac4f62480000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261213-083348",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "blockers": [
+        "Native activation/timing and overdue catalog",
+        "Original Engineering R2 implementation and Android acceptance",
+        "FB native source and controls",
+        "Independent daily report review"
+      ],
+      "nextAction": "Existing owners execute next eligible slots, targeted grid integration/verification; reconcile native source/control binding; process only new authenticated feedback. Do not replay R7 delivery or unchanged activation failures.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261213-081758",
+        "commit": "7bb2e16753dd0d05c8a0b1fd10d4e59df3bb497d",
+        "workflowRun": 49088205718,
+        "job": 150998530932,
+        "status": "GITHUB_COMMITTED_BOARD_PENDING"
       }
     }
   },
