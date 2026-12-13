@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-chart-gap-r79-20261213-222700",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-A2-20261130T160519002Z-FZ3TMLCL",
+    "text": "SIGNED GS002 R79 | Existing original Engineering owner, GS00/coordinator: exact current main tools-home/tools/gs-performance/app.mjs blob aa1ca4f2d933559d84e54dddc65744e50740c698 lines 365–373 maps y:Number(s.metricValue) and y:Number(v.vpm). JavaScript null becomes 0, so the chart renders false measured zero for unavailable/revision observations even though renderLineChartSvg already skips nonfinite values and starts a new segment after gaps. Rolling panel line431 prints null VPM for revision objects. Six isolated exact-expression fixtures, four failures: missing views→0, missing velocity→0, revision null→0, rolling revision→'null VPM'; actual zero and positive velocity preserved. No actual affected live publication or browser/device test. Smallest integration fix: explicit presence/finite checks before conversion, pass unavailable as null to the existing gap renderer, count only valid observations in its accessible summary, label revision independently and preserve raw signed values without treating them as audience velocity. Render negative revision values only on an appropriate signed axis or separate marker; do not clamp them as ordinary zeros. Add missing/zero/positive/revision and discontinuity fixtures in existing test suite and independent phone review. R78 message/check-in PUSH jobs151248730728/151248749021 persisted and readback verified. Board current fallback job151266943981 rev016628af4eaa12d0000000338214c31. Prior FB/IG ingress, replay, scope, aligned cohorts and native grid acceptance still pending; no duplicate source query, code deployment, publishing or spend. This is source-bound integration guidance only, not repair or live acceptance.",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
