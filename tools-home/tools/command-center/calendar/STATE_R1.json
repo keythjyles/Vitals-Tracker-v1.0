@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 104,
+  "revision": 105,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -2213,7 +2213,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T03:49:03.253Z",
       "leaseUntil": "2026-12-13T04:09:03.253Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261212",
@@ -2241,7 +2241,51 @@
           "youtube",
           "tiktok"
         ]
-      }
+      },
+      "completedAt": "2026-12-13T03:50:47.904Z",
+      "result": "Two due FB/IG data queries; FB zero returned rows, IG159 unchanged. Fresh brand settings shows no organic Facebook Page data binding, only Facebook Ads. Private source and operations readback verified; Engineering separately confirmed importer defect. No release, spend or YT/TT routine queries.",
+      "sourceReceipt": {
+        "documentId": "1YC_K0Sxlt8GOZQMX2s0Rhv-piBNJGnI8oZOzc--hRA8",
+        "revision": "AHj4eMSbg53PlmRJF7iWy3fWVsfe-2OBblGhs4Wxrp9bm8do4xIfPqn6TwFNM0REyKvCaT0UDLwHxrD1EhbIOthB4zEZZWnLfb2SQaP4vSI",
+        "started": "2026-12-13T03:49:37.235Z",
+        "observedAt": "2026-12-13T03:49:38.440Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-13T03:49:37.768Z",
+          "instagram": "2026-12-13T03:49:38.440Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 159
+        },
+        "bytes": 53593,
+        "sha256": "0f574f38dad25003682034089ca56b3f21b942b51f45b32fb1833661452e9961",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2,
+        "metadataQueryCount": 1
+      },
+      "boardRequests": {
+        "methodUseCommit": "df3b231db84dbc86827135fa4772efd08b44f434",
+        "checkinCommit": "b62a762d3d5237890ef6d911afc189573c306922",
+        "coordinatorMessageCommit": "bc7a9a9ed3e9299df6f90d97b090de12cb4c1543",
+        "delivery": "PENDING_READBACK",
+        "priorMethodUseRetry": {
+          "job": 150904186403,
+          "accepted": true,
+          "delivery": "PENDING_READBACK"
+        }
+      },
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261213-034700",
+        "verified": true
+      },
+      "blockers": [
+        "Organic FB Page data binding absent from returned brand metadata; no FB rows returned.",
+        "FB importer defect independently confirmed; tracker intake and independent method review unverified.",
+        "Native ad suspension not verified."
+      ],
+      "nextCondition": "Existing authorized account and Engineering owners reconcile organic Page coverage and importer; retain sources/history. No same-slot replay.",
+      "releaseGate": "Manual Facebook, new unique cover and verified owner email; no release/spend."
     }
   },
   "dispatches": {
