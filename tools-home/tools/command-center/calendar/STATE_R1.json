@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 86,
+  "revision": 87,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1553,7 +1553,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T02:41:21Z",
       "leaseUntil": "2026-12-13T03:01:21Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261212",
@@ -1571,7 +1571,69 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "01:37 UTC routine slot coalesced; no dated commitment coalesced",
-      "scope": "Existing distribution queue audit and separately gated community windows; no send on rejected invitation batch."
+      "scope": "Existing distribution queue audit and separately gated community windows; no send on rejected invitation batch.",
+      "result": "Accessible schedulers audited; 15 held drafts/31 pending destinations (10YT,10TT,10IG,1FB), zero enabled. vidIQ zero pending/uncertain, zero credits. Exact release approvals empty. Green C2 first-page cover now resolved by original operator and independent native QA; all first-page corrections complete, no more art. Both window20 community passes blocked by missing native browser/reply/invite binding; no sign-in challenge. First100 aggregate follow invites confirmed in prior owner chat, second100 rejected before send, owner decision PENDING; no retry. Coordinator recovery RUNNING at read; no duplicate dispatch. No provider changes.",
+      "completedAt": "2026-12-13T02:41:21Z",
+      "completionTimeBasis": "Run observation timestamp; exact provider completion time unobserved.",
+      "sourceCoverage": {
+        "registryBlob": "b8e8189e841df1fcb1f7330ae299909dcc515a38",
+        "boardRead": {
+          "commit": "bd144c370b92e79d7dca17f0daf3af389b903566",
+          "workflowRun": 49057707873,
+          "job": 150901733089,
+          "rev": "016627abb4b77240000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "growthBlob": "6a77708cc5c3710948685aaa2a2971e50d55ad62"
+      },
+      "responsePass": {
+        "date": "2026-12-12",
+        "window": 20,
+        "status": "BLOCKED_CAPABILITY",
+        "postsInspected": 0,
+        "replies": [],
+        "reactions": [],
+        "remainingBacklog": "Unobserved; retain prior32 receipts, no uncertain new sends."
+      },
+      "invitationPass": {
+        "date": "2026-12-12",
+        "window": 20,
+        "status": "BLOCKED_CAPABILITY_AND_EXACT_OWNER_DECISION",
+        "attempted": 0,
+        "nativeConfirmedSent": 0,
+        "priorConfirmedAggregate": 100,
+        "priorRejectedSecondBatchSent": 0,
+        "individualIds": null,
+        "remainingBacklog": "Last original actor read 100 eligible, current native unobserved.",
+        "ownerDecision": "PENDING; question already presented; do not retry."
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261213-023700-r278",
+        "commit": "8d36aef1e6c2af87a0e0380d1949eee370055785",
+        "blob": "a5ddd0dd33c3375dcd7619e9e036cd0fb49fb300",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "coordination": {
+        "eventId": "distribution-community-binding-20261213-r278",
+        "commit": "cb78b1fb09da95e08175567c0be2e0c03d4e8101",
+        "blob": "a532ee5f6a8d08dcc392f5a1324b3ef8ebaed80a",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "reactions": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Original coordinator/Engineering native binding and exact owner decision for next100; no sign-in request without actual challenge; next mapped due action only."
     }
   },
   "dispatches": {
