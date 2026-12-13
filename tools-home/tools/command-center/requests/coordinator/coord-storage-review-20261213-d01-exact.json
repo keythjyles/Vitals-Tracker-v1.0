@@ -1,0 +1,63 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "6b0d936a65a48191bdf9d232a41e426e",
+  "sessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+  "event": {
+    "id": "coord-storage-review-20261213-d01-exact",
+    "type": "method_review",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "useId": "storage-report-method-use-20261213-d01-exact-bzs2n9c6",
+    "fingerprint": "ae300433b94012b3fab6a403e9c81483e4bc07991e053bdc323dfa2ce9d5d842",
+    "readiness": "FIX",
+    "reviewRef": "Independent coordinator read of immutable HTML/text sources and actual Sent/recipient message, December 13; SHA256 recomputed and matched 8348/4332 bytes. Exact provider plaintext prefix matches source, provider footer only. Actual HTML differs: transport removes presentation roles and table header scope attributes, normalizes line breaks and adds footer. Source is preserved; no resend.",
+    "limits": [
+      "Actual recipient client rendering and accessibility semantics unobserved; HTML byte identity not established. Actual delivery of readable plaintext independently verified. Corrected source fingerprint only; old off-by-one use remains invalid."
+    ],
+    "checks": [
+      {
+        "criterion": 1,
+        "result": "PASS",
+        "evidenceRef": "Immutable source HTML and text independently rehashed; exact corrected manifest matches."
+      },
+      {
+        "criterion": 2,
+        "result": "PASS",
+        "evidenceRef": "Actual authorized Sent and matching recipient INBOX RFC822 readback verified."
+      },
+      {
+        "criterion": 3,
+        "result": "UNOBSERVED",
+        "evidenceRef": "Source static review and plaintext comparison passed; transport strips role/scope and client accessibility unobserved."
+      },
+      {
+        "criterion": 4,
+        "result": "PASS",
+        "evidenceRef": "Actual report received; partial inventory and cleanup hold explicitly stated."
+      },
+      {
+        "criterion": 5,
+        "result": "PASS",
+        "evidenceRef": "Individual owner report sent and immutable HTML/text separately preserved."
+      },
+      {
+        "criterion": 6,
+        "result": "NOT_APPLICABLE",
+        "evidenceRef": "Text/HTML report, not media."
+      },
+      {
+        "criterion": 7,
+        "result": "NOT_APPLICABLE",
+        "evidenceRef": "Text/HTML report, not media download."
+      },
+      {
+        "criterion": 8,
+        "result": "NOT_APPLICABLE",
+        "evidenceRef": "Text/HTML report, not media family."
+      }
+    ]
+  }
+}
