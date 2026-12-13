@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 72,
+  "revision": 73,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -1863,7 +1863,7 @@
     },
     "coord-turkey-recovery-20261213-004200": {
       "reservationId": "coord-turkey-recovery-20261213-004200",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "turkey",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-13T00:42:00.000Z",
       "eventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
@@ -1885,7 +1885,26 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "priorReservationReconciliation": "Earlier inline terminal; different actual completed run observed; current due slot was unclaimed at bounded scan.",
-      "scope": "Existing GS04 authorized production support; preserve all stops, FB/IG focus, no spend, new release gate."
+      "scope": "Existing GS04 authorized production support; preserve all stops, FB/IG focus, no spend, new release gate.",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "d6bf921a-2884-8322-bdd1-143c7640bd81",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-13T00:42:00Z",
+        "started_at": "2026-12-13T00:40:11.995366Z",
+        "completed_at": "2026-12-13T00:42:59.594971Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18f7e4-825c-83ea-b4e8-ebd6e4841913"
+        }
+      },
+      "result": "Inline instructions only; no new native worker or target ownership adopted.",
+      "nextCondition": "Actual owner processes eligible Calendar action; no repeat of exact dispatch."
     }
   },
   "uncertaintyBarriers": {},
@@ -2154,7 +2173,7 @@
     },
     "Automation_175571b5dff081919f4a6cbf0bc5fa25": {
       "reservationId": "coord-turkey-recovery-20261213-004200",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "turkey",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-13T00:42:00.000Z",
       "eventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
@@ -2176,7 +2195,26 @@
       },
       "sourceRegistryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "priorReservationReconciliation": "Earlier inline terminal; different actual completed run observed; current due slot was unclaimed at bounded scan.",
-      "scope": "Existing GS04 authorized production support; preserve all stops, FB/IG focus, no spend, new release gate."
+      "scope": "Existing GS04 authorized production support; preserve all stops, FB/IG focus, no spend, new release gate.",
+      "outcome": "BLOCKED",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "d6bf921a-2884-8322-bdd1-143c7640bd81",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-13T00:42:00Z",
+        "started_at": "2026-12-13T00:40:11.995366Z",
+        "completed_at": "2026-12-13T00:42:59.594971Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b18f7e4-825c-83ea-b4e8-ebd6e4841913"
+        }
+      },
+      "result": "Inline instructions only; no new native worker or target ownership adopted.",
+      "nextCondition": "Actual owner processes eligible Calendar action; no repeat of exact dispatch."
     },
     "Automation_b88fcf6b34388191a53721a624c7ea7b": {
       "reservationId": "coord-campaigns-recovery-20261212-224700",
