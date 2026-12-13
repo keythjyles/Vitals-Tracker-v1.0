@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 58,
+  "revision": 59,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -860,7 +860,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-13T00:41:32.229Z",
       "leaseUntil": "2026-12-13T01:01:32.229Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261212",
@@ -878,7 +878,39 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": null,
-      "recoveryObservation": "Current recovery occurrence is RUNNING; no duplicate invocation. Native automation read tool returned Action not found; no native run ID invented."
+      "recoveryObservation": "Current recovery occurrence is RUNNING; no duplicate invocation. Native automation read tool returned Action not found; no native run ID invented.",
+      "completedAt": "2026-12-13T00:41:32.229Z",
+      "result": "Mapped production support action executed: live instance, current Command, current methods, shared operations, existing production queue and exact approval register reconciled. Four CORRECTIONS and one BLOCKED, no changed corrected source/delivery or independent acceptance in observed queue. No new artifact, generation, publication or spend.",
+      "boardRead": {
+        "commit": "1a87bd5f207d3723c496433073cc86dce52a5dee",
+        "pushRun": 49046967821,
+        "jobId": 150866665387,
+        "verified": true,
+        "revision": "0166278f987982d0000000338214c31",
+        "catalogVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "ownAcknowledgmentCurrent": true
+      },
+      "boardRequests": {
+        "checkinCommit": "7da5d3ec9c8494220d0085b11c1953cb79702e68",
+        "checkinBlob": "e6c41f2fe27e139593417385b954a30b429de836",
+        "eventId": "gs04-calendar-checkin-20261213-r67",
+        "pushRun": 49047106468,
+        "delivery": "PENDING_READBACK",
+        "receipt": null
+      },
+      "blockers": [
+        "Strong Enough exact owner-rejected R3: existing private export binding still unresolved in current production queue.",
+        "Confession B exact active-family/recipient download evidence; Five Things B exact final acceptance remain pending per retained evidence.",
+        "Native automation inspection returned action unavailable; no duplicate coordinator dispatch or native run ID claimed."
+      ],
+      "nextCondition": "Reconcile exact R67 board receipt; changed original-owner export/finishing and independent acceptance evidence; no same-slot replay. Existing coordinator recovery already RUNNING. Preserve all holds and exact owner email/cover gate.",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T00:37:00.000Z": {
       "claimId": "distribution-calendar-20261213-003700-r276",
