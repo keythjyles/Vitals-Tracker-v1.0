@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 503,
+  "revision": 504,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16043,6 +16043,35 @@
         "allFiveDomainsRead": true
       },
       "scope": "Existing coordinator recovery and production-review reconciliation; no publication or spending."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T09:37:00.000Z": {
+      "claimId": "distribution-calendar-20261214-093700-r309",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T09:40:30Z",
+      "leaseUntil": "2026-12-14T10:00:30Z",
+      "claimTimeBasis": "Run context observation; commit follows",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261214",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T09:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "90b85289fb1ed9ed267b75f57bb7b7abd18d28b8",
+      "scan": {
+        "from": "2026-12-14T08:41:56Z",
+        "through": "2026-12-14T09:40:30Z",
+        "complete": true,
+        "scope": "Live private Distribution daily instance; no pagination"
+      },
+      "scope": "Existing release-monitor audit; no community window or new publishing authority",
+      "recovery": {
+        "coordinatorRunId": "4f154e1b-3748-832d-86bb-923733d090c7",
+        "nativeStatus": "in_progress",
+        "dispatch": "WITHHELD_ACTIVE_RUN"
+      }
     }
   },
   "dispatches": {
@@ -18282,7 +18311,7 @@
     "recovery": "2026-12-14T09:33:48Z",
     "turkey": "2026-12-14T08:40:29Z",
     "resources": "2026-12-14T09:18:52Z",
-    "distribution": "2026-12-14T08:41:56Z",
+    "distribution": "2026-12-14T09:40:30Z",
     "catalog": "2026-12-14T01:16:45Z",
     "farm": "2026-12-14T06:57:43Z"
   },
