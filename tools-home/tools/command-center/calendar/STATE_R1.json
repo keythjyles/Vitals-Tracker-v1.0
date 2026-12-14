@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 494,
+  "revision": 495,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17632,6 +17632,62 @@
         "readbackVerified": true,
         "lastCheckin": "2026-12-14T05:47:27.184Z"
       }
+    },
+    {
+      "id": "gs04-calendar-r98-recovery-20261214-084029",
+      "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-14T07:46:20Z",
+        "through": "2026-12-14T08:40:29Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261214",
+        "inputEventVersion": "\"3594233540146558\""
+      },
+      "latestElapsed": "2026-12-14T07:42:00.000Z",
+      "nextSlot": "2026-12-14T08:42:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "63d2c3e38199676221ab21e8863437566cd5a027",
+        "run": 49246540212,
+        "job": 151505891960,
+        "revision": "0166293fe2765ad0000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r97",
+        "commit": "c96157fdf00943fd9c6f5aeacd41329d41248ef8",
+        "blob": "e582a82bc41ee8ed1e39115078244f78bbd5c669",
+        "runId": 49238410525,
+        "jobId": 151478803604,
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T07:49:08.129Z",
+        "revision": "0166293470503e00000000338214c31"
+      },
+      "checkin": {
+        "eventId": "gs04-calendar-checkin-20261214-r98",
+        "commit": "f3c58f9b3caffd4213ee215a2051f1c67831ad30",
+        "blob": "0c45ffb4bc93f872d8728c5bc3405236e78a0cdb",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "recovery": {
+        "dispatch": "WITHHELD_TERMINAL_RECOVERY_SLOT",
+        "slot": "2026-12-14T08:17:58.000Z"
+      },
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      },
+      "limits": "No new own slot at bounded observation; exact prior receipt verified in state and saved session. R7 owner intake already routed, no competing edit or delivery. Current production dependencies unchanged.",
+      "casReconciliation": "First update rejected 409; reread fresh state, retained concurrent changes, no external action replay."
     }
   ],
   "targetDispatches": {
@@ -17955,7 +18011,7 @@
     "engineering": "2026-12-14T08:30:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T08:34:15Z",
-    "turkey": "2026-12-14T07:46:20Z",
+    "turkey": "2026-12-14T08:40:29Z",
     "resources": "2026-12-14T08:18:51Z",
     "distribution": "2026-12-14T07:39:18Z",
     "catalog": "2026-12-14T01:16:45Z",
