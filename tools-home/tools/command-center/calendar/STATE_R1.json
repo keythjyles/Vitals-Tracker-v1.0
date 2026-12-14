@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 544,
+  "revision": 545,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17503,7 +17503,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T12:23:26.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "resources-calendar-20261214-ac351160",
       "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
       "nativeRunId": "ac351160-6798-832d-8bf9-0858a0d4c98f",
@@ -17523,7 +17523,26 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Own resource oversight only; coordinator native completed12:38:00Z, no duplicate dispatch."
+      "scope": "Own resource oversight only; coordinator native completed12:38:00Z, no duplicate dispatch.",
+      "observedAt": "2026-12-14T13:18:51Z",
+      "completedByActor": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "result": "Own mapped resource oversight executed; private checkpoint saved revision-guarded and second-account readback verified. Fresh vidIQ456, no third debit; second escalation GS05 present, GS00 unresolved, attribution/enforcement unverified. Shopify exact8, one ACTIVE Printify mug, seven fulfillment-pending drafts; checkout and supplier fulfillment unverified. Methods35/140 acknowledged,162 uses/100 verified in current verified fallback. Commercial34 retained; two Gmail and two AgentMail scans no commercial match. Coordinator native completed recently, its previous ledger claim still RUNNING; no duplicate invocation. Existing duplicate FB incident already reported and routed by original owner; no competing mutation. Own Gemini authenticated binding absent, fresh usage counters unobserved. No spend or publication.",
+      "receiptRefs": [
+        "GS-RESOURCE-WATCHDOG-20261214T131851Z",
+        "claim 021d258c849952559a1872530e8904c913c2a8f1",
+        "Shared Operations revision AIABs58SBreyE5Kfir8uFS66DLeXm16TAseftGNv7039FaJcEsxTIKCcf9W_9tnEH6m7SXuuaMkEzJfNB4hi77oO1DaDs6QBID4ab61F6XM",
+        "second-account readback AIABs58s3dkYhpwMipIAjivaoDKWed8HKFUoWf3KtRuozxlwQWVkN-tq2y5XZ7TgfY-rNjIBjyddPrXGpAfcLmXAni1x2FUcRMg_X7Fo9eY",
+        "Command job151655247621"
+      ],
+      "nextCondition": "Original coordinator reconcile second GS00 escalation and exact vidIQ attribution/enforceable prevention, and reconcile own last claim. Original commerce owners verify checkout and fulfillment and continue catalog. Own authenticated Gemini binding required; preserve all stops.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
