@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 604,
+  "revision": 605,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19572,7 +19572,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T17:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r99-20261214-172700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -19595,7 +19595,56 @@
         "allFiveDomainsRead": true
       },
       "scope": "Existing Engineering support and bounded improvement evidence, preserve original-owner pause, no competing rollout",
-      "recovery": "Prior guarded coordinator invocation inline only; same native completed run, no repeat."
+      "recovery": "Prior guarded coordinator invocation inline only; same native completed run, no repeat.",
+      "result": "Actual improvement policy adoption; canonical board verified, original implementation owner PAUSED and existing global transaction ROLLOUT. Reproduced full CI for both state-only ledger paths, corrected prior commit classification, no competing change. No provider effects. Current board request saved/readback, delivery pending.",
+      "commandRead": {
+        "commit": "2a9c87124a832eb096dd01132cda035f6b12d0b1",
+        "job": 151904557982,
+        "rev": "016629bff6c5e790000000338214c31",
+        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r98-20261214-172246",
+        "job": 151858736466,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T17:25:15.289Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r99-20261214-172700",
+        "commit": "8de9208cc3073a31a60490e19e7b4c0caf479f4b",
+        "blob": "70331dc1d63541980019008d7503a58fe5309d0d",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "status": "REPRODUCED_READ_ONLY",
+        "activeChange": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
+        "stage": "ROLLOUT",
+        "candidate": "GS-IMPROVE-OPERATIONAL-CI-COST",
+        "priorCommit": "66b67cdf4b6ece27c5144513f946ef52d2168e9b",
+        "priorPath": "improvement/STATE_R1.json",
+        "priorRun": 49347977642,
+        "priorTestJob": 151861098959,
+        "calendarCommit": "3a736ad48c158861a682e9eaed4b1d4874575034",
+        "calendarRun": 49360265338,
+        "calendarTestJob": 151905218221,
+        "calendarJobObserved": "in_progress",
+        "changeApplied": false,
+        "costUnknown": true
+      },
+      "nextCondition": "Original creator and coordinator reconcile current acceptance; original Engineering ownership and explicit stops preserved. Next exact authorized candidate after global change closes; independent review and rollback required.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "creditCalls": 0,
+        "media": 0,
+        "deployment": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -22176,7 +22225,7 @@
   "actionCursors": {
     "campaigns": "2026-12-14T17:42:55Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-14T16:27:42Z",
+    "engineering": "2026-12-14T18:24:52Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T16:33:48Z",
     "turkey": "2026-12-14T17:43:15Z",
