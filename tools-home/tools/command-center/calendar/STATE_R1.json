@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 556,
+  "revision": 557,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17467,7 +17467,14 @@
         "exactReadback": true,
         "privateOwnerParentVerified": true,
         "queryCount": 2,
-        "hashBlocker": "Second native Docs read for SHA-256 hit HTTP 429; initial exact text and permissions readback succeeded."
+        "hashBlocker": "Second native Docs read for SHA-256 hit HTTP 429; initial exact text and permissions readback succeeded.",
+        "hashRecovery": {
+          "observedAt": "2026-12-14T13:54:23.143Z",
+          "bytes": 54652,
+          "sha256": "cb3ff5f494292cf8c990b3c71ef9cb8bdf29540aa24ebcd61b2aa6dd9dcfa07b",
+          "sameRevision": true,
+          "hashSelfTest": true
+        }
       },
       "sourcePreservationStatus": "VERIFIED_TEXT_AND_PRIVACY_HASH_PENDING",
       "performance": {
@@ -17504,7 +17511,13 @@
       "boardRequests": {
         "checkinCommit": "24ca295bfc650719b0ae9e371b184e0894fc94eb",
         "delivery": "PENDING",
-        "methodUse": "WITHHELD_HASH_PENDING"
+        "methodUse": "WITHHELD_HASH_PENDING",
+        "reconciledCheckin": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-14T12:53:10.932Z",
+          "boardReadCommit": "78d05f9606d3f1d04c7fec3e6d948af0a9443c65"
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T12:23:26.000Z": {
@@ -17911,7 +17924,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T13:53:02.882Z",
       "leaseUntil": "2026-12-14T14:13:02.882Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -17937,6 +17950,64 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-14T13:54:23.143Z",
+      "sourceReceipt": {
+        "documentId": "1ICpMZXdsWFMwkBKRWg0RedQbRmW-uCEKdKzkV9Xt3uw",
+        "title": "GS05 private Metricool source 20261214T135345353Z",
+        "revision": "AIABs584zhMn45q-P_Sm3cGCHvK4Z1Kp3UHTT6WAATB4YnLfgj5ffY56H8rocViolKzZUOf-4wFRozR5riATzr_U11-nigkRETYzz75WPd8",
+        "started": "2026-12-14T13:53:45.353Z",
+        "observedAt": "2026-12-14T13:53:46.595Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T13:53:46.106Z",
+          "instagram": "2026-12-14T13:53:46.595Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54652,
+        "sha256": "c4c166771f172a1c093595f752bef892dbd6b221081c764a6bd5d979c3c3858f",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "matched": 162,
+        "matchedBaselineQty": 84525,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 62.090316666666666,
+        "observedVpm": 0,
+        "limit": "Exact provider responses unchanged; actual audience activity unknown."
+      },
+      "result": "Two FB/IG source queries, exact private native document and SHA-256 verified. Prior quota-blocked document hash recovered on same revision; prior Command receipt reconciled. No duplicate source, paid research, publication or expenditure.",
+      "blockers": [
+        "FB organic coverage, tracker ingestion, independent review and native advertising suspension remain unverified."
+      ],
+      "nextCondition": "Verify method-use and check-in delivery; existing repair owners retain intake/coverage/ad-stop scope.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
       }
     }
   },
