@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 436,
+  "revision": 437,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13593,7 +13593,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T03:48:49.222Z",
       "leaseUntil": "2026-12-14T04:08:49.222Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -13657,7 +13657,38 @@
         "matchedBaselineQty": 81772,
         "observedVpm": 0
       },
-      "sourcePreservationStatus": "VERIFIED"
+      "sourcePreservationStatus": "VERIFIED",
+      "completedAt": "2026-12-14T03:50:24.101Z",
+      "result": "FB/IG collection preserved: 160 Instagram Reels, 81,772 views, both provider responses unchanged over 63.31 minutes; Facebook no rows (coverage unavailable). Exact private source text/hash/parent and Shared Operations verified. Previous method/check-in receipts reconciled. Current Command read confirmed; no assigned production review. Routine missed slot coalesced; no spend, release or YT/TT work.",
+      "blockers": [
+        "Facebook organic coverage unavailable; importer platform guard, ingestion, independent review and native ad suspension unverified."
+      ],
+      "nextCondition": "Existing Engineering and authorized account owners retain repair; reconcile current exact Command delivery receipts without replay.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261214-034700",
+        "revision": "AHj4eMRpRndUTtg7bwj0mxK4Gy7wzhS_UP3WYrFaCMuhqUZwdbJdq0hMQ7rt2a5WAKG2Yc5EBDqCRVhMT-NLxgJvqllp35ZzjY6jRf62sDY",
+        "verified": true
+      },
+      "boardRequests": {
+        "methodUseCommit": "670a6873d6336ba25ce4ee7c0215de044c0da020",
+        "checkinCommit": "91e457231ba14b8dc7d3441657e86ac91c4ef9ed",
+        "delivery": "PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      }
     }
   },
   "dispatches": {
