@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 416,
+  "revision": 417,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12984,7 +12984,12 @@
       "boardCheckin": {
         "commit": "da926f718497c23132d47c6f2fd7012140db1adb",
         "eventId": "coord-calendar-checkin-20261214-023348",
-        "status": "COMMITTED_DELIVERY_PENDING"
+        "status": "HTTP502_RECONCILIATION_REQUIRED",
+        "workflowRun": 49200070694,
+        "job": 151355359661,
+        "persisted": null,
+        "readbackVerified": false,
+        "nextAction": "Fresh board read for exact event before retry; no new event ID."
       },
       "blockers": [
         "Private feedback checkpoint write blocked; no feedback cursor advancement",
