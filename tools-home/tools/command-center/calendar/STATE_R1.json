@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 631,
+  "revision": 632,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20259,7 +20259,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T19:43:54Z",
       "claimTimeBasis": "provided actual execution observation",
       "leaseUntil": "2026-12-14T20:03:54Z",
@@ -20277,7 +20277,25 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own GS04 FB/IG production support; all existing holds",
-      "recoveryObservation": "Coordinator 19:17:58 occurrence already terminal with verified board receipt; no dispatch required."
+      "recoveryObservation": "Coordinator 19:17:58 occurrence already terminal with verified board receipt; no dispatch required.",
+      "nativeRunId": "a637f6c8-4f40-832a-81b7-39ee155d7c3a",
+      "completionTimeBasis": "Prior native run completed 2026-12-14T19:45:30.931706Z; same-actor recovery in R110; original finalization absent.",
+      "result": "Prior actual native result reports four corrections, Strong Enough private export blocked, no duplicate publication, expenditure, dispatch or schedule changes; R109 check-in file returned 404, no board persistence claimed. Original run is terminal; exact missing board receipt remains unverified, not replayed.",
+      "reconciliation": {
+        "nativeRunId": "a637f6c8-4f40-832a-81b7-39ee155d7c3a",
+        "nativeState": "completed",
+        "nativeCompletedAt": "2026-12-14T19:45:30.931706Z",
+        "matchingResult": true,
+        "priorCheckinFile": "NOT_FOUND",
+        "reportedBusinessEffects": "none",
+        "independentProviderEffectAudit": "not performed; prior result only"
+      },
+      "blockers": [
+        "Four independent exact AV reviews",
+        "Strong Enough original private export and recipient download",
+        "R109 Command delivery unverified"
+      ],
+      "nextCondition": "No replay of R109. New actual eligible slot may perform its own bounded review; original creator and reviewers retain ownership. Engineering receipt-finalization repair remains separate."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-14T19:47:00.000Z": {
       "claimId": "gs05-calendar-20261214-194700",
