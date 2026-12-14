@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 530,
+  "revision": 531,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17055,7 +17055,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T11:44:48Z",
       "claimTimeBasis": "provided execution observation",
       "leaseUntil": "2026-12-14T12:04:48Z",
@@ -17075,7 +17075,54 @@
       },
       "coalescedRoutineRange": "2026-12-14T10:42:00Z skipped routine slot; latest elapsed 11:42Z",
       "scope": "Existing GS04 FB/IG production support only; all owner holds",
-      "recoveryObservation": "Latest elapsed recovery 11:17:58Z already terminal BLOCKED; no duplicate dispatch."
+      "recoveryObservation": "Latest elapsed recovery 11:17:58Z already terminal BLOCKED; no duplicate dispatch.",
+      "completionTimeBasis": "After actual Command read and immutable request readback; exact completion timestamp not asserted.",
+      "result": "Four units CORRECTIONS, Strong Enough BLOCKED; all five AV reviews lack continuous playback and listening. Original private local-byte bridge not demonstrated in this environment; Drive uploader accepts connector file_uri. R100 receipt reconciled. R7 corrected poster and independent READY review now recorded by original creative owner/coordinator, saved board receipt observed; actual owner delivery remains unverified. No competing edit or send.",
+      "boardRead": {
+        "commit": "a5f19f7d8f7b0dce916c16c4f61e4da46daa7410",
+        "pushRun": 49278774513,
+        "jobId": 151615848885,
+        "revision": "016629690ed986c0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r100",
+        "commit": "0f2f7c87cf62ae878e25c130f2a3b216a2fa4fae",
+        "jobId": 151578197694,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T10:43:24.028Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r101",
+        "commit": "b1c2996120f4c4115f028f2e2c8e8f75d4fcd4ac",
+        "blob": "7728e4b8510d5d0049c47266fb98524ac28219df",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "poster": {
+        "checkpoint": "thumb5ta-fb-r7-final-20261214-686a760b",
+        "sha256": "be53cd8a2aabcce878ec8cb6f0ee06543b2717a0c32b991688713bc33e2c0c73",
+        "reviewRef": "b95fca3a2c54ef2af420523a78ae80dc46b5460da792d130aee7396dfcaa0f1f",
+        "reviewStatus": "READY_REPORTED_BY_COORDINATOR",
+        "boardReceiptVerified": true,
+        "ownerDelivery": "UNVERIFIED",
+        "scope": "Original creative owner retains execution"
+      },
+      "blockers": [
+        "Strong Enough original private local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent continuous playback and listening"
+      ],
+      "nextCondition": "Original authorized creator executes exact saved 22149 recipe only with verified existing private export bridge; bound reviewer provides exact-version AV acceptance. Original poster owner verifies actual corrected delivery and release approval; reconcile R101 check-in, preserve R98/R99 without replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
