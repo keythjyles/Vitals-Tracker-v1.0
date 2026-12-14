@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 664,
+  "revision": 665,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21534,9 +21534,26 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261214-224700",
         "checkinEvent": "gs05-calendar-checkin-20261214-224700",
-        "delivery": "PENDING",
+        "delivery": "VERIFIED",
         "methodUseCommit": "409cf7549964d711ffdd2282c8cccd76f1a4aeb2",
-        "checkinCommit": "f74d9de1ab292b38bad909e26c8ce25c19a22bfc"
+        "checkinCommit": "f74d9de1ab292b38bad909e26c8ce25c19a22bfc",
+        "receipts": {
+          "methodUse": {
+            "commit": "409cf7549964d711ffdd2282c8cccd76f1a4aeb2",
+            "run": 49413624377,
+            "job": 152095352424,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "commit": "f74d9de1ab292b38bad909e26c8ce25c19a22bfc",
+            "run": 49413629783,
+            "job": 152095354162,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T22:55:04.229Z"
+          }
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T23:37:00.000Z": {
@@ -21797,6 +21814,58 @@
         "scheduling": 0,
         "dispatches": 0,
         "email": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-14T23:47:00.000Z": {
+      "claimId": "gs05-calendar-20261214-234700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T23:53:06.893Z",
+      "leaseUntil": "2026-12-15T00:13:06.893Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T23:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "0bcce182416319abcf84f810302474ce0d602746",
+      "scope": "FB/IG private source only; no spend/publication/vidIQ/YT/TT",
+      "scan": {
+        "from": "2026-12-14T22:51:03Z",
+        "through": "2026-12-14T23:51:28Z",
+        "complete": true,
+        "scope": "own mapped calendar"
+      },
+      "boardRead": {
+        "commit": "fddca2e5b83df788946b2e6512398070df31d16b",
+        "job": 152130093166,
+        "rev": "01662a0ac4e4ab20000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "5fdf8c09322db3c15f8ccf80db00b51c7fc80afb",
+        "actualUse": "Read current acceptance barrier; prior exact method/check-in receipts reconciled; no competing rollout."
+      },
+      "collectionIntent": {
+        "started": "2026-12-14T23:53:06.893Z",
+        "title": "GS05 private Metricool source 20261214T235306893Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "status": "PREPARED",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ]
       }
     }
   },
@@ -24376,7 +24445,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T22:51:03Z",
+    "campaigns": "2026-12-14T23:51:28Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T22:27:22Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
