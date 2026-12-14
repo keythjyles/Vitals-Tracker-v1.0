@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 428,
+  "revision": 429,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15114,6 +15114,75 @@
         "spending": 0,
         "scheduling": 0
       }
+    },
+    {
+      "id": "distribution-r303-recovery-20261214-033341",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-14T02:38:06Z",
+        "through": "2026-12-14T03:33:41Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null,
+        "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261213",
+        "inputEventVersion": "\"3594260546893982\""
+      },
+      "latestElapsed": "2026-12-14T02:37:00.000Z",
+      "nextSlot": "2026-12-14T03:37:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "be7d55c1786fa2c11c59853a459ec8b41f6fa7a6",
+        "run": 49206279665,
+        "job": 151375338121,
+        "rev": "016628fb7e6c3ba0000000338214c31"
+      },
+      "priorReceipt": {
+        "eventId": "distribution-calendar-checkin-20261214-023700-r302",
+        "job": 151356327189,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T02:44:09.517Z"
+      },
+      "recovery": {
+        "coordinatorRunId": "c291ebf1-0afc-8327-9cb7-2e552101f0af",
+        "nativeStatus": "in_progress",
+        "dispatch": "WITHHELD_ACTIVE_RUN"
+      },
+      "originalActorReceipt": {
+        "session": "GS-A0-20261212T204424963Z-65558BE3",
+        "lastCheckin": "2026-12-14T02:55:24.313Z",
+        "status": "ACTIVE",
+        "newReplies": 128,
+        "newInvitesMinimum": 2376,
+        "cumulativeMinimum": 2576,
+        "uncertainAdditionalMax": 85,
+        "blueAngels": {
+          "loadedRows": 1559,
+          "invited": 1294,
+          "following": 265,
+          "eligibleInLoadedRows": 0,
+          "endReached": false
+        },
+        "emailCopiesPreviouslyVerified": 121,
+        "newEmail": "NOT_SENT_AT_ORIGINAL_CHECKPOINT"
+      },
+      "checkin": {
+        "eventId": "distribution-recovery-checkin-20261214-033341-r303",
+        "commit": "db486e25d42cb6bfb195f789227eed0b8ac0d82c",
+        "blob": "0ea9e87920568f5e48e93525c2f1a0b348308aeb",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "replies": 0,
+        "invitations": 0,
+        "publication": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Original foreground operator retains audit/report; no duplicate send. Existing native binding repair and next due slot."
     }
   ],
   "targetDispatches": {
@@ -15439,7 +15508,7 @@
     "recovery": "2026-12-14T02:33:48Z",
     "turkey": "2026-12-14T02:44:04Z",
     "resources": "2026-12-14T03:18:52Z",
-    "distribution": "2026-12-14T02:38:06Z",
+    "distribution": "2026-12-14T03:33:41Z",
     "catalog": "2026-12-14T01:16:45Z"
   },
   "pendingDated": {
