@@ -54,7 +54,7 @@ public final class CommandPolicy {
         String v=normalize(text);
         return v.contains("try again later") || v.contains("we restrict certain activity") || v.contains("account suspended")
             || v.contains("confirm it's you") || v.contains("confirm it’s you") || v.contains("automated behavior")
-            || v.contains("account has been restricted") || v.contains("your account is restricted");
+            || v.contains("account has been restricted") || v.contains("your account is restricted") || v.contains("temporarily blocked") || v.contains("action blocked") || v.contains("security check required") || v.contains("complete a security check") || v.contains("checkpoint required") || v.contains("suspicious login") || v.contains("confirm your identity") || v.contains("account locked");
     }
     public static String hash(String value) {
         try { byte[] b=MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)); StringBuilder out=new StringBuilder(); for(byte x:b) out.append(String.format(Locale.US,"%02x", x & 255)); return out.toString(); }

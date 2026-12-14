@@ -2,7 +2,7 @@
 """Pinned SDK/tool bootstrap, normal Android dependency merger, tests and prototype signing."""
 import argparse,datetime,hashlib,json,os,pathlib,shutil,subprocess,tarfile,urllib.parse,urllib.request,xml.etree.ElementTree as ET,zipfile
 
-args=argparse.ArgumentParser();args.add_argument('--refresh-locks',action='store_true');options=args.parse_args()
+args=argparse.ArgumentParser();args.add_argument('--refresh-locks',action='store_true');args.add_argument('--native-fixtures',action='store_true');options=args.parse_args()
 src=pathlib.Path(__file__).resolve().parents[1]
 cache=pathlib.Path(os.environ.get('GS_ANDROID_BUILD_DIR','/tmp/gs-assist-build'))
 toolchain=pathlib.Path(os.environ.get('GS_ASSIST_TOOLCHAIN_DIR','/tmp/gs-assist-toolchain'))
@@ -39,6 +39,7 @@ proxy=urllib.parse.urlsplit(task_env.get('HTTPS_PROXY',task_env.get('https_proxy
 if proxy.hostname and proxy.port and not proxy.username:
  command+=['-Dhttps.proxyHost='+proxy.hostname,'-Dhttps.proxyPort='+str(proxy.port),'-Dhttp.proxyHost='+proxy.hostname,'-Dhttp.proxyPort='+str(proxy.port)]
 command+=['-Dorg.gradle.internal.http.connectionTimeout=15000','-Dorg.gradle.internal.http.socketTimeout=15000',':app:assembleRelease',':app:testReleaseUnitTest']
+if options.native_fixtures:command+=[':app:assembleDebug',':app:assembleDebugAndroidTest']
 if options.refresh_locks:command+=['--write-locks','--write-verification-metadata','sha256']
 subprocess.run(command,cwd=src,env=task_env,check=True)
 private=cache/'private-signing';private.mkdir(exist_ok=True);private.chmod(0o700)
@@ -47,7 +48,7 @@ if not password.exists():
  import secrets;password.write_text(secrets.token_urlsafe(36)+'\n');password.chmod(0o600)
 if not key.exists():
  subprocess.run([str(toolchain/'jdk-21.0.2/bin/keytool'),'-genkeypair','-alias','gs-assist-prototype','-keystore',str(key),'-storetype','PKCS12','-storepass:file',str(password),'-keypass:file',str(password),'-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=Grill Sergeant Private Installation,O=GS,C=US'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True);key.chmod(0o600)
-dist=src/'dist';dist.mkdir(exist_ok=True);apk=dist/'gs-assist-quiet-scan-0.2.apk';apksigner=sdk/'build-tools/36.0.0/apksigner'
+dist=src/'dist';dist.mkdir(exist_ok=True);apk=dist/'gs-assist-autopilot-0.3.apk';apksigner=sdk/'build-tools/36.0.0/apksigner'
 subprocess.run([str(apksigner),'sign','--ks',str(key),'--ks-key-alias','gs-assist-prototype','--ks-pass','file:'+str(password),'--out',str(apk),str(src/'app/build/outputs/apk/release/app-release-unsigned.apk')],env=task_env,check=True)
 signature=subprocess.check_output([str(apksigner),'verify','--verbose','--print-certs',str(apk)],env=task_env,text=True)
 tests=[]
@@ -56,5 +57,5 @@ for f in (src/'app/build/test-results/testReleaseUnitTest').glob('TEST-*.xml'):
 sources={str(f.relative_to(src)):{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(src.rglob('*')) if f.is_file() and not any(x in f.relative_to(src).parts for x in ('dist','review','build','.gradle')) and f.name not in ('local.properties','build-upstream.sh','setup-tools.sh')}
 manifest=next((src/'app/build/intermediates/merged_manifests/release').glob('*/AndroidManifest.xml'))
 ns='{http://schemas.android.com/apk/res/android}';m=ET.parse(manifest).getroot();permissions=[x.get(ns+'name') for x in m.findall('uses-permission')]
-receipt={'schema':'GS-Assist-Quiet-Scan-Build-2','builtAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'version':'0.2-scan','sources':sources,'apk':{'filename':apk.name,'bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest()},'signatureVerification':signature,'tests':tests,'mergedManifestPermissions':permissions,'runtimeAcceptance':'NOT_RUN','physicalSamsungAcceptance':'UNOBSERVED','modelInferenceOnDevice':'NOT_RUN','accountActions':'NONE; autonomous outbound disabled','contentScope':'accessible text, not Reel images/audio','signingCustody':'prototype-only key in private external cache; production custody not established'}
-(dist/'build-receipt-0.2.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'apk':receipt['apk'],'tests':tests,'permissions':permissions}))
+receipt={'schema':'GS-Assist-Autopilot-Build-3','builtAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'version':'0.3-autopilot','sources':sources,'apk':{'filename':apk.name,'bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest()},'signatureVerification':signature,'tests':tests,'mergedManifestPermissions':permissions,'runtimeAcceptance':'Separate native acceptance receipt required','physicalSamsungAcceptance':'UNOBSERVED','modelInferenceOnDevice':'NOT_RUN','accountActions':'Autonomous native Like/Follow implemented; no real account actions performed during build','contentScope':'accessible text and optional current screenshot; no audio capture','signingCustody':'private external signing cache; durable backup required before production rollout'}
+(dist/'build-receipt-0.3.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'apk':receipt['apk'],'tests':tests,'permissions':permissions}))

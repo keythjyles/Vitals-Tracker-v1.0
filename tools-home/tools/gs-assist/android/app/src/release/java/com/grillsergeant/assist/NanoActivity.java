@@ -3,6 +3,7 @@ package com.grillsergeant.assist;
 import android.app.Activity;
 import android.os.*;
 import android.graphics.Color;
+import android.graphics.Bitmap;
 import android.widget.*;
 import com.google.mlkit.genai.common.FeatureStatus;
 import com.google.mlkit.genai.common.DownloadCallback;
@@ -21,11 +22,11 @@ public final class NanoActivity extends Activity {
     private volatile ListenableFuture<?> pending;
     private final AtomicBoolean closed=new AtomicBoolean();
     private static NanoActivity active;
-    private String session,prompt;private volatile boolean done;private boolean started,prepare;
+    private String session,prompt;private Bitmap inputImage;private volatile boolean done;private boolean started,prepare;
     private TextView info;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);session=getIntent().getStringExtra("session");prepare=getIntent().getBooleanExtra("prepare",false);active=this;
-        if(!prepare){AssistService service=AssistService.instance;prompt=service==null?null:service.scanPrompt(session);if(prompt==null){done=true;finish();return;}}
+        if(!prepare){AssistService service=AssistService.instance;prompt=service==null?null:service.scanPrompt(session);NativeAutopilot.ModelJob j=service==null?null:service.autopilotModel(session);inputImage=j==null?null:j.image;if(prompt==null){done=true;finish();return;}}
         LinearLayout box=new LinearLayout(this);box.setOrientation(1);box.setPadding(28,48,28,28);box.setBackgroundColor(Color.BLACK);
         info=new TextView(this);info.setTextColor(Color.YELLOW);info.setTextSize(23);info.setText(prepare?"Preparing local Gemini":"Grill Sergeant is assessing the page quietly.");box.addView(info);
         TextView note=new TextView(this);note.setTextColor(Color.WHITE);note.setTextSize(18);note.setText("No page narration or per-item approval. Analysis runs locally through Android AICore. This activity stays visible because Google does not promise background inference. It returns automatically when finished.");box.addView(note);
@@ -51,7 +52,7 @@ public final class NanoActivity extends Activity {
             }
             if(prepare){finishResult(null,"Local Gemini is ready.");return;}
             if(done)return;
-            GenerateContentRequest.Builder b=new GenerateContentRequest.Builder(new TextPart(prompt));b.setTemperature(.1f);b.setMaxOutputTokens(700);
+            GenerateContentRequest.Builder b=inputImage==null?new GenerateContentRequest.Builder(new TextPart(prompt)):new GenerateContentRequest.Builder(new ImagePart(inputImage),new TextPart(prompt));b.setTemperature(.1f);b.setMaxOutputTokens(700);
             GenerateContentRequest request=b.build();int inputTokens=await(model.countTokens(request),15).getTotalTokens();int tokenLimit=await(model.getTokenLimit(),15);
             if(inputTokens+700>tokenLimit){finishResult(null,"This page exceeds the local model token budget. Session stopped.");return;}
             GenerateContentResponse response=await(model.generateContent(request),45);
