@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 647,
+  "revision": 648,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20994,7 +20994,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T21:50:57.332Z",
       "leaseUntil": "2026-12-14T22:10:57.332Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -21035,10 +21035,63 @@
         "started": "2026-12-14T21:51:12.828Z",
         "title": "GS05 private Metricool source 20261214T215112828Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "QUERY_INTENT",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
+        ]
+      },
+      "sourceReceipt": {
+        "documentId": "1GBQ0-7pv83OCaxxZz0xzxKZAu4tmnbobIFkcCWNY-r4",
+        "title": "GS05 private Metricool source 20261214T215112828Z",
+        "revision": "AHj4eMSHGtRkwpM-vvxcwKyAWqDfB73NWdnOt3cUXyV0gqhHvHQ29yQ5CVKTzuJVEniRSl9SXTULS_SKqMiIoCTRmc5yY1afgm5J4o0I8Dc",
+        "started": "2026-12-14T21:51:12.828Z",
+        "observedAt": "2026-12-14T21:51:47.996Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T21:51:46.821Z",
+          "instagram": "2026-12-14T21:51:47.996Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "bytes": 54643,
+        "sha256": "62b5cc59d1a1f60789abbdce92a9552d6a4bfbffc11585496b498334da0c88fe",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2,
+        "errors": [],
+        "docError": null
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "validViewRows": 162,
+        "limit": "Aggregate only; FB missing rows not zero."
+      },
+      "completedAt": "2026-12-14T21:52:08.927Z",
+      "result": "FB/IG source queries saved and exact text/privacy verified; IG 162 Reels / 84525 reported views; FB 0 rows. No spend, publication or suspended-platform query.",
+      "blockers": [
+        "FB organic coverage, private tracker ingestion, independent method review, recipient download and native advertising suspension remain unverified."
+      ],
+      "nextCondition": "Reconcile original source and board receipts; no repeat of uncertain effects; original owners reconcile native coverage and intake.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
         ]
       }
     }
