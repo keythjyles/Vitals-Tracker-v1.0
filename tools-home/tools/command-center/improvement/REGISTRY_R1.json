@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-Registry-1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "ACTIVE",
   "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73; GS-AUTONOMY-BLOCKERS-20261214-C4FEDE73",
   "createdAt": "2026-12-14T17:21:53.837974+00:00",
@@ -78,6 +78,26 @@
       "is_enabled": false,
       "configuredSha256": "6a0536a7d1591c30cb280c476afce318cd5bbdaa6a8df51c36c13266a0d25da9",
       "configuredChars": 16501
+    },
+    {
+      "id": "Automation_f133af10d8308191b453d665715f92c6",
+      "title": "GS Daily Catalog Growth",
+      "updated_at": "2026-12-14T18:39:27.773005+00:00",
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261210T183000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+      "timing_mode": "flexible_schedule",
+      "is_enabled": true,
+      "configuredSha256": "a49cb157a295eb8109212154343dd2aab779c3246ce8611fce25e76ffe10245d",
+      "configuredChars": 15186
+    },
+    {
+      "id": "Automation_4e145c1dafc08191821034be965324ae",
+      "title": "Maintain weekly farm releases",
+      "updated_at": "2026-12-14T18:39:29.034793+00:00",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20261130T010000\nRRULE:FREQ=WEEKLY;BYDAY=MO;BYHOUR=1;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "timing_mode": "exact_schedule",
+      "is_enabled": true,
+      "configuredSha256": "6f335a1831f8105616d1c110d52a042bf182f98109d11f0130989892d4f103ce",
+      "configuredChars": 15297
     }
   ],
   "cadence": {
@@ -237,25 +257,230 @@
       "adoption": "PENDING_ACTUAL_SCHEDULED_RUN",
       "isEnabled": false,
       "readbackAt": "2026-12-14T17:26:44.476429+00:00"
+    },
+    {
+      "kind": "existing_worker_prompt",
+      "automationId": "Automation_f133af10d8308191b453d665715f92c6",
+      "title": "GS Daily Catalog Growth",
+      "status": "CONFIGURED_READBACK_VERIFIED",
+      "beforeSha256": "b9b0ecf6e67ce0186c17cf8fa4905665cc554b8afd4dd7d26fc07121bef5ce76",
+      "candidateSha256": "a49cb157a295eb8109212154343dd2aab779c3246ce8611fce25e76ffe10245d",
+      "enabledStatePreserved": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261210T183000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+      "timingMode": "flexible_schedule",
+      "readbackVerified": true,
+      "adoption": "PENDING_ACTUAL_SCHEDULED_RUN",
+      "isEnabled": true,
+      "readbackAt": "2026-12-14T18:39:27.773005+00:00"
+    },
+    {
+      "kind": "existing_worker_prompt",
+      "automationId": "Automation_4e145c1dafc08191821034be965324ae",
+      "title": "Maintain weekly farm releases",
+      "status": "CONFIGURED_READBACK_VERIFIED",
+      "beforeSha256": "6ed26494360dfe10335872dda1b168e5642781c0c0ea93a9a12f3b1b71c37206",
+      "candidateSha256": "6f335a1831f8105616d1c110d52a042bf182f98109d11f0130989892d4f103ce",
+      "enabledStatePreserved": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20261130T010000\nRRULE:FREQ=WEEKLY;BYDAY=MO;BYHOUR=1;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "timingMode": "exact_schedule",
+      "readbackVerified": true,
+      "adoption": "PENDING_ACTUAL_SCHEDULED_RUN",
+      "isEnabled": true,
+      "readbackAt": "2026-12-14T18:39:29.034793+00:00"
     }
   ],
   "nativeProjectInventory": {
-    "status": "INCOMPLETE_AUTHENTICATION",
-    "observedPage": "OpenAI: Your session has ended; continue by logging in",
-    "observedTab": "1326863227",
-    "actualProjectFieldsChanged": 0,
-    "candidatesFromHistory": [
-      "GS00",
-      "GS Agent 01",
-      "GS Agent 02",
-      "GS Agent 03",
-      "GS Agent 04",
-      "GS Agent 05",
-      "Uncle Glasco THE BALLADIER"
+    "status": "SAVED_INDEPENDENT_READBACK_VERIFIED",
+    "observedSurface": "Signed-in ChatGPT canonical home; actual native Project settings",
+    "actualProjectFieldsChanged": 15,
+    "targetScope": "All15 identified GS core and related production projects; unrelated personal/benefits projects excluded",
+    "priorSessionEndedRecovered": true,
+    "newOwnerAuthenticationRequired": false,
+    "independentAcceptance": "PASS",
+    "nextAction": "Measure actual instruction adoption on future genuine runs; no native sign-in or general editing approval is missing.",
+    "projects": [
+      {
+        "name": "GS 00",
+        "projectId": "g-p-6b0d9c39625c8191bbeb1ea1e082eaaa",
+        "beforeChars": 6160,
+        "afterChars": 7421,
+        "beforeSha256": "c58e102ac93d032f026554781d571b9bc0fbc73dd483748883f9f76504e93728",
+        "afterSha256": "89bd1ecea0e3adceb57cab49ffa61498eff561a9882bc592e5773b98a619178c",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS Agent 01",
+        "projectId": null,
+        "beforeChars": 5307,
+        "afterChars": 6568,
+        "beforeSha256": "5aed918ab7ddda94eb456cfc9f2542e39adf038f95d61c2708a681f6255c93c1",
+        "afterSha256": "534202934d50e140584f9e48ff528b795abf12341c860ad1af14fb49a3807328",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS Agent 02",
+        "projectId": null,
+        "beforeChars": 5307,
+        "afterChars": 6568,
+        "beforeSha256": "ff81d7b62beb2db8bc7285911473a7736b0a6a9e011f56ed5175e70cc2ead8a3",
+        "afterSha256": "fe377a502aba877215461708d45b3063049f54877242a1fee0c5f82f87f0bf25",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS Agent 03",
+        "projectId": null,
+        "beforeChars": 5307,
+        "afterChars": 6568,
+        "beforeSha256": "29abf1daa6b6436817af42c386a0e1e67d392a007f1a38d7ba476d15ae543287",
+        "afterSha256": "30be46ab48469492661144457c7c96ed6ba72805a5fb73c906746b020969da92",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS Agent 04",
+        "projectId": null,
+        "beforeChars": 5307,
+        "afterChars": 6568,
+        "beforeSha256": "418940ac01b36cabf95c1003c40d76405674599bd6f11dd70a0afcaad68db317",
+        "afterSha256": "96f301bcf726a05c34b48dbbeab280425a4cbdae5450e98221c8665081aac4ed",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS Agent 05",
+        "projectId": null,
+        "beforeChars": 5307,
+        "afterChars": 6568,
+        "beforeSha256": "91820b61a5e594e114becdb2e8fb11058e37fb32a3e2c799683662f90559f611",
+        "afterSha256": "063b3d296bfa5f611919e1dcd2d0ccdb2e55dcd08efe3811759e6fb6fb0efe73",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "Uncle Glasco THE BALLADIER",
+        "projectId": null,
+        "beforeChars": 5245,
+        "afterChars": 6506,
+        "beforeSha256": "a1032b5b48c60e340f7d7ac199252debc5a19552c397a7c0511f8baf0a98eb5f",
+        "afterSha256": "62ecf6dcf924c0eabbb72573f599320ab66ebd745e55f783b60345564d490be7",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "Coach Hank",
+        "projectId": null,
+        "beforeChars": 0,
+        "afterChars": 1261,
+        "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "afterSha256": "f8d1320dd51384f241bec8071ba8f4858c7e03ecf42c938bc8a5675607aa8b43",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "TDC Production",
+        "projectId": null,
+        "beforeChars": 0,
+        "afterChars": 1261,
+        "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "afterSha256": "f8d1320dd51384f241bec8071ba8f4858c7e03ecf42c938bc8a5675607aa8b43",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS social media platforms",
+        "projectId": null,
+        "beforeChars": 0,
+        "afterChars": 1261,
+        "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "afterSha256": "f8d1320dd51384f241bec8071ba8f4858c7e03ecf42c938bc8a5675607aa8b43",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "Jokelab",
+        "projectId": null,
+        "beforeChars": 0,
+        "afterChars": 1261,
+        "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "afterSha256": "f8d1320dd51384f241bec8071ba8f4858c7e03ecf42c938bc8a5675607aa8b43",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS Introduction",
+        "projectId": null,
+        "beforeChars": 0,
+        "afterChars": 1261,
+        "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "afterSha256": "f8d1320dd51384f241bec8071ba8f4858c7e03ecf42c938bc8a5675607aa8b43",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS EP 1",
+        "projectId": null,
+        "beforeChars": 0,
+        "afterChars": 1261,
+        "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "afterSha256": "f8d1320dd51384f241bec8071ba8f4858c7e03ecf42c938bc8a5675607aa8b43",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "GS EP 2",
+        "projectId": null,
+        "beforeChars": 0,
+        "afterChars": 1261,
+        "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "afterSha256": "f8d1320dd51384f241bec8071ba8f4858c7e03ecf42c938bc8a5675607aa8b43",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "MAINTENANCE_PREFIX",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      },
+      {
+        "name": "LyricLock",
+        "projectId": null,
+        "beforeChars": 7941,
+        "afterChars": 7985,
+        "beforeSha256": "7701936eda5361ab5157a1f0c66d505f08752f4bfa725169269aabf56b47f8f0",
+        "afterSha256": "c05517e07683f035a601e8cd2ed637b29cbd2886f4c4d9438c76c5c7cd4e126f",
+        "creatorSavedAndReopened": true,
+        "independentReadback": "PASS",
+        "variant": "COMPACT_NATIVE_LIMIT_8000",
+        "independentReviewRef": "independent_native_project_acceptance.json SHA256a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+      }
     ],
-    "candidateNamesAreNotLiveInventory": true,
-    "knownCurrentProjectIdFromWorkspaceMetadata": "g-p-6b0d9c39625c8191bbeb1ea1e082eaaa",
-    "nextAction": "Use supported existing sign-in workflow, inventory actual GS projects, preserve specific content, save each native field and independently reopen/read back. No general owner approval missing."
+    "independentReviewSha256": "a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
   },
   "reviewRoute": {
     "scheduledAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
@@ -276,7 +501,7 @@
     ],
     "unknownIsUnknown": true
   },
-  "configuredAt": "2026-12-14T17:39:45.036047+00:00",
+  "configuredAt": "2026-12-14T18:45:09.067726+00:00",
   "reporting": {
     "blockerRegister": "tools-home/tools/command-center/improvement/BLOCKERS_R1.json",
     "newLimit": "IMMEDIATE_ON_VERIFICATION",
@@ -296,12 +521,39 @@
     "finalHeadHostedRegressions": 4,
     "independentFocusedTests": 33,
     "independentAdversarialTests": 6,
-    "nativePromptReadbacks": 8,
-    "nativeProjectFieldsChanged": 0,
+    "nativePromptReadbacks": 10,
+    "nativeProjectFieldsChanged": 15,
     "newStandingWorkers": 0,
-    "newChatGPTSchedules": 0
+    "newChatGPTSchedules": 0,
+    "endToEndVerified": false,
+    "stage": "DEPLOYED_ACCEPTANCE_PENDING",
+    "stateRevision": 9,
+    "r11": {
+      "manifestSha256": "4caf124b0356f868ec66ef3b4cfc1c8a59d7eba877eae1c52331f33b2634f4b7",
+      "mergeCommit": "1a01861182cb11ccd19693dac23f7707d8d08d0f",
+      "helperBlob": "5a0a73086f558e98c1cb8d7581a1ed7ade1e6ee2",
+      "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+      "serviceTests": 473,
+      "storageTests": 19,
+      "hostedChecks": 4,
+      "runtimeServiceRedeployRequired": false
+    },
+    "knownConfiguredWorkers": 10,
+    "enabledWorkers": 8,
+    "pausedWorkers": 2,
+    "workerPromptSnapshotCharacters": 387430,
+    "workerPromptSnapshotIsBilledTokens": false,
+    "independentNativeProjectReadbacks": 15,
+    "nativeProjectReadbackReviewSha256": "a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
   },
   "nextRepairQueue": [
+    {
+      "id": "GS-IMPROVE-RESOURCE-RECEIPT-RECOVERY",
+      "status": "OBSERVED_EXISTING_OWNER_RECONCILES",
+      "problem": "Existing coordinator actual health18:39 reports prior Resource completed native run with RECONCILE state and missing final receipt; no repeat side effect.",
+      "scope": "Existing original owner reconciles exact intent/provider receipt under current journal before another claim; coordinator routes without borrowing private writer identity.",
+      "priority": "HIGH_RECOVERY"
+    },
     {
       "id": "GS-IMPROVE-OPERATIONAL-CI-COST",
       "status": "OBSERVED_NEEDS_REPRODUCTION",
@@ -317,5 +569,17 @@
       "scope": "Reproduce actual existing-worker capability and recovery route; report any outside-control limit daily; do not infer a shared session or forge target execution.",
       "priority": "HIGH_RELIABILITY"
     }
-  ]
+  ],
+  "actualAdoption": {
+    "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "automationId": "6b0d936a65a48191bdf9d232a41e426e",
+    "runId": "ad5be256-e8ec-832e-bddf-d983595bb14e",
+    "scheduledFor": "2026-12-14T18:17:58Z",
+    "startedAt": "2026-12-14T18:33:49.997612Z",
+    "observedRunState": "in_progress",
+    "ownHealthKey": "GS-HEALTH-COORD-20261214-181758",
+    "healthObservedAt": "2026-12-14T18:39:00Z",
+    "evidence": "Native peek, exact actor-authored own health record preserved in STATE revision9 and coordinator checkin2605407c; no whole-run/business-completion claim.",
+    "dailyWeeklyDeepReviewExecuted": false
+  }
 }
