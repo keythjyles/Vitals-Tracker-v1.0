@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 390,
+  "revision": 391,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12177,7 +12177,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T00:33:48Z",
       "leaseUntil": "2026-12-14T00:53:48Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261213",
@@ -12193,6 +12193,50 @@
         "through": "2026-12-14T00:33:48Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "nativeRunId": "d17b543a-1558-832e-b3ba-43e79c5c9ba5",
+      "completedAt": "2026-12-14T00:40:44.844Z",
+      "result": "Actual mapped coordinator recovery: live five domain windows and exact recovery instance matched; own CAS claim and native execution verified. Three registered AgentMail threads (5 messages) and four primary Gmail bridges (7 messages) returned complete; no new qualifying feedback, no new approval, previous R4 correction resolved through R7 verified delivery. Private checkpoint CAS and readback verified; Dec12 daily Sent exact receipt verified. Engineering R81 ended before due phase; prior implementation not accepted. Storage original owner reports offline regression showing retry can restart completed scan; writes held. Catalog due instance unclaimed, native execution unchanged since Dec11; prior inline-only route unchanged. Weekly private record retains prepared signed care component, expenses pending; current carrier/expense/pay and full policy reconciliation not completed this run. No new outbound communications, publication, spend or duplicate dispatch.",
+      "sourceCoverage": {
+        "calendarScanThrough": "2026-12-14T00:33:48Z",
+        "boardRead": {
+          "commit": "be3d1a96b83ff07982a3c1eb749a795916c57a89",
+          "run": 49186224437,
+          "job": 151310439615,
+          "rev": "016628d26cb9edb0000000338214c31"
+        },
+        "feedbackCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261214-003348",
+        "privateReadback": true,
+        "dailyReport": "Dec12 Sent exact readback",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "weeklyCoverage": "Current record leading entries and policy leading entries read; no full live transport or pay reconciliation."
+      },
+      "blockers": [
+        "Native activation timing and inline-only invocation; current Catalog due unclaimed",
+        "Storage original finalization gap",
+        "Engineering implementation and Android acceptance",
+        "Commercial/supplier and native platform coverage"
+      ],
+      "nextAction": "Original owners retain implementation and independent verification. Preserve all holds, weekly deadline and exact private claim protocol. No replay of old dispatch or storage scan.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardCheckin": {
+        "eventId": "coord-calendar-recovery-checkin-20261214-001758",
+        "commit": "47790aebca4ac110e59980400bf4bb94cbf0e909",
+        "workflowRun": 49186513800,
+        "job": 151311409462,
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "016628d4a3f85d40000000338214c31",
+        "lastCheckin": "2026-12-14T00:40:32.079Z"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-13T23:37:00.000Z": {
@@ -14183,7 +14227,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T00:24:09Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-13T23:33:49Z",
+    "recovery": "2026-12-14T00:33:48Z",
     "turkey": "2026-12-13T22:42:14.437Z",
     "resources": "2026-12-14T00:18:51Z",
     "distribution": "2026-12-14T00:34:24Z"
