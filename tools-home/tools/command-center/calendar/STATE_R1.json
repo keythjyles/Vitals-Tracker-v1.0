@@ -16842,7 +16842,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T11:32:34Z",
       "leaseUntil": "2026-12-14T11:52:34Z",
       "claimTimeBasis": "Run observation; commit follows",
@@ -16864,7 +16864,86 @@
         "coordinatorRunId": "bfa10500-abf4-8326-ba99-2dcb708c4e59",
         "nativeStatus": "completed",
         "dispatch": "Withheld: prior inline-only route unchanged; coordinator latest completed 10:42:38Z."
-      }
+      },
+      "result": "Fresh Metricool read confirms 15 held drafts/31 targets, zero enabled; empty approval register. Foreground signed 136 combined replies, all copies delivered, 319 follow-up Likes, >=5086 tracked cumulative invitations; 15 uncertain latest sends reconciled without retry. No native controls exposed to this runner; no provider mutations.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "2d9712cb7a93113a311cd1ed999ee5cf9f15f99b",
+          "run": 49276714142,
+          "job": 151608734366,
+          "rev": "01662963e47388e0000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "platformPolicyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "nativeQueueBlob": "fff50568514e43aad647f64d45e19179446c573a",
+        "pinQueueBlob": "6e315c1c59987ac62cd81b656141e1c66dd30b9f"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T00:00:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          }
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Advertised top-level and connector namespaces checked; no CUA/browser or native Facebook comment/reaction/invite/pin/planner exposed. Metricool scheduler read available; transient brands read error resolved by known brand queue read.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "originalActorReceipt": {
+        "session": "GS-A0-20261212T204424963Z-65558BE3",
+        "lastCheckin": "2026-12-14T11:07:09.532Z",
+        "combinedReplies": 136,
+        "followupLikes": 319,
+        "followupInvitationsMinimum": 2514,
+        "cumulativeMinimum": 5086,
+        "deltaSincePreviousReport": 107,
+        "pendingReplyCopies": 0,
+        "email": "P6R3 Sent+owner inbox independently verified per original actor",
+        "p6LedgerCommit": "f5e422d679f11ffd28621a689743792f64331bb5",
+        "p6LedgerBlob": "63b01ddfb9cb567cfb1d0a91a8ab94798797c459",
+        "p6CutoffCumulative": 5021,
+        "reconciledLatest15": "verified Invited once; zero resend",
+        "coverage": "256 exposed roots; DadJokes four unrendered and Blue Angels one root discrepancy; older source tail incomplete; other unknown sends excluded."
+      },
+      "priorReceipt": {
+        "eventId": "distribution-calendar-checkin-20261214-103309-r310",
+        "status": "PERSISTED_READBACK_AND_BOARD_VERIFIED",
+        "jobId": 151574123423,
+        "lastCheckin": "2026-12-14T10:36:43.935Z"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261214-103700-r311",
+        "commit": "1e695dce3466e5e1c8c7e1b98263348b92f076b8",
+        "blob": "9937f277cd50d07bcb3de7f21b5b513348bc634d",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0
+      },
+      "nextCondition": "Original foreground operator retains source and report; existing Engineering/coordinator repairs native binding. Maintain release holds; reconcile uncertain effects before retries."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T11:17:58.000Z": {
       "state": "RUNNING",
