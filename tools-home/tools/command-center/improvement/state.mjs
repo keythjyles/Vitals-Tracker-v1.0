@@ -1,7 +1,9 @@
+// GS Self Improvement State · GS-TOOL-SELF-IMPROVEMENT · R1.1
 // Pure transaction helper. Persist results only with GitHub's fresh blob-SHA
 // compare-and-swap. This module does not dispatch work or call any provider.
 const SCHEMA='GS-Self-Improvement-State-1';
-const terminal=new Set(['VERIFIED','ROLLED_BACK','CLOSED_NO_CHANGE']);
+const terminal=new Set(['VERIFIED','ROLLED_BACK','CLOSED_NO_CHANGE','DEPLOYED_ACCEPTANCE_PENDING']);
+export const ACCEPTANCE_COORDINATOR_ID='GS-AC-20261201T020138000Z-R7N4K2QX';
 const next={OBSERVED:'REPRODUCED',REPRODUCED:'PROPOSED',PROPOSED:'INDEPENDENT_REVIEW',INDEPENDENT_REVIEW:'CANARY',CANARY:'ROLLOUT',ROLLOUT:'VERIFIED'};
 const text=v=>typeof v==='string'&&Boolean(v.trim());
 const hash=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
@@ -66,4 +68,48 @@ export function recordHealth(state,entry,expectedRevision){
  need(entry&&[entry.key,entry.actorId,entry.at,entry.evidenceRef].every(text),'actual_health_evidence_required');
  need(!s.health.some(h=>h.key===entry.key),'duplicate_health_key');
  s.health.push(structuredClone(entry));return s;
+}
+
+// A proven rollout may release only its mutation lease while separately owned
+// delivery/access/adoption acceptance remains visibly NOT VERIFIED. This does
+// not move, clear or authorize retry of an uncertain code/provider effect.
+export function deferAcceptance(state,{id,claimId,actor,code,blockers,handoff,at},expectedRevision){
+ const s=edit(state,expectedRevision),c=own(s,id,claimId,actor);
+ need(c.stage==='ROLLOUT'&&!c.uncertainEffect,'known_rollout_required');
+ need(code?.result==='PASS'&&code.sha256===c.plan.afterSha256&&text(code.deployedVersion)&&
+  text(code.readbackRef)&&text(code.executionRef)&&text(code.independentReviewRef)&&
+  text(code.reviewerId)&&code.reviewerId!==c.creatorId,'independent_known_rollout_required');
+ const kinds=new Set(['OWNER_REPORT_DELIVERY','NATIVE_PROJECT_ACCESS','SCHEDULED_ADOPTION']);
+ need(Array.isArray(blockers)&&blockers.length>0&&new Set(blockers.map(b=>b.ref)).size===blockers.length&&
+  blockers.every(b=>text(b.ref)&&kinds.has(b.kind)&&hash(b.artifactSha256)&&hash(b.ledgerSha256)&&
+   text(b.originalIntentRef)&&text(b.ledgerRef)&&text(b.unmetCheck)&&['UNKNOWN','BLOCKED','UNOBSERVED'].includes(b.state)&&
+   b.outsideRolloutScope===true),'exact_outside_acceptance_required');
+ need(handoff?.fromActor===c.creatorId&&handoff.toActor===ACCEPTANCE_COORDINATOR_ID&&
+  handoff.scope==='ACCEPTANCE_RECONCILIATION_ONLY'&&handoff.readbackVerified===true&&
+  [handoff.sourceEventId,handoff.receiptRef,handoff.authorityRef,at].every(text),'verified_acceptance_handoff_required');
+ c.history.push({from:c.stage,to:'DEPLOYED_ACCEPTANCE_PENDING',at,code:structuredClone(code)});
+ c.stage='DEPLOYED_ACCEPTANCE_PENDING';c.endToEndVerified=false;
+ c.pendingAcceptance={blockers:structuredClone(blockers),handoff:structuredClone(handoff),revoked:false,code:structuredClone(code)};
+ s.activeChange=null;return s;
+}
+export function revokeAcceptanceHandoff(state,{id,actor,receiptRef,at},expectedRevision){
+ const s=edit(state,expectedRevision),c=s.changes[id];
+ need(c?.stage==='DEPLOYED_ACCEPTANCE_PENDING'&&c.creatorId===actor&&text(receiptRef)&&text(at),'creator_revocation_required');
+ c.pendingAcceptance.revoked=true;c.history.push({type:'ACCEPTANCE_HANDOFF_REVOKED',actor,receiptRef,at});return s;
+}
+export function finishAcceptance(state,{id,claimId,actor,evidence,at},expectedRevision){
+ const s=edit(state,expectedRevision),c=s.changes[id],p=c?.pendingAcceptance;
+ need(c?.stage==='DEPLOYED_ACCEPTANCE_PENDING'&&c.claimId===claimId,'pending_acceptance_required');
+ need(actor===c.creatorId||(p.revoked===false&&actor===p.handoff.toActor),'acceptance_actor_required');
+ need(evidence?.sha256===c.plan.afterSha256&&evidence.deployedVersion===p.code.deployedVersion&&text(at),'original_version_acceptance_required');
+ const rows=evidence.resolutions;
+ need(Array.isArray(rows)&&rows.length===p.blockers.length&&new Set(rows.map(r=>r.ref)).size===rows.length&&
+  p.blockers.every(b=>rows.some(r=>r.ref===b.ref&&r.artifactSha256===b.artifactSha256&&
+   r.originalIntentRef===b.originalIntentRef&&r.result==='PASS'&&text(r.actualReceiptRef)&&
+   text(r.newMethodUseId)&&hash(r.newMethodFingerprint)&&text(r.independentReviewRef)&&
+   text(r.reviewerId)&&r.reviewerId!==c.creatorId&&r.reviewerId!==actor)), 'all_original_acceptance_evidence_required');
+ c.history.push({from:c.stage,to:'VERIFIED',actor,at,evidence:structuredClone(evidence)});
+ c.stage='VERIFIED';c.endToEndVerified=true;c.pendingAcceptance.resolutions=structuredClone(rows);
+ // Another change may now own the global mutation lease. Never clear it here.
+ return s;
 }
