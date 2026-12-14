@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 599,
+  "revision": 600,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19474,7 +19474,8 @@
         "registryBlob": "314b082fb39a8df1caaf6d16db61b0500c2739e3",
         "stateBlob": "1bde15bce43551c3d0e2efcc5df1d7277c98e744",
         "observedStage": "ROLLOUT",
-        "actualUse": "Current canonical instruction read, one claim, separate evidence; no queued independent review assigned, existing rollout owned by actual creator."
+        "actualUse": "Current canonical instruction read, one claim, separate evidence; no queued independent review assigned, existing rollout owned by actual creator.",
+        "finding": "Google Docs read quota repeated; preserve already-verified source, record exact private-checkpoint marker for reconciliation, do not multiply reads or retry collection. Existing coordinator inline-only recovery already reproduced; no repeat invocation."
       },
       "completedAt": "2026-12-14T17:46:32.375Z",
       "sourceReceipt": {
@@ -19537,7 +19538,26 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261214-164700",
         "checkinEvent": "gs05-calendar-checkin-20261214-164700",
-        "delivery": "INTENT_SAVED"
+        "delivery": "PENDING",
+        "methodUseCommit": "73920cde6ef0818bbcdd241afa5312bbeb19f212",
+        "checkinCommit": "313936000dcef63c6e75bce6e20ae548f35f2f90",
+        "receipts": {
+          "methodUse": {
+            "run": 49351975936,
+            "job": 151875487262,
+            "status": "in_progress"
+          },
+          "checkin": {
+            "run": 49351983361,
+            "job": 151875502619,
+            "status": "in_progress"
+          }
+        }
+      },
+      "sharedOperations": {
+        "status": "UNKNOWN_READBACK_RATE_LIMITED",
+        "stableMarker": "GS05 — 2026-12-14 17:45:56.923Z",
+        "error": "Google Docs 429 read quota; exact write/readback outcome not confirmed. Search exact marker before retry; no source requery."
       }
     }
   },
