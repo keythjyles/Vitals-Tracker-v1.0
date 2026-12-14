@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 561,
+  "revision": 562,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18077,7 +18077,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T14:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r95-20261214-142700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -18103,7 +18103,47 @@
         ]
       },
       "scope": "Existing engineering read-only support, subject to current Command authority and preserved implementation stops; no provider mutation",
-      "recovery": "Native run details unavailable; coordinator dispatch withheld; prior inline-only route preserved."
+      "recovery": "Native run details unavailable; coordinator dispatch withheld; prior inline-only route preserved.",
+      "result": "Verified fresh Command, exact previous R94 check-in receipt, current private incident checkpoint, and unchanged publishing registry; original owner remains paused. No new native duplicate disposition, implementation, Android acceptance, or analytics coverage established. Native automation get returned404; no dispatch. Current check-in request committed and read back; delivery pending.",
+      "sourceCoverage": {
+        "boardRev": "0166298661bb0d10000000338214c31",
+        "boardReadCommit": "e074bc31744221cf8c54411c20db425b8c0a4620",
+        "boardReadJob": 151723500399,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOpsModified": "2026-12-14T14:21:58.311Z",
+        "publishingSequence": 27,
+        "publishingBlob": "75f77ede747ef92c5a60e186fbfdf732033ca4b6",
+        "exactLaterIncidentIdsPresent": false,
+        "reportedLaterVideoHashPresent": false,
+        "nativeIndependentlyVerified": false
+      },
+      "priorCheckinReconciliation": {
+        "eventId": "gs002-checkin-r94-20261214-132447",
+        "job": 151680039063,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T13:28:44.204Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r95-20261214-142700",
+        "commit": "24b2339ce16618166d79d189837cb0d743903e27",
+        "blob": "0e0f7ce739e111856120c8b179572c241fb06088",
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Original-owner native receipt reconciliation and exact disposition; implementation restart authorization, final-click regression and Android acceptance. Preserve holds and no replay.",
+      "providerEffects": {
+        "publication": 0,
+        "removal": 0,
+        "spending": 0,
+        "newCreditCalls": 0,
+        "deployment": 0,
+        "newAnalyticsQueries": 0
+      }
     }
   },
   "dispatches": {
