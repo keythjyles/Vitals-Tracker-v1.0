@@ -79,7 +79,7 @@ export function deferAcceptance(state,{id,claimId,actor,code,blockers,handoff,at
  need(code?.result==='PASS'&&code.sha256===c.plan.afterSha256&&text(code.deployedVersion)&&
   text(code.readbackRef)&&text(code.executionRef)&&text(code.independentReviewRef)&&
   text(code.reviewerId)&&code.reviewerId!==c.creatorId,'independent_known_rollout_required');
- const kinds=new Set(['OWNER_REPORT_DELIVERY','NATIVE_PROJECT_ACCESS','SCHEDULED_ADOPTION']);
+ const kinds=new Set(['OWNER_REPORT_DELIVERY']);
  need(Array.isArray(blockers)&&blockers.length>0&&new Set(blockers.map(b=>b.ref)).size===blockers.length&&
   blockers.every(b=>text(b.ref)&&kinds.has(b.kind)&&hash(b.artifactSha256)&&hash(b.ledgerSha256)&&
    text(b.originalIntentRef)&&text(b.ledgerRef)&&text(b.unmetCheck)&&['UNKNOWN','BLOCKED','UNOBSERVED'].includes(b.state)&&

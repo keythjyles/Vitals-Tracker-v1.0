@@ -53,7 +53,7 @@ test('known rollout releases only its mutation lease while outside acceptance re
  assert.equal(before.activeChange,a.id);assert.equal(before.changes[a.id].stage,'ROLLOUT');
 });
 test('pending closure rejects unknown code effects, vague barriers, forged handoff and stale revision',()=>{
- const s=rolled();for(const mutate of [v=>v.actor='other',v=>v.code.result='UNKNOWN',v=>v.code.sha256=p.beforeSha256,v=>v.code.reviewerId='creator',v=>v.blockers=[],v=>v.blockers[0].outsideRolloutScope=false,v=>v.blockers[0].ledgerSha256='unknown',v=>v.handoff.fromActor='forged',v=>v.handoff.toActor='new-worker',v=>v.handoff.readbackVerified=false]){
+ const s=rolled();for(const mutate of [v=>v.actor='other',v=>v.code.result='UNKNOWN',v=>v.code.sha256=p.beforeSha256,v=>v.code.reviewerId='creator',v=>v.blockers=[],v=>v.blockers[0].kind='NATIVE_PROJECT_ACCESS',v=>v.blockers[0].kind='SCHEDULED_ADOPTION',v=>v.blockers[0].outsideRolloutScope=false,v=>v.blockers[0].ledgerSha256='unknown',v=>v.handoff.fromActor='forged',v=>v.handoff.toActor='new-worker',v=>v.handoff.readbackVerified=false]){
   const v=deferredProps();mutate(v);assert.throws(()=>deferAcceptance(s,v,s.revision),/required/);
  }
  assert.throws(()=>deferAcceptance(s,deferredProps(),s.revision-1),/revision_conflict/);
