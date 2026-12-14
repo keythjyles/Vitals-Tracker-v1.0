@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 545,
+  "revision": 546,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17543,6 +17543,32 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T12:27:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "gs002-calendar-r94-20261214-122700",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "nativeRunId": "515630df-7b84-832a-b2fd-61a6a6e4b227",
+      "actionId": "engineering",
+      "slotStart": "2026-12-14T12:27:00.000Z",
+      "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "eventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+      "inputEventVersion": "\"3594233528139198\"",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "sourceStateBlobBeforeClaim": "eb0208fe4b9020a9c3ce676c3b9e050fb64756f9",
+      "claimedAt": "2026-12-14T13:24:47Z",
+      "leaseUntil": "2026-12-14T13:44:47Z",
+      "scan": {
+        "from": "2026-12-14T12:23:35Z",
+        "through": "2026-12-14T13:24:47Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null
+      },
+      "scope": "Existing Engineering source-bound read-only support; no transfer, provider mutation, publication, deployment or spending",
+      "recovery": "Coordinator last native completed 12:38:00Z; its prior recovery occurrence RUNNING at read, existing inline-only dispatch terminal; no replay or takeover."
     }
   },
   "dispatches": {
@@ -19944,7 +19970,7 @@
   "actionCursors": {
     "campaigns": "2026-12-14T12:49:08Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-14T12:23:35Z",
+    "engineering": "2026-12-14T13:24:47Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T11:33:50Z",
     "turkey": "2026-12-14T11:44:48Z",
