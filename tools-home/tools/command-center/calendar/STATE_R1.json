@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 518,
+  "revision": 519,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15876,7 +15876,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T08:51:41.378Z",
       "leaseUntil": "2026-12-14T09:11:41.378Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -15903,7 +15903,45 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
-      }
+      },
+      "completedAt": "2026-12-14T10:53:34.658Z",
+      "reconciledBy": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "nativeRun": {
+        "id": "4dec5a73-1c8c-8322-859e-963846ee3f8f",
+        "state": "completed",
+        "startedAt": "2026-12-14T08:49:33.444021Z",
+        "completedAt": "2026-12-14T08:52:33.100860Z"
+      },
+      "sourceReceipt": {
+        "documentId": "1NRka4w6oY6CaG5TThrpLGG5PeWopanHMIOy6SUHvb5c",
+        "revision": "AHj4eMTunr0_jAia09Ab6QCbQv7GrpfzGU2QRYp5VqWY2iZsVc4ykTfUCBMMSUXVkbvCex_ow9K0bjLr9sK4-ebowqmnehjuDNtl8id_X5c",
+        "started": "2026-12-14T08:52:08.565Z",
+        "observedAt": "2026-12-14T08:52:10.211Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T08:52:09.202Z",
+          "instagram": "2026-12-14T08:52:10.211Z"
+        },
+        "nativeTextParsed": true,
+        "privateOwnerParentVerified": true,
+        "exactOriginalComparison": false,
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        }
+      },
+      "sourcePreservationStatus": "RECOVERED_NATIVE_READBACK_ORIGINAL_COMPARISON_UNAVAILABLE",
+      "result": "Prior native run completed, private source exists with expected window and two retrieved responses; verified readback and ownership; no repeat of prior collection. Prior recovery check-in confirmed in fresh board. Original response equality and method delivery not proven.",
+      "boardReconciliation": {
+        "readCommit": "18482233263825b70eca6a31337ac86d5f5de333",
+        "job": 151583556872,
+        "rev": "0166295d1c627940000000338214c31",
+        "recoveryCheckin": "gs05-recovery-checkin-20261214-094936",
+        "lastCheckin": "2026-12-14T09:53:21.330Z"
+      },
+      "blockers": [
+        "Original pre-write comparison unavailable; independent review, ingestion and FB coverage unverified. No replay."
+      ],
+      "nextCondition": "Retain source and unresolved review/intake; new scheduled observations only."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T08:23:26.000Z": {
       "state": "BLOCKED",
@@ -16546,6 +16584,41 @@
         "spending": 0,
         "scheduling": 0,
         "dispatches": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-14T10:47:00.000Z": {
+      "claimId": "gs05-calendar-20261214-104700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T10:53:34.658Z",
+      "leaseUntil": "2026-12-14T11:13:34.658Z",
+      "nativeRunId": "c08219dd-dd90-8332-87dc-d141ad05a57a",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T10:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "fc21d96c10528cf5e2d600e6ee43400b6ca34ecc",
+      "scope": "FB/IG private source collection only; no vidIQ, YT/TT, spending or release",
+      "scan": {
+        "from": "2026-12-14T08:49:33Z",
+        "through": "2026-12-14T10:50:41Z",
+        "complete": true,
+        "allFiveDomainsRead": true
+      },
+      "coalescedRoutineRange": "09:47Z missed routine slot; latest due 10:47Z. Prior 08:47Z source recovered and no replay.",
+      "recovery": "Latest 10:17:58Z coordinator terminal; native prior run complete; no dispatch.",
+      "boardRead": {
+        "commit": "18482233263825b70eca6a31337ac86d5f5de333",
+        "job": 151583556872,
+        "rev": "0166295d1c627940000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
       }
     }
   },
@@ -18888,7 +18961,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T08:49:33Z",
+    "campaigns": "2026-12-14T10:50:41Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T10:24:09Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
