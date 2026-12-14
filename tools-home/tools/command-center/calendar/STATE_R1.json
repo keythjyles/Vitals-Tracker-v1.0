@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 412,
+  "revision": 413,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12574,6 +12574,17 @@
         "media": 0,
         "publication": 0,
         "spending": 0
+      },
+      "deliveryReconciliation": {
+        "checkin": {
+          "eventId": "gs002-checkin-r82-20261214-002700",
+          "sourceCommit": "54c5fd719b99f571963a82f33a69cda33662a867",
+          "job": 151328216749,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-14T01:26:45.822Z"
+        },
+        "scope": "Exact PUSH receipt and current board verification; no implementation acceptance."
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T01:17:58.000Z": {
@@ -12869,7 +12880,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T01:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r83-20261214-012700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -12893,7 +12904,45 @@
       },
       "coalescedRoutineRange": null,
       "scope": "Existing source-bound engineering support/read-only verification; no competing implementation, deployment, generation, publication or spend",
-      "recovery": "Coordinator completed 01:37:20Z; prior exact native run_now route inline-only and terminal; no duplicate dispatch or takeover."
+      "recovery": "Coordinator completed 01:37:20Z; prior exact native run_now route inline-only and terminal; no duplicate dispatch or takeover.",
+      "completedAt": "2026-12-14T02:30:01.775Z",
+      "result": "R83 independently rehashed the exact latest private GS05 archived source (54018 UTF-8 bytes, receipt hash matches); FB 0 rows means unobserved, IG 160 valid IGRE23 rows sum81772. Exact current parser line35 rejects this actual FB/IG-only envelope if reached; no live ingestion/held-count verification. Four current relevant source blobs unchanged, existing integration defects and ownership retained. R82 actual PUSH and current saved board session verified. R83 check-in immutable GitHub readback verified, Command delivery pending. No duplicate dispatch, source sharing, provider query or external effect. Public GET and premature log unavailable; completed PUSH fallback verified.",
+      "receiptRefs": [
+        "636b861a2434c18e25fd4bdccbec288d35437dbd",
+        "d1c99d1430459d7bed0c5f419829faafe863eb79"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016628ec0b66b440000000338214c31",
+        "boardReadJob": 151350090792,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sourceObservedAt": "2026-12-14T01:45:21.503Z",
+        "sourceBytes": 54018,
+        "sourceSha256": "30c5f05aaf2f5d8ceb3e1b5a513e9e8cf01db0d92a35eb4ffa8f96d3845288f4",
+        "hashVerified": true,
+        "hashKnownVectorPass": true,
+        "facebookRows": 0,
+        "instagramRows": 160,
+        "instagramIGRE23Sum": 81772,
+        "guardReject": true,
+        "parserBlob": "bd681eda0707a800bc87d791a9bb163924de15a6",
+        "mapperBlob": "d30eca028eaba53189d9d444b5ee7cbea5d4f68f",
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "appBlob": "aa1ca4f2d933559d84e54dddc65744e50740c698",
+        "checkinBlob": "1b1fffa9ed136775374239bbae7c711213545a1b",
+        "checkinDelivery": "PENDING"
+      },
+      "nextCondition": "Original implementation owner integrates prior parser/mapper/replay/accounting/grid findings and verifies exact archived replay, positive FB input, independent Android acceptance. Reconcile actual R83 PUSH receipt without replay.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "newAnalyticsQueries": 0
+      }
     }
   },
   "dispatches": {
