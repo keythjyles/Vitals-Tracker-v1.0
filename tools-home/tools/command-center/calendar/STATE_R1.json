@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 579,
+  "revision": 580,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18772,7 +18772,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T16:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r97-20261214-162700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -18794,7 +18794,40 @@
         "allFiveDomainsReadThrough": "2026-12-14T16:25:53Z",
         "ownInstanceRechecked": true
       },
-      "scope": "Existing engineering read-only support; preserve original implementation stop and provider holds"
+      "scope": "Existing engineering read-only support; preserve original implementation stop and provider holds",
+      "result": "Bounded source and Calendar recovery completed; implementation and native receipt acceptance remain outstanding under original owner. Current publishing registry unchanged. Native run-state access restored, but coordinator previous Calendar RUNNING claim unresolved despite native completion. No dispatch on unresolved barrier.",
+      "priorCheckinReceipt": {
+        "eventId": "gs002-checkin-r96-20261214-152700",
+        "job": 151769088667,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T15:30:30.828Z"
+      },
+      "commandRead": {
+        "commit": "22ed8e2cd68273964702c1f1c65c8bfe9c86e96b",
+        "job": 151813608445,
+        "rev": "0166299f3d6ac860000000338214c31"
+      },
+      "publishingRegistry": {
+        "sequence": 27,
+        "blob": "75f77ede747ef92c5a60e186fbfdf732033ca4b6"
+      },
+      "recoveryObservation": {
+        "nativeRunId": "afc10a45-f5fc-8321-a0b1-a57d9e692384",
+        "nativeState": "completed",
+        "nativeCompletedAt": "2026-12-14T15:40:21.544268Z",
+        "previousClaimId": "coord-calendar-recovery-20261214-151758",
+        "previousClaimState": "RUNNING",
+        "targetReservation": "COMPLETE_INLINE",
+        "decision": "No dispatch; original coordinator must reconcile its claim and provider effects"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r97-20261214-162700",
+        "commit": "d1d922ea595c1e8c19fa5a13b08d0478afefd4b3",
+        "blob": "28b88a6177afd59d12129e0b72e590a92d8752d6",
+        "status": "PENDING"
+      },
+      "nextCondition": "Original coordinator reconciles prior claim; original engineering owner authorized to resume, exact native receipts and independent race/Android acceptance. Preserve all stops and approvals."
     }
   },
   "dispatches": {
