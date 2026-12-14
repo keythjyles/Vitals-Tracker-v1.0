@@ -3,7 +3,7 @@
   "sessionId": "GS-A0-20261214T171818553Z-0730998B",
   "authorization": "Keyth: Lets get it done, same conversation, after readiness review and proposed store opening/checkout then social store-link changes.",
   "shop": "0mbvzw-au.myshopify.com",
-  "status": "PREPARING_FINAL_NATIVE_LAUNCH",
+  "status": "SAVED_ROLLOUT_DRAFT_AWAITING_EXACT_OWNER_STEPS",
   "catalog": {
     "products": 30,
     "variants": 139,
@@ -14,15 +14,54 @@
   "payments": {
     "shopify": "Native Acceptingpayments/Receivingpayouts",
     "collective": "Native all5suppliers AutomaticpaymentsOn",
-    "printify": "Native USD0,no savedcard,Addcredit/debitcard only afterinitial429/one read-onlyreload. Owneronlycredentialsteprequired; nochargenorsavebyagent."
+    "printify": "Native USD0,no savedcard,Addcredit/debitcard only afterinitial429/one read-onlyreload. Owneronlycredentialsteprequired; nochargenorsavebyagent.",
+    "printifySecureHandoff": {
+      "currentStore": "30136571 DadX Shopify",
+      "cardPage": "https://printify.com/app/account/payment/details",
+      "browserTab": "1326863268",
+      "state": "Blank native Add credit / debit card form loaded. No saved card/zero balance. No data entered or submit by agent.",
+      "disclosure": "You may see a temporary hold of USD 1.00 to verify your card.",
+      "handoffRequested": false
+    }
   },
   "theme": {
     "id": "gid://shopify/OnlineStoreTheme/190372151395",
     "currentName": "Helio",
     "role": "MAIN",
-    "nativeObserved": "Save disabled initialstate; workingownerpreview. Currentnativehasmug-focusedhomepageandgenericFeature1/2productsections. Do not overwrite witholdHorizonstagedfiles.",
+    "nativeObserved": "Helio MAIN preserved; exact cleanup saved using native Save as > Save to rollout. Toast Rollout saved as draft, current header Info Draft, Save disabled. Not scheduled, no start date, no live theme Save/publish/password disable.",
     "pluginReadLimit": "Two read-only theme_bashcalls didnotreturn; execruntimereplaced. No theme mutation/commit/publish bythissession.",
-    "passwordProtectionEnabled": true
+    "passwordProtectionEnabled": true,
+    "rolloutDraft": {
+      "name": "DadX Catalog Launch Cleanup — 2026-12-14",
+      "treatmentId": "30638179",
+      "editorUrl": "https://admin.shopify.com/store/0mbvzw-au/themes/190372151395/editor?section=template--28388576690275__product_list_NmwJ3z&previewMode=mobile&previewPath=%2Fproducts%2Fsqueeze-to-read-secure-badge-holder-classic-vertical-1-id-card-holder&treatment=30638179",
+      "status": "DRAFT",
+      "scheduled": false,
+      "changedTemplates": 2,
+      "home": {
+        "intro": "DadX — The Dad Exchange. Gifts, gear, and everyday essentials for dads.",
+        "hiddenSections": [
+          "Image with text",
+          "Pull quote",
+          "Carousel",
+          "Featured product"
+        ],
+        "productCount": 12,
+        "desktopColumns": 3,
+        "mobileColumns": 2
+      },
+      "defaultProduct": {
+        "assignedProducts": 29,
+        "hiddenSections": [
+          "Custom section",
+          "Image with text (Feature 1)",
+          "Image with text (Feature 2)",
+          "Pull quote"
+        ],
+        "preserved": "Product information, real supplier descriptions, variant/quantity/Add to cart, navigation/footer"
+      },
+      "nativeReview": "Creator observed desktop/mobile homepage clean intro+catalog and product information preserved; independent native review now requested using exact saved treatment URL. Original editor tab inaccessible across agent browser contexts; no draft visual PASS yet."
+    }
   },
   "buyerTest": {
     "privatePreview": true,
@@ -63,13 +102,52 @@
     "walletProductId": "15544710561891",
     "newTitle": "Engraved Dad Wallet — Faux Leather Slim Bifold",
     "newDescriptionHtml": "<p>A practical gift for the dad whose kids always find his spare cash. This slim bifold wallet uses faux leather and the engraved design shown in the photos.</p><ul><li>Approximately 4.5 × 3.5 inches.</li><li>Compartments for cards, cash and ID.</li><li>Available in Light Brown, Dark Brown, Rawhide and Gray.</li><li>Fixed design; buyer-supplied names or custom text are not offered.</li></ul>",
-    "resultingActiveCount": 26
+    "resultingActiveCount": 26,
+    "independentReview": {
+      "result": "PASS prepared exact copy and proposed scope; not execution",
+      "titleSha256": "5cae0f2ab8ab1c9f43391cab98279d692ff4141435f2762a85c34ef6f5d7d0ad",
+      "htmlSha256": "e5e26999954e32c8383eb701ede5679f6d37524bc91668f4475f7c74d1809e70"
+    }
   },
   "socialCutover": {
     "status": "NOT_STARTED_PUBLIC_LINKS_UNCHANGED",
     "newUrl": "https://0mbvzw-au.myshopify.com/",
     "copy": "Shop DadX — gifts, gear, and everyday essentials for dads.",
     "scope": "Facebook/Instagramexistingstorelinks inbios/descriptions/ownpinned-promotionalcomments. Preserveactualposts,conversations,engagement,currentreleasesandYT/TTsuspension.",
-    "prerequisite": "Verifiedpublicstore+checkout andaffectedcatalogfixes"
+    "prerequisite": "Verifiedpublicstore+checkout andaffectedcatalogfixes",
+    "inventory": {
+      "instagramAccount": "sergeant_grill",
+      "profilePostCount": 147,
+      "oldShopUrl": "https://grill-sergeant-exchange.printify.me/",
+      "profileLinkTitle": "Grill Sergeant Exchange",
+      "otherProfileLink": "Grill Sergeant Facebook Page — preserve",
+      "recentCaptionUrls": [
+        "https://www.instagram.com/sergeant_grill/reel/Dg2zl8MQT9K/",
+        "https://www.instagram.com/sergeant_grill/reel/Dg0Z7LnJhxe/",
+        "https://www.instagram.com/sergeant_grill/reel/Dg0NRPtpuQ3/",
+        "https://www.instagram.com/sergeant_grill/reel/Dg0HWUBPGgN/",
+        "https://www.instagram.com/sergeant_grill/reel/Dgxm73apy-5/",
+        "https://www.instagram.com/sergeant_grill/reel/DgwkkFXJJvZ/",
+        "https://www.instagram.com/sergeant_grill/reel/DgwQSgEpa6Q/"
+      ],
+      "latestCaptionUses": "Dg7d2e9Jow0 — DadX link in bio",
+      "exhaustive": false,
+      "mutations": 0,
+      "route": "Metricool installed tools lack published caption/profile/comment edit. Directory checked; no installed direct editor found. Native browser fallback remains authorized."
+    }
+  },
+  "priceException": {
+    "productId": "15544686870627",
+    "variantId": "68332890521699",
+    "variant": "Black Tortoise Frame / Brown Lens",
+    "priceUSD": "0.00",
+    "costUSD": "23.99",
+    "trackedStock": 0,
+    "inventoryPolicy": "DENY",
+    "sourceChecked": "Fresh Shopify Admin read",
+    "otherVariantPricesUSD": "39.99 (not proof of this variant source price)",
+    "action": "No pricing inference or mutation. Verify exact supplier price and obtain required exact change approval before overwrite; retain stock guard until corrected.",
+    "coordinatorMessage": "dadx-zero-price-wayfarer-20261214",
+    "ackEvent": "dadx-zero-price-ack-20261214T2054-0730998b"
   }
 }
