@@ -1,0 +1,357 @@
+{
+  "schema": "GS-Assist-0.3-Exact-Independent-Review-R9",
+  "atUtc": "2026-12-14T18:08:31.301059+00:00",
+  "reviewer": "/root/ig_research_review; independent of creator; existing temporary reviewer identity",
+  "result": "READY_FOR_CONTROLLED_DEVICE_ACCEPTANCE",
+  "productionReady": false,
+  "fullUserGoalComplete": false,
+  "scope": "Exact r9 release APK and its 35 receipt-bound source/config/test files; static correctness, artifact integrity, signing, release/debug isolation, and independent JVM policy/dispatcher testing. This is not Android native acceptance, real Meta compatibility, device installation, model quality or account-standing certification.",
+  "artifacts": {
+    "dist/gs-assist-autopilot-0.3.apk": {
+      "bytes": 10665272,
+      "sha256": "1948ac5819ee1f6226be243aef53b09516d90cba925cee355f429171d985b9ff"
+    },
+    "dist/build-receipt-0.3.json": {
+      "bytes": 8309,
+      "sha256": "006f62ac02e7c9aad9b00a71142e979f92dc4b8f7e29599edf1f25d49d34c15a"
+    }
+  },
+  "sourceHashes": {
+    ".gitignore": {
+      "sha256": "d3035c2829a9a1584173cff599dc97e4dbc58c017908c4442d27aea2b095a3c3",
+      "bytes": 83
+    },
+    "README.md": {
+      "sha256": "c31a6c7b96dc8764c5e25d7d645c2f44b4035f42c4c41cf7331b2603678bb580",
+      "bytes": 11906
+    },
+    "app/build.gradle": {
+      "sha256": "62e3a2a7100112840ce6e047100e4e3bda9a19f45b45ccff88474cfbe7d0175f",
+      "bytes": 780
+    },
+    "app/gradle.lockfile": {
+      "sha256": "d7ca477b14ab7e23fa8e11420117e66cdcba55b98574587cb94bf05e553564e4",
+      "bytes": 47483
+    },
+    "app/src/androidTest/AndroidManifest.xml": {
+      "sha256": "11f77ad0cbe171c627c328c44b459a4eb3dc4d88a4f9a47be238b5be0e225c32",
+      "bytes": 99
+    },
+    "app/src/androidTest/java/com/grillsergeant/assist/NativeAcceptance.java": {
+      "sha256": "718200d82ffea73e38a0692465e6d02bfd97296b755668f93b834b09aee1ba32",
+      "bytes": 6152
+    },
+    "app/src/debug/AndroidManifest.xml": {
+      "sha256": "84380ab727396044cb23e098297e4811b13a932014185e973cc588c1ce53194f",
+      "bytes": 738
+    },
+    "app/src/debug/java/com/grillsergeant/assist/FixtureActivity.java": {
+      "sha256": "8c4c76f2245d50326def2498156dd0b868cfc88b435c380d2f9713f31f7db727",
+      "bytes": 6101
+    },
+    "app/src/debug/java/com/grillsergeant/assist/NanoActivity.java": {
+      "sha256": "8d894244698aace9c1ac4e61c1f27008c1937b53eb89f77968a1105b3da3f35c",
+      "bytes": 507
+    },
+    "app/src/debug/res/values/ids.xml": {
+      "sha256": "4ab79f90e1d0a5d3bba18690d2d0549d00a80d977e1f526c5561d9823849fd09",
+      "bytes": 475
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "sha256": "281ddcdd04771b62a24e312b05a705ce1308275b29b3e1f091310d49045df7b0",
+      "bytes": 1559
+    },
+    "app/src/main/java/com/grillsergeant/assist/AssistService.java": {
+      "sha256": "c2a5553a763916dca6f05b378e95d4dcca7ada946a63e576bd3f92d865c9ed27",
+      "bytes": 40228
+    },
+    "app/src/main/java/com/grillsergeant/assist/AutoLedger.java": {
+      "sha256": "d4d41e4ad9914d06eccc81bfdc9cdbd436a0130065c6067921bd47b45e8cc348",
+      "bytes": 6498
+    },
+    "app/src/main/java/com/grillsergeant/assist/AutonomousAction.java": {
+      "sha256": "76dffee3d8bdf1a42c2600db27fae9cb0f6bef6ccc72ded63ed1e0b8099654e6",
+      "bytes": 3418
+    },
+    "app/src/main/java/com/grillsergeant/assist/AutopilotPolicy.java": {
+      "sha256": "14019b40d4611975037bd7fd1d6e8e01f068aa001e5f2208c743d0c6ac0d1ff4",
+      "bytes": 8889
+    },
+    "app/src/main/java/com/grillsergeant/assist/CommandPolicy.java": {
+      "sha256": "fcf8ca3a4a1bdc2d0156846c7ca7d10d1765cb38c6c45726f3a9424c41ecfdf0",
+      "bytes": 5790
+    },
+    "app/src/main/java/com/grillsergeant/assist/LinkActivity.java": {
+      "sha256": "a1d00bdbf8a8d7e633e5b832b09aa67482365593184524d7ae8eb50bfceab83a",
+      "bytes": 4316
+    },
+    "app/src/main/java/com/grillsergeant/assist/MainActivity.java": {
+      "sha256": "ac63e118acd234e5428c4147b625a50c5bb218f9244f025f9a13c90ee1067572",
+      "bytes": 9520
+    },
+    "app/src/main/java/com/grillsergeant/assist/NativeAutopilot.java": {
+      "sha256": "0474081b8b48483584e3f18ad5827e2a53794d89dcf669f4b7c2b2804dce3c0d",
+      "bytes": 38158
+    },
+    "app/src/main/java/com/grillsergeant/assist/NativeScene.java": {
+      "sha256": "652eeaa6c792f9d34283c6e60393aa49cea8be8694a3c7adcc494acaa442651c",
+      "bytes": 11225
+    },
+    "app/src/main/java/com/grillsergeant/assist/ScanPolicy.java": {
+      "sha256": "a4b3591094c4923b1cc85f922f523c74b4676ef98dde9a957c9d4801341e096d",
+      "bytes": 4316
+    },
+    "app/src/main/java/com/grillsergeant/assist/SessionSchedule.java": {
+      "sha256": "bf39296241ebe9b07547a39cee60e1e350c22bc79c936dbfe0462bb422e41ce8",
+      "bytes": 540
+    },
+    "app/src/main/res/values/strings.xml": {
+      "sha256": "9367298b9d6ff39960e882c363883b2284655b31c83f7b2d40a217e93988af8e",
+      "bytes": 737
+    },
+    "app/src/main/res/xml/assist_service.xml": {
+      "sha256": "65291747a5f166049bea447a5aed7b79c0bb552787432c9a27855b7abb79cd37",
+      "bytes": 661
+    },
+    "app/src/release/java/com/grillsergeant/assist/NanoActivity.java": {
+      "sha256": "1860e8a7d14693ec38c300be777f5bc74535f6a35edf6c1d6341baa845dfebac",
+      "bytes": 7986
+    },
+    "app/src/test/java/com/grillsergeant/assist/AutonomousActionTest.java": {
+      "sha256": "53ce16167cf2b2e8f3001d4c1a1aa441545dc0e562f869a4363c1118b58211bd",
+      "bytes": 5058
+    },
+    "app/src/test/java/com/grillsergeant/assist/AutopilotPolicyTest.java": {
+      "sha256": "be8487595147ffadb0e95f986ade03b5fef58dd12d64b8030c697166a2e912cc",
+      "bytes": 4123
+    },
+    "app/src/test/java/com/grillsergeant/assist/ScanPolicyTest.java": {
+      "sha256": "3dec2ab580b2985d7aef8b6fb4c90587f5e69c24bd318f2d4167f6f5239d3242",
+      "bytes": 2687
+    },
+    "build.gradle": {
+      "sha256": "32554b6d57c8f54e6e109badf99d0a5869418d87b412ce2609e53e7a8d6d209f",
+      "bytes": 70
+    },
+    "build.sh": {
+      "sha256": "133b5677e50c26a6e4e7427ec10eaee416bc6f6cb86669828008dd50db139ba9",
+      "bytes": 169
+    },
+    "gradle/verification-metadata.xml": {
+      "sha256": "9620c68e0cfb407bbceadad49c29c73d06901c63f7fefe198009000f2626e52a",
+      "bytes": 164633
+    },
+    "gradle.properties": {
+      "sha256": "a252522410f8676593435d8bd266e59eb1763b1775b9c43ae7d1995da6384518",
+      "bytes": 134
+    },
+    "scripts/build_nano.py": {
+      "sha256": "537a4ebc30875d55d5664ca87da8583b2145872b42c979fa923e58920eafb2a8",
+      "bytes": 6653
+    },
+    "settings.gradle": {
+      "sha256": "5456c1503983b0352082ecc897ce57aff55d1b36227c13108ce043b4dd569a1b",
+      "bytes": 269
+    },
+    "tests/PolicyTest.java": {
+      "sha256": "7c8a0516451ac4be709698c679edcbc3d741b9c8d68c1cffe6a9b0e5a0ef4400",
+      "bytes": 2852
+    }
+  },
+  "integrity": {
+    "allReceiptSourcesMatch": true,
+    "sourceCount": 35,
+    "sourceMismatches": [],
+    "apkMatchesBuildReceipt": true,
+    "zipCrcPassed": true,
+    "officialApksignerExit": 0,
+    "scheme": "v3",
+    "signerCount": 1,
+    "certificateSha256": "c0074d89bd5397bf1e5069f69971707144b147b55f96075e795e1f8f05da798e",
+    "signatureNote": "Official apksigner independently verified the final bytes. v3 signing is compatible with declared minSdk30. A valid development signature is not a provider approval or runtime test.",
+    "dex": [
+      {
+        "file": "classes.dex",
+        "bytes": 8365440,
+        "sha256": "408b7ea680354e99fe2b8243a3bd04afb09a82fbbc1904473e601484ebf3d5f0",
+        "classCount": 9150
+      },
+      {
+        "file": "classes2.dex",
+        "bytes": 1631252,
+        "sha256": "96b1d4e405178a6aeeeadf8965429a0069686622d3e5d930c50fb721d72f80a9",
+        "classCount": 1550
+      }
+    ]
+  },
+  "releaseInspection": {
+    "package": "com.grillsergeant.assist",
+    "version": "0.3-autopilot",
+    "minSdk": 30,
+    "targetSdk": 36,
+    "launcherExported": "MainActivity",
+    "nonexportedAppActivities": [
+      "NanoActivity",
+      "LinkActivity"
+    ],
+    "accessibilityService": "Exported only behind android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "backupEnabled": false,
+    "mergedPermissions": [
+      "com.google.android.apps.aicore.service.BIND_SERVICE",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "com.grillsergeant.assist.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "accessibilityCapabilities": [
+      "canRetrieveWindowContent",
+      "canTakeScreenshot",
+      "isAccessibilityTool=true",
+      "official Facebook/Instagram package filter"
+    ],
+    "classDefinitionChecks": {
+      "Lcom/grillsergeant/assist/FixtureActivity;": false,
+      "Lcom/grillsergeant/assist/NativeAcceptance;": false,
+      "Lcom/grillsergeant/assist/NanoActivity;": true,
+      "Lcom/google/mlkit/genai/prompt/java/GenerativeModelFutures;": true,
+      "Lcom/google/mlkit/common/internal/MlKitInitProvider;": true
+    },
+    "debugNoAiShimLiteralPresent": false,
+    "conclusion": "Release manifest and DEX contain the real ML Kit runtime and release NanoActivity. FixtureActivity and NativeAcceptance are absent; the debug no-AI shim is absent. Package-private instrumentation injection methods remain internal source seams, with no exported intent/preference activation path observed.",
+    "limit": "Class-definition and manifest inspection plus build/source hashes are not an independent byte-for-byte rebuild or proof of model inference."
+  },
+  "independentTests": {
+    "method": "Compiled a separate snapshot with JDK21 javac, real org.json/JUnit4.13.2, and Android36 stubs; executed the three JUnit classes outside Gradle. Every copied test/source hash still matches the final r9 files.",
+    "tests": 37,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "breakdown": {
+      "AutonomousActionTest": 12,
+      "ScanPolicyTest": 11,
+      "AutopilotPolicyTest": 14
+    },
+    "legacyAssertions": 37,
+    "legacyCountNote": "The 37 legacy command-policy assertions run inside one of the 37 JUnit cases; they are not 37 additional JUnit cases.",
+    "testSourceMismatchesAgainstFinal": [],
+    "output": "JUnit version 4.13.2\n..................PASS: 37 policy assertions. Native/device behavior NOT tested.\n...................\nTime: 0.092\n\nOK (37 tests)\n\n",
+    "covers": [
+      "stop and late verification guards",
+      "durable-reservation-before-dispatch abstraction",
+      "uncertain action no-retry behavior",
+      "duplicate/cap rejection",
+      "typed and grounded AI decision parsing",
+      "entity alias/platform validation",
+      "Central-time windows, closure and rollover",
+      "prose contrary-meaning preservation and warning phrases"
+    ],
+    "doesNotCover": [
+      "Android framework lifecycle/event ordering",
+      "real SQLite process death or multi-process behavior",
+      "native Meta controls and deep-link/back stacks",
+      "real clipboard focus or screenshot capture",
+      "real Google AICore inference",
+      "Samsung overlay layout and accessibility"
+    ]
+  },
+  "correctionsIndependentlyRechecked": [
+    {
+      "id": "03-W1/W2",
+      "state": "CLOSED_BY_SOURCE_FOR_CONTROLLED_TEST",
+      "detail": "Before every outbound action, reprove current actor via own-profile route, resolve an explicit Meta-package target deep link, require unchanged substantive target and pre-copy native frame, recopy identity and seal actor nonce/window/generation/frame/expiry. Unexpected structural changes invalidate proof. These are UI correlations, not server or cryptographic attestations."
+    },
+    {
+      "id": "03-W3/W4",
+      "state": "CLOSED_BY_SOURCE_FOR_CONTROLLED_TEST",
+      "detail": "Follow selection/completion is constrained to recognized profile action roles/containers; statistics/recommendations and generic Button fallback are rejected. Both labels and refreshed selected/checked eligibility are checked. Selected-only Like cannot report success."
+    },
+    {
+      "id": "03-W5",
+      "state": "CLOSED_BY_SOURCE_FOR_CONTROLLED_TEST",
+      "detail": "Manual/scheduled start shares command/voice/model quiescence. Start/Stop invalidate queued recognition tokens and context. Scheduled continuations/native dispatch require the same open Central-time slot; durable markers prevent same-slot restart after manual Start/Stop or process restart."
+    },
+    {
+      "id": "03-W6/W7",
+      "state": "CLOSED_BY_SOURCE_FOR_CONTROLLED_TEST",
+      "detail": "Changed Search control terminates rather than stranding. Expanded challenge/block phrases latch a durable warning hold; no automatic clearance or action retry."
+    },
+    {
+      "id": "03-R7-PROSE",
+      "state": "CLOSED",
+      "detail": "Caption normalization preserves substantive words and only normalizes case/whitespace. UI counters/control nodes are excluded by roles/IDs rather than deleting prose words. The contrary-meaning regression passes."
+    },
+    {
+      "id": "03-R8-PROFILE-SOURCE",
+      "state": "CLOSED_IN_R9",
+      "detail": "Profile model input now equals the exact profileAnchor used for identity/bio/name revalidation; profile inference is text-only. No whole-screen profile screenshot or unbound recommendation/post prose can supply its relevance evidence. Post image input remains a fresh current-card crop."
+    },
+    {
+      "id": "03-RESULTS",
+      "state": "CLOSED_BY_SOURCE",
+      "detail": "Product Results and optional summary use current autopilot status and readable today/7/14/28/all-time counts. Requested, immediately Following, unknown attempts and observed mutual status are distinct; no acquired-follower claim is inferred."
+    }
+  ],
+  "safetyPropertiesObservedInSource": [
+    "No per-item narration, listening loop or owner approval is required for the implemented automatic session path.",
+    "Typed model output cannot set URLs, actions outside fixed Like/Follow, budgets, credentials, schedule or device controls; grounded evidence and complete-context fields are required. Model score is not calibrated probability.",
+    "SQLite transaction reserves actor/platform/action/entity before native dispatch; PENDING and UNKNOWN consume budgets and prohibit automatic repeat attempts. Alias support is explicitly bounded.",
+    "Fresh eligible native control dispatch is one attempt followed by strict same-target semantic UI observation. Missing or contradictory outcome remains unknown, with no retry.",
+    "Stop, screen off/lock, device readiness, thermal state, provider error/quota, storage failure, session budget and native-context changes terminate work. Provider futures are cancelled on timeout/interruption; stale session callbacks are rejected.",
+    "Four local Central-time windows use the existing accessibility service, no new cloud worker or subscription. Manual Start supports other times. The schedule cannot wake or unlock the phone.",
+    "Disclosed optional Keep-screen-on-while-charging uses the normal visible-window flag, setup/consent and device/pause/warning/charging gates. It does not request wake locks or bypass keyguard.",
+    "No behavioral simulation, enforcement evasion, follow/unfollow churn or inferred safe daily platform quota was observed."
+  ],
+  "remainingSourceDefects": [],
+  "requiredAcceptanceAndLimits": [
+    {
+      "severity": "REQUIRED_BEFORE_PRODUCTION",
+      "item": "No Android native fixture acceptance has passed or been observed for this final review. Creator reports a healthy emulator boot and fixture installation beginning; infrastructure progress is not an app test. Record separate exact fixture/debug hashes and actual result if available later."
+    },
+    {
+      "severity": "REQUIRED_BEFORE_PRODUCTION",
+      "item": "Actual Facebook/Instagram native UI IDs, own-actor routes, current-actor selection, deep links, copied links, event timing, action completion, search and back navigation remain unobserved. Unsupported or rebuilt nodes may conservatively stop or remain UNKNOWN. Static review cannot establish real-platform functionality."
+    },
+    {
+      "severity": "REQUIRED_BEFORE_PRODUCTION",
+      "item": "Actual Galaxy S25 Ultra installation, Android consent, TalkBack/overlay touch targets, screen densities/crops, Keep-screen-on behavior, power/thermal impact and service lifetime remain unobserved. No phone/platform crop or native visual quality acceptance is claimed."
+    },
+    {
+      "severity": "REQUIRED_BEFORE_PRODUCTION",
+      "item": "Real Gemini Nano availability/download/inference, foreground interaction, quotas, response quality and image/text grounding on the target phone remain unobserved. Debug injected-model fixtures cannot establish these."
+    },
+    {
+      "severity": "PLATFORM_BOUNDARY",
+      "item": "Owner authorization and the accessibility-tool flag do not establish Meta permission for automated outbound engagement, approved Google Play status, account immunity or a safe daily follow quota. App caps20 Likes/10 Follows per session and rolling80 Likes/40 Follows per brand/platform are product budgets only."
+    },
+    {
+      "severity": "MEASUREMENT_LIMIT",
+      "item": "UI_REQUESTED/UI_FOLLOWING are not acquired or reciprocal followers. Accepted private requests require fresh observations; absence of a badge is unknown. Organic attribution, randomized-cohort conversion, subsequent engagement and cost per acquired follower are not automatically measured by this app."
+    },
+    {
+      "severity": "SCOPE_LIMIT",
+      "item": "0.3 implements the browse/search/model/Like/Follow action layer, not all original project deliverables as an operating system. Published comment replies, unsolicited messaging, cloud reporting/export, Work/Calendar-to-phone control and real growth outcomes are not implemented or proved here."
+    },
+    {
+      "severity": "IDENTITY_LIMIT",
+      "item": "Proof is UI-observed and time-bounded, not an independent API/server receipt. Instagram handle changes, unsupported aliases, same-name UI ambiguities and unrecognized native surfaces remain bounded identity risks; unsupported bindings must fail closed."
+    }
+  ],
+  "nativeAcceptance": {
+    "finalReleaseInstalled": false,
+    "debugFixturePass": "UNOBSERVED",
+    "actualMetaAppCompatibility": "UNOBSERVED",
+    "SamsungDevice": "NOT_CONNECTED",
+    "realNanoInference": "NOT_RUN",
+    "realAccountEngagementDuringReview": false
+  },
+  "reviewActions": "Read-only app/source/artifact inspection, independent JVM compile/test in external temporary directory, signature/manifest/DEX/hash checks, routine defect messages and this review receipt. Reviewer did not change app source, activate automation, operate Meta accounts, spend, message externally, create agents/workers/schedules or alter existing ownership.",
+  "preservation": "Prior0.1/0.2 and0.2candidate receipts and0.3working log are preserved; this exact final0.3 receipt supersedes the working log only for the bound r9 artifacts. A later native receipt must be appended or linked with its own exact hashes, never retroactively inferred.",
+  "primaryDocumentationBasis": [
+    "https://developers.google.com/ml-kit/genai/prompt/android/get-started",
+    "https://developers.google.com/ml-kit/genai",
+    "https://developers.google.com/android/reference/com/google/mlkit/genai/prompt/java/GenerativeModelFutures",
+    "https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent",
+    "https://developer.android.com/reference/android/content/ClipboardManager",
+    "https://support.google.com/googleplay/android-developer/answer/10964491",
+    "https://developers.facebook.com/documentation/instagram-platform/overview"
+  ]
+}
