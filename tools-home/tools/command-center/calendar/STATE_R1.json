@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 590,
+  "revision": 591,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18867,7 +18867,13 @@
         "eventId": "gs002-checkin-r97-20261214-162700",
         "commit": "d1d922ea595c1e8c19fa5a13b08d0478afefd4b3",
         "blob": "28b88a6177afd59d12129e0b72e590a92d8752d6",
-        "status": "PENDING"
+        "status": "VERIFIED",
+        "workflowRun": 49335276387,
+        "job": 151815377601,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T16:29:22.088Z",
+        "rev": "016629a8b9d35810000000338214c31"
       },
       "nextCondition": "Original coordinator reconciles prior claim; original engineering owner authorized to resume, exact native receipts and independent race/Android acceptance. Preserve all stops and approvals."
     },
@@ -21356,6 +21362,61 @@
         "spending": 0
       },
       "nextCondition": "Fresh eligible own Calendar action; reconcile exact method/check-in requests; preserve existing holds."
+    },
+    {
+      "id": "gs002-calendar-r98-recovery-20261214-172246",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-14T16:27:42Z",
+        "through": "2026-12-14T17:22:46Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null,
+        "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+        "inputEventVersion": "\"3594233528139198\""
+      },
+      "latestElapsed": "2026-12-14T16:27:00.000Z",
+      "nextSlot": "2026-12-14T17:27:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "601e554aef2066d8b1f28e0d4f09d0497a8c4566",
+        "job": 151857932744,
+        "revision": "016629b45afb2310000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r97-20261214-162700",
+        "job": 151815377601,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T16:29:22.088Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r98-20261214-172246",
+        "commit": "15810c283c09b121fd3732963025329a2860e649",
+        "blob": "26a70c510d01643d1735fba543251a634298230c",
+        "status": "PENDING"
+      },
+      "recovery": {
+        "coordinatorRunId": "1e27dcc6-6c9c-832c-8c6f-bd063acd24ef",
+        "nativeStatus": "completed",
+        "lastCompletedAt": "2026-12-14T16:42:04.717538Z",
+        "latestRecoverySlot": "2026-12-14T17:17:58.000Z",
+        "priorClaimReconciled": true,
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE"
+      },
+      "limits": "No own due action at observation; original implementation owner PAUSED. No other action cursor advanced. Prior coordinator claim now terminal. Current shared operations and methods read; no new analytics query, source transfer, publication, spend or deployment.",
+      "providerEffects": {
+        "newAnalyticsQueries": 0,
+        "newCreditCalls": 0,
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0
+      },
+      "nextCondition": "Fresh eligible own Calendar action or changed original-owner authorization; preserve existing stops."
     }
   ],
   "targetDispatches": {
