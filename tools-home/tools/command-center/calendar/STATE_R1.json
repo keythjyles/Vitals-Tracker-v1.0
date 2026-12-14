@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 602,
+  "revision": 603,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19220,7 +19220,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z": {
-      "state": "RUNNING",
+      "state": "RECONCILE",
       "claimId": "resources-calendar-20261214-c63a6321",
       "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
       "nativeRunId": "c63a6321-2734-832d-a4ce-4fcd06a977aa",
@@ -19240,7 +19240,18 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Own resource oversight only; coordinator native completed 16:42:04Z, no duplicate dispatch."
+      "scope": "Own resource oversight only; coordinator native completed 16:42:04Z, no duplicate dispatch.",
+      "reconciledAt": "2026-12-14T18:18:51Z",
+      "reconciliation": {
+        "nativeRunId": "c63a6321-2734-832d-a4ce-4fcd06a977aa",
+        "nativeStatus": "completed",
+        "nativeCompletedAt": "2026-12-14T17:20:54.727179Z",
+        "priorResult": "Prior native result reported builder funding requirement; no card added by worker, no additional expenditure reported. Exact private checkpoint not located; full effect journal not verified.",
+        "privateRecoveryRef": "GS-RESOURCE-RECOVERY-20261214T181851Z",
+        "privateReadbackVerified": true,
+        "currentActorRunId": "8155f99c-dc10-832d-959f-eb94c21ffd7f",
+        "nextCondition": "Resolve original receipt/effects under same claim; no later resource claim or retry until action-wide barrier reconciled. Do not repeat existing funding request."
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T17:37:00.000Z": {
       "claimId": "distribution-calendar-20261214-173700-r317",
@@ -21738,6 +21749,39 @@
         "deployment": 0
       },
       "nextCondition": "Fresh eligible own Calendar action or changed original-owner authorization; preserve existing stops."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261214T181851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "observedAt": "2026-12-14T18:18:51Z",
+      "latestElapsed": "2026-12-14T17:23:26.000Z",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "sourceStateBlob": "5dac364506cfbc004589b6607f993bab676f5519",
+      "scan": {
+        "from": "2026-12-14T17:18:50Z",
+        "through": "2026-12-14T18:18:51Z",
+        "allFiveDomainsRead": true,
+        "nextPageToken": null,
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorLastRun": "1e27dcc6-6c9c-832c-8c6f-bd063acd24ef",
+        "nativeCompletedAt": "2026-12-14T16:42:04.717538Z",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE"
+      },
+      "privateCheckpointVerified": true,
+      "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "adoptionEvidence": "Applied action-wide uncertainty barrier and no duplicate recovery invocation; no board writer or live board catalog attestation.",
+      "providerEffects": {
+        "newCreditCalls": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "nextCondition": "Resolve original receipt/effects under same claim; no later resource claim or retry until action-wide barrier reconciled. Do not repeat existing funding request."
     }
   ],
   "targetDispatches": {
