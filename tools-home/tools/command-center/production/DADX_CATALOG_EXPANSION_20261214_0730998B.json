@@ -24,19 +24,20 @@
       "retailPrice": "6.24",
       "sku": "36814301290584365111",
       "productionCostUSD": "4.99",
-      "buyerShippingUSD": "5.59",
       "provider": "Pic the Gift",
       "blueprintId": 951,
       "providerId": 92,
       "variant": "Regular Can",
       "personalizationEnabled": false,
-      "variantVisibility": "Only show in stock variants"
+      "variantVisibility": "Only show in stock variants",
+      "providerQuotedShippingUSD": "5.59",
+      "shippingVerification": "Native Printify table labels5.59Buyer shipping cost; no Shopify checkout rate/pass-through verified for this unpublished draft."
     },
     "recoverableUnsavedEdits": {
       "title": "Dad Off Duty — Can Cooler",
       "description": "For the dad who handles everything — and finally sits down. Cream lettering on a forest-green can cooler, made for cookouts, tailgates, fishing trips, and a cold drink on the porch.\n\nRegular-can size: 3.5 × 4.3 inches.\n100% polyester outside with a soft black foam liner.\nFixed DAD OFF DUTY design on both sides.\nWipe clean and air dry.\n\nPrinted to order by Pic the Gift in the USA. Shipping charges appear at checkout. Beverage not included.",
       "priceTarget": "9.99",
-      "priceRationale": "Native Printify listing data says products in category see most sales at9.99; target beforefees gross spread5.00 excludes shipping.",
+      "priceRationale": "Native Printify category sales data says mostsales9.99. At cost4.99 target spread5.00 before fees when buyer covers all shipping. If seller absorbs quoted5.59shipping, spread is negative0.59 beforefees. No actual checkoutquote verified.",
       "tagsTarget": [
         "DadX",
         "Dad Gifts",
@@ -71,8 +72,13 @@
     "passwordProtectionEnabled": true
   },
   "independentReview": {
-    "status": "PENDING",
+    "status": "PASS_RECOVERY_CHECKPOINT_FIX_NOT_READY_PRODUCT",
     "reviewer": "/root/dadx_review",
-    "scope": "Exact checkpoint truth/economics/readiness; no visual-native review claimed while browser unavailable."
+    "scope": "Truth/economics/read-only Shopify counts; actual art/mockup/print placement and Shopify shipping unobserved.",
+    "findings": [
+      "EXACT8total8ACTIVEproducts; no new cancooler in Shopify; passwordProtection=true.",
+      "Current6.24retail minus4.99production=1.25beforefees. Target9.99minus4.99=5.00excluding shipping/fees; negative0.59beforefees if sellerabsorbs quoted5.59shipping.",
+      "Must recover exact listingfields/9.99price/4mockups/supplierlink and shipping handling; independently inspect exact artwork and bothsideorientation before owner-facing readiness claim."
+    ]
   }
 }
