@@ -1,0 +1,110 @@
+{
+  "schema": "GS-Storage-Recovery-Evidence-1",
+  "id": "storage-p05-recovery-evidence-20261213-r77-bzs2n9c6",
+  "observedAt": "2026-12-14T00:29:00Z",
+  "status": "RECONCILE",
+  "supportOnly": true,
+  "owner": {
+    "automationId": "Automation_69a3147511408191a0cc3b00a5c89c2c",
+    "sessionId": "GS-A0-20261206T192519252Z-BZS2N9C6",
+    "nativeRunId": "87925e01-ae7c-8324-86d7-5981d1702107"
+  },
+  "methodContext": {
+    "libraryVersion": "1.1.0",
+    "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+  },
+  "originalOperation": {
+    "id": "storage-weekly-dropbox-20261213-p05-bzs2n9c6",
+    "requestCommit": "51504a9d3f201ad3410aba2acc000f1e5e8ccd34",
+    "workflowRunId": 49178616118,
+    "jobId": 151285911650,
+    "clientOutcome": "TimeoutError",
+    "privateOperationReceiptPresent": false,
+    "publicReceiptPresent": false
+  },
+  "actualSavedEffects": {
+    "indexRevision": "016628c44d25abe0000000338214c31",
+    "indexUpdatedAt": "2026-12-13T23:27:26.772Z",
+    "listingComplete": true,
+    "pages": 5,
+    "indexedFileCount": 9569,
+    "knownLogicalBytes": 834189651,
+    "unknownSizeCount": 0,
+    "cursor": null,
+    "finalOperationCompletionVerified": false
+  },
+  "currentSource": {
+    "runtime": {
+      "path": "tools-home/services/previewlock-api/storage-runtime.mjs",
+      "blob": "30c15ad1627d1f4feda3b9ca6e90d27c155c833c"
+    },
+    "lifecycle": {
+      "path": "tools-home/services/previewlock-api/storage-lifecycle.mjs",
+      "blob": "69b7068cc70b36a488b418d31960d9020c8fd2c1"
+    }
+  },
+  "sourceFindings": [
+    "run() recognizes a prior operation as idempotent only when a matching COMPLETED journal row exists.",
+    "scanDropbox() initializes a new root scan when the current scan is complete; a missing original operation row therefore does not protect replay.",
+    "A scan page is persisted before the final operation COMPLETED journal row is added and persisted.",
+    "The store performs immutable-revision readback after upload; failure there can follow an actual upload commit.",
+    "The current action router has no non-scanning action to finalize an original scan operation. Existing reconcile handles completion-review jobs."
+  ],
+  "offlineEvidence": {
+    "schema": "GS-Storage-P05-Offline-Repro-1",
+    "scope": "Offline synthetic test of current exact source only. No credentials, live providers, storage mutations, real receipts, or savings.",
+    "runtimeGitBlob": "30c15ad1627d1f4feda3b9ca6e90d27c155c833c",
+    "lifecycleGitBlob": "69b7068cc70b36a488b418d31960d9020c8fd2c1",
+    "cases": [
+      {
+        "case": "completed-listing-missing-original-receipt",
+        "result": "PASS",
+        "observed": "Same original request enters NEW root list_folder; no continuation or idempotent return",
+        "mockProviderCalls": 1,
+        "realProviderCalls": 0,
+        "writes": 0
+      },
+      {
+        "case": "matching-original-completed-receipt",
+        "result": "PASS",
+        "observed": "Idempotent response; zero provider calls and zero writes",
+        "mockProviderCalls": 0,
+        "realProviderCalls": 0,
+        "writes": 0
+      },
+      {
+        "case": "page-save-commits-then-readback-fails",
+        "result": "PASS",
+        "observed": "Persisted complete listing/cursor null without final operation journal; consistent possible interruption shape, not proof of live root cause",
+        "mockProviderCalls": 2,
+        "realProviderCalls": 0,
+        "syntheticWrites": 1
+      }
+    ],
+    "conclusion": "Do not replay p05. Missing final receipt permits a root restart. Current action router has no non-scanning original-operation finalization action.",
+    "runtime": "Node v24.24.0",
+    "testPath": "tools-home/tools/command-center/storage/recovery/P05_R77_OFFLINE_REPRO.mjs",
+    "testCommit": "3e4e09a57e152fda149ccfa08412b3930bedc494",
+    "execution": "node repro.mjs; exit 0; all three assertions passed with mock request/store implementations"
+  },
+  "interpretation": "The synthetic failure reproduces a possible page-save/final-journal gap. It does not establish the live server root cause or verify any provider operation completion.",
+  "recovery": {
+    "existingRoute": "requests/coordinator/coord-storage-p05-finalization-20261213.json",
+    "responsibleActor": "Existing original Engineering through GS00",
+    "nextCondition": "Reconcile original p05 request and immutable saved index effects using a supported non-scanning repair/finalization path, preserve exact original identity/fingerprint and independently verify final journal/public receipt. Do not manufacture a COMPLETED row from counts alone.",
+    "barrier": "Prior R76 action-wide RECONCILE remains across later storage slots. No new claim, p05 replay, p06, root restart, index ingest/scan/write, cleanup or automatic lease bypass.",
+    "newDispatch": false
+  },
+  "accounting": {
+    "newLiveProviderCallsForOfflineTests": 0,
+    "newFilesRemoved": 0,
+    "newMeasuredProductionSavingsBytes": 0,
+    "newEmailSent": false,
+    "spend": 0
+  },
+  "limitations": [
+    "Independent Engineering review and any repair remain pending.",
+    "No source deployment or production adapter mutation was performed.",
+    "Cleanup-specific restart, source/final/recipe/dependency/retention and independent exact candidate-manifest protections remain in force."
+  ]
+}
