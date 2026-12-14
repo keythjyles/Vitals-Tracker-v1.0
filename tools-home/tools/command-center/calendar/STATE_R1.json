@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 594,
+  "revision": 595,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21534,7 +21534,7 @@
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
       "reservationId": "turkey-recovery-20261214-171758-r107",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "recovery",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T17:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261214",
@@ -21556,7 +21556,26 @@
       },
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "priorReservationReconciliation": "Previous inline reservation terminal; native subsequent run completed at 16:42:04Z. Current 17:17:58Z live confirmed private event is elapsed, no claim and no action-wide uncertainty.",
-      "scope": "One existing coordinator recovery invocation; no ownership transfer, media, provider mutation or spend."
+      "scope": "One existing coordinator recovery invocation; no ownership transfer, media, provider mutation or spend.",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true,
+        "status": null
+      },
+      "nativeAfterRun": {
+        "id": "1e27dcc6-6c9c-832c-8c6f-bd063acd24ef",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-14T16:17:58Z",
+        "started_at": "2026-12-14T16:33:48.628549Z",
+        "completed_at": "2026-12-14T16:42:04.717538Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "outcome": "BLOCKED",
+      "result": "Actual run_now returned inline instructions; native coordinator run unchanged. No target ownership or background execution claimed. Bounded recovery read complete."
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261213-012326",
