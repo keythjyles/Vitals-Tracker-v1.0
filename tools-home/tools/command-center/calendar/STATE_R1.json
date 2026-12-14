@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 661,
+  "revision": 662,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21670,7 +21670,7 @@
       "nextCondition": "Existing Engineering/coordinator demonstrate authorized scheduled native access, reconcile uncertainty, next eligible window. No duplicate reports or held release restoration."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T23:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-231758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -21690,7 +21690,38 @@
         "through": "2026-12-14T23:33:56Z",
         "complete": true,
         "scope": "Command and Recovery calendar"
-      }
+      },
+      "completedAt": "2026-12-14T23:44:12.2316748Z",
+      "result": {
+        "summary": "Actual bounded recovery; previous coordinator receipt reconciled, current review bridges checked, health and private checkpoints saved, DadX public launch and independent evidence reconciled; no new feedback, external messages, dispatch, spend or publication.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261214-233356",
+          "sourceCommit": "4c3791761e230f27434327b113458e3058ab9633",
+          "jobId": 152125230749,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-14T23:43:58.319Z",
+          "rev": "01662a09dd1460d0000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261214-231758",
+        "healthCommit": "eb81ec7d84a68621eb9c1cacc8f5bd4a06d5a95d",
+        "blockerRegisterCommit": "3f03ca84578787aab04a851b2cca44f725f77f56",
+        "milestoneCommit": "e925ed216f8ac673320094bb1c0a8a48e4bdd442",
+        "privateCheckpointRef": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261214-233356",
+        "privateCheckpointReadbackVerified": true,
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Original Resource effect journal remains unresolved; no reviewed repair candidate",
+        "Original completion email unknown",
+        "Printify production funding and shipping/payment/fulfillment evidence outstanding"
+      ],
+      "nextCondition": "Original owners reconcile receipts and funding; preserve stops, no repeat sends or new dispatch."
     }
   },
   "dispatches": {
