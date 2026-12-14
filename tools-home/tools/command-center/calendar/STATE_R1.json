@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 663,
+  "revision": 664,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21728,7 +21728,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T23:45:24Z",
       "claimTimeBasis": "observed run start window",
       "leaseUntil": "2026-12-15T00:05:24Z",
@@ -21747,7 +21747,57 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own GS04 FB/IG production support; preserve all holds",
-      "recoveryObservation": "Coordinator 23:17:58 occurrence finalized BLOCKED; native run completed 23:45:07Z. No duplicate dispatch."
+      "recoveryObservation": "Coordinator 23:17:58 occurrence finalized BLOCKED; native run completed 23:45:07Z. No duplicate dispatch.",
+      "completionTimeBasis": "After exact own read and immutable check-in request readback; exact completion time not asserted",
+      "result": "Own current Command read confirmed unchanged four CORRECTIONS and Strong Enough BLOCKED. R112 receipt verified twice, original coordinator claim finalized. No new acceptance/export evidence; no rerender, dispatch, competing repair or provider action.",
+      "boardRead": {
+        "commit": "897e33aa6554f87fffee098eb0507f2d40f9d5d4",
+        "jobId": 152127090945,
+        "rev": "01662a09dd1460d0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r112",
+        "commit": "e0a825a1f3d81d788b1284b49226058216f6f5c6",
+        "runId": 49412275464,
+        "jobId": 152090540990,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T22:46:54.220Z",
+        "independentBoardReceiptJob": 152121861777
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r113",
+        "commit": "f1b78e51af3c1420a7c190cda6bfa013989cdb6f",
+        "blob": "3608082809bbf65adf56961039d09ec174b599d3",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "5fdf8c09322db3c15f8ccf80db00b51c7fc80afb",
+        "actualUse": "Reconciled prior receipt and original coordinator run without replay, preserved current exact release holds, avoided competing repair and redundant renders. Existing indexed retrieval and receipt-finalization candidates remain assigned.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough existing private export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor and bound reviewer complete exact requirements; reconcile R113 exact board receipt without replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
