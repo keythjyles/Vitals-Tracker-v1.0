@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 536,
+  "revision": 537,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16821,9 +16821,12 @@
         "commit": "7465380d4ffdebf0040c5746508929c09d497025",
         "blob": "9465bff9e84c6b74a8400550809f47f52430fc67",
         "workflowRun": 49276807388,
-        "status": "PENDING",
-        "persisted": null,
-        "readbackVerified": false
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "job": 151609030574,
+        "lastCheckin": "2026-12-14T11:34:31.131Z",
+        "rev": "01662966d1b504c0000000338214c31"
       },
       "nextCondition": "Exact original-owner implementation repair, archive replay, positive FB coverage, compatible cohort metrics and independent Android acceptance; preserve storage p05 barrier and release scope. No duplicate dispatch or provider action.",
       "providerEffects": {
@@ -19301,6 +19304,64 @@
         "deployment": 0
       },
       "nextCondition": "Fresh eligible own Calendar action and exact original-owner repair evidence; preserve existing storage/production/release holds."
+    },
+    {
+      "id": "gs002-calendar-r93-recovery-20261214-122335",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-14T11:31:27Z",
+        "through": "2026-12-14T12:23:35Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null,
+        "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+        "inputEventVersion": "\"3594233528139198\""
+      },
+      "latestElapsed": "2026-12-14T11:27:00.000Z",
+      "nextSlot": "2026-12-14T12:27:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "def1f1a65a2798b71453a2046514918f3d580f76",
+        "run": 49285654829,
+        "job": 151639631141,
+        "revision": "0166297117d2ac70000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r92-20261214-112700",
+        "jobId": 151609030574,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T11:34:31.131Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r93-20261214-122335",
+        "commit": "b2b3ea6a084030f38cbb99737b6897ecdf2a50db",
+        "blob": "ec3ed81b68b70dcc796a33feb156fe25b350066f",
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "recovery": {
+        "coordinatorRunId": "2e581799-bca8-8331-9ef9-0eb69d6f831c",
+        "nativeStatus": "completed",
+        "lastCompletedAt": "2026-12-14T11:43:21.102284Z",
+        "latestRecoverySlot": "2026-12-14T12:17:58.000Z",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE",
+        "priorTerminalReservation": "engineering-recovery-20261213-021758-r59"
+      },
+      "limits": "Original implementation owner PAUSED. Command fallback verified after transient log404. No new own due action at observation; no other action cursor advanced. Separate release package remains with existing owner; no private body copied or execution attempted.",
+      "providerEffects": {
+        "newAnalyticsQueries": 0,
+        "newCreditCalls": 0,
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0
+      },
+      "nextCondition": "Fresh eligible own Calendar action and original-owner implementation/Android acceptance evidence; preserve existing stops."
     }
   ],
   "targetDispatches": {
@@ -19621,7 +19682,7 @@
   "actionCursors": {
     "campaigns": "2026-12-14T11:48:29Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-14T11:31:27Z",
+    "engineering": "2026-12-14T12:23:35Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T11:33:50Z",
     "turkey": "2026-12-14T11:44:48Z",
