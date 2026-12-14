@@ -20,8 +20,14 @@
       "actualProviderReceipt": null,
       "scope": "Current implementation/status, immutable exact protocol link and open autonomy limits. No SMS.",
       "reconcileBeforeRetry": true,
-      "lastReconciledAt": "2026-12-14T17:47:03.735Z",
-      "outcomeEvidence": "One original GS Messages Send attempt displayed communications unavailable. One read-only Refresh also failed. Two bounded recipient Gmail searches found no matching message yet; no resubmission occurred. Absence from search is not proof of no send."
+      "lastReconciledAt": "2026-12-14T18:39:00Z",
+      "outcomeEvidence": "Fresh recipient Gmail subject search returned zero matches. Original GS Messages delivery remains UNKNOWN; no duplicate send.",
+      "scheduledResultFallback": {
+        "key": "GS-AUTONOMY-REPORT/2026-12-14",
+        "state": "PREPARED_OWNER_FACING_RESULT",
+        "at": "2026-12-14T18:39:00Z",
+        "scope": "Daily outstanding limits plus new material blockers; no separate email retry"
+      }
     },
     "noNewTimer": true,
     "dailyKeyTemplate": "GS-AUTONOMY-REPORT/YYYY-MM-DD",
@@ -82,6 +88,42 @@
       "resolutionRequires": "A real supported background activation/failure-recovery test with actual native run IDs and execution receipts, or a reviewed adopted alternative. Acknowledgment and more prompt text do not resolve it.",
       "lastSurfaced": null,
       "verifiedAt": "2026-12-14T17:59:45.630Z"
+    },
+    {
+      "ref": "GS-LIMIT-DADX-FUNDING-20261214-45B2555F",
+      "status": "OPEN",
+      "kind": "OWNER_PAYMENT_SETUP",
+      "evidence": "Original builder signed Command dadx-theme-decision-card-notice-20261214-45b2555f; funding form requires owner card, reported $0 balance; owner email already verified sent.",
+      "affectedOutcome": "Printify fulfillment funding not verified; checkout and store opening incomplete.",
+      "ownerActionNow": "Complete payment setup securely in existing merchant form; do not send card information by email.",
+      "nextAction": "Original builder verifies funding, exact theme save and provider-specific publish confirmation, then tests checkout.",
+      "resolutionRequires": "Actual merchant funding/checkout/fulfillment evidence.",
+      "verifiedAt": "2026-12-14T18:39:00Z",
+      "lastSurfaced": null
+    },
+    {
+      "ref": "GS-LIMIT-FB-GROUP-COVER-20261214-E2BED82C",
+      "status": "OPEN",
+      "kind": "PROVIDER_CONTROL_UNAVAILABLE",
+      "evidence": "Original native owner signed Command cover-incident-notice-20261214-e2bed82c: group video editor exposed captions/audio/transcript only, no cover control.",
+      "affectedOutcome": "One separate group video remains without designed cover.",
+      "ownerActionNow": "None at present; retain existing live post.",
+      "nextAction": "Existing Distribution/Engineering checks supported cover-only route; do not delete or repost.",
+      "resolutionRequires": "Actual saved native cover and independent readback, or explicit cancellation.",
+      "verifiedAt": "2026-12-14T18:39:00Z",
+      "lastSurfaced": null
+    },
+    {
+      "ref": "GS-LIMIT-ASSIST03-DEVICE-20261214-C2C5EB70",
+      "status": "OPEN",
+      "kind": "DEVICE_ACCEPTANCE",
+      "evidence": "Original implementation owner signed gs-assist-03-coordinator-device-20261214-c2c5eb70; delivered APK and 37 JVM tests, native emulator installation failed, actual Samsung device unconnected.",
+      "affectedOutcome": "On-device engagement assistant not operationally accepted.",
+      "ownerActionNow": "One-time device installation, supported accessibility/model preparation only when owner is ready to perform controlled acceptance; no device permissions inferred.",
+      "nextAction": "Original owner verifies actual device and safeguards before any live engagement.",
+      "resolutionRequires": "Actual controlled device acceptance including account/target guards and device behavior.",
+      "verifiedAt": "2026-12-14T18:39:00Z",
+      "lastSurfaced": null
     }
   ]
 }
