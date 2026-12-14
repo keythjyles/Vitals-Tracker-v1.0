@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 468,
+  "revision": 469,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14738,7 +14738,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T06:41:52.039Z",
       "leaseUntil": "2026-12-14T07:01:52.039Z",
       "claimTimeBasis": "Latest observed provider timestamp; save follows",
@@ -14761,7 +14761,90 @@
         "coordinatorRunId": "7aa76bd5-bd08-8320-b432-3b3ce0ed1b7a",
         "nativeStatus": "in_progress",
         "dispatch": "WITHHELD_ACTIVE_RUN"
-      }
+      },
+      "result": "Accessible release audit 15 held drafts/31 destinations; zero enabled or approved. Original foreground operator verified 132 replies, >=4459 invites Dec13–14, >=4659 incl prior200, and all reply copies delivered. This worker made no provider mutations.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "f7eed1abb8ab29d6c0b6eaac37b14f17dc72e2e4",
+          "job": 151448347739,
+          "rev": "01662925082aded0000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "platformPolicyBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd",
+        "pinQueueBlob": "6e315c1c59987ac62cd81b656141e1c66dd30b9f",
+        "nativeQueueBlob": "fff50568514e43aad647f64d45e19179446c573a"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T00:00:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          },
+          "correction": "Dec14-only range omitted prior held Dec13 row465515876; widened query confirmed still held."
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "All advertised tool namespaces inspected; no CUA or signed-in native FB reply/like/invite/pin/planner exposed.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "originalActorReceipt": {
+        "session": "GS-A0-20261212T204424963Z-65558BE3",
+        "lastCheckin": "2026-12-14T06:30:49.568Z",
+        "status": "ACTIVE",
+        "combinedDec13And14Replies": 132,
+        "combinedDec13And14InvitationsMinimum": 4459,
+        "cumulativeIncludingPrior200": 4659,
+        "followupLikes": 217,
+        "ownLikes": 171,
+        "audienceLikes": 46,
+        "uncertainPriorMax": 85,
+        "uncertainLaterMax": 84,
+        "p2Email": "OWNER_INBOX_VERIFIED_BY_ORIGINAL_ACTOR",
+        "p2EmailSentAt": "2026-12-14T06:27:45.264Z",
+        "p2LedgerCommit": "5bc6e606ae12e3e66c8a2941f63ed953e2a38cc6",
+        "pendingReplyCopies": 0,
+        "coverage": "Original operator active; 145 Page + 1 group sweep incomplete"
+      },
+      "priorReceipt": {
+        "eventId": "distribution-calendar-checkin-20261214-043700-r305",
+        "job": 151422387092,
+        "persisted": true,
+        "readbackVerified": true
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261214-063700-r306",
+        "commit": "4aa329a9d85867ebd5715a8f241028d4ec859002",
+        "blob": "10e1bcf3dc6402354d8392ffd51a92f08eedf55d",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Preserve holds and receipts. Original operator retains older-source audit and report ownership. Existing Engineering repair must expose actual native session and controls; verify before any due community effect. No duplicate P1/P2 email, dispatch, invitations or release restoration."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-14T06:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261214-064200-r96",
