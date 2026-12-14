@@ -544,7 +544,9 @@
     "workerPromptSnapshotCharacters": 387430,
     "workerPromptSnapshotIsBilledTokens": false,
     "independentNativeProjectReadbacks": 15,
-    "nativeProjectReadbackReviewSha256": "a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d"
+    "nativeProjectReadbackReviewSha256": "a73f3ee8527702d20700ebb127ffbce1cefb778f838110bc5b0cdc421902c39d",
+    "independentNativeWorkerReadbacks": 10,
+    "extraWorkerReviewSha256": "87987b1dcdfad3571f9d67eb1a3a097ff6d0f8815409735b53822b53cc642ae8"
   },
   "nextRepairQueue": [
     {
@@ -576,10 +578,15 @@
     "runId": "ad5be256-e8ec-832e-bddf-d983595bb14e",
     "scheduledFor": "2026-12-14T18:17:58Z",
     "startedAt": "2026-12-14T18:33:49.997612Z",
-    "observedRunState": "in_progress",
+    "observedRunState": "completed",
     "ownHealthKey": "GS-HEALTH-COORD-20261214-181758",
     "healthObservedAt": "2026-12-14T18:39:00Z",
-    "evidence": "Native peek, exact actor-authored own health record preserved in STATE revision9 and coordinator checkin2605407c; no whole-run/business-completion claim.",
-    "dailyWeeklyDeepReviewExecuted": false
+    "evidence": "Native exact run/status/result ID match and actor-authored health record. Actual bounded health/adoption completed; do not infer every business outcome. Its earlier native-auth line is corrected by current independently verified15-project register.",
+    "dailyWeeklyDeepReviewExecuted": false,
+    "completedAt": "2026-12-14T18:44:57.575482Z",
+    "matchedResultRunId": "ad5be256-e8ec-832e-bddf-d983595bb14e",
+    "reportCreatedAt": "2026-12-14T18:44:56.584334Z",
+    "reportDeliveryStatus": "unknown",
+    "ownerFacingResultProduced": true
   }
 }
