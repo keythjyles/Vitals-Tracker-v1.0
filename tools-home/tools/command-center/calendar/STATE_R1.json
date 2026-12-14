@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 633,
+  "revision": 634,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20536,7 +20536,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T20:42:10Z",
       "leaseUntil": "2026-12-14T21:02:10Z",
       "nativeRunId": "996c91d4-b0cc-8326-876a-fd1bbb361694",
@@ -20554,7 +20554,52 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own GS04 FB/IG production support; existing holds",
-      "recoveryObservation": "Original R109 terminal native result reconciled and ledger saved fcdb91cd1d4d12aeadb7b41cef8c4d3d3560ab69; coordinator native run in_progress at observation, no dispatch."
+      "recoveryObservation": "Original R109 terminal native result reconciled and ledger saved fcdb91cd1d4d12aeadb7b41cef8c4d3d3560ab69; coordinator native run in_progress at observation, no dispatch.",
+      "completionTimeBasis": "After exact own check-in request immutable readback; live delivery pending at finalization.",
+      "result": "Four units remain CORRECTIONS; unit4 Strong Enough BLOCKED. Current Command read verified. Original R109 interrupted finalization reconciled without replay; native prior result reports no business effects, independent provider audit not performed. Existing engineering repair receives exact reproduction in own check-in. No new media or provider effects.",
+      "boardRead": {
+        "commit": "46003e14d1d8946f84780adf588a279a6b995095",
+        "pushRun": 49387746301,
+        "jobId": 152003358274,
+        "revision": "016629e0b462b6f0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorClaimRecovery": {
+        "commit": "fcdb91cd1d4d12aeadb7b41cef8c4d3d3560ab69",
+        "blob": "154c80353d67fcd3b377333a802f426507458dcf",
+        "originalNativeRunId": "a637f6c8-4f40-832a-81b7-39ee155d7c3a",
+        "readbackVerified": true
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r110",
+        "commit": "a7f4e8a282cee39b41044c5e639d3037c978ec10",
+        "blob": "012b2cd06c5c496be9ba975f8374285007ef3b92",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "queueRef": "Existing Engineering receipt-finalization repair",
+        "actualUse": "Original claim reconciliation with exact native completed run, missing check-in read, CAS and immutable readback. No competing rollout.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 bound exact AV acceptance",
+        "Strong Enough original private export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor and independent reviewer complete exact requirements; engineering reconciles receipt-finalization defect. Verify R110 matching PUSH receipt, no replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
