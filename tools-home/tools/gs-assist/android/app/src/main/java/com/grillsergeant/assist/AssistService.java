@@ -24,8 +24,15 @@ public final class AssistService extends AccessibilityService {
     private Snapshot announced; private long announcedAt;
     private final Runnable commandTask=this::tryCommand;
     private final Runnable readTask=()->readScreen();
+    private boolean scanning,analysisInFlight;private String scanToken,scanPackage,scanFingerprint;
+    private long scanStarted;private int scannedScreens,scannedItems,strongMatches,scanStalls,scanWindow;
+    private final Set<String> seenScanContexts=new HashSet<>();
+    private final LinkedHashMap<String,String> scanInputs=new LinkedHashMap<>();
+    private final List<ScanPolicy.Finding> scanFindings=new ArrayList<>();
+    private String scanState="No scan session has run.",lastSocialPackage=IG;
+    private final Runnable scanTask=this::scanStep;
     private final BroadcastReceiver screenOff=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){
-        pendingCommand=null;main.removeCallbacks(commandTask);main.removeCallbacks(readTask);announced=null;if(tts!=null)tts.stop();
+        pendingCommand=null;main.removeCallbacks(commandTask);main.removeCallbacks(readTask);announced=null;if(tts!=null)tts.stop();stopScan("Screen turned off. Session stopped.");
     }};
     static final class Target {
         String path,label,action,context,key; Rect bounds;
@@ -44,12 +51,14 @@ public final class AssistService extends AccessibilityService {
     }
     @Override public void onAccessibilityEvent(AccessibilityEvent e){
         if(instance==null)return;
+        if(social(String.valueOf(e.getPackageName())))lastSocialPackage=String.valueOf(e.getPackageName());
+        if(scanning && e.getEventType()==AccessibilityEvent.TYPE_VIEW_CLICKED){stopScan("Native screen interaction detected. Session stopped.");return;}
         if(pendingCommand!=null)main.post(commandTask);
         // Next schedules one bounded read; changing Reel counters must not defer it indefinitely.
     }
     @Override public void onInterrupt(){if(tts!=null)tts.stop();}
     @Override public void onDestroy(){
-        instance=null;pendingCommand=null;main.removeCallbacksAndMessages(null);
+        stopScan("Assistance service stopped.");instance=null;pendingCommand=null;main.removeCallbacksAndMessages(null);
         try{unregisterReceiver(screenOff);}catch(Exception ignored){}
         if(tts!=null){tts.stop();tts.shutdown();}if(panel!=null)try{manager.removeView(panel);}catch(Exception ignored){}
         super.onDestroy();
@@ -58,14 +67,14 @@ public final class AssistService extends AccessibilityService {
         if(status!=null)status.setText(words);
         if(speechReady && tts!=null && !muted && !listening)tts.speak(words.substring(0,Math.min(words.length(),TextToSpeech.getMaxSpeechInputLength())),TextToSpeech.QUEUE_FLUSH,null,"gs-assist");
     }
-    void prepareVoice(){listening=true;automaticRead=false;main.removeCallbacks(readTask);if(tts!=null)tts.stop();}
+    void prepareVoice(){stopScan("Paused for explicit voice control.");listening=true;automaticRead=false;main.removeCallbacks(readTask);if(tts!=null)tts.stop();}
     void voiceDone(){listening=false;}
     void queueCommand(String words){pendingCommand=CommandPolicy.parse(words);commandDeadline=SystemClock.elapsedRealtime()+8000;main.removeCallbacks(commandTask);main.postDelayed(commandTask,600);}
     private void tryCommand(){
         main.removeCallbacks(commandTask);
         if(pendingCommand==null)return;
         String cmd=pendingCommand;
-        boolean immediate=Arrays.asList("pause","resume","quiet","hide","help","instagram","facebook","unknown").contains(cmd);
+        boolean immediate=Arrays.asList("pause","resume","quiet","hide","help","instagram","facebook","unknown","scan","scan-stop","results").contains(cmd);
         if(!immediate && snapshot()==null){
             if(SystemClock.elapsedRealtime()<commandDeadline){main.postDelayed(commandTask,350);return;}
             pendingCommand=null;say("I cannot find Facebook or Instagram in front. Open one of those apps and try again.");return;
@@ -73,10 +82,13 @@ public final class AssistService extends AccessibilityService {
         pendingCommand=null;execute(cmd);
     }
     private void execute(String cmd){
+        if(cmd.equals("scan")){startScan();return;}
+        if(cmd.equals("scan-stop")){stopScan("Stopped by you.");return;}
+        if(cmd.equals("results")){scanSummary(true);return;}
         if(cmd.equals("quiet")){muted=true;automaticRead=false;main.removeCallbacks(readTask);if(tts!=null)tts.stop();return;}
         muted=false;
-        if(cmd.equals("hide")){if(panel!=null){manager.removeView(panel);panel=null;}say("Overlay hidden. Open Grill Sergeant Assist by voice to return.");return;}
-        if(cmd.equals("pause")){pause("Actions paused. Reading and navigation still work.");return;}
+        if(cmd.equals("hide")){stopScan("Overlay hidden. Session stopped.");if(panel!=null){manager.removeView(panel);panel=null;}say("Overlay hidden. Open Grill Sergeant Assist by voice to return.");return;}
+        if(cmd.equals("pause")){stopScan("Paused by you.");pause("Actions paused. Reading and navigation still work.");return;}
         if(cmd.equals("resume")){Snapshot s=snapshot();if(s!=null && s.warning){pause("A possible account warning is still visible. Actions remain paused.");return;}paused=false;prefs.edit().putBoolean("paused",false).apply();say("Actions resumed. Each action still needs your command.");return;}
         if(cmd.equals("help")||cmd.equals("unknown")){say((cmd.equals("unknown")?"I did not recognize an exact command. ":"")+CommandPolicy.HELP);return;}
         if(cmd.equals("instagram")||cmd.equals("facebook")){Intent i=getPackageManager().getLaunchIntentForPackage(cmd.equals("instagram")?IG:FB);if(i!=null){i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);}else say("That app is not installed.");return;}
@@ -223,6 +235,86 @@ public final class AssistService extends AccessibilityService {
         }catch(JSONException e){return false;}
     }
     private int dp(int x){return Math.round(x*getResources().getDisplayMetrics().density);}
+    void startScan(){
+        if(scanning){modelNotice("A session is already running.");return;}
+        if(System.currentTimeMillis()<prefs.getLong("modelCooldownUntil",0)){modelNotice("Local AI is cooling down after a provider quota/error. Session not started.");return;}
+        main.removeCallbacks(readTask);automaticRead=false;muted=true;if(tts!=null)tts.stop();
+        scanning=true;analysisInFlight=false;scanToken=UUID.randomUUID().toString();scanPackage=null;scanFingerprint=null;
+        scanStarted=SystemClock.elapsedRealtime();scannedScreens=0;scannedItems=0;strongMatches=0;scanStalls=0;seenScanContexts.clear();scanInputs.clear();scanFindings.clear();
+        scanState="Quiet scanning started. Analysis and shortlisting only; no automatic likes/follows.";modelNotice(scanState);
+        if(snapshot()==null){Intent open=getPackageManager().getLaunchIntentForPackage(lastSocialPackage);if(open!=null)try{startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}catch(RuntimeException ignored){}}
+        main.removeCallbacks(scanTask);main.postDelayed(scanTask,800);
+    }
+    void stopScan(String reason){
+        String endedToken=scanToken;boolean wasRunning=scanning;scanning=false;analysisInFlight=false;scanToken=null;scanInputs.clear();main.removeCallbacks(scanTask);scanState=reason;
+        NanoActivity.cancelSession(endedToken);
+        if(status!=null)status.setText(reason);if(wasRunning)saveScanCounts();
+    }
+    void modelNotice(String message){if(status!=null)status.setText(message);scanState=message;}
+    void setModelCooldown(long millis){prefs.edit().putLong("modelCooldownUntil",System.currentTimeMillis()+Math.min(millis,7L*24*60*60*1000)).apply();}
+    private void scanStep(){
+        if(!scanning || analysisInFlight)return;
+        if(!ScanPolicy.withinBudget(scannedScreens,SystemClock.elapsedRealtime()-scanStarted)){stopScan("Session budget reached.");scanSummary(false);return;}
+        Snapshot s=snapshot();
+        if(s==null){if(SystemClock.elapsedRealtime()-scanStarted<8000 && scannedScreens==0){main.postDelayed(scanTask,500);return;}stopScan("Facebook or Instagram is no longer in front. Session stopped.");return;}
+        if(s.warning){pause("Possible account warning. Actions paused.");stopScan("Possible account warning; session stopped.");return;}
+        if(scanPackage==null)scanPackage=s.pkg;if(!scanPackage.equals(s.pkg)){stopScan("The foreground social app changed; session stopped.");return;}
+        scanInputs.clear();
+        for(Target t:s.targets){String fingerprint=CommandPolicy.hash(s.pkg+"|"+t.context);if(seenScanContexts.contains(fingerprint))continue;
+            String id="card"+scanInputs.size();scanInputs.put(id,t.context);seenScanContexts.add(fingerprint);if(scanInputs.size()>=ScanPolicy.MAX_ITEMS)break;}
+        if(scanInputs.isEmpty() && !s.text.trim().isEmpty()){
+            String fingerprint=CommandPolicy.hash(s.pkg+"|"+s.text);if(!seenScanContexts.contains(fingerprint)){scanInputs.put("screen",s.text.substring(0,Math.min(2400,s.text.length())));seenScanContexts.add(fingerprint);}
+        }
+        if(scanInputs.isEmpty()){
+            if(++scanStalls>=2){stopScan("No new accessible content found.");scanSummary(false);return;}scanAdvance();return;
+        }
+        scanStalls=0;scanFingerprint=s.fingerprint;scanWindow=s.window;analysisInFlight=true;
+        modelNotice("Quiet scan: page "+(scannedScreens+1)+"; assessing "+scanInputs.size()+" text contexts.");
+        try{startActivity(new Intent(this,NanoActivity.class).putExtra("session",scanToken).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}
+        catch(RuntimeException e){stopScan("Android did not allow the visible AI activity. Session stopped.");}
+    }
+    String scanPrompt(String token){
+        if(Looper.myLooper()!=Looper.getMainLooper())return null;
+        if(!scanning||!analysisInFlight||!Objects.equals(scanToken,token))return null;
+        try{return ScanPolicy.prompt(scanInputs);}catch(JSONException e){return null;}
+    }
+    void scanResult(String token,String json,String error){
+        if(!scanning || !analysisInFlight || !Objects.equals(scanToken,token))return;
+        analysisInFlight=false;
+        if(error!=null){stopScan(error);return;}
+        try{
+            List<ScanPolicy.Finding> findings=ScanPolicy.parse(json,scanInputs.keySet());scannedScreens++;scannedItems+=scanInputs.size();
+            for(ScanPolicy.Finding f:findings){f.sourceContext=scanInputs.get(f.id);f.sourcePackage=scanPackage;f.sourceFingerprint=scanFingerprint;f.screenNumber=scannedScreens;scanFindings.add(f);if(f.strong)strongMatches++;}
+            scanInputs.clear();saveScanCounts();
+            // Deliberately no engagement dispatch: an AI recommendation is not permission for a platform action.
+            modelNotice("Scanned "+scannedScreens+" screens; "+strongMatches+" strong text matches. Automatic likes/follows/replies: zero.");
+            final String expectedToken=scanToken;main.postDelayed(()->{if(scanning && Objects.equals(expectedToken,scanToken))scanAdvance();},800);
+        }catch(JSONException e){stopScan("AI response did not pass the decision checks. Session stopped without account actions.");}
+    }
+    void analysisCancelled(String token){if(scanning && Objects.equals(scanToken,token))stopScan("Local analysis was interrupted. Session stopped.");}
+    private void scanAdvance(){
+        if(!scanning)return;if(!ScanPolicy.withinBudget(scannedScreens,SystemClock.elapsedRealtime()-scanStarted)){stopScan("Session budget reached.");scanSummary(false);return;}
+        Snapshot s=snapshot();if(s==null||!s.pkg.equals(scanPackage)||s.warning){stopScan("Screen or account warning changed. Session stopped.");return;}
+        if(scannedScreens>0 && s.window!=scanWindow){stopScan("Native social window changed. Session stopped.");return;}
+        if(s.scrollPath==null){stopScan("No native scrolling control is exposed on this screen.");scanSummary(false);return;}
+        AccessibilityNodeInfo r=root();if(r==null){stopScan("Social screen unavailable.");return;}boolean ok=false;
+        try{if(!s.pkg.equals(String.valueOf(r.getPackageName()))||s.window!=r.getWindowId()){stopScan("Native scrolling target changed. Session stopped.");return;}AccessibilityNodeInfo n=at(r,s.scrollPath);if(n!=null)try{ok=n.refresh()&&n.isScrollable()&&n.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);}finally{n.recycle();}}finally{r.recycle();}
+        if(!ok){stopScan("The app did not accept scrolling.");scanSummary(false);return;}
+        main.postDelayed(scanTask,800); // UI completion wait, not behavioral simulation or a quota bypass.
+    }
+    private void saveScanCounts(){
+        prefs.edit().putInt("scanScreens",scannedScreens).putInt("scanItems",scannedItems).putInt("scanStrong",strongMatches).putString("scanStop",scanState).putLong("scanAt",System.currentTimeMillis()).apply();
+    }
+    void scanSummary(boolean spoken){
+        String summary="Scanned "+scannedScreens+" screens and assessed "+scannedItems+" accessible text contexts. Found "+strongMatches+" strong matches. No automatic likes, follows or replies were sent. "+scanState;
+        if(spoken){muted=false;say(summary);}else if(status!=null)status.setText(summary);
+    }
+    String scanResultsText(){
+        StringBuilder out=new StringBuilder("Quiet session results\n\n");out.append(scanState).append("\nScreens: ").append(scannedScreens).append(" · Text contexts: ").append(scannedItems).append(" · Strong matches: ").append(strongMatches).append("\nAutomatic likes/follows/replies: 0. Native browsing may register views or other activity, which is not measured here.\n\n");
+        List<ScanPolicy.Finding> sorted=new ArrayList<>(scanFindings);Collections.sort(sorted,(a,b)->Integer.compare(b.score,a.score));
+        for(ScanPolicy.Finding f:sorted)if(f.strong){out.append(f.score).append("/100 · ").append(f.action).append(" · ").append(f.reason).append("\nSource: ").append(f.sourcePackage).append(" screen ").append(f.screenNumber).append(" · context ").append(f.id).append(" · capture ").append(f.sourceFingerprint.substring(0,12)).append("\nExcerpt: ").append(f.sourceContext.substring(0,Math.min(350,f.sourceContext.length()))).append("\nNo stable platform ID/permalink captured.\n");if(!f.reply.isEmpty())out.append("Draft only: ").append(f.reply).append("\n");out.append("\n");}
+        out.append("This is text-only AI shortlisting. Full autonomous account engagement is not active. Model opinions are not measured conversion or verified profile facts.");return out.toString();
+    }
     void showPanel(){
         if(panel!=null)return;panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(dp(6),dp(4),dp(6),dp(6));
         GradientDrawable bg=new GradientDrawable();bg.setColor(Color.BLACK);bg.setCornerRadius(dp(12));bg.setStroke(dp(2),Color.YELLOW);panel.setBackground(bg);
@@ -236,8 +328,9 @@ public final class AssistService extends AccessibilityService {
             if(e.getAction()==2){float dx=e.getRawX()-x,dy=e.getRawY()-y;if(Math.abs(dx)+Math.abs(dy)>dp(10))moved=true;if(moved){layout.x=Math.max(dp(8),Math.min(getResources().getDisplayMetrics().widthPixels-panel.getWidth()-dp(8),px-Math.round(dx)));layout.y=Math.max(dp(8),Math.min(getResources().getDisplayMetrics().heightPixels-panel.getHeight()-dp(32),py+Math.round(dy)));manager.updateViewLayout(panel,layout);}return true;}
             if(e.getAction()==1){if(!moved)v.performClick();return true;}return false;
         }});
-        addButton(controls,"Speak a command",()->{prepareVoice();startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));});
-        LinearLayout row=new LinearLayout(this);controls.addView(row);addButton(row,"Read",()->{muted=false;readScreen();});addButton(row,"Next",()->execute("next"));
+        addButton(controls,"Start quiet scan",this::startScan);
+        LinearLayout row=new LinearLayout(this);controls.addView(row);addButton(row,"Stop",()->stopScan("Stopped by you."));addButton(row,"Results",()->startActivity(new Intent(this,MainActivity.class).setAction("RESULTS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        addButton(controls,"Setup / optional voice",()->startActivity(new Intent(this,MainActivity.class).setAction("SETUP").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
         LinearLayout row2=new LinearLayout(this);controls.addView(row2);addButton(row2,"Pause",()->execute("pause"));addButton(row2,"Quiet",()->execute("quiet"));
         status=new TextView(this);status.setText(paused?"Actions paused":"Ready · explicit commands only");status.setTextColor(Color.WHITE);status.setTextSize(14);status.setMaxLines(3);controls.addView(status);
         try{manager.addView(panel,layout);}catch(RuntimeException denied){panel=null;status=null;}

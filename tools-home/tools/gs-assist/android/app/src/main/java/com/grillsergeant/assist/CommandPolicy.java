@@ -9,6 +9,9 @@ public final class CommandPolicy {
     public static String normalize(String s) { return s == null ? "" : s.toLowerCase(Locale.US).trim().replaceAll("[.!?]+$", "").replaceAll("\\s+", " "); }
     public static String parse(String s) {
         String v = normalize(s);
+        if(v.equals("start session")||v.equals("start scanning")||v.equals("scan this page"))return "scan";
+        if(v.equals("stop session")||v.equals("stop scanning"))return "scan-stop";
+        if(v.equals("results")||v.equals("session summary"))return "results";
         String[] numberWords={"one","two","three","four","five","six","seven","eight","nine"};
         for(int i=0;i<numberWords.length;i++)if(v.equals("like "+numberWords[i])||v.equals("follow "+numberWords[i]))v=v.split(" ")[0]+" "+(i+1);
         if (v.equals("read") || v.equals("read screen") || v.equals("describe this")) return "read";

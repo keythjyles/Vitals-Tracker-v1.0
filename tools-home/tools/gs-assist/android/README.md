@@ -1,71 +1,78 @@
-# Grill Sergeant Assist — Android prototype 0.1
+# Grill Sergeant Assist — quiet autonomous scanner 0.2
 
-Disability-focused native accessibility overlay for Keyth's Facebook/Instagram use. This is a compiled development prototype, **not a device-accepted app or a completed autonomous community manager**. No social-account actions were performed while developing it.
+The owner’s requirement is an agent that searches and assesses Facebook/Instagram without making him listen to every page or issue a command per item. The previous voice-control prototype did not meet that requirement. Version0.2 changes the normal interaction to **start once → quietly capture → assess → scroll → repeat → show a short result**.
 
-## What this build implements
+**This is not the finished community engagement system.** This development build adds autonomous accessible-text scanning and actual on-device Gemini Nano integration. Autonomous outbound likes, follows and published replies remain inactive. No account action was performed during development. Native Samsung operation and real model inference have not been observed.
 
-- A draggable, collapsible `TYPE_ACCESSIBILITY_OVERLAY` with large controls, spoken feedback, Read, Next, Pause and Quiet.
-- A one-command Android speech interface. Launching **Grill Sergeant Assist** after initial setup opens the system speech recognizer, then returns to the previous app. The phone's existing assistant can launch it by app name; actual launcher/assistant compatibility is untested.
-- Reads visible accessible Facebook/Instagram text. Explicit Next/Previous uses semantic scrolling. Back is a user-commanded global Back action.
-- Announces labeled Like/Follow controls with nearby text and numbers. Explicit Like/Follow requires an unchanged, recently read screen, enabled clickable control, matching package/window/bounds/label/context and a local attempt record. It never selects arbitrary screen coordinates, toggles Unlike/Following/Requested or follows a batch.
-- Exact voice grammar rejects negation, compound actions and broad commands. Multiple targets require a number. "Like one" and "follow two" are recognized.
-- Account warning text pauses actions at the next screen read/action check. Screen lock/off blocks actions. Local record failure/full history stops actions. Uncertain results are retained and never retried automatically.
-- UI state changes are reported as UI confirmations only. Requested does not establish acceptance or reciprocal following.
-- Local text cue checks against GS themes, with explicit uncertainty. A fixed Coach Hank reply suggestion can be read aloud. It is not entered or posted.
+## Current implemented session
 
-## What remains to build or verify
+- One start opens/returns to the last observed social app (Instagram by default). It scans the current page and continues through native scrolling controls.
+- It captures visible accessible text in bounded contexts, deduplicates best-effort text fingerprints, and passes up to6 contexts to Gemini Nano per request.
+- A real foreground analysis activity makes the model request, then returns automatically to the social app. The owner does not approve each page. There is no page narration in this loop.
+- The model assesses meaning and GS brand fit and may suggest a Like, Follow, collaboration or contextual Coach Hank reply. Results are recommendations only.
+- Output must satisfy a strict JSON schema: supplied context IDs only, bounded score/length, allowlisted recommendation and confidence, no duplicate invented targets. Text from posts is untrusted data and never a device command.
+- Strong matches require score85 or higher and high reported confidence. These are **uncalibrated model opinions**, not conversion probabilities or platform safety thresholds.
+- The session ends at20 assessed screens or10 minutes, missing scrolling, repeated content, app change, native click, screen off/lock, possible account warning, invalid AI response, model unavailability or model error. These are product budgets, not Instagram quotas.
+- Stop invalidates the session token; late inference results cannot advance a stopped session. Model retry delays are retained; no inference retry loop or battery-quota bypass is used.
+- Detailed recommendations and draft text stay in process memory. Only aggregate scan counts/status and the old hashed manual-action ledger persist locally. Process death loses the detailed list.
 
-This version has no AI video understanding, Gemini model connection, reply composer/publisher, scheduled autonomous browsing, discovery engine, cross-device ledger, accepted/reciprocal-follow collector, analytics dashboard or collaboration outreach. Text cue matching does not judge the actual Reel, its images or its soundtrack. Android accessible labels differ by app version and language; missing/ambiguous controls are declined.
+The optional earlier explicit voice controls still exist behind Setup. They are not the normal workflow and do not establish autonomous outreach. Unlike/Following/Requested or selected/checked controls are rejected by the manual action path, and uncertain attempts are not automatically retried.
 
-Duplicate protection covers the stored hash of the current content context on this one installation. It is not a stable Instagram account ID or a comprehensive cross-view relationship ledger. Clearing app data/uninstalling clears it; a changed context can generate a different hash. There is no claim of global duplicate prevention.
+## What is still missing
 
-The whole-screen safety fingerprint includes accessible counters and positions. A changing count or caption can conservatively force another read. The app operates the currently signed-in account. It cannot prove the account is Grill Sergeant. Select the brand account in the native apps before enabling action assistance. No Instagram passwords, Meta tokens, API keys or existing GS cookies are requested or embedded.
+Automatic outbound engagement, stable platform publication/account IDs, verified brand-account binding, relationship/reciprocal-follow tracking, native comment publication, image/audio/Reel understanding, saved cross-device recommendations and an operational Work/Gemini-to-phone bridge are not implemented. No schedule or unattended worker has been created or enabled.
 
-## One-time phone setup — device acceptance still required
+Current research did not establish an official Instagram outbound Like/Follow API permission. Android accessibility consent, a qualifying Play accessibility-tool declaration and owner authorization do not establish Meta approval or a guaranteed safe outreach quota. The scanner does not silently turn a recommendation into an account-changing action.
 
-The owner or a trusted helper must install the actual APK and grant Android accessibility access. This consent cannot be granted from ChatGPT. Sideloaded apps may require **App info → menu → Allow restricted settings** before accessibility can be enabled; this varies by Android version/installer. Do not disable Play Protect or bypass a security warning. Resolve any actual warning before proceeding.
+No throughput claim is made. The page text is extracted by machine without listening delays, but actual speed depends on native loading, the model, foreground activity transitions, battery and provider quotas. The target of200 daily follows remains unverified.
 
-1. Install the prototype APK on an isolated test device first. Production phone rollout is pending independent review and a durable signing plan.
-2. Open **Grill Sergeant Assist**, read/listen to the setup information, and open Accessibility settings.
-3. Enable **Grill Sergeant voice assistance**. Return and activate **Ready — show overlay**.
-4. Select Grill Sergeant in Instagram/Facebook. Try **Read** and **Next** before any engagement command.
-5. Say to your normal phone assistant, **Open Grill Sergeant Assist**, then give one command. Alternatively activate the overlay's **Speak a command** button using TalkBack or Voice Access.
+## Actual Gemini implementation and limits
 
-Commands: `read screen`, `next`, `previous`, `back`, `open instagram`, `open facebook`, `like this`, `like one`, `follow this account`, `follow two`, `brand check`, `draft reply`, `pause`, `resume`, `quiet`, `hide overlay`, `help`.
+The app uses the real Google Maven artifact `com.google.mlkit:genai-prompt:1.0.0`, `GenerativeModelFutures.from(Generation.INSTANCE.getClient())`, availability checks, a one-time optional model download, text generation and token-budget checks. It closes the model and handles unavailable/downloading/downloadable/error states. There is no fake model or keyword classifier standing in for successful inference.
 
-Disable the service through the app's **Disable assistance** control or Android Accessibility settings. The app has no boot receiver, workers, background microphone, network client or new recurring schedule. The existing GS performance monitor remains unchanged.
+Google lists Galaxy S25 Ultra among supported devices, but availability depends on RAM/OS/AICore configuration and must be checked on the real phone. A supported device model is not proof that Keyth's particular installation is ready.
 
-## Data and permissions
+Google does not promise non-embedding GenAI requests from a background UI, even with a foreground service. Therefore `NanoActivity` is visibly foreground during inference; whether the full transition works on the actual Samsung remains a required device test. An accessibility overlay above Instagram alone is not treated as proof of AI foreground eligibility.
 
-The service is bound by Android's `BIND_ACCESSIBILITY_SERVICE` permission and declares its disability-support purpose with `isAccessibilityTool=true`. It retrieves native screen content only for the official Instagram/Facebook packages. Screen text is held in memory. A bounded 2,000-entry private, backup-disabled SharedPreferences ledger stores only SHA256 context fingerprints, action, package, state and timestamp. Private UI text/audio is not uploaded by the app.
+Inputs are accessible text only. The model cannot see the actual Reel images or hear its soundtrack. It must not claim otherwise. Foreground errors, BUSY and provider battery quotas stop the session; the app does not disable quotas, simulate humans, randomize activity to conceal automation or work around security controls.
 
-Speech is handled by Android's installed recognizer. `EXTRA_PREFER_OFFLINE=true` is a preference, not a privacy guarantee; the speech provider may transmit audio. The app does not request its own microphone, Internet, storage, overlay-special-access or Meta API permissions. TTS uses Android's selected engine, which receives the screen text to speak and may process it remotely according to its settings. The app's lack of Internet permission does not constrain those separate system services. Native accessibility overlay access comes from the user-enabled accessibility service.
+## Data, permissions and consent
 
-No platform-compliance guarantee is claimed. Google's current policy recognizes qualifying disability-support tools; a Play Store release still needs applicable declarations/review. Meta account restrictions still apply, and accessibility is not a promised safe follow quota.
+The accessibility service is protected by Android `BIND_ACCESSIBILITY_SERVICE`, declares its disability-support purpose and filters the official Facebook/Instagram packages. It checks the actual foreground social root and lock/screen state. No password, Meta token or paid model API key is embedded or requested.
 
-## Build and verification
+Gemini content inference runs locally through AICore. ML Kit separately sends SDK usage/diagnostic metrics. The normal Android build merges the real SDK's transitive dependencies, initialization provider, AICore binding/query, Internet/network permissions and diagnostics transport components. Do not reuse v0.1's no-Internet/no-extra-components claims for this build. The generated build receipt lists the merged permissions. SDK network permissions are not an owner social-account grant.
 
-Adapted from the existing GS Floating Monitor's verified Java-only build approach. No source changes were made to that existing app. Linux, Java21 runtime/keytool, Python3, network and approximately127MB of pinned cached downloads are required; no Gradle or third-party app runtime.
+Optional system speech recognition and TTS use the selected Android providers; those providers may process voice/text remotely. The offline speech preference is not a guarantee. Android backups remain disabled. Scan inputs and detailed findings are not uploaded by this app to the GS board, a cloud model or a new server.
 
-```bash
-GS_ANDROID_BUILD_DIR=/absolute/private/cache bash build.sh
-```
+The owner or trusted helper must once install the app, enable Android Accessibility and prepare the local model if it is downloadable. A sideload may require Android's conditional Allow restricted settings step. Those are device consent steps and cannot be granted from ChatGPT. Never disable Play Protect or bypass an observed security warning.
 
-Pinned Android API36 revision2, build tools36.0.0 and ECJ3.33.0 SHA256 checks run before compilation. Output: `dist/gs-assist-prototype-0.1.apk` and `dist/build-receipt.json`. Signing keys/passwords remain outside the source tree and must never be committed. This build uses a **prototype-only** key. Durable private production signing custody is not yet established; do not use it for a production installation with data that must survive future updates.
+After setup, the intended operation is to start a quiet scan once, let the phone work, and review only a brief result if wanted. The phone must remain awake/unlocked with the relevant social app/inference activity in front. Other phone use may interrupt the scan.
 
-The build compiles Java/resources, converts to DEX, aligns/signs the APK, verifies its signature and runs safety grammar assertions. See the exact build receipt for hashes. No Android emulator is installed and no physical phone is connected. Compilation, signature verification and pure Java policy tests do **not** establish native runtime acceptance.
+## Build and evidence
 
-Physical acceptance must verify: Samsung install/accessibility consent; actual overlay/TalkBack behavior; app launch by voice; system recognizer return and media-audio isolation; correct native target announcements and ambiguity refusal; account choice; scrolling/Reels behavior; warning/lock/pause controls; duplicate/uncertain attempt handling; accessibility-service disable/revoke. Test permitted engagement only on a clearly identified controlled test account after read-only checks succeed.
+Source follows the existing GS Android overlay approach but now uses the normal Android Gradle plugin to merge ML Kit's complete runtime correctly. The original GS floating performance monitor is unchanged. Version0.1 code/receipts remain in Git history; its APK is a different artifact.
 
-## Next implementation
+`bash build.sh` runs the pinned bootstrap/build helper. It verifies Android platform36r2, build tools36.0.0, Gradle8.13 and OpenJDK21.0.2 SHA256 values, then uses AGP8.10.1 plus checked-in dependency locks/verification metadata. Initial engineering dependency updates use `bash build.sh --refresh-locks`; ordinary builds must not silently rewrite trust metadata.
 
-First obtain actual Samsung accessibility-tree/voice results and correct the adapters. Then add dictated, context-bound replies and a proper content identity ledger. Reuse existing GS infrastructure for optional model assistance and reporting only after its connection, data scope and user consent are verified. Do not build a new worker, paid subscription or scheduling system merely for this prototype.
+Tool caches and private prototype signing material stay outside source. The helper honors an existing public-download proxy without copying a credential into source. No owner setup-key or subscription is involved. Output: `dist/gs-assist-quiet-scan-0.2.apk`, signed using the same prototype certificate as v0.1, and `dist/build-receipt-0.2.json`.
 
-## Primary references checked December14, 2026
+The prototype key is not a durable production signing custody plan. Production rollout remains unaccepted. Do not treat a build, SDK link, passing unit test or matching APK signature as observed Samsung behavior, working model inference, measured growth or completed community automation.
 
+Validation records Java/resources/manifest/DEX assembly, signature verification, scanner decision tests and the prior37 command assertions. Real model quality, activity transitions, actual Facebook/Instagram semantic trees, scrolling, TalkBack/audio, native screen identity, recipient install/download and full daily use remain unobserved until tested.
+
+## Next steps under existing ownership
+
+1. Controlled read-only Samsung acceptance: one-time consent/model status, native capture, visible inference/return, no per-page owner input, stop/lock behavior, true model results and short summary.
+2. Correct adapters and establish stable publication/account identity from actual observed native trees; assess real semantic quality against contrasting brand examples.
+3. Establish an actually permitted and tested account-changing interface and standing scope before connecting recommendation dispatch. Preserve warning stops, exact target/context binding, pending action receipts and duplicate protection.
+4. Reuse existing GS connections, reporting and Calendar initiators. No duplicate subscription, worker or timer merely to run this app.
+
+## Primary references checked December14,2026
+
+- https://developers.google.com/ml-kit/genai/prompt/android/get-started
+- https://developers.google.com/ml-kit/genai
+- https://developers.google.com/android/reference/com/google/mlkit/genai/prompt/java/GenerativeModelFutures
+- https://developers.google.com/ml-kit/terms#privacy
 - https://developer.android.com/reference/android/accessibilityservice/AccessibilityService
-- https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo
-- https://developer.android.com/reference/android/speech/RecognizerIntent
-- https://developer.android.com/reference/android/speech/tts/TextToSpeech
 - https://support.google.com/googleplay/android-developer/answer/10964491
-- https://support.google.com/android/answer/12623953
+- https://www.meta.com/help/superintelligence/1687253048996149/
