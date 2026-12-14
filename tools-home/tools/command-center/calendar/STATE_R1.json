@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 512,
+  "revision": 513,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16005,9 +16005,11 @@
         "blob": "1e356840c1d67c19869ec82a8ff2161d82e27268",
         "workflowRun": 49255416851,
         "job": 151535750024,
-        "status": "PENDING",
-        "persisted": null,
-        "readbackVerified": false
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T09:33:51.232Z",
+        "rev": "0166294bd8321140000000338214c31"
       },
       "nextCondition": "Original designated owners implement already routed importer/replay, metric scope, aligned cohorts/chart and independently verify Android acceptance; original resource/account owners and GS00 reconcile credit origin and enforce scoped preflight. Preserve paused storage and exact non-scanning original p05 finalization barrier. No reactivation or duplicate uncertain operation.",
       "providerEffects": {
@@ -18328,6 +18330,63 @@
         "spending": 0,
         "collection": 0
       }
+    },
+    {
+      "id": "gs002-calendar-r91-recovery-20261214-102409",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-14T09:29:50Z",
+        "through": "2026-12-14T10:24:09Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null,
+        "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+        "inputEventVersion": "\"3594233528139198\""
+      },
+      "latestElapsed": "2026-12-14T09:27:00.000Z",
+      "nextSlot": "2026-12-14T10:27:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "0c03a73db9bc071f52852bd0db122c7fae832ac1",
+        "run": 49264736127,
+        "job": 151567466148,
+        "revision": "01662956defddc70000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r90-20261214-092700",
+        "jobId": 151535750024,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T09:33:51.232Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r91-20261214-102409",
+        "commit": "df7191487d3d5e66e357e295fb79b05d64961e6d",
+        "blob": "aeeb6d5ea7c6238c58aec35e1da77a98b7f70369",
+        "runId": 49264915635,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "recovery": {
+        "coordinatorRunId": "4f154e1b-3748-832d-86bb-923733d090c7",
+        "nativeStatus": "completed",
+        "lastCompletedAt": "2026-12-14T09:46:13.690663Z",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE"
+      },
+      "limits": "Current original implementation owner PAUSED. Current Command fallback verified after transient logs404. No new own due slot, no other action cursor advanced, no duplicate dispatch or provider actions. Original owner reports IG162 rows/84525 views, matched gain1034 across160 prior rows; FB no records. No independent source collection/hash. Credit attribution and containment unverified; no third charge per resource report. Narrow poster correction routed by original owner, no creative execution or release here.",
+      "providerEffects": {
+        "newAnalyticsQueries": 0,
+        "newCreditCalls": 0,
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0
+      },
+      "nextCondition": "Fresh eligible own Calendar action and exact original-owner repair evidence; preserve existing storage/production/release holds."
     }
   ],
   "targetDispatches": {
@@ -18648,7 +18707,7 @@
   "actionCursors": {
     "campaigns": "2026-12-14T08:49:33Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-14T09:29:50Z",
+    "engineering": "2026-12-14T10:24:09Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T09:33:48Z",
     "turkey": "2026-12-14T09:38:35Z",
