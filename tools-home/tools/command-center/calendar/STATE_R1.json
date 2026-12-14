@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 597,
+  "revision": 598,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19428,6 +19428,51 @@
         "dispatchInvocations": 1,
         "nativeTargetStarts": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-14T16:47:00.000Z": {
+      "claimId": "gs05-calendar-20261214-164700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T17:44:28.437Z",
+      "leaseUntil": "2026-12-14T18:04:28.437Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T16:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "00d04c39f3e5d7b4fd78973b6af07f4d3a71d728",
+      "scope": "FB/IG private source collection only; no spend, publication, vidIQ or suspended-platform queries",
+      "scan": {
+        "from": "2026-12-14T16:43:15Z",
+        "through": "2026-12-14T17:42:55Z",
+        "complete": true,
+        "scope": "own mapped calendar"
+      },
+      "recovery": "Coordinator current due recovery dispatch already reconciled COMPLETE_INLINE by Turkey; no repeat dispatch.",
+      "boardRead": {
+        "commit": "d51826071f75c9309e48b7a7046b9db5e1cd4771",
+        "job": 151873349300,
+        "rev": "016629b94c9de510000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "authority": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "650372a9cbac370e6090c211e94b4f40d59a841d",
+        "registryBlob": "314b082fb39a8df1caaf6d16db61b0500c2739e3",
+        "stateBlob": "1bde15bce43551c3d0e2efcc5df1d7277c98e744",
+        "observedStage": "ROLLOUT",
+        "actualUse": "Current canonical instruction read, one claim, separate evidence; no queued independent review assigned, existing rollout owned by actual creator."
+      }
     }
   },
   "dispatches": {
@@ -21925,7 +21970,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T16:43:15Z",
+    "campaigns": "2026-12-14T17:42:55Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T16:27:42Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
