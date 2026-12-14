@@ -1,0 +1,5052 @@
+{
+  "schema": "GS-Facebook-Community-Rollup-1",
+  "reportReference": "GS-FB-GRAND-TOTALS-20261214-65558BE3-R1",
+  "sessionId": "GS-A0-20261212T204424963Z-65558BE3",
+  "preparedUtc": "2026-12-14T16:57:12.234477Z",
+  "activityVerifiedThroughUtc": "2026-12-14T12:31:23.577Z",
+  "activityVerifiedThroughCentral": "December 14, 2026 at 6:31 AM Central",
+  "scope": "Grill Sergeant Facebook saved public Page reply objects, comment Likes added, and reactor follow invitations sent. Historical public replies observed in native author/type records are included in grand counts; standalone Stars/promotion root comments and incoming audience engagement are excluded.",
+  "recordedGrandTotals": {
+    "publicReplies": 184,
+    "newCommentLikes": 343,
+    "ownCommentLikes": 291,
+    "audienceCommentLikes": 52,
+    "minimumInvitations": 5361,
+    "bulkOrAggregateInvitations": 1679,
+    "individuallyVerifiedInvitations": 3682,
+    "completeLifetimeHistory": false,
+    "minimumSemantics": "All totals are recorded minimums; unrecorded older activity is unknown, not zero."
+  },
+  "windows": [
+    {
+      "days": 7,
+      "localStartDate": "2026-12-08",
+      "localEndDate": "2026-12-14",
+      "timezone": "America/Chicago",
+      "includeToday": true,
+      "publicRepliesRecorded": 177,
+      "newCommentLikesRecorded": 343,
+      "confirmedInvitationMinimum": 5261,
+      "historical100Included": false,
+      "completeHistory": false,
+      "dateBoundHistoricalRepliesIncluded": 9,
+      "grandOnlyUndatedRepliesExcluded": 4
+    },
+    {
+      "days": 14,
+      "localStartDate": "2026-12-01",
+      "localEndDate": "2026-12-14",
+      "timezone": "America/Chicago",
+      "includeToday": true,
+      "publicRepliesRecorded": 180,
+      "newCommentLikesRecorded": 343,
+      "confirmedInvitationMinimum": 5361,
+      "historical100Included": true,
+      "completeHistory": false,
+      "dateBoundHistoricalRepliesIncluded": 12,
+      "grandOnlyUndatedRepliesExcluded": 4
+    },
+    {
+      "days": 28,
+      "localStartDate": "2026-11-17",
+      "localEndDate": "2026-12-14",
+      "timezone": "America/Chicago",
+      "includeToday": true,
+      "publicRepliesRecorded": 180,
+      "newCommentLikesRecorded": 343,
+      "confirmedInvitationMinimum": 5361,
+      "historical100Included": true,
+      "completeHistory": false,
+      "dateBoundHistoricalRepliesIncluded": 12,
+      "grandOnlyUndatedRepliesExcluded": 4
+    }
+  ],
+  "windowDefinition": "Local calendar days including today, ending at latest verified activity cutoff; windows overlap and must not be added. Date window membership uses action dates, not video publication dates. Existing replies without exact creation timestamps enter a window only when their entire possible creation interval (source publication lower bound to native observation upper bound) fits that window. This does not equate the publication date with the reply date.",
+  "sources": [
+    {
+      "id": "historical100",
+      "actionDateLocal": "2026-12-07",
+      "replies": null,
+      "likes": null,
+      "invitationMinimum": 100,
+      "basis": "Native visual confirmation; date is corroborated capture-date inference",
+      "receipt": {
+        "eventId": "historical-native100-capture-20261207-22889",
+        "count": 100,
+        "type": "FOLLOW_INVITATIONS_SENT",
+        "status": "NATIVE_SUCCESS_VISUALLY_CONFIRMED",
+        "screenshotName": "22889.webp",
+        "libraryFileId": "libfile_fde3_f-36414ff2e75c81918a465d7788e740ca_9675f61bc11081918e656e6e56c81630",
+        "fileCreatedUtc": "2026-12-07T11:12:31.568768Z",
+        "sha256": "dfddad788ff7780d6135dfd9a6bb960116b7951e9978d00551ad11a5a7adc963",
+        "nativeToast": "Invited 100 reactors",
+        "nativePostCaption": "Send this to your dad. Or your son....",
+        "nativePostAge": "15h",
+        "visibleClock": "5:11",
+        "attributedLocalDate": "2026-12-07",
+        "dateCertainty": "CORROBORATED_CAPTURE_DATE_INFERENCE_NOT_BACKEND_EVENT_TIMESTAMP",
+        "dateBasis": "File was saved December7 at05:12:31Central; image clock05:11 and post age15h align with the December6 13:37publication. The catalog also has a Dec6 10:13publication with similar caption, whose age would be roughly19h; therefore13:37 is the supported match. Screenshot has no full calendar date or post URL.",
+        "matchedPublicationId": "2060364017987114",
+        "matchedNativePostId": "122123025891509622",
+        "publicationMatchBasis": "Caption, original cover and native relative age matched to the saved catalog, not a URL visible in the screenshot.",
+        "includedInLast7": false,
+        "includedInLast14": true,
+        "includedInLast28": true,
+        "includedInRecordedGrandTotal": true,
+        "nonOverlap": "Capture existed before December12. December12 receipts are two100batches on a different newer publication1165465593119724, publishedDecember11; Dec13 andfollowup sources count new verified sends only and skip existingInvited. No progress-snapshot addition.",
+        "uniqueRecipientIdsAvailable": false,
+        "scope": "Native aggregate successful invitation actions, not new follower conversions or an alltime unique-person count."
+      }
+    },
+    {
+      "id": "dec12-two-batches",
+      "actionDateLocal": "2026-12-12",
+      "replies": null,
+      "likes": null,
+      "invitationMinimum": 200,
+      "batchIds": [
+        "reactor-batch-001-8172c478",
+        "reactor-batch-002-8172c478"
+      ],
+      "github": {
+        "url": "https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/production/COMMUNITY_GROWTH_20261212_8172C478.json",
+        "blob": "b87e0e1e5168808bc81013c919d0876643d4705c"
+      }
+    },
+    {
+      "id": "dec12-original32",
+      "actionDateLocal": "2026-12-12",
+      "replies": 32,
+      "likes": 2,
+      "invitationMinimum": 0,
+      "exactNativeReplyIds": 32,
+      "github": {
+        "url": "https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/requests/chat/hank-fb-comments-20261212-65558be3-result.json",
+        "blob": "5f6c52f065fdfc5521858a4c28b0ca0f54f773d2"
+      },
+      "twoLikeIds": [
+        "1437459088156961",
+        "29289663130705653"
+      ],
+      "note": "The original32 IDs are disjoint from121+15; the twoLike IDs are disjoint from341. Unquantified JohnAmen reactions remain excluded."
+    },
+    {
+      "id": "dec13-initial-pass",
+      "actionDateLocal": "2026-12-13",
+      "replies": 121,
+      "likes": null,
+      "invitationMinimum": 2372,
+      "bulkInvitations": 921,
+      "individualInvitations": 1451,
+      "github": {
+        "url": "https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/receipts/community/GS_Facebook_Replies_20261213_65558BE3_R2.json",
+        "blob": "d5907362374b8490b75909cab54da93b3b89dfb2"
+      }
+    },
+    {
+      "id": "dec13-14-followup",
+      "actionDateRangeLocal": [
+        "2026-12-13",
+        "2026-12-14"
+      ],
+      "replies": 15,
+      "likes": 341,
+      "invitationMinimum": 2689,
+      "bulkInvitations": 458,
+      "individualInvitations": 2231,
+      "publicLedger": "https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/070f04b65dba647f4aa74d66d43c2d28a9b01175/tools-home/tools/command-center/receipts/community/GS_Facebook_Followup_20261214_65558BE3_P7.json"
+    },
+    {
+      "id": "historical16-existingPageReplies",
+      "replies": 16,
+      "likes": 0,
+      "invitationMinimum": 0,
+      "source": "Native own=true/kind=reply records in the original full-thread/Like audit; existing public Page reply existence, not new dispatch on the audit date. Compact records retain author/type/ID but not every body.",
+      "exactNativeReplyIds": 16,
+      "dateBoundLast7": 9,
+      "dateBoundLast14": 12,
+      "dateBoundLast28": 12,
+      "grandOnlyUndated": 4
+    }
+  ],
+  "deduplication": {
+    "uniqueReplyIds": 184,
+    "uniqueLikeIds": 343,
+    "progressSnapshotsNotAdded": [
+      "119reply snapshot superseded by121",
+      "P1–P6 superseded byP7 within same followup"
+    ],
+    "invitationCalculation": "100historical+200Dec12+2372initialDec13+2689followup=5361",
+    "last7InvitationCalculation": "200+2372+2689=5261",
+    "aggregateReceiptRecipientIdsIncomplete": true,
+    "claimAlltimeUniquePeople": false,
+    "replyCalculation": "32originalDec12+121Dec13+15followup+16additionalhistoricalIDs=184",
+    "last7ReplyCalculation": "32+121+15+9date-boundhistorical=177",
+    "last14and28ReplyCalculation": "32+121+15+12date-boundhistorical=180",
+    "likeCalculation": "2Dec12+341followup=343",
+    "original32IntersectExisting42ReplyLikeIds": 26,
+    "historicalIdsOutsideOriginal32AndCurrent136": 16
+  },
+  "replyReceipts": [
+    {
+      "postId": "3751900174968517",
+      "commentId": "2539960669828155",
+      "replyId": "1684069579888313",
+      "name": "Harold Combs",
+      "text": "Amen, Harold. A little honesty can mean a whole lot to a family.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2539960669828155&reply_comment_id=1684069579888313",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1551619697028270",
+      "replyId": "2174525546483002",
+      "name": "Nick Rincon",
+      "text": "You’re welcome, Nick. Glad those words reached you, brother.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1551619697028270&reply_comment_id=2174525546483002",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1728111782364762",
+      "replyId": "1956482605735340",
+      "name": "Barbara Getty",
+      "text": "Sending some love right back, Barbara. Glad you’re here.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1728111782364762&reply_comment_id=1956482605735340",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "3667230943455103",
+      "replyId": "3251946195145938",
+      "name": "John Hazard",
+      "text": "Glad you’re passing this along, John. Let them hear that love in your own voice, too.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=3667230943455103&reply_comment_id=3251946195145938",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2921826984848959",
+      "replyId": "1151272367520841",
+      "name": "Isaac Rayfield",
+      "text": "Glad you’re sharing this with Jacob, Isaac. Those words matter.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2921826984848959&reply_comment_id=1151272367520841",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1498092308928549",
+      "replyId": "1156638130406409",
+      "name": "Rey Mercado",
+      "text": "Amen, Rey. Good to have you here, brother.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1498092308928549&reply_comment_id=1156638130406409",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2039080400095263",
+      "replyId": "1179546985046530",
+      "name": "Thomas Jones",
+      "text": "Amen, Thomas. The people we love need to hear it.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2039080400095263&reply_comment_id=1179546985046530",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1513436370661721",
+      "replyId": "2170443860226168",
+      "name": "Colt Vaneska",
+      "text": "Appreciate you being here, Colt. Wishing you and yours some peace today.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1513436370661721&reply_comment_id=2170443860226168",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "29696499359983790",
+      "replyId": "1196937356178717",
+      "name": "Jamiefail Farms",
+      "text": "Amen. Thank you for taking a moment to listen.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=29696499359983790&reply_comment_id=1196937356178717",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1907566010278395",
+      "replyId": "2394366231315916",
+      "name": "Hans Snor Thoen",
+      "text": "Appreciate you passing it along, Hans. A few words from you can mean a lot.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1907566010278395&reply_comment_id=2394366231315916",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1038089846006997",
+      "replyId": "1166756522912229",
+      "name": "John Laszlo",
+      "text": "John, I’m glad you spoke up. What kind of help do you need, brother?",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1038089846006997&reply_comment_id=1166756522912229",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2129308681045459",
+      "replyId": "2048935705787200",
+      "name": "David Glenndening",
+      "text": "Appreciate that, David. Glad it struck a chord.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2129308681045459&reply_comment_id=2048935705787200",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2687236978403160",
+      "replyId": "1167529752329429",
+      "name": "Keith Sasser",
+      "text": "Amen, Keith. Glad you’re here, brother.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2687236978403160&reply_comment_id=1167529752329429",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2168858373721605",
+      "replyId": "3035979613461732",
+      "name": "Keith Sasser",
+      "text": "Appreciate you listening, Keith.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2168858373721605&reply_comment_id=3035979613461732",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1648215143230681",
+      "replyId": "30277763691831738",
+      "name": "Ronald Cross",
+      "text": "Thanks for stopping by, Ronald.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1648215143230681&reply_comment_id=30277763691831738",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2955112414853328",
+      "replyId": "1504331691610382",
+      "name": "Mairie\"eric Seine",
+      "text": "Appreciate you, friend. Some words are too important to leave unsaid.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2955112414853328&reply_comment_id=1504331691610382",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "952985511114424",
+      "replyId": "1797980151288811",
+      "name": "Jonathan Oloughlin",
+      "text": "Appreciate you taking a look, Jonathan.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=952985511114424&reply_comment_id=1797980151288811",
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2281563762417334",
+      "replyId": "1668037234805325",
+      "name": "John Gilbert",
+      "text": "Amen, John. That love for your family comes through.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2281563762417334&reply_comment_id=1668037234805325",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1884535475896991",
+      "replyId": "2298548277382556",
+      "name": "Neil Torino",
+      "text": "Appreciate that, Neil. Some lessons stay with a man.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1884535475896991&reply_comment_id=2298548277382556",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2254577268742147",
+      "replyId": "1496403372622888",
+      "name": "James Scott",
+      "text": "Thanks for being here, James.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=2254577268742147&reply_comment_id=1496403372622888",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1476155474020999",
+      "replyId": "1443907090830592",
+      "name": "James Scott",
+      "text": "Appreciate you stopping by, James.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1476155474020999&reply_comment_id=1443907090830592",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1563673562476834",
+      "replyId": "1810754460014752",
+      "name": "Gita Pela",
+      "text": "Glad you took a moment to watch, Gita.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1563673562476834&reply_comment_id=1810754460014752",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1659365585342341",
+      "replyId": "28890530547291614",
+      "name": "John Roby",
+      "text": "I hear you, John. Appreciate you, brother.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1659365585342341&reply_comment_id=28890530547291614",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1333364368925070",
+      "replyId": "1886020915886678",
+      "name": "Fred Phelps",
+      "text": "Right back at you, Fred. Glad you’re here.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1333364368925070&reply_comment_id=1886020915886678",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1121887070852950",
+      "replyId": "1682151106722110",
+      "name": "Colt Vaneska",
+      "text": "Appreciate you, Colt. Wishing you and yours well.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1121887070852950&reply_comment_id=1682151106722110",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1679904233838137",
+      "replyId": "1719780433147977",
+      "name": "Stephen Williams",
+      "text": "Amen, Stephen. Those words are worth passing along.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1679904233838137&reply_comment_id=1719780433147977",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1466001415114189",
+      "replyId": "1171748125215006",
+      "name": "Calvin Walters",
+      "text": "Amen, Calvin. Good to have you here.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1466001415114189&reply_comment_id=1171748125215006",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2438291530258234",
+      "replyId": "2207527136867940",
+      "name": "Charles Ware",
+      "text": "Amen, Charles. A little love said out loud matters.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=2438291530258234&reply_comment_id=2207527136867940",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1801540217591367",
+      "replyId": "2963079224077196",
+      "name": "Bobby Keel",
+      "text": "Amen, Bobby. Appreciate you listening.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1801540217591367&reply_comment_id=2963079224077196",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1203047485392376",
+      "replyId": "2252816872252132",
+      "name": "Susan Murray",
+      "text": "Thank you, Susan. Glad you stopped by.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1203047485392376&reply_comment_id=2252816872252132",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1194153106629672",
+      "replyId": "3915330588622869",
+      "name": "Benjmin Argumedo",
+      "text": "Appreciate that, Benjmin. Thanks for listening.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1194153106629672&reply_comment_id=3915330588622869",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "3470810736458079",
+      "replyId": "3732263050255713",
+      "name": "Brent Tatum",
+      "text": "Respect right back to you, Brent.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=3470810736458079&reply_comment_id=3732263050255713",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "4392023791098049",
+      "replyId": "1704334744705420",
+      "name": "David Taylor",
+      "text": "Amen, David. Good words are worth keeping close.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=4392023791098049&reply_comment_id=1704334744705420",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1698948428292564",
+      "replyId": "2265124394887967",
+      "name": "Kevin Manton",
+      "text": "I hear you, Kevin. Glad we’re on the same page.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1698948428292564&reply_comment_id=2265124394887967",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "4755834397978002",
+      "replyId": "1477699357910151",
+      "name": "Barth Morreale Sr.",
+      "text": "Glad you’re sharing it with Nick, Barth. Hearing it from you matters.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=4755834397978002&reply_comment_id=1477699357910151",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1843000601167814",
+      "replyId": "1465212502477150",
+      "name": "Jesse",
+      "text": "Appreciate you, brother. Glad you’re here.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1843000601167814&reply_comment_id=1465212502477150",
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2574232813087805",
+      "replyId": "1150831037773372",
+      "name": "Kenneth Matkin",
+      "text": "You did right by her, Kenneth. I’m glad you made it your own.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=2574232813087805&reply_comment_id=1150831037773372",
+      "verified": true,
+      "sourceReplyId": "1197536966286987"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1964498748052965",
+      "replyId": "1564237406766624",
+      "name": "Charles W Mcgee",
+      "text": "That love comes through, Charles. If you have the chance, tell your grandson in your own words. Keep it simple and let him hear you.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1964498748052965&reply_comment_id=1564237406766624"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1845254746691553",
+      "replyId": "2954489424915486",
+      "name": "Bobby Tilley",
+      "text": "Amen, Bobby. Glad you’re here, brother.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1845254746691553&reply_comment_id=2954489424915486"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "2876843706066941",
+      "replyId": "1709693640793748",
+      "name": "Hal Carpenter",
+      "text": "Appreciate that, Hal. Some lessons are worth carrying with you.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=2876843706066941&reply_comment_id=1709693640793748"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "2140693133357603",
+      "replyId": "1802000154430188",
+      "name": "Johnny Kellis Jr.",
+      "text": "I hear you, Johnny. Appreciate you, brother.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=2140693133357603&reply_comment_id=1802000154430188"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1538303978140735",
+      "replyId": "1902321367471837",
+      "name": "Terry Miller",
+      "text": "Amen, Terry. Good to have you here, brother.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1538303978140735&reply_comment_id=1902321367471837"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "2418054462353373",
+      "replyId": "1787138532374193",
+      "name": "Brent Tatum",
+      "text": "Respect right back to you, Brent.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=2418054462353373&reply_comment_id=1787138532374193"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1675616180966150",
+      "replyId": "1150226677829682",
+      "name": "Richard Burgess",
+      "text": "Glad it reached you, Richard. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1675616180966150&reply_comment_id=1150226677829682"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1159590563624276",
+      "replyId": "1828707772589872",
+      "name": "Priscilla Clark",
+      "text": "God bless you too, Priscilla. Appreciate those kind words.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1159590563624276&reply_comment_id=1828707772589872"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "2215538899368333",
+      "replyId": "1002249159199938",
+      "name": "WV CoonHunting Lookingatthesky",
+      "text": "Appreciate you, friend. Glad you took a moment to listen.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=2215538899368333&reply_comment_id=1002249159199938"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1539175755945712",
+      "replyId": "1156757637150183",
+      "name": "John Gilbert",
+      "text": "Amen, John. Wishing you and your family well.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1539175755945712&reply_comment_id=1156757637150183"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1870319290819976",
+      "replyId": "1557660082861356",
+      "name": "Karen Scott Gray",
+      "text": "Thank you, Karen. Glad those words meant something to you.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1870319290819976&reply_comment_id=1557660082861356",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1555142296451499",
+      "replyId": "1691944622630334",
+      "name": "Bo Banes",
+      "text": "Appreciate that, Bo. Some things are too important to leave unsaid.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1555142296451499&reply_comment_id=1691944622630334",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1848536666396534",
+      "replyId": "4544506702464830",
+      "name": "Edward Lyons Sr.",
+      "text": "Amen, Edward. Good to have you here.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1848536666396534&reply_comment_id=4544506702464830",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1689242942860421",
+      "replyId": "1544825524168287",
+      "name": "Thomas Southard",
+      "text": "Amen, Thomas. Appreciate you listening, brother.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1689242942860421&reply_comment_id=1544825524168287",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "3616513548515640",
+      "replyId": "1933649988004605",
+      "name": "Jerry Ross",
+      "text": "Glad you’re passing it to Brian, Jerry. A few words from you can mean a lot.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=3616513548515640&reply_comment_id=1933649988004605",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2252421118641678",
+      "replyId": "4348088468661453",
+      "name": "Melford Allen",
+      "text": "Sending some love right back, Melford. Glad you’re here.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=2252421118641678&reply_comment_id=4348088468661453",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1913462719779224",
+      "replyId": "1847661852795978",
+      "name": "Dean Riddell",
+      "text": "Keep getting back up, Dean. You don’t have to carry every hard day alone, brother.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1913462719779224&reply_comment_id=1847661852795978",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1898179284865738",
+      "replyId": "1711433460608636",
+      "name": "Charles Jones",
+      "text": "Amen, Charles. Glad you took a moment to listen.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1898179284865738&reply_comment_id=1711433460608636",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2688529924945764",
+      "replyId": "1467324655118101",
+      "name": "Brian Keith",
+      "text": "Amen, Brian. Good words are worth passing along.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=2688529924945764&reply_comment_id=1467324655118101",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1748188600354802",
+      "replyId": "2324026528432563",
+      "name": "Rick Gaylene Olsen",
+      "text": "Appreciate you stopping by, friend.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1748188600354802&reply_comment_id=2324026528432563",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2084975182890741",
+      "replyId": "1186725767095695",
+      "name": "Dean Riddell",
+      "text": "I hear you, Dean. Appreciate you, brother.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=2084975182890741&reply_comment_id=1186725767095695",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2179977345965413",
+      "replyId": "1483196953922746",
+      "name": "Tim Wright",
+      "text": "Amen, Tim. Glad you’re here, brother.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=2179977345965413&reply_comment_id=1483196953922746",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1020562650525018",
+      "replyId": "1728128152259997",
+      "name": "Phil Voorhees Sr.",
+      "text": "Amen, Phil. Tell your people what they mean to you while you can.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1020562650525018&reply_comment_id=1728128152259997",
+      "verified": true
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1563059015869214",
+      "replyId": "1477648807803841",
+      "name": "Roger Cobb",
+      "text": "Thanks for stopping by, Roger.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1563059015869214&reply_comment_id=1477648807803841"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1437459088156961",
+      "replyId": "1160586123235080",
+      "name": "El Sonnen",
+      "text": "Right on, brother. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1437459088156961&reply_comment_id=1160586123235080"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "2154397132617585",
+      "replyId": "1075886698887802",
+      "name": "Neal Binkley",
+      "text": "Glad you’re sharing it with Andrew, Neal. Let him hear those words from you too.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=2154397132617585&reply_comment_id=1075886698887802"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "2433077014137760",
+      "replyId": "1149281237734183",
+      "name": "Danny Stanley",
+      "text": "Appreciate you passing it along, Danny. Those words mean more when you say them yourself.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=2433077014137760&reply_comment_id=1149281237734183"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1461616575597748",
+      "replyId": "2209154833144352",
+      "name": "Dumisani Maposa",
+      "text": "Amen, Dumisani. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1461616575597748&reply_comment_id=2209154833144352"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "4050120555295256",
+      "replyId": "2219115752018822",
+      "name": "James R Brown",
+      "text": "Amen, James. The people we love need to hear it.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=4050120555295256&reply_comment_id=2219115752018822"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1807049350378754",
+      "replyId": "1502403628720361",
+      "name": "Mike Finley",
+      "text": "I hear you, Mike. A few honest words can mean a lot.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1807049350378754&reply_comment_id=1502403628720361"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1182630674169294",
+      "replyId": "1513209887576775",
+      "name": "Brian Marshall",
+      "text": "Amen, Brian. Appreciate you listening.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1182630674169294&reply_comment_id=1513209887576775"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "2455664181869768",
+      "replyId": "1538269171559622",
+      "name": "Jimmy E Harrison",
+      "text": "Amen, Jimmy. Good to have you here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=2455664181869768&reply_comment_id=1538269171559622"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1186020150640449",
+      "replyId": "1850694062843471",
+      "name": "Bob Downham",
+      "text": "Amen, Bob. Say it while you have the chance.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1186020150640449&reply_comment_id=1850694062843471"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "2140661259876799",
+      "replyId": "4529100460753669",
+      "name": "Blanton Y. Iris",
+      "text": "Sending some love right back, friend. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=2140661259876799&reply_comment_id=4529100460753669"
+    },
+    {
+      "postId": "29853333267594872",
+      "commentId": "29289663130705653",
+      "replyId": "1526113159576132",
+      "name": "Ronnie L Green Jr.",
+      "text": "Glad you’re sharing this with Shadrick, Ronnie. A little encouragement goes a long way.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/29853333267594872/?comment_id=29289663130705653&reply_comment_id=1526113159576132"
+    },
+    {
+      "postId": "4389248451292717",
+      "groupId": "4379465032271059",
+      "commentId": "4389353681282194",
+      "replyId": "4390259147858314",
+      "name": "Grim's Reap",
+      "text": "You’ve got it, brother. He doesn’t need a perfect father. He needs you showing up, speaking that love and making time for him. Keep doing that.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/groups/4379465032271059/permalink/4389248451292717/?comment_id=4389353681282194&reply_comment_id=4390259147858314"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2264657621062699",
+      "replyId": "1498995905659172",
+      "name": "Jo Anne Hall",
+      "text": "They make it look effortless, Jo Anne. Glad you enjoyed the view.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2264657621062699&reply_comment_id=1498995905659172"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1839125530742039",
+      "replyId": "3304940236368636",
+      "name": "Janet Skaggs",
+      "text": "Quite a sight, Janet. Appreciate you watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1839125530742039&reply_comment_id=3304940236368636"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "989066100943423",
+      "replyId": "1157601133702892",
+      "name": "Juanita Medrano Robles",
+      "text": "Glad you enjoyed it, Juanita. Thanks for stopping by.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=989066100943423&reply_comment_id=1157601133702892"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "3243612069163893",
+      "replyId": "1165367826204694",
+      "name": "Wildmanwalter Webb",
+      "text": "The Blue Angels put on quite a demonstration, Walter. Appreciate you watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=3243612069163893&reply_comment_id=1165367826204694"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2651973845241012",
+      "replyId": "1654087262863132",
+      "name": "Barbara Rego",
+      "text": "Hard not to stop and watch, Barbara. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2651973845241012&reply_comment_id=1654087262863132"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1538903314831222",
+      "replyId": "2141649023134837",
+      "name": "TU Dinh",
+      "text": "Appreciate you watching, friend. Quite a view up there.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1538903314831222&reply_comment_id=2141649023134837"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1120670520956395",
+      "replyId": "1479430797729294",
+      "name": "Brenda Campbell",
+      "text": "Glad you enjoyed it, Brenda. Good to have you here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1120670520956395&reply_comment_id=1479430797729294"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1143434351385678",
+      "replyId": "1215123304217514",
+      "name": "Barbara Neill",
+      "text": "Some serious skill on display, Barbara. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1143434351385678&reply_comment_id=1215123304217514"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1772058980532854",
+      "replyId": "1478517480388012",
+      "name": "Sandy Mohney",
+      "text": "They sure know how to hold your attention, Sandy. Glad you enjoyed the pass.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1772058980532854&reply_comment_id=1478517480388012"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1838413647313046",
+      "replyId": "4626734797596554",
+      "name": "Wilson Mdomerle",
+      "text": "Appreciate you taking a moment to watch, Wilson.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1838413647313046&reply_comment_id=4626734797596554"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1889483962051019",
+      "replyId": "1146841721282349",
+      "name": "Irene Frances",
+      "text": "Quite a sight, Irene. Thanks for being here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1889483962051019&reply_comment_id=1146841721282349"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1141195261615347",
+      "replyId": "1202405099404310",
+      "name": "יובל קיזנר",
+      "text": "Appreciate you taking a look, friend.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1141195261615347&reply_comment_id=1202405099404310"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "29494117370229269",
+      "replyId": "1200590712403864",
+      "name": "Ruiz David",
+      "text": "Appreciate the love, David. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=29494117370229269&reply_comment_id=1200590712403864"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "896314063503812",
+      "replyId": "1197422039392097",
+      "name": "Ruiz David",
+      "text": "Glad you enjoyed it, David. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=896314063503812&reply_comment_id=1197422039392097"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2104078516908230",
+      "replyId": "1775948273470816",
+      "name": "Margie Stanavitch",
+      "text": "Appreciate those kind words, Margie. Wishing you well.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2104078516908230&reply_comment_id=1775948273470816"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "4040371172924611",
+      "replyId": "1310264544631843",
+      "name": "Cindy Whitney",
+      "text": "Sending some love right back, Cindy.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=4040371172924611&reply_comment_id=1310264544631843"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1656801422550948",
+      "replyId": "1459526506293612",
+      "name": "Laverne Brickle Robertson",
+      "text": "They put on quite a show, Laverne. Glad you enjoyed it.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1656801422550948&reply_comment_id=1459526506293612"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1068304669599858",
+      "replyId": "1169776082475737",
+      "name": "Estreleta Pelandoc",
+      "text": "Glad you enjoyed the view, Estreleta. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1068304669599858&reply_comment_id=1169776082475737"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1485596903426843",
+      "replyId": "1490821913194037",
+      "name": "Tony Coelho",
+      "text": "Thanks for stopping by, Tony. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1485596903426843&reply_comment_id=1490821913194037"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1008041341587160",
+      "replyId": "1466897092281927",
+      "name": "Karl Lorac",
+      "text": "Appreciate that, Karl. Quite a sight, isn’t it?",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1008041341587160&reply_comment_id=1466897092281927"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1433399565072415",
+      "replyId": "1168460712832405",
+      "name": "Shirlene Gosek",
+      "text": "Appreciate that, Shirlene. Good to have you here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1433399565072415&reply_comment_id=1168460712832405"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1914855326195564",
+      "replyId": "1851409209238545",
+      "name": "Alice Dañoso Jayoma",
+      "text": "Appreciate those kind words, Alice.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1914855326195564&reply_comment_id=1851409209238545"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1747226216376918",
+      "replyId": "1056528634158139",
+      "name": "Hjnarty",
+      "text": "Thanks for taking a moment to watch, friend.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1747226216376918&reply_comment_id=1056528634158139"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "923230137422402",
+      "replyId": "1174985908446330",
+      "name": "Betty Yoder",
+      "text": "Appreciate the love for the team, Betty. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=923230137422402&reply_comment_id=1174985908446330"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1686054129793958",
+      "replyId": "2015905486461430",
+      "name": "Helen Minot",
+      "text": "That’s a kind wish for the team, Helen. Glad you enjoyed the flight.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1686054129793958&reply_comment_id=2015905486461430"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2323157775108135",
+      "replyId": "1865834541231743",
+      "name": "Victor Osborne",
+      "text": "Glad you enjoyed it, Victor. Appreciate you being here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2323157775108135&reply_comment_id=1865834541231743"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "976493895068786",
+      "replyId": "1186765527131269",
+      "name": "Martin Heley",
+      "text": "Appreciate you watching, Martin. Quite a view up there.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=976493895068786&reply_comment_id=1186765527131269"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1438048408483978",
+      "replyId": "1147232371464585",
+      "name": "สาวน้อย ปะแป้ง",
+      "text": "Glad you enjoyed it, friend. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1438048408483978&reply_comment_id=1147232371464585"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2240533523561827",
+      "replyId": "1186943720517442",
+      "name": "Joyce Hyatt",
+      "text": "Hard to look away, Joyce. Glad you caught the pass.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2240533523561827&reply_comment_id=1186943720517442"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1655630762634325",
+      "replyId": "2689223351520883",
+      "name": "Julie Cho",
+      "text": "Appreciate those kind words, Julie. Glad you enjoyed it.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1655630762634325&reply_comment_id=2689223351520883"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2142393966360668",
+      "replyId": "1197501765945916",
+      "name": "ป้าอุ้ ชะชาติย์",
+      "text": "Sending some love right back, friend. Thanks for being here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2142393966360668&reply_comment_id=1197501765945916"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1653420493246860",
+      "replyId": "1161468146509498",
+      "name": "Bouachan Ladvongsa",
+      "text": "Glad you enjoyed the view, Bouachan. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1653420493246860&reply_comment_id=1161468146509498"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1323598089831402",
+      "replyId": "2144917056146123",
+      "name": "Norma Coke",
+      "text": "What a memory to carry, Norma. Glad this brought it back.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1323598089831402&reply_comment_id=2144917056146123"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2596217480846292",
+      "replyId": "2722733164822772",
+      "name": "Rita Da Rosa",
+      "text": "Appreciate the love, Rita. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2596217480846292&reply_comment_id=2722733164822772"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1121291934123724",
+      "replyId": "2208987943040984",
+      "name": "Rita Da Rosa",
+      "text": "Sending some love right back, Rita.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1121291934123724&reply_comment_id=2208987943040984"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1083242084718268",
+      "replyId": "1153067431045463",
+      "name": "Rita Da Rosa",
+      "text": "Glad you enjoyed it, Rita. Thanks for cheering them on.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1083242084718268&reply_comment_id=1153067431045463"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "4593892440882650",
+      "replyId": "2048234455844641",
+      "name": "Simon Lee",
+      "text": "Right back at you, Simon. Thanks for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=4593892440882650&reply_comment_id=2048234455844641"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "4613301748988319",
+      "replyId": "1047944877560265",
+      "name": "Peggy Kennedy",
+      "text": "That’s a kind message for the team, Peggy. Thank you for watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=4613301748988319&reply_comment_id=1047944877560265"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1120111023954382",
+      "replyId": "29770000212630678",
+      "name": "Charlotte Drude",
+      "text": "Appreciate the love, Charlotte. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1120111023954382&reply_comment_id=29770000212630678"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2373611853448509",
+      "replyId": "1144816628318588",
+      "name": "Cecelia Noll",
+      "text": "Some serious skill on display, Cecelia. Glad you enjoyed it.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2373611853448509&reply_comment_id=1144816628318588"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "2990056561346986",
+      "replyId": "1683233550262646",
+      "name": "Mary Helms",
+      "text": "Glad you enjoyed it, Mary. Thanks for stopping by.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=2990056561346986&reply_comment_id=1683233550262646"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1429649432485164",
+      "replyId": "1170033032175421",
+      "name": "Karen Hammac",
+      "text": "Good to have you here, Karen. Appreciate you sharing that.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1429649432485164&reply_comment_id=1170033032175421"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1673359324296071",
+      "replyId": "1679580276993123",
+      "name": "Alongir Mandol",
+      "text": "Thanks for stopping by, friend. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1673359324296071&reply_comment_id=1679580276993123"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1455614083427779",
+      "replyId": "1706079944610724",
+      "name": "DelaPena Frances",
+      "text": "Quite a sight, Frances. Appreciate you watching.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1455614083427779&reply_comment_id=1706079944610724"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1454675793546794",
+      "replyId": "1178465924645075",
+      "name": "Emogene Walker",
+      "text": "Sending some love right back, Emogene. Thanks for being here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1454675793546794&reply_comment_id=1178465924645075"
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "4474023459480496",
+      "replyId": "3290437297827300",
+      "name": "Ravi Shakya Ravi Shakya",
+      "text": "Thanks for stopping by, Ravi. Glad you’re here.",
+      "verified": true,
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=4474023459480496&reply_comment_id=3290437297827300"
+    },
+    {
+      "postId": "1518538397037964",
+      "commentId": "1100403215868111",
+      "replyId": "1468290178615669",
+      "name": "Kathy Burgess",
+      "text": "Glad it was useful, Kathy. Take care of yourself and your people.",
+      "permalink": "https://www.facebook.com/reel/1518538397037964/?comment_id=1100403215868111&reply_comment_id=1468290178615669",
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1150813154618197",
+      "replyId": "1156534257178047",
+      "name": "Richard Lester",
+      "text": "Appreciate that, Richard. Now let’s put those words to work.",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1150813154618197&reply_comment_id=1156534257178047",
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1037942368651532",
+      "replyId": "992634756984308",
+      "name": "Gerald Jones",
+      "text": "Amen, Gerald. Let the people you love hear it from you.",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1037942368651532&reply_comment_id=992634756984308",
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "4482295485326676",
+      "replyId": "1188577250393765",
+      "name": "Jeff Kopsho",
+      "text": "Amen, Jeff. The people we love shouldn’t have to wonder where they stand with us.",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=4482295485326676&reply_comment_id=1188577250393765",
+      "verified": true
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "2455664181869768",
+      "sourceReplyId": "3733661323454958",
+      "replyId": "1884368539676244",
+      "name": "Jimmy E Harrison",
+      "text": "Appreciate you, Jimmy. Saying it can mean more than we realize.",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=2455664181869768&reply_comment_id=1884368539676244",
+      "verified": true
+    },
+    {
+      "postId": "2615928868832965",
+      "commentId": "1707793430758750",
+      "replyId": "1775052440248749",
+      "name": "Randy Williams",
+      "text": "That’s right, Randy. Take the lesson with you and keep growing. There’s no need to rush it.",
+      "permalink": "https://www.facebook.com/reel/2615928868832965/?comment_id=1707793430758750&reply_comment_id=1775052440248749",
+      "verified": true
+    },
+    {
+      "postId": "1483836936893603",
+      "commentId": "2616890382151317",
+      "replyId": "1872784317249128",
+      "name": "Jim Sparks",
+      "text": "Jim, I couldn’t make out your message. Send your question again so we can understand what you need.",
+      "permalink": "https://www.facebook.com/reel/1483836936893603/?comment_id=2616890382151317&reply_comment_id=1872784317249128",
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "commentId": "29289663130705653",
+      "sourceReplyId": "1844652276827575",
+      "coveredReplyIds": [
+        "1187402390330723",
+        "1677981440762384",
+        "1844652276827575"
+      ],
+      "replyId": "3200635773600653",
+      "name": "Ronnie L Green Jr. and Shadrick Norton",
+      "text": "Ronnie and Shadrick, keep showing up for each other like that. A man shouldn’t have to face the hard days alone.",
+      "permalink": "https://www.facebook.com/reel/29853333267594872/?comment_id=29289663130705653&reply_comment_id=3200635773600653",
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "commentId": "1839125530742039",
+      "sourceReplyId": "2873361599714614",
+      "replyId": "1603084314920913",
+      "name": "Janet Skaggs",
+      "text": "You’re welcome, Janet. Glad you enjoyed the pass. Those pilots put on quite a show.",
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1839125530742039&reply_comment_id=1603084314920913",
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1876707007110342",
+      "replyId": "2231745851071920",
+      "name": "Dean Riddell",
+      "text": "Glad you’re here, Dean. Keep going, brother. There’s still time to say what matters.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1876707007110342&reply_comment_id=2231745851071920",
+      "verified": true,
+      "independentTextQA": "PASS unchanged by existing hank_reply_review"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "4181677361969153",
+      "replyId": "2090566578281466",
+      "name": "Dean Riddell",
+      "text": "Appreciate you, Dean. Those words matter most when we say them to the people we love.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=4181677361969153&reply_comment_id=2090566578281466",
+      "verified": true,
+      "independentTextQA": "PASS unchanged by existing hank_reply_review"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1559599307228393",
+      "replyId": "899561523239725",
+      "name": "John Labrecque",
+      "text": "Amen, John. The people we love need to hear it from us.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1559599307228393&reply_comment_id=899561523239725",
+      "verified": true,
+      "independentTextQA": "PASS unchanged; native save creator-verified"
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1881401313000170",
+      "replyId": "1122638384144582",
+      "name": "Jerry Chapman",
+      "source": "Never stay down get up!!!",
+      "text": "That’s right, Jerry. A hard day doesn’t get the final word. Keep getting back up.",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1881401313000170&reply_comment_id=1122638384144582",
+      "verified": true,
+      "verifiedAt": "2026-12-14T05:31:24.207Z",
+      "independentTextQA": "PASS unchanged by existing hank_reply_review; text-only"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1872629797223443",
+      "replyId": "1823131262073447",
+      "name": "Pauline Begley",
+      "source": "I love the story part 2or3",
+      "text": "Glad you’re enjoying the story, Pauline. Are you looking for a second or third part?",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1872629797223443&reply_comment_id=1823131262073447",
+      "verified": true,
+      "verifiedAt": "2026-12-14T07:00:15.781Z",
+      "independentTextQA": "PASS unchanged by existing hank_reply_review; text-only"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1525675099442066",
+      "replyId": "1717783513709390",
+      "name": "Ron Boulware",
+      "source": "All about being true to yourself and others.",
+      "text": "That’s right, Ron. Let your words and your actions tell the same story.",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1525675099442066&reply_comment_id=1717783513709390",
+      "requestedAt": "2026-12-14T08:36:46.509Z",
+      "verifiedAt": "2026-12-14T08:37:30.939Z",
+      "verified": true,
+      "ownReplyLiked": true,
+      "independentTextQA": "PASS unchanged; existing hank_reply_review; text-only"
+    },
+    {
+      "postId": "122124651969509622",
+      "commentId": "1639271638002740",
+      "replyId": "1003629485724156",
+      "name": "Daniel Habhab",
+      "publicationTitle": "Welcome to newest followers — December 12",
+      "text": "Appreciate you, Daniel. Glad you’re part of the Grill Sergeant family.",
+      "source": "A big shout out and y'all enjoy everything you view and share",
+      "requestedAt": "2026-12-14T10:20:50.432Z",
+      "savedAt": "2026-12-14T10:21:07.235Z",
+      "verifiedAt": "2026-12-14T10:21:24.965Z",
+      "verified": true,
+      "ownReplyLiked": true,
+      "parentLiked": true,
+      "independentTextQA": "PASS unchanged existing hank_reply_review",
+      "permalink": "https://www.facebook.com/permalink.php?story_fbid=pfbid02fKSPFv2MhsuLcxjf1QA3WwYzqhGgXszqxwsUDM7JmsE6LzWQweLfXW3xvjSyJYJ4l&id=61595288664671&comment_id=1639271638002740&reply_comment_id=1003629485724156"
+    },
+    {
+      "postId": "122124859947509622",
+      "commentId": "1127682996939159",
+      "replyId": "1141479695327476",
+      "name": "Daniel Habhab",
+      "publicationTitle": "Hear the thunder! — December 13",
+      "text": "Appreciate the applause, Daniel. Glad you enjoyed the show.",
+      "source": "Well Done Applause Sticker GIF",
+      "requestedAt": "2026-12-14T10:21:38.098Z",
+      "savedAt": "2026-12-14T10:22:04.914Z",
+      "verifiedAt": "2026-12-14T10:22:16.382Z",
+      "verified": true,
+      "ownReplyLiked": true,
+      "parentLiked": true,
+      "independentTextQA": "PASS unchanged existing hank_reply_review",
+      "permalink": "https://www.facebook.com/permalink.php?story_fbid=pfbid0kWe9wL83RBdWhHw96xAfd22cgfSNgo5LUJHgRtja6z2DJZxZiErJGmLjVw1vDtY9l&id=61595288664671&comment_id=1127682996939159&reply_comment_id=1141479695327476"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1173299295347696",
+      "replyId": "1695992582311111",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1173299295347696&reply_comment_id=1695992582311111",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1698520521771148",
+      "replyId": "1525710206108428",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1698520521771148&reply_comment_id=1525710206108428",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "4730316603870180",
+      "replyId": "1849321936325466",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=4730316603870180&reply_comment_id=1849321936325466",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "2731035067380459",
+      "replyId": "1775694924556665",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=2731035067380459&reply_comment_id=1775694924556665",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1882825809399188",
+      "replyId": "3454792008064654",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1882825809399188&reply_comment_id=3454792008064654",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "3196275030578150",
+      "replyId": "2047006429305729",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=3196275030578150&reply_comment_id=2047006429305729",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "3111617555853125",
+      "replyId": "1757726392376963",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=3111617555853125&reply_comment_id=1757726392376963",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1384227010334947",
+      "replyId": "1125528310504077",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1384227010334947&reply_comment_id=1125528310504077",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1141444162052211",
+      "replyId": "1652329939185577",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1141444162052211&reply_comment_id=1652329939185577",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1494776712744884",
+      "replyId": "1137624549081826",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1494776712744884&reply_comment_id=1137624549081826",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1673417757579784",
+      "replyId": "2367213377364231",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1673417757579784&reply_comment_id=2367213377364231",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1493938866255838",
+      "replyId": "2987649184938424",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1493938866255838&reply_comment_id=2987649184938424",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1824979632129179",
+      "replyId": "1941763856805402",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1165465593119724/?comment_id=1824979632129179&reply_comment_id=1941763856805402",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2378356259581890",
+      "replyId": "1439316578273246",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=2378356259581890&reply_comment_id=1439316578273246",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1497678722563482",
+      "replyId": "2281073116088512",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1497678722563482&reply_comment_id=2281073116088512",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1181769220904770",
+      "replyId": "2080046026042580",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=1181769220904770&reply_comment_id=2080046026042580",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "4944241249143619",
+      "replyId": "2665319857251179",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/3751900174968517/?comment_id=4944241249143619&reply_comment_id=2665319857251179",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1688459466406088",
+      "replyId": "1489375409192778",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1688459466406088&reply_comment_id=1489375409192778",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2574232813087805",
+      "replyId": "2709478472832532",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=2574232813087805&reply_comment_id=2709478472832532",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2401587463987757",
+      "replyId": "1746278336915157",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=2401587463987757&reply_comment_id=1746278336915157",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1206185491839486",
+      "replyId": "1709366584305969",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1206185491839486&reply_comment_id=1709366584305969",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "4763398050643292",
+      "replyId": "1486346700141224",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=4763398050643292&reply_comment_id=1486346700141224",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1198255032645158",
+      "replyId": "1197937462653768",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1198255032645158&reply_comment_id=1197937462653768",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2223037374942524",
+      "replyId": "4461553857508562",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=2223037374942524&reply_comment_id=4461553857508562",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1496179422450726",
+      "replyId": "1145684951699499",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1496179422450726&reply_comment_id=1145684951699499",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1537933451585309",
+      "replyId": "4846498415675482",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1537933451585309&reply_comment_id=4846498415675482",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "2104764423494874",
+      "replyId": "2541600713034546",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=2104764423494874&reply_comment_id=2541600713034546",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "1531316542254481",
+      "replyId": "1157665580213456",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1531316542254481&reply_comment_id=1157665580213456",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "2225971318798069",
+      "replyId": "1482105580654693",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=2225971318798069&reply_comment_id=1482105580654693",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "935514319550964",
+      "commentId": "3596330007197961",
+      "replyId": "2785539075249543",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=3596330007197961&reply_comment_id=2785539075249543",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "29853333267594872",
+      "commentId": "1911467843378687",
+      "replyId": "1024013786835076",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/29853333267594872/?comment_id=1911467843378687&reply_comment_id=1024013786835076",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1711647583666243",
+      "commentId": "983663071269196",
+      "replyId": "1225495633766782",
+      "verified": true,
+      "dateLocal": "2026-12-12",
+      "permalink": "https://www.facebook.com/reel/1711647583666243/?comment_id=983663071269196&reply_comment_id=1225495633766782",
+      "source": "Original32nativeIDmapping"
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1011816918014105",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "replyId": "1011816918014105",
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-11-06T16:11:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T12:31:23.577Z",
+      "windowMembership": [],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1011816918014105"
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "3383856931803944",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "replyId": "3383856931803944",
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-11-06T16:11:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T12:31:23.577Z",
+      "windowMembership": [],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=3383856931803944"
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1475693004658717",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "replyId": "1475693004658717",
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-11-06T16:11:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T12:31:23.577Z",
+      "windowMembership": [],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1685487049575692/?comment_id=1475693004658717"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1724064545725109",
+      "id": "2102501370593808",
+      "replyId": "2102501370593808",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=2102501370593808"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2177753079502303",
+      "id": "1796688601405895",
+      "replyId": "1796688601405895",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1796688601405895"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2278714006038340",
+      "id": "1867601644439540",
+      "replyId": "1867601644439540",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1867601644439540"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1193109459966430",
+      "id": "1192462453132643",
+      "replyId": "1192462453132643",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1192462453132643"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "4688707718015952",
+      "id": "2561978380947941",
+      "replyId": "2561978380947941",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=2561978380947941"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1915211996579947",
+      "id": "911698675334979",
+      "replyId": "911698675334979",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=911698675334979"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1848317976456966",
+      "id": "1872706637280503",
+      "replyId": "1872706637280503",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=1872706637280503"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1701064021623995",
+      "id": "2411144236382030",
+      "replyId": "2411144236382030",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=2411144236382030"
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "4660028650923546",
+      "id": "999892489436127",
+      "replyId": "999892489436127",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-09T04:40:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T03:52:22.553Z",
+      "windowMembership": [
+        7,
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1636121514448568/?comment_id=999892489436127"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1510553880938440",
+      "replyId": "1967164474254512",
+      "id": "1967164474254512",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-06T13:37:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T05:03:45.175Z",
+      "windowMembership": [
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1967164474254512"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1477554040579657",
+      "replyId": "2231794174039690",
+      "id": "2231794174039690",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-06T13:37:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T05:03:45.175Z",
+      "windowMembership": [
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=2231794174039690"
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1204521652132843",
+      "replyId": "1713134460251671",
+      "id": "1713134460251671",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": "2026-12-06T13:37:00-06:00",
+      "observedUpperBoundUtc": "2026-12-14T05:03:45.175Z",
+      "windowMembership": [
+        14,
+        28
+      ],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/2060364017987114/?comment_id=1713134460251671"
+    },
+    {
+      "postId": "1518538397037964",
+      "commentId": "29298409436420296",
+      "replyId": "1565289325627543",
+      "id": "1565289325627543",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "proof": "Existing Page-authored public reply ID captured in the original native author/type and Like audit; not a newly sent reply during that audit.",
+      "exactCreationTimestamp": null,
+      "bodyRetainedInCompactReceipt": false,
+      "standaloneRootComment": false,
+      "creationLowerBoundLocal": null,
+      "observedUpperBoundUtc": "2026-12-14T12:31:23.577Z",
+      "windowMembership": [],
+      "membershipBasis": "Include in a dated window only when the entire possible creation interval fits. This never assigns the video publication date as the reply date.",
+      "permalink": "https://www.facebook.com/reel/1518538397037964/?comment_id=1565289325627543"
+    }
+  ],
+  "likeReceipts": [
+    {
+      "postId": "1165465593119724",
+      "id": "1698520521771148",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "2731035067380459",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1538303978140735",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1845254746691553",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "4730316603870180",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1150813154618197",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1173299295347696",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1964498748052965",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "2418054462353373",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1675616180966150",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1882825809399188",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "992634756984308",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1188577250393765",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1775694924556665",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "2954489424915486",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1137624549081826",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1695992582311111",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1525710206108428",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1902321367471837",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1849321936325466",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "2047006429305729",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1709693640793748",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1802000154430188",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1787138532374193",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1150226677829682",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1002249159199938",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "3454792008064654",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1156534257178047",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1564237406766624",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1828707772589872",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1156757637150183",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1125528310504077",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "2367213377364231",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1941763856805402",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1757726392376963",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "2987649184938424",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "id": "1652329939185577",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2615928868832965",
+      "id": "1522665086408053",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "935514319550964",
+      "id": "3733661323454958",
+      "commentId": "2455664181869768",
+      "kind": "reply",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "935514319550964",
+      "id": "1884368539676244",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2615928868832965",
+      "id": "1775052440248749",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1483836936893603",
+      "id": "1872784317249128",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1716268646814486",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1911467843378687",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1024013786835076",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1526113159576132",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1187402390330723",
+      "kind": "reply",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1677981440762384",
+      "kind": "reply",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1844652276827575",
+      "kind": "reply",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "3200635773600653",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1498995905659172",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1803665297626123",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2873361599714614",
+      "kind": "reply",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "3304940236368636",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1011816918014105",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "3383856931803944",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1157601133702892",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1654087262863132",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2141649023134837",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1479430797729294",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1603084314920913",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1144816628318588",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1215123304217514",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1466897092281927",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1459526506293612",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1170033032175421",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1478517480388012",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1683233550262646",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1147232371464585",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2144917056146123",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1186765527131269",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1161468146509498",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1475693004658717",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2048234455844641",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1679580276993123",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1146841721282349",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1165367826204694",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1047944877560265",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "4626734797596554",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1200590712403864",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1197422039392097",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1775948273470816",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1169776082475737",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1490821913194037",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1851409209238545",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1202405099404310",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1310264544631843",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1168460712832405",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1056528634158139",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1174985908446330",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2015905486461430",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1186943720517442",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2689223351520883",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2208987943040984",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1153067431045463",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "29770000212630678",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1865834541231743",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1197501765945916",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1706079944610724",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "3290437297827300",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1178465924645075",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "2722733164822772",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1685487049575692",
+      "id": "1803195747431694",
+      "commentId": "1803195747431694",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "evidence": "Native Like button clicked; exact comment aria-label changed Like to Remove Like."
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "3011615655881014",
+      "id": "3011615655881014",
+      "replyId": null,
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1724064545725109",
+      "id": "2102501370593808",
+      "replyId": "2102501370593808",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2084975182890741",
+      "id": "1186725767095695",
+      "replyId": "1186725767095695",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1870319290819976",
+      "id": "1557660082861356",
+      "replyId": "1557660082861356",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1555142296451499",
+      "id": "1691944622630334",
+      "replyId": "1691944622630334",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1848536666396534",
+      "id": "4544506702464830",
+      "replyId": "4544506702464830",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1689242942860421",
+      "id": "1544825524168287",
+      "replyId": "1544825524168287",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1748188600354802",
+      "id": "2324026528432563",
+      "replyId": "2324026528432563",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "3616513548515640",
+      "id": "1933649988004605",
+      "replyId": "1933649988004605",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2252421118641678",
+      "id": "4348088468661453",
+      "replyId": "4348088468661453",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1913462719779224",
+      "id": "1847661852795978",
+      "replyId": "1847661852795978",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2177753079502303",
+      "id": "1796688601405895",
+      "replyId": "1796688601405895",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1898179284865738",
+      "id": "1711433460608636",
+      "replyId": "1711433460608636",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2278714006038340",
+      "id": "1867601644439540",
+      "replyId": "1867601644439540",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1193109459966430",
+      "id": "1192462453132643",
+      "replyId": "1192462453132643",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "4688707718015952",
+      "id": "2561978380947941",
+      "replyId": "2561978380947941",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1915211996579947",
+      "id": "911698675334979",
+      "replyId": "911698675334979",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2688529924945764",
+      "id": "1467324655118101",
+      "replyId": "1467324655118101",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1848317976456966",
+      "id": "1872706637280503",
+      "replyId": "1872706637280503",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1701064021623995",
+      "id": "2411144236382030",
+      "replyId": "2411144236382030",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "4660028650923546",
+      "id": "999892489436127",
+      "replyId": "999892489436127",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "2179977345965413",
+      "id": "1483196953922746",
+      "replyId": "1483196953922746",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1020562650525018",
+      "id": "1728128152259997",
+      "replyId": "1728128152259997",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1876707007110342",
+      "id": "2231745851071920",
+      "replyId": "2231745851071920",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "4181677361969153",
+      "id": "2090566578281466",
+      "replyId": "2090566578281466",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1876707007110342",
+      "id": "1876707007110342",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "4181677361969153",
+      "id": "4181677361969153",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1870319290819976",
+      "id": "1870319290819976",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1636121514448568",
+      "commentId": "1890698921954597",
+      "id": "1890698921954597",
+      "replyId": null,
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1481630170006550",
+      "replyId": null,
+      "id": "1481630170006550",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1559599307228393",
+      "replyId": null,
+      "id": "1559599307228393",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1884535475896991",
+      "replyId": null,
+      "id": "1884535475896991",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1884535475896991",
+      "replyId": "2298548277382556",
+      "id": "2298548277382556",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1688459466406088",
+      "replyId": "1489375409192778",
+      "id": "1489375409192778",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2254577268742147",
+      "replyId": "1496403372622888",
+      "id": "1496403372622888",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1476155474020999",
+      "replyId": null,
+      "id": "1476155474020999",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1476155474020999",
+      "replyId": "1443907090830592",
+      "id": "1443907090830592",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2574232813087805",
+      "replyId": "1150831037773372",
+      "id": "1150831037773372",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2574232813087805",
+      "replyId": "2709478472832532",
+      "id": "2709478472832532",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2401587463987757",
+      "replyId": "1746278336915157",
+      "id": "1746278336915157",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1563673562476834",
+      "replyId": "1810754460014752",
+      "id": "1810754460014752",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1659365585342341",
+      "replyId": "28890530547291614",
+      "id": "28890530547291614",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1206185491839486",
+      "replyId": "1709366584305969",
+      "id": "1709366584305969",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "4763398050643292",
+      "replyId": "1486346700141224",
+      "id": "1486346700141224",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1333364368925070",
+      "replyId": "1886020915886678",
+      "id": "1886020915886678",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1198255032645158",
+      "replyId": "1197937462653768",
+      "id": "1197937462653768",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1869927040964212",
+      "replyId": null,
+      "id": "1869927040964212",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2223037374942524",
+      "replyId": "4461553857508562",
+      "id": "4461553857508562",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1510553880938440",
+      "replyId": "1967164474254512",
+      "id": "1967164474254512",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1121887070852950",
+      "replyId": null,
+      "id": "1121887070852950",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1121887070852950",
+      "replyId": "1682151106722110",
+      "id": "1682151106722110",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1679904233838137",
+      "replyId": "1719780433147977",
+      "id": "1719780433147977",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1466001415114189",
+      "replyId": "1171748125215006",
+      "id": "1171748125215006",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "2438291530258234",
+      "replyId": "2207527136867940",
+      "id": "2207527136867940",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1801540217591367",
+      "replyId": "2963079224077196",
+      "id": "2963079224077196",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1203047485392376",
+      "replyId": "2252816872252132",
+      "id": "2252816872252132",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1194153106629672",
+      "replyId": "3915330588622869",
+      "id": "3915330588622869",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "3470810736458079",
+      "replyId": "3732263050255713",
+      "id": "3732263050255713",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "4392023791098049",
+      "replyId": "1704334744705420",
+      "id": "1704334744705420",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1698948428292564",
+      "replyId": "2265124394887967",
+      "id": "2265124394887967",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "4755834397978002",
+      "replyId": "1477699357910151",
+      "id": "1477699357910151",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1477554040579657",
+      "replyId": "2231794174039690",
+      "id": "2231794174039690",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1843000601167814",
+      "replyId": "1465212502477150",
+      "id": "1465212502477150",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1204521652132843",
+      "replyId": "1713134460251671",
+      "id": "1713134460251671",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "2060364017987114",
+      "commentId": "1559599307228393",
+      "replyId": "899561523239725",
+      "id": "899561523239725",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "29473710342281068",
+      "replyId": null,
+      "id": "29473710342281068",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2539960669828155",
+      "replyId": null,
+      "id": "2539960669828155",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2539960669828155",
+      "replyId": "1684069579888313",
+      "id": "1684069579888313",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1551619697028270",
+      "replyId": null,
+      "id": "1551619697028270",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1551619697028270",
+      "replyId": "2174525546483002",
+      "id": "2174525546483002",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1728111782364762",
+      "replyId": null,
+      "id": "1728111782364762",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1728111782364762",
+      "replyId": "1956482605735340",
+      "id": "1956482605735340",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "3667230943455103",
+      "replyId": null,
+      "id": "3667230943455103",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "3667230943455103",
+      "replyId": "3251946195145938",
+      "id": "3251946195145938",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2921826984848959",
+      "replyId": null,
+      "id": "2921826984848959",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2921826984848959",
+      "replyId": "1151272367520841",
+      "id": "1151272367520841",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1498092308928549",
+      "replyId": null,
+      "id": "1498092308928549",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1498092308928549",
+      "replyId": "1156638130406409",
+      "id": "1156638130406409",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2039080400095263",
+      "replyId": null,
+      "id": "2039080400095263",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2039080400095263",
+      "replyId": "1179546985046530",
+      "id": "1179546985046530",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1513436370661721",
+      "replyId": null,
+      "id": "1513436370661721",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1513436370661721",
+      "replyId": "2170443860226168",
+      "id": "2170443860226168",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "29696499359983790",
+      "replyId": null,
+      "id": "29696499359983790",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "29696499359983790",
+      "replyId": "1196937356178717",
+      "id": "1196937356178717",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1907566010278395",
+      "replyId": null,
+      "id": "1907566010278395",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1907566010278395",
+      "replyId": "2394366231315916",
+      "id": "2394366231315916",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1038089846006997",
+      "replyId": null,
+      "id": "1038089846006997",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1038089846006997",
+      "replyId": "1166756522912229",
+      "id": "1166756522912229",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2129308681045459",
+      "replyId": null,
+      "id": "2129308681045459",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2129308681045459",
+      "replyId": "2048935705787200",
+      "id": "2048935705787200",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2687236978403160",
+      "replyId": null,
+      "id": "2687236978403160",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2687236978403160",
+      "replyId": "1167529752329429",
+      "id": "1167529752329429",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2168858373721605",
+      "replyId": null,
+      "id": "2168858373721605",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2168858373721605",
+      "replyId": "3035979613461732",
+      "id": "3035979613461732",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1648215143230681",
+      "replyId": null,
+      "id": "1648215143230681",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1648215143230681",
+      "replyId": "30277763691831738",
+      "id": "30277763691831738",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2955112414853328",
+      "replyId": null,
+      "id": "2955112414853328",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2955112414853328",
+      "replyId": "1504331691610382",
+      "id": "1504331691610382",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "952985511114424",
+      "replyId": null,
+      "id": "952985511114424",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "952985511114424",
+      "replyId": "1797980151288811",
+      "id": "1797980151288811",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2378356259581890",
+      "replyId": null,
+      "id": "2378356259581890",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2378356259581890",
+      "replyId": "1439316578273246",
+      "id": "1439316578273246",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "2281563762417334",
+      "replyId": "1668037234805325",
+      "id": "1668037234805325",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1497678722563482",
+      "replyId": null,
+      "id": "1497678722563482",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1497678722563482",
+      "replyId": "2281073116088512",
+      "id": "2281073116088512",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1181769220904770",
+      "replyId": null,
+      "id": "1181769220904770",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1181769220904770",
+      "replyId": "2080046026042580",
+      "id": "2080046026042580",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "4944241249143619",
+      "replyId": null,
+      "id": "4944241249143619",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "4944241249143619",
+      "replyId": "2665319857251179",
+      "id": "2665319857251179",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "3751900174968517",
+      "commentId": "1881401313000170",
+      "replyId": "1122638384144582",
+      "id": "1122638384144582",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1127928400300173",
+      "commentId": "2141509629854961",
+      "replyId": null,
+      "id": "2141509629854961",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1711647583666243",
+      "commentId": "1385660730191598",
+      "replyId": null,
+      "id": "1385660730191598",
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1711647583666243",
+      "commentId": "983663071269196",
+      "replyId": null,
+      "id": "983663071269196",
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1711647583666243",
+      "commentId": "983663071269196",
+      "replyId": "1225495633766782",
+      "id": "1225495633766782",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1518538397037964",
+      "commentId": "1100403215868111",
+      "replyId": "1468290178615669",
+      "id": "1468290178615669",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1518538397037964",
+      "commentId": "29298409436420296",
+      "replyId": "1565289325627543",
+      "id": "1565289325627543",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1872629797223443",
+      "id": "1872629797223443",
+      "replyId": null,
+      "kind": "comment",
+      "own": false,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "3039681989725792",
+      "id": "3039681989725792",
+      "replyId": null,
+      "kind": "comment",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1872629797223443",
+      "replyId": "1823131262073447",
+      "id": "1823131262073447",
+      "kind": "reply",
+      "own": true,
+      "verified": true
+    },
+    {
+      "postId": "1165465593119724",
+      "commentId": "1525675099442066",
+      "replyId": "1717783513709390",
+      "id": "1717783513709390",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T08:37:30.939Z"
+    },
+    {
+      "postId": "1650208516835863",
+      "id": "2259768021332120",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/1650208516835863/?comment_id=2259768021332120"
+    },
+    {
+      "postId": "1137498188853377",
+      "id": "1023818000785608",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/1137498188853377/?comment_id=1023818000785608"
+    },
+    {
+      "postId": "2126367572070173",
+      "id": "3404767689731353",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/2126367572070173/?comment_id=3404767689731353"
+    },
+    {
+      "postId": "3662494400564164",
+      "id": "1833179094679540",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/3662494400564164/?comment_id=1833179094679540"
+    },
+    {
+      "postId": "2260757907833247",
+      "id": "1168390305888587",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/2260757907833247/?comment_id=1168390305888587"
+    },
+    {
+      "postId": "984685971357946",
+      "id": "2065364974128490",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/984685971357946/?comment_id=2065364974128490"
+    },
+    {
+      "postId": "1450859790477895",
+      "id": "3326175380913915",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/1450859790477895/?comment_id=3326175380913915"
+    },
+    {
+      "postId": "1125649973690715",
+      "id": "1720718862880988",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:40.249Z",
+      "permalink": "https://www.facebook.com/reel/1125649973690715/?comment_id=1720718862880988"
+    },
+    {
+      "postId": "1561651389051053",
+      "id": "1130751396677516",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/1561651389051053/?comment_id=1130751396677516"
+    },
+    {
+      "postId": "2031519287679160",
+      "id": "1200193472523643",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/2031519287679160/?comment_id=1200193472523643"
+    },
+    {
+      "postId": "1429644759345671",
+      "id": "1066828719779997",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/1429644759345671/?comment_id=1066828719779997"
+    },
+    {
+      "postId": "1110058248617787",
+      "id": "1526262982758077",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/1110058248617787/?comment_id=1526262982758077"
+    },
+    {
+      "postId": "2163944988332505",
+      "id": "1153406773943138",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/2163944988332505/?comment_id=1153406773943138"
+    },
+    {
+      "postId": "1600279354633177",
+      "id": "1886450559161198",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/1600279354633177/?comment_id=1886450559161198"
+    },
+    {
+      "postId": "2367374760703571",
+      "id": "29133529993013849",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/2367374760703571/?comment_id=29133529993013849"
+    },
+    {
+      "postId": "1646002293888516",
+      "id": "2425214288307778",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/1646002293888516/?comment_id=2425214288307778"
+    },
+    {
+      "postId": "1128784686753762",
+      "id": "1814447809672990",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/1128784686753762/?comment_id=1814447809672990"
+    },
+    {
+      "postId": "1820179669296979",
+      "id": "1727945725638596",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:52.969Z",
+      "permalink": "https://www.facebook.com/reel/1820179669296979/?comment_id=1727945725638596"
+    },
+    {
+      "postId": "122124651969509622",
+      "id": "1639271638002740",
+      "kind": "comment",
+      "own": false,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:21:24.965Z"
+    },
+    {
+      "postId": "122124651969509622",
+      "id": "1003629485724156",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:21:24.965Z"
+    },
+    {
+      "postId": "122124859947509622",
+      "id": "1127682996939159",
+      "kind": "comment",
+      "own": false,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:16.382Z"
+    },
+    {
+      "postId": "122124859947509622",
+      "id": "1141479695327476",
+      "kind": "reply",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:22:16.382Z"
+    },
+    {
+      "postId": "1451931733578850",
+      "id": "1463618462585375",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1451931733578850/?comment_id=1463618462585375"
+    },
+    {
+      "postId": "3044277372602462",
+      "id": "2471962196879554",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/3044277372602462/?comment_id=2471962196879554"
+    },
+    {
+      "postId": "1840207760737838",
+      "id": "1163518409743004",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1840207760737838/?comment_id=1163518409743004"
+    },
+    {
+      "postId": "2644138276083896",
+      "id": "4643669755847046",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/2644138276083896/?comment_id=4643669755847046"
+    },
+    {
+      "postId": "1756321832135147",
+      "id": "1699241128248429",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1756321832135147/?comment_id=1699241128248429"
+    },
+    {
+      "postId": "1163005829740793",
+      "id": "1182406677616219",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1163005829740793/?comment_id=1182406677616219"
+    },
+    {
+      "postId": "914680355062908",
+      "id": "2588985661612424",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/914680355062908/?comment_id=2588985661612424"
+    },
+    {
+      "postId": "1440739145781056",
+      "id": "1175593844866109",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1440739145781056/?comment_id=1175593844866109"
+    },
+    {
+      "postId": "1141180775301238",
+      "id": "1693402365696268",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1141180775301238/?comment_id=1693402365696268"
+    },
+    {
+      "postId": "950562701210203",
+      "id": "1153481290860324",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/950562701210203/?comment_id=1153481290860324"
+    },
+    {
+      "postId": "1698600178647400",
+      "id": "1866166664517936",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1698600178647400/?comment_id=1866166664517936"
+    },
+    {
+      "postId": "1501306905234697",
+      "id": "2731386860640124",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1501306905234697/?comment_id=2731386860640124"
+    },
+    {
+      "postId": "40362225236709165",
+      "id": "2109611036421145",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/40362225236709165/?comment_id=2109611036421145"
+    },
+    {
+      "postId": "1077478785340982",
+      "id": "1435212938683525",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1077478785340982/?comment_id=1435212938683525"
+    },
+    {
+      "postId": "1599555384690547",
+      "id": "1150426881227038",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1599555384690547/?comment_id=1150426881227038"
+    },
+    {
+      "postId": "975577138949209",
+      "id": "1163452806329190",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/975577138949209/?comment_id=1163452806329190"
+    },
+    {
+      "postId": "1073405955749820",
+      "id": "2202701430362008",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1073405955749820/?comment_id=2202701430362008"
+    },
+    {
+      "postId": "1158615730030773",
+      "id": "1744925313645761",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1158615730030773/?comment_id=1744925313645761"
+    },
+    {
+      "postId": "2038849590134632",
+      "id": "1919178505923986",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/2038849590134632/?comment_id=1919178505923986"
+    },
+    {
+      "postId": "1066826013068744",
+      "id": "1183272724398226",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:24:53.414Z",
+      "permalink": "https://www.facebook.com/reel/1066826013068744/?comment_id=1183272724398226"
+    },
+    {
+      "postId": "1316919353844616",
+      "id": "1165418262644868",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1316919353844616/?comment_id=1165418262644868"
+    },
+    {
+      "postId": "1142262978219860",
+      "id": "1748851366802568",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1142262978219860/?comment_id=1748851366802568"
+    },
+    {
+      "postId": "1769858840796325",
+      "id": "4520631224859143",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1769858840796325/?comment_id=4520631224859143"
+    },
+    {
+      "postId": "1463642429059621",
+      "id": "29836790639285814",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1463642429059621/?comment_id=29836790639285814"
+    },
+    {
+      "postId": "1684175656552765",
+      "id": "1628338645709671",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1684175656552765/?comment_id=1628338645709671"
+    },
+    {
+      "postId": "1083606021346525",
+      "id": "2923872914680174",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1083606021346525/?comment_id=2923872914680174"
+    },
+    {
+      "postId": "1761788142045329",
+      "id": "1150387994632565",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1761788142045329/?comment_id=1150387994632565"
+    },
+    {
+      "postId": "1684689796608799",
+      "id": "1907067740512070",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1684689796608799/?comment_id=1907067740512070"
+    },
+    {
+      "postId": "2132885000661358",
+      "id": "1851052006015091",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/2132885000661358/?comment_id=1851052006015091"
+    },
+    {
+      "postId": "1669175951387944",
+      "id": "1465699528530786",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1669175951387944/?comment_id=1465699528530786"
+    },
+    {
+      "postId": "1010017822151373",
+      "id": "29770529165909987",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1010017822151373/?comment_id=29770529165909987"
+    },
+    {
+      "postId": "1777832863510732",
+      "id": "1169145849149155",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1777832863510732/?comment_id=1169145849149155"
+    },
+    {
+      "postId": "3966082050200201",
+      "id": "1992701681707563",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/3966082050200201/?comment_id=1992701681707563"
+    },
+    {
+      "postId": "1383430043688871",
+      "id": "967067713005680",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1383430043688871/?comment_id=967067713005680"
+    },
+    {
+      "postId": "2263689940868211",
+      "id": "1482120947220934",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/2263689940868211/?comment_id=1482120947220934"
+    },
+    {
+      "postId": "4741912822688876",
+      "id": "1806417707323556",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/4741912822688876/?comment_id=1806417707323556"
+    },
+    {
+      "postId": "1831196417917654",
+      "id": "1974293010216900",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1831196417917654/?comment_id=1974293010216900"
+    },
+    {
+      "postId": "2076406719683697",
+      "id": "3027762720915780",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/2076406719683697/?comment_id=3027762720915780"
+    },
+    {
+      "postId": "967851132757929",
+      "id": "1703164128072928",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/967851132757929/?comment_id=1703164128072928"
+    },
+    {
+      "postId": "1142551058155259",
+      "id": "1820443185916732",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:10.268Z",
+      "permalink": "https://www.facebook.com/reel/1142551058155259/?comment_id=1820443185916732"
+    },
+    {
+      "postId": "1144146671703088",
+      "id": "1645115116750188",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1144146671703088/?comment_id=1645115116750188"
+    },
+    {
+      "postId": "4697088737205888",
+      "id": "2002681324484507",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/4697088737205888/?comment_id=2002681324484507"
+    },
+    {
+      "postId": "1674400134098262",
+      "id": "2618544851892795",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1674400134098262/?comment_id=2618544851892795"
+    },
+    {
+      "postId": "1633144964957442",
+      "id": "1701167861354750",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1633144964957442/?comment_id=1701167861354750"
+    },
+    {
+      "postId": "1992259461749929",
+      "id": "1218962824133471",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1992259461749929/?comment_id=1218962824133471"
+    },
+    {
+      "postId": "2233233510560022",
+      "id": "3905437282936589",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/2233233510560022/?comment_id=3905437282936589"
+    },
+    {
+      "postId": "1705119647668601",
+      "id": "1149308204573795",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1705119647668601/?comment_id=1149308204573795"
+    },
+    {
+      "postId": "1503867411628514",
+      "id": "4162661377373032",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1503867411628514/?comment_id=4162661377373032"
+    },
+    {
+      "postId": "1823497358779728",
+      "id": "2452983718843942",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1823497358779728/?comment_id=2452983718843942"
+    },
+    {
+      "postId": "2251763002383656",
+      "id": "2663421957439843",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/2251763002383656/?comment_id=2663421957439843"
+    },
+    {
+      "postId": "1373090428115285",
+      "id": "2806591256441028",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1373090428115285/?comment_id=2806591256441028"
+    },
+    {
+      "postId": "2323041058258910",
+      "id": "2252902518599180",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/2323041058258910/?comment_id=2252902518599180"
+    },
+    {
+      "postId": "29353922100916156",
+      "id": "1675365267401364",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/29353922100916156/?comment_id=1675365267401364"
+    },
+    {
+      "postId": "3227652650766357",
+      "id": "1720357033048896",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/3227652650766357/?comment_id=1720357033048896"
+    },
+    {
+      "postId": "916969164776205",
+      "id": "1580144414144185",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/916969164776205/?comment_id=1580144414144185"
+    },
+    {
+      "postId": "1484609286967361",
+      "id": "2439131076895924",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1484609286967361/?comment_id=2439131076895924"
+    },
+    {
+      "postId": "1801259455337099",
+      "id": "1182693967482615",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1801259455337099/?comment_id=1182693967482615"
+    },
+    {
+      "postId": "1995903635151408",
+      "id": "1493458546250262",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1995903635151408/?comment_id=1493458546250262"
+    },
+    {
+      "postId": "1689970382528251",
+      "id": "2475892439484261",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/1689970382528251/?comment_id=2475892439484261"
+    },
+    {
+      "postId": "2566189413890703",
+      "id": "1480634224227643",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:25.012Z",
+      "permalink": "https://www.facebook.com/reel/2566189413890703/?comment_id=1480634224227643"
+    },
+    {
+      "postId": "935514319550964",
+      "id": "1116550771436537",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/935514319550964/?comment_id=1116550771436537"
+    },
+    {
+      "postId": "1476659634572929",
+      "id": "1371013431760015",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1476659634572929/?comment_id=1371013431760015"
+    },
+    {
+      "postId": "1688683149628740",
+      "id": "1200712215992175",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1688683149628740/?comment_id=1200712215992175"
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "1711482030387815",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/29853333267594872/?comment_id=1711482030387815"
+    },
+    {
+      "postId": "2147338232655554",
+      "id": "2396502357938653",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/2147338232655554/?comment_id=2396502357938653"
+    },
+    {
+      "postId": "1812770106506146",
+      "id": "4637000869881334",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1812770106506146/?comment_id=4637000869881334"
+    },
+    {
+      "postId": "1652951443268121",
+      "id": "1708359680814303",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1652951443268121/?comment_id=1708359680814303"
+    },
+    {
+      "postId": "1072593079211386",
+      "id": "29657884330499739",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1072593079211386/?comment_id=29657884330499739"
+    },
+    {
+      "postId": "1182287124167669",
+      "id": "1823401718752851",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1182287124167669/?comment_id=1823401718752851"
+    },
+    {
+      "postId": "1484609286967361",
+      "id": "1630501011737701",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1484609286967361/?comment_id=1630501011737701"
+    },
+    {
+      "postId": "1992259461749929",
+      "id": "1829719608321375",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1992259461749929/?comment_id=1829719608321375"
+    },
+    {
+      "postId": "1144146671703088",
+      "id": "29064024093263140",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1144146671703088/?comment_id=29064024093263140"
+    },
+    {
+      "postId": "1144146671703088",
+      "id": "1122601534093317",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:25:42.432Z",
+      "permalink": "https://www.facebook.com/reel/1144146671703088/?comment_id=1122601534093317"
+    },
+    {
+      "postId": "2251763002383656",
+      "id": "1487492133529514",
+      "own": false,
+      "kind": "comment",
+      "verified": true,
+      "verifiedAt": "2026-12-14T10:30:49.711Z",
+      "source": "Hungry",
+      "name": "Keith J Here"
+    },
+    {
+      "postId": "1809479203811078",
+      "id": "1712374303779851",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:21.653Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1809479203811078/?comment_id=1712374303779851"
+    },
+    {
+      "postId": "1714978303967959",
+      "id": "1505787468172569",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:22.363Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1714978303967959/?comment_id=1505787468172569"
+    },
+    {
+      "postId": "1795991001706245",
+      "id": "1723606639234150",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:23.010Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1795991001706245/?comment_id=1723606639234150"
+    },
+    {
+      "postId": "1566729462148674",
+      "id": "1022794094244778",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:23.617Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1566729462148674/?comment_id=1022794094244778"
+    },
+    {
+      "postId": "4715712245316383",
+      "id": "1456936363274260",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:24.353Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/4715712245316383/?comment_id=1456936363274260"
+    },
+    {
+      "postId": "2195109698100403",
+      "id": "1714095440341088",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:25.027Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/2195109698100403/?comment_id=1714095440341088"
+    },
+    {
+      "postId": "2912359985803597",
+      "id": "4725590607673579",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:25.601Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/2912359985803597/?comment_id=4725590607673579"
+    },
+    {
+      "postId": "2137043840243092",
+      "id": "1141393175192019",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:26.203Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/2137043840243092/?comment_id=1141393175192019"
+    },
+    {
+      "postId": "1463350065993769",
+      "id": "1686002676351111",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:27.573Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1463350065993769/?comment_id=1686002676351111"
+    },
+    {
+      "postId": "2554876691683674",
+      "id": "1138509562334569",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:28.378Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/2554876691683674/?comment_id=1138509562334569"
+    },
+    {
+      "postId": "987135627785020",
+      "id": "4141914632778390",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:53.338Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/987135627785020/?comment_id=4141914632778390"
+    },
+    {
+      "postId": "1793969048533844",
+      "id": "1691916612461519",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:54.736Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1793969048533844/?comment_id=1691916612461519"
+    },
+    {
+      "postId": "1894684648186823",
+      "id": "1830744701539864",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:55.460Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1894684648186823/?comment_id=1830744701539864"
+    },
+    {
+      "postId": "3083412761866056",
+      "id": "2269994370589738",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:56.191Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/3083412761866056/?comment_id=2269994370589738"
+    },
+    {
+      "postId": "1459758596070233",
+      "id": "3399378650271968",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:57.578Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1459758596070233/?comment_id=3399378650271968"
+    },
+    {
+      "postId": "1483836936893603",
+      "id": "2195560774377966",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:58.314Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1483836936893603/?comment_id=2195560774377966"
+    },
+    {
+      "postId": "1688799996148351",
+      "id": "1506142554727267",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:20:59.079Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1688799996148351/?comment_id=1506142554727267"
+    },
+    {
+      "postId": "3269433813259383",
+      "id": "1197308256589288",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:21:00.697Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/3269433813259383/?comment_id=1197308256589288"
+    },
+    {
+      "postId": "1436784352842679",
+      "id": "1492792219644008",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:21:01.458Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1436784352842679/?comment_id=1492792219644008"
+    },
+    {
+      "postId": "1839845090800084",
+      "id": "2153148252074011",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:21:02.262Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1839845090800084/?comment_id=2153148252074011"
+    },
+    {
+      "postId": "1429332622000415",
+      "id": "3361934213991311",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:21:03.919Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1429332622000415/?comment_id=3361934213991311"
+    },
+    {
+      "postId": "1422795592748701",
+      "id": "2358383638329216",
+      "kind": "comment",
+      "own": true,
+      "verified": true,
+      "verifiedAt": "2026-12-14T12:21:04.676Z",
+      "nativeState": "Remove Like",
+      "permalink": "https://www.facebook.com/reel/1422795592748701/?comment_id=2358383638329216"
+    },
+    {
+      "postId": "935514319550964",
+      "id": "1437459088156961",
+      "kind": "comment",
+      "own": false,
+      "verified": true,
+      "actionDateLocal": "2026-12-12",
+      "source": "Original signed32-result explicitly confirms newLike save"
+    },
+    {
+      "postId": "29853333267594872",
+      "id": "29289663130705653",
+      "kind": "comment",
+      "own": false,
+      "verified": true,
+      "actionDateLocal": "2026-12-12",
+      "source": "Original signed32-result explicitly confirms newLike save"
+    }
+  ],
+  "excludedUncertainEffects": {
+    "priorInterruptedPossibleRanges": [
+      [
+        0,
+        85
+      ],
+      [
+        0,
+        84
+      ]
+    ],
+    "separate0837Interruption": "Unknown effects remain excluded",
+    "latestFive": [
+      {
+        "postId": "2060364017987114",
+        "name": "Ruben Lizalde",
+        "profile": "https://www.facebook.com/ruben.lizalde.79",
+        "requestedAt": "2026-12-14T11:50:48.326Z",
+        "state": "REQUESTED_NO_NATIVE_SAVED_READBACK",
+        "counted": false
+      },
+      {
+        "postId": "2060364017987114",
+        "name": "Brandon Holland",
+        "profile": "https://www.facebook.com/profile.php?id=61581271740853",
+        "requestedAt": "2026-12-14T11:50:51.246Z",
+        "state": "REQUESTED_NO_NATIVE_SAVED_READBACK",
+        "counted": false
+      },
+      {
+        "postId": "2060364017987114",
+        "name": "Dell Moegelin",
+        "profile": "https://www.facebook.com/dell.moegelin.3",
+        "requestedAt": "2026-12-14T11:50:53.759Z",
+        "state": "REQUESTED_NO_NATIVE_SAVED_READBACK",
+        "counted": false
+      },
+      {
+        "postId": "2060364017987114",
+        "name": "Cortez Mays",
+        "profile": "https://www.facebook.com/cortez.mays.9",
+        "requestedAt": "2026-12-14T11:50:56.548Z",
+        "state": "REQUESTED_NO_NATIVE_SAVED_READBACK",
+        "counted": false
+      },
+      {
+        "postId": "2060364017987114",
+        "name": "Doug Thompson",
+        "profile": "https://www.facebook.com/doug.thompson.737448",
+        "requestedAt": "2026-12-14T11:50:58.315Z",
+        "state": "REQUESTED_NO_NATIVE_SAVED_READBACK",
+        "counted": false
+      }
+    ]
+  },
+  "historyGaps": [
+    "No complete lifetime activity export or complete daily history for the full28days.",
+    "Earlier Likes and replies without reconciled action receipts are not treated as zero.",
+    "Historical100date is corroborated from capture metadata/visible clock/relative age; no backend timestamp or recipient IDs.",
+    "No later native actions after6:31AM cutoff independently verified.",
+    "Four existing public replyIDs have unassigned creation dates and appear only in grandtotal. Twelve other historical replyIDs have provable window membership by bounds; the compact native records do not retain their exact body text."
+  ],
+  "reportingPreferences": {
+    "runningGrandTotalsFirst": true,
+    "periods": [
+      7,
+      14,
+      28
+    ],
+    "grandTotalLastTableRow": true,
+    "fontPx": 20,
+    "bodyEmail": true,
+    "countActionDatesNotPublicationDates": true
+  },
+  "sourceReconciliationStatus": "ORIGINAL32_EXACT_IDS_AND_16_HISTORICAL_REPLY_IDS_RECONCILED"
+}
