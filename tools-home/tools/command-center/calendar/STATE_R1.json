@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 578,
+  "revision": 579,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18525,9 +18525,13 @@
         "eventId": "gs002-checkin-r96-20261214-152700",
         "commit": "62c4c539994fbbe9ea267276cada81919da913e8",
         "blob": "fdbd1f0e8cdb1d28e369bd6e273407c0c15ebb76",
-        "status": "PENDING",
-        "persisted": null,
-        "readbackVerified": false
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "workflowRun": 49322399400,
+        "job": 151769088667,
+        "lastCheckin": "2026-12-14T15:30:30.828Z",
+        "rev": "0166299b90daabe0000000338214c31"
       },
       "nextCondition": "Original implementation owner authorized restart and exact native receipt/disposition reconciliation; final-click race regression, Facebook coverage, integrated repairs and independent Android acceptance.",
       "providerEffects": {
@@ -18766,6 +18770,31 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T16:27:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "gs002-calendar-r97-20261214-162700",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "nativeRunId": "84625bbb-974c-832a-8583-94e3ef9a5a27",
+      "actionId": "engineering",
+      "slotStart": "2026-12-14T16:27:00.000Z",
+      "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "eventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+      "inputEventVersion": "\"3594233528139198\"",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "sourceStateBlobBeforeClaim": "187151e1685ebcf676a39eed882a24b126a91603",
+      "claimedAt": "2026-12-14T16:27:42Z",
+      "leaseUntil": "2026-12-14T16:47:42Z",
+      "scan": {
+        "from": "2026-12-14T15:27:15Z",
+        "through": "2026-12-14T16:27:42Z",
+        "complete": true,
+        "allFiveDomainsReadThrough": "2026-12-14T16:25:53Z",
+        "ownInstanceRechecked": true
+      },
+      "scope": "Existing engineering read-only support; preserve original implementation stop and provider holds"
     }
   },
   "dispatches": {
@@ -21210,7 +21239,7 @@
   "actionCursors": {
     "campaigns": "2026-12-14T15:43:01Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-14T15:27:15Z",
+    "engineering": "2026-12-14T16:27:42Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T15:33:48Z",
     "turkey": "2026-12-14T15:42:19Z",
