@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 421,
+  "revision": 422,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13152,7 +13152,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T02:45:28.795Z",
       "leaseUntil": "2026-12-14T03:05:28.795Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -13180,6 +13180,82 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "sourceReceipt": {
+        "documentId": "1JsPOBwT-QoUEHGj7H4eQS5g1_EQEMrV6qlbYJcJinng",
+        "title": "GS05 private Metricool source 20261214T024613089Z",
+        "revision": "AIABs595AKmNaA6SzioaCJjcNAlnYh5hpyRsyNNEKjVUW9TM6A-tLbACX8dx9CWhbIJP93OypdGYqLBnxYGMVW9IidGHvo4YJZmgo5J8TAs",
+        "started": "2026-12-14T02:46:13.089Z",
+        "observedAt": "2026-12-14T02:46:14.950Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T02:46:13.889Z",
+          "instagram": "2026-12-14T02:46:14.950Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 160
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54018,
+        "sha256": "c2b39e8afa13ab35cb8c6747b51bf821a28675698b7b582dfdb546b9e6865f66",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 81772,
+        "matched": 160,
+        "matchedBaselineQty": 81772,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 60.89078333333333,
+        "observedVpm": 0,
+        "limit": "Provider retrieval interval only; actual native activity unknown."
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0
+      },
+      "completedAt": "2026-12-14T02:46:56.609Z",
+      "result": "Due FB/IG collection: Instagram 160 Reels, 81,772 reported views; FB returned no rows (coverage unavailable), both responses unchanged over 60.89 minutes. Private source exact native readback, 54,018 UTF8 bytes, SHA256 and sole-owner parent verified; previous method and check-in receipts confirmed. Current Command read recovered on exact retry after snapshot unavailable; no assigned production review. No spending, publication or YT/TT collection.",
+      "blockers": [
+        "FB organic coverage, importer correction, tracker ingestion, independent review and native ad suspension remain unverified; coordinator native run details unavailable (HTTP404), terminal recovery slot not dispatched."
+      ],
+      "nextCondition": "Existing Engineering and authorized account owners retain repair; reconcile exact current board receipts on next eligible Calendar check; no replay.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261214-014700",
+        "revision": "AHj4eMRoC5cLTE-o1ual4P1dCHkKQ8nCDOmqHuud7GVWkMSG0dZLT410JBQGcjG1hfeFNXQ9YIR7cXu96cs4RG6d3ARRiKA4NQ6HPhJuTRY",
+        "verified": true
+      },
+      "boardRequests": {
+        "methodUseCommit": "73b530b884586e1d3181d49817b251926fad34b5",
+        "checkinCommit": "3d6b62dcbe52097a8940aed865ba87cb2396db14",
+        "delivery": "PENDING"
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "correction": {
+        "task": "Current Command read",
+        "effect": "Initial board snapshot unavailable; delayed collection",
+        "cause": "Actual board-delivery returned board_snapshot_unavailable",
+        "correction": "One retry of same read-only PUSH job",
+        "verification": "Job151356647778 produced live COMMAND snapshot rev016628f0458d4070000000338214c31",
+        "prevention": "Retry only same read-only request, never duplicate a provider write; require actual snapshot before substantive work"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-14T02:42:00.000Z": {
