@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 501,
+  "revision": 502,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15949,7 +15949,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T09:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r90-20261214-092700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -15972,7 +15972,54 @@
         "nextPageToken": null
       },
       "scope": "Bounded existing source-bound engineering support; no ownership transfer, deployment, publication, spending or storage re-execution",
-      "recovery": "Prior coordinator native completed 08:41:43Z; previously tested inline-only invocation route not assumed to wake coordinator. Recheck current run before any recovery dispatch."
+      "recovery": "Coordinator native completed08:41:43Z and remained enabled on fresh peek; prior inline-only route demonstrably cannot wake this actor in background. No duplicate dispatch or ownership takeover; next eligible recovery remains original coordinator's responsibility.",
+      "completedAt": "2026-12-14T09:33:56.948Z",
+      "result": "R90 actual due engineering read-only support. R89 exact PUSH and current Command fallback confirmed; original designated implementation owner remains PAUSED; four production CORRECTIONS/one BLOCKED unchanged. Resource owner reported second unauthorized-platform keyword charge batch; VIDIQ40 privately escalated, attribution and global containment unverified, no new credit call. Shared Operations 429 recovered with bounded retry. Current source archive not independently requeried; no new implementation authorization or verified repair. Existing p05 RECONCILE/storage pause and all release holds preserved. Check-in committed and immutable readback verified.",
+      "sourceCoverage": {
+        "boardRev": "01662948f13bcab0000000338214c31",
+        "boardReadCommit": "392e13c64de5349fc2f1375d727c317dd88a1df4",
+        "boardReadJob": 151534481839,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOpsModified": "2026-12-14T09:21:30.303Z",
+        "resourceEscalation": "GS-RESOURCE-ESCALATION-20261214-VIDIQ40",
+        "resourceReportedCreditsRemaining": 456,
+        "resourceReportedTotalDebit": 40,
+        "resourceReportedChargeCount": 8,
+        "actorAttribution": "UNVERIFIED",
+        "globalContainment": "UNVERIFIED",
+        "independentSourceRehash": false
+      },
+      "priorCheckinReconciliation": {
+        "eventId": "gs002-checkin-r89-20261214-082700",
+        "job": 151501613882,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T08:34:06.833Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r90-20261214-092700",
+        "commit": "ef3a34530927219606dd901be5668213a4e89690",
+        "blob": "1e356840c1d67c19869ec82a8ff2161d82e27268",
+        "workflowRun": 49255416851,
+        "job": 151535750024,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Original designated owners implement already routed importer/replay, metric scope, aligned cohorts/chart and independently verify Android acceptance; original resource/account owners and GS00 reconcile credit origin and enforce scoped preflight. Preserve paused storage and exact non-scanning original p05 finalization barrier. No reactivation or duplicate uncertain operation.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "newAnalyticsQueries": 0,
+        "newCreditCalls": 0,
+        "deployment": 0
+      }
     }
   },
   "dispatches": {
