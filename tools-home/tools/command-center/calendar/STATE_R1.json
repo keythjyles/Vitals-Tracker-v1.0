@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 598,
+  "revision": 599,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19134,7 +19134,7 @@
       "boardRequests": {
         "methodUseCommit": "be6084e28d38a15c5e5097f14c6030d831d01f9e",
         "checkinCommit": "70fd0eb80ae7660b6de2f20788bbef993a236d29",
-        "delivery": "PARTIAL",
+        "delivery": "VERIFIED",
         "receipts": {
           "methodUse": {
             "run": 49339249875,
@@ -19146,7 +19146,10 @@
           "checkin": {
             "run": 49339261944,
             "job": 151829684524,
-            "status": "in_progress"
+            "status": 200,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T16:47:52.490Z"
           }
         }
       }
@@ -19434,7 +19437,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T17:44:28.437Z",
       "leaseUntil": "2026-12-14T18:04:28.437Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -19472,6 +19475,69 @@
         "stateBlob": "1bde15bce43551c3d0e2efcc5df1d7277c98e744",
         "observedStage": "ROLLOUT",
         "actualUse": "Current canonical instruction read, one claim, separate evidence; no queued independent review assigned, existing rollout owned by actual creator."
+      },
+      "completedAt": "2026-12-14T17:46:32.375Z",
+      "sourceReceipt": {
+        "documentId": "1K-xFy3negt1rQfwt8_EJs7-VwXkxYriWwQ9MyeRmt5U",
+        "title": "GS05 private Metricool source 20261214T174554809Z",
+        "revision": "AHj4eMQPTHJbTn2b-Pt7O6l0NoZsFXSY6fuMj41CPQketO0Jxa9ZKenL1gdAgyxVGOq1Kx7s7z9YHLN2iIVMvdbXEIP640ATdE2006szlQ0",
+        "started": "2026-12-14T17:45:54.809Z",
+        "observedAt": "2026-12-14T17:45:56.923Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T17:45:55.718Z",
+          "instagram": "2026-12-14T17:45:56.923Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54652,
+        "sha256": "6a25907f25e54476b1ea977048c119cb208b7445887f2bc9fcce22cc2f6b4f7d",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "matched": 162,
+        "matchedBaselineQty": 84525,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 59.323816666666666,
+        "observedVpm": 0,
+        "limit": "Exact provider responses unchanged; actual activity unknown."
+      },
+      "result": "Two FB/IG queries only; raw texts unchanged; private native source text/hash/owner/parent verified. Previous method and check-in delivery verified. Current canonical policy and improvement protocol used in actual claim/reconciliation, active reviewed change remains ROLLOUT with original creator. No queued independent improvement review observed.",
+      "blockers": [
+        "FB organic coverage, tracker ingestion, independent exact-source method review and native ad suspension remain unverified."
+      ],
+      "nextCondition": "Record current source use and check-in; existing owners reconcile importer, FB/native ad coverage. No duplicate observation. Keep improvement rollout under original creator; independent role05 review only on exact queued candidate and applicable evidence.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261214-164700",
+        "checkinEvent": "gs05-calendar-checkin-20261214-164700",
+        "delivery": "INTENT_SAVED"
       }
     }
   },
