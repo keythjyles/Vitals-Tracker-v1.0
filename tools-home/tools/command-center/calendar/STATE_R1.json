@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 596,
+  "revision": 597,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19356,7 +19356,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T17:43:15Z",
       "leaseUntil": "2026-12-14T18:03:15Z",
       "nativeRunId": "ef50c19f-bab0-832a-832a-3c281d894c2c",
@@ -19375,7 +19375,59 @@
         "allFiveDomainsReadThrough": "2026-12-14T17:40:33Z"
       },
       "scope": "Own GS04 FB/IG production support, existing holds",
-      "recoveryObservation": "One reserved coordinator invocation for 17:17:58Z returned inline; native coordinator unchanged; exact receipt retained."
+      "recoveryObservation": "One reserved coordinator invocation for 17:17:58Z returned inline; native coordinator unchanged; exact receipt retained.",
+      "completionTimeBasis": "After actual Command/operations/method reads, connector capability inspection and immutable check-in request readback; exact completion timestamp not asserted.",
+      "result": "Current production work still four CORRECTIONS and Strong Enough BLOCKED. Existing exact creator/private delivery and independent AV dependencies unchanged. Current self-improvement instructions applied to real Calendar work. Coordinator peek succeeded in this actual context; a reserved run_now returned inline and no native run change. Reproduced capability limit routed in own check-in to existing improvement queue; no competing rollout or owner handoff.",
+      "boardRead": {
+        "commit": "0e4ca690563ab56fedec61d544a75efdcf78408b",
+        "pushRun": 49350946769,
+        "jobId": 151871916992,
+        "revision": "016629b8fe9aec20000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r106",
+        "commit": "add9d2309a9ab68de3e47fb584299e55e5571961",
+        "runId": 49339405385,
+        "jobId": 151830287406,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T16:48:19.988Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r107",
+        "commit": "545f4bbddcee646a2c92e1b82d4430dd30b8f187",
+        "blob": "f2e0145961698895d904997d6678b995450f73b2",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "queueRef": "GS-IMPROVE-WORKER-RUNTIME-BINDINGS",
+        "limitRef": "GS-LIMIT-RUNNER-CONTINUITY-20261214-C4FEDE73",
+        "dispatchReservation": "turkey-recovery-20261214-171758-r107",
+        "receiptCommit": "1f7ffb7d30127c09b9b18ca4f4e570f4c7bbd62c",
+        "actualOutcome": "COMPLETE_INLINE; no native wake",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Strong Enough private local-byte-to-file_uri export bridge, exact recipient download",
+        "Units 1/2/3/5 bound independent audiovisual acceptance",
+        "Existing coordinator native invocation returns inline only"
+      ],
+      "nextCondition": "Original authorized creator/export actor completes saved 22149/R127 and verifies active family/recipient download; bound reviewer checks AV. Existing improvement owner consumes actual runtime reproduction; reconcile R107 matching PUSH receipt without replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatchInvocations": 1,
+        "nativeTargetStarts": 0
+      }
     }
   },
   "dispatches": {
