@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 391,
+  "revision": 392,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12112,7 +12112,22 @@
       "boardRequests": {
         "methodUseCommit": "713e56e9c44dadf07082c5772c493639ec9c7f71",
         "checkinCommit": "a2b72da3b8ab1573c16cffd2ef0b4e6ad02f313e",
-        "delivery": "PENDING"
+        "delivery": "VERIFIED",
+        "receipts": {
+          "methodUse": {
+            "run": 49181329157,
+            "job": 151294704483,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "run": 49181332910,
+            "job": 151294712263,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-13T23:53:07.577Z"
+          }
+        }
       },
       "providerEffects": {
         "publication": 0,
@@ -13905,6 +13920,39 @@
         "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE"
       },
       "limits": "No new own due work; prior check-in confirmed. No other cursor advanced, no source or provider action. Public HTTP and premature log read failed; verified GitHub fallback recovered. Large output narrowed."
+    },
+    {
+      "id": "gs05-calendar-recovery-20261214-004351",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-13T23:49:06Z",
+        "through": "2026-12-14T00:43:51Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+        "inputEventVersion": "\"3594233525727486\""
+      },
+      "latestElapsed": "2026-12-13T23:47:00.000Z",
+      "nextSlot": "2026-12-14T00:47:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "4a7990db1e3ea33f8fcdcbb54efeee59dd44d24d",
+        "status": "PENDING"
+      },
+      "recovery": {
+        "coordinatorRunId": "d17b543a-1558-832e-b3ba-43e79c5c9ba5",
+        "nativeStatus": "completed",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE"
+      },
+      "providerEffects": {
+        "newCollectionQueries": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   ],
   "targetDispatches": {
@@ -14223,7 +14271,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-13T23:49:06Z",
+    "campaigns": "2026-12-14T00:43:51Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T00:24:09Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
