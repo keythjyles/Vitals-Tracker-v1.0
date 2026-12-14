@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 497,
+  "revision": 498,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15503,7 +15503,31 @@
         "methodUseCommit": "d8c46dcd46ffa478f9337b0cf2d6c21750261709",
         "resourceMessageCommit": "d8bb9168ec7597481a2bec98ece07f3f4efa8f81",
         "checkinCommit": "c43602a5b4edfc01f505ce9874a7b99aaed812dd",
-        "delivery": "PENDING"
+        "delivery": "PARTIAL_VERIFIED_METHOD_USE_FAILED",
+        "receipts": {
+          "methodUse": {
+            "run": 49238556230,
+            "job": 151479284989,
+            "status": 502,
+            "error": "github_board_unavailable",
+            "persisted": null,
+            "readbackVerified": false,
+            "eventAbsentFromCurrentReceiptView": true
+          },
+          "resourceMessage": {
+            "run": 49238561640,
+            "job": 151479326903,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "run": 49238566904,
+            "job": 151479341893,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T07:50:48.230Z"
+          }
+        }
       },
       "resourceEscalation": {
         "reference": "GS-RESOURCE-ESCALATION-20261214-VIDIQ20",
@@ -15846,6 +15870,40 @@
         "spending": 0
       },
       "nextCondition": "Existing engineering native binding repair; original operator retains audit and incremental report. No duplicate actions."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-14T08:47:00.000Z": {
+      "claimId": "gs05-calendar-20261214-084700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T08:51:41.378Z",
+      "leaseUntil": "2026-12-14T09:11:41.378Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T08:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "78333a012b3ab238abaec9a1d949552f07948d26",
+      "scope": "FB/IG private source collection only; no release, spend or vidIQ",
+      "scan": {
+        "from": "2026-12-14T07:48:19.181Z",
+        "through": "2026-12-14T08:49:33Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true
+      },
+      "recovery": "08:17:58Z coordinator terminal BLOCKED; no dispatch. Disabled storage retained.",
+      "boardRead": {
+        "commit": "3c6e7d6b9767ddc0aae7ff56b3b6edffced4538d",
+        "job": 151510912041,
+        "rev": "01662941f4cc1ea0000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      }
     }
   },
   "dispatches": {
@@ -18078,7 +18136,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T07:48:19.181Z",
+    "campaigns": "2026-12-14T08:49:33Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T08:30:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
