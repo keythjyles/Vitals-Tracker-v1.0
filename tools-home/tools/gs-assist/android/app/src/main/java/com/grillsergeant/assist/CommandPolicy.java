@@ -67,5 +67,5 @@ public final class CommandPolicy {
         return hits.length()==0 ? "The accessible text gives me no clear brand connection. I cannot judge the video, images or speaker's meaning from this text alone."
             : "The accessible text mentions "+hits+". Those are possible connections to Grill Sergeant: say what matters before it is too late. This is a text cue check, not an AI review of the video or an endorsement.";
     }
-    public static final String HELP="Say read screen, next, previous, like this, follow this account, brand check, draft reply, pause, resume, quiet, or hide overlay. When I announce multiple controls, say like one or follow two. Use Android's assistant to open Grill Sergeant Assist for another voice command.";
+    public static final String HELP="Say start scanning for a quiet session, stop scanning to stop it, or results for a short summary. Optional manual commands are read screen, next, previous, like this, follow this account, brand check, draft reply, pause, resume, quiet, or hide overlay. Multiple manual targets need a number. Open Setup for optional voice input.";
 }

@@ -20,11 +20,11 @@ public final class AssistService extends AccessibilityService {
     private WindowManager manager; private WindowManager.LayoutParams layout; private LinearLayout panel;
     private TextView status; private TextToSpeech tts; private boolean speechReady,paused,collapsed,muted,listening;
     private android.content.SharedPreferences prefs;
-    private String pendingCommand; private long commandDeadline; private boolean automaticRead;
+    private String pendingCommand,voiceToken; private long commandDeadline; private boolean automaticRead;
     private Snapshot announced; private long announcedAt;
     private final Runnable commandTask=this::tryCommand;
     private final Runnable readTask=()->readScreen();
-    private boolean scanning,analysisInFlight;private String scanToken,scanPackage,scanFingerprint;
+    private boolean scanning,analysisInFlight,speakScanSummary;private String scanToken,scanPackage,scanFingerprint;
     private long scanStarted;private int scannedScreens,scannedItems,strongMatches,scanStalls,scanWindow;
     private final Set<String> seenScanContexts=new HashSet<>();
     private final LinkedHashMap<String,String> scanInputs=new LinkedHashMap<>();
@@ -67,9 +67,9 @@ public final class AssistService extends AccessibilityService {
         if(status!=null)status.setText(words);
         if(speechReady && tts!=null && !muted && !listening)tts.speak(words.substring(0,Math.min(words.length(),TextToSpeech.getMaxSpeechInputLength())),TextToSpeech.QUEUE_FLUSH,null,"gs-assist");
     }
-    void prepareVoice(){stopScan("Paused for explicit voice control.");listening=true;automaticRead=false;main.removeCallbacks(readTask);if(tts!=null)tts.stop();}
-    void voiceDone(){listening=false;}
-    void queueCommand(String words){pendingCommand=CommandPolicy.parse(words);commandDeadline=SystemClock.elapsedRealtime()+8000;main.removeCallbacks(commandTask);main.postDelayed(commandTask,600);}
+    String prepareVoice(){pendingCommand=null;main.removeCallbacks(commandTask);listening=true;if(scanning)stopScan("Paused for explicit voice control.");listening=true;voiceToken=UUID.randomUUID().toString();automaticRead=false;main.removeCallbacks(readTask);if(tts!=null)tts.stop();return voiceToken;}
+    void voiceDone(String token){if(token!=null && Objects.equals(token,voiceToken))listening=false;}
+    void queueCommand(String words,String token){if(token==null||!Objects.equals(token,voiceToken))return;pendingCommand=CommandPolicy.parse(words);commandDeadline=SystemClock.elapsedRealtime()+8000;main.removeCallbacks(commandTask);main.postDelayed(commandTask,600);}
     private void tryCommand(){
         main.removeCallbacks(commandTask);
         if(pendingCommand==null)return;
@@ -85,7 +85,7 @@ public final class AssistService extends AccessibilityService {
         if(cmd.equals("scan")){startScan();return;}
         if(cmd.equals("scan-stop")){stopScan("Stopped by you.");return;}
         if(cmd.equals("results")){scanSummary(true);return;}
-        if(cmd.equals("quiet")){muted=true;automaticRead=false;main.removeCallbacks(readTask);if(tts!=null)tts.stop();return;}
+        if(cmd.equals("quiet")){muted=true;speakScanSummary=false;automaticRead=false;main.removeCallbacks(readTask);if(tts!=null)tts.stop();return;}
         muted=false;
         if(cmd.equals("hide")){stopScan("Overlay hidden. Session stopped.");if(panel!=null){manager.removeView(panel);panel=null;}say("Overlay hidden. Open Grill Sergeant Assist by voice to return.");return;}
         if(cmd.equals("pause")){stopScan("Paused by you.");pause("Actions paused. Reading and navigation still work.");return;}
@@ -236,19 +236,26 @@ public final class AssistService extends AccessibilityService {
     }
     private int dp(int x){return Math.round(x*getResources().getDisplayMetrics().density);}
     void startScan(){
+        voiceToken=null;listening=false;pendingCommand=null;main.removeCallbacks(commandTask);announced=null;
         if(scanning){modelNotice("A session is already running.");return;}
         if(System.currentTimeMillis()<prefs.getLong("modelCooldownUntil",0)){modelNotice("Local AI is cooling down after a provider quota/error. Session not started.");return;}
         main.removeCallbacks(readTask);automaticRead=false;muted=true;if(tts!=null)tts.stop();
-        scanning=true;analysisInFlight=false;scanToken=UUID.randomUUID().toString();scanPackage=null;scanFingerprint=null;
+        scanning=true;analysisInFlight=false;speakScanSummary=prefs.getBoolean("scanSpeakSummary",true);scanToken=UUID.randomUUID().toString();scanPackage=null;scanFingerprint=null;
         scanStarted=SystemClock.elapsedRealtime();scannedScreens=0;scannedItems=0;strongMatches=0;scanStalls=0;seenScanContexts.clear();scanInputs.clear();scanFindings.clear();
         scanState="Quiet scanning started. Analysis and shortlisting only; no automatic likes/follows.";modelNotice(scanState);
         if(snapshot()==null){Intent open=getPackageManager().getLaunchIntentForPackage(lastSocialPackage);if(open!=null)try{startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}catch(RuntimeException ignored){}}
         main.removeCallbacks(scanTask);main.postDelayed(scanTask,800);
     }
     void stopScan(String reason){
+        voiceToken=null;pendingCommand=null;main.removeCallbacks(commandTask);announced=null;
         String endedToken=scanToken;boolean wasRunning=scanning;scanning=false;analysisInFlight=false;scanToken=null;scanInputs.clear();main.removeCallbacks(scanTask);scanState=reason;
         NanoActivity.cancelSession(endedToken);
-        if(status!=null)status.setText(reason);if(wasRunning)saveScanCounts();
+        if(status!=null)status.setText(reason);if(wasRunning){saveScanCounts();
+            if(speakScanSummary && !listening && speechReady && ((PowerManager)getSystemService(POWER_SERVICE)).isInteractive()){
+                String brief="Scan stopped. "+scannedScreens+" screens assessed; "+strongMatches+" strong text matches. No automatic likes, follows or replies. "+reason;
+                tts.speak(brief,TextToSpeech.QUEUE_FLUSH,null,"gs-scan-result");
+            }
+        }listening=false;
     }
     void modelNotice(String message){if(status!=null)status.setText(message);scanState=message;}
     void setModelCooldown(long millis){prefs.edit().putLong("modelCooldownUntil",System.currentTimeMillis()+Math.min(millis,7L*24*60*60*1000)).apply();}

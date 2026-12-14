@@ -69,7 +69,7 @@ public final class NanoActivity extends Activity {
             }else finishResult(null,"Local AI paused ("+cause.getClass().getSimpleName()+"). No automatic retry or account action.");
         }finally{if(done)closeModel();}
     }
-    private <T> T await(ListenableFuture<T> future,int seconds)throws Exception{pending=future;if(done){future.cancel(true);throw new CancellationException();}try{return future.get(seconds,TimeUnit.SECONDS);}finally{if(pending==future)pending=null;}}
+    private <T> T await(ListenableFuture<T> future,int seconds)throws Exception{pending=future;if(done){future.cancel(true);throw new CancellationException();}try{return future.get(seconds,TimeUnit.SECONDS);}catch(TimeoutException e){future.cancel(true);throw e;}finally{if(pending==future)pending=null;}}
     static void cancelSession(String token){NanoActivity a=active;if(a!=null && token!=null && token.equals(a.session))a.runOnUiThread(a::cancel);}
     private void cancel(){if(done)return;done=true;ListenableFuture<?> f=pending;if(f!=null)f.cancel(true);work.shutdownNow();closeModel();finish();}
     private void closeModel(){GenerativeModelFutures m=model;if(m!=null && closed.compareAndSet(false,true))m.getGenerativeModel().close();}
