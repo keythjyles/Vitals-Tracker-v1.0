@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 648,
+  "revision": 649,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20740,19 +20740,24 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261214-204700",
         "checkinEvent": "gs05-calendar-checkin-20261214-204700",
-        "delivery": "PENDING",
+        "delivery": "PARTIAL",
         "methodUseCommit": "abbf98c5e6fe633e7e02b5b106774512a487b35c",
         "checkinCommit": "1e988a13e373b2403d835724f5ece94ff53ff728",
         "receipts": {
           "methodUse": {
             "run": 49389974365,
             "job": 152011332059,
-            "status": "in_progress"
+            "status": 502,
+            "error": "invalid_service_response",
+            "presentInCurrentBoard": false
           },
           "checkin": {
             "run": 49389980555,
             "job": 152011294874,
-            "status": "in_progress"
+            "status": 200,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T20:52:53.819Z"
           }
         }
       },
@@ -21093,6 +21098,29 @@
           "youtube",
           "tiktok"
         ]
+      },
+      "sharedOperations": {
+        "status": "VERIFIED",
+        "stableMarker": "GS05 — 2026-12-14 21:51:47.996Z",
+        "revision": "AHj4eMRQ70yM4BE8eq2Yawn0q-TDj9VQvr1N-14IaGb-n_EvAqW8xtMR5O6lOTpXlsEuMRqhe2h120D5JBqVrvJbp_A_ivQwquvfPHWsemc",
+        "markerCount": 1
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261214-214700",
+        "checkinEvent": "gs05-calendar-checkin-20261214-214700",
+        "delivery": "PENDING",
+        "methodUseCommit": "7cde90000fbf72c96a3487a623b090d5293d11d3",
+        "checkinCommit": "033d76c9b1fc10a50f9c190d16d9f0e3acc99e96",
+        "receipts": {
+          "gs05-calendar-method-use-20261214-214700": {
+            "commit": "7cde90000fbf72c96a3487a623b090d5293d11d3",
+            "status": "PENDING"
+          },
+          "gs05-calendar-checkin-20261214-214700": {
+            "commit": "033d76c9b1fc10a50f9c190d16d9f0e3acc99e96",
+            "status": "PENDING"
+          }
+        }
       }
     }
   },
