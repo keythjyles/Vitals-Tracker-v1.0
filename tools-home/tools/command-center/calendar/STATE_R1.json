@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 522,
+  "revision": 523,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16662,7 +16662,7 @@
       "blockers": [
         "Facebook organic coverage, importer/tracker ingestion, independent review and native advertising suspension unverified."
       ],
-      "nextCondition": "Existing Engineering and authorized account owners retain repair; current Command receipt reconciliation pending.",
+      "nextCondition": "Reconcile the three exact Command requests with current board before any retry. Source and Shared Operations verified, tracker ingestion and independent review remain unverified. Existing owners and holds retained.",
       "providerEffects": {
         "publication": 0,
         "spending": 0,
@@ -16688,15 +16688,28 @@
         "methodUseCommit": "dba3debed6fb0c045e35ff33c810c6c5194240dc",
         "checkinCommit": "89bdcc254948ec2d33cda367dd86dfc5ad78c6d9",
         "recoveryMessageCommit": "a56bb2d2c2db03af549432b094745e24a409d1d7",
-        "delivery": "PENDING_EXACT_RECEIPTS",
+        "delivery": "RECONCILE_EXACT_EVENTS",
         "receipts": {
           "methodUse": {
             "run": 49270060147,
+            "job": 151585819680,
+            "status": 502,
+            "error": "github_board_unavailable",
             "persisted": null,
             "readbackVerified": false
           },
           "checkin": {
             "run": 49270068077,
+            "job": 151585799082,
+            "status": "LOGS_404_PENDING_RECONCILIATION",
+            "persisted": null,
+            "readbackVerified": false
+          },
+          "recoveryMessage": {
+            "run": 49270125892,
+            "job": 151585980834,
+            "status": 502,
+            "error": "github_board_unavailable",
             "persisted": null,
             "readbackVerified": false
           }
