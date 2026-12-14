@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 575,
+  "revision": 576,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18633,7 +18633,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T15:45:15.997Z",
       "leaseUntil": "2026-12-14T16:05:15.997Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -18660,7 +18660,70 @@
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
       },
-      "claimReconciliation": "First CAS 409, reread; own slot unclaimed; no provider action before claim."
+      "claimReconciliation": "First CAS 409, reread; own slot unclaimed; no provider action before claim.",
+      "completedAt": "2026-12-14T15:46:40.275Z",
+      "sourceReceipt": {
+        "documentId": "14I887XrQLE6r3C_agaKCKarTV-aEL_ihG5H2rXGGP64",
+        "title": "GS05 private Metricool source 20261214T154547232Z",
+        "revision": "AHj4eMRaNHa7EltPUa2fGDIAvpJ0thAUsacJbak8hp-q-t-gRWxBv_pK9LeY1mKbdlIu2OtCC2oSP0zFNKV1gFuM7lo_oSeJDKKuhGKCnI4",
+        "started": "2026-12-14T15:45:47.232Z",
+        "observedAt": "2026-12-14T15:45:48.915Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T15:45:48.113Z",
+          "instagram": "2026-12-14T15:45:48.915Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54652,
+        "sha256": "30c79b792133b385ff156d95a191e9f841c6a85d4623f7df70ba53a52329f5d8",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "matched": 162,
+        "matchedBaselineQty": 84525,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 112.0386666667,
+        "observedVpm": 0,
+        "limit": "Unchanged provider response; actual audience activity unknown."
+      },
+      "result": "FB/IG source collected once; both exact texts unchanged. Native private Doc text, permissions, parent and same-revision hash verified. First hash attempt lacked TextEncoder; pure JS SHA256 self-test and readback corrected without provider requery. Prior check-in verified; current requests committed; delivery pending.",
+      "blockers": [
+        "FB organic coverage, importer/tracker ingestion, independent review and native advertising suspension remain unverified."
+      ],
+      "nextCondition": "Verify exact method and check-in receipts. Existing owners reconcile intake and native coverage/ad suspension; no replay of source observation.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "boardRequests": {
+        "methodUseCommit": "ebfd85cf8ab91f293a848ac5d8dbf7daa961bf2c",
+        "checkinCommit": "312431f75642548d4962787b05b12d16cb09aca5",
+        "delivery": "PENDING"
+      }
     }
   },
   "dispatches": {
