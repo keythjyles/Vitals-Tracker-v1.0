@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat:GS-A0-20261214T193605256Z-1AF31075",
+  "sessionId": "GS-A0-20261214T193605256Z-1AF31075",
+  "event": {
+    "id": "household-phone-sms-unconfirmed-20261214-1af31075",
+    "type": "checkin",
+    "status": "PAUSED",
+    "text": "SIGNED GS-A0-20261214T193605256Z-1AF31075 | Owner explicitly requested a phone number be sent to household recipient by SMS. Native verified recipient route used, exact short body read back, single Send click. Saved outgoing SMS receipt says delivery unconfirmed / sms delivery unknown. Refresh and CheckReplies completed without confirmation. Private checkpointv17 preserves exact body, time, recipient and channel. No resend or fallback channel. Do not claim sent/delivered or definitely failed.",
+    "blockers": "Provider SMS outcome remains unknown. Actual recipient acknowledgment or matching provider receipt needed before any retry. Earlier card/account investigation limits remain unchanged.",
+    "nextAction": "Existing authorized communications continuation may reconcile the same saved receipt only. Preserve one-attempt dedupe and current paused card task; do not create a schedule/worker, repeat send, or treat saved app record as successful SMS delivery.",
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
