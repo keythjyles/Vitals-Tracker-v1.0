@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 548,
+  "revision": 549,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17284,7 +17284,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T12:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-121758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -17304,7 +17304,12 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Existing coordinator recovery; private production review reconciliation; no duplicate side effects."
+      "scope": "Existing coordinator recovery; private production review reconciliation; no duplicate side effects.",
+      "completedAt": "2026-12-14T12:38:00.858498Z",
+      "nativeRunId": "8834a036-2c18-8328-9e6f-e0af591f78c2",
+      "result": "Prior native execution completed; final private/Command writes unverified in its own result. Current recovery confirmed prior session last check-in still 11:40Z and registered review correspondence independently read; new release-thread effects attributed to separately claimed original intake, not this coordinator. No prior coordinator send or release intent found in registered threads; no replay. Board receipt absent; do not classify prior work DONE.",
+      "nextCondition": "Reconcile any later-discovered exact prior receipt without repeating effects; new bounded recovery only.",
+      "reconciledBy": "2026-12-14T13:39:32Z verified native history and board read"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T11:37:00.000Z": {
       "claimId": "distribution-calendar-20261214-113700-r312",
@@ -17632,6 +17637,31 @@
         "email": 0,
         "sms": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T13:17:58.000Z": {
+      "state": "RUNNING",
+      "claimId": "coord-calendar-recovery-20261214-131758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "nativeRunId": "c1ef585d-3eec-8333-a608-9b860ff3d5db",
+      "claimedAt": "2026-12-14T13:39:49Z",
+      "leaseUntil": "2026-12-14T13:59:49Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261214",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T13:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "0bdc7000dec768afeeccd5056a9f4a82ba381318",
+      "scan": {
+        "from": "2026-12-14T11:33:50Z",
+        "through": "2026-12-14T13:33:49Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "priorScanReconciled": true
+      },
+      "scope": "Existing coordinator bounded recovery, registered correspondence reconciliation, no provider side effects."
     }
   },
   "dispatches": {
