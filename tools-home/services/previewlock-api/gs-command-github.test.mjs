@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generateKeyPairSync,sign} from 'node:crypto';
+import {generateKeyPairSync,sign,createHash} from 'node:crypto';
 import {Readable} from 'node:stream';
 import {verifyCommandGithubIdentity,AI_AUDIENCE,REPOSITORY} from './gs-command-github-identity.mjs';
 import {HELPERS,REQUEST_ROOT,publicBoard,loadInitialImport,applyGithubBoardRequest,createGithubBoardBridge} from './gs-command-github.mjs';
@@ -8,6 +8,14 @@ import {emptyLedger,CommandError} from './gs-command.mjs';
 const keys=generateKeyPairSync('rsa',{modulusLength:2048});
 const jwk={...keys.publicKey.export({format:'jwk'}),kid:'fixture-key',alg:'RS256',use:'sig'};
 const now=1800000000;
+test('public instruction identity binds effective served bytes rather than stored historical instructions',()=>{
+ const s=emptyLedger();s.instructions='Old instructions';
+ const view=publicBoard(s,'fixture','Current — instructions');
+ assert.equal(view.instructionPolicy.sha256,createHash('sha256').update(view.instructions).digest('hex'));
+ assert.equal(view.instructionPolicy.bytes,Buffer.byteLength(view.instructions));
+ assert.notEqual(publicBoard(s,'fixture','Changed').instructionPolicy.sha256,view.instructionPolicy.sha256);
+ assert.equal(s.instructions,'Old instructions');
+});
 const claims=()=>({iss:'https://token.actions.githubusercontent.com',aud:AI_AUDIENCE,sub:'repo:'+REPOSITORY+':ref:refs/heads/main',
  repository:REPOSITORY,repository_id:'1122008805',repository_owner_id:'251250579',actor_id:'251250579',ref:'refs/heads/main',
  event_name:'push',workflow_ref:REPOSITORY+'/.github/workflows/gs-command.yml@refs/heads/main',runner_environment:'github-hosted',

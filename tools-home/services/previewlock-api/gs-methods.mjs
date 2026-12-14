@@ -14,6 +14,14 @@ const historicalCatalog = JSON.parse(readFileSync(new URL('../../tools/command-c
 const historicalDefinitions = new Map(historicalCatalog.methods.map(m => [m.id + ':' + m.version, m]));
 const exactDefinition = (id, version) => definitions.get(id)?.version === version ? definitions.get(id) : historicalDefinitions.get(id + ':' + version);
 const mediaKinds = new Set(['video','cover','narration','audio']);
+// Only the explicitly media-family criterion in delivery 1.1.0 can be N/A
+// for inspected non-media. The server validates attestations, not file bytes.
+const nonMediaFormats = new Map([
+ ['application/pdf', ['pdf']], ['text/plain', ['txt']],
+ ['text/markdown', ['md']], ['application/json', ['json']],
+ ['text/csv', ['csv']], ['text/javascript', ['js','mjs','cjs']],
+ ['text/x-python', ['py']], ['text/html', ['html']]
+]);
 const obj = v => v && typeof v === 'object' && !Array.isArray(v);
 const hash = v => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
 const nonempty = (v, max = 2000) => typeof v === 'string' && Boolean(v.trim()) && v.length <= max;
@@ -24,6 +32,23 @@ const need = (ok, code, status) => { if (!ok) throw new MethodsError(code, statu
 const reference = v => nonempty(v) && /^https:\/\//.test(v);
 const timestamp = v => typeof v === 'string' && Number.isFinite(Date.parse(v));
 function bounded(v) { need(obj(v) && Buffer.byteLength(JSON.stringify(v)) <= 16000, 'methods_invalid_evidence'); return structuredClone(v); }
+function inspectedNonMediaDelivery(use) {
+ const {target:t,evidence:e}=use, n=e.nonMediaInspection, d=e.downloadTest;
+ if(use.methodId!=='GS-METHOD-DELIVERY' || use.version!=='1.1.0' || !['document','code','script'].includes(t.kind))return false;
+ const extensions=nonMediaFormats.get(n?.mimeType);
+ return obj(n) && n.kind===t.kind && n.sha256===t.sha256 &&
+  nonempty(n.inspectionRef) && timestamp(n.observedAt) && Date.parse(n.observedAt)<=Date.parse(use.at) &&
+  safeFilename(t.name) && extensions?.includes(t.name.split('.').at(-1).toLowerCase()) &&
+  Number.isSafeInteger(t.bytes) && t.bytes>0 && e.targetBytes===t.bytes && e.outputName===t.name &&
+  reference(e.downloadUrl) && e.downloadUrl===t.url && obj(d) && d.url===t.url &&
+  ['provider-download','browser-attachment','recipient-download'].includes(d.surface) &&
+  nonempty(e.recipientRole,300) && d.accountRole===e.recipientRole && e.downloadAllowed===true && nonempty(e.downloadPermissionRef) &&
+  d.result==='PASS' && d.complete===true && d.bytes===t.bytes && d.sha256===t.sha256 &&
+  timestamp(d.observedAt) && Date.parse(d.observedAt)<=Date.parse(use.at) && nonempty(d.evidenceRef) &&
+  obj(e.physicalAndroid) && ['UNOBSERVED','PASS'].includes(e.physicalAndroid.status) &&
+  (e.physicalAndroid.status!=='PASS'||nonempty(e.physicalAndroid.evidenceRef)) &&
+  nonempty(e.providerFileId,300) && nonempty(e.providerFolderId,300) && nonempty(e.deliveryReceiptRef);
+}
 const methodState = state => state.methodLibrary ||= {schema:'GS-Methods-State-1', policy:null, acknowledgments:{}, uses:{}};
 export function methodsEnforced(state) { return state.methodLibrary?.policy?.enabled === true; }
 export function currentMethodContext() { return {libraryVersion:METHODS_VERSION, catalogSha256:METHODS_HASH}; }
@@ -189,7 +214,9 @@ export function applyMethodEvent(state, event, actor, now) {
   const criteria = exactDefinition(use.methodId,use.version)?.acceptance;
   need(criteria,'methods_historical_definition_required',409);
   need(Array.isArray(event.checks) && event.checks.length === criteria.length && new Set(event.checks.map(c=>c.criterion)).size === criteria.length && event.checks.every(c=>obj(c) && Number.isInteger(c.criterion) && c.criterion>=1 && c.criterion<=criteria.length && ['PASS','FIX','UNOBSERVED','NOT_APPLICABLE'].includes(c.result) && nonempty(c.evidenceRef)), 'methods_review_all_criteria_required');
-  const verified = event.readiness === 'PASS' && event.limits.length === 0 && event.checks.every(c=>c.result===(use.evidence.applicable===false?'NOT_APPLICABLE':'PASS'));
+  const verified = event.readiness === 'PASS' && event.limits.length === 0 && event.checks.every(c=>
+   c.result===(use.evidence.applicable===false?'NOT_APPLICABLE':'PASS') ||
+   (c.criterion===6 && c.result==='NOT_APPLICABLE' && inspectedNonMediaDelivery(use)));
   if(use.review)(use.reviewHistory ||= []).push(use.review);
   use.review = {reviewerId:who,at:now,fingerprint:use.fingerprint,readiness:event.readiness,reviewRef:event.reviewRef,checks:structuredClone(event.checks),limits:structuredClone(event.limits),verified};
  } else throw new MethodsError('methods_invalid_event');
