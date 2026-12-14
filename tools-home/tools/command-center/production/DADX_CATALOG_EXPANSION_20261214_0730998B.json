@@ -4,7 +4,7 @@
   "date": "2026-12-14",
   "shop": "0mbvzw-au.myshopify.com",
   "printifyShopId": "30136571",
-  "status": "DRAFT_SAVED_LISTING_EDITS_UNSAVED_BROWSER_CRASH",
+  "status": "DRAFT_SAVED_PUBLISH_BLOCKED_BROWSER_CDP",
   "existingShopifyProducts": 8,
   "existingProductsChanged": false,
   "launch": {
@@ -55,7 +55,7 @@
     "affectedTab": "1326863237",
     "crashMessage": "The tab's renderer crashed. Reload the tab before reading the page.",
     "autoReviewRejected": "Reload may discard non-trivial unsaved title/description/price/tag edits; no reload occurred.",
-    "safeReadAttempt": "Separate same-product read tab1326863244 also renderer crashed. Original tab preserved. Complete exact unsaved listing copy preserved in this record for lossless restoration.",
+    "safeReadAttempt": "Separate same-product read tab1326863244 renderer crashed. After exact durable checkpoint readback, its read-only reload (no unsaved edits) hit CDP prepare-tab timeout20s. Original editor untouched. Separate pre-existing lightweight product-list tab1326863230 then attach timedout20s. No page claimed recovered. Recovery tabs marked handoff.",
     "nextAction": "After verified checkpoint save/readback, recover only the reproducible crashed draft; do not create duplicate. Verify same Printify ID, restoredtitle/description9.99,4mockups,variant,shipping and no personalization before publish. Independentreview exact Shopify result required."
   },
   "collective": {
@@ -64,5 +64,15 @@
     "imported": false,
     "importRoute": "Merchant Import product buttons only. No agent import or recreation.",
     "salesRank": "not supplied; candidates are audience-fit, not proven demographic-specific best sellers."
+  },
+  "shopifyFinalRead": {
+    "productsCount": 8,
+    "precision": "EXACT",
+    "passwordProtectionEnabled": true
+  },
+  "independentReview": {
+    "status": "PENDING",
+    "reviewer": "/root/dadx_review",
+    "scope": "Exact checkpoint truth/economics/readiness; no visual-native review claimed while browser unavailable."
   }
 }
