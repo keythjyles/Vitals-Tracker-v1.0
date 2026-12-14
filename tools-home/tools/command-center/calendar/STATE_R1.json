@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 496,
+  "revision": 497,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15759,7 +15759,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T08:41:56Z",
       "leaseUntil": "2026-12-14T09:01:56Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261214",
@@ -15780,7 +15780,72 @@
         "coordinatorRunId": "c4ae2787-3af8-8322-9834-090cb830cdd4",
         "nativeStatus": "completed",
         "dispatch": "No replay of completed recovery slot"
-      }
+      },
+      "result": "15 held drafts/31 targets, zero enabled/approved. Signed foreground 133 replies all copies delivered, 222 follow-up Likes, >=4836 cumulative invitations. No native or external mutation by this worker.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "16a98f4f0ef227aa4a12f592033e2de9a1784b3a",
+          "job": 151506699815,
+          "rev": "01662940718b1d50000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "queueRead": {
+        "metricool": {
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          }
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "No CUA/browser or native Facebook controls among advertised namespaces; Metricool Facebook Ads only",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "originalActorReceipt": {
+        "lastCheckin": "2026-12-14T08:26:52.934Z",
+        "session": "GS-A0-20261212T204424963Z-65558BE3",
+        "combinedReplies": 133,
+        "cumulativeMinimum": 4836,
+        "followupLikes": 222,
+        "uncertainExcludedMax": 169,
+        "pendingReplyCopies": 0,
+        "p3LedgerBlob": "0445a6c8d603146623c08293a94dd54b5b87c1ec",
+        "email": "P3_OWNER_INBOX_VERIFIED_BY_ORIGINAL_ACTOR",
+        "coverage": "Older catalog incomplete, source still claimed by foreground actor"
+      },
+      "priorReceipt": {
+        "eventId": "distribution-calendar-checkin-20261214-073700-r307",
+        "status": "MATCHED_SAVED_BOARD_RECEIPT_AND_SESSION"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261214-083700-r308",
+        "commit": "f8f866cd386fe681bde209254c7067ad9f51759a",
+        "blob": "bb258f0153bf587c091e7349cacf6d95f2cd7631",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing engineering native binding repair; original operator retains audit and incremental report. No duplicate actions."
     }
   },
   "dispatches": {
@@ -18020,7 +18085,7 @@
     "recovery": "2026-12-14T08:34:15Z",
     "turkey": "2026-12-14T08:40:29Z",
     "resources": "2026-12-14T08:18:51Z",
-    "distribution": "2026-12-14T07:39:18Z",
+    "distribution": "2026-12-14T08:41:56Z",
     "catalog": "2026-12-14T01:16:45Z",
     "farm": "2026-12-14T06:57:43Z"
   },
