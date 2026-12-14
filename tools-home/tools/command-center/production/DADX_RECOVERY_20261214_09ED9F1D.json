@@ -111,7 +111,7 @@
     "printifyProductionFunding": "Verified Printify balance USD0.00 and no saved card. User's read-only billing approval is fulfilled; secure owner card entry remains. No card entry/save/charge/order by agent.",
     "commandRegistration": "Resolved: own registration and check-in actual persisted/readbackVerified receipts retained. No identity/worker/schedule/ownership change."
   },
-  "nextAction": "All approved launch work and exact-version independent live review complete. Keep public storefront open. Hand existing Printify billing page securely to owner for production card entry; no agent card/save/charge/order. Verify final Command check-in/coordination receipts before handoff. Resume only affected manufacturing-funding step when owner/platform evidence changes; no duplicate launch approvals or ordinary hourly alerts.",
+  "nextAction": "All approved launch work, independent live review, coordinator message and final own check-in have actual verified receipts. Keep public DadX open. Request secure owner takeover of prepared Printify billing page as last browser action. No card, payment or provider order by agent. Resume only the affected manufacturing-funding step after actual changed evidence within existing authority.",
   "preparedExactLaunchChanges": {
     "existingReferences": [
       "DADX-LAUNCH-FIXES-20261214-0730998B",
@@ -317,10 +317,10 @@
     },
     "remainingOwnerAction": "Secure owner entry of production card in existing Printify billing page; at-end browser takeover to owner. Eight Printify products require production funding.",
     "ownerHandoff": {
-      "status": "SECURE_BILLING_PAGE_PREPARED; TAKEOVER_TO_BE_REQUESTED_AS_LAST_STEP",
+      "status": "SECURE_BILLING_PAGE_PREPARED; TAKEOVER_IS_LAST_BROWSER_STEP",
       "page": "https://printify.com/app/account/payment/details",
       "reason": "Owner enters/saves production card securely; agent read-only billing approval does not authorize financial card entry, saving, charging or ordering.",
-      "scope": "Keep all approved storefront changes live, preserve existing Manual production hold; no broad new launch approval."
+      "scope": "Keep all approved storefront changes live and existing Manual production hold. No broad launch/read approval remains."
     }
   },
   "finalIndependentLiveReview": {
@@ -359,8 +359,13 @@
       "runId": 49417436957,
       "jobId": 152108672604,
       "eventId": "dadx-open-funding-handoff-20261214-09ed9f1d",
-      "requestedStatus": "PAUSED only manufacturing-funding step; storefront open",
-      "verification": "Check actual final workflow log and saved session before reporting handoff; request is not execution proof."
+      "status": "PAUSED only manufacturing-funding step; storefront open",
+      "persisted": true,
+      "readbackVerified": true,
+      "lastCheckin": "2026-12-14T23:15:58.621Z",
+      "receiptAt": "2026-12-14T23:16:11.298Z",
+      "boardRev": "01662a039b956b10000000338214c31",
+      "independentReadback": "Canonical public board saved own session status/summary/blocker/nextAction matched exact final check-in."
     }
   }
 }
