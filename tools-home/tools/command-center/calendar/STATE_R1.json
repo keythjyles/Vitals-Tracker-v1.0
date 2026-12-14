@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 448,
+  "revision": 449,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14084,7 +14084,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T04:51:09.278Z",
       "leaseUntil": "2026-12-14T05:11:09.278Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -14110,6 +14110,74 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-14T04:52:44.452Z",
+      "sourceReceipt": {
+        "documentId": "1BWHETrx-htGUOITwCVxHJX5N472QvdzXHNeXad2zipc",
+        "title": "GS05 private Metricool source 20261214T045149642Z",
+        "revision": "AHj4eMTp0GBdlSuVAiwtbcf_qWdDG-W_PPFiiEqt8XwiKLM-yJfGMNsRjTNoHp71pdhFlMjJCX3g9O241AdMWdNi7V9VrHAONbUsaT0VcGo",
+        "started": "2026-12-14T04:51:49.642Z",
+        "observedAt": "2026-12-14T04:51:51.336Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T04:51:50.665Z",
+          "instagram": "2026-12-14T04:51:51.336Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 160
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54018,
+        "sha256": "75202d9deda04e738a996510dd7ea01fbf75370fda3eaf4ab492b619b338fdc7",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 81772,
+        "matched": 160,
+        "matchedBaselineQty": 81772,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 62.295116666666665,
+        "observedVpm": 0,
+        "limit": "Provider retrieval interval only; actual native activity unknown."
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "result": "Due FB/IG source preserved. Instagram 160 Reels/81772 reported views; both responses identical over62.30min; Facebook no rows (coverage unavailable). Private source and Shared Operations readback verified, previous board method and check-in receipts confirmed. No production review assigned, no spend or release.",
+      "blockers": [
+        "FB organic coverage, importer platform guard, tracker ingestion, independent review and native ad suspension remain unverified."
+      ],
+      "nextCondition": "Existing Engineering and authorized account owners retain repair; reconcile exact current Command delivery receipts without replay.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261214-044700",
+        "revision": "AHj4eMQ0XYP7lLz0W_QXN5p8ixo-2Z5DTWYg1CmylNiryqMAZ5XzrD--6lpz58f4jxGW4JEH14qzcgvF3wRyx90ymLgRg-MgOXlWxOcYA14",
+        "verified": true
+      },
+      "boardRequests": {
+        "methodUseCommit": "6b9307426c0f8fc769209b613d50db9e5d3afce2",
+        "checkinCommit": "da28f04f1bdcc405edfd51cfea629fd399a6a6c1",
+        "delivery": "PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
       }
     }
   },
