@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 6,
+  "revision": 7,
   "activeChange": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -11,7 +11,7 @@
       "problemRef": "Independent baseline document_review_baseline_reproduction.json; live board served70404chars versus84018canonical source",
       "observedAt": "2026-12-14T17:21:54.045Z",
       "leaseUntil": "2026-12-14T17:41:54.046Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -59,6 +59,18 @@
             },
             "canaryTarget": "Isolated PR110 exacthead9562fb81ce297d57b353714a302d6a7dbaedc684; paused Storage prompt canary",
             "effectIntentRef": "Prepared state bca3c52 and exact config/prompt intent; preserve enabledfalse and all original settings"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-14T17:29:40.213Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "a61d8cd89bb81fa4efda16a8f08fd69511ffc333a35ac4b5f076574f19e6a187",
+            "readbackRef": "Exact GitHub candidate/tree readback,470service+19storagechecks and four finalhead hostedCI allSUCCESS; actual paused Storage native canary kept schedule/timing/enabledfalse and exact full original prompt suffix",
+            "executionRef": "Independent actual33focused+6adversarial tests; four finalhead CI runs49347030762/49347030769/49347030867/49347030794; native prompt canary saved/readback17:26:44Z",
+            "effectIntentRef": "Merge PR110 exact9562fb81 into existing main; existing gs-previewlock-api automatic deploy; activate only reviewed2Calendar mappings; nativeprojectfields remain incomplete until authenticated actual save/readback"
           }
         }
       ],
