@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 506,
+  "revision": 507,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16153,7 +16153,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T09:38:35Z",
       "claimTimeBasis": "provided execution observation",
       "leaseUntil": "2026-12-14T09:58:35Z",
@@ -16172,7 +16172,51 @@
         "nextPageToken": null
       },
       "scope": "Existing GS04 FB/IG production support only; all owner holds",
-      "recoveryObservation": "Latest recovery slot already claimed by coordinator; no dispatch."
+      "recoveryObservation": "Latest recovery slot already claimed by coordinator; no dispatch.",
+      "completionTimeBasis": "After actual Command read and immutable request readback; exact completion timestamp not asserted.",
+      "result": "Current live Command work queue remains four CORRECTIONS, unit4 Strong Enough BLOCKED. No changed authorized creator export or bound independent AV acceptance. Shared owner R7 intake already preserved and routed; no competing edit. Coordinator current recovery slot already claimed, no dispatch. New per-post package requirements preserved.",
+      "boardRead": {
+        "commit": "3cafc3dd311e400355f5f8a92d0aa95f52c1e017",
+        "pushRun": 49256615085,
+        "jobId": 151539862945,
+        "revision": "0166294d3c5699e0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r98",
+        "commit": "f3c58f9b3caffd4213ee215a2051f1c67831ad30",
+        "runId": 49246726550,
+        "jobId": 151506449528,
+        "status": "502_NOT_OBSERVED_IN_FRESH_BOARD",
+        "providerStatus": 502,
+        "persisted": null,
+        "readbackVerified": false,
+        "observedOwnLastCheckin": "2026-12-14T07:49:08.129Z",
+        "replayed": false
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r99",
+        "commit": "5da7fd0ba031a5f4e1dbc331e572af8062ff0e69",
+        "blob": "020392c17462d803d6b7ea427dcd60fd360a8070",
+        "runId": 49257220780,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "jobId": 151541934616
+      },
+      "blockers": [
+        "Strong Enough original private local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent audiovisual acceptance"
+      ],
+      "nextCondition": "Existing authorized creator/export actor completes exact saved recipe output and independently verifies active family and recipient download; bound reviewer resolves exact-version AV defects. Preserve failed R98 request, reconcile R99 delivery, no retry of uncertain/denied operations.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
