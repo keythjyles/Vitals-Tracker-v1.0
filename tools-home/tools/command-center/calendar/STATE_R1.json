@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 608,
+  "revision": 609,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19651,7 +19651,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T18:33:50Z",
       "leaseUntil": "2026-12-14T18:53:50Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261214",
@@ -19667,7 +19667,40 @@
         "complete": true,
         "scope": "Own recovery domain; five calendars observed in same window",
         "coalescedRoutineRange": "2026-12-14T17:17:58Z"
-      }
+      },
+      "completedAt": "2026-12-14T18:41:42.528Z",
+      "nativeRunId": "ad5be256-e8ec-832e-bddf-d983595bb14e",
+      "result": {
+        "summary": "Recovery and bounded health review executed; no external side effects or competing dispatch. Both review providers reconciled, one authenticated acknowledgment captured; no new approval. Board check-in and private checkpoint verified.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261214-183350",
+          "sourceCommit": "2605407c555efe7cfbb7cd54a1652cbf0badc010",
+          "jobId": 151915735813,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-14T18:41:31.730Z",
+          "rev": "016629c643062c20000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261214-181758",
+        "healthCommit": "182a01495c592a28dc854abe5e8f7e6c14d57847",
+        "blockerRegisterCommit": "c8b2b17648d281b24c7d82929a1ad324c0d11081",
+        "privateCheckpointRef": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261214-183350",
+        "privateCheckpointReadbackVerified": true,
+        "methodCounts": {
+          "acknowledged": 38,
+          "registered": 145,
+          "verifiedUses": 100,
+          "totalUses": 166,
+          "productionArtifactsWithEvidence": 0
+        }
+      },
+      "blockers": [
+        "Original improvement acceptance report delivery UNKNOWN; no repeat send",
+        "Native project authentication and independent background activation unverified",
+        "Resource receipt reconciliation outstanding",
+        "DadX funding and provider acceptance, group cover controls and physical device acceptance outstanding"
+      ],
+      "nextCondition": "Reconcile original receipts and controlled acceptance under same action references; continue authorized eligible due work, preserve external approval and stop boundaries."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-14T18:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261214-184200-r108",
@@ -22310,7 +22343,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T18:24:52Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T16:33:48Z",
+    "recovery": "2026-12-14T18:33:50Z",
     "turkey": "2026-12-14T17:43:15Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-14T18:41:56Z",
