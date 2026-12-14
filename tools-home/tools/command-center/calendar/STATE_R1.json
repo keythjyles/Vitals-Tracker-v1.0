@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 526,
+  "revision": 527,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16758,7 +16758,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T11:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r92-20261214-112700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -16783,7 +16783,59 @@
         ]
       },
       "scope": "Bounded existing engineering support only",
-      "recovery": "Coordinator enabled; previous run completed, prior supported route returned inline-only; no duplicate invocation; preserve other owner barriers."
+      "recovery": "Coordinator enabled; previous run completed, prior supported route returned inline-only; no duplicate invocation; preserve other owner barriers.",
+      "result": "R92 due read-only support performed: verified prior R91 PUSH receipt and current board snapshot. Independently parsed two existing archived native source texts; both exact nested IG and FB result strings match, IG162 unique IDs and 84525 IGRE23 views, matched gain0 across122.31665 minutes. FB absent, not measured zero. No independent SHA256 recomputation or new analytics request. Original designated implementation owner paused; no newly accepted repairs. Existing credit, storage and release holds preserved. Exact check-in committed and read back; current delivery pending.",
+      "sourceCoverage": {
+        "boardRev": "01662963e47388e0000000338214c31",
+        "boardReadCommit": "6457f5bc8d07835528ba74dacb67bf9458487faf",
+        "boardReadJob": 151608188701,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOpsModified": "2026-12-14T11:21:28.528Z",
+        "sourceObservedAt": "2026-12-14T10:54:29.210Z",
+        "previousSourceObservedAt": "2026-12-14T08:52:10.211Z",
+        "sourceBytes": 54652,
+        "facebookRows": 0,
+        "instagramRows": 162,
+        "instagramIGRE23Sum": 84525,
+        "matchedRows": 162,
+        "matchedGain": 0,
+        "intervalMinutes": 122.31665,
+        "rawNestedResponsesEqual": true,
+        "independentSourceRehash": false,
+        "resourceReportedCreditsRemaining": 456,
+        "actorAttribution": "UNVERIFIED",
+        "globalContainment": "UNVERIFIED"
+      },
+      "priorCheckinReconciliation": {
+        "eventId": "gs002-checkin-r91-20261214-102409",
+        "job": 151568092185,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T10:26:47.633Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r92-20261214-112700",
+        "commit": "7465380d4ffdebf0040c5746508929c09d497025",
+        "blob": "9465bff9e84c6b74a8400550809f47f52430fc67",
+        "workflowRun": 49276807388,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Exact original-owner implementation repair, archive replay, positive FB coverage, compatible cohort metrics and independent Android acceptance; preserve storage p05 barrier and release scope. No duplicate dispatch or provider action.",
+      "providerEffects": {
+        "newAnalyticsQueries": 0,
+        "newCreditCalls": 0,
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0
+      }
     }
   },
   "dispatches": {
