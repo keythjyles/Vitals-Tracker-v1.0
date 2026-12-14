@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 592,
+  "revision": 593,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19244,7 +19244,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T17:38:57Z",
       "leaseUntil": "2026-12-14T17:58:57Z",
       "claimTimeBasis": "Actual run context; commit follows",
@@ -19265,7 +19265,91 @@
       "scope": "Read-only release monitoring; 08 community pass previously attempted and blocked; no concurrent foreground source actions",
       "recovery": {
         "dispatch": "WITHHELD_UNKNOWN_CURRENT_TARGET_RUN_STATE"
-      }
+      },
+      "result": "Fresh Metricool 15 held drafts, 31 destinations (1FB/10IG/10YT/10TT), zero enabled; IG autoPublish false. Exact release approval register read and empty. Current signed foreground grand report reconciled: 184 replies, 343 Likes, minimum 5361 invitations, including older recovered evidence; owner inbox verified per original actor. No new native effect or report email. No new community window.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "e0eeaee5f6e304833cbd6e2ec4cb4aa10d901393",
+          "job": 151870250304,
+          "rev": "016629b82d207120000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T00:00:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          },
+          "allIgAutoPublishFalse": true
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "All advertised namespaces; no CUA/browser or native organic FB comment/like/invite/pin/planner controls",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "originalActorReceipt": {
+        "session": "GS-A0-20261212T204424963Z-65558BE3",
+        "lastCheckin": "2026-12-14T17:28:52.790Z",
+        "grandLedgerBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "recordedGrandTotals": {
+          "publicReplies": 184,
+          "commentLikes": 343,
+          "minimumInvitations": 5361
+        },
+        "activityCutoff": "2026-12-14T12:31:23.577Z",
+        "email": "OWNER_INBOX_VERIFIED per original actor",
+        "pendingUncertainInvitationsExcluded": 5
+      },
+      "improvement": {
+        "policyRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "650372a9cbac370e6090c211e94b4f40d59a841d",
+        "registryBlob": "b09721f03145b4d2d1d739cc6f7d61a515fdbbd5",
+        "stateBlob": "1bde15bce43551c3d0e2efcc5df1d7277c98e744",
+        "realUse": "Date-bound report reconciliation and fresh exact approval check; existing native binding defect routed in own checkin, no competing rollout."
+      },
+      "priorReceipt": {
+        "eventId": "distribution-calendar-checkin-20261214-153700-r316",
+        "job": 151821316603,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T16:36:53.792Z"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261214-173700-r317",
+        "commit": "361ee940cd93ce8d149feb8cee827ffb5b4bd998",
+        "run": 49350901072,
+        "status": "REQUEST_COMMITTED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator native binding and original uncertainty reconciliation; no duplicate report or provider effects."
     }
   },
   "dispatches": {
