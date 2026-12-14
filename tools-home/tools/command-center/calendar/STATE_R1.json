@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 491,
+  "revision": 492,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15652,7 +15652,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T08:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-081758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -15671,7 +15671,87 @@
         "through": "2026-12-14T08:34:15Z",
         "complete": true
       },
-      "scope": "Existing coordinator recovery and registered production review reconciliation; no release or spending."
+      "scope": "Existing coordinator recovery and registered production review reconciliation; no release or spending.",
+      "completedAt": "2026-12-14T08:40:30.639Z",
+      "completionTimeBasis": "Latest actual provider response timestamp",
+      "result": {
+        "calendar": {
+          "fiveDomainScans": true,
+          "currentSlotClaimVerified": true,
+          "otherOwnerCursorsUnchanged": true,
+          "noDispatch": true,
+          "nativeStorageDisabledConfirmed": true
+        },
+        "productionReview": {
+          "agentMailMessages": 5,
+          "gmailMessages": 7,
+          "newMessageIds": 0,
+          "newQualifyingFeedback": 0,
+          "newReleaseApproval": 0,
+          "privateCheckpointReadbackVerified": true,
+          "gmailFullBodyCoverage": "Not independently established from returned shape"
+        },
+        "dailyActivity": {
+          "date": "2026-12-13",
+          "priorSentVerified": true,
+          "resent": false
+        },
+        "resourceEscalation": {
+          "reference": "GS-RESOURCE-ESCALATION-20261214-VIDIQ20",
+          "gs05Acknowledged": true,
+          "boardEvent": "gs05-vidiq20-containment-20261214-074700",
+          "remaining": 476,
+          "sourceObservedAt": "2026-12-14T08:18:51Z",
+          "furtherDebitObserved": false,
+          "actorAttribution": "UNVERIFIED",
+          "globalContainment": "UNVERIFIED"
+        },
+        "mediaIntake": {
+          "reference": "GS-5TA-R7-READY-20261214-081757",
+          "privateSourceAckRouteReceiptsObserved": true,
+          "existingOwnerRetained": true,
+          "fullPackageApproval": false
+        },
+        "weekly": {
+          "signedCarePrepared": true,
+          "expensePayEvidencePending": true,
+          "carrierReconciliation": false
+        },
+        "commercial": {
+          "lastWatchdogInstalledCount": 0,
+          "criticalMilestonesUnresolved": true,
+          "nativeOversightIncomplete": true
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "recordedUses": 160,
+          "verified": 100
+        },
+        "command": {
+          "boardReadCommit": "9814c1f8c9c43fa751a7242593e59dff75688cc4",
+          "boardReadJob": 151503720465,
+          "eventId": "coord-calendar-checkin-20261214-083415",
+          "commit": "cadfca820aa8321e053488b94f1a99cb5e95f1d2",
+          "workflowRunId": 49246271872,
+          "jobId": 151504947461,
+          "status": "PENDING",
+          "persisted": null,
+          "readbackVerified": false
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "ownershipChanges": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Command delivery job still in progress and log unavailable; reconcile exact event, do not duplicate.",
+        "Credit attribution and global containment, original Storage finalization, carrier/payment reconciliation, native commercial oversight, exact package readiness remain incomplete."
+      ],
+      "nextAction": "Reconcile exact pending Command receipt; existing owners retain repairs, weekly deadline, release gate and Storage pause; process only new authenticated registered feedback with shared CAS."
     }
   },
   "dispatches": {
