@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 395,
+  "revision": 396,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12434,6 +12434,34 @@
         "spending": 0,
         "scheduling": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/catalog/2026-12-14T00:30:00.000Z": {
+      "claimId": "gs-daily-catalog-20261214-003000-r1",
+      "actorAutomationId": "Automation_f133af10d8308191b453d665715f92c6",
+      "actorSessionId": null,
+      "actorLabel": "GS Daily Catalog Growth (unmapped board writer)",
+      "actionId": "catalog",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T01:16:45Z",
+      "leaseUntil": "2026-12-14T01:36:45Z",
+      "slotStart": "2026-12-14T00:30:00.000Z",
+      "providerEventId": "74bdda75ccd740869c7c5b4501afc20a_20261214T003000Z",
+      "calendarId": "c09ccc48e399ef7a9b90ca3a8d9441c303c6aee31e7427925915493c21e54047@group.calendar.google.com",
+      "inputEventVersion": "\"3594233530580350\"",
+      "coalescedRoutineSlots": [
+        "2026-12-13T00:30:00.000Z"
+      ],
+      "scope": "FB/IG analytics and source-bound conversion outcomes only; no commerce ownership.",
+      "recovery": "Prior inline-only dispatch terminal; native run lookup unavailable (404), no unresolved own claim or provider write. Existing scheduled actual actor reads only.",
+      "boardRead": {
+        "job": 151313294401,
+        "rev": "016628d4a3f85d40000000338214c31",
+        "authority": "COMMAND",
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      }
     }
   },
   "dispatches": {
@@ -13257,6 +13285,12 @@
       "nativeRunId": null,
       "limit": "Actual scheduled run context; native automation get returned 404. Previous target dispatch COMPLETE_INLINE, no provider effects reported. Read-only work only.",
       "status": "READ_DUE_CLAIMED_BLOCKED"
+    },
+    "Automation_f133af10d8308191b453d665715f92c6": {
+      "at": "2026-12-14T01:16:45Z",
+      "actualExecution": true,
+      "boardWriter": "UNMAPPED",
+      "scope": "catalog"
     }
   },
   "notes": [
