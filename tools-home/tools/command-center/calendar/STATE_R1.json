@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 485,
+  "revision": 486,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15422,7 +15422,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T07:48:19.181Z",
       "leaseUntil": "2026-12-14T08:08:19.181Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -15450,6 +15450,90 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-14T07:50:10.677Z",
+      "sourceReceipt": {
+        "documentId": "1UyvlUbeQA7JPkQ__F52P23CQJsVlx3vP0uzjjSrJdtE",
+        "title": "GS05 private Metricool source 20261214T074843838Z",
+        "revision": "AHj4eMRsjoKxVVwGWpiPh9Lz1DlDhWsRsFXV2_aMcZwdPD2OVjLpaF6YGRwJOtehyZvYnnMkzIGEXsjWYg62EixOe5ju4-_VdIbaK98kRB0",
+        "started": "2026-12-14T07:48:43.838Z",
+        "observedAt": "2026-12-14T07:48:45.593Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T07:48:44.581Z",
+          "instagram": "2026-12-14T07:48:45.593Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 160
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54018,
+        "sha256": "e383b1af2322d92f01df1edaca7eaee97752c6356b989c2e3bb1db32d66adedf",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 81772,
+        "matched": 160,
+        "matchedBaselineQty": 81772,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 61.73395,
+        "observedVpm": 0,
+        "limit": "Provider retrieval interval only; actual native activity unknown."
+      },
+      "result": "FB/IG source privately saved and verified; IG160/81772 unchanged over61.73min; FB no rows (coverage unavailable). Previous board receipts verified. No assigned production review. No vidIQ or YT/TT queries, spend or release. Resource escalation acknowledged and own actual receipts supplied to coordinator; wider actor attribution unverified.",
+      "blockers": [
+        "FB organic coverage, importer guard, live tracker ingestion, independent review, native advertising suspension and account-wide vidIQ invocation attribution unverified."
+      ],
+      "nextCondition": "Original Engineering/authorized account and usage owners retain repair and attribution; reconcile exact current Command receipts without replay.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261214-074700",
+        "revision": "AHj4eMR_8yconJEZ-kwx6vvWi075dnYNmX_n7rCTSN7CLkDb7pxB40U6Rcxr9n3IUGGcROZNsAV_OprBi4zEYZvCP_XkJVScXvXMWrEEnbs",
+        "verified": true
+      },
+      "boardRequests": {
+        "methodUseCommit": "d8c46dcd46ffa478f9337b0cf2d6c21750261709",
+        "resourceMessageCommit": "d8bb9168ec7597481a2bec98ece07f3f4efa8f81",
+        "checkinCommit": "c43602a5b4edfc01f505ce9874a7b99aaed812dd",
+        "delivery": "PENDING"
+      },
+      "resourceEscalation": {
+        "reference": "GS-RESOURCE-ESCALATION-20261214-VIDIQ20",
+        "priorReportedCharges": 20,
+        "chargeCount": 4,
+        "chargeAtUtc": "2026-12-14T06:55:00Z",
+        "actorAttribution": "UNVERIFIED",
+        "ownCurrentVidIQCalls": 0,
+        "ownCurrentSuspendedPlatformCalls": 0,
+        "priorOwnSourceQueriesOnly": [
+          "facebook",
+          "instagram"
+        ],
+        "noGlobalContainmentClaim": true
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
       }
     }
   },
