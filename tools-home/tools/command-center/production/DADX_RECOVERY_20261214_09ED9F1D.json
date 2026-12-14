@@ -105,7 +105,7 @@
     "theme": "Exact named Helio publication confirmation pending per existing source; no live publication or password action",
     "commandRegistration": "RESOLVED registration job152080345672 and actual owncheckin job152082354748 both persisted=true/readbackVerified=true. Owner stop/focus message job152084354316 persisted/readbackVerified."
   },
-  "nextAction": "Await exact pending responses. On approval re-read currentstate, execute only approved catalog/copy/stock corrections, independent reread/review, namedHeliopublication/password removal and order-freepubliccheckout test. Read-onlybilling only if actual narrow approval; owner handles any requiredcardentry. No continuousbackgroundexecutionclaim.",
+  "nextAction": "Execute exactly owner-approved catalog corrections, independent exact-state review, savedHeliopublication/password change/publiccheckoutverification. Separate read-onlyPrintifybilling remains pending; no cardentry/charge/order.",
   "preparedExactLaunchChanges": {
     "existingReferences": [
       "DADX-LAUNCH-FIXES-20261214-0730998B",
@@ -147,9 +147,15 @@
       "inventoryPolicyChange": "DENY whenoutofstock; preserve actualtrackedstock, prices, images, supplierlink/allothercopy"
     },
     "theme": "Publish savedHelio theme190372151395 rollout30638179 after prerequisites and independent corrected-state readback, remove storefrontpassword, verify anonymouscart/checkout withoutorder.",
-    "status": "EXACT_TWO_QUESTIONS_ASKED_IN_CURRENT_CHAT_PENDING_ACTUAL_RESPONSE",
+    "status": "OWNER_APPROVED_EXACT_PACKAGE",
     "billingReference": "DADX-PRINTIFY-BILLING-READ-20261214-09ED9F1D",
-    "billingScope": "Read-only existingPrintifybillingpage forproductionfunding; no cardentry/charge/order, no workaround of automaticapprovalrejection."
+    "billingScope": "Read-only existingPrintifybillingpage forproductionfunding; no cardentry/charge/order, no workaround of automaticapprovalrejection.",
+    "approval": {
+      "source": "Current conversation request_user_input_async call_51ed03c657d848458dfd68a76ddc02e1 question0",
+      "response": "Approve this exact DadX launch package",
+      "scope": "Exact four holds; walletfauxleather/fixed; unavailable sunglasses0→39.99; remove4newtool externalcustomizerparagraphs andoutofstockDENY; publishsavedHelio; removepassword; checkouttestwithoutorder",
+      "billingInspection": "NOT_INCLUDED; separatequestion1pending"
+    }
   },
   "ownerNotification": {
     "stableRef": "DADX-FINAL-LAUNCH-20261214-09ED9F1D",
