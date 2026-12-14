@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 625,
+  "revision": 626,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20329,9 +20329,39 @@
           "facebook",
           "instagram"
         ],
-        "status": "QUERYING",
+        "status": "SOURCE_WRITTEN",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
         "preflightReconciliation": "Prior Docs read returned explicit 429 before any Metricool query; no provider collection effects. Reuse same intent and known exact metrics."
+      },
+      "sourceReceipt": {
+        "documentId": "1l-RDsd3X_lFH2zAluxKh-ps5fF12PbQRt7ok1QATcsg",
+        "title": "GS05 private Metricool source 20261214T195206296Z",
+        "revision": "AIABs581m0OSeh6pbxe1f4e3OohD5UG6kxaMpEDs6oYIW1oxUUsN8EENRu2T-mQpjWcgxZCdR0cJJsWwFjKThdO7j8rIdfEcxZ1mijjFkiA",
+        "started": "2026-12-14T19:52:06.296Z",
+        "observedAt": "2026-12-14T19:52:40.660Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T19:52:39.539Z",
+          "instagram": "2026-12-14T19:52:40.660Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "bytes": 54643,
+        "sha256": "a3f8791ebca123f7ec4524b6b859d0cd62fb6c60e622865fdf4a58f651731fd6",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2,
+        "readError": null
+      },
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "validViewRows": 162,
+        "limit": "Aggregate comparison only, actual activity unknown; FB missing rows not zero."
       }
     }
   },
