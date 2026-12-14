@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 455,
+  "revision": 456,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14234,7 +14234,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T05:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-051758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -14253,7 +14253,77 @@
         "through": "2026-12-14T05:33:49Z",
         "complete": true
       },
-      "scope": "Existing coordinator recovery and registered production review reconciliation; no release or spending."
+      "scope": "Existing coordinator recovery and registered production review reconciliation; no release or spending.",
+      "completedAt": "2026-12-14T05:40:18.754Z",
+      "result": {
+        "calendar": {
+          "fiveDomainScans": true,
+          "currentSlotClaimVerified": true,
+          "otherOwnerCursorsUnchanged": true,
+          "workerNativeStatusReadRecovered": true,
+          "catalogDec13NativeCompleted": true,
+          "noDispatch": true
+        },
+        "productionReview": {
+          "registeredAgentMailAndLegacyGmailReconciled": true,
+          "agentMailMessages": 5,
+          "gmailMessages": 7,
+          "newQualifyingFeedback": 0,
+          "newReleaseApproval": 0,
+          "privateCheckpointReadbackVerified": true
+        },
+        "dailyActivity": {
+          "date": "2026-12-13",
+          "priorSentVerified": true,
+          "resent": false
+        },
+        "commercial": {
+          "installedCount": 0,
+          "countPrecision": "EXACT",
+          "criticalMilestonesUnresolved": true,
+          "prospectCountLastLedger": 34,
+          "nativeMonitoringIncomplete": true
+        },
+        "weekly": {
+          "signedCarePrepared": true,
+          "expensePayEvidencePending": true,
+          "registeredThreadsUnchanged": true,
+          "currentSubmissionDeskEntryFound": false,
+          "scopedAgencyGmailSearchReturned": 0,
+          "carrierAndPayFullReconciliation": false,
+          "latestWeeklyNativeRunCompleted": true
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "recordedUses": 159,
+          "verified": 100
+        },
+        "command": {
+          "boardReadCommit": "19aff2c124eba3192972f55f040f33a32b26b7bc",
+          "receiptVerified": true,
+          "commit": "af9fb1c2e792d4870067a7198954678dc178c530",
+          "workflowRunId": 49221070036,
+          "jobId": 151422642640,
+          "eventId": "coord-calendar-checkin-20261214-053349",
+          "revision": "016629179784fb70000000338214c31",
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-14T05:40:02.871Z"
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "ownershipChanges": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Native worker run read recovered, but existing inline-only activation route unchanged; no competing dispatch. Storage unresolved operation barrier retained.",
+        "Full carrier/payment, commercial native monitoring and original implementation/independent AV and Android acceptance gaps remain."
+      ],
+      "nextAction": "Preserve original owners, exact release holds, current weekly deadline and open feedback cursor. Existing workers reconcile actual receipts and missed due slots; no repeat of uncertain operations."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T04:37:00.000Z": {
       "claimId": "distribution-calendar-20261214-043700-r305",
