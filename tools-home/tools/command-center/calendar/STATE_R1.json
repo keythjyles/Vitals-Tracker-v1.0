@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 426,
+  "revision": 427,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12957,6 +12957,17 @@
         "publication": 0,
         "spending": 0,
         "newAnalyticsQueries": 0
+      },
+      "deliveryReconciliation": {
+        "checkin": {
+          "eventId": "gs002-checkin-r83-20261214-012700",
+          "sourceCommit": "d1c99d1430459d7bed0c5f419829faafe863eb79",
+          "job": 151351163600,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-14T02:30:19.920Z"
+        },
+        "scope": "Exact PUSH and current board saved session verified; no implementation acceptance."
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T02:17:58.000Z": {
@@ -13370,7 +13381,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T02:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r84-20261214-022700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -13393,7 +13404,42 @@
         "nextPageToken": null
       },
       "scope": "Existing source-bound engineering support; no competing implementation, rebuild, deployment, publication or spend",
-      "recovery": "Coordinator peek confirms native completed 02:42:14Z; prior inline-only route unchanged, no duplicate dispatch."
+      "recovery": "Coordinator peek confirms native completed 02:42:14Z; prior inline-only route unchanged, no duplicate dispatch.",
+      "result": "R84 bounded due engineering read completed. R83 exact PUSH and current Command saved session verified; four main source blobs unchanged. Latest GS05 archived source receipt reports identical IG totals and absent FB rows; not independently rehashed this run. Current original owner remains PAUSED, GS-002 OPEN. No repeat query, tests, dispatch, provider write, generation, release or expenditure. Exact R84 check-in committed/readback verified; Command delivery pending.",
+      "sourceCoverage": {
+        "boardRev": "016628f2c93a9410000000338214c31",
+        "boardReadJob": 151371564501,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sourceObservedAt": "2026-12-14T02:46:14.950Z",
+        "reportedSourceBytes": 54018,
+        "reportedSourceSha256": "c2b39e8afa13ab35cb8c6747b51bf821a28675698b7b582dfdb546b9e6865f66",
+        "independentSourceRehash": false,
+        "facebookRows": 0,
+        "instagramRows": 160,
+        "instagramIGRE23Sum": 81772,
+        "parserBlob": "bd681eda0707a800bc87d791a9bb163924de15a6",
+        "mapperBlob": "d30eca028eaba53189d9d444b5ee7cbea5d4f68f",
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "appBlob": "aa1ca4f2d933559d84e54dddc65744e50740c698"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r84-20261214-022700",
+        "commit": "e5c6280967285b99214aa5171b6df33a7f9b57c2",
+        "blob": "5c02ea2eb3fd6690e104c5f63aac4d4a2e94cf6f",
+        "status": "COMMITTED_DELIVERY_PENDING"
+      },
+      "nextCondition": "Existing original engineering owner integrates prior fixes, verifies archive replay and positive FB input; independent Android acceptance. Reconcile exact R84 receipt without replay.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "newAnalyticsQueries": 0
+      }
     }
   },
   "dispatches": {
@@ -15381,7 +15427,7 @@
   "actionCursors": {
     "campaigns": "2026-12-14T02:43:24.276Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-14T02:25:34Z",
+    "engineering": "2026-12-14T03:23:39.726Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T02:33:48Z",
     "turkey": "2026-12-14T02:44:04Z",
