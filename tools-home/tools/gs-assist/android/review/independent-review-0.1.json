@@ -1,0 +1,221 @@
+{
+  "schema": "GS-Assist-Independent-Review-0.1",
+  "reviewedAtUtc": "2026-12-14T11:36:14.295783+00:00",
+  "reviewer": "Independent temporary reviewer /root/ig_research_review; not the creator; no persistent worker or schedule created.",
+  "result": "READY_FOR_CONTROLLED_DEVICE_TEST",
+  "scope": "Exact local Java, manifest, resources, build instructions, pure policy tests, signed development APK, build receipt and README. Readiness means a compiled prototype suitable for controlled read-first device acceptance; it does not establish production readiness or real-phone behavior.",
+  "artifactVersion": "0.1; com.grillsergeant.assist; minSdk26; targetSdk36",
+  "reviewedFiles": [
+    {
+      "path": "README.md",
+      "bytes": 8702,
+      "sha256": "df2ce8d7d8c925c34d6bbf4a59d936fd096b6fa8e9535a5a94d1ec37fe29cb0e"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "bytes": 1378,
+      "sha256": "f6da02a3ecdb65afd1a5c47eda91f6f74da5e30e5aa2d3fc948994ddf6e1f27f"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/AssistService.java",
+      "bytes": 21949,
+      "sha256": "7394dfa0a0fbd9e1c60a4311dc8cec90d562facf4d7b3962b019bd132b570ba7"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/CommandPolicy.java",
+      "bytes": 5171,
+      "sha256": "771249cca719d56547e215f93a9b426d9de9bde41fe277ed50798073403cbc90"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/MainActivity.java",
+      "bytes": 5950,
+      "sha256": "357f4497bbad9bebefc3791d6fb6164194853c8b41d35f868e04dcd790d1ae2f"
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "bytes": 347,
+      "sha256": "a2278bc4ddb2ff1797167bc2d0205009d99320f648343c4564395242521ba95c"
+    },
+    {
+      "path": "app/src/main/res/xml/assist_service.xml",
+      "bytes": 627,
+      "sha256": "ba79244db0f70ad76a8edc90621139cf6936eac26fcf7e99ff109b050eb799ef"
+    },
+    {
+      "path": "build.sh",
+      "bytes": 6517,
+      "sha256": "cf423e91dcd90200b0c87e02b647ef68ccd2e05ad6d7d1d84d9c3a9f1b6fa7ea"
+    },
+    {
+      "path": "tests/PolicyTest.java",
+      "bytes": 2852,
+      "sha256": "7c8a0516451ac4be709698c679edcbc3d741b9c8d68c1cffe6a9b0e5a0ef4400"
+    },
+    {
+      "path": "dist/build-receipt.json",
+      "bytes": 3288,
+      "sha256": "922ceb2353ca8c6660078aaf55130e50a3b1f67b912fcf7ec7586b162c1e216a"
+    },
+    {
+      "path": "dist/gs-assist-prototype-0.1.apk",
+      "bytes": 49627,
+      "sha256": "560dda4bd63ad5fd05e60456e14b6e4de01a37dcfcfd72f01ed948af8ac760a1"
+    },
+    {
+      "path": "dist/gs-assist-prototype-0.1.apk.idsig",
+      "bytes": 6101,
+      "sha256": "28106b9b13669807b46002ab3a62721339e4ae287abe9841971f54fc1e85ece7"
+    }
+  ],
+  "creatorReportedSourceLocation": {
+    "branch": "gs-assist-accessibility-prototype-c2c5eb70",
+    "commit": "0f39f76c394f794f07ce98bbad6eeee661cdcb5c",
+    "draftPr": 109,
+    "verification": "Reported by creator; remote source/PR bytes were not independently retrieved in this review."
+  },
+  "independentChecks": {
+    "expectedSubmittedHashesMatch": true,
+    "independentJavaAndResourceCompilation": "PASS; six compile/test/resource commands exited0 in an external temporary directory without changing submitted source or APK.",
+    "policyAssertions": "PASS: 37 policy assertions. Native/device behavior NOT tested.",
+    "apkPayloadMatchesIndependentSourceBuild": [
+      {
+        "entry": "AndroidManifest.xml",
+        "exactMatch": true,
+        "submittedSha256": "9547898e2e9a05b1e003f13bee7c5b37349bab2379b934604366d7aa9eaad27f",
+        "rebuiltSha256": "9547898e2e9a05b1e003f13bee7c5b37349bab2379b934604366d7aa9eaad27f"
+      },
+      {
+        "entry": "res/xml/assist_service.xml",
+        "exactMatch": true,
+        "submittedSha256": "a397cc64bca24f0d3c26b67accbe75c452d304be9241e66a1402fa9679afc1f4",
+        "rebuiltSha256": "a397cc64bca24f0d3c26b67accbe75c452d304be9241e66a1402fa9679afc1f4"
+      },
+      {
+        "entry": "resources.arsc",
+        "exactMatch": true,
+        "submittedSha256": "e2ea2ac7b56dc351c1f7a1c8f9c31344d81497e44d62cf120388296ab48a576c",
+        "rebuiltSha256": "e2ea2ac7b56dc351c1f7a1c8f9c31344d81497e44d62cf120388296ab48a576c"
+      },
+      {
+        "entry": "classes.dex",
+        "exactMatch": true,
+        "submittedSha256": "fa37aac10adb6966154406885ee024535eb286750e1101d0a1339f25c839837f",
+        "rebuiltSha256": "fa37aac10adb6966154406885ee024535eb286750e1101d0a1339f25c839837f"
+      }
+    ],
+    "apkCrc": "PASS; no invalid ZIP member",
+    "signature": "PASS; independently verified with official Android apksigner, APK v2 and v3, one RSA3072 signer.",
+    "signerCertificateSha256": "c0074d89bd5397bf1e5069f69971707144b147b55f96075e795e1f8f05da798e",
+    "sourceBuildReceiptHashesMatch": true,
+    "compiledManifestInspection": "PASS; package/version/minSdk/targetSdk match, backup disabled, BIND_ACCESSIBILITY_SERVICE protected service, disability-purpose flag and social-package filter present; no requested Internet, microphone, storage, SYSTEM_ALERT_WINDOW or Meta permissions.",
+    "sourcePermissionInterpretation": "Speech recognition is delegated to a visible Android recognition activity; TTS uses the installed engine. Their network behavior is not constrained by this app lacking Internet permission.",
+    "mutationsDuringReview": "Created external temporary compilation output and this receipt only; no submitted code/APK changes, account actions, messages to external parties, purchases, subscriptions, worker changes or schedules."
+  },
+  "whatWorksByInspection": [
+    "One-shot exact allowlisted voice commands; no screen-text-to-command path; negation, compound actions and broad actions rejected by tested policy.",
+    "Like/Follow requires a recent matching screen fingerprint, explicit user command, selected numbered target when multiple controls exist, foreground official app package, matching window/path/bounds/context and refreshed semantic control.",
+    "Both text and content description are checked for completed states; selected/checked candidates are declined and the checks repeat immediately before clicking.",
+    "An action attempt is synchronously recorded before ACTION_CLICK; uncertain results are retained without automatic retry. Later UI labels are distinguished from server-side acceptance and reciprocal follow.",
+    "Actions are blocked on screen lock/off, explicit pause, detected warning strings and ledger failure/full history. No coordinate fallback or batch-follow path exists.",
+    "Quiet cancels queued automatic reads and mutes later callbacks; the next explicit command can restore speech. TTS is stopped/suppressed while the recognition activity is listening.",
+    "Activity recreation now saves voice-in-flight and return-to-app state. A bounded post-scroll read cannot be indefinitely postponed by changing Reel counters.",
+    "The app and README disclose TTS/recognizer provider processing, account-identity limits, local context-based history, absent video understanding and unobserved native acceptance."
+  ],
+  "routineFindingsReturnedAndRechecked": [
+    {
+      "id": "R1",
+      "severity": "HIGH",
+      "initialIssue": "Single preferred action label ignored selected/checked state and contradictory completed text, allowing an already active Like control to be toggled.",
+      "resolution": "CORRECTED_AND_RECHECKED",
+      "finalReferences": [
+        "AssistService.java:117-119",
+        "AssistService.java:188-193",
+        "CommandPolicy.java:38-48",
+        "PolicyTest.java:16-25"
+      ],
+      "recheck": "Both-label and selected/checkable+checked guards appear in collection and final click validation; Liked button is recognized; contradictory post-state labels do not count as confirmed; expanded pure policy tests pass."
+    },
+    {
+      "id": "R2",
+      "severity": "MEDIUM",
+      "initialIssue": "Quiet stopped only current TTS while a pending post-scroll read could immediately resume speech.",
+      "resolution": "CORRECTED_AND_RECHECKED",
+      "finalReferences": [
+        "AssistService.java:57-62",
+        "AssistService.java:75-77",
+        "AssistService.java:200",
+        "AssistService.java:240"
+      ],
+      "recheck": "Quiet sets mute, clears automaticRead and removes readTask; say/sayAfter honor mute and listening. Native timing is not executed."
+    },
+    {
+      "id": "R3",
+      "severity": "MEDIUM",
+      "initialIssue": "Speech result return state was lost when MainActivity was recreated.",
+      "resolution": "CORRECTED_AND_RECHECKED",
+      "finalReferences": [
+        "MainActivity.java:16-21",
+        "MainActivity.java:37-55"
+      ],
+      "recheck": "returnToApp and voiceInFlight are saved/restored and cleared on result. Actual recognizer/rotation behavior remains a device acceptance item."
+    },
+    {
+      "id": "R4",
+      "severity": "MEDIUM",
+      "initialIssue": "Privacy wording did not disclose that the selected TTS engine may process spoken screen text remotely.",
+      "resolution": "CORRECTED_AND_RECHECKED",
+      "finalReferences": [
+        "MainActivity.java:27",
+        "README.md:40-42"
+      ],
+      "recheck": "Current visible setup information and README disclose the external TTS engine and speech provider; no strict local-processing guarantee remains in those instructions."
+    }
+  ],
+  "openNonblockingFindings": [
+    {
+      "id": "N1",
+      "severity": "MEDIUM",
+      "blockingForCurrentScope": false,
+      "references": [
+        "AssistService.java:40",
+        "AssistService.java:57-59",
+        "AssistService.java:155"
+      ],
+      "issue": "TTS readiness checks initialization SUCCESS but does not validate setLanguage/speak return codes or successful delivery of the target announcement. A missing voice/engine error can leave speech silent while announced is populated.",
+      "nextAction": "Before a broader pilot, handle missing/unsupported language and speech errors visibly/accessibly and decline engagement until a useful read is established. For the present controlled acceptance scope, verify actual speech on read-only screens before any engagement test."
+    },
+    {
+      "id": "N2",
+      "severity": "LOW",
+      "blockingForCurrentScope": false,
+      "references": [
+        "build-upstream.sh:72-73"
+      ],
+      "issue": "A scratch-only historical build script refers to absent floating-monitor performance/androidTest sources and is not a usable build path for this app.",
+      "nextAction": "Use only build.sh. Creator reports build-upstream.sh and setup-tools.sh were excluded from committed owner source; remote exclusion not independently verified."
+    }
+  ],
+  "capabilityLimits": [
+    "No emulator or physical phone was available. No installation, Android permission grant, Samsung rendering/crop, large-text layout, TalkBack interaction, media audio, microphone result, accessibility-tree target or real app click was executed.",
+    "No TTS audio was rendered or heard in this review. Voice quality, pronunciation, audio focus and media-audio isolation are unverified; recognition can mishear speech. The strict text parser is not speaker authentication.",
+    "Actual Instagram/Facebook labels, semantic state metadata and hierarchy vary by version/language. Missing labels decline actions; generic Like controls can refer to posts or comments. The user must use the announced context and controlled test targets.",
+    "Context hashes are best-effort on one installation, not stable platform object IDs. Changed text may miss repeats; identical contexts may block unrelated controls; clearing data removes the record. History stops at2000 entries.",
+    "The whole-screen fingerprint includes counters, captions and bounds; innocuous changes can require another read and may impair usability on dynamic Reels.",
+    "The app cannot verify the signed-in account is Grill Sergeant. It does not establish accepted requests, reciprocal follows, organic attribution or an analytics dashboard.",
+    "Brand check is a local keyword cue check. Draft reply is a fixed spoken suggestion. No Gemini/other model, video understanding, dictated composer, publisher, autonomous community manager, discovery engine or unattended outreach is implemented.",
+    "The prototype signing key is not a durable production custody plan. Independent signature and matching bytes do not establish Play approval, Meta authorization, platform quota safety or production reliability.",
+    "Current Play policy permits qualifying verified accessibility tools an exemption from the general autonomous-function prohibition, subject to core disability-assistance purpose and other policies. This prototype stays user-commanded. Its flag does not itself prove Google verification or approval."
+  ],
+  "nextAcceptanceStep": "Follow README read-only checks on an isolated controlled Android/Samsung device, verify speech/media isolation/return/navigation/target identity/state/pause/lock/revoke behavior, and only then test explicitly commanded engagement on a clearly identified controlled test account. Do not describe this review as observed phone acceptance.",
+  "primaryReferences": [
+    "https://developer.android.com/reference/android/accessibilityservice/AccessibilityService",
+    "https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_ACCESSIBILITY_OVERLAY",
+    "https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo",
+    "https://developer.android.com/reference/android/speech/RecognizerIntent",
+    "https://developer.android.com/reference/android/speech/tts/TextToSpeech",
+    "https://developer.android.com/reference/android/speech/tts/Voice",
+    "https://support.google.com/googleplay/android-developer/answer/10964491",
+    "https://support.google.com/android/answer/12623953"
+  ],
+  "deliveryScopeConclusion": "No remaining blocking source/build defect was found for controlled prototype device testing after the routine corrections. Native usability, account-control safety on actual app versions, durable signing and production operation remain unaccepted."
+}
