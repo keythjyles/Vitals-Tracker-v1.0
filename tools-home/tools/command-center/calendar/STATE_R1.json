@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 430,
+  "revision": 431,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13449,7 +13449,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T03:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-031758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -13469,7 +13469,42 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Existing coordinator recovery and registered production-review reconciliation; no release or spending."
+      "scope": "Existing coordinator recovery and registered production-review reconciliation; no release or spending.",
+      "completedAt": "2026-12-14T03:41:00Z",
+      "result": "All registered production-review threads read across both providers (5 AgentMail and 7 Gmail messages); no new qualifying owner feedback or release approval. Private checkpoint CAS recovered and read back. Dec13 activity report exact prior Sent body, recipient and Reply-To verified, no duplicate. Fresh Shopify count exact zero. Weekly current source records and two pending AgentMail threads reconciled; no expense or pay reply in those threads, no duplicate reminder. Existing commercial milestone escalations confirmed. All five Calendar domains scanned; no competing dispatch. Prior board check-in exact PUSH log returned 502, current public board has no matching retained receipt; not replayed. New check-in submitted, delivery pending. Full native/commercial/weekly carrier, payment, worker-run reconciliation and independent method acceptance incomplete.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "18534f288dfc4fd8aec3a36f802ef0ba42985988",
+          "job": 151376190923,
+          "rev": "016628fbde5288c0000000338214c31"
+        },
+        "privateCheckpoint": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261214-033351",
+        "privateReadback": true,
+        "shopifyCount": 0,
+        "shopifyPrecision": "EXACT",
+        "weekly": "Current private record, alert policy leading entries, pay ledger and registered expense/pay threads read; carrier/other mail not fully reconciled.",
+        "dailyReport": "Existing Dec13 report verified, no repeat."
+      },
+      "boardCheckin": {
+        "commit": "9a04108b4e6ee1de1c2295bc762ffbec669d6bac",
+        "eventId": "coord-calendar-checkin-20261214-033351",
+        "workflowRun": 49207177649,
+        "job": 151378247638,
+        "status": "DELIVERY_PENDING"
+      },
+      "blockers": [
+        "Prior 502 check-in unresolved; current PUSH delivery pending",
+        "Native access and actual store implementation unresolved",
+        "Full carrier/payment/worker-run reconciliation incomplete"
+      ],
+      "nextAction": "Retain original owners and all holds. Reconcile board delivery and only genuinely new feedback; preserve weekly deadline and no duplicate sends.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
