@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 471,
+  "revision": 472,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14914,7 +14914,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T06:46:22.537Z",
       "leaseUntil": "2026-12-14T07:06:22.537Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
@@ -14941,6 +14941,74 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-14T06:48:23.082Z",
+      "sourceReceipt": {
+        "documentId": "1LE1BdiqQL61m3maFE6LBIS0mJl23l9KFuBCfRBVD3Z8",
+        "title": "GS05 private Metricool source 20261214T064659974Z",
+        "revision": "AHj4eMRwP1uG4safnrhYu4hvEajxIHtoqacqZaskDyBFGut1fSfslcleYeUNgqYI9CWj9k6xz5akm1BwAr0TAfE6_AEaYUnDYxV1NP1sphU",
+        "started": "2026-12-14T06:46:59.974Z",
+        "observedAt": "2026-12-14T06:47:01.556Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T06:47:00.586Z",
+          "instagram": "2026-12-14T06:47:01.556Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 160
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": 54018,
+        "sha256": "c329b25e3b6cf306627d0a8cac20a805489b46f084578b765c6f3a2d77a2fbee",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 81772,
+        "matched": 160,
+        "matchedBaselineQty": 81772,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 115.17033333333333,
+        "observedVpm": 0,
+        "limit": "Provider retrieval interval only; actual native activity unknown."
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "result": "Due FB/IG collection preserved privately; IG160/81772 unchanged over115.17min, FB no rows (coverage unavailable). Current board read and prior check-in verified; no assigned production review.",
+      "blockers": [
+        "FB organic coverage, importer correction, live tracker ingestion, independent review and native advertising suspension remain unverified."
+      ],
+      "nextCondition": "Original Engineering and authorized account owners retain repair. Reconcile exact current board receipts; no replay.",
+      "sharedOperations": {
+        "marker": "GS05-CALENDAR-20261214-054700",
+        "revision": "AHj4eMSpUp01Zg9Sg3qRHmpRWPyb8j2dhkF-EeTsLTUb_iA1qd3dIb5hYpcAIgneIfYpwvaLbR1XLynON49KazpW1oAVS-RSA8NWgDzOyeo",
+        "verified": true
+      },
+      "boardRequests": {
+        "methodUseCommit": "dc5167c4a7d342e5442f39c5bca372742bd4bd8c",
+        "checkinCommit": "01d13c18ad2acfc01081c5616175fc98290e326e",
+        "delivery": "PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0
+      },
+      "platformFocus": {
+        "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
       }
     }
   },
@@ -16733,7 +16801,7 @@
         "commit": "75976ba6784e85ab89949d8409ffe1733c71a85b",
         "run": 49221885899,
         "job": 151425204469,
-        "status": "PENDING_AT_OBSERVATION"
+        "status": "VERIFIED"
       },
       "recovery": {
         "dispatch": "WITHHELD_TERMINAL_RECOVERY_SLOT",
@@ -16747,7 +16815,12 @@
       "checkin": {
         "eventId": "gs05-calendar-checkin-20261214-054502",
         "commit": "05cd1f5d55693ef7630d1d7276cc7da797aa6030",
-        "status": "GITHUB_COMMITTED_BOARD_PENDING"
+        "status": "VERIFIED",
+        "run": 49222001760,
+        "job": 151425613212,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T05:47:27.184Z"
       }
     }
   ],
