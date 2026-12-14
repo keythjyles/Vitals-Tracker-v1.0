@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 568,
+  "revision": 569,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18431,7 +18431,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T14:23:26.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "resources-calendar-20261214-1b5af6b4",
       "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
       "nativeRunId": "1b5af6b4-fdac-832d-9719-252d449fbf28",
@@ -18451,7 +18451,26 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Own resource oversight only; recent coordinator completion verified; no duplicate dispatch."
+      "scope": "Own resource oversight only; recent coordinator completion verified; no duplicate dispatch.",
+      "observedAt": "2026-12-14T15:18:55Z",
+      "completedByActor": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "result": "Actual resource oversight executed. New Shopify evidence: all 8 ACTIVE products published to both Online Store and Shop in Admin channel records, all 8 onlineStoreUrl null; public external read unavailable. DadX Basic, setupRequired false, checkoutApiSupported true, actual public visibility/payment/checkout/fulfillment unverified. 22 remaining. vidIQ456 unchanged, attribution/enforcement pending. Methods35/140,163 uses/100 verified. Two Gmail/two AgentMail scans no new commercial matches; authenticated Gemini task binding absent. Private checkpoint saved/read back. No spend or publication.",
+      "receiptRefs": [
+        "GS-RESOURCE-WATCHDOG-20261214T151855Z",
+        "claim 8d2795cbcfb74a50fea4a796dad9e339873ac348",
+        "Shared Operations revision AHj4eMQRKvcDRLCYg0Uw7d_6tD_cOSVGiI9OoFLFymwhd83Q_OZgF8gY2frdLum71jybrw2mlzchV9DgI2_CQrcWo7Teu04iuC1WxtM2OH0",
+        "Command job151728062833",
+        "Shopify exact8 ACTIVE, both channel publication records verified, no next page"
+      ],
+      "nextCondition": "Original commerce owners verify accessible storefront and checkout/payment/fulfillment and remaining catalog; coordinator reconcile credit attribution/enforcement; authenticated Gemini binding before any dispatch.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
