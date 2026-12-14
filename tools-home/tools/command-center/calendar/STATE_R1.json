@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 517,
+  "revision": 518,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16486,7 +16486,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T10:40:03Z",
       "claimTimeBasis": "Provided execution observation",
       "leaseUntil": "2026-12-14T11:00:03Z",
@@ -16505,7 +16505,48 @@
         "nextPageToken": null
       },
       "scope": "Existing GS04 production support; FB/IG focus and all holds",
-      "recoveryObservation": "Coordinator current recovery claim RUNNING at observed state; native get returned HTTP 404; no dispatch."
+      "recoveryObservation": "Coordinator current recovery claim RUNNING at observed state; native get returned HTTP 404; no dispatch.",
+      "completionTimeBasis": "After current Command read and exact check-in request readback; exact completion timestamp not asserted.",
+      "result": "Current Command and shared operations read; four CORRECTIONS, Strong Enough BLOCKED; all five review coverage continuousPlayback=false/audioListened=false. Exact 5TA R7 poster rejection and narrow resumption already captured/routed by original intake, latest owner status request answered; no competing action or corrected delivery verified. Coordinator RUNNING; native lookup 404; no dispatch.",
+      "boardRead": {
+        "commit": "8290b8f5d3d25f204726a030f80ff479dab0e2aa",
+        "pushRun": 49267588095,
+        "jobId": 151577291920,
+        "revision": "0166295adca5d3c0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r99",
+        "commit": "5da7fd0ba031a5f4e1dbc331e572af8062ff0e69",
+        "jobId": 151541934616,
+        "status": "502_NOT_OBSERVED_IN_FRESH_BOARD",
+        "providerStatus": 502,
+        "persisted": null,
+        "readbackVerified": false,
+        "observedOwnLastCheckin": "2026-12-14T07:49:08.129Z",
+        "replayed": false
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r100",
+        "commit": "0f2f7c87cf62ae878e25c130f2a3b216a2fa4fae",
+        "blob": "6941f6d97a523783ed116b88be2bdb04393bef88",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "blockers": [
+        "Strong Enough original private local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent continuous playback and listening"
+      ],
+      "nextCondition": "Existing authorized export actor completes exact saved 22149 recipe with verified active family and recipient download; bound reviewer supplies exact AV acceptance. 5TA poster replacement remains with original owner, no duplication. Reconcile R98/R99/R100 receipts without replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
