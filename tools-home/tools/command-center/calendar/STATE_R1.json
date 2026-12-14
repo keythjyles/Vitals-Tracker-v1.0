@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 528,
+  "revision": 529,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16946,7 +16946,7 @@
       "nextCondition": "Original foreground operator retains source and report; existing Engineering/coordinator repairs native binding. Maintain release holds; reconcile uncertain effects before retries."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T11:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-111758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -16965,7 +16965,90 @@
         "through": "2026-12-14T11:33:50Z",
         "complete": true
       },
-      "scope": "Existing coordinator recovery and registered production review reconciliation; no release or spending."
+      "scope": "Existing coordinator recovery and registered production review reconciliation; no release or spending.",
+      "completedAt": "2026-12-14T11:40:22.947Z",
+      "completionTimeBasis": "Verified board delivery log timestamp",
+      "result": {
+        "calendar": {
+          "fiveDomainScans": true,
+          "currentSlotClaimVerified": true,
+          "noDispatch": true,
+          "nativeStorageDisabledConfirmed": true,
+          "farmDueOccurrenceUnclaimed": true,
+          "farmNativeRunStartedBeforeDue": true,
+          "workerStatusRead": true
+        },
+        "productionReview": {
+          "agentMailMessages": 24,
+          "gmailMessages": 22,
+          "newOwnerFeedback": 0,
+          "newReleaseApproval": 0,
+          "privateCheckpointReadbackVerified": true,
+          "fiveThings": {
+            "creativeCheckpoint": "thumb5ta-fb-r7-final-20261214-686a760b",
+            "posterSha256": "be53cd8a2aabcce878ec8cb6f0ee06543b2717a0c32b991688713bc33e2c0c73",
+            "independentReadyReported": true,
+            "actualMasterRetentionAndOwnerDeliveryVerified": false
+          }
+        },
+        "dailyActivity": {
+          "date": "2026-12-13",
+          "priorSentVerified": true,
+          "resent": false
+        },
+        "dadX": {
+          "draftProducts": 8,
+          "mappedVariantsReportedByOriginalBuilder": 28,
+          "personalizationDecisionPendingProducts": 7,
+          "activeProductsVerified": 0,
+          "saveRejected": true,
+          "checkoutVerified": false
+        },
+        "resource": {
+          "creditsRemaining": 456,
+          "sourceObservedAt": "2026-12-14T11:18:51Z",
+          "newDebitInLatestWatch": false,
+          "attribution": "UNVERIFIED"
+        },
+        "weekly": {
+          "signedCarePrepared": true,
+          "currentSubmissionNotInDeskList": true,
+          "carrierReconciliation": false,
+          "paymentEvidencePending": true
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "recordedUses": 160,
+          "verifiedUses": 100
+        },
+        "command": {
+          "boardReadCommit": "27d4caa3bb24bbb40457ea45caf955711986329d",
+          "boardReadJob": 151610520431,
+          "eventId": "coord-calendar-checkin-20261214-113350",
+          "commit": "511db7842908eb7350169c4fa751d4032bb2ff20",
+          "workflowRunId": 49277762522,
+          "jobId": 151612382311,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "01662968160c5380000000338214c31",
+          "lastCheckin": "2026-12-14T11:40:11.434Z"
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "ownershipChanges": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Five Things actual master retention and delivery not independently verified.",
+        "DadX exact seven-product personalization decision and funding/checkout remain pending.",
+        "Weekly carrier/payment reconciliation and prior GS00 escalation receipts unresolved.",
+        "Farm native run began before scheduled occurrence; no exact occurrence claim or substantive execution verified. Preserve pending work for original owner; no inline identity takeover."
+      ],
+      "nextAction": "Original creative owner verifies delivery; original DadX builder resolves exact decision and independent work; weekly owner protects deadline. Reconcile missed farm occurrence and prior dispatch receipts without duplicate side effects."
     }
   },
   "dispatches": {
@@ -19311,7 +19394,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T11:31:27Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T10:33:49Z",
+    "recovery": "2026-12-14T11:33:50Z",
     "turkey": "2026-12-14T10:40:03Z",
     "resources": "2026-12-14T11:18:51Z",
     "distribution": "2026-12-14T11:32:34Z",
