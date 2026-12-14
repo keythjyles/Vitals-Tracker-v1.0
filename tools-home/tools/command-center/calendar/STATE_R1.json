@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 566,
+  "revision": 567,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17522,7 +17522,10 @@
           "commit": "a2fb1b60ecd15eb0ad047098c235e96aec963f47",
           "run": 49302397402,
           "job": 151697960903,
-          "status": "in_progress"
+          "status": "FAILED",
+          "error": "board_snapshot_unavailable",
+          "persisted": null,
+          "readbackVerified": false
         }
       }
     },
@@ -18018,17 +18021,22 @@
       "boardRequests": {
         "methodUseCommit": "1b0a5f3ddcff892f8b49ca7bfad7c366bc826275",
         "checkinCommit": "8bf420781416a3f00be4f301a0e72f091bea990a",
-        "delivery": "PENDING",
+        "delivery": "VERIFIED",
         "receipts": {
           "methodUse": {
             "run": 49302405239,
             "job": 151697923927,
-            "status": "in_progress"
+            "status": 200,
+            "persisted": true,
+            "readbackVerified": true
           },
           "checkin": {
             "run": 49302413077,
             "job": 151697986939,
-            "status": "in_progress"
+            "status": 200,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T13:55:43.502Z"
           }
         }
       }
@@ -20502,6 +20510,49 @@
         "deployment": 0
       },
       "nextCondition": "Fresh eligible own Calendar action and original-owner implementation/Android acceptance evidence; preserve existing stops."
+    },
+    {
+      "id": "gs05-recovery-checkin-20261214-144347",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-14T13:50:14Z",
+        "through": "2026-12-14T14:43:47Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null,
+        "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+        "inputEventVersion": "\"3594233525727486\""
+      },
+      "latestElapsed": "2026-12-14T13:47:00.000Z",
+      "nextSlot": "2026-12-14T14:47:00.000Z",
+      "boardRead": {
+        "commit": "885181fa2623b79e83e5559e4b6514647c57354d",
+        "run": 49312702544,
+        "job": 151734338527,
+        "revision": "016629914142de90000000338214c31",
+        "verified": true
+      },
+      "checkin": {
+        "eventId": "gs05-recovery-checkin-20261214-144347",
+        "commit": "7294d6374fe699a35b212179d4a5bfbdf786b81d",
+        "status": "PENDING"
+      },
+      "recovery": {
+        "coordinatorRunId": "5f3892ea-dd10-832a-8494-9eee4e54d328",
+        "nativeStatus": "completed",
+        "lastCompletedAt": "2026-12-14T14:41:32.633486Z",
+        "dispatch": "WITHHELD_CURRENT_RECOVERY_ALREADY_TERMINAL"
+      },
+      "limits": "No new own due action at scan. Prior source and check-in verified; recovered older method request failed, not replayed. Shared Operations native text read hit quota.",
+      "providerEffects": {
+        "newAnalyticsQueries": 0,
+        "newCreditCalls": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "nextCondition": "Fresh eligible own Calendar action; reconcile exact method/check-in requests; preserve existing holds."
     }
   ],
   "targetDispatches": {
@@ -20820,7 +20871,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T13:50:14Z",
+    "campaigns": "2026-12-14T14:43:47Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T14:29:11Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
