@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 8,
-  "activeChange": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
+  "revision": 9,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -11,7 +11,7 @@
       "problemRef": "Independent baseline document_review_baseline_reproduction.json; live board served70404chars versus84018canonical source",
       "observedAt": "2026-12-14T17:21:54.045Z",
       "leaseUntil": "2026-12-14T17:41:54.046Z",
-      "stage": "ROLLOUT",
+      "stage": "DEPLOYED_ACCEPTANCE_PENDING",
       "history": [
         {
           "from": "OBSERVED",
@@ -72,6 +72,20 @@
             "executionRef": "Independent actual33focused+6adversarial tests; four finalhead CI runs49347030762/49347030769/49347030867/49347030794; native prompt canary saved/readback17:26:44Z",
             "effectIntentRef": "Merge PR110 exact9562fb81 into existing main; existing gs-previewlock-api automatic deploy; activate only reviewed2Calendar mappings; nativeprojectfields remain incomplete until authenticated actual save/readback"
           }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "DEPLOYED_ACCEPTANCE_PENDING",
+          "at": "2026-12-14T18:42:03.750Z",
+          "code": {
+            "result": "PASS",
+            "sha256": "a61d8cd89bb81fa4efda16a8f08fd69511ffc333a35ac4b5f076574f19e6a187",
+            "deployedVersion": "52feec5a6b8a253508908f10179300f812be041d",
+            "readbackRef": "Actual Render LIVE dep-dcg2f2e7bikc73dolus0; live canonical policy SHA fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569; independent latest_policy_configuration_review.json SHA42d1b4a6610a7188f2e6e9471adb8f392529003cec573b19e60d7102fb29093f",
+            "executionRef": "PR110 and main52fe four hosted checks each SUCCESS;470service/19storage; actual native prompt and Calendar readbacks. Calendar registry configRevision7. Manual recovery COMPLETE_INLINE commit475808c8ed0745ba1fc284fef3847cc87bed71a0 is root INLINE_SUPPORT, not background wake.",
+            "independentReviewRef": "implementation_review_a61d8cd.json SHA9bc8ce679161a53cdd3ec43fc4e796af2ab6c016b9b5744ea001d448f5fe98f4; R1.1 helper review6e443852a380b51d58817070cd2aaf2a132812c92cea1b2d38e1f1abb3a221a1",
+            "reviewerId": "GS-A5-20261214T172428514Z-A265ADEF"
+          }
         }
       ],
       "uncertainEffect": null,
@@ -82,7 +96,60 @@
         "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/110",
         "rollbackRef": "Main959d1d053f7e204e40e2749424927781e89ad25c plus exact preserved worker prompt prefix/baseline hashes; restore only expected unchanged destination",
         "acceptanceRef": "PROTOCOL_R1.md first repair acceptance;470actual service checks;19storage checks;existing hosted regressions pending"
-      }
+      },
+      "endToEndVerified": false,
+      "pendingAcceptance": {
+        "blockers": [
+          {
+            "ref": "GS-BLOCKER-OWNER-REPORT-DELIVERY-20261214-C4FEDE73",
+            "kind": "OWNER_REPORT_DELIVERY",
+            "artifactSha256": "955de6045669a5241f1a5c3c8c440a01b26d74f106f01c5b135d09e0fa00ba6d",
+            "ledgerSha256": "cca642d6c7453fc75e61af6450949c7867d2d3fa0c7748c7d97449f77bcb9962",
+            "originalIntentRef": "GS-AUTONOMY-REPORT/2026-12-14",
+            "ledgerRef": "improvement/BLOCKERS_R1.json blob7f637e4c1c60cf590f8d5f8547e201f185d5976d; original report UNKNOWN; preserve no-resend barrier",
+            "unmetCheck": "GS-METHOD-DELIVERY1.1.0 criterion5 completionEmail is UNOBSERVED; actual method use gs-self-improve-protocol-use-20261214-c4fede73 remains CORRECTIONS",
+            "state": "UNKNOWN",
+            "outsideRolloutScope": true
+          }
+        ],
+        "handoff": {
+          "fromActor": "GS-A0-20261214T115002000Z-C4FEDE73",
+          "toActor": "GS-AC-20261201T020138000Z-R7N4K2QX",
+          "scope": "ACCEPTANCE_RECONCILIATION_ONLY",
+          "readbackVerified": true,
+          "sourceEventId": "gs-acceptance-handoff-20261214-c4fede73",
+          "receiptRef": "commitcc0bcfe78bae48c1f73e191fca15fbd1e343fdbe; workflow49353920676 job151882476379 persistedtrue readbackVerifiedtrue; independent board_r11_handoff_independent.json",
+          "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73; existing commander narrow acceptance reconciliation only. No ownership, provider or send expansion."
+        },
+        "revoked": false,
+        "code": {
+          "result": "PASS",
+          "sha256": "a61d8cd89bb81fa4efda16a8f08fd69511ffc333a35ac4b5f076574f19e6a187",
+          "deployedVersion": "52feec5a6b8a253508908f10179300f812be041d",
+          "readbackRef": "Actual Render LIVE dep-dcg2f2e7bikc73dolus0; live canonical policy SHA fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569; independent latest_policy_configuration_review.json SHA42d1b4a6610a7188f2e6e9471adb8f392529003cec573b19e60d7102fb29093f",
+          "executionRef": "PR110 and main52fe four hosted checks each SUCCESS;470service/19storage; actual native prompt and Calendar readbacks. Calendar registry configRevision7. Manual recovery COMPLETE_INLINE commit475808c8ed0745ba1fc284fef3847cc87bed71a0 is root INLINE_SUPPORT, not background wake.",
+          "independentReviewRef": "implementation_review_a61d8cd.json SHA9bc8ce679161a53cdd3ec43fc4e796af2ab6c016b9b5744ea001d448f5fe98f4; R1.1 helper review6e443852a380b51d58817070cd2aaf2a132812c92cea1b2d38e1f1abb3a221a1",
+          "reviewerId": "GS-A5-20261214T172428514Z-A265ADEF"
+        }
+      },
+      "amendments": [
+        {
+          "at": "2026-12-14T18:41:09.811Z",
+          "authorityRef": "GS-AUTONOMY-BLOCKERS-20261214-C4FEDE73",
+          "scope": "Owner daily unresolved reporting directive; canonical policy fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569; coordinator prefixbedb98398a5a0cd0f80bb12728b6901e4b26355a70601f73c67477c39e6ad790",
+          "originalManifestIsHistorical": true
+        },
+        {
+          "at": "2026-12-14T18:41:09.811Z",
+          "scope": "Reviewed R1.1 agent-side helper/protocol,473service+19storage and all4 finalhead hosted checks PASS; no runtime service code change",
+          "manifestSha256": "4caf124b0356f868ec66ef3b4cfc1c8a59d7eba877eae1c52331f33b2634f4b7",
+          "mergedMain": "1a01861182cb11ccd19693dac23f7707d8d08d0f",
+          "opsHelperBlob": "5a0a73086f558e98c1cb8d7581a1ed7ade1e6ee2",
+          "opsProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "reviewRef": "r11_implementation_review_4caf124b.json SHA6e443852a380b51d58817070cd2aaf2a132812c92cea1b2d38e1f1abb3a221a1",
+          "renderEffect": "[skip render] merge independently listed existing deploys; latestGS and unchangedlegacyVA stay52fe, noR1.1service deployment"
+        }
+      ]
     }
   },
   "health": [
