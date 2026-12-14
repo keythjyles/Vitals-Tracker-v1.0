@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 634,
+  "revision": 635,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20509,7 +20509,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T20:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-201758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -20529,7 +20529,42 @@
         "through": "2026-12-14T20:33:56Z",
         "complete": true,
         "scope": "five domain calendars"
-      }
+      },
+      "completedAt": "2026-12-14T20:44:16.868Z",
+      "nativeRunId": "5c121be6-bcd8-8332-8fa7-fd60f0a0cdb5",
+      "result": {
+        "summary": "Five live domains, own recovery, registered review bridges, current health, private records and Shopify catalog checked. One price exception routed and verified. No competing dispatch, release, spend or duplicate communication.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261214-203356",
+          "sourceCommit": "163e97d539c3bc0a90988f4621cfe16340449632",
+          "jobId": 152004608688,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-14T20:44:03.124Z",
+          "rev": "016629e1a6322ad0000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261214-201758",
+        "healthCommit": "520a4e5da1332235cc1ccfbeabd023c21946f987",
+        "privateCheckpointRef": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261214-203356",
+        "privateCheckpointReadbackVerified": true,
+        "pricingRoute": {
+          "eventId": "dadx-zero-price-wayfarer-20261214",
+          "jobId": 152004389130,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Original autonomy report delivery UNKNOWN; exact resource receipt unresolved; original Engineering owner PAUSED, no reviewed repair candidate assigned to support.",
+        "DadX theme save and mandatory confirmation, funding, public checkout/fulfillment and one zero-price variant exception remain open."
+      ],
+      "nextCondition": "Existing store recovery owner reconciles exact price/variant supplier economics and launch gates. Original resource owner reconciles same claim; preserve original Engineering pause and independent review requirements. No uncertain effect retry."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-14T20:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261214-204200-r110",
@@ -23182,7 +23217,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T20:29:23Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T19:33:49Z",
+    "recovery": "2026-12-14T20:33:56Z",
     "turkey": "2026-12-14T20:42:10Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-14T19:38:22Z",
