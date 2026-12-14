@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 610,
+  "revision": 611,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19707,7 +19707,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T18:42:20Z",
       "claimTimeBasis": "provided execution observation",
       "leaseUntil": "2026-12-14T19:02:20Z",
@@ -19722,10 +19722,61 @@
         "from": "2026-12-14T17:43:15Z",
         "through": "2026-12-14T18:42:20Z",
         "complete": true,
-        "ownExactInstanceRead": true
+        "ownExactInstanceRead": true,
+        "allFiveDomainsRead": true
       },
       "scope": "Own GS04 FB/IG production support; existing holds",
-      "recoveryObservation": "Existing coordinator current occurrence RUNNING at observation; no dispatch."
+      "recoveryObservation": "Existing coordinator current occurrence RUNNING at observation; no dispatch.",
+      "completionTimeBasis": "After actual current Command, operations, methods and improvement reads and immutable request readback; exact completion timestamp not asserted.",
+      "result": "Actual mapped production review: current Command shows four CORRECTIONS and Strong Enough BLOCKED; no new accepted artifact. Exact private export and independent audiovisual requirements remain. Existing coordinator current recovery claim RUNNING at observation; no dispatch. Current self-improvement policy applied, existing reproduced runtime defect not duplicated.",
+      "boardRead": {
+        "commit": "2b745a457d2c7413dab8126b4457159271b54537",
+        "pushRun": 49363705903,
+        "jobId": 151917543901,
+        "revision": "016629c65da40a40000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r107",
+        "commit": "545f4bbddcee646a2c92e1b82d4430dd30b8f187",
+        "runId": 49351447291,
+        "jobId": 151873620409,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T17:44:49.453Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r108",
+        "commit": "4e7ad82545219e02629ae2d54fbb3a3b22426bfc",
+        "blob": "1c2adb1b7853a1ed79dc41937cf29facbb87dfbc",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "queueRef": "GS-IMPROVE-WORKER-RUNTIME-BINDINGS",
+        "actualUse": "Current policy read and applied: due scope, no duplicate invocation, evidence gate, no competing change; prior exact reproduction retained.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Strong Enough 22149/R127 original private export and verified family recipient download",
+        "Units 1/2/3/5 independent exact AV acceptance"
+      ],
+      "nextCondition": "Original creator/export actor completes exact recipe and delivery; bound reviewer resolves corrections. Reconcile R108 exact PUSH receipt without replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      },
+      "finalWriteReconciliation": "Initial finalization 409 CAS conflict; refreshed exact original RUNNING claim and state before same-claim update."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T18:37:00.000Z": {
       "claimId": "distribution-calendar-20261214-183700-r318",
@@ -22431,7 +22482,7 @@
     "engineering": "2026-12-14T18:24:52Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T18:33:50Z",
-    "turkey": "2026-12-14T17:43:15Z",
+    "turkey": "2026-12-14T18:42:20Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-14T18:41:56Z",
     "catalog": "2026-12-14T01:16:45Z",
