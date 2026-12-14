@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 629,
+  "revision": 630,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20411,7 +20411,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T20:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r101-20261214-202700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -20436,7 +20436,59 @@
           "2026-12-14T19:27:00.000Z"
         ]
       },
-      "scope": "Existing Engineering support and improvement evidence; preserve paused implementation owner and all provider/release holds"
+      "scope": "Existing Engineering support and improvement evidence; preserve paused implementation owner and all provider/release holds",
+      "result": "Bounded Calendar recovery and improvement evidence executed; fresh Command read and R100 receipt verified, original implementation owner PAUSED. Global mutation lease free but earlier original acceptance pending; exact independently reviewed candidate not assigned to scheduled support actor. Original Resource private journal still missing, latest native completed without replacement claim; storage disabled and unresolved claim preserved. No duplicate dispatch, code/deploy or provider effects.",
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r100-20261214-182700",
+        "job": 151947930162,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T19:25:21.466Z"
+      },
+      "commandRead": {
+        "commit": "2675863e6bdd8b8ae888b8df6d09fc4816d7b410",
+        "job": 151995405964,
+        "rev": "016629da3d91b340000000338214c31",
+        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "improvementEvidence": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "f0e073492c3f697c23160281e6fd0617d890fd67",
+        "globalActiveChange": null,
+        "priorStage": "DEPLOYED_ACCEPTANCE_PENDING",
+        "candidate": "GS-IMPROVE-RESOURCE-RECEIPT-RECOVERY",
+        "changeApplied": false
+      },
+      "recovery": {
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "resourceLatestNativeRun": "992d3106-e6ac-8329-ac51-2721c9ca32b2",
+        "latestNativeCompletedAt": "2026-12-14T20:22:12.365508Z",
+        "privateCheckpoint": "GS-RESOURCE-RECOVERY-20261214T201851Z",
+        "originalEffectJournal": "NOT_FOUND",
+        "storageDisabled": true,
+        "coordinatorLastCompleted": "2026-12-14T19:42:03.152066Z",
+        "dispatchAttempted": false
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r101-20261214-202700",
+        "commit": "031c1c7fdc58ecee6859f0bc78e982cdfc4d9246",
+        "blob": "de93b5cd04dbffe93d2355caade51972965f4e1c",
+        "workflowRun": 49385852411,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "nextCondition": "Original Resource owner reconcile actual intent/effects; existing coordinator routes exact independently reviewed receipt-finalization repair to existing implementation owner, preserve pause until specifically lifted. Previous rollout acceptance remains separate. Reconcile R101 board delivery on next actual read.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "creditCalls": 0,
+        "deployment": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
