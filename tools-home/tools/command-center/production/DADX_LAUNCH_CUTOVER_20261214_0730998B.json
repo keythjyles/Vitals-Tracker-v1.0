@@ -3,7 +3,7 @@
   "sessionId": "GS-A0-20261214T171818553Z-0730998B",
   "authorization": "Keyth: Lets get it done, same conversation, after readiness review and proposed store opening/checkout then social store-link changes.",
   "shop": "0mbvzw-au.myshopify.com",
-  "status": "SAVED_ROLLOUT_DRAFT_AWAITING_EXACT_OWNER_STEPS",
+  "status": "PAUSED_FOR_SECURE_CARD_ENTRY_AND_EXACT_PUBLICATION_APPROVALS",
   "catalog": {
     "products": 30,
     "variants": 139,
@@ -60,7 +60,38 @@
         ],
         "preserved": "Product information, real supplier descriptions, variant/quantity/Add to cart, navigation/footer"
       },
-      "nativeReview": "Creator observed desktop/mobile homepage clean intro+catalog and product information preserved; independent native review now requested using exact saved treatment URL. Original editor tab inaccessible across agent browser contexts; no draft visual PASS yet."
+      "nativeReview": {
+        "result": "PASS scoped saved-template cleanup; no public-launch PASS",
+        "reviewer": "/root/dadx_review",
+        "treatmentId": "30638179",
+        "themeId": "190372151395",
+        "independentlyObserved": [
+          "Draft badge and Save disabled",
+          "Exact DadX introduction",
+          "12 products Grid 3 desktop / 2 mobile",
+          "Four homepage mug sections hidden",
+          "Four default product boilerplate sections hidden",
+          "Default product assigned to 29 products",
+          "Representative product imagery, title, price, color/quantity/Add to cart/Shop Pay visible desktop and phone without observed clipping; lower sticky cart"
+        ],
+        "limits": [
+          "Controls visually inspected, not submitted",
+          "Separate one-product heat-reveal template not reviewed",
+          "Physical Android unobserved"
+        ],
+        "preexistingExceptions": [
+          "Footer social icons link to generic platform homepages",
+          "Badge Holder supplier copy refers to quantity discounts/pricing chart and includes external supplier link"
+        ],
+        "providerPublished": false
+      }
+    },
+    "publishDecision": {
+      "reference": "DADX-HELIO-PUBLISH-20261214-0730998B",
+      "status": "AWAITING_OWNER_SPECIFIC_THEME_YES",
+      "question": "Approve publishing Helio with saved DadX Catalog Launch Cleanup — 2026-12-14?",
+      "scope": "This exact saved treatment30638179 only, after other launch prerequisites. No unrelated old Horizon stagedfiles, no spend or account changes.",
+      "requirementSource": "Shopify editing-themes and theme_publish tool require yes naming theme in this conversation."
     }
   },
   "buyerTest": {
@@ -133,7 +164,14 @@
       "latestCaptionUses": "Dg7d2e9Jow0 — DadX link in bio",
       "exhaustive": false,
       "mutations": 0,
-      "route": "Metricool installed tools lack published caption/profile/comment edit. Directory checked; no installed direct editor found. Native browser fallback remains authorized."
+      "route": "Metricool installed tools lack published caption/profile/comment edit. Directory checked; no installed direct editor found. Native browser fallback remains authorized.",
+      "facebook": {
+        "profileId": "61595288664671",
+        "internalPageId": "1375923085607491",
+        "observedLinksSurface": "Native About > Links > Websites/blogs/portfolios shows blank Link description and Link fields, Add up to10; canceled without changes. Do not treat old memory as current profile website proof.",
+        "currentBio": "Drop Dead Advice. Affirmations for men. Messages from fathers to sons. Say what matters before it's too late.",
+        "verifiedOwnerControls": true
+      }
     }
   },
   "priceException": {
@@ -149,5 +187,6 @@
     "action": "No pricing inference or mutation. Verify exact supplier price and obtain required exact change approval before overwrite; retain stock guard until corrected.",
     "coordinatorMessage": "dadx-zero-price-wayfarer-20261214",
     "ackEvent": "dadx-zero-price-ack-20261214T2054-0730998b"
-  }
+  },
+  "nextAction": "Native secure Printify card entry by owner; actual pending catalog-fix and named Helio publication answers. Reconcile saved card/payment method after entry; apply only approved exact product cleanup and publish exact saved draft. Verify password-free public store and buying path without order. Then native FB/IG bio/caption/own promotional-comment link cutover, preserving all posts, engagement, Glasco credit, Stars and existing release holds. No blanket readiness or all-links-updated claim."
 }
