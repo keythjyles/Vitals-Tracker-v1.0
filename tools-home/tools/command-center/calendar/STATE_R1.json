@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 508,
+  "revision": 509,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16043,8 +16043,8 @@
         "allFiveDomainsRead": true
       },
       "scope": "Existing coordinator recovery and production-review reconciliation; no publication or spending.",
-      "completedAt": "2026-12-14T09:40:16.326Z",
-      "completionTimeBasis": "Last verified board delivery response timestamp; final state recorded after this observation",
+      "completedAt": "2026-12-14T09:45:09.658Z",
+      "completionTimeBasis": "Verified final board delivery timestamp",
       "result": {
         "calendar": {
           "fiveDomainScans": true,
@@ -16127,9 +16127,11 @@
           "commit": "c280c811c720b6e17fd86225b08431b08d015ca4",
           "workflowRunId": 49257415330,
           "jobId": 151542561406,
-          "status": "PENDING_READBACK",
-          "persisted": null,
-          "readbackVerified": null
+          "status": "VERIFIED",
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "0166294e55513860000000338214c31",
+          "lastCheckin": "2026-12-14T09:44:58.730Z"
         },
         "externalEffects": {
           "newCommunications": 0,
