@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 431,
+  "revision": 432,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13490,12 +13490,16 @@
         "eventId": "coord-calendar-checkin-20261214-033351",
         "workflowRun": 49207177649,
         "job": 151378247638,
-        "status": "DELIVERY_PENDING"
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "016628fd6e714d00000000338214c31",
+        "lastCheckin": "2026-12-14T03:43:01.558Z"
       },
       "blockers": [
-        "Prior 502 check-in unresolved; current PUSH delivery pending",
         "Native access and actual store implementation unresolved",
-        "Full carrier/payment/worker-run reconciliation incomplete"
+        "Full carrier/payment/worker-run reconciliation incomplete",
+        "Previous 502 event still not evidenced as persisted; no replay."
       ],
       "nextAction": "Retain original owners and all holds. Reconcile board delivery and only genuinely new feedback; preserve weekly deadline and no duplicate sends.",
       "providerEffects": {
