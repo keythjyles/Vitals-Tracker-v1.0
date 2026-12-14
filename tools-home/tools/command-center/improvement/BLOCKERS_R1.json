@@ -12,14 +12,16 @@
     "acknowledgmentCloses": false,
     "lastOwnerReport": {
       "key": "GS-AUTONOMY-REPORT/2026-12-14",
-      "state": "SENDING",
+      "state": "UNKNOWN",
       "actorSessionId": "GS-A0-20261214T115002000Z-C4FEDE73",
       "intentAt": "2026-12-14T17:42:36.574Z",
       "route": "Existing GS Messages owner-only Email to saved Keyth recipient",
       "subject": "GS autonomy R1 active - recurring reviews and unresolved limits",
       "actualProviderReceipt": null,
       "scope": "Current implementation/status, immutable exact protocol link and open autonomy limits. No SMS.",
-      "reconcileBeforeRetry": true
+      "reconcileBeforeRetry": true,
+      "lastReconciledAt": "2026-12-14T17:47:03.735Z",
+      "outcomeEvidence": "One original GS Messages Send attempt displayed communications unavailable. One read-only Refresh also failed. Two bounded recipient Gmail searches found no matching message yet; no resubmission occurred. Absence from search is not proof of no send."
     },
     "noNewTimer": true,
     "dailyKeyTemplate": "GS-AUTONOMY-REPORT/YYYY-MM-DD",
@@ -42,6 +44,23 @@
       "resolvedAt": null,
       "resolutionEvidence": null,
       "lastSurfaced": null
+    },
+    {
+      "ref": "GS-BLOCKER-OWNER-REPORT-DELIVERY-20261214-C4FEDE73",
+      "status": "OPEN",
+      "kind": "REPORT_ROUTE_UNCONFIRMED",
+      "recordedAt": "2026-12-14T17:47:03.735Z",
+      "blockedResult": "Verified completion-email/report delivery through the existing GS Messages route.",
+      "evidence": "Exact first report GS-AUTONOMY-REPORT/2026-12-14 reserved before one UI Send; observed communications unavailable; original provider outcome remains unconfirmed, no duplicate send.",
+      "ownerOrProviderAction": "System reconciles the original journal/provider receipt and recipient mailbox before any retry; owner-facing chat/scheduled result remains the fallback. No owner permission or new spend is requested.",
+      "consequence": "Do not claim this completion email delivered or conceal it as successful autonomy.",
+      "workContinuing": "All other reviewed improvements and the existing owner-facing daily scheduled report.",
+      "nextCondition": "A real original journal/provider/recipient receipt or a definite no-effect failure is available.",
+      "resolutionRequires": "Actual original delivery or reconciled definite failure followed by one successful authorized correction; never an acknowledgment alone.",
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "state": "PENDING_NEXT_PROGRESS_UPDATE"
+      }
     }
   ],
   "capabilityLimits": [
