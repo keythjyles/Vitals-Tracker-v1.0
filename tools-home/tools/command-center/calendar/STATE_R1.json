@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 386,
+  "revision": 387,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -11942,6 +11942,17 @@
         "media": 0,
         "publication": 0,
         "spending": 0
+      },
+      "deliveryReconciliation": {
+        "checkin": {
+          "eventId": "gs002-checkin-r80-20261213-232700",
+          "sourceCommit": "9efa3249f30add5493be1aea6c2f0f3848417104",
+          "job": 151288553451,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-13T23:33:56.280Z"
+        },
+        "scope": "Delivery verification only; implementation remains blocked."
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-13T23:17:58.000Z": {
@@ -13679,6 +13690,43 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "gs002-calendar-r81-recovery-20261214-002409",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-13T23:30:53Z",
+        "through": "2026-12-14T00:24:09Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null,
+        "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261213",
+        "inputEventVersion": "\"3594233528139198\""
+      },
+      "latestElapsed": "2026-12-13T23:27:00.000Z",
+      "nextSlot": "2026-12-14T00:27:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "8f6a2410fd82aa16ebea889978fc689a59c6c1ac",
+        "job": 151306137683,
+        "rev": "016628ca0b58bca0000000338214c31",
+        "status": "VERIFIED",
+        "authority": "COMMAND"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r81-20261214-002409",
+        "commit": "19620d69c1dc4e52d8b5eb0759959c3fc5ef3631",
+        "status": "GITHUB_COMMITTED_BOARD_PENDING"
+      },
+      "recovery": {
+        "coordinatorRunId": "2504f7e6-3808-8325-83a4-ac5057203686",
+        "nativeStatus": "completed",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE"
+      },
+      "limits": "No new own due work; prior check-in confirmed. No other cursor advanced, no source or provider action. Public HTTP and premature log read failed; verified GitHub fallback recovered. Large output narrowed."
     }
   ],
   "targetDispatches": {
@@ -13999,7 +14047,7 @@
   "actionCursors": {
     "campaigns": "2026-12-13T23:49:06Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-13T23:30:53Z",
+    "engineering": "2026-12-14T00:24:09Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-13T23:33:49Z",
     "turkey": "2026-12-13T22:42:14.437Z",
