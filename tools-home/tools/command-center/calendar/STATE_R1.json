@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 464,
+  "revision": 465,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14640,7 +14640,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T06:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-061758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -14659,7 +14659,76 @@
         "through": "2026-12-14T06:33:48Z",
         "complete": true
       },
-      "scope": "Existing coordinator recovery and registered production-review reconciliation; no release or spending."
+      "scope": "Existing coordinator recovery and registered production-review reconciliation; no release or spending.",
+      "completionTimeBasis": "After actual private checkpoint readback and immutable check-in request readback; board delivery pending at last observation.",
+      "result": {
+        "calendar": {
+          "fiveDomainScans": true,
+          "currentSlotClaimVerified": true,
+          "otherOwnerCursorsUnchanged": true,
+          "noDispatch": true
+        },
+        "productionReview": {
+          "registeredAgentMailAndLegacyGmailReconciled": true,
+          "agentMailMessages": 5,
+          "gmailMessages": 7,
+          "newQualifyingFeedback": 0,
+          "newReleaseApproval": 0,
+          "privateCheckpointReadbackVerified": true
+        },
+        "dailyActivity": {
+          "date": "2026-12-13",
+          "priorSentVerified": true,
+          "resent": false
+        },
+        "storage": {
+          "originalOwnerSignedPause": true,
+          "originalFinalReceiptMissing": true,
+          "noReplay": true,
+          "ownNativeStatusRead": "404"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "recordedUses": 159,
+          "verified": 100
+        },
+        "weekly": {
+          "signedCarePrepared": true,
+          "expensePayEvidencePending": true,
+          "carrierReconciliation": false
+        },
+        "commercial": {
+          "latestWatchdogInstalledCount": 0,
+          "criticalMilestonesUnresolved": true,
+          "nativeOversightIncomplete": true
+        },
+        "command": {
+          "boardReadCommit": "436995641de1b019be1fe9bdd50823c0aab987f1",
+          "boardReadJob": 151445774434,
+          "revision": "01662923077ac3e0000000338214c31",
+          "eventId": "coord-calendar-checkin-20261214-063348",
+          "commit": "bcd87f09ade6291eb71954c5b1eddb2b9677b359",
+          "requestBlob": "4a3a4e881733f9c28b7ad77eb273af93e98e6326",
+          "workflowRunId": 49228790295,
+          "jobId": 151447602677,
+          "persisted": null,
+          "readbackVerified": false,
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "ownershipChanges": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Native automation status read returned 404; no dispatch. Original Storage owner reports pause; preserve without replay.",
+        "Exact storage finalization receipt missing, full carrier/payment and native commercial oversight incomplete, board check-in delivery pending."
+      ],
+      "nextAction": "Existing Engineering/GS00 reconcile original storage operation without scan replay; preserve paused worker. Weekly owner protects Dec14 deadline. Verify exact pending board delivery; process only newly authenticated registered feedback using CAS."
     }
   },
   "dispatches": {
