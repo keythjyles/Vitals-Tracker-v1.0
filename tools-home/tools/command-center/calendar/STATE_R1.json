@@ -18146,7 +18146,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T14:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-141758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -18166,7 +18166,84 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Existing coordinator bounded recovery and registered review reconciliation only"
+      "scope": "Existing coordinator bounded recovery and registered review reconciliation only",
+      "completedAt": "2026-12-14T14:40:56Z",
+      "result": {
+        "productionReview": {
+          "agentMailMessages": 35,
+          "gmailMessages": 30,
+          "newUnclaimedOwnerFeedback": 0,
+          "privateCheckpointReadbackVerified": true
+        },
+        "weekly": {
+          "carrierFinalDeliveryVerified": true,
+          "agencyEmailSentVerified": true,
+          "bothFinalNoticesSentVerified": true,
+          "expensesAndPaymentOpen": true
+        },
+        "dadX": {
+          "source": "Original resource checkpoint 14:18:52Z",
+          "productCount": 8,
+          "active": 8,
+          "drafts": 0,
+          "checkoutAndFulfillmentVerified": false
+        },
+        "stars": {
+          "source": "Original owner board and independent report review",
+          "pageStarsOn": 147,
+          "invitations": 147,
+          "verifiedPins": 0,
+          "groupUnknown": 1
+        },
+        "commercial": {
+          "criticalNativeAccess": true,
+          "qualifiedProspects": 34,
+          "preparedMaterials": true
+        },
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261214-143349",
+          "commit": "cbd2d45e45dbde32fe7f1ca1c5fad7d817412adf",
+          "runId": 49311753580,
+          "jobId": 151730969397,
+          "persisted": true,
+          "readbackVerified": true,
+          "actualReceipt": {
+            "path": "tools-home/tools/command-center/requests/coordinator/coord-calendar-checkin-20261214-143349.json",
+            "ok": true,
+            "status": 200,
+            "persisted": true,
+            "rev": "016629907a7c7180000000338214c31",
+            "eventId": "coord-calendar-checkin-20261214-143349",
+            "operation": "checkin",
+            "actor": "GS-AC-20261201T020138000Z-R7N4K2QX",
+            "sourceCommit": "cbd2d45e45dbde32fe7f1ca1c5fad7d817412adf",
+            "readbackVerified": true,
+            "savedSession": {
+              "id": "GS-AC-20261201T020138000Z-R7N4K2QX",
+              "role": "00",
+              "workerType": "scheduled",
+              "label": "GS Agent Board Watch",
+              "status": "BLOCKED",
+              "lastCheckin": "2026-12-14T14:40:54.146Z",
+              "summary": "Current mapped recovery occurrence claimed and five domain calendars read. Private registered production-review reconciliation completed across both providers; no new unclaimed feedback, no duplicate reply or release. Original duplicate incident remains open; existing engineering guard proposal not implemented. Existing private weekly workflow final delivery verified, follow-through open. Original resource checkpoint reports 8/8 Shopify products ACTIVE, 22 distinct entries remaining; no saleability/checkout assurance. Catalog-wide Stars audit reports 147 Page controls ON and 147 invitations, 0 verified pins, one group eligibility unknown. Commercial milestones remain partially complete/critical. Private checkpoint saved; no spending, publication, new schedule or ownership changes.",
+              "blockers": "Exact owner instruction required for live duplicate removal, engineering native final-click guard remains unverified, native pin controls and commercial coverage missing, DadX fulfillment/payment/checkout/storefront unverified.",
+              "nextAction": "Original owners continue exact duplicate-safe reconciliation, native Stars pin/challenge check, validated catalog and commercial implementation, and private receipt follow-through. Preserve all holds and existing authority.",
+              "automationId": "6b0d936a65a48191bdf9d232a41e426e"
+            }
+          }
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Live duplicate disposition requires separate exact owner authorization; engineering guard not verified implemented.",
+        "DadX storefront and payment/fulfillment, native pin and commercial coverage remain unverified."
+      ],
+      "nextAction": "Reconcile current check-in receipt without replay; original owners continue scoped open work and preserve all stops; private weekly expense/payment follow-through."
     }
   },
   "dispatches": {
@@ -20570,7 +20647,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T14:29:11Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T13:33:49Z",
+    "recovery": "2026-12-14T14:33:49Z",
     "turkey": "2026-12-14T13:40:17Z",
     "resources": "2026-12-14T14:18:52Z",
     "distribution": "2026-12-14T13:40:58Z",
