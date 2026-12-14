@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 616,
+  "revision": 617,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20025,7 +20025,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T18:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r100-20261214-182700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -20044,7 +20044,50 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Bounded engineering support; original owner pause and all holds preserved."
+      "scope": "Bounded engineering support; original owner pause and all holds preserved.",
+      "completedAt": "2026-12-14T19:24:29.156Z",
+      "result": "Actual bounded recovery and improvement evidence: prior Command R99 verified; global mutation lease free with original acceptance pending. Resource RECONCILE claim matched completed original native execution and later completed native execution; exact original final receipt still absent. No duplicate invocation or ownership takeover. Current public Command fallback read pending, native get 404 but peek works. R100 request exact immutable GitHub readback, Command receipt pending.",
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r99-20261214-172700",
+        "commit": "8de9208cc3073a31a60490e19e7b4c0caf479f4b",
+        "job": 151906194302,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T18:28:38.435Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r100-20261214-182700",
+        "commit": "fd022c191e6abcc13504b213a1b93d792e12a640",
+        "blob": "257f5b037ff8ebedbf2ba4a9534ba762493cdfa5",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "sourceCoverage": {
+        "policyBlob": "7c3e24106046d50665d3719f9330626f3666b2d7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "improvementStateBlob": "39e8b16835b727409a1ee5b5a81c82816443c05c",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "liveBoardRead": "PENDING",
+        "fallbackCommit": "7a057902af895b6cf0a5a71efc4ce7d02a043d88"
+      },
+      "recovery": {
+        "coordinatorNativeRun": "ad5be256-e8ec-832e-bddf-d983595bb14e",
+        "nativeStatus": "completed",
+        "invoked": false,
+        "reason": "Prior actual guarded route inline-only, no proven background wake and no replay",
+        "resourceClaim": "resources-calendar-20261214-c63a6321",
+        "resourceNativeRun": "c63a6321-2734-832d-a4ce-4fcd06a977aa",
+        "resourceNativeStatus": "completed",
+        "laterResourceRun": "d81b38b2-d958-832d-9048-cd42292c1d3b",
+        "originalReceipt": "UNRECONCILED"
+      },
+      "nextCondition": "Original owner reconciles exact Resource receipt; GS00 routes exact independently reviewed engineering candidate within existing owner permissions; current live Command read and receipt verified before additional claim.",
+      "providerEffects": {
+        "publication": 0,
+        "spend": 0,
+        "creditCalls": 0,
+        "deployment": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
