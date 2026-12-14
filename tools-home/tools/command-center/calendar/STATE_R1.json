@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 509,
+  "revision": 510,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18234,6 +18234,58 @@
       "limits": "No new own slot at bounded observation; exact prior receipt verified in state and saved session. R7 owner intake already routed, no competing edit or delivery. Current production dependencies unchanged.",
       "casReconciliation": "First update rejected 409; reread fresh state, retained concurrent changes, no external action replay.",
       "nextCondition": "Fresh authoritative board read to reconcile exact R98 event before any retry; do not create a replacement event or repeat uncertain write. Original workers and existing wake-ups retained."
+    },
+    {
+      "id": "gs05-calendar-recovery-20261214-094936",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "status": "BLOCKED_PRIOR_RUN_RECONCILIATION",
+      "scan": {
+        "from": "2026-12-14T08:49:33Z",
+        "through": "2026-12-14T09:49:36Z",
+        "allFiveDomainsRead": true,
+        "complete": true,
+        "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+        "inputEventVersion": "\"3594233525727486\""
+      },
+      "latestElapsed": "2026-12-14T09:47:00.000Z",
+      "priorClaim": "gs05-calendar-20261214-084700",
+      "priorNativeRunStatus": "UNKNOWN_AUTOMATIONS_GET_404",
+      "recoveredSource": {
+        "documentId": "1NRka4w6oY6CaG5TThrpLGG5PeWopanHMIOy6SUHvb5c",
+        "revision": "AHj4eMTunr0_jAia09Ab6QCbQv7GrpfzGU2QRYp5VqWY2iZsVc4ykTfUCBMMSUXVkbvCex_ow9K0bjLr9sK4-ebowqmnehjuDNtl8id_X5c",
+        "observedAtUtc": "2026-12-14T08:52:10.211Z",
+        "nativeTextParsed": true,
+        "privateFolderReadback": true,
+        "priorExactWriteComparison": "UNVERIFIED",
+        "instagramRows": 162,
+        "instagramQty": 84525,
+        "matchedRows": 160,
+        "baselineQty": 81772,
+        "matchedGain": 1034,
+        "facebookRows": 0
+      },
+      "boardRead": {
+        "commit": "efb2b4b9c301085f1130d40b3a95d7cd23e493ab",
+        "run": 49258560265,
+        "job": 151546444759,
+        "revision": "0166294e55513860000000338214c31",
+        "verified": true
+      },
+      "resourceEscalation": {
+        "ref": "GS-RESOURCE-ESCALATION-20261214-VIDIQ40",
+        "ownCurrentVidIQCalls": 0,
+        "ownCurrentProviderQueries": 0,
+        "priorRunInvocationAttribution": "UNVERIFIED",
+        "additional20CreditAttribution": "UNVERIFIED"
+      },
+      "recovery": "Coordinator current slot terminal; no dispatch. No repeat or new collection while previous RUNNING claim unresolved.",
+      "nextCondition": "Reconcile prior actual native run and exact source/board write receipts before subsequent claim. Existing source preserved; no new paid research.",
+      "effects": {
+        "publication": 0,
+        "spending": 0,
+        "collection": 0
+      }
     }
   ],
   "targetDispatches": {
