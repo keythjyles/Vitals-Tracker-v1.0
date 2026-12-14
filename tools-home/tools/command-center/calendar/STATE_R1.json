@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 446,
+  "revision": 447,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14006,7 +14006,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T04:45:03Z",
       "claimTimeBasis": "provided actual execution observation",
       "leaseUntil": "2026-12-14T05:05:03Z",
@@ -14024,7 +14024,45 @@
         "nextPageToken": null
       },
       "scope": "Existing GS04 FB/IG production support; preserve all holds",
-      "recoveryObservation": "Current recovery occurrence terminal BLOCKED with verified coordinator check-in; no competing dispatch."
+      "recoveryObservation": "Current recovery occurrence terminal BLOCKED with verified coordinator check-in; no competing dispatch.",
+      "completionTimeBasis": "After exact board read and immutable check-in readback; exact completion timestamp not asserted.",
+      "result": "Current Command production queue and shared operations reviewed. Units 1/2/3/5 CORRECTIONS; Strong Enough BLOCKED; all five FIX and actual continuous playback/listening absent. No changed authorized export or AV acceptance in observed board. Coordinator native run completed; no duplicate dispatch. No new media, publishing, spending or scheduling.",
+      "boardRead": {
+        "commit": "7726c4eceaa5f42e703a5d5d2fe23282d5284474",
+        "pushRun": 49214612265,
+        "jobId": 151402050411,
+        "revision": "0166290a738c4ed0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r93",
+        "commit": "cac0c664bfde033d8d1da5e3caa8def7a52ccbd9",
+        "runId": 49207730436,
+        "jobId": 151379977916,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T03:47:41.252Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r94",
+        "commit": "303e69be3cd6c920682dad7329cf23fe7ffeff88",
+        "blob": "8b54278a032cc47d1b69ef6e2702df98aacb15a0",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "blockers": [
+        "Strong Enough private original local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent continuous playback and actual listening"
+      ],
+      "nextCondition": "Existing authorized creator/export actor supplies exact saved recipe output with permanent-family and recipient download evidence; bound reviewer provides actual AV acceptance; no denied/uncertain-route retry.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      }
     }
   },
   "dispatches": {
