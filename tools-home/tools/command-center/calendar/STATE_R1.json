@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 465,
+  "revision": 466,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14660,7 +14660,7 @@
         "complete": true
       },
       "scope": "Existing coordinator recovery and registered production-review reconciliation; no release or spending.",
-      "completionTimeBasis": "After actual private checkpoint readback and immutable check-in request readback; board delivery pending at last observation.",
+      "completionTimeBasis": "Exact board delivery readback timestamp",
       "result": {
         "calendar": {
           "fiveDomainScans": true,
@@ -14712,9 +14712,11 @@
           "requestBlob": "4a3a4e881733f9c28b7ad77eb273af93e98e6326",
           "workflowRunId": 49228790295,
           "jobId": 151447602677,
-          "persisted": null,
-          "readbackVerified": false,
-          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+          "persisted": true,
+          "readbackVerified": true,
+          "status": "VERIFIED",
+          "rev": "01662925082aded0000000338214c31",
+          "lastCheckin": "2026-12-14T06:40:12.470Z"
         },
         "externalEffects": {
           "newCommunications": 0,
@@ -14726,9 +14728,10 @@
       },
       "blockers": [
         "Native automation status read returned 404; no dispatch. Original Storage owner reports pause; preserve without replay.",
-        "Exact storage finalization receipt missing, full carrier/payment and native commercial oversight incomplete, board check-in delivery pending."
+        "Exact storage finalization receipt missing, full carrier/payment and native commercial oversight incomplete."
       ],
-      "nextAction": "Existing Engineering/GS00 reconcile original storage operation without scan replay; preserve paused worker. Weekly owner protects Dec14 deadline. Verify exact pending board delivery; process only newly authenticated registered feedback using CAS."
+      "nextAction": "Existing Engineering/GS00 reconcile original storage operation without scan replay; preserve paused worker. Weekly owner protects Dec14 deadline. Verify exact pending board delivery; process only newly authenticated registered feedback using CAS.",
+      "completedAt": "2026-12-14T06:40:23.512Z"
     }
   },
   "dispatches": {
