@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 495,
+  "revision": 496,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17674,7 +17674,13 @@
         "eventId": "gs04-calendar-checkin-20261214-r98",
         "commit": "f3c58f9b3caffd4213ee215a2051f1c67831ad30",
         "blob": "0c45ffb4bc93f872d8728c5bc3405236e78a0cdb",
-        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+        "status": "UNKNOWN_RECONCILE_EXACT_EVENT",
+        "runId": 49246726550,
+        "jobId": 151506449528,
+        "providerStatus": 502,
+        "error": "github_board_unavailable",
+        "persisted": null,
+        "readbackVerified": false
       },
       "recovery": {
         "dispatch": "WITHHELD_TERMINAL_RECOVERY_SLOT",
@@ -17687,7 +17693,8 @@
         "scheduling": 0
       },
       "limits": "No new own slot at bounded observation; exact prior receipt verified in state and saved session. R7 owner intake already routed, no competing edit or delivery. Current production dependencies unchanged.",
-      "casReconciliation": "First update rejected 409; reread fresh state, retained concurrent changes, no external action replay."
+      "casReconciliation": "First update rejected 409; reread fresh state, retained concurrent changes, no external action replay.",
+      "nextCondition": "Fresh authoritative board read to reconcile exact R98 event before any retry; do not create a replacement event or repeat uncertain write. Original workers and existing wake-ups retained."
     }
   ],
   "targetDispatches": {
