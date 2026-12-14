@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 638,
+  "revision": 639,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20679,7 +20679,8 @@
         "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
         "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
         "stateBlob": "4349b227496ec90618be76e3d5dc639c0e7c0fe9",
-        "actualUse": "Read current change and review queue, preserved existing acceptance barrier and exact scope; reconciled prior command receipts before new claim."
+        "actualUse": "Read current change and review queue, preserved existing acceptance barrier and exact scope; reconciled prior command receipts before new claim.",
+        "finding": "Shared Operations text has grown beyond 1.3m characters; existing coordinator already records indexed checkpoint repair candidate; no competing change. Initial exact newline comparison failed; verify unique stable marker/complete content before any retry."
       },
       "scope": "FB/IG source collection, no publication/spending/vidIQ/suspended platform query",
       "collectionIntent": {
@@ -20711,34 +20712,13 @@
       },
       "sourcePreservationStatus": "VERIFIED",
       "performance": {
-        "facebook": {
-          "keys": [
-            "rows"
-          ],
-          "rows": 0,
-          "firstShape": null
-        },
-        "instagram": {
-          "keys": [
-            "rows"
-          ],
-          "rows": 162,
-          "firstShape": [
-            "0",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "10"
-          ],
-          "validViewRows": 162,
-          "views": 84525
-        }
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "validViewRows": 162,
+        "elapsedObservationMinutes": 58.945,
+        "limit": "Aggregate unchanged, no row-level velocity inferred; Facebook returned no rows, actual activity unknown."
       },
       "completedAt": "2026-12-14T20:51:41.775Z",
       "result": "Two authorized FB/IG source queries saved to private native document; exact text and privacy verification recorded. Prior Command receipts reconciled. No publication, spending, vidIQ or suspended-platform queries.",
@@ -20750,7 +20730,33 @@
         "publication": 0,
         "spending": 0,
         "vidiqCalls": 0
-      }
+      },
+      "sharedOperations": {
+        "status": "VERIFIED",
+        "stableMarker": "GS05 — 2026-12-14 20:51:37.360Z",
+        "revision": "AHj4eMSOMz27j0T-Fnr1HZNh7rlRz087YnFve1h36f2PJogM1g--UmC3vwvGs60mNEkFEty_GvosaQehySkclL7aLG7jKcJwbyqB_Zoplhs",
+        "verification": "Unique marker and exact content fields independently read back; initial newline-format comparison false; no repeated write."
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261214-204700",
+        "checkinEvent": "gs05-calendar-checkin-20261214-204700",
+        "delivery": "PENDING",
+        "methodUseCommit": "abbf98c5e6fe633e7e02b5b106774512a487b35c",
+        "checkinCommit": "1e988a13e373b2403d835724f5ece94ff53ff728",
+        "receipts": {
+          "methodUse": {
+            "run": 49389974365,
+            "job": 152011332059,
+            "status": "in_progress"
+          },
+          "checkin": {
+            "run": 49389980555,
+            "job": 152011294874,
+            "status": "in_progress"
+          }
+        }
+      },
+      "recovery": "Existing coordinator's 20:17:58Z health result read in improvement state; no duplicate invocation. Original prior inline reservation terminal."
     }
   },
   "dispatches": {
