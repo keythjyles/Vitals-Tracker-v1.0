@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 440,
+  "revision": 441,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13461,6 +13461,13 @@
         "publication": 0,
         "spending": 0,
         "newAnalyticsQueries": 0
+      },
+      "deliveryReconciliation": {
+        "status": "NOT_PRESENT_IN_CURRENT_READ",
+        "boardReadJob": 151396408608,
+        "rev": "01662906dff85050000000338214c31",
+        "lastCheckin": "2026-12-14T02:30:19.920Z",
+        "scope": "Returned board receipt/event and own session; no assertion of global historical absence, no replay."
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T03:17:58.000Z": {
@@ -13733,7 +13740,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T04:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r85-20261214-042700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -13761,7 +13768,42 @@
         "reason": "Latest due routine slot; prior unclaimed hourly slot coalesced"
       },
       "scope": "Existing source-bound engineering support only; no competing implementation, generation, publication or expenditure",
-      "recovery": "Coordinator latest native completed 03:43:56Z; prior inline-only route unchanged; no duplicate dispatch; current due recovery left to mapped actor."
+      "recovery": "Coordinator latest native completed 03:43:56Z; prior inline-only route unchanged; no duplicate dispatch; current due recovery left to mapped actor.",
+      "completedAt": "2026-12-14T04:32:43Z",
+      "result": "R85 current Command read verified via exact PUSH fallback. R84 receipt absent from current returned board and own saved check-in remains R83; no replay. GS-002 OPEN and designated owner PAUSED. Latest shared archive receipt retains 160 IG records / 81772 reported views and no FB records; no independent rehash or provider query. Main source path attempt returned 404; no current source change established. Current method documents read, no competing implementation or dispatch. R85 check-in committed and immutable readback verified, delivery pending.",
+      "sourceCoverage": {
+        "boardRev": "01662906dff85050000000338214c31",
+        "boardReadJob": 151396408608,
+        "boardReadCommit": "2164102f0622b915d2d41bb519945da933847cad",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sourceObservedAt": "2026-12-14T03:49:33.629Z",
+        "reportedSourceSha256": "8989a7613878185316d14d7c56bb41bc60fd44832c999c856c43c79f13bcd8d6",
+        "independentSourceRehash": false,
+        "facebookRows": 0,
+        "instagramRows": 160,
+        "instagramIGRE23Sum": 81772,
+        "mainSourceVerification": "UNOBSERVED_CURRENT_PATH_404"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r85-20261214-042700",
+        "commit": "2fd7aa855dbc41e45adb6bf389edc28d22e1655c",
+        "blob": "98ca8dfa9c0f8d4ee3ce6eb148c64e8622031d9a",
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Original owner integrates prior findings, archive replay, FB positive input, independent Android acceptance. Reconcile exact R85 PUSH delivery; do not repeat R84 uncertain event or speculative source read.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "newAnalyticsQueries": 0
+      }
     }
   },
   "dispatches": {
