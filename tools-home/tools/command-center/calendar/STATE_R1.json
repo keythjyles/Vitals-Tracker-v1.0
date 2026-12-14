@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 546,
+  "revision": 547,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17545,7 +17545,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T12:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r94-20261214-122700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -17568,7 +17568,63 @@
         "nextPageToken": null
       },
       "scope": "Existing Engineering source-bound read-only support; no transfer, provider mutation, publication, deployment or spending",
-      "recovery": "Coordinator last native completed 12:38:00Z; its prior recovery occurrence RUNNING at read, existing inline-only dispatch terminal; no replay or takeover."
+      "recovery": "Coordinator last native completed 12:38:00Z; its prior recovery occurrence RUNNING at read, existing inline-only dispatch terminal; no replay or takeover.",
+      "completedAt": "2026-12-14T13:28:15Z",
+      "result": "R94 bounded source-based duplicate-prevention analysis: prior R93 exact PUSH receipt persisted/readback and fresh Command read confirmed. Original implementation owner PAUSED. Shared incident record reports original FB 06:26 CT, IG 06:35 and duplicate FB 06:40; owner/coordinator already notified. Canonical main registry seq27 contains none of the three page/media IDs, later reel ID, or reported later video hash. This is an exact text lookup, not proof of absence of alias/intent; actual native evidence and controlled/manual race test remain necessary. One new technical regression proposal and own check-in committed and immutable readback verified; delivery pending. No native publish/remove action or implementation. Existing storage/credit/release holds retained.",
+      "sourceCoverage": {
+        "boardRev": "0166297865e2a7e0000000338214c31",
+        "boardReadCommit": "5478191ed781c4a374f946c04577620b9699e0ac",
+        "boardReadJob": 151678568018,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOpsModified": "2026-12-14T13:22:09.323Z",
+        "incidentRef": "GS-BFIDS-NO-DUPLICATE-20261214-123817",
+        "publishingSequence": 27,
+        "publishingBlob": "75f77ede747ef92c5a60e186fbfdf732033ca4b6",
+        "exactIncidentIdsPresent": false,
+        "exactReportedLaterVideoHashPresent": false,
+        "nativeIndependentlyVerified": false,
+        "facebookRows": null,
+        "instagramRows": 162,
+        "instagramReportedViews": 84525,
+        "sourceRequeried": false
+      },
+      "priorCheckinReconciliation": {
+        "eventId": "gs002-checkin-r93-20261214-122335",
+        "job": 151640616704,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T12:27:05.731Z"
+      },
+      "technicalMessage": {
+        "eventId": "gs002-bfids-duplicate-guard-r94-20261214",
+        "commit": "359d1f699dfd05c1a3d3d465c15027bf4b444e00",
+        "blob": "9bdc69ab95fc08b2641f4097d038da61fa36d7f9",
+        "workflowRun": 49297229327,
+        "status": "PENDING"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r94-20261214-132447",
+        "commit": "c63c53aae793e7cf2ceec067435756580b0ee76b",
+        "blob": "85c3764e57cf0824eb7def1739b02d243e6437d0",
+        "workflowRun": 49297286661,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Existing owner reconciles native receipt/identity and exact authorized duplicate disposition; original implementation owner resumes only with authority, then final-click race regression, controlled/manual guard and independent acceptance. Preserve FB manual-only, other release/credit/storage holds and no replay.",
+      "providerEffects": {
+        "publication": 0,
+        "removal": 0,
+        "newCreditCalls": 0,
+        "spending": 0,
+        "deployment": 0,
+        "newAnalyticsQueries": 0,
+        "email": 0,
+        "sms": 0
+      }
     }
   },
   "dispatches": {
