@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 626,
+  "revision": 627,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -20284,7 +20284,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T19:51:29.264Z",
       "leaseUntil": "2026-12-14T20:11:29.264Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -20329,7 +20329,7 @@
           "facebook",
           "instagram"
         ],
-        "status": "SOURCE_WRITTEN",
+        "status": "VERIFIED",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
         "preflightReconciliation": "Prior Docs read returned explicit 429 before any Metricool query; no provider collection effects. Reuse same intent and known exact metrics."
       },
@@ -20362,6 +20362,40 @@
         "previousReportedQty": 84525,
         "validViewRows": 162,
         "limit": "Aggregate comparison only, actual activity unknown; FB missing rows not zero."
+      },
+      "completedAt": "2026-12-14T19:53:27.201Z",
+      "sourcePreservationStatus": "VERIFIED",
+      "result": "Elapsed campaigns slot claimed once; two FB/IG queries preserved in verified private native document. Instagram 162 Reels / 84,525 reported views unchanged in aggregate; Facebook no rows, not zero activity. Prior method and check-in delivery verified. Pre-query Docs 429 reconciled before any provider calls; same intent resumed using previously verified exact metric order, no duplicate collection. Current improvement policy and catalog read; no active change or assigned production review observed. No vidIQ, publication, spending, or suspended-platform queries.",
+      "blockers": [
+        "Facebook organic coverage, tracker ingestion, independent exact-source review, recipient download, and native advertising suspension remain unverified."
+      ],
+      "nextCondition": "Existing owners reconcile intake and native coverage; verify exact current Command receipts. Preserve source, no duplicate provider collection; independent improvement review only on exact assigned candidate.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "sharedOperations": {
+        "stableMarker": "GS05 — 2026-12-14T19:52:40.660Z",
+        "status": "WRITE_ACCEPTED",
+        "revision": "AHj4eMSEqJr_9bV6I5bjswXeGHi_aHyr9c4E6WfN3SCEV8IGi3mtODNPjIclHsWyvlxFZmFIyMrbyjvBqdbB_i51tHKJYxe9qOxBHs4xnzk"
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261214-194700",
+        "checkinEvent": "gs05-calendar-checkin-20261214-194700",
+        "delivery": "PENDING",
+        "methodUseCommit": "e28dd32acf85bd4ca9a9e41c5f5f6c83e5f5d12a",
+        "checkinCommit": "372386921c6cd23a6f9bb8b77f9ea3fec8da419a"
       }
     }
   },
