@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 581,
+  "revision": 582,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18834,7 +18834,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T16:33:58Z",
       "leaseUntil": "2026-12-14T16:53:58Z",
       "claimTimeBasis": "Actual run context observation; commit follows",
@@ -18856,7 +18856,75 @@
         "coordinatorRunId": "1e27dcc6-6c9c-832c-8c6f-bd063acd24ef",
         "nativeStatus": "in_progress",
         "dispatch": "WITHHELD_ACTIVE_RUN"
-      }
+      },
+      "result": "Fresh Metricool 15 held drafts /31 targets, zero enabled, all IG autoPublish false. Native access unavailable; original foreground P7 unchanged. No external effects. No community pass due.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "32649f8d3f63ddd7c59bb94d36dfe10c25335858",
+          "job": 151820078891,
+          "rev": "016629a8b9d35810000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+        "approvalRegister": "Not independently refreshed; all accessible drafts held, no enabling or publication attempted."
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T00:00:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          },
+          "allIgAutoPublishFalse": true
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "All advertised namespaces; no CUA/browser or native Facebook organic reply/like/invite/pin/planner control; Metricool scheduled post read available.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "originalActorReceipt": {
+        "session": "GS-A0-20261212T204424963Z-65558BE3",
+        "lastCheckin": "2026-12-14T12:40:27.636Z",
+        "cumulativeMinimum": 5261,
+        "combinedReplies": 136,
+        "followupLikes": 341,
+        "pendingReplyCopies": 0,
+        "p7LedgerBlob": "5cfeb1aa40c7d87a2fd64154c9bed048828b18c5",
+        "newUncertainExcluded": 5
+      },
+      "priorReceipt": {
+        "eventId": "distribution-recovery-checkin-20261214-153246-r315",
+        "status": "MATCHED_SAVED_BOARD_RECEIPT_AND_SESSION",
+        "lastCheckin": "2026-12-14T15:35:24.329Z"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261214-153700-r316",
+        "commit": "109178fe2c9996fc31e6a4b3b01b93215145e72a",
+        "blob": "923b756a9c92678d8e1a670527174649709413b3",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator native binding issue, original foreground five uncertain effects and historical coverage reconciliation. No duplicate dispatch or owner report."
     }
   },
   "dispatches": {
