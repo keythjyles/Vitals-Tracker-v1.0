@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 405,
+  "revision": 406,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12623,7 +12623,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T01:40:32.837Z",
       "claimTimeBasis": "Observed provider clock; save follows",
       "leaseUntil": "2026-12-14T02:00:32.837Z",
@@ -12645,7 +12645,84 @@
         "nativeStatus": "unknown",
         "dispatch": "WITHHELD_AUTOMATION_GET_404"
       },
-      "scope": "Existing release monitor, unresolved community catch-up only if native capability permits; no new publication authority"
+      "scope": "Existing release monitor, unresolved community catch-up only if native capability permits; no new publication authority",
+      "completionTimeBasis": "Actual request commit and readback; precise end time not asserted.",
+      "result": "15 exact held Metricool drafts across 31 destinations, zero enabled and zero approved releases. No native Facebook control. Original operator receipts unchanged; no new sends.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "fc7dfec274418121adce73ac71900e23bff8c05c",
+          "job": 151333119353,
+          "rev": "016628e15812e8e0000000338214c31"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "growthBlob": "b87e0e1e5168808bc81013c919d0876643d4705c",
+        "coverQueueBlob": "551bcf2ca525f50d7bd28a071f7ebe20cdacb2bd"
+      },
+      "queueRead": {
+        "metricool": {
+          "from": "2026-12-13T00:00:00-06:00",
+          "to": "2027-06-12T23:59:59-05:00",
+          "rows": 15,
+          "held": 15,
+          "enabled": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          }
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Tool discovery no native Facebook control; Metricool brand only FB Ads binding.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "communityCatchup": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "confirmed": 0,
+        "backlog": "UNOBSERVED",
+        "originalActor": {
+          "session": "GS-A0-20261212T204424963Z-65558BE3",
+          "lastCheckin": "2026-12-13T21:53:29.441Z",
+          "status": "PAUSED_PARTIAL",
+          "newReplies": 121,
+          "newInvitesMinimum": 2372,
+          "cumulativeMinimum": 2572,
+          "uncertainAdditionalMax": 85,
+          "emailCopiesPreviouslyVerified": 121
+        }
+      },
+      "priorReceipt": {
+        "eventId": "distribution-calendar-checkin-20261213-233700-r300",
+        "boardReceiptObserved": true,
+        "lastCheckin": "2026-12-14T00:38:08.785Z",
+        "commit": "63c026bfde0e63d886efbf7cfac88d90426783e9"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-calendar-checkin-20261214-013700-r301",
+        "commit": "b1f5ce987dd18d2acc02104f00b9b047b97f8d55",
+        "blob": "4499c6f3ac640f63d5f1c3da5bd1d31042c20f48",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "coverEdits": 0,
+        "replies": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Existing native binding repair and coordinator native run-state route recovery; no duplicate sends or dispatch; preserve holds."
     }
   },
   "dispatches": {
