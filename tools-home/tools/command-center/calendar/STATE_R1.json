@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 565,
+  "revision": 566,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18356,7 +18356,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T14:41:24Z",
       "claimTimeBasis": "provided execution observation",
       "leaseUntil": "2026-12-14T15:01:24Z",
@@ -18375,7 +18375,52 @@
         "nextPageToken": null
       },
       "scope": "Existing GS04 FB/IG production support; all holds",
-      "recoveryObservation": "Latest elapsed coordinator occurrence 14:17:58Z terminal BLOCKED, no repeat dispatch."
+      "recoveryObservation": "Latest elapsed coordinator occurrence 14:17:58Z terminal BLOCKED, no repeat dispatch.",
+      "completionTimeBasis": "After current read failure, recent coordinator snapshot read and immutable check-in request readback; exact completion timestamp not asserted.",
+      "result": "Own current board read HTTP502; recent coordinator snapshot independently parsed shows four CORRECTIONS, unit4 BLOCKED, no changed exact accepted media. Shared operations latest record confirms duplicate incident remains with original owner; no duplicate work or release. Coordinator latest slot terminal, no dispatch.",
+      "boardRead": {
+        "commit": "d9a1d2b3c1f108d7a59746a1d0391e4214fbe2c1",
+        "pushRun": 49312235105,
+        "jobId": 151732667324,
+        "status": 502,
+        "verified": false,
+        "recentCoordinator": {
+          "jobId": 151728062833,
+          "revision": "0166298eafc2ff90000000338214c31",
+          "verified": true,
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r103",
+        "commit": "6f6aaf14932c5bc8bd6ec2e4ea7531533d8f9275",
+        "runId": 49300143594,
+        "jobId": 151690041285,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T13:43:34.002Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r104",
+        "commit": "5a734077740b5b53d0cfaea5472951c43d70dba1",
+        "blob": "beeb6ff4b086da4e09e17fb06d1615467ea153c9",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "blockers": [
+        "Strong Enough original private local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent exact audiovisual acceptance",
+        "Own live Command read HTTP502"
+      ],
+      "nextCondition": "Existing authorized creator/export actor completes saved 22149/R127 and verifies active family and tested recipient download; bound reviewer exact AV acceptance. Reconcile current board check-in receipt without replay. Existing duplicate incident original owner retains scope.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
