@@ -315,7 +315,13 @@
       "source": "Signed C8E0697F native save/reload and separate independent reviewer exact observation; All/Anytime orders empty. Root did not change order settings.",
       "purpose": "Preserve no-unapproved-production-spend hold. Separate from Shopify customer payment acceptance."
     },
-    "remainingOwnerAction": "Secure owner entry of production card in existing Printify billing page; at-end browser takeover to owner. Eight Printify products require production funding."
+    "remainingOwnerAction": "Secure owner entry of production card in existing Printify billing page; at-end browser takeover to owner. Eight Printify products require production funding.",
+    "ownerHandoff": {
+      "status": "SECURE_BILLING_PAGE_PREPARED; TAKEOVER_TO_BE_REQUESTED_AS_LAST_STEP",
+      "page": "https://printify.com/app/account/payment/details",
+      "reason": "Owner enters/saves production card securely; agent read-only billing approval does not authorize financial card entry, saving, charging or ordering.",
+      "scope": "Keep all approved storefront changes live, preserve existing Manual production hold; no broad new launch approval."
+    }
   },
   "finalIndependentLiveReview": {
     "result": "PASS; no material new defect",
@@ -342,8 +348,19 @@
     "coordinatorMessage": {
       "commit": "84ba86b32f0d5803bcc4ceac0fe3af6039841c2a",
       "runId": 49417138061,
+      "jobId": 152107644012,
       "eventId": "dadx-launch-result-coordinator-20261214-09ed9f1d",
-      "delivery": "Await actual delivery log readback; do not retry uncertain delivery."
+      "persisted": true,
+      "readbackVerified": true,
+      "at": "2026-12-14T23:14:39.984Z"
+    },
+    "finalCheckin": {
+      "commit": "dd7a6cec455269977999a0983e10368da1e5dc7e",
+      "runId": 49417436957,
+      "jobId": 152108672604,
+      "eventId": "dadx-open-funding-handoff-20261214-09ed9f1d",
+      "requestedStatus": "PAUSED only manufacturing-funding step; storefront open",
+      "verification": "Check actual final workflow log and saved session before reporting handoff; request is not execution proof."
     }
   }
 }
