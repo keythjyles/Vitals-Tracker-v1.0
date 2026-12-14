@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 588,
+  "revision": 589,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19150,7 +19150,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T16:45:24Z",
       "claimTimeBasis": "provided execution observation",
       "leaseUntil": "2026-12-14T17:05:24Z",
@@ -19169,7 +19169,46 @@
         "nextPageToken": null
       },
       "scope": "Existing GS04 FB/IG production support; all holds",
-      "recoveryObservation": "Coordinator current slot BLOCKED; no duplicate dispatch."
+      "recoveryObservation": "Coordinator current slot BLOCKED; no duplicate dispatch.",
+      "completionTimeBasis": "After actual own board read, shared ops read and immutable request readback; exact timestamp not asserted.",
+      "result": "Four CORRECTIONS and Strong Enough BLOCKED unchanged on current verified Command read. Temporary Docs429 resolved. Existing Drive upload accepts connector file reference only; prior private export bridge remains unobserved. No duplicate render, spend, dispatch or publication.",
+      "boardRead": {
+        "commit": "fbc039ae7a9344a5ffe6221fe3431d90a28a676a",
+        "pushRun": 49339114363,
+        "jobId": 151829167528,
+        "revision": "016629ab5ad94800000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r105",
+        "commit": "ff30a46da1b168c61b6e07684492c01a844282eb",
+        "runId": 49325651909,
+        "jobId": 151780701798,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T15:45:11.237Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r106",
+        "commit": "add9d2309a9ab68de3e47fb584299e55e5571961",
+        "blob": "0a884d5be760f9a1c23db6dff3d33321dc9e9fcb",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "blockers": [
+        "Strong Enough original private local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent exact audiovisual acceptance"
+      ],
+      "nextCondition": "Original authorized creator/export actor completes saved 22149/R127 and verifies active family and tested recipient download; bound reviewer exact AV acceptance. Reconcile R106 matching PUSH receipt without replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
