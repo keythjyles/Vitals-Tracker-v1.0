@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 444,
+  "revision": 445,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13929,7 +13929,7 @@
       "nextCondition": "Original operator retains active audit and final report. Existing Engineering native binding repair; preserve approval holds and no duplicate sends."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T04:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-041758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -13948,7 +13948,58 @@
         "through": "2026-12-14T04:33:49Z",
         "complete": true
       },
-      "scope": "Existing coordinator recovery and registered review reconciliation; no release or spending."
+      "scope": "Existing coordinator recovery and registered review reconciliation; no release or spending.",
+      "completedAt": "2026-12-14T04:40:30.6117649Z",
+      "result": {
+        "calendar": {
+          "currentSlotClaimVerified": true,
+          "domainScans": 5,
+          "otherOwnerCursorsUnchanged": true
+        },
+        "productionReview": {
+          "registeredAgentMailAndLegacyGmailReconciled": true,
+          "newQualifyingFeedback": 0,
+          "newReleaseApproval": 0,
+          "privateCheckpointReadbackVerified": true
+        },
+        "dailyActivity": {
+          "date": "2026-12-13",
+          "priorSentVerified": true,
+          "resent": false
+        },
+        "weekly": {
+          "signedCarePrepared": true,
+          "expensePayEvidencePending": true,
+          "fullCarrierPaymentReconciliation": false
+        },
+        "commerce": {
+          "installedCount": 0,
+          "criticalMilestonesUnresolved": true
+        },
+        "command": {
+          "receiptVerified": true,
+          "commit": "94ffe8c303082fd29759f6256d342db7c569b919",
+          "workflowRunId": 49213851103,
+          "jobId": 151399654448,
+          "eventId": "coord-calendar-checkin-20261214-043349",
+          "revision": "0166290a3d3ce080000000338214c31",
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-14T04:40:20.651Z"
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "ownershipChanges": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Native worker run-state reads unavailable (404); no competing dispatch.",
+        "Full carrier/payment, commercial native monitoring, and original implementation gaps remain."
+      ],
+      "nextAction": "Preserve exact owners and release holds; on next eligible recovery reconcile actual worker run states and only newly authenticated registered review feedback using shared CAS; preserve weekly deadline."
     }
   },
   "dispatches": {
