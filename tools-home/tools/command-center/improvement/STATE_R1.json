@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 5,
+  "revision": 6,
   "activeChange": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -11,7 +11,7 @@
       "problemRef": "Independent baseline document_review_baseline_reproduction.json; live board served70404chars versus84018canonical source",
       "observedAt": "2026-12-14T17:21:54.045Z",
       "leaseUntil": "2026-12-14T17:41:54.046Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -39,6 +39,27 @@
           "to": "INDEPENDENT_REVIEW",
           "at": "2026-12-14T17:21:54.047Z",
           "evidence": {}
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-14T17:27:48.132Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "GS-A5-20261214T172428514Z-A265ADEF",
+              "sha256": "a61d8cd89bb81fa4efda16a8f08fd69511ffc333a35ac4b5f076574f19e6a187",
+              "result": "PASS",
+              "reviewRef": "Independent review implementation_review_a61d8cd.json SHA2569bc8ce679161a53cdd3ec43fc4e796af2ab6c016b9b5744ea001d448f5fe98f4",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "a61d8cd89bb81fa4efda16a8f08fd69511ffc333a35ac4b5f076574f19e6a187",
+              "evidenceRef": "470 service +19 storage checks; finalPR9562fb81 hosted runs49347030762/49347030769/49347030867/49347030794 allSUCCESS"
+            },
+            "canaryTarget": "Isolated PR110 exacthead9562fb81ce297d57b353714a302d6a7dbaedc684; paused Storage prompt canary",
+            "effectIntentRef": "Prepared state bca3c52 and exact config/prompt intent; preserve enabledfalse and all original settings"
+          }
         }
       ],
       "uncertainEffect": null,
