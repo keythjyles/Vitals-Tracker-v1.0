@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 550,
+  "revision": 551,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17688,6 +17688,37 @@
       },
       "scope": "Existing GS04 FB/IG production support; all holds",
       "recoveryObservation": "Prior recovery claim RUNNING; no dispatch; existing coordinator reservation terminal inline."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T13:37:00.000Z": {
+      "claimId": "distribution-calendar-20261214-133700-r313",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "nativeRunId": "6f06b6ca-7df4-8330-a144-2915435737f3",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T13:40:58Z",
+      "leaseUntil": "2026-12-14T14:00:58Z",
+      "claimTimeBasis": "Run context observation; commit follows",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261214",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T13:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "f0d102dbf4e54e0fa141cb78c8b5a31b7c66d041",
+      "scan": {
+        "from": "2026-12-14T12:34:28Z",
+        "through": "2026-12-14T13:40:58Z",
+        "complete": true,
+        "scope": "Live private Distribution daily instance; no pagination"
+      },
+      "coalescedRoutineRange": "2026-12-14T12:37:00Z routine slot coalesced to 13:37Z; no dated releases coalesced",
+      "scope": "Existing release-monitor read; no current community window; preserve foreground ownership, no publishing authorization",
+      "recovery": {
+        "coordinatorRunId": "c1ef585d-3eec-8333-a608-9b860ff3d5db",
+        "nativeStatus": "in_progress",
+        "dispatch": "WITHHELD_ACTIVE_RUN"
+      }
     }
   },
   "dispatches": {
@@ -20094,7 +20125,7 @@
     "recovery": "2026-12-14T11:33:50Z",
     "turkey": "2026-12-14T13:40:17Z",
     "resources": "2026-12-14T13:18:51Z",
-    "distribution": "2026-12-14T12:34:28Z",
+    "distribution": "2026-12-14T13:40:58Z",
     "catalog": "2026-12-14T01:16:45Z",
     "farm": "2026-12-14T06:57:43Z"
   },
