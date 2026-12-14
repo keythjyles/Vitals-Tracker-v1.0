@@ -21,6 +21,61 @@ const lastUse=s=>Object.values(s.methodLibrary.uses).at(-1);
 const reviewProps=s=>({useId:lastUse(s).id,fingerprint:lastUse(s).fingerprint,readiness:'PASS',reviewRef:'Synthetic exact-output review',limits:[],checks:METHODS_CATALOG.methods.find(m=>m.id===lastUse(s).methodId).acceptance.map((_,i)=>({criterion:i+1,result:'PASS',evidenceRef:'Synthetic criterion evidence '+i}))});
 const checkin=(status,extra={})=>({status,...(status==='DONE'?{completedWork:{id:target.id,sha256:target.sha256,outcome:'DELIVERED'}}:{}),text:'Actual synthetic test state',nextAction:'Synthetic next action',...extra});
 
+function inspectedDocument(){
+ const t={...target,id:'synthetic-document',kind:'document',name:'report.pdf'};
+ const e={...delivery(t),nonMediaInspection:{kind:t.kind,mimeType:'application/pdf',sha256:t.sha256,observedAt:now,inspectionRef:'Synthetic decoded exact PDF inspection'},
+  recipientRole:'owner',downloadAllowed:true,downloadPermissionRef:'Synthetic recipient permission',downloadUrl:t.url,
+  downloadTest:{url:t.url,surface:'recipient-download',accountRole:'owner',result:'PASS',complete:true,bytes:t.bytes,sha256:t.sha256,observedAt:now,evidenceRef:'Synthetic downloaded complete exact file'},
+  physicalAndroid:{status:'UNOBSERVED'},providerFileId:'synthetic-file',providerFolderId:'synthetic-folder',deliveryReceiptRef:'Synthetic preserved receipt'};
+ return {t,e};
+}
+test('inspected exact non-media delivery can truthfully mark only media-family criterion 6 N/A',()=>{
+ const {t,e}=inspectedDocument();let s=ack(ack(activate(base()),reviewer));
+ s=emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target:t,evidence:e});
+ const r=reviewProps(s);r.checks[5].result='NOT_APPLICABLE';
+ s=emit(s,'method_review',r,reviewer);assert.equal(lastUse(s).review.verified,true);
+ const old=structuredClone(s);
+ s=emit(s,'method_review',{...r,limits:['Actual uninspected destination']},reviewer);
+ assert.equal(lastUse(s).review.verified,false);assert.equal(lastUse(s).reviewHistory[0].verified,true);
+ assert.deepEqual(lastUse(old).evidence,e);
+ for(const criterion of [1,2,3,4,5,7,8]){
+  const bad=structuredClone(r);bad.checks[criterion-1].result='NOT_APPLICABLE';
+  assert.equal(lastUse(emit(old,'method_review',bad,reviewer)).review.verified,false);
+ }
+});
+test('non-media N/A never bypasses source classification, exact bytes, download or media gates',()=>{
+ const mutations=[
+  ({e})=>delete e.nonMediaInspection,
+  ({e})=>e.nonMediaInspection.sha256='e'.repeat(64),
+  ({e})=>e.nonMediaInspection.kind='code',
+  ({e})=>e.nonMediaInspection.mimeType='video/mp4',
+  ({t,e})=>{t.name='disguised.mp4';e.outputName=t.name;},
+  ({e})=>e.nonMediaInspection.inspectionRef='',
+  ({e})=>e.nonMediaInspection.observedAt='2099-01-01T00:00:00Z',
+  ({e})=>e.downloadTest.complete=false,
+  ({e})=>e.downloadTest.sha256='e'.repeat(64),
+  ({e})=>e.downloadTest.bytes++,
+  ({e})=>e.downloadTest.accountRole='other-recipient',
+  ({e})=>e.downloadTest.observedAt='2099-01-01T00:00:00Z',
+  ({e})=>e.downloadAllowed=false,
+  ({e})=>delete e.providerFolderId,
+  ({e})=>delete e.deliveryReceiptRef,
+  ({e})=>e.physicalAndroid={status:'PASS'},
+ ];
+ for(const mutate of mutations){
+  const v=inspectedDocument();mutate(v);let s=ack(ack(activate(base()),reviewer));
+  s=emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target:v.t,evidence:v.e});
+  const r=reviewProps(s);r.checks[5].result='NOT_APPLICABLE';
+  assert.equal(lastUse(emit(s,'method_review',r,reviewer)).review.verified,false);
+ }
+ for(const kind of ['video','cover','narration','audio']){
+  const t={...target,kind,name:'actual.mp4'},e=delivery(t);let s=ack(ack(activate(base()),reviewer));
+  s=emit(s,'method_use',{methodId:'GS-METHOD-DELIVERY',target:t,evidence:e});
+  const r=reviewProps(s);r.checks[5].result='NOT_APPLICABLE';
+  assert.equal(lastUse(emit(s,'method_review',r,reviewer)).review.verified,false);
+ }
+});
+
 test('four versioned methods retain execution, acceptance, examples and known failures',()=>{
  assert.equal(METHODS_CATALOG.methods.length,4);assert.match(METHODS_HASH,/^[a-f0-9]{64}$/);
  for(const m of METHODS_CATALOG.methods){assert.ok(['1.0.0','1.1.0'].includes(m.version));assert.equal(m.status,'experimental');for(const k of ['inputs','steps','acceptance','knownFailures','examples'])assert.ok(m[k].length>0);}

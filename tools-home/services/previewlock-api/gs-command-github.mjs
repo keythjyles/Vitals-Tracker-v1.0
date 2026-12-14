@@ -6,6 +6,8 @@ import {verifyCommandGithubIdentity,REPOSITORY} from './gs-command-github-identi
 import {PRODUCTION_EVENTS, productionView} from './gs-production.mjs';
 import {StorageRuntimeError} from './storage-runtime.mjs';
 import {METHOD_EVENTS, methodsView} from './gs-methods.mjs';
+import {createInstructionReader} from './gs-command-instructions.mjs';
+const readCanonicalInstructions=createInstructionReader();
 export const HELPERS=Object.freeze({
  coordinator:{role:'00',id:'6b0d936a65a48191bdf9d232a41e426e'},
  pighead:{role:'01',id:'Automation_19fd9f1312908191a14b818e3cc64da7'},
@@ -23,6 +25,8 @@ const own=(o,k)=>Object.hasOwn(o,k);
 const clean=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj[k]!==undefined).map(k=>[k,structuredClone(obj[k])]));
 export function publicBoard(state,rev,instructions=''){
  validateLedger(state);
+ const policy=typeof instructions==='string'?{text:instructions,source:'injected:tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md',state:'INJECTED',observedAt:null}:instructions;
+ instructions=policy.text;
  const tasks=Object.fromEntries(Object.entries(state.tasks).map(([id,t])=>{
   const ref=t.history?.[0]?.source?.blockId;
   const source=state.imports?.[0]?.snapshot?.content?.blocks?.find(b=>b.id===ref);
@@ -33,7 +37,9 @@ export function publicBoard(state,rev,instructions=''){
  const sessions=Object.fromEntries(Object.entries(state.sessions).map(([id,s])=>[id,{...clean(s,['id','role','workerType','label','status','lastCheckin','summary','blockers','nextAction','lastCompletion']),
   ...(s.workerType==='scheduled'?{automationId:s.sessionRef}:{})}]));
  const receipts=state.events.filter(e=>e.receipt?.kind==='github-oidc').slice(-200).map(e=>({eventId:e.id,type:e.input.type,actor:e.actor,at:e.at,...e.receipt}));
- return {schema:2,rev,authority:state.authority||{state:'LEGACY',url:LEGACY},sessions,tasks,events,receipts,instructions,methods:methodsView(state),production:productionView(state),storageJobs:state.storageJobs || [],
+ return {schema:2,rev,authority:state.authority||{state:'LEGACY',url:LEGACY},sessions,tasks,events,receipts,instructions,
+  instructionPolicy:{sha256:createHash('sha256').update(instructions).digest('hex'),bytes:Buffer.byteLength(instructions),source:policy.source,state:policy.state,observedAt:policy.observedAt,...(policy.refreshFailure?{refreshFailure:policy.refreshFailure}:{})},
+  methods:methodsView(state),production:productionView(state),storageJobs:state.storageJobs || [],
   history:{sourceBlocks:state.imports?.[0]?.snapshot?.content?.blocks?.length||0,retained:true},
   access:{writeProtocol:'github-oidc',requests:REQUEST_ROOT,branch:'gs-command-center-r1',helpers:HELPERS}};
 }
@@ -112,7 +118,7 @@ async function sourceRequest(path,identity,request=fetch){
  try{return JSON.parse(text);}catch{fail(400,'invalid_request_json');}
 }
 export function createGithubBoardBridge(getToken,{store=createCommandStore(getToken),verify=verifyCommandGithubIdentity,readSource=sourceRequest,loadImport=loadInitialImport,storageRuntime=null,
- getInstructions=()=>readFile(new URL('../../tools/command-center/OPERATING_INSTRUCTIONS.md',import.meta.url),'utf8')}={}){
+ getInstructions=readCanonicalInstructions}={}){
  return async function(req,res,url){
   if(url.pathname==='/api/gs-command/methods'){
    if(req.method!=='GET')return json(res,405,{error:'method_not_allowed'});
