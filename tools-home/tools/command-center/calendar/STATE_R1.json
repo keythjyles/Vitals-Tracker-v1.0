@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 434,
+  "revision": 435,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13247,7 +13247,22 @@
       "boardRequests": {
         "methodUseCommit": "73b530b884586e1d3181d49817b251926fad34b5",
         "checkinCommit": "3d6b62dcbe52097a8940aed865ba87cb2396db14",
-        "delivery": "PENDING"
+        "delivery": "VERIFIED",
+        "receipts": {
+          "methodUse": {
+            "run": 49200757947,
+            "job": 151357594059,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "run": 49200762277,
+            "job": 151357559037,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T02:48:01.815Z"
+          }
+        }
       },
       "platformFocus": {
         "reference": "GS-PLATFORM-FOCUS-20261212-A766C708",
@@ -13571,6 +13586,40 @@
         "publication": 0,
         "spending": 0,
         "scheduling": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-14T03:47:00.000Z": {
+      "claimId": "gs05-calendar-20261214-034700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T03:48:49.222Z",
+      "leaseUntil": "2026-12-14T04:08:49.222Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-13T00:00:00",
+      "slotStartUtc": "2026-12-14T03:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "sourceStateBlobBeforeClaim": "b6d0bc8f8cd2a886ebb28691a2956920ac419564",
+      "scope": "FB/IG private source collection only; no release or spend",
+      "scan": {
+        "from": "2026-12-14T02:43:24.276Z",
+        "through": "2026-12-14T03:48:48.547Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": "2026-12-14T02:47:00.000Z coalesced to latest elapsed 03:47Z; prior source 02:46Z preserved",
+      "recovery": "Latest recovery occurrence 03:17:58Z terminal BLOCKED; previous inline-only invocation not replayed; no dispatch.",
+      "boardRead": {
+        "commit": "60eb6e92252537c25ed9561726d7ffe792923959",
+        "job": 151380055900,
+        "rev": "016628fe79295f90000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
       }
     }
   },
@@ -15626,7 +15675,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T02:43:24.276Z",
+    "campaigns": "2026-12-14T03:48:48.547Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T03:23:39.726Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
