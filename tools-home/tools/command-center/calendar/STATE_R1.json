@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 613,
+  "revision": 614,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19914,7 +19914,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T18:46:41.996Z",
       "leaseUntil": "2026-12-14T19:06:41.996Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -19947,6 +19947,62 @@
         "stateBlob": "39e8b16835b727409a1ee5b5a81c82816443c05c",
         "observedStage": "No active change; no queued review observed",
         "actualUse": "Checked policy, live Calendar, prior effects and exact reviewer availability; no change transaction initiated."
+      },
+      "completedAt": "2026-12-14T18:47:41.606Z",
+      "sourceReceipt": {
+        "documentId": "1KcMNa-w3XOlwX0BUxjuCQVnpr2VME3Pv0btEctUqlSk",
+        "title": "GS05 private Metricool source 20261214T184718076Z",
+        "revision": "AHj4eMTgEDUyWx22q2fXY4PE4gKoVWQZk5ufhc-l15IM9sIz5kpFq9mBItDcXIYTG-EmcwW1_Z5VA09YNN6T8-2vuTVujcDeVZ-5Xg5_qpI",
+        "started": "2026-12-14T18:47:18.076Z",
+        "observedAt": "2026-12-14T18:47:22.559Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T18:47:21.299Z",
+          "instagram": "2026-12-14T18:47:22.559Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "bytes": 54643,
+        "sha256": "ebcaeb3b32868848bd8b57098a3733e853c01e26293b6b3b28d7a9db06265c84",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "elapsedObservationMinutes": 61.4272666667,
+        "limit": "Aggregate unchanged; exact row comparability not tested, actual audience activity unknown."
+      },
+      "result": "Two FB/IG queries, private native document text/hash/owner/direct parent verified. IG aggregate unchanged; FB query returned no rows. Previous method receipt confirmed; previous check-in failed 502. Prior private checkpoint exact marker not located on current read; no blind retry. No active improvement change or queued review observed. Current policy applied to actual claim; no publication, spending or vidIQ.",
+      "blockers": [
+        "FB organic coverage, tracker ingestion, independent method review and native ad suspension remain unverified."
+      ],
+      "nextCondition": "Verify current method/check-in delivery; original owners reconcile native coverage/intake/ad state. Do not duplicate source collection.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261214-174700",
+        "checkinEvent": "gs05-calendar-checkin-20261214-174700",
+        "delivery": "PENDING"
       }
     }
   },
