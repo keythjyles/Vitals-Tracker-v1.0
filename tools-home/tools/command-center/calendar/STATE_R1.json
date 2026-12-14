@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 612,
+  "revision": 613,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -19549,19 +19549,22 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261214-164700",
         "checkinEvent": "gs05-calendar-checkin-20261214-164700",
-        "delivery": "PENDING",
+        "delivery": "PARTIAL",
         "methodUseCommit": "73920cde6ef0818bbcdd241afa5312bbeb19f212",
         "checkinCommit": "313936000dcef63c6e75bce6e20ae548f35f2f90",
         "receipts": {
           "methodUse": {
             "run": 49351975936,
             "job": 151875487262,
-            "status": "in_progress"
+            "status": 200,
+            "persisted": true,
+            "readbackVerified": true
           },
           "checkin": {
             "run": 49351983361,
             "job": 151875502619,
-            "status": "in_progress"
+            "status": 502,
+            "error": "github_board_unavailable"
           }
         }
       },
@@ -19905,6 +19908,46 @@
         "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
       },
       "nextCondition": "Existing Engineering/coordinator demonstrates actual scheduled native access; preserve original uncertain effects and no duplicate report or provider actions."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-14T17:47:00.000Z": {
+      "claimId": "gs05-calendar-20261214-174700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-14T18:46:41.996Z",
+      "leaseUntil": "2026-12-14T19:06:41.996Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T17:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "08468761d4d35bca444b978691c17410a4769a85",
+      "scope": "FB/IG private source collection only; no publication, spend, vidIQ or suspended-platform queries",
+      "scan": {
+        "from": "2026-12-14T17:42:55Z",
+        "through": "2026-12-14T18:44:30Z",
+        "complete": true,
+        "scope": "own mapped calendar"
+      },
+      "recovery": "Current recovery claim terminal BLOCKED; previous invocation inline-only, no repeat dispatch.",
+      "boardRead": {
+        "commit": "57d94a337bb4264429116f3dc5fbf7897e5e2cf7",
+        "job": 151919051191,
+        "rev": "016629c72b2883c0000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "a1e24e9c65ed2a78479455d1021c4d4505bd5c61",
+        "stateBlob": "39e8b16835b727409a1ee5b5a81c82816443c05c",
+        "observedStage": "No active change; no queued review observed",
+        "actualUse": "Checked policy, live Calendar, prior effects and exact reviewer availability; no change transaction initiated."
+      }
     }
   },
   "dispatches": {
@@ -22483,7 +22526,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T17:42:55Z",
+    "campaigns": "2026-12-14T18:44:30Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T18:24:52Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
