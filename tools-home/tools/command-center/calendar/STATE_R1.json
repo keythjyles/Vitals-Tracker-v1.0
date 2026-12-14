@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 422,
+  "revision": 423,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -13263,7 +13263,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T02:44:04Z",
       "claimTimeBasis": "observed scheduled execution",
       "leaseUntil": "2026-12-14T03:04:04Z",
@@ -13286,7 +13286,46 @@
         "from": "2026-12-14T01:42:00.000Z",
         "through": "2026-12-14T01:42:00.000Z"
       },
-      "recoveryObservation": "Coordinator native run 9e37a367-b3a8-8330-b270-8970d4eed305 completed 02:42:14Z; no duplicate dispatch."
+      "recoveryObservation": "Coordinator native run 9e37a367-b3a8-8330-b270-8970d4eed305 completed 02:42:14Z; no duplicate dispatch.",
+      "result": "Current Command and five production units reviewed, no changed exact source/export or independent audiovisual acceptance. Four CORRECTIONS and Strong Enough BLOCKED. Current coordinator native run completed; no duplicate dispatch. Initial CAS conflict safely reconciled and claimed once. No generation, media, publishing, spending or scheduling.",
+      "completionTimeBasis": "After current board read and R92 immutable check-in readback; exact completion timestamp not asserted.",
+      "boardRead": {
+        "commit": "4789e223781783b12d5097116ed51aabf8a2f4d9",
+        "pushRun": 49200647537,
+        "jobId": 151357191352,
+        "revision": "016628f0458d4070000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r91",
+        "commit": "81a5f6bdaade02aba2d68deb6254043278846aef",
+        "runId": 49193350978,
+        "jobId": 151333515405,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T01:41:44.525Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r92",
+        "commit": "c674a5cbe83ba8e3f97e394f88c9f5685235e09e",
+        "blob": "3a3a802641b604fe833655dbe407b8c41b06b1f9",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "privateOpsRevision": "AHj4eMRq0ls-rEQYlCJxJfBYYO64Y12rFlvHvT6pIRLoirEkEMGpr6nH_5w5wMWuAbmzOKKFk638_yXI13iaU2Gt8as2v-idNluQ7ktD1yg",
+      "blockers": [
+        "Strong Enough private original local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent continuous playback and actual listening"
+      ],
+      "nextCondition": "Existing authorized creator/export actor supplies exact permanent family and recipient download evidence, bound reviewer provides actual AV acceptance; no repeat of denied or uncertain routes.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      }
     }
   },
   "dispatches": {
@@ -15277,7 +15316,7 @@
     "engineering": "2026-12-14T02:25:34Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T02:33:48Z",
-    "turkey": "2026-12-14T01:38:51Z",
+    "turkey": "2026-12-14T02:44:04Z",
     "resources": "2026-12-14T02:18:51Z",
     "distribution": "2026-12-14T02:38:06Z",
     "catalog": "2026-12-14T01:16:45Z"
