@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 461,
+  "revision": 462,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14561,6 +14561,37 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T06:27:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "gs002-calendar-r87-20261214-062700",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "nativeRunId": "e31eaeb7-85e8-832e-97cd-847450d9cec4",
+      "actionId": "engineering",
+      "slotStart": "2026-12-14T06:27:00.000Z",
+      "calendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "eventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+      "inputEventVersion": "\"3594233528139198\"",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "sourceStateBlobBeforeClaim": "555931249698d4405e28760c0baae71b66a5bd39",
+      "claimedAt": "2026-12-14T06:27:44Z",
+      "leaseUntil": "2026-12-14T06:47:44Z",
+      "scan": {
+        "from": "2026-12-14T05:23:34Z",
+        "through": "2026-12-14T06:27:44Z",
+        "complete": true,
+        "allFiveDomainsRead": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": {
+        "from": "2026-12-14T05:27:00.000Z",
+        "through": "2026-12-14T05:27:00.000Z",
+        "reason": "Latest due routine slot; prior unclaimed hourly slot coalesced"
+      },
+      "scope": "Existing source-bound read-only engineering support, no competing implementation, no deployment or spend",
+      "recovery": "Prior inline-only dispatch route terminal; coordinator last observed completed 05:41:32Z; no duplicate invocation."
     }
   },
   "dispatches": {
@@ -16688,7 +16719,7 @@
   "actionCursors": {
     "campaigns": "2026-12-14T05:45:02Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-14T05:23:34Z",
+    "engineering": "2026-12-14T06:27:44Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-14T05:33:49Z",
     "turkey": "2026-12-14T05:42:55Z",
