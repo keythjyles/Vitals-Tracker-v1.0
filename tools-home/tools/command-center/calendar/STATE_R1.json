@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 402,
+  "revision": 403,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12577,7 +12577,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T01:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-011758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -12597,7 +12597,26 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Existing coordinator recovery and registered production feedback only; preserve all holds."
+      "scope": "Existing coordinator recovery and registered production feedback only; preserve all holds.",
+      "completedAt": "2026-12-14T01:33:48Z",
+      "result": "Registered production feedback reconciled: all three AgentMail threads, five messages, and four Gmail bridges, seven messages, complete; no new qualifying feedback or release approval. Prior R4 correction already resolved via R7 delivery. Private checkpoint CAS saved/readback verified. Dec12 activity report exact Sent verified; Dec13 not yet due at observation. Command read verified; no new external message, publication, spending or dispatch. Full cross-domain/weekly/commercial checks not completed.",
+      "privateCheckpoint": {
+        "reference": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261214-013348",
+        "verified": true
+      },
+      "boardRead": {
+        "commit": "5162db7d55aef57554701c5ffd5b654dc16b60a0",
+        "run": 49192733617,
+        "job": 151331518795,
+        "rev": "016628df2a6639e0000000338214c31",
+        "verified": true
+      },
+      "boardCheckin": {
+        "commit": "a8578cbfac8e86429ccd2d8ab867e4d39ced9854",
+        "eventId": "coord-calendar-checkin-20261214-013348",
+        "status": "COMMITTED_DELIVERY_PENDING"
+      },
+      "nextCondition": "Complete remaining recovery checks and verify check-in delivery; only new authenticated production feedback after shared CAS."
     }
   },
   "dispatches": {
@@ -14535,7 +14554,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T01:23:36Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T00:33:48Z",
+    "recovery": "2026-12-14T01:33:48Z",
     "turkey": "2026-12-14T00:46:12.000Z",
     "resources": "2026-12-14T01:18:50Z",
     "distribution": "2026-12-14T00:34:24Z",
