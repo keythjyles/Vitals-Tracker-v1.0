@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 489,
+  "revision": 490,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15581,7 +15581,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T08:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r89-20261214-082700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -15604,7 +15604,52 @@
         "nextPageToken": null
       },
       "scope": "Existing source-bound engineering support only; no ownership transfer, deployment, publication or spending",
-      "recovery": "Coordinator latest run completed 07:41:29Z, recent native run; prior inline-only dispatch route terminal; no duplicate invocation. Storage RECONCILE barrier retained."
+      "recovery": "Coordinator latest run completed 07:41:29Z, recent native run; prior inline-only dispatch route terminal; no duplicate invocation. Storage RECONCILE barrier retained.",
+      "completedAt": "2026-12-14T08:34:07.087Z",
+      "result": "R89 own due support: R88 PUSH job151472069787 and fresh public board fallback job151500750049 independently verified; current original GS002 owner remains PAUSED. Actual native run details recovered through peek after get404; coordinator recent completed, no repeat dispatch. Five production units remain four CORRECTIONS and one BLOCKED, no new exact engineering work established. Latest shared archive reported 160 IG records/81772 views and absent FB coverage; no fresh provider collection or rehash. Original p05 request and storage protocol verified, release-record path404 and default branch code search empty, no new non-scanning finalization route. No implementation/deploy or expenditure. Exact R89 check-in file committed/readback verified, delivery not yet observed.",
+      "sourceCoverage": {
+        "boardRev": "0166293ce0276ed00000003338214c31",
+        "boardReadCommit": "8872d11b3d86d023a7e6b7fe4ddc214d1b517147",
+        "boardReadJob": 151500750049,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sourceObservedAt": "2026-12-14T07:48:45.593Z",
+        "reportedSourceSha256": "e383b1af2322d92f01df1edaca7eaee97752c6356b989c2e3bb1db32d66adedf",
+        "facebookRows": 0,
+        "instagramRows": 160,
+        "instagramIGRE23Sum": 81772,
+        "independentSourceRehash": false,
+        "storageOriginalRequestBlob": "72f4325da04bd3b42aaa167609d806b97d70dae3",
+        "storageProtocolBlob": "0b7301e3033470ec308e5febad9a43013414a3da",
+        "storageFinalizationRoute": "NOT_ESTABLISHED",
+        "originalRecoveryEventInBoundedBoard": false
+      },
+      "priorCheckinReconciliation": {
+        "eventId": "gs002-checkin-r88-20261214-072700",
+        "job": 151472069787,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T07:34:45.331Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r89-20261214-082700",
+        "commit": "81f2d0215ffc644b5ff9ec2d85c9275a315ab275",
+        "blob": "14dcd6195941daa403d9739055c52a103a3ed7f1",
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Original owners implement previously routed repairs and verify replay/positive FB source/Android acceptance; preserve disabled storage and exact p05 RECONCILE until supported original non-scanning finalization, independent receipt and explicit resumption. No retry, new work owner, or new provider query.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "newAnalyticsQueries": 0
+      }
     }
   },
   "dispatches": {
