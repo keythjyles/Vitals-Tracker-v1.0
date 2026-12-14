@@ -1,0 +1,81 @@
+{
+  "schema": "GS-Self-Improvement-State-1",
+  "revision": 5,
+  "activeChange": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
+  "changes": {
+    "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
+      "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
+      "claimId": "GS-I-CLAIM-20261214-C4FEDE73",
+      "creatorId": "GS-A0-20261214T115002000Z-C4FEDE73",
+      "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+      "problemRef": "Independent baseline document_review_baseline_reproduction.json; live board served70404chars versus84018canonical source",
+      "observedAt": "2026-12-14T17:21:54.045Z",
+      "leaseUntil": "2026-12-14T17:41:54.046Z",
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-14T17:21:54.046Z",
+          "evidence": {
+            "reproductionRef": "../review/document_review_baseline_reproduction.json and actual deployedmain959d1d/source policy comparison"
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-14T17:21:54.047Z",
+          "evidence": {
+            "target": "Existing GS source/policy and improvement controls; exact12file candidate manifest",
+            "beforeSha256": "cf22dd664e49578a28ed38d881d6742c8d0c3e6b86d938f8294cdef72e8c2678",
+            "afterSha256": "a61d8cd89bb81fa4efda16a8f08fd69511ffc333a35ac4b5f076574f19e6a187",
+            "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/110",
+            "rollbackRef": "Main959d1d053f7e204e40e2749424927781e89ad25c plus exact preserved worker prompt prefix/baseline hashes; restore only expected unchanged destination",
+            "acceptanceRef": "PROTOCOL_R1.md first repair acceptance;470actual service checks;19storage checks;existing hosted regressions pending"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-14T17:21:54.047Z",
+          "evidence": {}
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "target": "Existing GS source/policy and improvement controls; exact12file candidate manifest",
+        "beforeSha256": "cf22dd664e49578a28ed38d881d6742c8d0c3e6b86d938f8294cdef72e8c2678",
+        "afterSha256": "a61d8cd89bb81fa4efda16a8f08fd69511ffc333a35ac4b5f076574f19e6a187",
+        "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/110",
+        "rollbackRef": "Main959d1d053f7e204e40e2749424927781e89ad25c plus exact preserved worker prompt prefix/baseline hashes; restore only expected unchanged destination",
+        "acceptanceRef": "PROTOCOL_R1.md first repair acceptance;470actual service checks;19storage checks;existing hosted regressions pending"
+      }
+    }
+  },
+  "health": [
+    {
+      "key": "GS-HEALTH-INLINE-20261214-C4FEDE73",
+      "actorId": "GS-A0-20261214T115002000Z-C4FEDE73",
+      "at": "2026-12-14T17:21:54.045Z",
+      "executionMode": "INLINE_SUPPORT",
+      "evidenceRef": "Actual live Command rev016629b05405bd20000000338214c31, own verified resume receipt and8native worker peeks, baseline code reproduction and current Calendar native readbacks",
+      "measurements": {
+        "registeredSessions": 146,
+        "knownExistingWorkerPrompts": 8,
+        "enabledWorkers": 6,
+        "pausedWorkers": 2,
+        "sourcePolicyDrift": true,
+        "documentReviewBugReproduced": true,
+        "newPersistentWorkers": 0,
+        "newChatGPTSchedules": 0,
+        "ownerInterventionsPerCompletion": null,
+        "measuredCostPerCompletion": null
+      },
+      "findings": [
+        "Native project settings editor not yet reached: observed existing OpenAI session ended",
+        "Saved prompt configuration and actual future run adoption must be measured separately"
+      ],
+      "notCalendarExecution": true
+    }
+  ]
+}
