@@ -32,7 +32,7 @@ public final class AssistService extends AccessibilityService {
     private final List<ScanPolicy.Finding> scanFindings=new ArrayList<>();
     private String scanState="No scan session has run.",lastSocialPackage=IG;
     private final Runnable scanTask=this::scanStep;
-    private final Runnable scheduleTask=new Runnable(){public void run(){try{scheduledTick();}catch(RuntimeException ignored){}finally{main.postDelayed(this,60000);}}};
+    private final Runnable scheduleTask=new Runnable(){public void run(){try{updateAwakeWindow();scheduledTick();}catch(RuntimeException ignored){}finally{main.postDelayed(this,60000);}}};
     private final BroadcastReceiver screenOff=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){
         pendingCommand=null;main.removeCallbacks(commandTask);main.removeCallbacks(readTask);announced=null;if(tts!=null)tts.stop();stopScan("Screen turned off. Session stopped.");
     }};
@@ -247,6 +247,7 @@ public final class AssistService extends AccessibilityService {
         String slot=SessionSchedule.slot(java.time.Instant.now());if(slot==null||prefs.contains("scheduled:"+slot))return;AccessibilityNodeInfo root=getRootInActiveWindow();if(root==null)return;try{if(!social(String.valueOf(root.getPackageName())))return;}finally{root.recycle();}
         if(!prefs.edit().putBoolean("scheduled:"+slot,true).commit())return;quiesceForAutopilot();autopilot.startScheduled(slot);
     }
+    private void updateAwakeWindow(){if(panel==null||layout==null)return;boolean keep=false;if(prefs.getBoolean("setupV3",false)&&prefs.getBoolean("keepAwakeOnCharge",false)&&!prefs.getBoolean("paused",false)&&!prefs.getBoolean("accountWarningHold",false)&&autopilotDeviceReady()){Intent battery=registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));keep=battery!=null&&battery.getIntExtra(BatteryManager.EXTRA_PLUGGED,0)!=0;}int flag=WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;boolean old=(layout.flags&flag)!=0;if(old==keep)return;if(keep)layout.flags|=flag;else layout.flags&=~flag;try{manager.updateViewLayout(panel,layout);}catch(RuntimeException ignored){}}
     void resumeAfterWarningReview(){main.postDelayed(()->{AccessibilityNodeInfo root=getRootInActiveWindow();if(root==null)return;boolean clear=false;try{clear=social(String.valueOf(root.getPackageName()))&&!NativeScene.capture(root).warning;}finally{root.recycle();}if(clear){prefs.edit().putBoolean("accountWarningHold",false).apply();startScan();}else modelNotice("Open the platform account status before resuming. Platform restrictions cannot be cleared by this app.");},1000);}
     private void startLegacyScan(){
         voiceToken=null;listening=false;pendingCommand=null;main.removeCallbacks(commandTask);announced=null;
@@ -330,11 +331,12 @@ public final class AssistService extends AccessibilityService {
         prefs.edit().putInt("scanScreens",scannedScreens).putInt("scanItems",scannedItems).putInt("scanStrong",strongMatches).putString("scanStop",scanState).putLong("scanAt",System.currentTimeMillis()).apply();
     }
     void scanSummary(boolean spoken){
+        if(autopilot!=null){String brief=autopilot.status();if(spoken){muted=false;say(brief);}else modelNotice(brief);return;}
         String summary="Scanned "+scannedScreens+" screens and assessed "+scannedItems+" accessible text contexts. Found "+strongMatches+" strong matches. No automatic likes, follows or replies were sent. "+scanState;
         if(spoken){muted=false;say(summary);}else if(status!=null)status.setText(summary);
     }
     String scanResultsText(){
-        if(autopilot!=null)return autopilot.report();
+        if(autopilot!=null)return autopilot.readableReport();
         StringBuilder out=new StringBuilder("Quiet session results\n\n");out.append(scanState).append("\nScreens: ").append(scannedScreens).append(" · Text contexts: ").append(scannedItems).append(" · Strong matches: ").append(strongMatches).append("\nAutomatic likes/follows/replies: 0. Native browsing may register views or other activity, which is not measured here.\n\n");
         List<ScanPolicy.Finding> sorted=new ArrayList<>(scanFindings);Collections.sort(sorted,(a,b)->Integer.compare(b.score,a.score));
         for(ScanPolicy.Finding f:sorted)if(f.strong){out.append(f.score).append("/100 · ").append(f.action).append(" · ").append(f.reason).append("\nSource: ").append(f.sourcePackage).append(" screen ").append(f.screenNumber).append(" · context ").append(f.id).append(" · capture ").append(f.sourceFingerprint.substring(0,12)).append("\nExcerpt: ").append(f.sourceContext.substring(0,Math.min(350,f.sourceContext.length()))).append("\nNo stable platform ID/permalink captured.\n");if(!f.reply.isEmpty())out.append("Draft only: ").append(f.reply).append("\n");out.append("\n");}
@@ -358,7 +360,7 @@ public final class AssistService extends AccessibilityService {
         addButton(controls,"Setup / optional voice",()->startActivity(new Intent(this,MainActivity.class).setAction("SETUP").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
         LinearLayout row2=new LinearLayout(this);controls.addView(row2);addButton(row2,"Pause",()->execute("pause"));addButton(row2,"Quiet",()->execute("quiet"));
         status=new TextView(this);status.setText(paused?"Actions paused":"Ready · automatic brand engagement");status.setTextColor(Color.WHITE);status.setTextSize(14);status.setMaxLines(3);controls.addView(status);
-        try{manager.addView(panel,layout);}catch(RuntimeException denied){panel=null;status=null;}
+        try{manager.addView(panel,layout);updateAwakeWindow();}catch(RuntimeException denied){panel=null;status=null;}
     }
     private void addButton(LinearLayout parent,String label,Runnable action){Button b=new Button(this);b.setText(label);b.setTextSize(16);b.setAllCaps(false);b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(dp(48));b.setOnClickListener(v->action.run());parent.addView(b,new LinearLayout.LayoutParams(parent.getOrientation()==LinearLayout.HORIZONTAL?0:-1,-2,parent.getOrientation()==LinearLayout.HORIZONTAL?1:0));}
     boolean autopilotDeviceReady(){

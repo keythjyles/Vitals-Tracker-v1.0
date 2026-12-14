@@ -44,7 +44,7 @@ public final class NanoActivity extends Activity {
                     pending=model.download(new DownloadCallback(){
                         public void onDownloadStarted(long bytes){main.post(()->info.setText("Downloading the local Gemini model. No per-call AI subscription."));}
                         public void onDownloadProgress(long bytes){}
-                        public void onDownloadCompleted(){finishResult(null,"Local Gemini is ready. You can start a scanning session.");}
+                        public void onDownloadCompleted(){finishResult(null,"Local Gemini is ready. You can start automatic engagement.");}
                         public void onDownloadFailed(GenAiException e){finishResult(null,"Local Gemini download failed. No browsing session started.");}
                     });return;
                 }

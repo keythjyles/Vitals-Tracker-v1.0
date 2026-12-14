@@ -28,7 +28,7 @@ final class NativeAutopilot {
     private Runnable afterActorProof;private long surfaceGeneration;private boolean awaitingCompletion;
     private String expectedSurface,returnKind,returnAnchor;private NativeScene.Node expectedScroll;private int scrollWindow;private long scrollDeadline;
     private final Map<String,String> packageOverrides=new HashMap<>();
-    NativeAutopilot(AssistService service){this.service=service;prefs=service.getSharedPreferences("assist",Context.MODE_PRIVATE);ledger=new AutoLedger(service);}
+    NativeAutopilot(AssistService service){this.service=service;prefs=service.getSharedPreferences("assist",Context.MODE_PRIVATE);ledger=new AutoLedger(service);String previous=prefs.getString("lastEngagementStatus",null);if(previous!=null)status="No session is running. Previous result: "+previous;}
     boolean running(){return running;}
     String status(){return status;}
     private String nativePackage(){return packageOverrides.getOrDefault(platform,platform);}
@@ -130,7 +130,7 @@ final class NativeAutopilot {
         if(!s.profile()||s.profileAnchor().isEmpty()){skips++;after.run();return;}
         if(s.completedFollow()!=null){copyProfile(s,uri->{if(uri!=null&&s.relationshipBadge())ledger.reciprocal(actor,platform,uri);skips++;after.run();});return;}
         NativeScene.Node follow=s.followControl();if(follow==null){skips++;after.run();return;}
-        Subject x=new Subject();x.kind="profile";x.followBinding=follow;x.text=s.text.substring(0,Math.min(3600,s.text.length()));x.object=CommandPolicy.hash(platform+"|"+s.profileAnchor());subject=x;
+        Subject x=new Subject();x.kind="profile";x.followBinding=follow;x.text=s.profileAnchor();x.object=CommandPolicy.hash(platform+"|"+s.profileAnchor());subject=x;
         copyProfile(s,uri->{if(uri==null||AutopilotPolicy.entityKey(platform,uri,"profile").isEmpty()||uri.equals(actor)){skips++;after.run();return;}x.uri=uri;if(s.relationshipBadge())ledger.reciprocal(actor,platform,uri);
             if(ledger.exists(actor,platform,"follow",uri)){skips++;after.run();return;}
             analyzeSubject(x,d->{if(!AutopilotPolicy.approves(d,"follow")){skips++;after.run();return;}NativeScene fresh=scene();if(fresh==null){if(running)stop("Model returned after leaving the profile.");return;}if(!sameProfile(x,fresh)){skips++;after.run();return;}reproveAndDispatch(x,"follow",d.reason,after);});
@@ -142,6 +142,7 @@ final class NativeAutopilot {
         job.result=raw->{if(!running||!Objects.equals(session,run))return;analyzing=false;if(raw==null){stop("Local AI did not return a usable result.");return;}try{result.accept(AutopilotPolicy.decision(raw,x.text));}catch(Exception e){stop("AI response did not pass validation. No retry.");}};modelJob=job;
         update("Assessing a "+x.kind+" for brand fit. No per-item input needed.");
         if(instrumentationModel!=null){instrumentationModel.accept(job);return;}
+        if(x.kind.equals("profile")){try{service.startActivity(new Intent(service,NanoActivity.class).putExtra("session",job.token).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}catch(RuntimeException e){stop("Android did not open the foreground AI activity.");}return;}
         NativeScene before=scene();NativeScene.Card captured=before==null?null:card(before,x.object);if(before==null||(x.kind.equals("post")?captured==null:!sameProfile(x,before))){stop("Content changed before model capture.");return;}Rect bounds=captured==null?null:new Rect(captured.bounds);int captureWindow=before.window;
         service.autopilotScreenshot(bounds,image->{if(!running||!Objects.equals(session,run)||modelJob!=job){if(image!=null)image.recycle();return;}NativeScene fresh=scene();NativeScene.Card current=fresh==null?null:card(fresh,x.object);if(fresh==null||fresh.window!=captureWindow||(x.kind.equals("post")?current==null||!current.bounds.equals(bounds):!sameProfile(x,fresh))){if(image!=null)image.recycle();stop("Content changed during model capture.");return;}job.image=image;job.prompt=AutopilotPolicy.prompt(x.kind,x.uri,x.text,image!=null);try{service.startActivity(new Intent(service,NanoActivity.class).putExtra("session",job.token).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}catch(RuntimeException e){if(image!=null)image.recycle();stop("Android did not open the foreground AI activity.");}});
     }
@@ -243,4 +244,5 @@ final class NativeAutopilot {
         expected=null;if(!match)stop("Unexpected native interaction. Session stopped.");
     }
     String report(){return status+"\n\n"+ledger.report()+"\n\n"+String.join("\n",notices);}
+    String readableReport(){return status+"\n\n"+ledger.readableReport();}
 }

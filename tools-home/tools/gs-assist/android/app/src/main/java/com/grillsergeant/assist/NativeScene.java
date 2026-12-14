@@ -54,12 +54,14 @@ final class NativeScene {
     private boolean followActionRole(Node n){String id=n.id.toLowerCase(Locale.US);if(!n.enabled||!n.click||n.bounds.top>=1200||id.matches(".*(count|statistic|recommend|suggest|tab|following_list).*"))return false;if(id.matches(".*/(profile_header_follow_button|profile_follow_button|profile_main_follow_button|profile_follow_action)$"))return true;if(!id.matches(".*/(follow_button|button_follow)$"))return false;for(Node parent:nodes)if(n.path.startsWith(parent.path+"/")&&parent.id.matches(".*/(profile_header_container|profile_header_root|profile_main_actions)$"))return true;return false;}
     Node completedFollow(){if(!profile())return null;Node result=null;for(Node n:nodes)if(followActionRole(n)&&CommandPolicy.stateConfirmed("follow",n.text,n.description)){if(result!=null)return null;result=n;}return result;}
     Node completedFollow(Node original){if(original==null||!profile())return null;Node n=path(original.path);return n!=null&&n.id.equals(original.id)&&n.bounds.equals(original.bounds)&&followActionRole(n)&&CommandPolicy.stateConfirmed("follow",n.text,n.description)?n:null;}
-    static String stableText(String value){return AutopilotPolicy.normal(value).replaceAll("\\b[0-9.,]+[kmb]? (likes?|views?|comments?|shares?|followers?|following)\\b","").replaceAll("\\b(like|unlike|liked|follow|following|requested)( button)?\\b","").replaceAll("\\s+"," ").trim();}
-    String anchor(String parent){LinkedHashSet<String> a=new LinkedHashSet<>();for(Node n:nodes)if((n.path.equals(parent)||n.path.startsWith(parent+"/"))&&!n.text.isEmpty()){
-        String value=AutopilotPolicy.normal(n.text);if(n.id.contains("time")||value.matches("[0-9.,]+[kmb]? (likes?|views?|comments?|shares?|followers?|following)")||value.startsWith("liked by "))continue;
-        if(CommandPolicy.action(n.text).isEmpty()&&!CommandPolicy.completed("like",n.text)&&!CommandPolicy.completed("follow",n.text)&&!Arrays.asList("message","contact","share","more","subscribe","send message").contains(value))a.add(n.text);
-    }return stableText(String.join("; ",a));}
-    String profileAnchor(){LinkedHashSet<String> parts=new LinkedHashSet<>();parts.add(profileHandle());for(Node n:nodes)if(!n.text.isEmpty()&&(n.id.contains("profile_header")||n.id.contains("profile_bio")||n.id.contains("profile_name")||n.id.endsWith("/title_view")))parts.add(n.text);return stableText(String.join("|",parts));}
+    static String stableText(String value){return AutopilotPolicy.normal(value);}
+    String anchor(String parent){LinkedHashSet<String> values=new LinkedHashSet<>();for(Node n:nodes)if(n.path.equals(parent)||n.path.startsWith(parent+"/")){
+        String value=n.text.isEmpty()?n.description:n.text;if(value.isEmpty())continue;String id=n.id.toLowerCase(Locale.US),normal=AutopilotPolicy.normal(value);
+        if(id.matches(".*/(timestamp|post_time|creation_time|created_time|like_count|view_count|comment_count|share_count|followers_count|following_count)$"))continue;
+        boolean control=!CommandPolicy.action(value).isEmpty()||CommandPolicy.completed("like",value)||CommandPolicy.completed("follow",value)||Arrays.asList("message","contact","share","more","more options","subscribe","send message").contains(normal);
+        if(n.click&&control)continue;values.add(value);
+    }return stableText(String.join("; ",values));}
+    String profileAnchor(){LinkedHashSet<String> parts=new LinkedHashSet<>();String h=profileHandle();if(!h.isEmpty())parts.add(h);for(Node n:nodes)if(!n.text.isEmpty()&&n.id.matches(".*/(title_view|profile_header_username|profile_username|profile_name|profile_bio|profile_header_bio|profile_header_name|profile_title)$"))parts.add(n.text);return stableText(String.join("|",parts));}
     boolean relationshipBadge(){for(Node n:nodes)if(AutopilotPolicy.normal(n.text).equals("follows you")&&(n.id.contains("relationship")||n.id.contains("profile_header")))return true;return false;}
     static final class Card {Node like,more,share,author;String parent,text,object;Rect bounds;}
     List<Card> cards(){
@@ -69,7 +71,7 @@ final class NativeScene {
                 if(p.isEmpty())break;boolean comment=n.id.contains("comment");int likes=0;for(Node x:nodes)if(x.path.equals(p)||x.path.startsWith(p+"/")){if(x.click&&(CommandPolicy.action(x.label()).equals("like")||CommandPolicy.completed("like",x.label())))likes++;if(x.click&&AutopilotPolicy.normal(x.label()).equals("reply"))comment=true;}
                 if(comment)break;
                 if(likes>1)break;String content=in(p);if(content.length()<35)continue;
-                Card c=new Card();c.like=n;c.parent=p;c.text=content.substring(0,Math.min(2200,content.length()));Node container=path(p);c.bounds=container==null?n.bounds:container.bounds;
+                Card c=new Card();c.like=n;c.parent=p;String semantic=anchor(p);c.text=semantic.substring(0,Math.min(2200,semantic.length()));Node container=path(p);c.bounds=container==null?n.bounds:container.bounds;
                 for(Node x:nodes)if(x.path.startsWith(p+"/")&&x.enabled&&x.click){String label=navigationLabel(x.label());if(label.equals("more options")||label.equals("options")||label.equals("more"))c.more=x;if(label.equals("share")||label.equals("send post"))c.share=x;if(x.id.matches(".*(profile_name|username|actor_name|author_name)$")||label.startsWith("profile picture of "))c.author=x;}
                 if(c.more!=null||c.share!=null){c.object=CommandPolicy.hash(pkg+"|"+anchor(p));out.add(c);break;}
             }
