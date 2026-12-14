@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 479,
+  "revision": 480,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -15122,7 +15122,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T07:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-071758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -15141,7 +15141,94 @@
         "through": "2026-12-14T07:33:59Z",
         "complete": true
       },
-      "scope": "Existing coordinator recovery and registered production-review reconciliation; no release or spending."
+      "scope": "Existing coordinator recovery and registered production-review reconciliation; no release or spending.",
+      "completedAt": "2026-12-14T07:40:35.113Z",
+      "completionTimeBasis": "Board delivery readback timestamp",
+      "result": {
+        "calendar": {
+          "fiveDomainScans": true,
+          "currentSlotClaimVerified": true,
+          "noDispatch": true,
+          "otherOwnerCursorsUnchanged": true
+        },
+        "productionReview": {
+          "registeredAgentMailAndLegacyGmailReconciled": true,
+          "agentMailMessages": 5,
+          "gmailMessages": 7,
+          "newQualifyingFeedback": 0,
+          "newReleaseApproval": 0,
+          "privateCheckpointReadbackVerified": true
+        },
+        "dailyActivity": {
+          "date": "2026-12-13",
+          "priorSentVerified": true,
+          "resent": false
+        },
+        "resourceEscalation": {
+          "reference": "GS-RESOURCE-ESCALATION-20261214-VIDIQ20",
+          "credits": 20,
+          "chargeCount": 4,
+          "remaining": 476,
+          "renewable": 276,
+          "addOn": 200,
+          "chargeTimeUtc": "2026-12-14T06:55:00Z",
+          "chargeTimePrecision": "minute",
+          "actorAttribution": "UNVERIFIED",
+          "containment": "PENDING_ORIGINAL_OWNERS",
+          "coordinatorReadsCredits": 0,
+          "receipts": [
+            {
+              "eventId": "coord-vidiq20-escalation-20261214-gs00",
+              "job": 151473897108,
+              "persisted": true,
+              "readbackVerified": true
+            },
+            {
+              "eventId": "coord-vidiq20-escalation-20261214-gs05",
+              "job": 151473920575,
+              "persisted": true,
+              "readbackVerified": true
+            }
+          ]
+        },
+        "weekly": {
+          "currentPrivateRecordRead": true,
+          "signedCarePrepared": true,
+          "expensePayEvidencePending": true,
+          "fullCarrierPaymentReconciliation": false
+        },
+        "commercial": {
+          "milestoneLedgersRead": true,
+          "lastWatchdogInstalledCount": 0,
+          "criticalMilestonesUnresolved": true,
+          "nativeOversightIncomplete": true
+        },
+        "command": {
+          "boardReadCommit": "e69f545e50eea7752d93af3b84302edd525d4e65",
+          "boardReadJob": 151473081379,
+          "eventId": "coord-calendar-checkin-20261214-073359",
+          "commit": "a68b5bc7177f90ff93a2ecfb733884e6bd674f9a",
+          "workflowRunId": 49237129490,
+          "jobId": 151474644376,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "01662932791a91f0000000338214c31",
+          "lastCheckin": "2026-12-14T07:40:20.329Z"
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "ownershipChanges": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Native worker status returned 404; no competing dispatch.",
+        "New credit charges require original-owner invocation attribution and containment; board escalation verified but not execution.",
+        "Full weekly carrier/payment, commercial native oversight, and original storage finalization remain incomplete."
+      ],
+      "nextAction": "Original GS00 and research/analytics owners reconcile exact invocation evidence and enforce routine FB/IG focus. Keep existing Storage paused and preserve weekly deadline. No duplicate dispatch, reply or scan."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T07:37:00.000Z": {
       "claimId": "distribution-calendar-20261214-073700-r307",
@@ -17344,7 +17431,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T07:31:54Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T06:33:48Z",
+    "recovery": "2026-12-14T07:33:59Z",
     "turkey": "2026-12-14T06:42:15Z",
     "resources": "2026-12-14T07:18:51Z",
     "distribution": "2026-12-14T07:39:18Z",
