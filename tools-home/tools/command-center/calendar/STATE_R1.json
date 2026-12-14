@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 570,
+  "revision": 571,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -18139,9 +18139,13 @@
         "eventId": "gs002-checkin-r95-20261214-142700",
         "commit": "24b2339ce16618166d79d189837cb0d743903e27",
         "blob": "0e0f7ce739e111856120c8b179572c241fb06088",
-        "status": "PENDING",
-        "persisted": null,
-        "readbackVerified": false
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "workflowRun": 49310102119,
+        "job": 151725083437,
+        "lastCheckin": "2026-12-14T14:32:53.040Z",
+        "rev": "0166298eafc2ff90000000338214c31"
       },
       "nextCondition": "Original-owner native receipt reconciliation and exact disposition; implementation restart authorization, final-click regression and Android acceptance. Preserve holds and no replay.",
       "providerEffects": {
@@ -18473,7 +18477,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T15:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r96-20261214-152700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -18493,7 +18497,47 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Existing scheduled engineering read-only support; preserve implementation stop and provider holds"
+      "scope": "Existing scheduled engineering read-only support; preserve implementation stop and provider holds",
+      "result": "Bounded read-only Engineering support completed. Current Command read confirms original implementation owner PAUSED; duplicate native receipt still absent in unchanged canonical publishing registry. Exact prior receipt verified; current request committed and immutable readback verified, board delivery pending. Native coordinator run-state tool failed 404, no dispatch. No new substantive implementation, provider mutation or spend.",
+      "recovery": "Native run-state lookup unavailable 404; prior inline-only reservation retained, no dispatch on unknown state.",
+      "sourceCoverage": {
+        "boardRev": "016629960968bd50000000338214c31",
+        "boardReadCommit": "55fe937049d8ea5c6ce96a59d86a0a8d8e2402f7",
+        "boardReadJob": 151768141434,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOpsModified": "2026-12-14T15:21:53.446Z",
+        "publishingSequence": 27,
+        "publishingBlob": "75f77ede747ef92c5a60e186fbfdf732033ca4b6",
+        "exactDuplicateReelPresent": false,
+        "nativeIndependentlyVerified": false
+      },
+      "priorCheckinReconciliation": {
+        "eventId": "gs002-checkin-r95-20261214-142700",
+        "job": 151725083437,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T14:32:53.040Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r96-20261214-152700",
+        "commit": "62c4c539994fbbe9ea267276cada81919da913e8",
+        "blob": "fdbd1f0e8cdb1d28e369bd6e273407c0c15ebb76",
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Original implementation owner authorized restart and exact native receipt/disposition reconciliation; final-click race regression, Facebook coverage, integrated repairs and independent Android acceptance.",
+      "providerEffects": {
+        "publication": 0,
+        "removal": 0,
+        "newCreditCalls": 0,
+        "spending": 0,
+        "deployment": 0,
+        "newAnalyticsQueries": 0
+      }
     }
   },
   "dispatches": {
