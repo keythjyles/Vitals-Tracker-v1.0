@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 659,
+  "revision": 660,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21205,7 +21205,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T22:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-221758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -21224,6 +21224,24 @@
         "through": "2026-12-14T22:33:49Z",
         "complete": true,
         "scope": "Command and Recovery calendar"
+      },
+      "completedAt": "2026-12-14T22:39:23.021990Z",
+      "nativeRunId": "32708f2a-462c-8320-bfcb-db96e216bad2",
+      "reconciliation": {
+        "at": "2026-12-14T23:37:55.017Z",
+        "nativeCompleted": true,
+        "originalClaimPreserved": true,
+        "privateCheckpointRef": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261214-223349",
+        "privateCheckpointReadbackVerified": true,
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261214-223349",
+          "sourceCommit": "e5911876e7a8ca9f3550cdee721169cecf1b246a",
+          "jobId": 152085567760,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-14T22:39:19.723Z"
+        },
+        "nextCondition": "Original resource effect and outside acceptance remain open; prior coordinator check-in itself reconciled."
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T21:37:00.000Z": {
@@ -21548,6 +21566,29 @@
         "coordinatorRunId": "9aa0fc37-7cd0-832b-a2bc-18c780fe46c9",
         "nativeStatus": "in_progress",
         "dispatch": "WITHHELD_ACTIVE_RUN"
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T23:17:58.000Z": {
+      "state": "RUNNING",
+      "claimId": "coord-calendar-recovery-20261214-231758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "nativeRunId": "9aa0fc37-7cd0-832b-a2bc-18c780fe46c9",
+      "claimedAt": "2026-12-14T23:37:55.017Z",
+      "leaseUntil": "2026-12-14T23:57:55.017Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261214",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-14T23:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "4108743ad405f8a11aec8f87cd064ede825ba19c",
+      "scope": "Own recovery, registered review threads, bounded health",
+      "scan": {
+        "from": "2026-12-14T22:33:49Z",
+        "through": "2026-12-14T23:33:56Z",
+        "complete": true,
+        "scope": "Command and Recovery calendar"
       }
     }
   },
