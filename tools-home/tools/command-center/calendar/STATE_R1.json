@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 394,
+  "revision": 395,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12371,7 +12371,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "ce3afbe1-cb68-832e-a76b-bfc1fcfac903",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T00:46:12.000Z",
       "claimTimeBasis": "Observed scheduled execution timestamp",
       "leaseUntil": "2026-12-14T01:06:12.000Z",
@@ -12394,7 +12394,46 @@
         "from": "2026-12-13T23:42:00.000Z",
         "through": "2026-12-13T23:42:00.000Z"
       },
-      "recoveryObservation": "Coordinator actual native run d17b543a-1558-832e-b3ba-43e79c5c9ba5 completed 00:41:55.667595Z; current recovery claim terminal; no dispatch."
+      "recoveryObservation": "Coordinator actual native run d17b543a-1558-832e-b3ba-43e79c5c9ba5 completed 00:41:55.667595Z; current recovery claim terminal; no dispatch.",
+      "result": "Current Command confirms four CORRECTIONS, Strong Enough BLOCKED, all five reviews FIX with no continuous playback or listening. Shared private operations reviewed; no changed source export/recipient delivery or independent acceptance found. Prior R89 exact receipt and own lastCheckin reconciled. Coordinator current native recovery completed. No media, spend, publication or scheduling.",
+      "completionTimeBasis": "After verified current board read and R90 immutable commit readback; exact end timestamp not asserted.",
+      "boardRead": {
+        "commit": "445512ea4797c140c45db31436ca01b95efb2a9e",
+        "pushRun": 49187374153,
+        "jobId": 151314167181,
+        "revision": "016628d5fe40a0b0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261213-r89",
+        "commit": "58e070f5b9a4b554965ec40d93f31212b4883d5a",
+        "runId": 49180194321,
+        "jobId": 151291009638,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-13T23:41:27.081Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r90",
+        "commit": "95ed69445f12087fa2f9475d7ef033fafc96123c",
+        "blob": "4888ca73f6e2d820ac6872d0df65860ae3689e29",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "privateOpsRevision": "AHj4eMTj-Fe9VkrLCef1wTrlsq5gjQWj5j5_8Fvnc6-bVDFnj5K8YZTaVIKYK-5fMomG6cpU0xXa6bwa8wvM3yw32GNRfAvyaSSuqT4v0qQ",
+      "blockers": [
+        "Strong Enough private original local-byte-to-file_uri export bridge",
+        "Units 1/2/3/5 bound independent continuous playback and actual listening"
+      ],
+      "nextCondition": "Original authorized creator/export actor supplies exact saved recipe and verified permanent family delivery; bound reviewer provides actual AV evidence. No repeat of denied/uncertain route.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0
+      }
     }
   },
   "dispatches": {
