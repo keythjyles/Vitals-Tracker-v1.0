@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 541,
+  "revision": 542,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -17411,7 +17411,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T12:51:07.745Z",
       "leaseUntil": "2026-12-14T13:11:07.745Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -17437,6 +17437,64 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-14T12:52:26.134Z",
+      "sourceReceipt": {
+        "documentId": "1PeFwjEY43SKL5xumSdXN64-Yz2syHLnjVDT49FLN2LQ",
+        "title": "GS05 private Metricool source 20261214T125138612Z",
+        "revision": "AHj4eMRoLkOg1vpACXShsg5kWIlBlkP_6jeAo-QJxN9ttkfL4_jj6D5PhVvIxaXFYqzJNjocr7I65FXfSrs4BPsmiu0818fiDAGjtkdVsdc",
+        "started": "2026-12-14T12:51:38.612Z",
+        "observedAt": "2026-12-14T12:51:41.176Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-14T12:51:40.533Z",
+          "instagram": "2026-12-14T12:51:41.176Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "same": {
+          "facebook": true,
+          "instagram": true
+        },
+        "bytes": null,
+        "sha256": null,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 2,
+        "hashBlocker": "Second native Docs read for SHA-256 hit HTTP 429; initial exact text and permissions readback succeeded."
+      },
+      "sourcePreservationStatus": "VERIFIED_TEXT_AND_PRIVACY_HASH_PENDING",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "matched": 162,
+        "matchedBaselineQty": 84525,
+        "matchedGain": 0,
+        "elapsedObservationMinutes": 61.111333333333334,
+        "observedVpm": 0,
+        "limit": "Exact source response unchanged; actual activity unknown."
+      },
+      "result": "FB/IG collected once; both provider texts identical to prior verified observation. Exact native Doc text and sole-owner direct parent verified. Second Docs read for hash rate-limited; no duplicate query or document. Prior method and check-in delivery both verified.",
+      "blockers": [
+        "Temporary Google Docs read quota prevents SHA-256 calculation; independent review, tracker ingestion, FB organic coverage and native ad suspension unverified."
+      ],
+      "nextCondition": "Read existing document after quota clears for exact hash and method use; no new source creation or provider query for this slot. Existing repair owners retained.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "platformFocus": {
+        "primary": [
+          "facebook",
+          "instagram"
+        ],
+        "routineSuspended": [
+          "youtube",
+          "tiktok"
+        ]
       }
     }
   },
