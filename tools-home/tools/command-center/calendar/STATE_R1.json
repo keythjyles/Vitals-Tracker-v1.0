@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 507,
+  "revision": 508,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -16022,7 +16022,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T09:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-091758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -16042,7 +16042,108 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Existing coordinator recovery and production-review reconciliation; no publication or spending."
+      "scope": "Existing coordinator recovery and production-review reconciliation; no publication or spending.",
+      "completedAt": "2026-12-14T09:40:16.326Z",
+      "completionTimeBasis": "Last verified board delivery response timestamp; final state recorded after this observation",
+      "result": {
+        "calendar": {
+          "fiveDomainScans": true,
+          "currentSlotClaimVerified": true,
+          "noDispatch": true,
+          "nativeStorageDisabledConfirmed": true
+        },
+        "productionReview": {
+          "agentMailMessages": 5,
+          "gmailMessages": 7,
+          "newMessageIds": 0,
+          "newQualifyingFeedback": 0,
+          "newReleaseApproval": 0,
+          "privateCheckpointReadbackVerified": true,
+          "fullBodiesRead": true
+        },
+        "dailyActivity": {
+          "date": "2026-12-13",
+          "priorSentVerified": true,
+          "resent": false
+        },
+        "resourceEscalation": {
+          "reference": "GS-RESOURCE-ESCALATION-20261214-VIDIQ40",
+          "remaining": 456,
+          "additionalDebit": 20,
+          "totalDebitSince496": 40,
+          "actorAttribution": "UNVERIFIED",
+          "authorizationPurpose": "UNVERIFIED",
+          "globalContainment": "UNVERIFIED",
+          "GS05": {
+            "eventId": "coord-vidiq40-escalation-20261214-gs05",
+            "commit": "c043c38d67248c6217fd3f804c3391b452a08a90",
+            "job": 151539104769,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "GS00": {
+            "eventId": "coord-vidiq40-escalation-20261214-gs00",
+            "commit": "ab83d9d524d1611fe7b36d97b82651730781dc5f",
+            "job": 151539164453,
+            "status": "RECONCILE",
+            "error": "board_snapshot_unavailable"
+          }
+        },
+        "packaging": {
+          "reference": "GS-EACH-POST-PACKAGE-20261214-083748",
+          "originalIntakeAcknowledgmentAndRouteVerified": true,
+          "implementation": "UNVERIFIED",
+          "GS003": {
+            "eventId": "coord-each-post-package-20261214-gs03",
+            "commit": "6e45cf89c5fbc9fd8794b8817438533116d6d532",
+            "job": 151539171782,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "GS00": {
+            "eventId": "coord-each-post-package-20261214-gs00",
+            "commit": "48b488403e10022f0086045d7f016a753b8b6c96",
+            "job": 151539138891,
+            "status": "RECONCILE",
+            "error": "github_board_unavailable_502"
+          }
+        },
+        "weekly": {
+          "signedComponentPrepared": true,
+          "expenseReplyPending": true,
+          "paymentEvidencePending": true,
+          "carrierReconciliation": false
+        },
+        "commercial": {
+          "installedCount": 0,
+          "countObservedAt": "2026-12-14T09:18:52Z",
+          "currentBlocker": "Embedded supplier existing account link",
+          "nativeOversightIncomplete": true
+        },
+        "command": {
+          "boardReadCommit": "90818f107c9428176c0f418578edf2ab7882aeb0",
+          "boardReadJob": 151537633836,
+          "eventId": "coord-calendar-checkin-20261214-093348",
+          "commit": "c280c811c720b6e17fd86225b08431b08d015ca4",
+          "workflowRunId": 49257415330,
+          "jobId": 151542561406,
+          "status": "PENDING_READBACK",
+          "persisted": null,
+          "readbackVerified": null
+        },
+        "externalEffects": {
+          "newCommunications": 0,
+          "publication": 0,
+          "spending": 0,
+          "ownershipChanges": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Credit origin, purpose and containment unverified; exact GS00 request and check-in readback pending.",
+        "Native release package implementation, supplier link, original storage finalization, carrier/payment reconciliation and commercial access remain open."
+      ],
+      "nextAction": "Reconcile exact existing request receipts without duplicates; original owners resolve assigned native steps. Preserve current release, storage, weekly and spending holds."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-14T09:37:00.000Z": {
       "claimId": "distribution-calendar-20261214-093700-r309",
