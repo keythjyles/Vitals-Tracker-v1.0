@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 458,
+  "revision": 459,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14173,7 +14173,22 @@
       "boardRequests": {
         "methodUseCommit": "6b9307426c0f8fc769209b613d50db9e5d3afce2",
         "checkinCommit": "da28f04f1bdcc405edfd51cfea629fd399a6a6c1",
-        "delivery": "PENDING"
+        "delivery": "VERIFIED",
+        "receipts": {
+          "methodUse": {
+            "run": 49215309278,
+            "job": 151404317382,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "run": 49215313373,
+            "job": 151404325314,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T04:53:24.653Z"
+          }
+        }
       },
       "providerEffects": {
         "publication": 0,
@@ -16272,6 +16287,45 @@
         "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE"
       },
       "limits": "No new own due action; R85 exact delivery verified. R84 uncertain retained. Current board direct read unavailable; fallback pending. No other owner cursor advanced, no substantive source or provider action. Current shared record has unchanged reported IG counts/absent FB coverage. No duplicate dispatch or ownership change."
+    },
+    {
+      "id": "gs05-calendar-recovery-20261214-054502",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "status": "NO_NEW_OWN_DUE_SLOT",
+      "scan": {
+        "from": "2026-12-14T04:49:10Z",
+        "through": "2026-12-14T05:45:02Z",
+        "complete": true,
+        "nextPageToken": null,
+        "allFiveDomainsRead": true,
+        "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261213",
+        "inputEventVersion": "\"3594233525727486\""
+      },
+      "latestElapsed": "2026-12-14T04:47:00.000Z",
+      "nextSlot": "2026-12-14T05:47:00.000Z",
+      "registryBlob": "b02dc2a727683738b92c620fe5949d5f6e99b1e8",
+      "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
+      "boardRead": {
+        "commit": "75976ba6784e85ab89949d8409ffe1733c71a85b",
+        "run": 49221885899,
+        "job": 151425204469,
+        "status": "PENDING_AT_OBSERVATION"
+      },
+      "recovery": {
+        "dispatch": "WITHHELD_TERMINAL_RECOVERY_SLOT",
+        "priorReservation": "COMPLETE_INLINE"
+      },
+      "providerEffects": {
+        "newCollectionQueries": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "checkin": {
+        "eventId": "gs05-calendar-checkin-20261214-054502",
+        "commit": "05cd1f5d55693ef7630d1d7276cc7da797aa6030",
+        "status": "GITHUB_COMMITTED_BOARD_PENDING"
+      }
     }
   ],
   "targetDispatches": {
@@ -16590,7 +16644,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T04:49:10Z",
+    "campaigns": "2026-12-14T05:45:02Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T05:23:34Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
