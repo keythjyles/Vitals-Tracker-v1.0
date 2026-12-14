@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 462,
+  "revision": 463,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -14563,7 +14563,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-14T06:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r87-20261214-062700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -14591,7 +14591,53 @@
         "reason": "Latest due routine slot; prior unclaimed hourly slot coalesced"
       },
       "scope": "Existing source-bound read-only engineering support, no competing implementation, no deployment or spend",
-      "recovery": "Prior inline-only dispatch route terminal; coordinator last observed completed 05:41:32Z; no duplicate invocation."
+      "recovery": "Prior inline-only dispatch route terminal; coordinator last observed completed 05:41:32Z; no duplicate invocation.",
+      "completedAt": "2026-12-14T06:30:44.419Z",
+      "result": "R87 actual due read-only verification completed; R86 exact PUSH and saved Command session verified. Current Command exact fallback verified. Incorrect source directory lookup corrected via complete main tree; parser, mapper, accounting, math and app blobs all unchanged. Prior findings retained without duplicate testing; original owner paused. Private operations report read; no new source query or independent archive rehash. R87 exact check-in committed and immutable readback verified; delivery pending at observation.",
+      "receiptRefs": [
+        "c5a737eefae6607d68036d5690ac6fa1d37d98da",
+        "db7ddfbeaa4a0e287446927f05cbda323f3cafaa"
+      ],
+      "sourceCoverage": {
+        "boardRev": "016629222c38bf30000000338214c31",
+        "boardReadJob": 151442730168,
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "parserBlob": "bd681eda0707a800bc87d791a9bb163924de15a6",
+        "mapperBlob": "d30eca028eaba53189d9d444b5ee7cbea5d4f68f",
+        "accountingBlob": "5224d4efc307185a0224ddc4b86d15fb8a2bfd68",
+        "mathBlob": "4260bc3dab42fd3649e029b89027b9d46db1ab77",
+        "appBlob": "aa1ca4f2d933559d84e54dddc65744e50740c698",
+        "sourceLookupCorrection": "Service files are under tools-home/services/previewlock-api, not tools-home/tools/gs-performance; mapper filename gs-performance-metricool.mjs. Use complete main tree or previously verified exact path before fetch; no code change."
+      },
+      "priorCheckinReconciliation": {
+        "eventId": "gs002-checkin-r86-20261214-052334",
+        "commit": "717a2297a469b1542295a7fb2003db5639c76615",
+        "job": 151417274153,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T05:26:38.373Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r87-20261214-062700",
+        "commit": "db7ddfbeaa4a0e287446927f05cbda323f3cafaa",
+        "blob": "4dbabfd13ea193e7aa7b8fe39840f22f2b795d45",
+        "workflowRun": 49227521977,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "nextCondition": "Original owner integrates previously routed fixes; verify controlled archived replay, positive FB input, module/browser tests and independent physical Android acceptance. Reconcile exact R87 PUSH; preserve R84 uncertainty without replay.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "newAnalyticsQueries": 0
+      }
     }
   },
   "dispatches": {
