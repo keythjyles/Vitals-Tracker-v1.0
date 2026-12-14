@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 414,
+  "revision": 415,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -12945,7 +12945,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-14T02:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261214-021758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -12964,7 +12964,41 @@
         "through": "2026-12-14T02:33:48Z",
         "complete": true
       },
-      "scope": "Existing coordinator recovery, registered production-review and due daily activity report"
+      "scope": "Existing coordinator recovery, registered production-review and due daily activity report",
+      "completedAt": "2026-12-14T02:40:08Z",
+      "result": "Mapped production-review reconciliation: three AgentMail threads (5 messages) and four Gmail bridges (7 messages), no new qualifying feedback or approval; prior R4 execution and R7 delivery retained. Initial combined private checkpoint write blocked; prior feedback cursor preserved. Requested Dec13 daily activity email actual Sent and exact body, sole recipient and Reply-To verified, subsequent private report receipt CAS and readback verified; live Initiative and complete carrier coverage and independent review unavailable. Existing commercial escalations confirmed, weekly source prepared and expense/pay evidence pending. Current Command read verified and check-in submitted; full cross-domain recovery not completed.",
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "4f76d9c3e38baeda501fbdc403dcf1c297bef982",
+          "run": 49199816066,
+          "job": 151354529548,
+          "rev": "016628ee5fa89890000000338214c31",
+          "verified": true
+        },
+        "dailyReport": "gs-daily-activity-2026-12-13 SENT_READBACK_VERIFIED; private receipt verified",
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "boardCheckin": {
+        "commit": "da926f718497c23132d47c6f2fd7012140db1adb",
+        "eventId": "coord-calendar-checkin-20261214-023348",
+        "status": "COMMITTED_DELIVERY_PENDING"
+      },
+      "blockers": [
+        "Private feedback checkpoint write blocked; no feedback cursor advancement",
+        "Live Initiative/full carrier journal and independent report review unavailable",
+        "Cross-domain recovery, weekly pay reconciliation and native commercial coverage incomplete"
+      ],
+      "nextAction": "Retain existing owner scope and release holds; no repeat of verified report; reconcile only new authenticated review replies with private CAS; retain prior cursor and existing weekly deadline.",
+      "providerEffects": {
+        "email": 1,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      }
     }
   },
   "dispatches": {
@@ -14954,7 +14988,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-14T02:25:34Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T01:33:48Z",
+    "recovery": "2026-12-14T02:33:48Z",
     "turkey": "2026-12-14T01:38:51Z",
     "resources": "2026-12-14T02:18:51Z",
     "distribution": "2026-12-14T01:39:02Z",
