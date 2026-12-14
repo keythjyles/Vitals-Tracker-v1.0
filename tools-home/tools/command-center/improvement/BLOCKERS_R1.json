@@ -59,7 +59,8 @@
       "resolutionRequires": "Actual original delivery or reconciled definite failure followed by one successful authorized correction; never an acknowledgment alone.",
       "lastSurfaced": {
         "channel": "CURRENT_OWNER_CHAT",
-        "state": "PENDING_NEXT_PROGRESS_UPDATE"
+        "at": "2026-12-14T17:47:00Z",
+        "evidence": "Owner progress message states original completion email returned communications unavailable and remains unconfirmed; original attempt preserved and daily tracking active."
       }
     }
   ],
@@ -68,12 +69,13 @@
       "ref": "GS-LIMIT-RUNNER-CONTINUITY-20261214-C4FEDE73",
       "status": "OPEN",
       "kind": "PLATFORM_EXECUTION_LIMIT",
-      "evidence": "Existing architecture executes on actual scheduled/model runs. Board messages do not wake inactive chats; Calendar itself does not execute work. No continuously running agent has been established by this release.",
-      "affectedOutcome": "Guaranteed unattended continuity when all current model runners are inactive or platform scheduling is unavailable.",
-      "nextAction": "Test actual existing coordinator run_now/Calendar recovery with fresh shared reservations and receipts; prepare a concrete additional-runtime option only if observed continuity requires it. Preserve existing schedules and spending boundaries.",
-      "ownerActionNow": "No extra approval is requested while the existing supported recovery route is being tested.",
-      "resolutionRequires": "Demonstrated supported recovery/wake behavior across the required failure cases, or a measured alternative adopted under exact authority.",
-      "lastSurfaced": null
+      "evidence": "Actual current guarded run_now invocation returned success with Ready to run in this conversation and inline_run containing both updated policies. Native coordinator lastRun remained unchanged. Reservation was saved/read back before invocation and reconciled COMPLETE_INLINE afterward (source commit475808c8ed0745ba1fc284fef3847cc87bed71a0). A background target wake was not established.",
+      "affectedOutcome": "An inactive target cannot be claimed as immediately woken by this exposed manual invocation route. Existing real scheduled runs remain the established wake mechanism.",
+      "nextAction": "Existing commander maps actual per-context capabilities and prepares a concrete supported activation/runtime option if immediate background activation is needed. Continue currently authorized work on actual scheduled executions. This requires a measured provider/runtime solution rather than another instruction claiming a wake.",
+      "ownerActionNow": "No new general approval is missing. A concrete provider/runtime decision, if required after testing supported routes, will be surfaced with exact scope and cost before a new commitment.",
+      "resolutionRequires": "A real supported background activation/failure-recovery test with actual native run IDs and execution receipts, or a reviewed adopted alternative. Acknowledgment and more prompt text do not resolve it.",
+      "lastSurfaced": null,
+      "verifiedAt": "2026-12-14T17:59:45.630Z"
     }
   ]
 }
