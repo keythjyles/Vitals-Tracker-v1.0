@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 655,
+  "revision": 656,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21333,7 +21333,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-14T22:44:36Z",
       "claimTimeBasis": "actual run observation",
       "leaseUntil": "2026-12-14T23:04:36Z",
@@ -21352,7 +21352,58 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own GS04 FB/IG production support; preserve existing holds",
-      "recoveryObservation": "Coordinator native 22:17:58 slot completed at 22:39:23Z; its recorded claim still RUNNING at observation. No invocation or ownership takeover."
+      "recoveryObservation": "Coordinator native 22:17:58 slot completed at 22:39:23Z; its recorded claim still RUNNING at observation. No invocation or ownership takeover.",
+      "completionTimeBasis": "After immutable check-in request readback; no exact completion timestamp asserted",
+      "result": "Current verified coordinator Command read shows four CORRECTIONS and Strong Enough BLOCKED. R111 actual receipt HTTP200 persisted and readback verified. No new independent AV acceptance or private file_uri delivery capability; current coordinator native completed, original Calendar claim still RUNNING at observation. No duplicate dispatch or effects.",
+      "boardRead": {
+        "jobId": 152084034298,
+        "verified": true,
+        "scope": "coordinator current snapshot",
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "ownReadCommit": "5f149f6656f4b71a780c8aadb127ade76eb07b98",
+        "ownReadJob": 152089846310,
+        "ownReadStatus": "PENDING_AT_OBSERVATION"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r111",
+        "commit": "a80d2a7e7cfd80cbc0a3f4f8f0812d84dea25da0",
+        "runId": 49400508699,
+        "jobId": 152048812939,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T21:45:12.319Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r112",
+        "commit": "e0a825a1f3d81d788b1284b49226058216f6f5c6",
+        "blob": "6fa53f43e63466c78cd81d09a931cdcf3509be25",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "7151740e726244d4772f6f26fbb1a32bb6762420",
+        "actualUse": "No duplicate invocation; verified R111 receipt, retained original coordinator reconciliation barrier, checked current connector upload binding, avoided unnecessary rerender. Existing receipt-finalization and indexed retrieval repair route; no competing rollout.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough existing private export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor and bound reviewer finish exact deliverables; original coordinator reconciles its own claim. Verify R112 exact receipt without replay.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
