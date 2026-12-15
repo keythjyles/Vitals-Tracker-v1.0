@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 39,
+  "revision": 40,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1238,6 +1238,68 @@
         "dailyReport": "Existing due daily action and owner report already recorded; no duplicate; weekly not due."
       },
       "nextCondition": "Existing mail owner reconcile exact run coverage and missing interval; original Engineering/Resource owners reconcile same receipt and lossless repair under independent review. No competing rollout.",
+      "externalEffects": {
+        "publication": 0,
+        "spending": 0,
+        "newCommunications": 0,
+        "dispatches": 0
+      }
+    },
+    {
+      "key": "GS-HEALTH-COORD-20261215-121758",
+      "actorId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "at": "2026-12-15T12:37:24Z",
+      "evidenceRef": "Command read job 152531850188; Calendar claim readback 081a9c73dc1a6c00a745b8835252d86e34a68d97; mail gap ledger commit c9bdedc95bc3f065640c220472ab895015b59a9b",
+      "policy": {
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "mailPolicyBlob": "01c05b1cd84dd66871d57a157a91393bf0607cbf",
+        "actualUse": "Compared actual mail worker outcome to required coverage, targeted owner overlap, preserved original unknown effects, no business claim or cursor advance."
+      },
+      "observations": {
+        "board": {
+          "registeredMethods": 157,
+          "acknowledged": 48,
+          "recordedUses": 177,
+          "verifiedUses": 100,
+          "readbackJob": 152531850188,
+          "priorCheckin": "111758 not observed in returned receipt list; saved lastCheckin 10:40:15Z; original remains uncertain, no replay"
+        },
+        "resource": {
+          "failedRecoveryRuns": 18,
+          "elapsedSecondsApprox": 2010,
+          "heldLaterSlots": 19,
+          "originalReceipt": "UNRESOLVED",
+          "source": "Actual Resource completed result 35ecb603-3604-8325-9f9a-2045f9bef80a"
+        },
+        "mail": {
+          "watcherResult": "eaf1c05a-2fe0-8330-8179-50f37d34f624",
+          "coverage": "Second consecutive completed result lacks required full-folder evidence; prior failure report only",
+          "targetedOverlap": "Two Gmail owner-contact overlap searches and personal AgentMail recent inventory zero returned candidates; full registered thread reconciliation not possible with private Docs read quota",
+          "dailyActivity": "Dec14 exact Sent and message readback verified; no resend",
+          "privateCursor": "Not advanced"
+        },
+        "sharedRecord": {
+          "modifiedTime": "2026-12-15T05:46:39.765Z",
+          "trashState": "UNKNOWN; metadata omitted Trash/editability",
+          "readState": "Docs HTTP429 provider project read quota; no blind retry",
+          "writeState": "Prior defect unresolved, no new write or restore"
+        },
+        "instructionTargets": {
+          "canonicalVerified": true,
+          "nativeProjectsFreshReadback": "UNAVAILABLE_IN_THIS_CONTEXT"
+        },
+        "ownerEffort": {
+          "newInterventions": 0,
+          "actualBillingSavings": null
+        },
+        "dailyReport": "Existing due daily report already recorded; weekly future",
+        "engineering": "Latest recorded engineering occurrence reports no independently reviewed repair candidate; no competing rollout"
+      },
+      "nextCondition": "Existing watcher recover both missing scan intervals and supply paged folder/cursor receipts; original private record and Resource receipt owners reconcile same transaction; quota recovery before further Docs read.",
       "externalEffects": {
         "publication": 0,
         "spending": 0,
