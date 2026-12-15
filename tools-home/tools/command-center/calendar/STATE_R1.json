@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 759,
+  "revision": 760,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25263,7 +25263,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T09:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-091758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -25284,7 +25284,47 @@
         "from": "2026-12-15T08:33:49Z",
         "through": "2026-12-15T09:33:49Z",
         "complete": true
-      }
+      },
+      "completedAt": "2026-12-15T09:45:40.309Z",
+      "completionTimeBasis": "Actual matching PUSH Command receipt persisted and readback verified; terminal evidence write follows.",
+      "result": {
+        "summary": "Current bounded recovery and first due daily self-evaluation executed and recorded separately. Current Command read and check-in both verified. 40 AgentMail and 34 Gmail message records across 7 and 8 threads checked, no new owner feedback established after 08:00 UTC. Original commission claim and separate final poster delivery open; no duplicate acknowledgment. Exact Dec14 daily activity Sent verified. Existing full-mail watcher reports five-account coverage; durable cursor and separate mailbox binding not established. Earlier 502 concerned Engineering read request, current read recovered. Original document lifecycle and durable write defect unresolved; no blind restore/retry. Resource actual 15 checks, 1752 seconds, 16 later slots held; no independently reviewed lossless repair candidate.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-091758",
+        "healthBlob": "cb1ed33a747b8073fa9179c4fe13cd7d0d942685",
+        "dailyEvaluationRef": "GS-HEALTH-COORD-20261215-DAILY-090000",
+        "boardRead": {
+          "commit": "812bee492b90eb482616464074bbb6b9ea94d232",
+          "jobId": 152419996695,
+          "rev": "01662a8cdda83960000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-091758",
+          "commit": "0ecbc01b35384dd2b78d505025d485a61a09ade2",
+          "runId": 49511014884,
+          "jobId": 152425520053,
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T09:45:29.238Z",
+          "rev": "01662a904f8084f0000000338214c31"
+        },
+        "mailAdoption": {
+          "policyBlob": "01c05b1cd84dd66871d57a157a91393bf0607cbf",
+          "actualWatcherResult": "58b643e1-6550-8321-972f-ff4122e2a05c",
+          "fullDurableAcceptance": false
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Original private source lifecycle/editability and CAS defect; Resource receipt unresolved; durable full-folder cursor and separate GS mailbox unverified; separate completed poster delivery unverified."
+      ],
+      "nextCondition": "Existing Engineering and communications owners reconcile exact original lifecycle and receipts; independently review and test lossless candidate before rollout. No duplicate effect or competing repair."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T09:37:00.000Z": {
       "claimId": "distribution-calendar-20261215-093700",
