@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 837,
+  "revision": 838,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28461,7 +28461,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T18:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r123-20261215-182700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -28488,7 +28488,59 @@
           "2026-12-15T17:27:00Z"
         ]
       },
-      "scope": "Bounded engineering support and readback; original owner paused, active commander-owned change protected."
+      "scope": "Bounded engineering support and readback; original owner paused, active commander-owned change protected.",
+      "completionTimeBasis": "Current exact check-in commit and readback; precise completion UTC not exposed",
+      "result": "Bounded recovery completed. Current Command authority and prior R121 exact delivery verified. R2 commander-owned mail audit canary deployed live at 17:56:50Z; scoped operational acceptance pending. Original owner paused, no competing candidate; no native dispatch while status unavailable. Original document guarded write and Resource receipt unresolved.",
+      "boardRead": {
+        "commit": "39c039a3e3685bd2ac058bf8075d350423e67977",
+        "job": 152798025673,
+        "rev": "01662b0471c65cb0000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r121-20261215-162219",
+        "commit": "fcee651720fb8ae5b692de0d8a3bccf49fe7ec32",
+        "job": 152700442035,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T16:25:18.423Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r123-20261215-182700",
+        "commit": "3b1f70d122456911a4fed99d1ed45a95aceafca7",
+        "blob": "8b3732a30f73913b73b4b109e501b217a69df234",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "stateBlob": "bf954ab1ea89e38ee9beea43089743737eacdf72",
+        "activeChange": "GS-CANONICAL-MAIL-AUDIT-20261215-E26B55E3-R2",
+        "actualUse": "Verified exact same prior receipt, independent current existing Render deployment read, preserved original transaction owner and all stops; no uncertain-effect replay. Corrected Docs field mask; bounded output extraction needed after oversized response; no new code mutation.",
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "HTTP404",
+        "dispatch": "WITHHELD",
+        "resourceOriginalState": "RECONCILE",
+        "sharedDocMetadata": "Read success; original write not tested; tail range null"
+      },
+      "blockers": [
+        "Current R2 canary is commander-owned and awaits scoped provider/native acceptance. Original Resource receipt and shared-source guarded write unresolved. Native automation status HTTP404; exact existing owner remains paused."
+      ],
+      "nextCondition": "Original active change owner completes scoped provider/native acceptance, retains same receipts and source protections; verify this exact R123 request and claim outcome without replay. No parallel implementation or dispatch.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
