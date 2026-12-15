@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 828,
+  "revision": 829,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28081,7 +28081,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T16:47:01Z",
       "claimTimeBasis": "Provided run cutoff; actual write follows",
       "leaseUntil": "2026-12-15T17:07:01Z",
@@ -28100,7 +28100,59 @@
         "allFiveDomainsRead": true
       },
       "scope": "Own bounded FB/IG production support; all holds retained",
-      "recoveryObservation": "Coordinator native run f9dfa519-5c70-8332-8bd4-8cc8e9e5c325 completed 16:41:03Z; current recovery slot terminal BLOCKED. Historical COMPLETE_INLINE target dispatch retained; no duplicate dispatch."
+      "recoveryObservation": "Coordinator native run f9dfa519-5c70-8332-8bd4-8cc8e9e5c325 completed 16:41:03Z; current recovery slot terminal BLOCKED. Historical COMPLETE_INLINE target dispatch retained; no duplicate dispatch.",
+      "completionTimeBasis": "After actual Command read and immutable R130 request readback; exact completion time not separately observed",
+      "result": "Four CORRECTIONS and Strong Enough BLOCKED. R129 exact prior receipt independently confirmed on current board. Drive upload connector requires file_uri; current local-byte bridge unproven, so no rerender. Shared Operations read succeeded; previous HTTP429 did not recur. Current policy and catalog read and applied to actual completion gates. R130 request committed and verified; live delivery pending verification. No competing improvement or provider mutation.",
+      "boardRead": {
+        "commit": "64a46377a48283de23f0d272e74f561ef39d4c71",
+        "runId": 49594031933,
+        "jobId": 152719167439,
+        "rev": "01662aed0a054250000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r129",
+        "commit": "1c767b58cc2fcd214f48d6d61f24dab5727dd28d",
+        "runId": 49580339774,
+        "jobId": 152669832056,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T15:47:03.531Z",
+        "independentBoardReceiptJob": 152719167439
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r130",
+        "commit": "6ee7f2f0d986cbdc8864d6fe58a2d6aa1c818654",
+        "blob": "6fc9d6b4943ae3c06a855357d40c91b77403c27f",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "5610f2b90dfafff9718f512f77f6479bd9790967",
+        "actualUse": "Reconciled exact original receipt; applied actual current media methods and release gates. Terminal COMPLETE_INLINE historical dispatch did not block new claim; parse outer type marker in logs. Prior transient Docs read failure not reproduced. Existing export-binding limitation recorded in own check-in; no competing implementation.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Existing scoped creator or role04 with demonstrated local-byte delivery binding executes exact saved 22149 recipe/R127 cover and packages; bound independent reviewer resolves corrections. Reconcile exact R130 receipt; retain all holds.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
