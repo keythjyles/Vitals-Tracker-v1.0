@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 673,
+  "revision": 674,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22004,7 +22004,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T00:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r105-20261215-002700",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
@@ -22029,7 +22029,61 @@
           "2026-12-14T23:27:00.000Z"
         ]
       },
-      "scope": "Existing Engineering support, no change to original implementation ownership or stops."
+      "scope": "Existing Engineering support, no change to original implementation ownership or stops.",
+      "completedAt": "2026-12-15T00:50:20.310Z",
+      "result": "Bounded engineering and recovery reads complete; no authorized reviewed candidate assigned. Actual coordinator invocation returned inline support only; no background activation. Prior coordinator receipt reconciled by original actor. Resource original receipt unresolved and private operation read rate limited.",
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r104-20261214-232431",
+        "job": 152115630843,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T23:27:29.820Z"
+      },
+      "commandRead": {
+        "commit": "f14c23eb3b3fc2f1dcee82b0eb7a851f96389020",
+        "job": 152160695194,
+        "rev": "01662a18321437b0000000338214c31",
+        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "improvementEvidence": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "5fdf8c09322db3c15f8ccf80db00b51c7fc80afb",
+        "activeChange": null,
+        "changeApplied": false,
+        "actualUse": "No replay, original paused owner and exact current review gates preserved."
+      },
+      "recovery": {
+        "coordinatorPriorReconciled": true,
+        "reservationId": "gs002-recovery-r105-20261215-001758",
+        "reservationCommit": "1183b9e50b2e5503bee0705265d93df3939605be",
+        "receiptCommit": "c5920808a5a58b5529390588847b2835fa5efa91",
+        "inlineOnly": true,
+        "backgroundWakeVerified": false,
+        "resourceClaim": "resources-calendar-20261214-c63a6321",
+        "resourceLatestRun": "f1413d5b-18f0-8329-8645-0b90fdf6c389",
+        "resourceNativeStatus": "completed",
+        "privateReceipt": "UNRECONCILED",
+        "privateOperationsRead": "HTTP429",
+        "storageDisabledPreserved": true
+      },
+      "boardCheckin": {
+        "eventId": "gs002-checkin-r105-20261215-002700",
+        "commit": "cd7eb1afb5eaf9c4809e3643439aba185f5a895f",
+        "blob": "1788d816a1bc81faeae35ac3ebf69aa5711385df",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0
+      },
+      "nextCondition": "Existing original owners reconcile receipts and commander assigns exact reviewed repair; no replay or pause override."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T00:37:00.000Z": {
       "claimId": "distribution-calendar-20261215-003700-r324",
