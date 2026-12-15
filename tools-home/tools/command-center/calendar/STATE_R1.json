@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 679,
+  "revision": 680,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22273,7 +22273,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T00:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-001758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -22294,7 +22294,37 @@
         "through": "2026-12-15T00:54:06Z",
         "complete": true,
         "scope": "five domain calendars"
-      }
+      },
+      "completedAt": "2026-12-15T00:59:54.3767891Z",
+      "result": {
+        "summary": "Bounded recovery and health completed; registered review bridges no new feedback, private checkpoint and Command delivery verified. No duplicate dispatch or provider mutation.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261215-005406",
+          "sourceCommit": "d7445fd3c52cbf7dd9a63842b3a191227c1aea62",
+          "jobId": 152166623061,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T00:59:39.934Z",
+          "rev": "01662a1ac973e880000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261215-001758",
+        "healthCommit": "1f2530a2a01d2ba9cfc72a9154a25e09071bbbb3",
+        "healthReadbackVerified": true,
+        "privateCheckpointRef": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261215-005406",
+        "privateCheckpointReadbackVerified": true,
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Original Resource effect journal unresolved after six recovery-only checks; seven later slots held; no reviewed candidate.",
+        "Original report delivery unknown, background activation not demonstrated, native production export/review gaps.",
+        "Printify funding and actual fulfillment evidence outstanding per prior verified source."
+      ],
+      "nextCondition": "Original owners reconcile original receipts and prepare independently reviewed repair. Preserve existing stops and holds."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/catalog/2026-12-15T00:30:00.000Z": {
       "claimId": "gs-daily-catalog-20261215-003000-r4",
