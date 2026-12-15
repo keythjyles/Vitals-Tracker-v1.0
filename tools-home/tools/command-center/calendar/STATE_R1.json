@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 746,
+  "revision": 747,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24942,7 +24942,7 @@
       "nextCondition": "Existing Engineering/coordinator demonstrate supported signed-in native Facebook binding; preserve all holds; reconcile exact board delivery."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T08:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-081758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -24964,7 +24964,44 @@
         "through": "2026-12-15T08:33:49Z",
         "complete": true,
         "scope": "Command calendar; own recovery only"
-      }
+      },
+      "completedAt": "2026-12-15T08:42:38.528Z",
+      "completionTimeBasis": "Last observed actual workflow log retrieval timestamp; final ledger write follows.",
+      "result": {
+        "summary": "Bounded recovery and mail-health adoption observation complete; prior original checkin persisted and reconciled. Actual existing full-mail watcher applied revised policy and reported five-mailbox full-folder inventory, durable coverage unverified. Targeted current overlap probes no new owner-sender candidates, no duplicate email. Exact previous daily activity Sent found. Original document metadata read and exact-ID Trash checks inconclusive, no repeated write/restore. Current health and blocker adoption readbacks verified.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-081758",
+        "healthBlob": "390c58f180818a3694ac040fd99a6bb5b80532a0",
+        "blockerAdoptionBlob": "b5693a8913b58fc223aefee82e8f3913420905c3",
+        "boardRead": {
+          "commit": "621d98521412497ede7b63cf5c788f35d3e037c9",
+          "jobId": 152384185008,
+          "rev": "01662a7ec59dc390000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-081758",
+          "commit": "d70341e4e46695ade2b388fc1be021dc66e62c6a",
+          "runId": 49499997026,
+          "jobId": 152387776941,
+          "status": "PENDING_VERIFICATION",
+          "reconcileBeforeRetry": true
+        },
+        "mailAdoption": {
+          "policyBlob": "01c05b1cd84dd66871d57a157a91393bf0607cbf",
+          "actualWatcherResult": "59c50eda-7aa4-832a-b1e6-692fc1a12292",
+          "fullDurableAcceptance": false
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Original private CAS and Resource receipt unresolved; current exact source Trash/editability not exposed; separate GS mailbox binding and durable full-folder cursor unverified.",
+        "Current checkin workflow pending; exact original request must be reconciled before retry."
+      ],
+      "nextCondition": "Reconcile exact original pending board receipt; original repair owner and Engineering advance independent reviewed lossless native-source repair, verify actual durable coverage and Resource receipt. No duplicate effect."
     }
   },
   "dispatches": {
