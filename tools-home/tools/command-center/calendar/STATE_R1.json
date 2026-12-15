@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 814,
+  "revision": 815,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27631,6 +27631,66 @@
       },
       "nextCondition": "Existing Engineering/coordinator demonstrate actual native FB runner controls; reconcile exact checkin receipt; no duplicate actions.",
       "writeReconciliation": "Original finalization 409 due to changed shared blob. Refreshed and merged same claim only; no new ID or external effect."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-15T14:47:00.000Z": {
+      "claimId": "gs05-calendar-20261215-144700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-15T15:44:28.031Z",
+      "leaseUntil": "2026-12-15T16:04:28.031Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T14:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "b75991edbdb6cfaa8d0c418efd7b998c1f32ed05",
+      "scope": "FB/IG private source only; no spend/publication/YT/TT",
+      "scan": {
+        "from": "2026-12-15T14:42:03Z",
+        "through": "2026-12-15T15:42:26Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "b90161e9c69111a4994ce40b8a83b64ee59c79f4",
+        "job": 152666996830,
+        "rev": "01662adfc426b400000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "state": "CANONICAL_CACHED",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "b3683fd36cc003366af9b7a95199628b00602f0b",
+        "actualUse": "No active change, no production reviewer binding; capacity repair remains rolled back; no self-review or competing change."
+      },
+      "recovery": "15:17:58Z recovery occurrence terminal BLOCKED; no duplicate dispatch.",
+      "collectionIntent": {
+        "started": "2026-12-15T15:44:28.031Z",
+        "title": "GS05 private Metricool source 20261215T154428031Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "status": "PREPARED",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ]
+      },
+      "priorHealthReceipt": {
+        "eventId": "gs05-health-checkin-20261215-144203",
+        "job": 152620724734,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T14:44:55.334Z"
+      }
     }
   },
   "dispatches": {
@@ -30275,7 +30335,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-15T14:42:03Z",
+    "campaigns": "2026-12-15T15:42:26Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T15:32:34Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
