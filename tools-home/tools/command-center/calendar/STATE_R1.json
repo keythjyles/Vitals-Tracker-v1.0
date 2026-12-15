@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 846,
+  "revision": 847,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28916,7 +28916,36 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-184700",
         "checkinEvent": "gs05-calendar-checkin-20261215-184700",
-        "delivery": "PENDING_SUBMISSION"
+        "delivery": "PENDING_RECONCILIATION",
+        "methodUseCommit": "f69203f03af792be7aef871d621b46da45c10fd1",
+        "checkinCommit": "c98dbd80cf430ac4c69f20af67905ae4387fd1fb",
+        "methodUseRun": 49620230154,
+        "checkinRun": 49620240544,
+        "methodUseJob": 152813333935,
+        "checkinJob": 152813280808,
+        "receipts": {
+          "methodUse": {
+            "run": 49620230154,
+            "commit": "f69203f03af792be7aef871d621b46da45c10fd1",
+            "eventId": "gs05-calendar-method-use-20261215-184700",
+            "persisted": null,
+            "readbackVerified": false,
+            "status": "PENDING_RECONCILIATION",
+            "job": 152813333935,
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:904d9942-d01e-0050-22c5-8c0aed000000\nTime:2026-12-15T18:52:53.6868851Z</Message></Error>"
+          },
+          "checkin": {
+            "run": 49620240544,
+            "commit": "c98dbd80cf430ac4c69f20af67905ae4387fd1fb",
+            "eventId": "gs05-calendar-checkin-20261215-184700",
+            "persisted": null,
+            "readbackVerified": false,
+            "status": "PENDING_RECONCILIATION",
+            "job": 152813280808,
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:0f972f0f-c01e-0073-40c5-8c902e000000\nTime:2026-12-15T18:52:54.8271344Z</Message></Error>"
+          }
+        },
+        "observedAt": "2026-12-15T18:52:55.677Z"
       }
     }
   },
