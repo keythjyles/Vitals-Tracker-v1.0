@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 778,
+  "revision": 779,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26141,7 +26141,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T11:52:27.253Z",
       "leaseUntil": "2026-12-15T12:12:27.253Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -26182,11 +26182,73 @@
         "started": "2026-12-15T11:52:27.253Z",
         "title": "GS05 private Metricool source 20261215T115227253Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T11:53:42.699Z",
+      "sourceReceipt": {
+        "documentId": "1A7Oszg2ZryehEn0tIyHx7Us9salCNX7KAt5cQv_6E3M",
+        "title": "GS05 private Metricool source 20261215T115227253Z",
+        "revision": "AHj4eMStCOoqYEpTtF57vM-waJ8JWc6iMbT23LI6o7pxQJob1RAGy5LfpxoWmiDdp47YGhgS0W4kw3ERCLHEUpKJGI9LOcfrR6Rmxl4YGj8",
+        "started": "2026-12-15T11:52:27.253Z",
+        "observedAt": "2026-12-15T11:53:07.880Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T11:53:06.521Z",
+          "instagram": "2026-12-15T11:53:07.880Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "96c13485f9a14db11ee8d56edd01235e63c8b4666867b7a2071897b7a7b111e0",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "validViewRows": 164,
+        "previousReportedQty": 89742,
+        "matched": 164,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 59.61781666666667,
+        "vpm": 0,
+        "newlyReturnedRows": 0,
+        "newlyReturnedViews": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "Facebook Reel rows absent; provider reporting time unknown; no zero audience inference."
+      },
+      "result": "Actual due FB/IG queries preserved in verified native source; no reported change. Prior method and check-in receipts both reconciled with original IDs. Current policy/catalog and improvement state read. No active improvement change or assigned independent review.",
+      "blockers": [
+        "Facebook organic coverage, tracker ingestion, recipient download, independent review and native advertising suspension unverified.",
+        "Shared Operations protected write previously failed; full native text read now succeeded, but no protected write attempted and recovery remains with original owner."
+      ],
+      "nextCondition": "Existing engineering/coordinator reconcile FB coverage and actual ingestion; preserve original private source and no-retry barriers.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "sharedOperations": {
+        "status": "FULL_TEXT_READ_VERIFIED_NO_WRITE",
+        "paragraphs": 1965,
+        "chars": 1533293,
+        "revision": "AHj4eMRbm4VLOZXMxnzkpbhyupNStEMH7qDUdqlfh-p0OrPH7u-Cgl4Nmts7byTo-a6UC1gBLaXrI2UugCa63qReLhpmpYoiPKCJBY3fhSo",
+        "reason": "Prior 429 read transient; current native read succeeded; prior protected write remains held. No claim writable."
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-114700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-114700",
+        "delivery": "PREPARED"
       }
     }
   },
