@@ -9,6 +9,13 @@ class DeliveryError extends Error{
  constructor(code,{status=null,retryable=false,retryAfter=0}={}){super(code);Object.assign(this,{status,retryable,retryAfter});}
 }
 const code=value=>typeof value==='string'&&/^[a-z0-9_]{1,80}$/.test(value)?value:'invalid_service_response';
+function providerDelay(response,at){
+ const raw=response?.headers?.get?.('retry-after')?.trim();
+ if(!raw)return 0;
+ const seconds=Number(raw);
+ if(Number.isFinite(seconds)&&seconds>=0)return seconds*1000;
+ const date=Date.parse(raw);return Number.isFinite(date)?Math.max(0,date-at):0;
+}
 const receiptFor=(board,path,id,actor,commit)=>board?.receipts?.find(r=>r?.eventId===id&&r.requestPath===path&&r.actor===actor&&(!commit||r.commit===commit));
 function kindOf(input,id){
  if(input?.schema!=='GS-Command-Request-1')throw new DeliveryError('invalid_request_source');
@@ -37,10 +44,9 @@ export async function runBoardDelivery({env=process.env,request=fetch,writeRecei
  }
  async function jsonResponse(response,fallback){
   if(!response||typeof response.json!=='function')throw new DeliveryError(fallback,{retryable:true});
-  let data;try{data=await response.json();}catch{throw new DeliveryError(fallback,{status:response.status,retryable:response.ok||TRANSIENT.has(response.status)});}
+  const retryAfter=providerDelay(response,now());
+  let data;try{data=await response.json();}catch{throw new DeliveryError(fallback,{status:response.status,retryable:response.ok||TRANSIENT.has(response.status),retryAfter});}
   if(!response.ok){
-   const raw=response.headers?.get?.('retry-after'),seconds=Number(raw);
-   const retryAfter=raw===null||raw===undefined?0:Number.isFinite(seconds)?Math.max(0,seconds*1000):Math.max(0,Date.parse(raw)-now())||0;
    throw new DeliveryError(code(data?.error||fallback),{status:response.status,retryable:TRANSIENT.has(response.status),retryAfter});
   }
   return data;
@@ -64,7 +70,7 @@ export async function runBoardDelivery({env=process.env,request=fetch,writeRecei
   if(!/^[a-f0-9]{40}$/.test(env.GITHUB_SHA||''))throw new DeliveryError('request_commit_missing');
   const text=await retryRead(async()=>{
    const response=await call('https://raw.githubusercontent.com/keythjyles/Vitals-Tracker-v1.0/'+env.GITHUB_SHA+'/'+path,{},20000);
-   if(!response.ok)throw new DeliveryError('request_source_unavailable',{status:response.status,retryable:TRANSIENT.has(response.status)});
+   if(!response.ok)throw new DeliveryError('request_source_unavailable',{status:response.status,retryable:TRANSIENT.has(response.status),retryAfter:providerDelay(response,now())});
    try{return await response.text();}catch{throw new DeliveryError('request_source_unavailable',{retryable:true});}
   });
   if(typeof text!=='string'||Buffer.byteLength(text)>32768)throw new DeliveryError('invalid_request_source');

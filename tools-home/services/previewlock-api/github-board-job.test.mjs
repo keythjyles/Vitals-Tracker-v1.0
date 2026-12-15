@@ -139,3 +139,11 @@ test('pinned storage classification overrides any stale local board file',async(
  const h=harness({sourceHook:()=>new Response(JSON.stringify({...input,operation:'storage'})),postHook:()=>response({error:'github_board_unavailable'},502)});
  const r=await h.run();assert.equal(h.posts.length,1);assert.equal(r.receipts[0].outcome,'UNVERIFIED');
 });
+test('raw source429 preserves provider delay before another pinned-source read',async()=>{
+ let n=0;const h=harness({sourceHook:()=>++n===1?response({error:'busy'},429,{'retry-after':'60'}):new Response(JSON.stringify(input))});
+ const r=await h.run();assert.equal(r.receipts[0].ok,true);assert.equal(n,2);assert.ok(h.elapsed>=60000);assert.equal(h.posts.length,1);
+});
+test('non-JSON proxy503 preserves Retry-After before another snapshot read',async()=>{
+ let n=0;const h=harness({snapshotHook:h=>++n===1?new Response('<html>busy</html>',{status:503,headers:{'retry-after':'60'}}):response(h.board())});
+ const r=await h.run();assert.equal(r.receipts[0].ok,true);assert.ok(h.elapsed>=60000);assert.equal(h.posts.length,1);
+});
