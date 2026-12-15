@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 761,
+  "revision": 762,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25437,7 +25437,7 @@
       "nextCondition": "Existing Engineering/coordinator demonstrate supported native Facebook binding; no competing change; reconcile exact board receipt."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T10:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r115-20261215-102700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -25464,7 +25464,80 @@
           "note": "Prior R112-R114 board support receipts present; no calendar execution completion inferred, routine checks coalesced to latest due slot."
         }
       },
-      "scope": "Own bounded engineering recovery and exact assigned independently reviewed candidate only; original implementation owner paused; no external effect authorized."
+      "scope": "Own bounded engineering recovery and exact assigned independently reviewed candidate only; original implementation owner paused; no external effect authorized.",
+      "completedAt": "2026-12-15T10:29:33Z",
+      "result": "Mapped Engineering support executed. Current Command recovered; original owner PAUSED, no exact independently reviewed lossless repair candidate; no competing implementation. R114 delivery confirmed, R115 request committed/readback exact; board delivery not yet verified. No external effect.",
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r114-20261215-092833",
+        "commit": "f838c5b804af3c845a49d02be9529bafef1228ad",
+        "job": 152415970454,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T09:30:04.444Z"
+      },
+      "boardRead": {
+        "commit": "9833a09c976ce9b76c1ede749692820134fe26bc",
+        "job": 152451596566,
+        "rev": "01662a90b52e7810000000338214c31",
+        "verified": true
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r115-20261215-102700",
+        "commit": "ff8b5a979238d146f835a804388fe4b4a843a2ee",
+        "blob": "3797bbb06f57dd4055503b7b42fa1f7711a5183a",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "cb1ed33a747b8073fa9179c4fe13cd7d0d942685",
+        "activeChange": null,
+        "actualUse": "Current policy and methods applied to exact readback, no replay, independent review and blocked status. Targeted metadata and single paragraph same revision, full text not reloaded.",
+        "targetedRetrieval": {
+          "structuralElements": 2543,
+          "finalEndIndex": 1535836,
+          "rangeStart": 1534774,
+          "rangeEnd": 1535834,
+          "sameRevision": true,
+          "fullTextRetrieved": false,
+          "writeCASRepaired": false
+        },
+        "corrections": [
+          "Malformed field mask HTTP400; balanced mask succeeded; validate closing delimiters before call.",
+          "Extra ref argument rejected; same ID claim reread and corrected; use exact tool schema."
+        ],
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "RECOVERED",
+        "coordinatorNativeRun": "25032ac3-3e94-8333-9184-17fcd9fd95b8",
+        "resourceNativeRun": "d306294f-9314-8325-a4ed-dcaf5dee85d4",
+        "resourceRecoveryRunsReported": 16,
+        "resourceRecoveryElapsedSecondsReported": 1839,
+        "resourceHeldSlotsReported": 17,
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "resourceOriginalState": "RECONCILE",
+        "dispatch": "WITHHELD_UNCHANGED_PREVIOUS_INLINE_ONLY_ROUTE"
+      },
+      "blockers": [
+        "Original receipt and private document write remain unresolved",
+        "Original implementation owner paused, no exact reviewed candidate assigned"
+      ],
+      "nextCondition": "Existing original owners reconcile original receipt and source lifecycle, independently review exact lossless repair before implementing; verify R115 same ID.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -28111,7 +28184,7 @@
   "actionCursors": {
     "campaigns": "2026-12-15T08:47:36Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-15T06:31:41Z",
+    "engineering": "2026-12-15T10:27:27Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-15T06:33:49Z",
     "turkey": "2026-12-15T09:37:41Z",
