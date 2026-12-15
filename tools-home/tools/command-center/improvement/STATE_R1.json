@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 20,
-  "activeChange": null,
+  "revision": 22,
+  "activeChange": "GS-SA00-NETWORK-REPAIR-20261215-E26B55E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -150,6 +150,27 @@
           "renderEffect": "[skip render] merge independently listed existing deploys; latestGS and unchangedlegacyVA stay52fe, noR1.1service deployment"
         }
       ]
+    },
+    "GS-SA00-NETWORK-REPAIR-20261215-E26B55E3": {
+      "id": "GS-SA00-NETWORK-REPAIR-20261215-E26B55E3",
+      "claimId": "sa00-recovery-e26b55e3",
+      "creatorId": "GS-A0-20261215T064338000Z-E26B55E3",
+      "authorityRef": "Keyth direct current conversation Dec15: Figure out SA00 email outage and keep network running; all email including Spam Trash Drafts monitored; GS_NETWORK_MAINTENANCE_R1_1",
+      "problemRef": "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73; actual native 1533293-char snapshot and explicit watcher coverage gap",
+      "observedAt": "2026-12-15T06:49:47.754Z",
+      "leaseUntil": "2026-12-15T08:49:47.757Z",
+      "stage": "REPRODUCED",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-15T06:49:47.758Z",
+          "evidence": {
+            "reproductionRef": "production/MESSENGER_FB_IG_RELEASE_20261215_FF14890D.json; actual native current full text read1965/1533293; actual existing prompts omit Trash/Drafts"
+          }
+        }
+      ],
+      "uncertainEffect": null
     }
   },
   "health": [
