@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 809,
+  "revision": 810,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27380,7 +27380,7 @@
       "nextCondition": "Existing Engineering/coordinator demonstrate native FB runner binding; reconcile exact current board delivery; preserve all holds and original uncertain effects."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T15:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r120-20261215-152700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -27402,7 +27402,63 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded engineering recovery only; no original-owner restart or provider mutation; no native dispatch while status unavailable."
+      "scope": "Bounded engineering recovery only; no original-owner restart or provider mutation; no native dispatch while status unavailable.",
+      "completionTimeBasis": "Exact current check-in commit and immutable readback; exact completion UTC not exposed",
+      "result": "Bounded engineering recovery completed; R119 exact delivery confirmed; R120 request readback verified, delivery pending. Scoped Command transport R3 independently verified in improvement state; actual same runner blob on GS/main and current read worked. Original private-doc guarded write/Resource receipt still unresolved; no candidate to implement. Native status HTTP404, no dispatch. Docs metadata access recovered, no write.",
+      "boardRead": {
+        "commit": "e60712d88faa7cd3670641a53a7a8247f146d885",
+        "job": 152658418277,
+        "rev": "01662add248ca530000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r119-20261215-142700",
+        "commit": "d5f71ba2f34b7e261f1224464f1f670322fb170a",
+        "job": 152609987846,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T14:30:47.836Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r120-20261215-152700",
+        "commit": "73957c4dfcef69456f24f3a797b053f93ed81ac8",
+        "blob": "e6214f13f37a4f9fa347be59ca5795b5ef61fc13",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6a4cf1342a53c8961a1ace8122dbfe394ad1b576",
+        "activeChange": null,
+        "actualUse": "Verified scoped R3 transport manifest and identical GS/main runner blobs; actual current read success and prior exact persisted receipt. No live transient branch exercised; preserved old unknowns and no duplicate dispatch. Corrected uppercase catalog path and overly broad string-key projection. Request-only full regression skipped; actual cost unknown.",
+        "transportChange": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R3",
+        "runnerBlob": "95ad88bc4fe9723ceeaddd5b2653597560223f52"
+      },
+      "recovery": {
+        "nativeStatus": "HTTP404 self/coordinator/resources",
+        "dispatch": "WITHHELD_UNKNOWN_NATIVE_STATUS",
+        "sharedDocMetadata": "Read succeeded, prior modification time unchanged; no write or editability claim"
+      },
+      "blockers": [
+        "Original private document guarded write and Resource terminal receipt unresolved",
+        "No independently reviewed new repair candidate",
+        "Native status route HTTP404"
+      ],
+      "nextCondition": "Original owners reconcile lifecycle and receipt; independently reviewed lossless repair and exact same event delivery verification.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
