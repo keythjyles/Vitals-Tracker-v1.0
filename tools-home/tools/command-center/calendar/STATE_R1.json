@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 703,
+  "revision": 704,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23317,7 +23317,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "fcfa704a-28a8-8326-afdf-c17f247b7b9e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T03:43:40Z",
       "claimTimeBasis": "run observation",
       "leaseUntil": "2026-12-15T04:03:40Z",
@@ -23336,7 +23336,60 @@
       },
       "coalescedRoutineRange": "2026-12-15T02:42:00.000Z coalesced to 03:42 slot",
       "scope": "Own FB/IG production support; all holds retained",
-      "recoveryObservation": "Coordinator latest due recovery terminal BLOCKED; actual native run completed 03:40:41Z. No fresh recovery dispatch due; known inline-only invocation not repeated."
+      "recoveryObservation": "Coordinator latest due recovery terminal BLOCKED; actual native run completed 03:40:41Z. No fresh recovery dispatch due; known inline-only invocation not repeated.",
+      "completionTimeBasis": "After current actual Command read and immutable check-in request readback; precise completion timestamp not asserted",
+      "result": "Current production work: four CORRECTIONS, Strong Enough BLOCKED on original local-byte private export and tested recipient download. No new media or independent AV acceptance; no repeated render. R116 actual PUSH failure HTTP502, current Command lacks receipt and own lastCheckin remains R115. No replay. Coordinator latest recovery terminal and native completed; no dispatch.",
+      "boardRead": {
+        "commit": "05251d0a82e3c18d3f53770967eb1836ea66527a",
+        "runId": 49457396525,
+        "jobId": 152245780630,
+        "rev": "01662a3f9d59d4f0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r116",
+        "commit": "c5034148a799f0df922918c33930959697008fe8",
+        "runId": 49448805007,
+        "jobId": 152216850498,
+        "httpStatus": 502,
+        "error": "github_board_unavailable",
+        "persistenceObserved": false,
+        "receiptAbsentOnFreshRead": true,
+        "lastCheckin": "2026-12-15T01:43:24.423Z",
+        "independentBoardReceiptJob": 152245780630
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r117",
+        "commit": "8a45dba24d5e3cc47fcd0beaa298dc3c654ddb5c",
+        "blob": "f9ea71bb40210c2356f1db28c030b1c7d1caf732",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "860cdb03d47443ee1469005d28d3fc85aa5c2083",
+        "actualUse": "Fresh prior delivery reconciliation retained exact failed intent; no duplicate dispatch, no rerender before existing export capability, no competing rollout. Existing receipt-finalization, indexed retrieval and export binding defects retained in own check-in; no new owner handoff.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough existing private export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor and bound reviewer complete exact requirements; reconcile R117 exact PUSH receipt. Preserve existing Engineering improvement owners.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
