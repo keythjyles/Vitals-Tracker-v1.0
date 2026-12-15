@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 35,
+  "revision": 36,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -927,6 +927,122 @@
         }
       },
       "nextCondition": "Preserve existing private claims; Engineering and original repair owner investigate exact source lifecycle/editability with a reviewed lossless canary. Continue actual coverage and durable receipt reconciliation without competing rollout.",
+      "externalEffects": {
+        "publication": 0,
+        "spending": 0,
+        "newCommunications": 0,
+        "dispatches": 0
+      }
+    },
+    {
+      "key": "GS-HEALTH-COORD-20261215-DAILY-090000",
+      "actorId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "at": "2026-12-15T09:36:34.050Z",
+      "evidenceRef": "Current exact Command PUSH read commit 812bee492b90eb482616464074bbb6b9ea94d232 / job 152419996695; current daily Calendar claim commit 2a08d36339617f03434102a48b5ddbcb0a93a2d7; actual worker outcome readbacks.",
+      "policy": {
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "state": "CANONICAL_CACHED",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "mailPolicyBlob": "01c05b1cd84dd66871d57a157a91393bf0607cbf",
+        "actualUse": "Read current policy, actual worker outcomes, evidence gates; distinguish read failure and recovered read from durable writes; preserve original claims."
+      },
+      "observations": {
+        "board": {
+          "registeredMethods": 157,
+          "acknowledged": 48,
+          "recordedUses": 175,
+          "verifiedUses": 100,
+          "productionArtifactsWithEvidence": 0
+        },
+        "resource": {
+          "failedRecoveryRuns": 15,
+          "elapsedSecondsApprox": 1752,
+          "heldLaterSlots": 16,
+          "originalReceipt": "UNRESOLVED",
+          "source": "Actual completed Resource result 2cb02982-5440-8329-90b4-7f7f1016e79d"
+        },
+        "mail": {
+          "watcherResult": "58b643e1-6550-8321-972f-ff4122e2a05c",
+          "coverage": "Watcher reports both Gmail and all three AgentMail accounts; durable cursor and separate GS mailbox unverified.",
+          "failure": "Exact workflow 49497221219 job 152378256909 HTTP502 github_board_unavailable at 08:26:47Z was an Engineering READ request, not demonstrated loss of a business write; fresh own fallback read 09:36:34Z succeeded.",
+          "eventWatcher": "Last actual event 05:26Z, no newly received qualifying event established; do not apply hourly stale threshold.",
+          "targetedOverlap": "Primary AgentMail and two Gmail owner/household-sender queries from 08:00Z returned no candidates; not full registered-thread or full-folder audit.",
+          "dailyActivity": "Existing Dec14 report actual Sent confirmed; no resend."
+        },
+        "sharedRecord": {
+          "providerEndIndex": 1535836,
+          "metadataElements": 2543,
+          "sourceModifiedTime": "2026-12-15T05:46:39.765Z",
+          "trashState": "UNKNOWN: exact ID absent from both filtered provider searches; metadata wrapper omits trash/editability.",
+          "writeState": "Known blocked; no blind restore or repeated mutation."
+        },
+        "delivery": {
+          "distribution": "Actual latest worker confirms 15 disabled drafts /31 destinations /zero enabled releases; prior published entry preserved.",
+          "catalog": "Actual completed catalog report 30 active listings, 19 sessions, zero orders and zero sales in Dec10-14 reported period; no new sales query.",
+          "household": "Current private record establishes prior weekly transmission acknowledged; latest prospective owner policy email-only, retain fax capability; pay/expense follow-through independent. No routine retransmission."
+        },
+        "instructionTargets": {
+          "registrySource": "f11997c01def694fb540e6836c79e28433711e60",
+          "canonicalPolicyVerified": true,
+          "nativeProjectsLastIndependentVerification": 15,
+          "workerConfigsLastVerified": 10,
+          "nativeProjectFreshReadback": "NOT_AVAILABLE_IN_CURRENT_CONTEXT",
+          "actualWorkerAdoption": "Observed current mail, Resource, Engineering, Distribution and campaign outcomes; configured does not equal accepted."
+        },
+        "efficiency": {
+          "previousResourceElapsedSeconds": 1670,
+          "additionalElapsedSecondsApprox": 82,
+          "previousHeldSlots": 15,
+          "ci": "Exact current read workflow board-delivery succeeded, regression test skipped; prior failed read workflow also correctly skipped regression. Existing Engineering R114 confirms classification behavior. Actual billing savings unknown."
+        },
+        "ownerEffort": {
+          "newInterventions": 0,
+          "actualBillingSavings": null
+        },
+        "openRefs": [
+          "GS-BLOCKER-OWNER-REPORT-DELIVERY-20261214-C4FEDE73",
+          "GS-BLOCKER-ACTIVE-FAMILY-TRASH-20261214-DC22DE8C",
+          "DADX-STOCK-GUARD-PERSISTENCE-C8E0697F",
+          "DADX-PRINTIFY-FUNDING-20261214-09ED9F1D",
+          "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73",
+          "GS-BLOCKER-FB-REEL-PIN-20261215-FF14890D",
+          "GS-BLOCKER-IG-BIO-DADX-LINK-20261215-FF14890D",
+          "GS-LIMIT-GS-MAIL-UNATTENDED-BINDING-20261215-E26B55E3",
+          "GS-LIMIT-RUNNER-CONTINUITY-20261214-C4FEDE73",
+          "GS-LIMIT-DADX-FUNDING-20261214-45B2555F",
+          "GS-LIMIT-FB-GROUP-COVER-20261214-E2BED82C",
+          "GS-LIMIT-ASSIST03-DEVICE-20261214-C2C5EB70",
+          "distribution-community-binding-20261213-r278",
+          "GS-LIMIT-FB-LARGE-LIST-20261214-65558BE3",
+          "GS-YTTT-APPONLY-20261214-7C1DDBA7"
+        ],
+        "dailyReportAlreadyRecorded": "NATIVE_RESULT_READBACK_VERIFIED"
+      },
+      "dailyEvaluation": {
+        "baseline": "Previous health 08:17 slot: 48/157 acknowledgments, 100/174 uses verified, 14 failed Resource checks, 1670s, 15 held slots.",
+        "rankedRepairs": [
+          {
+            "rank": 1,
+            "scope": "Original private source lifecycle/editability and exact receipt recovery",
+            "reason": "Critical mail/business effects and 16 held Resource slots; original source copy accepts append, so no size-alone inference; independent reviewed lossless original-source repair outstanding."
+          },
+          {
+            "rank": 2,
+            "scope": "Separate GS mailbox worker binding and durable cursor readback",
+            "reason": "Current coverage gap, no new scope/permission."
+          },
+          {
+            "rank": 3,
+            "scope": "Workflow CI classification",
+            "reason": "Existing improvement behavior observed; no duplicate code change justified. Actual usage savings unknown."
+          }
+        ],
+        "change": "No new rollout: existing original repair rolled back; no current independently reviewed lossless replacement. Do not seize owner claim. Keep original Engineering review request active."
+      },
+      "nextCondition": "Original owners deliver exact lossless source-lifecycle repair, independent tests and actual original guarded save plus receipt reconciliation; recover separate GS reader. Preserve UNKNOWN effects.",
       "externalEffects": {
         "publication": 0,
         "spending": 0,
