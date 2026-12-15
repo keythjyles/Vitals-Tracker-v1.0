@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 817,
+  "revision": 818,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27775,8 +27775,35 @@
       },
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261215-144700",
-        "delivery": "NOT_SUBMITTED",
-        "methodUseEvent": "gs05-calendar-method-use-20261215-144700"
+        "delivery": "PENDING_RECONCILIATION",
+        "methodUseEvent": "gs05-calendar-method-use-20261215-144700",
+        "methodUseCommit": "77f8869c19c8c36910ff45103d6ecf0b25d48efc",
+        "methodUseRun": 49580198381,
+        "methodUseJob": 152669229762,
+        "checkinCommit": "5c5f137fab4053e4fe3206f6ca39d6914f920aee",
+        "checkinRun": 49580203897,
+        "checkinJob": 152669257218,
+        "receipts": {
+          "methodUse": {
+            "type": "methodUse",
+            "eventId": "gs05-calendar-method-use-20261215-144700",
+            "commit": "77f8869c19c8c36910ff45103d6ecf0b25d48efc",
+            "run": 49580198381,
+            "job": 152669229762,
+            "status": "PENDING_LOG_UNAVAILABLE",
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:144a7c00-d01"
+          },
+          "checkin": {
+            "type": "checkin",
+            "eventId": "gs05-calendar-checkin-20261215-144700",
+            "commit": "5c5f137fab4053e4fe3206f6ca39d6914f920aee",
+            "run": 49580203897,
+            "job": 152669257218,
+            "status": "PENDING_LOG_UNAVAILABLE",
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:84489e16-401"
+          }
+        },
+        "observedAt": "2026-12-15T15:46:19.294Z"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T15:42:00.000Z": {
