@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 46,
-  "activeChange": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3",
+  "revision": 51,
+  "activeChange": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R2",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -337,7 +337,7 @@
       "problemRef": "Actual GS05 run49556671846 and ownresume49567138901 return502; runner stops temporary failure and uncaught network exceptions discard delivery receipt",
       "observedAt": "2026-12-15T14:56:20.963Z",
       "leaseUntil": "2026-12-15T16:56:20.963Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CLOSED_NO_CHANGE",
       "history": [
         {
           "from": "OBSERVED",
@@ -367,6 +367,16 @@
           "evidence": {
             "reviewRef": "Existing independent reviewer/root/network_recovery_review reviewing actualmanifest b46c8bab6cbe91bce15af1a625d64ca30aa02fac566fe99bd99abeabcb3a6575; 39focused tests passed before final test assertion improvement"
           }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CLOSED_NO_CHANGE",
+          "at": "2026-12-15T15:01:53.599Z",
+          "evidence": {
+            "reason": "Independent adversarial review found early Retry-After and unpinned local classification defects; candidate superseded before any canary/shared source mutation.",
+            "noEffectRef": "Only local isolated candidate existed; original GitHub runner blob aab8957ffba16447d17681452933f6fafabb969a unchanged; no provider effect/newrunner deployment.",
+            "currentStateReadbackRef": "Fresh GitHub originalrunner read and current state46; original R1manifest/runner/tests and independentFIX report retained."
+          }
         }
       ],
       "uncertainEffect": null,
@@ -377,6 +387,56 @@
         "diffRef": "improvement/changes/COMMAND_DELIVERY_RECOVERY_R1_20261215_E26B55E3.json",
         "rollbackRef": "Exact original runner bytes retained in baseline commit4f91a107c9b5259073b53d279778f8bb0b9fbe63 and private checkpoint; current candidate compare before reversal; never erase original receipts/unknowns",
         "acceptanceRef": "Independent exactversion/adversarial tests; full affected tests; actual harmless own event through reviewed runner+savedreceipt+independentpublicGET. No opaque provider replay, no service/spend/identity/schedule change."
+      }
+    },
+    "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R2": {
+      "id": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R2",
+      "claimId": "command-delivery-recovery-r2-e26b55e3",
+      "creatorId": "GS-A0-20261215T064338000Z-E26B55E3",
+      "authorityRef": "Keyth direct current request Solve all mail and communication problems; standing GS_NETWORK_MAINTENANCE_R1_1",
+      "problemRef": "Two actual502delivery failures plus reproduced R1 reviewer adversarial defects, original provider effects/unknowns preserved",
+      "observedAt": "2026-12-15T15:01:53.599Z",
+      "leaseUntil": "2026-12-15T17:01:53.599Z",
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-15T15:01:53.599Z",
+          "evidence": {
+            "reproductionRef": "Native originalGS05 and ownresume502failure jobs; independentFIXbff1d751d35e5d3bf081ffc01f651206a1e4d08195a5aedb3754f3c2db7f668e; 41targeted adverse/Command checks nowpass."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-15T15:01:53.599Z",
+          "evidence": {
+            "beforeSha256": "94193114ca2558ac968fa7d77c5335dfd48ccf5157c435222d1ae3e287c5ba07",
+            "afterSha256": "44bb45ebbc985225a8add9fd074ab57bfdf1465f775fda7d99a2205c812ec1bb",
+            "target": "Self-contained original existing Command delivery runner and tests, same approved workflow branches",
+            "diffRef": "improvement/changes/COMMAND_DELIVERY_RECOVERY_R2_20261215_E26B55E3.json",
+            "rollbackRef": "Exact originalrunner4f91a107/aab8957f; comparecurrentcandidate before restore; retain all originalprovider/boardreceipts and any UNKNOWN outcomes",
+            "acceptanceRef": "Independent exactR2review; declared41focused and fullaffectedCI; realown harmlesscheckin through exactreviewedrunner, exactpersistedreceipt and independentpublicGET. No storage/migration/providerPOSTreplay."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-15T15:01:53.599Z",
+          "evidence": {
+            "reviewRef": "Existing independentreviewer/root/network_recovery_review rechecks R2exact44bb45... including both earlier adversarialcases"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "94193114ca2558ac968fa7d77c5335dfd48ccf5157c435222d1ae3e287c5ba07",
+        "afterSha256": "44bb45ebbc985225a8add9fd074ab57bfdf1465f775fda7d99a2205c812ec1bb",
+        "target": "Self-contained original existing Command delivery runner and tests, same approved workflow branches",
+        "diffRef": "improvement/changes/COMMAND_DELIVERY_RECOVERY_R2_20261215_E26B55E3.json",
+        "rollbackRef": "Exact originalrunner4f91a107/aab8957f; comparecurrentcandidate before restore; retain all originalprovider/boardreceipts and any UNKNOWN outcomes",
+        "acceptanceRef": "Independent exactR2review; declared41focused and fullaffectedCI; realown harmlesscheckin through exactreviewedrunner, exactpersistedreceipt and independentpublicGET. No storage/migration/providerPOSTreplay."
       }
     }
   },
