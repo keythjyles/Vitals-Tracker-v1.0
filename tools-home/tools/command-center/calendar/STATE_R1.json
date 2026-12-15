@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 816,
+  "revision": 817,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27637,7 +27637,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T15:44:28.031Z",
       "leaseUntil": "2026-12-15T16:04:28.031Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -27678,7 +27678,7 @@
         "started": "2026-12-15T15:44:28.031Z",
         "title": "GS05 private Metricool source 20261215T154428031Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
@@ -27690,6 +27690,93 @@
         "persisted": true,
         "readbackVerified": true,
         "lastCheckin": "2026-12-15T14:44:55.334Z"
+      },
+      "completedAt": "2026-12-15T15:45:26.434Z",
+      "sourceReceipt": {
+        "title": "GS05 private Metricool source 20261215T154428031Z",
+        "started": "2026-12-15T15:44:28.031Z",
+        "observedAt": "2026-12-15T15:45:20.617Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T15:45:19.372Z",
+          "instagram": "2026-12-15T15:45:20.617Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "c5dbff2fd9e226108fad6fcdf4b7b9d8e79d3cf0bc6ede65ce3e30ab053c3c20",
+        "hashSelfTest": true,
+        "documentId": "10eMXjERv5b-5bSfwIK4GlycjZqXNE23OXcAlsKweluE",
+        "revision": "AIABs59TMPxr1BJ8VaB8jY5hg7axIA0RtQMxmmE8u2-DXHTQzMu_BXk4ydsXo5rDqauIIV90dzeJZzHr3w2Tu33mQkZPuJd5gguT4TySjz4",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "validViewRows": 164,
+        "previousReportedQty": 89742,
+        "limit": "Prior aggregate only unless matched source read succeeds; FB missing Reel rows are not zero views; provider reporting time unknown.",
+        "matched": 164,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 110.11356666666667,
+        "vpm": 0,
+        "rawResponsesUnchanged": true,
+        "newlyReturnedRows": 0,
+        "newlyReturnedViews": 0,
+        "leading": [
+          {
+            "id": "17920634103471218",
+            "title": "Some words are hard for a father to say. They still deserve to be heard.",
+            "views": 97,
+            "gain": 0
+          },
+          {
+            "id": "18135781357841545",
+            "title": "Life Lessons from Dad",
+            "views": 590,
+            "gain": 0
+          },
+          {
+            "id": "18122837285105275",
+            "title": "These hard Truths Must be heard",
+            "views": 4057,
+            "gain": 0
+          },
+          {
+            "id": "18080433239749597",
+            "title": "A FATHER'S GUILTY CONFESSION",
+            "views": 889,
+            "gain": 0
+          },
+          {
+            "id": "17959908039335346",
+            "title": "More work to do. Get back up. #GrillSergeant #Fatherhood #CoachHank #Glasco #Mot",
+            "views": 429,
+            "gain": 0
+          }
+        ]
+      },
+      "result": "Actual FB/IG provider responses preserved in native private source with exact readback; no independent delivery/ingestion verification.",
+      "blockers": [
+        "Facebook coverage, tracker ingestion, independent delivery review and native ad suspension unverified.",
+        "Shared Operations native read returned transient 429; previous protected write not retried."
+      ],
+      "nextCondition": "Existing engineering/coordinator reconcile native coverage and intake; no new collection until later eligible slot.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261215-144700",
+        "delivery": "NOT_SUBMITTED",
+        "methodUseEvent": "gs05-calendar-method-use-20261215-144700"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T15:42:00.000Z": {
