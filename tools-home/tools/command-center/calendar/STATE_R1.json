@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 887,
+  "revision": 888,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30441,7 +30441,30 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-224700",
         "checkinEvent": "gs05-calendar-checkin-20261215-224700",
-        "delivery": "INTENT_RECORDED"
+        "delivery": "PENDING_RECONCILIATION",
+        "methodUseCommit": "88a88b0fb6a8d7eca5c862df933a2092f668c274",
+        "checkinCommit": "d26c665af96bfd5dc91325ac34dc84ed32bedbf3",
+        "methodUseRun": 49667811367,
+        "checkinRun": 49667817814,
+        "methodUseJob": 152983594357,
+        "checkinJob": null,
+        "receipts": {
+          "methodUse": {
+            "commit": "88a88b0fb6a8d7eca5c862df933a2092f668c274",
+            "run": 49667811367,
+            "status": "queued",
+            "job": 152983594357,
+            "jobStatus": "queued"
+          },
+          "checkin": {
+            "commit": "d26c665af96bfd5dc91325ac34dc84ed32bedbf3",
+            "run": 49667817814,
+            "status": "in_progress",
+            "job": null,
+            "jobStatus": null
+          }
+        },
+        "observedAt": "2026-12-15T22:52:37.597Z"
       }
     }
   },
