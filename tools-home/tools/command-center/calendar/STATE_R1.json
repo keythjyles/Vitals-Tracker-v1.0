@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 689,
+  "revision": 690,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22665,7 +22665,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T02:33:21Z",
       "leaseUntil": "2026-12-15T02:53:21Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261214",
@@ -22685,7 +22685,106 @@
         "commit": "e8a0ed61d004a53ae42d2725cbd412b70ee8c049",
         "job": 152212881011,
         "rev": "01662a2dd59c74b0000000338214c31"
-      }
+      },
+      "completedAt": "2026-12-15T02:35:12.433Z",
+      "result": "Accessible release monitor completed: 15 disabled drafts/31 pending targets, zero enabled, no exact approvals; native Facebook planner and Dec14 20:00 Central public community pass blocked, no new native effects. Existing foreground report verified and unchanged; no duplicate report.",
+      "communityWindows": {
+        "localDate": "2026-12-14",
+        "hour": 20,
+        "comments": {
+          "status": "BLOCKED_NATIVE_CONTROL",
+          "replies": 0,
+          "likes": 0,
+          "coverage": "UNOBSERVED"
+        },
+        "invitations": {
+          "status": "BLOCKED_NATIVE_CONTROL",
+          "attempted": 0,
+          "confirmed": 0,
+          "coverage": "UNOBSERVED"
+        }
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "e8a0ed61d004a53ae42d2725cbd412b70ee8c049",
+          "job": 152212881011,
+          "rev": "01662a2dd59c74b0000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "queueRead": {
+        "metricool": {
+          "brandId": "7457339",
+          "rows": 16,
+          "previouslyPublished": 1,
+          "held": 15,
+          "enabled": 0,
+          "destinations": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          },
+          "allIgAutoPublishFalse": true
+        },
+        "native": "UNOBSERVED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Advertised namespaces; no CUA or native FB organic action; vidIQ comment controls YouTube or read-only IG/TT.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "originalActorReceipt": {
+        "session": "GS-A0-20261212T204424963Z-65558BE3",
+        "lastCheckin": "2026-12-14T17:28:52.790Z",
+        "grandLedgerBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "recordedGrandTotals": {
+          "publicReplies": 184,
+          "commentLikes": 343,
+          "minimumInvitations": 5361
+        },
+        "activityCutoff": "2026-12-14T12:31:23.577Z",
+        "email": "OWNER_INBOX_VERIFIED per original actor",
+        "pendingUncertainInvitationsExcluded": 5
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "7c890cc6292c0687364c39070c1229043f059d53",
+        "realUse": "Current policy, exact approvals, CAS and native capability gate; existing defects referenced in own checkin."
+      },
+      "recovery": {
+        "latestCoordinatorCompletion": "2026-12-15T01:42:26.905Z",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE",
+        "issue": "GS-LIMIT-RUNNER-CONTINUITY-20261214-C4FEDE73"
+      },
+      "boardCheckin": {
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "eventId": "distribution-checkin-20261215-013700-r326",
+        "commit": "15dce94881f9a78cb6765331f5d94459af8c73bc",
+        "blob": "6a7e7048da92cdd7fd6fbc121775494ba1ebbec2",
+        "runId": 49447887241,
+        "jobId": 152213735254
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator demonstrate authorized native account and background dispatch bindings. Reconcile uncertain native effects before retry. Preserve exact holds."
     }
   },
   "dispatches": {
