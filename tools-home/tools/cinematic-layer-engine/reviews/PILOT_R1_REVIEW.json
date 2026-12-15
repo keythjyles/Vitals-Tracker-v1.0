@@ -1,0 +1,52 @@
+{
+  "schema": "GS-Cinematic-Independent-Review-1",
+  "reviewer": "/root/cinematic_review",
+  "creator": "/root",
+  "independence": "Reviewer did not implement rendering or alter source footage.",
+  "status": "CHANGES_REQUIRED",
+  "source_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871",
+  "source_window": {"start_frame": 50, "exclusive_out": 175, "fps": 25, "seconds": [2, 7]},
+  "versions": [
+    {"treatment": "A", "file": "101_26206_control_2-7s.mp4", "sha256": "f6eba1ac343dbb4bc17055e31948792953babbdaf1beadba4bd0db19b1701d02"},
+    {"treatment": "B", "file": "102_26206_push_2-7s.mp4", "sha256": "8e5c9e3588c098d351fa0e038715daca98b810ecfcc4b4094b4f11e25161dba5"},
+    {"treatment": "C", "file": "103_26206_conviction_2-7s.mp4", "sha256": "968e0662314a6899bef60746195991efefe3454a2ac94ed6573290eeebd376d4"},
+    {"treatment": "D", "file": "104_26206_combined_2-7s.mp4", "sha256": "50ac076b9138f9f309b344d369b50caad8ae71b05c4773b91619bbe6e638f803"},
+    {"treatment": "comparison", "file": "105_26206_comparison_2-7s.mp4", "sha256": "08b85723e8d849d98d0a7bfd2cdf379ff8d28383c3cfa28535dc17f2f51d424b"}
+  ],
+  "inspection": {
+    "method": "Actual rendered MP4 frames via Video Tool; all-frame decode/stream checks and source audio correlation locally.",
+    "visual_samples_output_seconds": {"A": [4.88], "B": [4.88], "C": [0, 2.48, 4.88], "D": [0, 2.48, 4.88]},
+    "matte_samples": ["frame0", "source4.00s", "motion-blurred hand sample"],
+    "limitations": ["Sampled visual inspection is not full-rate human playback.", "Subjective soundtrack performance and physical Android playback were not verified.", "Numerical audio correlation establishes timing, not musical or dramatic approval."]
+  },
+  "what_works": [
+    "Face, cap lettering, jacket, beard and chest-crossing hand retain source identity and shape at inspected times.",
+    "C keeps actor size/position while background anchors move, demonstrating differential layer motion beyond conventional push-in.",
+    "D's controlled light and environmental softening concentrate attention on Hank without obvious facial deformation.",
+    "Cap remains within frame on the inspected pilot samples.",
+    "All five files are 1080x1920, 125frames, 25fps, exactly5.000000s, starting0, with clean full decode.",
+    "All five files share the exact same AAC payload and audio start/duration."
+  ],
+  "defects": [
+    {"id": "R1-VIS-01", "severity": "major", "treatments": ["C", "D"], "output_seconds": [2.48, 4.88], "location": "Upper-left environment behind cap", "finding": "Angular/smeared reconstructed patches become visible during travel.", "requested_fix": "Use coherent environmental regions and constrain/fill exposed background before full pass."},
+    {"id": "R1-VIS-02", "severity": "major", "treatments": ["C", "D"], "output_seconds": [4.88], "location": "Left chair/porch strip, approximately native x20-170 y600-850", "finding": "Duplicated/ghosted dark finial shapes and a smeared reveal undermine dimensional movement.", "requested_fix": "Keep rigid objects in coherent planes and eliminate reflected/duplicated boundary content."},
+    {"id": "R1-VIS-03", "severity": "major", "treatments": ["C", "D"], "output_seconds": [4.88], "location": "Right flag/frame boundary", "finding": "Reflected boundary creates a conspicuous duplicate/mirrored-chevron flag pattern.", "requested_fix": "Use sufficient verified overscan/crop or another non-duplicating boundary strategy."}
+  ],
+  "technical_evidence": {
+    "all_files_decode_errors": 0,
+    "audio_aac_sha256_all_files": "7109cb4c9e426d5448df0dcadded3d8e163518764425b1554dabbd696311494b",
+    "audio_correlation_against_source_2_7s": 0.9999876022338867,
+    "audio_crosscorrelation_lag_samples_at_48khz": 0,
+    "aac_decoded_sample_count": 240640,
+    "aac_note": "Codec padding is present; container audio duration is exactly5.000000s.",
+    "C_vs_A_face_roi_native_xyxy": [320, 460, 740, 920],
+    "C_vs_A_face_roi_all_125_frames_mean_absolute_8bit_RGB_error": 2.0725097584541063,
+    "C_vs_A_face_roi_max_frame_mean_error": 2.868090062111801
+  },
+  "code_review": {
+    "cache_finalize_before_plate_build": "Reported and creator states corrected; independent exact-file recheck pending.",
+    "foreground_order_limit": "Current automatic near environment is behind actor; true over-actor occluder input is required for reusable Revelation.",
+    "static_camera_limit": "Unaligned temporal mosaic is specific to static camera; new camera-moving footage must be rejected/flagged or aligned first."
+  },
+  "next_action": "Correct routine visual defects, produce immutable R2 pilot files and independently recheck before full-performance promotion."
+}
