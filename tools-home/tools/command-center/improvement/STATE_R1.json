@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 24,
+  "revision": 25,
   "activeChange": "GS-SA00-NETWORK-REPAIR-20261215-E26B55E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -159,7 +159,7 @@
       "problemRef": "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73; actual native 1533293-char snapshot and explicit watcher coverage gap",
       "observedAt": "2026-12-15T06:49:47.754Z",
       "leaseUntil": "2026-12-15T08:49:47.757Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -188,6 +188,27 @@
           "at": "2026-12-15T06:58:18.381Z",
           "evidence": {
             "reviewRef": "network_capacity_independent_review.json hash1c932690596481160e9a3aaa77ac12fa71547866c95af1fc0cd8692f8bfc7877; prompt manifest under independent review; original not mutated"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-15T07:00:57.510Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/network_recovery_review",
+              "sha256": "be7a4e29743da0d774b424088b529a5edc6e9523a5f2efc7535cc47005f769f3",
+              "result": "PASS",
+              "reviewRef": "network_repair_independent_candidate_review.json SHA25646ab779edf057bf3a3187e1d46ae2993c281c7862e4c1478d91d4d100f422931; scoped exact source candidate review for canary only",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "be7a4e29743da0d774b424088b529a5edc6e9523a5f2efc7535cc47005f769f3",
+              "evidenceRef": "network_capacity_independent_test.py + network_capacity_independent_review.json +47 prompt/manifest checks; native provider effects next, not preclaimed"
+            },
+            "canaryTarget": "Exact full native isolated copy, no external consumers or sends",
+            "effectIntentRef": "SA00-E26B55E3-CANARY-REDUCE-1; execute reviewed1649request batch once with immediately fresh same-account requiredRevisionId; reconcile readback before retry"
           }
         }
       ],
