@@ -347,7 +347,14 @@
       "resolutionRequires": "Actual complete scan receipts with covered interval and durable cursor, or explicit owner cancellation.",
       "acknowledgedAt": null,
       "resolvedAt": null,
-      "lastSurfaced": "2026-12-15T11:36:01.030Z"
+      "lastSurfaced": "2026-12-15T11:36:01.030Z",
+      "latestObservation": {
+        "at": "2026-12-15T12:37:24Z",
+        "runId": "eaf1c05a-2fe0-8330-8179-50f37d34f624",
+        "completedAt": "2026-12-15T12:09:39.707064Z",
+        "evidence": "Second consecutive untruncated completed result lacks required full-folder inventory and cursor evidence; describes prior Command failure. Current scan not proven; no inference it did not run.",
+        "targetedRecovery": "Both connected Gmail owner-contact overlap and personal AgentMail recent inventory returned no candidates; no durable cursor advance. Shared Ops Docs metadata read returned 429 project quota; Drive metadata exact file returned unchanged modifiedTime but omitted Trash/editability."
+      }
     }
   ],
   "capabilityLimits": [
