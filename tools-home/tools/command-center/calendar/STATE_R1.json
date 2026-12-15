@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 682,
+  "revision": 683,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22383,7 +22383,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T01:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-011758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -22403,7 +22403,36 @@
         "through": "2026-12-15T01:33:50Z",
         "complete": true,
         "scope": "Command and Recovery calendar"
-      }
+      },
+      "completedAt": "2026-12-15T01:41:22.1842501Z",
+      "result": {
+        "summary": "Bounded recovery and health completed; registered review bridges reconciled, private and health readback verified, Command persistence and independent readback verified.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261215-013350",
+          "sourceCommit": "1fd99f590dc876f45ad4529ab9d7c19182399f15",
+          "jobId": 152187737983,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T01:41:07.323Z",
+          "rev": "01662a240c54aea0000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261215-011758",
+        "healthCommit": "021f3442ab134f5eb6369d249a96cde8b9f40cfb",
+        "healthReadbackVerified": true,
+        "privateCheckpointRef": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261215-013350",
+        "privateCheckpointReadbackVerified": true,
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Original Resource effect journal unresolved, seven checks 970.40s and eight later held slots; no independently reviewed candidate.",
+        "Existing external delivery, native activation and production funding/fulfillment gaps remain."
+      ],
+      "nextCondition": "Original owners reconcile exact receipt and independently review repair; preserve stops and approval gates."
     }
   },
   "dispatches": {
@@ -25034,7 +25063,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T00:46:59Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T00:54:06Z",
+    "recovery": "2026-12-15T01:33:50Z",
     "turkey": "2026-12-15T00:44:58Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T00:48:28Z",
