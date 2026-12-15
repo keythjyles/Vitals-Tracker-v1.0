@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 881,
+  "revision": 882,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29804,11 +29804,15 @@
         "checkin": {
           "eventId": "coord-calendar-checkin-20261215-211758",
           "sourceCommit": "082044a3a199e110e59aa4217df4fde55f48d12b",
-          "status": "PENDING_RECONCILIATION",
-          "reconcileBeforeRetry": true,
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
           "runId": 49653773607,
           "jobId": 152933463310,
-          "jobStatus": "in_progress"
+          "jobStatus": "in_progress",
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T21:38:56.532Z",
+          "rev": "01662b2fc8b07ba0000000338214c31"
         },
         "externalEffects": {
           "publication": 0,
@@ -30151,6 +30155,27 @@
           }
         },
         "observedAt": "2026-12-15T21:52:55.731Z"
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T22:17:58.000Z": {
+      "state": "RUNNING",
+      "claimId": "coord-calendar-recovery-20261215-221758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "claimedAt": "2026-12-15T22:33:48Z",
+      "leaseUntil": "2026-12-15T22:53:48Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261215",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T22:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "781fc8f8c152d41a3cbece007d2dc31810fb3eac",
+      "scope": "Bounded recovery and mail health, no replay of original effects",
+      "scan": {
+        "from": "2026-12-15T21:33:55Z",
+        "through": "2026-12-15T22:33:48Z",
+        "complete": true
       }
     }
   },
