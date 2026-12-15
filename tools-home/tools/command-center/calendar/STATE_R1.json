@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 720,
+  "revision": 721,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23979,7 +23979,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T05:44:30Z",
       "claimTimeBasis": "runtime observation",
       "leaseUntil": "2026-12-15T06:04:30Z",
@@ -23996,7 +23996,59 @@
         "complete": true,
         "ownExactInstanceRead": true
       },
-      "scope": "Own FB/IG production support; all holds retained"
+      "scope": "Own FB/IG production support; all holds retained",
+      "completionTimeBasis": "After actual board read and immutable check-in request readback; precise completion timestamp not asserted",
+      "result": "Current Command confirms four CORRECTIONS and Strong Enough BLOCKED. R118 exact delivery verified. Direct public reader unavailable; existing GitHub read completed. Current Drive upload requires file_uri; no demonstrated local-byte bridge. No accepted correction or new provider mutation. Existing coordinator recovery RUNNING at observation; no dispatch.",
+      "boardRead": {
+        "commit": "97391a3de456e0357a8e562bd2f070b446a68bb5",
+        "runId": 49473563422,
+        "jobId": 152299638557,
+        "rev": "01662a5a41089f90000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r118",
+        "commit": "f6c571c2abbbc60f93dae179fc4885a93f4c73e5",
+        "runId": 49465778165,
+        "jobId": 152273761012,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T04:47:35.929Z",
+        "independentBoardReceiptJob": 152299638557
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r119",
+        "commit": "e98ff8ec16de58094a70cc6e8682f1a6d21ac87b",
+        "blob": "67e4a24cf992ec1c24e7cf4f4146b655e2d14333",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "9362869f0e2f26ad22a6b172160c980772501156",
+        "actualUse": "GitHub create_file returned branch conflict HTTP409; exact request path confirmed absent then same event ID/content created and immutable readback verified. No new ID or uncertain replay. Direct public reader unavailable; verified existing fallback. Existing export and indexed retrieval/receipt recovery defects retained in own checkpoint; no competing repair.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough existing private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor or explicitly scoped role04 with demonstrated delivery capability completes exact saved recipe and R127 package; independent bound reviewer resolves corrections. Reconcile R119 matching PUSH receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
