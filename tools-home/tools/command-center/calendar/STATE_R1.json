@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 774,
+  "revision": 775,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25871,7 +25871,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T11:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-111758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -25891,7 +25891,43 @@
         "from": "2026-12-15T10:33:57Z",
         "through": "2026-12-15T11:33:49Z",
         "complete": true
-      }
+      },
+      "completedAt": "2026-12-15T11:39:39Z",
+      "completionTimeBasis": "Latest observed provider workflow completion; terminal state saved subsequently.",
+      "result": {
+        "summary": "Actual bounded coordinator recovery completed; new mail-watch outcome gap recorded. Existing watcher completed with untruncated analytics-only result; current full-folder evidence missing. Scoped owner overlap and registered review threads read, no new feedback after prior observation. Dec14 daily activity Sent verified. Original private write and Resource receipt remain unresolved; no independently reviewed repair candidate. Current Command read verified, original check-in delivery returned 502; preserve same event and reconcile before retry.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-111758",
+        "healthBlob": "4d7ac15045b5c611622537fa396197c088deac35",
+        "healthReadbackVerified": true,
+        "blockerBlob": "afa2678384032cfa88bad346aef81e4ffb720a90",
+        "boardRead": {
+          "commit": "288f134b343ba8240af294db287ae04eb25c1a4f",
+          "jobId": 152494416624,
+          "rev": "01662aa7fbd90740000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-111758",
+          "sourceCommit": "baef6e122a48cc1731de7a8720ad61e5cc9aa539",
+          "runId": 49531419384,
+          "jobId": 152496511592,
+          "status": "UNKNOWN",
+          "httpStatus": 502,
+          "reconcileBeforeRetry": true,
+          "readbackAttempt": "Read request creation returned internal error; original outcome unverified."
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "New full-mail watcher result coverage gap; durable cursor and separate mailbox binding unverified.",
+        "Original private CAS and Resource receipt unresolved; separate poster delivery unverified.",
+        "Original Command check-in returned 502; readback unknown."
+      ],
+      "nextCondition": "Reconcile same original check-in receipt before retry; existing mail owner verify actual coverage and missed interval, Engineering and original Resource owner supply independently reviewed repair and reconcile original effects."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T11:37:00.000Z": {
       "claimId": "distribution-calendar-20261215-113700",
@@ -28652,7 +28688,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T11:28:31Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T10:33:57Z",
+    "recovery": "2026-12-15T11:33:49Z",
     "turkey": "2026-12-15T10:43:20Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T11:37:43Z",
