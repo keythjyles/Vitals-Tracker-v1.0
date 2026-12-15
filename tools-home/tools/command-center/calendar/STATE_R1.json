@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 677,
+  "revision": 678,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22167,7 +22167,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T00:54:23.504Z",
       "leaseUntil": "2026-12-15T01:14:23.504Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -22207,13 +22207,70 @@
         "started": "2026-12-15T00:54:23.504Z",
         "title": "GS05 private Metricool source 20261215T005423504Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "INTENT",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
       },
-      "recovery": "Read current recovery claim and target dispatch; no new invocation."
+      "recovery": "Read current recovery claim and target dispatch; no new invocation.",
+      "completedAt": "2026-12-15T00:55:56.467Z",
+      "sourceReceipt": {
+        "documentId": "1ldOTm5HdPwvCxLf0_RyGuQ38Wd4KmK4TFGYWhMZwcc0",
+        "title": "GS05 private Metricool source 20261215T005423504Z",
+        "revision": "AIABs58eRXt--ac51qLlkNfyP53Y4deODowCTVgmPNSO8szneYMzlqwHxpfLBESWJUbyO_k26Rm9iZqL3ISgvLhEgR17svkraQA37O08Ry4",
+        "started": "2026-12-15T00:54:23.504Z",
+        "observedAt": "2026-12-15T00:54:43.360Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T00:54:41.533Z",
+          "instagram": "2026-12-15T00:54:43.360Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "bytes": 54643,
+        "sha256": "e79d0414f9de864d4be4b66b018d168e766aa1bb2ba90d4ad51c416f4a559d64",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "readbackScope": "Reconstructed expected envelope from prior byte-identical source and observed timestamps; original hash independently matched.",
+        "privateOwnerParentVerified": true,
+        "queryCount": 2
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "validViewRows": 162,
+        "elapsedObservationMinutes": 61.34631666666667,
+        "rawResponsesUnchanged": true,
+        "limit": "FB no rows; actual activity unknown."
+      },
+      "result": "Two FB/IG provider queries preserved privately; exact reconstructed source readback verified; prior checkin receipt confirmed; prior method HTTP502 retained without replay. No assigned independent review or competing rollout.",
+      "blockers": [
+        "Facebook organic coverage, tracker ingestion, independent review, recipient download and native ad suspension remain unverified."
+      ],
+      "nextCondition": "Reconcile original provider and intake receipts without duplicate effects; preserve review gates.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "sharedOperations": {
+        "status": "MARKER_VERIFIED_FULL_TEXT_UNCONFIRMED",
+        "stableMarker": "GS05 — 2026-12-15 00:54:43.360Z",
+        "revision": "AHj4eMR8IbAeHElGhnfy-0O-eX2gGLICe7ok0BtoUizlUojLGSLYbOys21Oo19pgIN8Hcdsn19gPJxl5GFtamtm5SO8PbNAVLsNZ1b75PtY",
+        "markerCount": 1
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-004700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-004700",
+        "delivery": "PENDING",
+        "methodUseCommit": "defadf0ffd4d2212120aa5831ed51c05465b64cd",
+        "checkinCommit": "3e60e0430248906652df9c7c9396e2756ef03a3e"
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T00:17:58.000Z": {
       "state": "RUNNING",
