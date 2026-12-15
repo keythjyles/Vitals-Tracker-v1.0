@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 825,
+  "revision": 826,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27987,7 +27987,7 @@
         "started": "2026-12-15T16:47:42.603Z",
         "title": "GS05 private Metricool source 20261215T164742603Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "READBACK_VERIFIED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
@@ -28011,18 +28011,25 @@
         "revision": "AIABs5_DCx9sdmQcICaIuY30b2OLxMx9Op83Oe3Mb6sjVSDIVyAshTwyXuv4UjKJbwj6WsZa2mtmTZ0G0b7h-dhbUscCgp_lk2bux3Ohy0I",
         "exactReadback": true,
         "privateOwnerParentVerified": true,
-        "bytes": 55662
+        "bytes": 55662,
+        "sha256": "aadf64655c2b0a2f885b8c9a3b56ee5d14c4031ea46249b28ed804a5e074a5d8",
+        "hashSelfTest": true
       },
-      "sourcePreservationStatus": "VERIFIED_TEXT_PRIVATE_HASH_PENDING",
+      "sourcePreservationStatus": "VERIFIED",
       "performance": {
         "platform": "instagram",
         "metric": "IGRE23",
         "currentQty": 89742,
         "validViewRows": 164,
         "previousReportedQty": 89742,
-        "limit": "Aggregate comparison only until matched prior source read; no FB Reel data is not zero native views."
+        "limit": "Aggregate comparison only until matched prior source read; no FB Reel data is not zero native views.",
+        "matched": 164,
+        "gain": 0,
+        "elapsedObservationMinutes": 62.5008,
+        "vpm": 0,
+        "rawResponsesUnchanged": true
       },
-      "result": "Actual two FB/IG source queries and native source readback; hash and independent delivery/ingestion pending.",
+      "result": "Native FB/IG source saved and exact readback/private ownership confirmed; SHA256 verified. Ingestion, recipient delivery and independent review remain unverified. Prior method/checkin receipts reconciled. No own review candidate; communications repair CANARY with original owner.",
       "blockers": [
         "Independent delivery, intake and native ad suspension unverified.",
         "Shared Operations read hit HTTP429; no protected write."
@@ -28032,6 +28039,11 @@
         "analyticsQueries": 2,
         "publication": 0,
         "spending": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261215-154700",
+        "methodUseEvent": "gs05-calendar-method-use-20261215-154700",
+        "delivery": "INTENT_SAVED"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T16:42:00.000Z": {
