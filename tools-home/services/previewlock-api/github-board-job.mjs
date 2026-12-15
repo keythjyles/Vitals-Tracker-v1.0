@@ -23,6 +23,7 @@ function kindOf(input,id){
  if(input.operation===undefined&&input.event?.id===id&&typeof input.sessionId==='string')return 'board';
  if(input.operation==='manage'&&input.event?.id===id)return 'board';
  if(['storage','initialize','finalize'].includes(input.operation))return 'opaque';
+ if(input.operation==='mail_audit'&&input.event?.id===id&&input.event?.type==='message')return 'opaque';
  throw new DeliveryError('invalid_request_source');
 }
 // Only public reads and the existing idempotent board reducer are replayable.
@@ -56,6 +57,14 @@ export async function runBoardDelivery({env=process.env,request=fetch,writeRecei
   if(!data||(data.rev!==null&&typeof data.rev!=='string')||!Array.isArray(data.receipts)||!data.sessions)throw new DeliveryError('invalid_board_snapshot',{retryable:true});
   return data;
  }
+ async function verificationSnapshot(input){
+  if(input.operation!=='mail_audit')return snapshot();
+  const data=await jsonResponse(await call(BASE+'/api/gs-command/mail-health?at='+now()),'mail_audit_health_unavailable');
+  if(data?.schema!=='GS-Mail-Audit-Health-1'||!Array.isArray(data.receipts))throw new DeliveryError('mail_audit_health_invalid',{retryable:true});
+  // Health is inspected only for this exact sanitized operation receipt. No
+  // mailbox payload, provider ID, body/hash or cursor enters an Actions artifact.
+  return {mailHealth:data,receipts:[],sessions:{}};
+ }
  async function retryRead(read){
   let error;
   for(let attempt=0;attempt<maxAttempts&&remaining();attempt++){
@@ -87,13 +96,19 @@ export async function runBoardDelivery({env=process.env,request=fetch,writeRecei
   const actor=data.actor||(input.operation==='manage'?'owner':input.sessionId),id=data.eventId;
   return Boolean(board&&(data.operation==='initialize'?board.history?.sourceBlocks>0:
    data.operation==='finalize'?board.authority?.state==='COMMAND':
+   data.operation==='mail_audit'?data.sourceCommit===env.GITHUB_SHA&&board.mailHealth?.receipts?.some(row=>row.eventId===id&&row.actor===actor&&row.requestPath===path&&row.sourceCommit===data.sourceCommit):
    data.operation==='storage'?board.storage?.receiptIds?.includes(id):receiptFor(board,path,id,actor)));
  }
  function savedResult(path,data,board,input){
   const actor=data.actor||(input.operation==='manage'?'owner':input.sessionId),ok=verified(board,path,data,input);
   const result={path,ok,status:200,persisted:true,readbackVerified:ok,
-   ...Object.fromEntries(['idempotent','rev','storageRev','eventId','operation','actor','sourceCommit','receipt'].filter(k=>data[k]!==undefined).map(k=>[k,data[k]]))};
+   ...Object.fromEntries((data.operation==='mail_audit'?['idempotent','auditRev','eventId','operation','actor','sourceCommit']:['idempotent','rev','storageRev','eventId','operation','actor','sourceCommit','receipt']).filter(k=>data[k]!==undefined).map(k=>[k,data[k]]))};
   if(!ok){result.error='independent_readback_failed';result.outcome='SAVED_UNVERIFIED';}
+  if(ok&&data.operation==='mail_audit'){
+   const row=board.mailHealth.receipts.find(row=>row.eventId===data.eventId&&row.sourceCommit===data.sourceCommit&&row.requestPath===path);
+   if(['PREPARING','SCANNING','BODY_READY','REVIEW_REQUIRED','WRITE_UNKNOWN','INCOMPLETE','CYCLE_COMPLETE','STOPPED','EXPIRED'].includes(row?.status))result.auditState=row.status;
+   if(typeof row?.reviewGeneration==='string'&&/^mail-audit-generation-[a-f0-9]{32}$/.test(row.reviewGeneration))result.reviewGeneration=row.reviewGeneration;
+  }
   if(board?.sessions?.[actor])result.savedSession=board.sessions[actor];
   return result;
  }
@@ -137,7 +152,7 @@ export async function runBoardDelivery({env=process.env,request=fetch,writeRecei
    }
    // Accepted writes retry verification GETs only, never the POST.
    let board=null;try{
-    await retryRead(async()=>{board=await snapshot();if(!verified(board,path,data,input))throw new DeliveryError('independent_readback_failed',{retryable:true});});
+    await retryRead(async()=>{board=await verificationSnapshot(input);if(!verified(board,path,data,input))throw new DeliveryError('independent_readback_failed',{retryable:true});});
    }catch{}
    return {...savedResult(path,data,board,input),postAttempts};
   }
