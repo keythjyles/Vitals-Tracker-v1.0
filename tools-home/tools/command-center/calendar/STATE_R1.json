@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 875,
+  "revision": 876,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29934,7 +29934,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T21:45:29Z",
       "claimTimeBasis": "Observed run cutoff; write follows",
       "leaseUntil": "2026-12-15T22:05:29Z",
@@ -29961,6 +29961,59 @@
         "currentRecoverySlot": "2026-12-15T21:17:58.000Z",
         "state": "BLOCKED",
         "dispatch": false
+      },
+      "completionTimeBasis": "After actual Command read and immutable R135 request readback; exact completion time not separately observed",
+      "result": "Four exact reviews remain FIX with no continuous playback/audio listening; Strong Enough blocked on private export binding and tested recipient download. Prior R134 persisted/readback confirmed independently. Current operating policy/methods applied; R135 request committed and verified, live delivery pending. Shared Operations read succeeded. No external production effects.",
+      "boardRead": {
+        "commit": "9b8d672d71be3812f0efcd02bf3bc57e37c51d47",
+        "runId": 49655293489,
+        "jobId": 152938951269,
+        "rev": "01662b3069fa9a60000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fabefa6691be5e9513797234073a6d71c3d43446e6763911bee041b284b9e709",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r134",
+        "commit": "0d3bb33ba337adf2a0c2946f0e012f858bc240f5",
+        "runId": 49643416756,
+        "jobId": 152896343000,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T20:46:42.432Z",
+        "independentBoardReceiptJob": 152938951269
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r135",
+        "commit": "32f28408fe53f6f723e89ee8b13b46b0268d3e0c",
+        "blob": "8981c7aea6b7315a8e903c8a490dbff14e47342b",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "reconcileBeforeRetry": true
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "4136213a5145ed6d37ad7945fe592d287ddf60cd",
+        "actualUse": "Current policy/catalog applied to exact completion gates; direct read failed, verified fallback succeeded. Oversized projection from Object.keys on instruction string; use type-aware bounded projection. Existing file_uri gap and AV reviews remain recorded. Existing active mail R3 V3 retained under original owner.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Existing scoped creator/role04 demonstrates local-byte export bridge and executes exact saved 22149 recipe/R127 cover/packages; assigned reviewer resolves exact corrections. Reconcile R135 receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
       }
     }
   },
