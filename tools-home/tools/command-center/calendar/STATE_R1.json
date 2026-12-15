@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 818,
+  "revision": 819,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27811,7 +27811,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T15:43:59Z",
       "claimTimeBasis": "Supplied actual run cutoff; write follows",
       "leaseUntil": "2026-12-15T16:03:59Z",
@@ -27830,7 +27830,60 @@
         "allFiveDomainsRead": true
       },
       "scope": "Own FB/IG production support; all holds retained",
-      "recoveryObservation": "Coordinator native run 3a6155c6-5c54-8327-8bae-3d0c78b58f22 completed 15:40:33Z; no duplicate dispatch."
+      "recoveryObservation": "Coordinator native run 3a6155c6-5c54-8327-8bae-3d0c78b58f22 completed 15:40:33Z; no duplicate dispatch.",
+      "completionTimeBasis": "After actual Command read and immutable R129 request readback",
+      "result": "Four CORRECTIONS and Strong Enough BLOCKED. Prior R128 HTTP200 persisted/readback verified and independent board receipt matched. Current upload requires connector file_uri; private local-byte bridge not demonstrated. Shared Operations text read HTTP429 quota; no repeated calls. Existing mail-outcome improvement CANARY retained; no competing rollout. R129 request committed and immutable readback verified; live delivery pending.",
+      "boardRead": {
+        "commit": "2910f5b0b579b107d1f7ed0e58393f0f2b7e5e42",
+        "runId": 49580008970,
+        "jobId": 152668600886,
+        "rev": "01662adfc426b400000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r128",
+        "commit": "44df04a7eb01a952fa7c49728baace75dc82a569",
+        "runId": 49567461885,
+        "jobId": 152623581073,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T14:48:34.744Z",
+        "independentBoardReceiptJob": 152668600886
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r129",
+        "commit": "1c767b58cc2fcd214f48d6d61f24dab5727dd28d",
+        "blob": "993bb0cf630c957cfbc906207f4d1b8c3351929e",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "f187a8c13264aab0918053373983c1c1e3e6a05f",
+        "actualUse": "Applied exact methods and current approval gates; reused prior receipt and GitHub fallback. Recorded HTTP429 quota limit and prior export binding in own check-in. No duplicate read retry or competing change.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download",
+        "Shared Operations read transient HTTP429"
+      ],
+      "nextCondition": "Existing scoped creator or role04 with demonstrated local-byte delivery binding executes exact saved 22149 recipe/R127 cover and packages; bound independent reviewer resolves corrections. Reconcile exact R129 receipt; preserve all approval, scope and spending holds. Retry read-only shared operations on next eligible execution.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
