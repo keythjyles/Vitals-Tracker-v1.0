@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 676,
+  "revision": 677,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22214,6 +22214,30 @@
         ]
       },
       "recovery": "Read current recovery claim and target dispatch; no new invocation."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T00:17:58.000Z": {
+      "state": "RUNNING",
+      "claimId": "coord-calendar-recovery-20261215-001758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "nativeRunId": "6b1a8f0f-6f90-8320-adbb-2a127454ed83",
+      "claimedAt": "2026-12-15T00:54:06Z",
+      "leaseUntil": "2026-12-15T01:14:06Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261214",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-15T00:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "ec864679c4824cbe9ebc6252ef00eeea0716db36",
+      "scope": "Own recovery and bounded health",
+      "scan": {
+        "from": "2026-12-13T23:23:09Z",
+        "through": "2026-12-15T00:54:06Z",
+        "complete": true,
+        "scope": "five domain calendars"
+      }
     }
   },
   "dispatches": {
@@ -24844,7 +24868,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T00:46:59Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-14T21:33:49Z",
+    "recovery": "2026-12-15T00:54:06Z",
     "turkey": "2026-12-15T00:44:58Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T00:48:28Z",
