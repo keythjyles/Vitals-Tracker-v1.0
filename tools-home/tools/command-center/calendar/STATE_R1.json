@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 869,
+  "revision": 870,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29687,7 +29687,7 @@
       "nextCondition": "Existing Engineering/coordinator demonstrate actual native Facebook controls; reconcile exact board receipt and preserve all holds."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T20:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r126-20261215-202700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -29709,7 +29709,60 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded engineering support and independent read-only verification; primary owner PAUSED; original commander owns active V3 canary."
+      "scope": "Bounded engineering support and independent read-only verification; primary owner PAUSED; original commander owns active V3 canary.",
+      "completionTimeBasis": "Exact immutable R126 check-in readback",
+      "result": "R3 V3 current independently reviewed CANARY deployed live on existing GS service; own read-only verification and prior R125 receipt reconciliation completed. Native semantic acceptance, original Resource receipt, and shared document guarded write unresolved. Primary owner PAUSED; no competing implementation.",
+      "boardRead": {
+        "commit": "5b3c408543f1eacd99c5b0fac07257205ed202ac",
+        "job": 152922590034,
+        "rev": "01662b2a3784f900000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r125-20261215-202426",
+        "commit": "7850c344cea62d927d22f6508b676094d052d567",
+        "job": 152882655471,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T20:27:33.255Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r126-20261215-212221",
+        "commit": "26ce75df4c471fdfeee7d60fed35efdbde4bd99a",
+        "blob": "027f5805da0f51974c1d9eecd068588da177f390",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "fabefa6691be5e9513797234073a6d71c3d43446e6763911bee041b284b9e709",
+        "policySourceBlob": "87b13832d7006201259b92562ba37c160c66a3b2",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "activeChange": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3-V3",
+        "actualUse": "Fresh SHA claim, exact prior persisted receipt, live Render and CI readback, preserved original ownership and all uncertainty barriers. Initial broad output truncated; subsequent compact projections used.",
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "AVAILABLE",
+        "resourceOriginalReceipt": "UNRESOLVED",
+        "resourceHeldSlotsReported": 27,
+        "sharedDocRead": "SUCCESS",
+        "sharedDocWrite": "UNVERIFIED",
+        "dispatch": "WITHHELD_PRIOR_INLINE_ONLY_ROUTE"
+      },
+      "blockers": [
+        "V3 native operational acceptance pending under original repair owner; original resource receipt and guarded shared-record write remain unresolved."
+      ],
+      "nextCondition": "Original repair owner and independent reviewer complete native acceptance or rollback; exact R126 receipt reconciliation and original Resource effect recovery without replay.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -32406,7 +32459,7 @@
   "actionCursors": {
     "campaigns": "2026-12-15T20:48:44Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-15T20:24:26Z",
+    "engineering": "2026-12-15T21:22:21Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-15T19:33:49Z",
     "turkey": "2026-12-15T20:43:38Z",
