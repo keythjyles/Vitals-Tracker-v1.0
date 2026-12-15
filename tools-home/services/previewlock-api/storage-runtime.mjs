@@ -6,7 +6,7 @@ export const STORAGE_ROOT='/Grill Sergeant/Storage Management';
 export const STORAGE_PATH=STORAGE_ROOT+'/index.json';
 const SCHEMA='GS-Storage-1', API='https://api.dropboxapi.com/2/', CONTENT='https://content.dropboxapi.com/2/';
 const GS=/^\/Grill Sergeant(?:\/|$)/i;
-const PRIVATE=/(?:^|[\\/])(?:VA Claims|Medical Records|Legal Records|Financial Records|Family Photos|Personal Documents)(?:[\\/]|$)|(?:Mom_and_James|Family_Portrait|KeythChat_Family_Contacts)/i;
+const PRIVATE=/(?:^|[\\/])(?:VA Claims|Medical Records|Legal Records|Financial Records|Family Photos|Personal Documents)(?:[\\/]|$)|(?:Mom_and_James|Family_Portrait|KeythChat_Family_Contacts)|GS_Canonical_Mail_Private_(?:Review_Index|Generation)_|GS Canonical Mail Private Review Generations|[\\/]Command Center[\\/]mail-audit\.json(?:[\\/]|$)/i;
 const PRIVATE_TYPES=new Set(['medical','medical-record','legal','legal-record','personal','personal-document','family','family-photo','financial','financial-record','household','conversation','conversation-history']);
 const EVENT=/^[A-Za-z0-9_-]{16,100}$/;
 const clone=v=>structuredClone(v), hash=v=>createHash('sha256').update(typeof v==='string'?v:JSON.stringify(v)).digest('hex');
@@ -26,7 +26,7 @@ function validate(record){
  return record;
 }
 function publicAsset(a){
- if(a.scope!=='GS'||a.personal===true||a.household===true||PRIVATE_TYPES.has(a.recordType)||PRIVATE.test((a.location||'')+'/'+(a.name||'')))return null;
+ if(a.scope!=='GS'||a.personal===true||a.household===true||a.appProperties?.gsTool==='GS-MAIL-AUDIT'||a.gsMailAuditRole||PRIVATE_TYPES.has(a.recordType)||PRIVATE.test((a.location||'')+'/'+(a.name||'')))return null;
  const keys=['assetId','provider','providerId','name','location','sizeBytes','mimeType','hash','hashes','projectIds','category','productionVersion','reusable','dependencies','retentionStatus','publicationAssociation','state','classificationVerified','classificationEvidence','classifiedAt','temporaryKind','dependencyFirstVerifiedAt','dependencyVerifiedAt','dependenciesVerified','scope','rev','observedAt','assetRole','preservationVerified'];
  const result=Object.fromEntries(keys.filter(k=>a[k]!==undefined).map(k=>[k,clone(a[k])]));
  const link=locationURL(a.locationUrl||a.url);if(link)result.locationUrl=link;

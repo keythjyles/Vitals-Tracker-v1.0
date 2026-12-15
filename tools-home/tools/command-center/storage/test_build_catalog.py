@@ -2,6 +2,15 @@ import json, pathlib, subprocess, sys, tempfile, unittest
 
 SCRIPT=pathlib.Path(__file__).with_name('build_catalog.py')
 class CatalogEvidenceTests(unittest.TestCase):
+ def test_private_mail_files_are_excluded_before_public_catalog_ingestion(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);(root/'media-services').mkdir()
+   names=['GS_Canonical_Mail_Private_Review_Index_R1.json','GS_Canonical_Mail_Private_Generation_example.json','GS Canonical Mail Private Review Generations']
+   rows=[{'assetId':'private:'+str(i),'provider':'test','providerId':str(i),'name':name,'location':'/My Drive/'+name,'sizeBytes':100,'scope':'GS'} for i,name in enumerate(names)]
+   rows.append({'assetId':'private:encrypted','provider':'test','providerId':'encrypted','name':'mail-audit.json','location':'/Grill Sergeant/Command Center/mail-audit.json','sizeBytes':100,'scope':'GS'})
+   (root/'media-services'/'gs-assets.json').write_text(json.dumps({'assets':rows}))
+   output=root/'catalog.json';subprocess.run([sys.executable,str(SCRIPT),str(root),str(output)],check=True,capture_output=True)
+   self.assertEqual(json.loads(output.read_text())['assets'],[])
  def test_partial_checkpoint_never_claims_complete_or_exposes_private_media(self):
   with tempfile.TemporaryDirectory() as d:
    root=pathlib.Path(d);(root/'drive').mkdir();(root/'scratch').mkdir();(root/'media-services').mkdir()

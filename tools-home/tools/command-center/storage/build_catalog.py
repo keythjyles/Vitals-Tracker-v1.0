@@ -8,7 +8,7 @@ preserved. Classification hints never authorize disposal.
 import argparse, hashlib, json, pathlib, re
 from datetime import datetime, timezone
 
-PRIVATE = re.compile(r'affirmation|caregiver|muriel|sitters|\bfax\b|ssn|timmy_what|portrait|family_contacts|nancy|pca[f]?c|medical|\bhlr\b|financial|va_claim|1151|contact[s]?\.', re.I)
+PRIVATE = re.compile(r'affirmation|caregiver|muriel|sitters|\bfax\b|ssn|timmy_what|portrait|family_contacts|nancy|pca[f]?c|medical|\bhlr\b|financial|va_claim|1151|contact[s]?\.|GS_Canonical_Mail_Private_(?:Review_Index|Generation)_|GS Canonical Mail Private Review Generations|Command Center[\\/]mail-audit\.json', re.I)
 PROTECTED_LOCATION = re.compile(r'(?:^|[\\/])(?:VA Claims|Medical Records|Legal Records|Financial Records|Family Photos|Personal Documents)(?:[\\/]|$)|(?:Mom_and_James|Family_Portrait|KeythChat_Family_Contacts)', re.I)
 GS = re.compile(r'GS[_ -]|Grill.?Sergeant|Coach.?Hank|SxLock|CapLock|AspectLock|ClipLock|FrameLock|Overlay.?Studio|Thumbnail.?Studio|Father.?Son|Five.?Quiet|Lesson[1-5_ ]|Bent.?Nails|Glasco|JokeLab|Jokelet|Timmy.?Motion|REGRESSION_TEST_16490', re.I)
 CODE = {'.py','.js','.mjs','.cjs','.html','.css','.json','.md','.txt','.epub'}
@@ -26,7 +26,7 @@ def main():
     root=pathlib.Path(args.inventory); now=datetime.now(timezone.utc).isoformat(); assets={}; providers={}
     def add(a):
         name=a.get('name','');location=a.get('location','')
-        if not a.get('assetId') or a.get('scope','GS')!='GS' or PRIVATE.search(name+' '+location) or PROTECTED_LOCATION.search(location+'/'+name) or a.get('personal') or a.get('household'):return
+        if not a.get('assetId') or a.get('scope','GS')!='GS' or PRIVATE.search(name+' '+location) or PROTECTED_LOCATION.search(location+'/'+name) or a.get('personal') or a.get('household') or a.get('appProperties',{}).get('gsTool')=='GS-MAIL-AUDIT' or a.get('gsMailAuditRole'):return
         a.setdefault('scope','GS');a.setdefault('category','E');a.setdefault('classificationVerified',False)
         a.setdefault('projectIds',[]);a.setdefault('dependencies',None);a.setdefault('dependenciesVerified',False)
         a.setdefault('retentionStatus','HOLD_UNCLASSIFIED');a.setdefault('observedAt',now)

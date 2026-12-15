@@ -46,7 +46,7 @@ RETAINED_ROLES = {'original-footage', 'avatar', 'voice-asset', 'original-music',
                   'clean-aroll', 'cinematic-sequence', 'animation-layer',
                   'sound-effect', 'reusable-source'}
 PROTECTED_NAME = re.compile(r'(?:pca\w*|ssn|tax[_ -]?return|medical[_ -]?record|'
-                            r'legal[_ -]?record|family[_ -]?photo)', re.I)
+                            r'legal[_ -]?record|family[_ -]?photo|GS_Canonical_Mail_Private_(?:Review_Index|Generation)_|GS Canonical Mail Private Review Generations|mail-audit\.json)', re.I)
 HASH = re.compile(r'^[a-f0-9]{64}$')
 TRANSACTION = re.compile(r'^[A-Za-z0-9_-]{16,100}$')
 
