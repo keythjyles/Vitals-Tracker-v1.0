@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 688,
+  "revision": 689,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22566,7 +22566,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T02:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r107-20261215-022700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -22588,6 +22588,76 @@
         "scope": "Own mapped Command & Recovery calendar",
         "coalescedRoutineSlot": "2026-12-15T01:27:00.000Z",
         "reason": "Prior run observed before slot; routine checks coalesce to latest elapsed slot."
+      },
+      "completedAt": "2026-12-15T02:34:09.615Z",
+      "result": "Mapped bounded recovery completed; no reviewed assigned repair or authorized implementation. Current board read and prior R106 delivery verified; R107 check-in saved and immutable GitHub readback verified, current Command delivery pending. Original Resource uncertainty barrier and original implementation pause preserved.",
+      "boardRead": {
+        "commit": "0cf643d8172bb0cb03d1b570baa3e7dbd2c7aa9a",
+        "job": 152212445278,
+        "rev": "01662a2dd59c74b0000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r106-20261215-012226",
+        "job": 152179914587,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T01:25:17.124Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r107-20261215-022700",
+        "commit": "9f3bae198f853343da1331d165089f5b00394330",
+        "blob": "7aed852700738f09be312079e7e59a50080aebd0",
+        "run": 49447805033,
+        "job": 152213457814,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "7c890cc6292c0687364c39070c1229043f059d53",
+        "activeChange": null,
+        "actualUse": "No replay, no competing repair, exact cover and release gates, no spend, original stops preserved.",
+        "resourceRecoveryRuns": 8,
+        "resourceRecoveryElapsedSeconds": 1082.671,
+        "resourceLaterElapsedSlots": 10,
+        "sharedOpsCharacters": 1529770,
+        "ciDefectReproduction": {
+          "commit": "ac35ba97e5d83b67c0e7d02ea7b0fadad89d5df0",
+          "run": 49447624012,
+          "job": 152212822601,
+          "status": "in_progress at observation"
+        },
+        "measuredSavings": null
+      },
+      "recovery": {
+        "coordinatorLastRunId": "3ab325fd-0530-832b-a122-28cbcb5ed436",
+        "coordinatorCompletedAt": "2026-12-15T01:42:26.905007Z",
+        "dispatch": "WITHHELD_UNCHANGED_INLINE_ONLY_ROUTE",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "resourceOriginalState": "RECONCILE",
+        "resourceLatestNativeRunId": "15c1c317-df38-8329-aa6f-22d6245797cc",
+        "resourceLatestCompletedAt": "2026-12-15T02:20:44.048985Z"
+      },
+      "blockers": [
+        "Original Resource effect journal missing; no replay.",
+        "Original implementation owner PAUSED; exact independently reviewed repair not assigned.",
+        "Previous rollout acceptance pending."
+      ],
+      "nextCondition": "Original Resource owner reconciles original effect journal; coordinator routes reviewed repair candidate under existing ownership. Reconcile exact R107 check-in without replay.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "creditCalls": 0,
+        "deployment": 0,
+        "dispatches": 0
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T01:37:00.000Z": {
