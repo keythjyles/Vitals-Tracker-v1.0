@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 871,
+  "revision": 872,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29765,7 +29765,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T21:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-211758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -29784,7 +29784,36 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded recovery, targeted mail health and current receipt reconciliation only; no duplicate effects."
+      "scope": "Bounded recovery, targeted mail health and current receipt reconciliation only; no duplicate effects.",
+      "completionTimeBasis": "Actual same-run observations and exact GitHub checkpoint receipts",
+      "result": {
+        "summary": "Bounded recovery completed. Live board read and previous check-in verified. R3 V3 own-tab native semantic acceptance blocked by missing browser/computer-use tool. Zero audit calls; no semantic attestation. Original source native explicit Trash reverified by repair owner, parent active, actor unknown; primary text readable. Latest hourly watcher lacks per-folder evidence; targeted recent owner-source searches zero matches; Dec14 daily Sent matched. Original resource receipt unresolved; current worker in progress. Health and blocker readbacks verified.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-211758",
+        "healthBlob": "4136213a5145ed6d37ad7945fe592d287ddf60cd",
+        "healthReadbackVerified": true,
+        "blockerBlob": "3ddf9f346e02461820cea955906ddb6e1b837606",
+        "boardRead": {
+          "commit": "2a3b12519a57291b47a275a8d1bc953191a0d3bf",
+          "jobId": 152931547840,
+          "rev": "01662b2cb9d52d60000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-211758",
+          "sourceCommit": "082044a3a199e110e59aa4217df4fde55f48d12b",
+          "status": "PENDING_RECONCILIATION",
+          "reconcileBeforeRetry": true,
+          "runId": 49653773607,
+          "jobId": 152933463310,
+          "jobStatus": "in_progress"
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Existing repair owner/independent reviewer establish scheduled native access; original writer/lifecycle, full coverage and resource receipt remain open. Preserve all claims and no replay."
     }
   },
   "dispatches": {
@@ -32483,7 +32512,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T21:22:21Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T19:33:49Z",
+    "recovery": "2026-12-15T21:33:55Z",
     "turkey": "2026-12-15T20:43:38Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T18:38:15Z",
