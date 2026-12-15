@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 714,
+  "revision": 715,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23760,7 +23760,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T04:45:26Z",
       "claimTimeBasis": "current execution observation",
       "leaseUntil": "2026-12-15T05:05:26Z",
@@ -23778,7 +23778,59 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own FB/IG production support; existing holds retained",
-      "recoveryObservation": "Current coordinator recovery claim RUNNING, no invocation; prior R117 matching PUSH delivered HTTP200, persisted and readback verified."
+      "recoveryObservation": "Current coordinator recovery claim RUNNING, no invocation; prior R117 matching PUSH delivered HTTP200, persisted and readback verified.",
+      "completionTimeBasis": "After actual board read and immutable request verification; precise completion timestamp not asserted.",
+      "result": "Fresh Command snapshot confirms 4 CORRECTIONS and Strong Enough BLOCKED. Original R117 delivery verified by actual matching PUSH plus current board. Current connector requires file_uri; no new bridge or independent AV evidence. Read-job log temporarily returned BlobNotFound during active workflow; original job completed and logs retrieved without resubmission. Coordinator recovery claim RUNNING observed before own claim; no dispatch.",
+      "boardRead": {
+        "commit": "6f38a1a9ef1f3415ecf370147d2275f6ad302b4a",
+        "runId": 49465633892,
+        "jobId": 152273280589,
+        "rev": "01662a4d05178770000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r117",
+        "commit": "8a45dba24d5e3cc47fcd0beaa298dc3c654ddb5c",
+        "runId": 49457552027,
+        "jobId": 152246321514,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T03:45:56.832Z",
+        "independentBoardReceiptJob": 152273280589
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r118",
+        "commit": "f6c571c2abbbc60f93dae179fc4885a93f4c73e5",
+        "blob": "71fc9e8af59fff62550b187c0ce6d3e54cc21eba",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "9362869f0e2f26ad22a6b172160c980772501156",
+        "actualUse": "Check workflow terminal state before re-reading existing log after transient BlobNotFound. Reconciled exact R117 receipt, no retry/new intent, no duplicate rerender. Existing export and receipt/indexed retrieval defect routes retained in own checkin; no competing repair.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough existing private export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor and bound reviewer complete exact requirements; reconcile R118 matching PUSH receipt. Preserve existing Engineering ownership.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -26432,7 +26484,7 @@
     "engineering": "2026-12-15T04:29:05Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-15T03:33:49Z",
-    "turkey": "2026-12-15T03:43:40Z",
+    "turkey": "2026-12-15T04:45:26Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T04:41:09Z",
     "catalog": "2026-12-15T00:58:02Z",
