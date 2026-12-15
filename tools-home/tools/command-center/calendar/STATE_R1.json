@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 725,
+  "revision": 726,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24159,14 +24159,15 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-054700",
         "checkinEvent": "gs05-calendar-checkin-20261215-054700",
-        "delivery": "PENDING_READBACK",
+        "delivery": "METHOD_USE_FAILED_CHECKIN_PENDING",
         "methodUseCommit": "714267706c3dde4fe5fdeeebd8f616e3daaf7030",
         "checkinCommit": "ff19a5869abd902ed0afd16c0d347a28bf8db015",
         "receipts": {
           "methodUse": {
             "run": 49474802253,
             "job": 152303728014,
-            "status": "in_progress"
+            "conclusion": "failure",
+            "disposition": "No verified receipt. Preserve original request; no replay."
           },
           "checkin": {
             "run": 49474807743,
@@ -24179,7 +24180,10 @@
         "reference": "GS05-FB-CONVERTER-COVERAGE-20261215",
         "observed": "Current main ingestion guide blob78cccf3cf075be394ae96f183c22c1dda2b9cb41 still prescribes IG/TikTok/conditional YT, not new FB/IG focus. Current converter gs-performance-metricool.mjs blobd30eca028eaba53189d9d444b5ee7cbea5d4f68f accepts only instagramRows,tiktokRows,youtubeRows; no Facebook handler in that file.",
         "limit": "Source inspection only; actual native Docs import path, deployed version and private ingestion receipts unverified. Current FB provider returned no rows, so no data loss established.",
-        "next": "Existing Engineering owner inspect exact deployed native source parser/coverage and reconcile source receipt; independent review exact change before rollout. No implementation here."
+        "next": "Existing Engineering owner inspect exact deployed native source parser/coverage and reconcile source receipt; independent review exact change before rollout. No implementation here.",
+        "messageCommit": "f43a08a893359cf8f2fec8e836848133d1b534dc",
+        "messageEventId": "gs05-fb-converter-coverage-20261215",
+        "messageDelivery": "PENDING_VERIFICATION"
       }
     }
   },
