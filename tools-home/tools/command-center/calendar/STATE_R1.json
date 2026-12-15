@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 880,
+  "revision": 881,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32486,6 +32486,53 @@
         "spending": 0,
         "dispatches": 0,
         "newCommunications": 0
+      }
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261215T221850Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "e31f3c0a-1bb8-8321-b58f-15b62631592b",
+      "observedAt": "2026-12-15T22:18:50Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-15T21:23:26.000Z",
+      "heldLaterSlots": 29,
+      "sourceStateBlob": "1d5b3ebe3cf808a09517a9400b5eb8377b426b82",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Applied current authority and methods to read-only recovery, original claim uncertainty barrier and no duplicate dispatch. Direct public Command endpoint inaccessible; GitHub fallback read. No board writer or provider effect.",
+      "scan": {
+        "allFiveDomainsRead": true,
+        "complete": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261215",
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorLastRun": "a614ec46-1910-832f-b530-1ad8a9a959f7",
+        "nativeCompletedAt": "2026-12-15T21:39:19.929310Z",
+        "dispatch": "WITHHELD_RECENT_NATIVE_COMPLETION"
+      },
+      "observations": {
+        "completedRunsIn25RecordWindow": 24,
+        "elapsedSeconds": 2301.868,
+        "windowNotLifetime": true,
+        "sharedOperationsModifiedAt": "2026-12-15T05:46:39.765Z",
+        "improvementStateBlob": "3e7d2d0367d1ff2f9d749221fa546ecfe001eeba",
+        "improvementRevision": 103,
+        "activeChange": null,
+        "materialDelta": "R3 V3 ROLLED_BACK following failed genuine scheduled native browser gate; coordinator independently reports original document in Trash. No unattended acceptance. No new repair launched.",
+        "actualBillingSavings": "UNKNOWN",
+        "newOwnerIntervention": 0
+      },
+      "nextCondition": "Existing coordinator/Engineering reconcile original effects with native evidence; retain original claim and no replay. Identify process trashing operational records and establish permitted unattended capability. Prioritize compact retrieval; this run repeated 8 GitHub reads after oversized response. No competing rollout.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
       }
     }
   ],
