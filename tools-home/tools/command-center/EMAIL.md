@@ -1,6 +1,4 @@
-# GS email integration · R2.0 bounded audit candidate
-
-The separately gated [canonical browser audit R3](MAIL_AUDIT_R3.md) adds encrypted immutable private packets behind the existing genuine owner-cookie GS Messages path, without a Drive dependency. It preserves canonical/alias boundaries, sends, exact reviews and UNKNOWN history. INTERACTIVE foreground evidence and COORDINATOR scheduled evidence are separate; actual existing scheduled own-tab semantic read remains a required acceptance gate.
+# GS email integration · R1.9 owner reader
 Use the existing operational mailbox grill.sergeant.collection@gmail.com with +gs00 through +gs05 aliases. Existing labels/filters are accepted as owner-configured; no redundant alias probes are part of this implementation.
 
 ## Full-mailbox owner reader

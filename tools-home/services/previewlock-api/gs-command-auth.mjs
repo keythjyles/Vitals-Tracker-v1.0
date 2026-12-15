@@ -52,13 +52,6 @@ export function createCommandAuth({env = process.env, request = fetch, clock = D
   if (!['GET', 'HEAD'].includes(req.method) && (req.headers.origin !== origin || req.headers['x-gs-command'] !== '1')) return null;
   return {kind: 'owner', auth: 'cookie'};
  }
- // Server-internal, nonsecret activation bound. No HTTP route returns cookies.
- function ownerSessionContext(req) {
-  if (req.headers.authorization !== undefined || authenticate(req)?.auth !== 'cookie') return null;
-  const value = cookies(req)[cookieName], session = unseal(value);
-  if (!Number.isSafeInteger(session?.expires) || session.expires <= clock()) return null;
-  return {expiresAt: session.expires, sessionHash: createHash('sha256').update(value).digest('hex')};
- }
  const headers = {'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff',
   'content-security-policy': "default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"};
  function respond(res, status, data, extra = {}) {
@@ -110,5 +103,5 @@ export function createCommandAuth({env = process.env, request = fetch, clock = D
   }
   return false;
  }
- return {route, authenticate, configured, ownerSessionContext};
+ return {route, authenticate, configured};
 }

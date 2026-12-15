@@ -207,7 +207,7 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
     if (seen.size >= 100) throw Error('Item ancestry exceeded its bound.');
     seen.add(current.id);
     const properties = current.appProperties || {};
-    if (current.id === before.id && protectedIds.has(current.id) || refs.has(current.id) || ['GS-TOOL-DERIVATIVE', 'GS-MAIL-AUDIT'].includes(properties.gsTool) || properties.gsProductionFamily)
+    if (current.id === before.id && protectedIds.has(current.id) || refs.has(current.id) || properties.gsTool === 'GS-TOOL-DERIVATIVE' || properties.gsProductionFamily)
      throw new DriveManagerError(409, 'This item belongs to a preserved production family. Use its verified family disposition procedure; routine rename, move and Trash are blocked.');
     for (const parentId of parents) if (!seen.has(parentId)) pending.push({current:await file(auth, parentId),requestedId:parentId});
    }

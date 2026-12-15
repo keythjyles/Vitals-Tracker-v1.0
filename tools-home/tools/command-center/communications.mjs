@@ -1,7 +1,7 @@
 import {createKeyEditor} from './key.mjs';
 const $ = selector => document.querySelector(selector);
 const notice = text => { $('#notice').textContent = text; };
-let state = null, pending = null, busy = false, mailConnection = null, mailCheckEpoch = 0, receiptRefreshId = null;
+let state = null, pending = null, busy = false, mailConnection = null, mailCheckEpoch = 0;
 const keyEditor = createKeyEditor({onSaved: async () => {
  await load({settings: false}); const fields = $('#settings').elements;
  fields.smsEnabled.checked = state.sms.enabled; fields.smtpEnabled.checked = state.sms.emailGateway; providerFields();
@@ -154,14 +154,6 @@ $('#sync').addEventListener('click', () => run(async () => {
  if (result.replyRelay?.unconfirmed) lines.push('Some forwarded replies remain unconfirmed; they will not be sent again automatically.');
  if (state.sms.provider === 'textbelt') lines.push('See the forwarding status above. A saved reply is not an assistant response.');
  notice(lines.join(' '));
-}));
-$('#receipt-refresh').addEventListener('click', () => run(async () => {
- receiptRefreshId ||= 'gs-receipts-' + crypto.randomUUID();
- const result = await api('/receipts/refresh', {id: receiptRefreshId, rev: state.rev}); await load({settings: false});
- if (result.providerReadUnconfirmed) return notice('The original receipt check remains unconfirmed. No message was sent.');
- receiptRefreshId = null;
- notice((result.providerReadConfirmed ? 'SMS provider receipts checked. ' : 'SMS provider receipts could not be verified. ') +
-  result.remainingUncertain + ' remain unconfirmed. No message or email relay was sent.');
 }));
 $('#older').addEventListener('click', () => run(async () => {
  const older = await api('?before=' + state.nextBefore), known = new Set(state.messages.map(message => message.id));
