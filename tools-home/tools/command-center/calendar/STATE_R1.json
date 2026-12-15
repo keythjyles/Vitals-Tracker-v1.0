@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 691,
+  "revision": 692,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22792,7 +22792,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "295c75da-3e40-8326-98cd-430e3afe049d",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T02:39:03Z",
       "leaseUntil": "2026-12-15T02:59:03Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261214",
@@ -22810,7 +22810,58 @@
         "ownExactInstanceRead": true
       },
       "recoveryObservation": "Coordinator native run in_progress; no dispatch. get returned 404; peek succeeded.",
-      "coalescedRoutineRange": null
+      "coalescedRoutineRange": null,
+      "completionTimeBasis": "After exact current Command read and immutable check-in request readback; precise completion timestamp not asserted.",
+      "result": "Current Command confirms four CORRECTIONS and Strong Enough BLOCKED. R115 receipt reconciled, native coordinator in_progress so no dispatch. Existing Drive file_uri export bridge not established; no new independent AV acceptance. No creative rerender or provider mutation.",
+      "boardRead": {
+        "commit": "0a84ea495a1fa335430f7305db02fda2fbefd355",
+        "runId": 49448656843,
+        "jobId": 152216346138,
+        "rev": "01662a301d337780000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-recovery-checkin-20261215-r115",
+        "commit": "88fc870a9674b749537fcdff272930990cbf962d",
+        "runId": 49440595952,
+        "jobId": 152188800784,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T01:43:24.423Z",
+        "independentBoardReceiptJob": 152216346138
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r116",
+        "commit": "c5034148a799f0df922918c33930959697008fe8",
+        "blob": "544439ae2508a06d63808705ae866c81a5715268",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "7c890cc6292c0687364c39070c1229043f059d53",
+        "actualUse": "Native get 404 recovered by peek, no dispatch while actual coordinator in_progress; prior receipt verified rather than repeated. Existing indexed retrieval/receipt-finalization/export-binding improvement scope retained; avoid duplicate render and competing repair.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough existing private export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor and bound reviewer complete exact deliverables; reconcile R116 exact PUSH receipt, preserve no replay and existing Engineering route.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
