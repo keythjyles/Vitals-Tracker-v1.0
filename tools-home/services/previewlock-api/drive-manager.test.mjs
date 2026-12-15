@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import {createDriveManager} from './drive-manager.mjs';
-const MAIL_RECOVERY_FILES = {original:'mailOriginalFixture123',archive:'mailArchiveFixture123',canary:'mailCanaryFixture123'};
 
 const BASE='https://gs-previewlock-api.onrender.com';
 const FOLDER='application/vnd.google-apps.folder';
@@ -47,16 +46,12 @@ const fixture=()=>{
   if(!itemId&&method==='POST'){const d=JSON.parse(options.body),id='newFolderFixture'+(++serial);add(id,d.name,d.parents,d.mimeType);return json(get(id));}
   const before=get(itemId);if(!before)return json({error:{message:'not found'}},404);
   if(method==='GET'&&(u.searchParams.get('alt')==='media'||suffix==='/export'))return new Response(Buffer.from('%PDF-1.4\nfixture\n'),{headers:{'content-type':suffix? 'application/pdf':before.mimeType,'content-length':'17'}});
-  if(method==='GET')return json(before,200,before.version?{etag:'"drive-version-'+before.version+'"'}:{});
+  if(method==='GET')return json(before);
   if(method==='PATCH'){
    const data=JSON.parse(options.body),raw=files.get(itemId);
-   if(options.headers['if-match']&&options.headers['if-match']!=='"drive-version-'+raw.version+'"')return json({error:{message:'precondition failed'}},412);
    if('trashed'in data){raw.explicitlyTrashed=data.trashed;raw.trashed=data.trashed;}
    if('name'in data)raw.name=data.name;if('starred'in data)raw.starred=data.starred;
-   if(data.appProperties)raw.appProperties={...raw.appProperties,...data.appProperties};
-   if(data.contentRestrictions)raw.contentRestrictions=data.contentRestrictions[0].readOnly?data.contentRestrictions:[];
-   if(raw.version)raw.version=String(Number(raw.version)+1);
-   if(u.searchParams.get('addParents'))raw.parents=[u.searchParams.get('addParents')];return json(get(itemId),200,raw.version?{etag:'"drive-version-'+raw.version+'"'}:{});
+   if(u.searchParams.get('addParents'))raw.parents=[u.searchParams.get('addParents')];return json(get(itemId));
   }
   if(method==='POST'&&suffix==='/copy'){const d=JSON.parse(options.body),id='copyFixture'+(++serial);add(id,d.name,d.parents,before.mimeType);return json(get(id));}
   throw Error('Unexpected provider method');
@@ -64,7 +59,7 @@ const fixture=()=>{
  return {fetcher,calls,files,get,uploads,get refreshes(){return refreshes;},set email(v){email=v;},set scope(v){scope=v;}};
 };
 async function harness(t,f=fixture(),managerOptions={getProductionFamilyProtection:async()=>({verified:true,assets:[]})}){
- let manager=createDriveManager({mailRecoverySources:JSON.stringify(MAIL_RECOVERY_FILES),...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});
+ let manager=createDriveManager({...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});
  const server=http.createServer(async(req,res)=>{if(!await manager.route(req,res,new URL(req.url,BASE))){res.writeHead(404);res.end();}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));
  const url='http://127.0.0.1:'+server.address().port;
@@ -77,7 +72,7 @@ async function harness(t,f=fixture(),managerOptions={getProductionFamilyProtecti
   return {start,authURL,callback,session};
  };
  const post=(path,session,payload,requestId='fixture-request-12345')=>call(path,{method:'POST',headers:{cookie:session,origin:BASE,'content-type':'application/json','x-request-id':requestId},body:JSON.stringify(payload)});
- return {f,call,login,post,restart(){manager=createDriveManager({mailRecoverySources:JSON.stringify(MAIL_RECOVERY_FILES),...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});}};
+ return {f,call,login,post,restart(){manager=createDriveManager({...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});}};
 }
 
 test('unauthenticated shell exposes no Drive files and performs no provider writes',async t=>{
@@ -209,51 +204,4 @@ test('missing parent metadata or mismatched provider identity cannot hide an anc
    assert.equal(result.complete,false);assert.match(result.results[0].error,/ancestry could not be verified/);assert.equal(f.calls.filter(c=>c.method==='PATCH').length,0);
   });
  }
-});
-
-test('mail protection HTTP routes require primary owner session and same-origin mutations before provider access',async t=>{
- const h=await harness(t);
- assert.equal((await h.call('/api/drive-manager/mail-protection?record=canary')).status,401);
- h.f.email='keythjyles2@gmail.com';const secondary=await h.login(),before=h.f.calls.length;
- assert.equal((await h.call('/api/drive-manager/mail-protection?record=canary',{headers:{cookie:secondary.session}})).status,403);
- assert.equal(h.f.calls.length,before);
- h.f.email=OWNER;const owner=await h.login();
- const csrf=await h.call('/api/drive-manager/mail-protection',{method:'POST',headers:{cookie:owner.session,origin:'https://foreign.example','content-type':'application/json','x-request-id':'mail-protection-csrf'},body:JSON.stringify({record:'canary',action:'lock'})});
- assert.equal(csrf.status,403);assert.equal(h.f.calls.filter(c=>c.method==='PATCH').length,0);
- const arbitrary=await h.call('/api/drive-manager/mail-protection?record='+encodeURIComponent('https://foreign.example/'),{headers:{cookie:owner.session}});
- assert.equal(arbitrary.status,400);assert.equal(h.f.calls.some(c=>c.url.startsWith('https://foreign.example')),false);
-});
-test('mail protection HTTP adapter uses real ETag, conditional provider reservation and restart read-only reconciliation',async t=>{
- const h=await harness(t),{session}=await h.login(),id=MAIL_RECOVERY_FILES.canary;
- h.f.files.set(id,{id,name:'Isolated capacity copy',mimeType:'application/vnd.google-apps.document',version:'100',modifiedTime:'2026-12-15T15:00:00Z',
-  parents:['downloadFixture'],trashed:false,explicitlyTrashed:false,ownedByMe:true,owners:[{emailAddress:OWNER}],
-  capabilities:{canModifyOwnerContentRestriction:true,canRemoveContentRestriction:true},appProperties:{existing:'keep'}});
- const inspected=await (await h.call('/api/drive-manager/mail-protection?record=canary',{headers:{cookie:session}})).json();
- assert.equal(inspected.expected.etag,'"drive-version-100"');assert.equal(inspected.writePreconditionAvailable,true);
- const payload={record:'canary',action:'lock',expected:inspected.expected},request='http-mail-protection-test1';
- const response=await h.post('/api/drive-manager/mail-protection',session,payload,request);assert.equal(response.status,200);const saved=await response.json();
- assert.equal(saved.operation.state,'APPLIED');const patches=h.f.calls.filter(c=>c.method==='PATCH');assert.equal(patches.length,2);
- assert.equal(patches[0].headers['if-match'],'"drive-version-100"');assert.equal(patches[1].headers['if-match'],'"drive-version-101"');
- assert.deepEqual(saved.item.parents,['downloadFixture']);assert.equal(saved.item.appProperties.existing,'keep');assert.equal(saved.item.contentRestrictions[0].ownerRestricted,true);
- assert.doesNotMatch(JSON.stringify(saved),/fixture-access|fixture-refresh-private/);assert.match(response.headers.get('cache-control'),/private, no-store/);
- h.restart();const reconciled=await (await h.post('/api/drive-manager/mail-protection',session,payload,request)).json();assert.equal(reconciled.operation.reconciled,true);assert.equal(h.f.calls.filter(c=>c.method==='PATCH').length,2);
-});
-test('same-runtime repeated protection POST reads current provider state and cannot return a stale applied promise',async t=>{
- const h=await harness(t),{session}=await h.login(),id=MAIL_RECOVERY_FILES.canary;
- h.f.files.set(id,{id,name:'Isolated fixture',mimeType:'application/vnd.google-apps.document',version:'100',modifiedTime:'2026-12-15T15:00:00Z',parents:['downloadFixture'],trashed:false,explicitlyTrashed:false,ownedByMe:true,owners:[{emailAddress:OWNER}],capabilities:{canModifyOwnerContentRestriction:true,canRemoveContentRestriction:true},appProperties:{}});
- const inspected=await (await h.call('/api/drive-manager/mail-protection?record=canary',{headers:{cookie:session}})).json();
- const payload={record:'canary',action:'lock',expected:inspected.expected},request='same-runtime-mail-lock-1';
- assert.equal((await h.post('/api/drive-manager/mail-protection',session,payload,request)).status,200);
- const writes=h.f.calls.filter(c=>c.method==='PATCH').length,before=h.f.calls.length;
- const stillHeld=await (await h.post('/api/drive-manager/mail-protection',session,payload,request)).json();assert.equal(stillHeld.operation.reconciled,true);assert.ok(h.f.calls.length>before);
- h.f.files.get(id).contentRestrictions=[];h.f.files.get(id).version='103';const afterUnlock=h.f.calls.length;
- const rejected=await h.post('/api/drive-manager/mail-protection',session,payload,request);assert.equal(rejected.status,409);assert.match((await rejected.json()).error,/unresolved|changed/i);
- assert.ok(h.f.calls.length>afterUnlock);assert.equal(h.f.calls.filter(c=>c.method==='PATCH').length,writes);
-});
-test('public Drive script uses opaque role handles; absent private registry cannot expose or mutate a source',async t=>{
- const h=await harness(t,fixture(),{mailRecoverySources:undefined}),{session}=await h.login();
- const script=await (await h.call('/drive/manager.mjs')).text();
- assert.match(script,/mail-protection\?record=/);for(const id of Object.values(MAIL_RECOVERY_FILES))assert.equal(script.includes(id),false);
- const response=await h.call('/api/drive-manager/mail-protection?record=canary',{headers:{cookie:session}});assert.equal(response.status,503);assert.doesNotMatch(await response.text(),/mailCanaryFixture123/);
- assert.equal(h.f.calls.some(c=>new URL(c.url).pathname.includes('/drive/v3/files/')),false);
 });

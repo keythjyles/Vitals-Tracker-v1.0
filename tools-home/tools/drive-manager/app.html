@@ -7,8 +7,8 @@
  <title>Drive Manager · VT-DRIVE-MANAGER · R1</title>
  <link rel="manifest" href="/drive/manifest.webmanifest">
  <link rel="icon" href="/drive/icon.svg" type="image/svg+xml">
- <link rel="stylesheet" href="/drive/manager.css?v=2">
- <script type="module" src="/drive/manager.mjs?v=2"></script>
+ <link rel="stylesheet" href="/drive/manager.css?v=1">
+ <script type="module" src="/drive/manager.mjs?v=1"></script>
 </head>
 <body>
  <a class="skip" href="#files">Skip to files</a>
@@ -24,7 +24,6 @@
     <button data-view="folder" class="active">My Drive</button><button data-view="recent">Recent</button><button data-view="starred">Starred</button><button data-view="shared">Shared with me</button><button data-view="trash">Trash</button>
    </nav>
    <details class="pins"><summary>Pinned folders</summary><div id="pins"></div><button id="pinCurrent" class="small">Pin this folder</button></details>
-   <button id="mailRecovery" hidden>Mail record protection</button>
   </aside>
   <main id="files" tabindex="-1">
    <form id="searchForm" class="search"><label class="sr-only" for="query">Search all Drive files and folders</label><input id="query" type="search" placeholder="Find any file or folder" autocomplete="off"><button type="submit" class="primary">Search</button><button type="button" id="clearSearch" hidden>Clear</button></form>
