@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 715,
+  "revision": 716,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23628,7 +23628,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T04:33:49Z",
       "leaseUntil": "2026-12-15T04:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261214",
@@ -23637,7 +23637,37 @@
       "inputEventVersion": "\"3594233537202430\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "64a5c66030f0814d5c8e2eade94e72cb6765057f",
-      "scope": "Bounded coordinator recovery and health; no competing dispatch or provider changes."
+      "scope": "Bounded coordinator recovery and health; no competing dispatch or provider changes.",
+      "nativeRunId": "5a5994a7-7430-8324-8007-4852878d7bd5",
+      "completedAt": "2026-12-15T04:53:07.248Z",
+      "result": {
+        "summary": "Bounded recovery and health; urgent artwork follow-up found across both mail bridges; original commission already routed, delivery unverified. Private revision-protected write rejected in health evidence; no repeat without changed evidence. No new sends or dispatch.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261215-043349",
+          "sourceCommit": "ebf38d56cdc49c23b2b3d6cac350ea1150977da5",
+          "jobId": 152276020686,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T04:52:53.627Z",
+          "rev": "01662a4ee9af7c50000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261215-041758",
+        "healthStateBlob": "9362869f0e2f26ad22a6b172160c980772501156",
+        "healthReadbackVerified": true,
+        "privateCheckpointReadbackVerified": false,
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Private CAS rejects new feedback claim and daily report terminal write; exact original mail source retained, no cursor advancement.",
+        "Urgent artwork delivery not verified.",
+        "Original Resource effect journal unresolved, 10 checks 1297 seconds, 11 later held slots; no independently reviewed candidate."
+      ],
+      "nextCondition": "Existing creative/mail owners reconcile exact open commission; independent engineering review of durable receipt and indexed retrieval; no duplicate effect."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T04:37:00.000Z": {
       "claimId": "distribution-calendar-20261215-043700-r711",
@@ -26483,7 +26513,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T04:29:05Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T03:33:49Z",
+    "recovery": "2026-12-15T04:46:51Z",
     "turkey": "2026-12-15T04:45:26Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T04:41:09Z",
