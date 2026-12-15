@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 731,
+  "revision": 732,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24295,7 +24295,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T06:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-061758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -24317,7 +24317,50 @@
         "complete": true,
         "scope": "Command and Recovery domain; exact candidate read"
       },
-      "scope": "Own bounded recovery and health; no new dispatch or external sends without reconciliation"
+      "scope": "Own bounded recovery and health; no new dispatch or external sends without reconciliation",
+      "completionTimeBasis": "After actual board request and native worker status checks; exact completion timestamp not asserted",
+      "result": {
+        "summary": "Current own bounded recovery completed; prior coordinator claim reconciled, current Command live read verified. Engineering exact capacity repair review request saved with actual readback; no reviewed candidate/canary/rollout yet. All existing native worker status checks, registered feedback thread reconciliation and daily report Sent proof readback; original receipt barriers retained. Original Messenger published on FB/IG; art delivery remains unverified. Daily autonomy fallback prepared for first local date, delivery unconfirmed until actual native result.",
+        "boardRead": {
+          "commit": "ac44245866b41f92134d1d5c43438e948453a5ae",
+          "jobId": 152323310499,
+          "rev": "01662a65aca726d0000000338214c31",
+          "verified": true
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-061758",
+          "commit": "fecb7ab918eba5ea28048502887431a360fd4d63",
+          "runId": 49481598794,
+          "jobId": 152326270733,
+          "status": "PENDING_VERIFICATION"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261215-061758",
+        "healthBlob": "b58919cb453f92068c4ac6a618409311948dfe7c",
+        "repairMessage": {
+          "eventId": "coord-private-capacity-repair-review-20261215-061758",
+          "commit": "e50eb2a240aeecd47d5c5682b5a32f2f01220bb8",
+          "jobId": 152325284873,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "autonomyReport": {
+          "key": "GS-AUTONOMY-REPORT/2026-12-15",
+          "registerBlob": "7b621d7efe1db6287025d53194147bf36a91d7fa",
+          "state": "PREPARED_OWNER_FACING_RESULT"
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Private original append failure and unresolved original Resource receipt; no independent reviewed capacity candidate.",
+        "Finished commissioned art delivery unverified; FB pin and profile crop unverified.",
+        "Original report email outcome UNKNOWN, device/native/fulfillment limits retained."
+      ],
+      "nextCondition": "Existing Engineering and communications owners provide exact reviewed repair/test/rollback; original creative and Distribution owners verify actual delivery and native controls. No duplicate sends. Reconcile pending exact Command receipt if needed."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T06:37:00.000Z": {
       "claimId": "distribution-calendar-20261215-063700-r730",
