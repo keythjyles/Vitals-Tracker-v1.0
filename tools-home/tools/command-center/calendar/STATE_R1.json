@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 680,
+  "revision": 681,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22332,7 +22332,7 @@
       "actorSessionId": null,
       "actorLabel": "GS Daily Catalog Growth (unmapped board writer)",
       "actionId": "catalog",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T00:58:02Z",
       "leaseUntil": "2026-12-15T01:18:02Z",
       "slotStart": "2026-12-15T00:30:00.000Z",
@@ -22347,7 +22347,40 @@
         "complete": true
       },
       "scope": "FB/IG analytics and source-bound commerce outcomes; no publishing or store ownership",
-      "recovery": "Prior inline-only reservation terminal; coordinator current RUNNING claim preserved; no dispatch."
+      "recovery": "Prior inline-only reservation terminal; coordinator current RUNNING claim preserved; no dispatch.",
+      "completedAt": "2026-12-15T00:58:02Z",
+      "result": "Actual FB/IG catalog and DadX source-bound checks performed; 162 distinct IG reels, 84525 organic views in Oct1–Dec14 provider range, matched 10 +980 over prior observation; Facebook returned no reels. Shopify Admin independently confirmed exact 30 active products all with online store URLs; ShopifyQL Dec10–14 19 sessions, 0 orders, $0 sales, 0% conversion. Private ledger saved and read back from both accounts. Full independent review, current full board method context, FB native coverage and actual refresh time still unavailable.",
+      "receipt": {
+        "privateCheckpoint": "GS-DAILY-CATALOG-20261214-1858-R4",
+        "documentId": "1zZTTSqY2pKSFVnkIa4AwUjd8f3NT56TiQHa_xu6q-YY",
+        "primaryReadback": "VERIFIED",
+        "secondaryReadback": "VERIFIED",
+        "igRows": 162,
+        "igQty": 84525,
+        "matchedRows": 10,
+        "matchedGain": 980,
+        "fbRows": 0,
+        "shopifyActive": 30,
+        "shopifyOnlineUrls": 30,
+        "shopifySessions": 19,
+        "shopifyOrders": 0,
+        "shopifySalesUSD": 0,
+        "review": "PENDING",
+        "priorCoordinatorJob": 152125230749
+      },
+      "improvementEvidence": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "5fdf8c09322db3c15f8ccf80db00b51c7fc80afb",
+        "blockersBlob": "829e2ab95f08b47186d75931278bea8dd5aada4a",
+        "localDefect": "Repeated FB reel source gap; provider refresh timestamps missing; transient Docs quota recovered, both readbacks verified. Existing coordinator may consume private checkpoint; no borrowed identity."
+      },
+      "nextCondition": "Existing source owners restore native FB coverage and provider timestamp/importer mapping; independently review exact checkpoint and grid. Retain funding and approval holds. No uncertain provider writes; next eligible routine occurrence may collect new analytics.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0
+      }
     }
   },
   "dispatches": {
@@ -24982,7 +25015,7 @@
     "turkey": "2026-12-15T00:44:58Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T00:48:28Z",
-    "catalog": "2026-12-14T01:16:45Z",
+    "catalog": "2026-12-15T00:58:02Z",
     "farm": "2026-12-14T06:57:43Z"
   },
   "pendingDated": {
