@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 73,
-  "activeChange": "GS-COMMS-RUNTIME-BINDINGS-20261215-E26B55E3-R1",
+  "revision": 74,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -650,7 +650,7 @@
       "problemRef": "OriginalSharedOps nativeTrash/write/cursor defect; canonicalGS existingservergmail grant readerfiltersrolealias and excludesfullfolders/drafts; no safe supportedcontentprotection introspection under currentownerDrive UI",
       "observedAt": "2026-12-15T16:00:53.041Z",
       "leaseUntil": "2026-12-15T18:00:53.042Z",
-      "stage": "CANARY",
+      "stage": "ROLLED_BACK",
       "history": [
         {
           "from": "OBSERVED",
@@ -701,6 +701,20 @@
             "canaryTarget": "ExactisolatedmainPR/hostedphone+communications/regressionchecks first, thenconditionaloneprivatekeyupsertdeployfalse anddeliberateexistingGSservice-onlycanarydeployment ifallfinalheadchecksPASS. LiveonlyownerreaderGET andisolatedregisteredDrivecanary; nooriginalsourcewrite/cutover,grants,auditpacket,spending ornewworkers.",
             "effectIntentRef": "COMMS-RUNTIME-BINDINGS-CANARY-20261215-E26B55E3-R1 manifestb5cbf74b...; privateconfigkeyGS_MAIL_SOURCE_PROTECTION_JSON exactvalueSHA25606ac4e72619cc1e430a114eb0a3435c264ac5a9dcb210ee43279ba91106710fd; preserveallotherenv/serviceplans; actualproviderintents savedbeforeeachstep",
             "scope": "Source/hostedcanaryreview only, liveprovider/networkreadiness remainsunverified"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLED_BACK",
+          "at": "2026-12-15T16:50:15.132Z",
+          "evidence": {
+            "sha256": "88be3fd244362dc609a079ed2a01246394accde34c689e5524b46ac2b39269dc",
+            "readbackRef": "COMMS_RUNTIME_BINDINGS_R1_ROLLBACK_LIVE_READBACK_PRIVATE.json SHA2568f5e5d2337f074e1534496e618714eabe531abc0cec4c5727c658a30c9bdf9fe; independent acceptance7f15db10a496f589b2f3c039a5f37d49d48f583d71689b2992bec69bb43f880d",
+            "reason": "Actual Drivev3 metadata lacks strong ETag; required positive content-protection canary was not met. Exact20source files restored to33780 baseline while preserving failed candidate history. No provider restore, lock, unlock, source write or cutover occurred. Private registry retained untouched/inactive under baseline code per original rollback plan.",
+            "concurrentStateCheckRef": "Fresh GS branch72e7f0d74b18bf5b8c81e8f940f7568d91da0d0e, state blob5610f2b90dfafff9718f512f77f6479bd9790967 revision73 same original CANARY owner/no unknown; maincff6597 independent compare only2immutable manifests; all20targets+4protected hashes; exact existing-service dep-dcgmrs7avr4c73cckmv0 LIVE16:43:43.781306Z; independent baseline live asset reads",
+            "executionRef": "Render existingGS-only dep-dcgmrs7avr4c73cckmv0 commitcff6597ce10f1e8f01ad655c5749e6e153b71f1b",
+            "privateKeyDisposition": "No env mutation during rollback; original approved grant, sealed browser connection and all other configuration preserved",
+            "outsideScope": "Original source lifecycle/write, unattended canonical GS semantic binding, historical uncertain effects and separate paid-hosting decision remain OPEN."
           }
         }
       ],
