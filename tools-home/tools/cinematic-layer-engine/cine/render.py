@@ -121,7 +121,8 @@ def blur(image, sigma):
 
 @output_lock
 def render(source, cache, output, cfg, recipe_number, start_frame=0,
-           frames=None, label=None, crf=17):
+           frames=None, label=None, crf=17, preview_width=None, timeline_frames=None,
+           progress_callback=None):
     source, cache, output = Path(source), Path(cache), Path(output)
     if output.exists() or output.with_suffix(".recipe.json").exists():
         raise FileExistsError(f"Immutable output exists: {output}")
@@ -139,6 +140,24 @@ def render(source, cache, output, cfg, recipe_number, start_frame=0,
     if cfg.get("analysis_data_sha256") and cfg["analysis_data_sha256"] != analysis_digest:
         raise ValueError("Exact analysis data changed")
     w, h, fps = meta["width"], meta["height"], meta["fps"]
+    native_w, native_h = w, h
+    preview_ratio = 1.0
+    if preview_width is not None:
+        if not 180 <= preview_width <= min(720, native_w):
+            raise ValueError("Preview width outside supported reduced-resolution range")
+        w = int(preview_width) // 2 * 2
+        h = round(native_h * w / native_w / 2) * 2
+        preview_ratio = w / native_w
+        cfg = copy.deepcopy(cfg)
+        for key in ["travel_px", "vertical_px"]:
+            cfg[key] *= preview_ratio
+        cfg["composition_px"] = [v*preview_ratio for v in cfg["composition_px"]]
+        for key in cfg["focus"]:
+            cfg["focus"][key] *= preview_ratio
+        for cue in cfg.get("emotional_cues", []):
+            for key in list(cue.get("parameters", {})):
+                if key in ["travel_px", "vertical_px"] or key.startswith("focus."):
+                    cue["parameters"][key] *= preview_ratio
     count = min(frames or meta["frames"], meta["frames"]-start_frame)
     if start_frame < 0 or count <= 0 or w % 2 or h % 2:
         raise ValueError("Invalid source window or H264 dimensions")
@@ -165,9 +184,14 @@ def render(source, cache, output, cfg, recipe_number, start_frame=0,
                 raise ValueError("Exact scene asset hashes changed")
             scene_binding = dict(identity=json.loads((scene / "scene.json").read_text())["identity"], assets=assets)
     pplate = planes(cache, w, h, scene) if cfg["mode"] == "layered" else None
+    if preview_width is not None and pplate is not None:
+        pplate = tuple(cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA) for im in pplate)
     registration = None
     if scene is not None:
         registration = np.load(scene / "camera_transforms.npy")
+        if preview_width is not None:
+            registration = registration.copy()
+            registration[:, :, 2] *= preview_ratio
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     vignette = np.clip(((xx-w*.5)/(w*.8))**2 + ((yy-h*.4)/(h*.95))**2, 0, 1)
     face_light = np.exp(-((xx-w*.5)/(w*.42))**2 - ((yy-h*.35)/(h*.24))**2)
@@ -187,7 +211,10 @@ def render(source, cache, output, cfg, recipe_number, start_frame=0,
             ok, frame = cap.read()
             if not ok:
                 raise RuntimeError(f"Missing source frame {sf}")
-            state, p, travel, scale, composition = motion(cfg, j, count, sf, fps)
+            if preview_width is not None:
+                frame = cv2.resize(frame, (w, h), interpolation=cv2.INTER_AREA)
+            motion_index = sf if timeline_frames is not None else j
+            state, p, travel, scale, composition = motion(cfg, motion_index, timeline_frames or count, sf, fps)
             dy = state["vertical_px"] * p * state["intensity"]
             if cfg["mode"] == "control":
                 result = frame
@@ -202,17 +229,19 @@ def render(source, cache, output, cfg, recipe_number, start_frame=0,
                     plate, farplate, midplate = (warp(im, bm, w, h, cv2.BORDER_REPLICATE) for im in [plate, farplate, midplate])
                     middle, near = (np.clip(warp(im, bm, w, h, cv2.BORDER_CONSTANT), 0, 1) for im in [middle, near])
                 a = cv2.imread(str(cache / "alpha" / f"{sf:06d}.png"), -1).astype(np.float32) / 65535
+                if preview_width is not None:
+                    a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)
                 # A conservative removal mask eliminates subject ghosts in the
                 # environment. Fine actor alpha itself is kept, never dilated.
-                remove = cv2.dilate((a > .01).astype(np.uint8), np.ones((13, 13), np.uint8))
+                remove = cv2.dilate((a > .01).astype(np.uint8), np.ones((max(3, round(13*preview_ratio)),)*2, np.uint8))
                 remove = feather(remove, 2.0)
                 src = frame.astype(np.float32)
                 env = src*(1-remove[:, :, None]) + plate*remove[:, :, None]
                 # Removal support is wider than the true composited object alpha:
                 # a highlight, blur fringe or tracking residual must not remain
                 # in a slower plane as a second finial/post outline.
-                remove_middle = feather(cv2.dilate((middle > .01).astype(np.uint8), np.ones((29, 29), np.uint8)), 2.0)
-                remove_near = feather(cv2.dilate((near > .01).astype(np.uint8), np.ones((29, 29), np.uint8)), 2.0)
+                remove_middle = feather(cv2.dilate((middle > .01).astype(np.uint8), np.ones((max(3, round(29*preview_ratio)),)*2, np.uint8)), 2.0)
+                remove_near = feather(cv2.dilate((near > .01).astype(np.uint8), np.ones((max(3, round(29*preview_ratio)),)*2, np.uint8)), 2.0)
                 far = env*(1-remove_middle[:, :, None]) + farplate*remove_middle[:, :, None]
                 mid = env*(1-remove_near[:, :, None]) + midplate*remove_near[:, :, None]
                 illumination = state["lighting"]
@@ -256,6 +285,8 @@ def render(source, cache, output, cfg, recipe_number, start_frame=0,
                 cv2.rectangle(result, (0, 0), (w, 78), (15, 15, 15), -1)
                 cv2.putText(result, label, (26, 52), cv2.FONT_HERSHEY_SIMPLEX, 1.05, (255, 255, 255), 2, cv2.LINE_AA)
             encoder.stdin.write(np.ascontiguousarray(result).tobytes())
+            if progress_callback and (j % 10 == 0 or j == count-1):
+                progress_callback(j+1, count)
             trace.append(dict(frame=sf, output_frame=j, progress=p, scale=scale,
                               layer_x_px=positions, composition=composition.tolist()))
             if j % 25 == 0 or j == count-1:
@@ -300,6 +331,7 @@ def render(source, cache, output, cfg, recipe_number, start_frame=0,
         analysis_data_sha256=analysis_digest,
         runtime_files=runtime, runtime_sha256=hashlib.sha256(json.dumps(runtime, sort_keys=True).encode()).hexdigest(), audio=audio_mode,
         output_name=output.name, output_sha256=sha256(output), output_bytes=output.stat().st_size,
+        output_resolution=[w,h], preview=preview_width is not None,
         elapsed_seconds=time.monotonic()-started, actor_geometry="one rigid image plane; no performance regeneration")
     write_json(output.with_suffix(".recipe.json"), recipe_doc)
     return recipe_doc

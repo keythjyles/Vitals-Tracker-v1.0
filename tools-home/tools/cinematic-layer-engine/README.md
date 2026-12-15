@@ -4,11 +4,12 @@ Accepted acting is the permanent image and sound bed. This engine applies a
 separate, editable cinematography recipe. It never generates an actor, changes a
 gesture, retimes the performance or applies a per-pixel actor depth warp.
 
-This is an agent-operated CPU renderer, not a new website, provider service,
-standing worker or social publishing route. Ordinary requests such as “give
-Hank a stronger lateral move” map to the existing recipe fields below. The
-operator retrieves the source, renders, checks and delivers it; Keyth does not
-need to run commands or edit configuration.
+The CPU renderer now also has a functioning accessible control panel. Operators
+can load an accepted bed, choose/edit/combine presets, preview, undo and export
+native MP4s through large mobile controls. [Control Panel R1](CONTROL_PANEL.md)
+documents operation, startup, recovery and the verified local-worker boundary.
+Ordinary requests such as “give Hank a stronger lateral move” still map to the
+same recipe fields. There is no artwork generation or social publishing route.
 
 ## Implemented pipeline
 

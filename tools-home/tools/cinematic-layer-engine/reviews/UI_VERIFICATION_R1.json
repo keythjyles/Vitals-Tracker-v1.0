@@ -1,0 +1,157 @@
+{
+  "schema": "GS-Cinematic-Panel-Verification-1",
+  "source_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871",
+  "native_output": {
+    "name": "1002_render_d36fc220c902c6c080c355e07053.mp4",
+    "sha256": "2871452c7d08e1255d92523b082ef20ecd45dbb2770421c79de952deec510149",
+    "bytes": 52645674,
+    "frames": 519,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 25.0,
+    "seconds": 200.06556183399516,
+    "same_bytes_as_reviewed_1001": true
+  },
+  "panel_runtime": {
+    "version": "R1",
+    "runtime_sha256": "4ced85a47fb07b67efc77497c8dac194493841854bf11aed5392c4e5ac2d0fd8",
+    "runtime_files": {
+      "control_panel.py": "11432a8f3bb4a8bdf82eee919db153c287fca84b56f465b56893b64b34e1546e",
+      "cine/__init__.py": "b5c2cda2f293d50a80b8399d208d1177e170089955316e655ef2bd42c8f28900",
+      "cine/analyze.py": "97dc7116f84f0ee603ad5b5434469831d9679e2e37c28867912f37ba78a89036",
+      "cine/common.py": "016821fc9e2b18e228519ccd5777774684376e0f46efb21e1fb9ec16544e9f47",
+      "cine/qa.py": "4a6436a9cf7e541542012891355fd93bfd5917108ad2700cda97ff45fb91c550",
+      "cine/render.py": "9568844c6990f1255a52efdd373d74d849926b44ed7a3248e6ee42e65970125a",
+      "cine/scene.py": "980f4de871c21216c077797344268a90cfd131f7ee3d79dfe1c4be380610eb7e",
+      "panel/__init__.py": "60619bf260bf3a8be603b077c49992b717ffabf190bc64efac0a92851ddaf8e0",
+      "panel/config.py": "e4e545019d5d98a8358e14e2ac849cbcf08986950543aaa339472a7b7673506f",
+      "panel/cues.py": "94352a458f13d7705e7ac7040b45300125818e4fa15f2a800ffb2ff20262c354"
+    },
+    "request_id": "f43e86a2-f8b0-4d6f-9fd2-ecbdcaadbdd8",
+    "analysis_fingerprint": "8c0335f5271120e92c46011375725238a055fb2f4c25eaa71bef43c93fbbacd9",
+    "requested_settings": {
+      "direction": 1,
+      "intensity": 1,
+      "speed": 1,
+      "acceleration": "smootherstep",
+      "travel_px": 90,
+      "vertical_px": 0,
+      "push": 0.045,
+      "base_scale": 1,
+      "anchor": [
+        0.5,
+        0.34
+      ],
+      "composition_px": [
+        12,
+        -6
+      ],
+      "layer_displacement": {
+        "far": 0.18,
+        "middle": 0.48,
+        "foreground": 1,
+        "actor": 0
+      },
+      "focus": {
+        "far_blur_px": 6,
+        "middle_blur_px": 2.2,
+        "foreground_blur_px": 1
+      },
+      "lighting": {
+        "background_ev": -0.4,
+        "actor_ev": 0.035,
+        "vignette": 0.08
+      },
+      "emotional_cues": [
+        {
+          "frame": 265,
+          "transition_frames": 20,
+          "parameters": {
+            "lighting.background_ev": -0.6000000000000001,
+            "focus.far_blur_px": 7.5
+          }
+        },
+        {
+          "frame": 456,
+          "transition_frames": 62,
+          "parameters": {
+            "lighting.background_ev": -0.4,
+            "focus.far_blur_px": 6,
+            "push": 0.045
+          }
+        }
+      ],
+      "mode": "layered",
+      "settle_at": 0.92
+    }
+  },
+  "technical_qa": {
+    "schema": "GS-Cinematic-Technical-QA-1",
+    "output": "1002_render_d36fc220c902c6c080c355e07053.mp4",
+    "sha256": "2871452c7d08e1255d92523b082ef20ecd45dbb2770421c79de952deec510149",
+    "bytes": 52645674,
+    "pass_": true,
+    "pass": true,
+    "checks": {
+      "resolution": true,
+      "source_frame_rate": true,
+      "frame_count": true,
+      "duration": true,
+      "h264": true,
+      "pixel_format": true,
+      "complete_clean_decode": true,
+      "audio": true,
+      "differential_layer_motion": true
+    },
+    "audio": {
+      "mode": "AAC original packet copy",
+      "source_sha256": "002d674280578d248dfed7451206e985e806d507fa352285c0d23317634dcd6e",
+      "output_sha256": "002d674280578d248dfed7451206e985e806d507fa352285c0d23317634dcd6e",
+      "identical": true
+    },
+    "parallax": {
+      "final_displacements_px": {
+        "far": -4.199999999999999,
+        "middle": -31.199999999999996,
+        "foreground": -78.0,
+        "actor": 12.0
+      },
+      "foreground_faster": true,
+      "lateral_motion_requested": true,
+      "observed_status": "renderer trace; independent image review is still required"
+    },
+    "artistic_review": "Independent actual-file review required",
+    "physical_android": "UNOBSERVED"
+  },
+  "api_checks": 19,
+  "browser": {
+    "actual_accepted_video_upload": "26206.mp4 reopened same1bed/cache, no error",
+    "download": "actual DownloadMP4 browser event completed; downloaded52645674bytes exactSHAverified",
+    "compare": {
+      "source_frame": 325,
+      "source_seconds": 13,
+      "view": "original+treated",
+      "advanced_open": false
+    },
+    "mobile_widths": [
+      320,
+      390,
+      430
+    ],
+    "text_size_percent": 140,
+    "keyboard_cue_override": "F265->F266, focus retained; Undo restores F265 automatic",
+    "limits": [
+      "Physical Android/TalkBack unobserved",
+      "Temporary local-worker preview, no always-on hosted service"
+    ]
+  },
+  "lighting_only_test": {
+    "name": "1003_26206_lighting_only_5s.mp4",
+    "sha256": "2b3458aee9d9c283b3657ae6d8027ed1e8bb961d9643fb6c1f0a4c011e45f032",
+    "native_frames": 125,
+    "qa_pass": true,
+    "lateral_motion_requested": false
+  }
+}

@@ -1,0 +1,40 @@
+name: GS Cinematic Layer Engine checks
+on:
+  push:
+    branches: [gs-command-center-r1]
+    paths:
+      - 'tools-home/tools/cinematic-layer-engine/**'
+      - '.github/workflows/gs-cinematic-layer-engine.yml'
+  pull_request:
+    paths:
+      - 'tools-home/tools/cinematic-layer-engine/**'
+      - '.github/workflows/gs-cinematic-layer-engine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Python and browser source
+        run: |
+          python -m compileall -q tools-home/tools/cinematic-layer-engine
+          node --check tools-home/tools/cinematic-layer-engine/panel/web/app.js
+      - name: Check production JSON manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('tools-home/tools/cinematic-layer-engine')
+          for name in ['models.json', 'presets.json', 'UI_RELEASE_R1.json']:
+              json.loads((root/name).read_text())
+          print('Source and JSON checks passed. Real-footage and artistic evidence remain separate.')
+          PY

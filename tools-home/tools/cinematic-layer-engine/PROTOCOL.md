@@ -24,7 +24,14 @@ framing, emotional effect and original picture timing. Return routine defects
 and recheck. Then render the complete performance and independently inspect the
 actual full outputs, including the toughest gesture and final settle.
 
-Use `presets.json` and conversational instructions to set parameters. Presets
+The accessible control panel is available through `control_panel.py`; read
+CONTROL_PANEL.md for its local-worker launch, large mobile controls, cached
+360p previews, frame cues, native final render and recovery contract. Load the
+exact accepted source/cache; retain immutable components. A local draft is not a
+cloud save. The managed session preview is temporary; no always-on hosting or
+physical Android/TalkBack acceptance is claimed.
+
+Use `presets.json`, the control panel and conversational instructions to set parameters. Presets
 combine with `+`, later fields winning. The source frame is the cue authority;
 zero transition frames means an immediate change at that exact frame. Keep the
 actor one rigid layer. Foreground-over-actor order is opt-in for a compatible
