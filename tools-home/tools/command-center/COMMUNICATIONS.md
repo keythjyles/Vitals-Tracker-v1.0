@@ -1,12 +1,4 @@
-# GS Messages · GS-TOOL-COMMS · R2.0 candidate
-
-## Canonical audit recovery and safe SMS receipt reads
-
-The collapsed owner controls inspect and prepare the separately reviewed [canonical mail audit](MAIL_AUDIT_R1.md), perform one bounded check, or stop held custody. Preparation uses the existing primary Drive session within its original/provider expiry; native scheduled reading remains a distinct acceptance gate. Only the actual canonical coordinator may attest a packet review. The interface labels review counts as receipts and does not claim continuous monitoring from configuration.
-
-`POST /api/gs-comms/receipts/refresh` is an owner-only status reconciliation. It saves original pending SMS receipt snapshots and a stable READING intent with CAS before calling only the existing `syncSms`. It preserves before/after observations under the original messages/provider IDs and returns aggregate counts. Missing native IDs remain uncertain. A completed operation is idempotent; an interrupted observation save retains its original READING intent and is not automatically rechecked or resent. This route sends no SMS/email, drains no reply relays and never erases the original UNKNOWN history. Use this dedicated action for receipt-only checks; the older general sync performs additional reply-relay work.
-
-Each observation binds the original immutable message envelope, actor/fingerprint and unique provider/native receipt identity, including purpose, channel and destination. A concurrent message/actor/native-ID replacement leaves the original UNKNOWN unresolved with no attached after receipt. A moved index alone can match its unique exact native identity; a missing native ID cannot be reconciled merely because a later receipt occupies the same index. Such recovery requires separate matched provenance.
+# GS Messages · GS-TOOL-COMMS · R1.8
 
 ## Verified email forwarding status — December 11, 2026
 

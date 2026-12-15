@@ -33,12 +33,6 @@ const safeView = (data, before = data.messages.length) => ({schema: data.schema,
  messages: data.messages.slice(Math.max(0, before - 100), before).reverse(), nextBefore: before > 100 ? before - 100 : null});
 
 const receiptTarget = receipt => stable([receipt.recipient, receipt.channel, receipt.destination]);
-const receiptIdentity = receipt => digest(Object.fromEntries(['channel', 'provider', 'id', 'purpose', 'recipient', 'destination', 'operationId', 'actor']
- .map(key => [key, receipt[key] ?? null])));
-function receiptMessageBinding(message) {
- const {receipts, ...immutable} = message;
- return digest(immutable);
-}
 const receiptStrength = {SENDING: 0, UNKNOWN: 1, REJECTED: 2, ACCEPTED: 3, FAILED: 4, DELIVERED: 5, SAVED: 5};
 function mergeSendReceipt(current, outcome) {
  const idConflict = current.id && outcome.id && (current.id !== outcome.id ||
@@ -205,41 +199,6 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
   });
   return {imported, connected: true, hasMore: Boolean(list.nextPageToken)};
  }
- async function refreshSmsReceipts(input) {
-  if (!/^[A-Za-z0-9_-]{16,100}$/.test(input.id || '') || Object.keys(input).some(key => !['id', 'rev'].includes(key))) fail(400, 'invalid_receipt_refresh_id');
-  const current = await store.read(), prior = current.data.receiptRefreshes?.[input.id];
-  if (prior?.status === 'COMPLETE') return {idempotent: true, ...prior.result};
-  if (prior) return {idempotent: true, providerReadUnconfirmed: true, retryAllowed: false};
-  if (input.rev !== current.rev) fail(409, 'communications_reload_required');
-  const snapshots = current.data.messages.flatMap(message => (message.receipts || []).map((receipt, index) => ({messageId: message.id, index, receipt,
-   messageBinding: receiptMessageBinding(message), messageActor: message.actor ?? null, receiptIdentity: receiptIdentity(receipt)})))
-   .filter(row => row.receipt.channel === 'sms' && ['SENDING', 'UNKNOWN', 'ACCEPTED'].includes(row.receipt.status))
-   .map(row => ({...row, receipt: structuredClone(row.receipt)}));
-  const reserved = structuredClone(current.data); reserved.receiptRefreshes ||= {};
-  reserved.receiptRefreshes[input.id] = {status: 'READING', actor: 'owner', intentAt: at(), snapshots,
-   scope: 'Provider status/history reads only. No sending, email sync or reply relay drain.'};
-  await store.save(reserved, current.rev); // Preserve original UNKNOWN history before any status transition.
-  let observed = null;
-  try { observed = await syncSms(); } catch { /* Original receipts and read intent remain available; never resend. */ }
-  const saved = await store.update(data => {
-   const operation = data.receiptRefreshes?.[input.id];
-   if (!operation || operation.status !== 'READING') fail(409, 'communications_reload_required');
-   const observations = operation.snapshots.map(row => {
-    const messages = data.messages.filter(message => message.id === row.messageId && receiptMessageBinding(message) === row.messageBinding);
-    const identified = typeof row.receipt.id === 'string' && Boolean(row.receipt.id) && typeof row.receipt.provider === 'string' && Boolean(row.receipt.provider);
-    const matches = messages.length === 1 ? (messages[0].receipts || []).filter(receipt => receiptIdentity(receipt) === row.receiptIdentity) : [];
-    const same = identified && matches.length === 1;
-    return {messageId: row.messageId, index: row.index, messageBinding: row.messageBinding, messageActor: row.messageActor,
-     before: row.receipt, after: same ? structuredClone(matches[0]) : null,
-     ...(!same ? {unresolvedReason: !identified ? 'native_identity_missing' : messages.length !== 1 ? 'message_identity_changed' : 'receipt_identity_changed'} : {})};
-   });
-   const result = {providerReadConfirmed: Boolean(observed?.connected), receiptsChecked: observed?.receiptsChecked ?? null,
-    remainingUncertain: observations.filter(row => !row.after || ['SENDING', 'UNKNOWN', 'ACCEPTED'].includes(row.after.status)).length,
-    withoutProviderId: observations.filter(row => !row.before.id).length, retryAllowed: false, messagesSent: 0, emailRelaysSent: 0};
-   Object.assign(operation, {status: 'COMPLETE', completedAt: at(), observations, result}); return data;
-  });
-  return {persisted: true, ...saved.data.receiptRefreshes[input.id].result};
- }
  async function dispatchMessage(input, cloud = false) {
    if (!messagePattern.test(input.id || '') || typeof input.text !== 'string' || !input.text.trim() || input.text.length > 12000 || input.text.includes('\0')) fail(400, 'invalid_message');
    const subject = input.subject || 'GS message';
@@ -333,7 +292,6 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
   const files = {'/command/messages/': ['communications.html', 'text/html; charset=utf-8'],
    '/command/messages/app.mjs': ['communications.mjs', 'text/javascript; charset=utf-8'],
    '/command/messages/mail.mjs': ['owner-mail.mjs', 'text/javascript; charset=utf-8'],
-   '/command/messages/mail-watch.mjs': ['mail-watch.mjs', 'text/javascript; charset=utf-8'],
    '/command/messages/style.css': ['communications.css', 'text/css; charset=utf-8'],
    '/command/messages/key/': ['communications-key.html', 'text/html; charset=utf-8'],
    '/command/messages/key.mjs': ['communications-key.mjs', 'text/javascript; charset=utf-8'],
@@ -386,7 +344,6 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
-   if (url.pathname === '/api/gs-comms/receipts/refresh') return json(res, 200, await refreshSmsReceipts(input));
    if (url.pathname === '/api/gs-comms/credits/purchase') {
     const saved = await store.update(data => recordCreditPurchase(data, input, new Date(clock()).toISOString()) ? data : null);
     return json(res, 200, {credits: creditsView(saved.data), rev: saved.rev, saved: true});

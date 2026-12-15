@@ -20,7 +20,7 @@ export class DriveManagerError extends Error {
  constructor(status, message) { super(message); this.status = status; }
 }
 
-export function createDriveManager({key, clientId, clientSecret, baseURL = 'https://gs-previewlock-api.onrender.com', allowedEmails = ['kjiles71@gmail.com', 'keythjyles2@gmail.com'], fetcher = fetch, clock = Date.now, getProductionFamilyProtection, onMailAuditDisconnect}) {
+export function createDriveManager({key, clientId, clientSecret, baseURL = 'https://gs-previewlock-api.onrender.com', allowedEmails = ['kjiles71@gmail.com', 'keythjyles2@gmail.com'], fetcher = fetch, clock = Date.now, getProductionFamilyProtection}) {
  const origin = new URL(baseURL).origin;
  // Reuse the registered callback, without changing the existing audio/Field Guide flows.
  const callback = origin + '/oauth/google/callback';
@@ -207,7 +207,7 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
     if (seen.size >= 100) throw Error('Item ancestry exceeded its bound.');
     seen.add(current.id);
     const properties = current.appProperties || {};
-    if (current.id === before.id && protectedIds.has(current.id) || refs.has(current.id) || ['GS-TOOL-DERIVATIVE', 'GS-MAIL-AUDIT'].includes(properties.gsTool) || properties.gsProductionFamily)
+    if (current.id === before.id && protectedIds.has(current.id) || refs.has(current.id) || properties.gsTool === 'GS-TOOL-DERIVATIVE' || properties.gsProductionFamily)
      throw new DriveManagerError(409, 'This item belongs to a preserved production family. Use its verified family disposition procedure; routine rename, move and Trash are blocked.');
     for (const parentId of parents) if (!seen.has(parentId)) pending.push({current:await file(auth, parentId),requestedId:parentId});
    }
@@ -291,13 +291,7 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
      const user = account.ok ? (await account.json()).user : null;
      if (!allowedEmails.includes(user?.emailAddress?.toLowerCase())) return redirect(res, '/drive/?connection=account', {'set-cookie':stateClear});
      if (!tokens.refresh_token) return redirect(res, '/drive/?connection=offline', {'set-cookie':stateClear});
-     let providerExpiresAt;
-     if (tokens.refresh_token_expires_in !== undefined) {
-      const seconds = Number(tokens.refresh_token_expires_in); providerExpiresAt = clock() + seconds * 1000;
-      if (!Number.isSafeInteger(seconds) || seconds <= 0 || !Number.isSafeInteger(providerExpiresAt)) throw new DriveManagerError(403, 'The provider grant expiration could not be verified.');
-     }
-     const session = seal({kind:'session',email:user.emailAddress.toLowerCase(),displayName:user.displayName,refreshToken:tokens.refresh_token,expires:clock()+365*86400000,
-      ...(providerExpiresAt ? {providerExpiresAt} : {})});
+     const session = seal({kind:'session',email:user.emailAddress.toLowerCase(),displayName:user.displayName,refreshToken:tokens.refresh_token,expires:clock()+365*86400000});
      return redirect(res, '/drive/?connection=ready', {'set-cookie':[stateClear,cookie(SESSION,session,365*86400)]});
     } catch { return redirect(res, '/drive/?connection=failed', {'set-cookie':stateClear}); }
    }
@@ -309,13 +303,7 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
    if (!['GET','POST','PUT'].includes(req.method)) return json(res,405,{error:'This request method is not supported.'});
    const auth = identity(req);
    if (req.method !== 'GET') writeOrigin(req);
-   if (path === '/api/drive-manager/disconnect' && req.method === 'POST') {
-    if (auth.email === 'kjiles71@gmail.com' && onMailAuditDisconnect) {
-     try { await onMailAuditDisconnect(createHash('sha256').update(auth.session).digest('hex')); }
-     catch { throw new DriveManagerError(503, 'The private mail audit could not be stopped. Check its status before disconnecting.'); }
-    }
-    return json(res,200,{disconnected:true},{'set-cookie':clearCookie});
-   }
+   if (path === '/api/drive-manager/disconnect' && req.method === 'POST') return json(res,200,{disconnected:true},{'set-cookie':clearCookie});
    if (path === '/api/drive-manager/content' && req.method === 'GET') return await streamFile(req,res,auth,url);
    if (path === '/api/drive-manager/item' && req.method === 'GET') {
     const item=await file(auth,id(url.searchParams.get('id'),true));
@@ -581,18 +569,5 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
   }
   return {mirror,readOriginal,mirrorFile,readOriginalTo,mirrorFamilyLineage};
  }
- // Server-internal custody adapter. No HTTP route returns any of these fields.
- // The caller seals this existing session for one fixed private mail-packet purpose.
- function mailPacketCredentials(req) {
-  const auth = identity(req);
-  if (auth.email !== 'kjiles71@gmail.com') throw new DriveManagerError(403, 'Use the existing primary Drive owner session.');
-  const providerExpiresAt = Number.isSafeInteger(auth.providerExpiresAt) ? auth.providerExpiresAt : null;
-  if (auth.providerExpiresAt !== undefined && providerExpiresAt === null) throw new DriveManagerError(403, 'The provider grant expiration could not be verified.');
-  const expiresAt = Math.min(auth.expires, providerExpiresAt || auth.expires);
-  if (expiresAt <= clock()) throw new DriveManagerError(401, 'The existing Drive grant has expired.');
-  return {owner: auth.email, refreshToken: auth.refreshToken, expiresAt, originalSessionExpiresAt: auth.expires, providerExpiresAt,
-   providerExpiry: providerExpiresAt ? 'PROVIDER_REPORTED' : 'UNKNOWN', sessionHash: createHash('sha256').update(auth.session).digest('hex'),
-   clientHash: createHash('sha256').update(clientId).digest('hex')};
- }
- return {route,configured,lyricStore,derivativeStore,mailPacketCredentials};
+ return {route,configured,lyricStore,derivativeStore};
 }

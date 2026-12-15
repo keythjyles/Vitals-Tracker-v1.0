@@ -8,7 +8,7 @@ const FOLDER='application/vnd.google-apps.folder';
 const OWNER='kjiles71@gmail.com';
 const SCOPE='https://www.googleapis.com/auth/drive';
 const fixture=()=>{
- const calls=[], files=new Map(),uploads=new Map();let serial=0,refreshes=0,email=OWNER,scope=SCOPE,refreshExpiry=null;
+ const calls=[], files=new Map(),uploads=new Map();let serial=0,refreshes=0,email=OWNER,scope=SCOPE;
  const add=(id,name,parents=[],mimeType=FOLDER,extra={})=>files.set(id,{id,name,parents,mimeType,trashed:false,explicitlyTrashed:false,capabilities:{canAddChildren:true,canDownload:true},modifiedTime:'2026-11-21T12:00:00Z',...extra});
  add('rootFixture123','My Drive');add('downloadFixture','Download',['rootFixture123']);add('claimsFixture12','VA Claim',['downloadFixture']);add('cpFolderFixture','C&P Exams',['claimsFixture12']);
  add('reportFixture12','Vision decision.pdf',['cpFolderFixture'],'application/pdf',{size:'17'});
@@ -18,7 +18,7 @@ const fixture=()=>{
   const u=new URL(input),method=options.method||'GET';calls.push({url:u.href,method,body:options.body,headers:options.headers});
   if(u.hostname==='oauth2.googleapis.com'){
    if(new URLSearchParams(options.body).get('grant_type')==='refresh_token')refreshes++;
-   return json({access_token:'fixture-access',refresh_token:'fixture-refresh-private',scope,expires_in:3600,...(refreshExpiry===null?{}:{refresh_token_expires_in:refreshExpiry})});
+   return json({access_token:'fixture-access',refresh_token:'fixture-refresh-private',scope,expires_in:3600});
   }
   if(u.pathname.endsWith('/about'))return json({user:{emailAddress:email,displayName:'Fixture owner'}});
   if(u.pathname==='/upload/drive/v3/files'&&method==='POST'){
@@ -56,7 +56,7 @@ const fixture=()=>{
   if(method==='POST'&&suffix==='/copy'){const d=JSON.parse(options.body),id='copyFixture'+(++serial);add(id,d.name,d.parents,before.mimeType);return json(get(id));}
   throw Error('Unexpected provider method');
  }
- return {fetcher,calls,files,get,uploads,get refreshes(){return refreshes;},set email(v){email=v;},set scope(v){scope=v;},set refreshExpiry(v){refreshExpiry=v;}};
+ return {fetcher,calls,files,get,uploads,get refreshes(){return refreshes;},set email(v){email=v;},set scope(v){scope=v;}};
 };
 async function harness(t,f=fixture(),managerOptions={getProductionFamilyProtection:async()=>({verified:true,assets:[]})}){
  let manager=createDriveManager({...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});
@@ -72,31 +72,13 @@ async function harness(t,f=fixture(),managerOptions={getProductionFamilyProtecti
   return {start,authURL,callback,session};
  };
  const post=(path,session,payload,requestId='fixture-request-12345')=>call(path,{method:'POST',headers:{cookie:session,origin:BASE,'content-type':'application/json','x-request-id':requestId},body:JSON.stringify(payload)});
- return {f,call,login,post,mailPacketCredentials:req=>manager.mailPacketCredentials(req),restart(){manager=createDriveManager({...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});}};
+ return {f,call,login,post,restart(){manager=createDriveManager({...managerOptions,key:'fixture-key',clientId:'fixture-client',clientSecret:'fixture-secret',fetcher:f.fetcher});}};
 }
 
 test('unauthenticated shell exposes no Drive files and performs no provider writes',async t=>{
  const h=await harness(t);const shell=await h.call('/drive/');assert.equal(shell.status,200);assert.match(await shell.text(),/Connect Google Drive/);
  const status=await h.call('/api/drive-manager/status');assert.equal((await status.json()).connected,false);
  assert.equal((await h.call('/api/drive-manager/files?folder=root')).status,401);assert.equal(h.f.calls.length,0);
-});
-test('mail-packet custody is server-internal primary-only and caps at original/provider expiry without pretending an unknown grant lasts a year',async t=>{
- const h=await harness(t);h.f.refreshExpiry=3600;let auth=await h.login();
- const fields=h.mailPacketCredentials({headers:{cookie:auth.session}});
- assert.equal(fields.owner,OWNER);assert.equal(fields.providerExpiry,'PROVIDER_REPORTED');assert.ok(fields.expiresAt<fields.originalSessionExpiresAt);
- assert.equal(fields.expiresAt,fields.providerExpiresAt);assert.match(fields.sessionHash,/^[a-f0-9]{64}$/);
- assert.equal(JSON.stringify(await (await h.call('/api/drive-manager/status',{headers:{cookie:auth.session}})).json()).includes('fixture-refresh-private'),false);
- assert.equal((await h.call('/api/drive-manager/mailPacketCredentials',{headers:{cookie:auth.session}})).status,404);
- h.f.refreshExpiry=null;auth=await h.login();const unknown=h.mailPacketCredentials({headers:{cookie:auth.session}});
- assert.equal(unknown.providerExpiry,'UNKNOWN');assert.equal(unknown.providerExpiresAt,null);assert.equal(unknown.expiresAt,unknown.originalSessionExpiresAt);
- h.f.email='keythjyles2@gmail.com';auth=await h.login();assert.throws(()=>h.mailPacketCredentials({headers:{cookie:auth.session}}),/primary Drive owner/);
-});
-test('primary Drive disconnect must verify stopping its held mail binding before clearing the connection',async t=>{
- let stopped=0,blocked=false;const h=await harness(t,fixture(),{getProductionFamilyProtection:async()=>({verified:true,assets:[]}),onMailAuditDisconnect:async value=>{assert.match(value,/^[a-f0-9]{64}$/);if(blocked)throw Error('synthetic stop failure');stopped++;}});
- const {session}=await h.login();blocked=true;const failed=await h.post('/api/drive-manager/disconnect',session,{});
- assert.equal(failed.status,503);assert.equal(failed.headers.get('set-cookie'),null);assert.equal(stopped,0);
- blocked=false;const result=await h.post('/api/drive-manager/disconnect',session,{});assert.equal(result.status,200);assert.equal(stopped,1);
- assert.match(result.headers.get('set-cookie'),/Max-Age=0/);
 });
 test('one offline full-Drive grant persists across service restart without another login',async t=>{
  const h=await harness(t),auth=await h.login();assert.equal(auth.authURL.searchParams.get('scope'),SCOPE);assert.equal(auth.authURL.searchParams.get('access_type'),'offline');assert.equal(auth.authURL.searchParams.get('redirect_uri'),BASE+'/oauth/google/callback');
