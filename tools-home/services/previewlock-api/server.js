@@ -19,9 +19,6 @@ import {handleGsGmailOwner} from './gs-gmail-owner-route.mjs';
 import {createGsGmail} from './gs-gmail.mjs';
 import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
 import {createCommunications} from './gs-comms.mjs';
-import {createMailAuditStore, createLegacyMailAuditReader, createMailPacketStore} from './gs-mail-audit-store.mjs';
-import {createMailAuditRuntime, createAuditMailboxFactory} from './gs-mail-audit.mjs';
-import {createMailAuditOwnerRoute} from './gs-mail-audit-route.mjs';
 import {createYouTubeAccess, createYouTubeStore, createYouTubeRoute} from './gs-youtube.mjs';
 import {handleJokeProject} from './joke-project.mjs';
 import {listAssets} from './asset-catalog.mjs';
@@ -48,7 +45,7 @@ const REFRESH=process.env.DROPBOX_REFRESH_TOKEN||'';
 const ADMIN=process.env.PREVIEWLOCK_SETUP_KEY||'';
 const commandAuth=createCommandAuth();
 const storageRuntime=createStorageRuntime(token);
-const githubBoardBridge=createGithubBoardBridge(token,{storageRuntime,mailAudit:{health:()=>mailAudit.health(),run:(...args)=>mailAudit.run(...args)}});
+const githubBoardBridge=createGithubBoardBridge(token,{storageRuntime});
 const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials());
 const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
 const communications=createCommunications({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
@@ -81,10 +78,6 @@ const driveManager=createDriveManager({key:ADMIN,clientId:process.env.GOOGLE_OAU
   const protectedStorage=Object.values(record.assets||{}).filter(a=>a.provider==='google_drive'&&a.scope==='GS'&&(!a.account||a.account===account||a.account==='shared-five-batch-review')&&(a.active===true||a.activeProduction===true||['A','B','C'].includes(a.category)||a.familyId||a.familyRole||a.productionFamilyId||a.rootProductionSha256||a.activeProductionFamily===true));
   return {...snapshot,verified:true,assets:[...holds.flatMap(f=>[{folderId:f.folderId,rootProductionSha256:f.rootSha256},...f.fileIds.map(fileId=>({fileId,rootProductionSha256:f.rootSha256}))]),...protectedStorage.map(a=>({fileId:a.providerId,folderId:a.parentProviderIds?.[0],rootProductionSha256:a.rootProductionSha256}))]};
  }});
-const mailAuditStore=createMailAuditStore(token);
-const mailAudit=createMailAuditRuntime({store:mailAuditStore,legacyReader:createLegacyMailAuditReader(token),packetStore:createMailPacketStore(token),ownerSessionContext:commandAuth.ownerSessionContext,
- mailboxFactory:createAuditMailboxFactory({getToken:token,authenticate:commandAuth.authenticate,clientHash:mailAuditStore.clientHash})});
-const mailAuditOwner=createMailAuditOwnerRoute({authenticate:commandAuth.authenticate,ownerSessionContext:commandAuth.ownerSessionContext,runtime:mailAudit});
 const derivativeRoute=createDerivativeRoute({authenticate:commandAuth.authenticate,getToken:token,driveManager,store:derivativeStore});
 const lyricLock=createLyricLock({authenticate:commandAuth.authenticate,getToken:token,driveManager});
 const send=(r,s,o)=>{r.writeHead(s,{'content-type':'application/json','cache-control':'no-store','access-control-allow-origin':'*'});r.end(JSON.stringify(o));};
@@ -102,7 +95,6 @@ const server=http.createServer(async(req,res)=>{
  if(await commandAuth.route(req,res,u))return;
  if(await derivativeRoute(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
- if(await mailAuditOwner(req,res,u))return;
  if(await handleGsGmailOwner(req,res,u,{authenticate:commandAuth.authenticate,gmail:gsMailbox}))return;
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
