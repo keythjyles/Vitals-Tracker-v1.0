@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 92,
+  "revision": 94,
   "activeChange": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -916,7 +916,7 @@
       "problemRef": "ActualR2failedprivateDrivecanary and recurrentexplicitTrash despite3controlledrestores; R2independentlyactuallyROLLED_BACKd986240abca1fab6bc71ce73ce5bde37c7eabfbdb21d3b7a8d5fde6c80edc207. Canonicalfullmail semanticmonitoringneedsindependentownerbrowser/privateencryptedpacketpath usingexistingfixedGSreadonlygrant; sourcewriter/oldUNKNOWNs remainseparate.",
       "observedAt": "2026-12-15T19:00:53.344Z",
       "leaseUntil": "2026-12-15T21:00:53.345Z",
-      "stage": "REPRODUCED",
+      "stage": "INDEPENDENT_REVIEW",
       "history": [
         {
           "from": "OBSERVED",
@@ -925,9 +925,45 @@
           "evidence": {
             "reproductionRef": "CANONICAL_MAIL_AUDIT_R2_STOP_AND_RECURRENT_TRASH_PRIVATE.json actual all3currentTrash18:33; unchangedindexproof rejected18:29beforegenerationcreate; independentadjudicationa3d53c9671d483ce5982b886c9911f923eb032fedbfa62b2bc9b245007b6a9d1 and actualrollbackd986240a; nativeownerreaderR1.9remainsusable. NewR3localimplementationonly, no newprovider/config/sourceeffects."
           }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-15T19:55:52.443Z",
+          "evidence": {
+            "target": "Exact34 runtime source paths over main05c9 and separate5canonical targets; existing GS service only",
+            "beforeSha256": "57146dda921406a2718d9c98d307007ebd6b57d81a44dc7fcafed54ae7fc2ee6",
+            "afterSha256": "4cec238f8a0b528fe99a863ea77b3155b6393b449c8210c8ddda7eebe065015d",
+            "diffRef": "Frozen V2 sourcea1a8e9845154d2c927d4618e4c2d3433a97a9cfe/treeab7bda5a6369d7324ac0014b8ec50a005e59bef4 and exact runtime/canonical patches in private V2 manifest",
+            "rollbackRef": "CANONICAL_MAIL_BROWSER_AUDIT_R3_BASELINE_PRIVATE.json SHA57146dda; actual main05c9/f1cb tree34beforebindings; canonical5beforeblobs/currentoperating preserved; stopnewpurpose/readbackfirst and retainallhistory",
+            "acceptanceRef": "Exact source/security+hosted actual Chromium phone/regression PASS, owner-cookie encryptedCAS/immutablepacket native read, genuine existing coordinator own-tab scheduled semantic read+opaque review; no foreground substitute/continuous claim",
+            "sourceStagingOnlyBeforeCanary": true,
+            "noNewGrantPromptScheduleWorkerSpend": true
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-15T19:55:52.445Z",
+          "evidence": {
+            "manifestSha256": "4cec238f8a0b528fe99a863ea77b3155b6393b449c8210c8ddda7eebe065015d",
+            "reviewScope": "Immutable V2 source, 34runtime+5canonical; hosted UI gate pending because local executable unavailable",
+            "reviewer": "/root/network_recovery_review",
+            "noActivation": true
+          }
         }
       ],
-      "uncertainEffect": null
+      "uncertainEffect": null,
+      "plan": {
+        "target": "Exact34 runtime source paths over main05c9 and separate5canonical targets; existing GS service only",
+        "beforeSha256": "57146dda921406a2718d9c98d307007ebd6b57d81a44dc7fcafed54ae7fc2ee6",
+        "afterSha256": "4cec238f8a0b528fe99a863ea77b3155b6393b449c8210c8ddda7eebe065015d",
+        "diffRef": "Frozen V2 sourcea1a8e9845154d2c927d4618e4c2d3433a97a9cfe/treeab7bda5a6369d7324ac0014b8ec50a005e59bef4 and exact runtime/canonical patches in private V2 manifest",
+        "rollbackRef": "CANONICAL_MAIL_BROWSER_AUDIT_R3_BASELINE_PRIVATE.json SHA57146dda; actual main05c9/f1cb tree34beforebindings; canonical5beforeblobs/currentoperating preserved; stopnewpurpose/readbackfirst and retainallhistory",
+        "acceptanceRef": "Exact source/security+hosted actual Chromium phone/regression PASS, owner-cookie encryptedCAS/immutablepacket native read, genuine existing coordinator own-tab scheduled semantic read+opaque review; no foreground substitute/continuous claim",
+        "sourceStagingOnlyBeforeCanary": true,
+        "noNewGrantPromptScheduleWorkerSpend": true
+      }
     }
   },
   "health": [
