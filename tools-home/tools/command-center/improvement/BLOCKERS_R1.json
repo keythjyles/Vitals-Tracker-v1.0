@@ -149,6 +149,34 @@
         "recordedAt": "2026-12-15T02:09:25.091Z",
         "evidence": "Current commentary reported repeat Trash action after actual restoration and safe primary saved-file delivery; no user action demanded."
       }
+    },
+    {
+      "ref": "DADX-STOCK-GUARD-PERSISTENCE-C8E0697F",
+      "status": "OPEN",
+      "kind": "PROVIDER_PERSISTENCE",
+      "recordedAt": "2026-12-15T03:05:30.114Z",
+      "blockedResult": "Persist deny-selling-when-out-of-stock for four Baseball BBQ variants.",
+      "evidence": "Signed current Command event dadx-stock-persistence-limit-20261215-c8e0697f; original owner and independent review observed CONTINUE after API/native save. Current stocks positive; no observed sold-out sale.",
+      "ownerOrProviderAction": "Existing Engineering/store owner reconcile provider sync and late effects, no repeated blind writes or new owner permission.",
+      "consequence": "Oversell risk if stock reaches zero; store remains open under original owner scope.",
+      "workContinuing": "Existing storefront and authorized catalog work.",
+      "nextCondition": "Actual independent fresh native and API readback of persistent DENY for all four variants.",
+      "resolutionRequires": "Verified sustained persistence or explicit owner cancellation.",
+      "lastSurfaced": null
+    },
+    {
+      "ref": "DADX-PRINTIFY-FUNDING-20261214-09ED9F1D",
+      "status": "OPEN",
+      "kind": "OWNER_SECURE_PAYMENT_SETUP",
+      "recordedAt": "2026-12-15T03:05:30.114Z",
+      "blockedResult": "Manufacturing funding for eight Printify products.",
+      "evidence": "Original signed store launch checkpoint and current stock-limit event report USD0 funding/no card; no new direct provider check.",
+      "ownerOrProviderAction": "Owner securely enters payment method in existing Printify billing; no agent card handling or new spend.",
+      "consequence": "Printify production cannot be verified ready; manual order approval retained.",
+      "workContinuing": "Other supplier/catalog work under existing owners.",
+      "nextCondition": "Verified secure funding setup and fulfillment readiness.",
+      "resolutionRequires": "Actual provider funding readback or explicit cancellation.",
+      "lastSurfaced": null
     }
   ],
   "capabilityLimits": [
