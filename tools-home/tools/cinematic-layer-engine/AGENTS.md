@@ -15,7 +15,13 @@ depth. Keep trials, source, output, recipes, QA and receipts recoverable. Never
 overwrite an original/output or Trash an active family/ancestor. Recipe01 is
 protected. New revisions require new recipe numbers and their own review.
 
-This directory is isolated from existing video tools. It is a CPU CLI engine;
-do not change SxLock/CapLock/CamLock/shared players, runtime services, other task
+This directory is isolated from existing video tools. It is a CPU engine with
+an accessible local web control panel (CONTROL_PANEL.md); maintain actual preview,
+native render, cue, cache, immutable component and recovery behavior. The GUI is
+explicitly owner-authorized. Keep default loopback/private access and do not
+expose media/jobs on the public Internet or claim an always-on hosted worker.
+Freeze loaded Python hashes at server startup, restart after edits, and bind
+each reviewed render to the actual runtime and analysis fingerprints. Continue to
+avoid changing SxLock/CapLock/CamLock/shared players, runtime services, other task
 owners or schedules merely to develop or operate it. Register actual availability
 and limitations on the existing Command catalog; configuration is not execution.

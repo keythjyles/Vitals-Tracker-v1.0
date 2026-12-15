@@ -1,0 +1,126 @@
+{
+  "schema": "GS-Cinematic-Independent-Control-Panel-Review-1",
+  "reviewer": "/root/cinematic_review",
+  "creator": "/root",
+  "status": "PASS_FOR_FUNCTIONAL_PRIVATE_LOCAL_WORKER",
+  "scope": "Accessible graphical control panel connected to actual existing local rendering engine. Source/code, immutable output and supplied actual browser evidence inspected independently. Reviewer did not implement fixes, launch a server or operate a second browser.",
+  "source_sha256s": {
+    "control_panel.py": "11432a8f3bb4a8bdf82eee919db153c287fca84b56f465b56893b64b34e1546e",
+    "cine/render.py": "9568844c6990f1255a52efdd373d74d849926b44ed7a3248e6ee42e65970125a",
+    "cine/qa.py": "4a6436a9cf7e541542012891355fd93bfd5917108ad2700cda97ff45fb91c550",
+    "panel/config.py": "e4e545019d5d98a8358e14e2ac849cbcf08986950543aaa339472a7b7673506f",
+    "panel/cues.py": "94352a458f13d7705e7ac7040b45300125818e4fa15f2a800ffb2ff20262c354",
+    "panel/web/app.js": "7e69cbdb10dfafe9ebf171e429d247b7fa0f538fe758f440ec5ba9e23d3a1fb9",
+    "panel/web/index.html": "85ff456946bc40700c462df8a0bb88b64147d92dc49ba611b5bd0749b0d3ea9f",
+    "panel/web/style.css": "faad48b48830dc2021f42e85564fc08717265597a3002badb45ac65b0ed0164e"
+  },
+  "additional_operator_dependency_files_sha256": {
+    "package.json": "064133990d3d207815f3994c1018d786a3bf72423ceb5f0feb5410165aaa22d0",
+    "requirements.txt": "22e45078ebe96e6d22d7e890080e9d0d9807d8b658e649d129cfe5e30c045127",
+    "README.md": "dc47cfcfaef773647ce0d8c8463244f8a08749693b5f628075aa129b1a976cd0",
+    "PROTOCOL.md": "95e85fca92f0c7f67455893550c891544253f16c1d11d05b3856129ea886fa25",
+    "CONTROL_PANEL.md": "2f6be4ac62cc2285ef0a6600a710fbb18f8c6a74410a1af8132dfe46b641b5f1"
+  },
+  "source_map_all_match_local_bytes": true,
+  "frozen_loaded_python_runtime": "4ced85a47fb07b67efc77497c8dac194493841854bf11aed5392c4e5ac2d0fd8",
+  "frozen_runtime_record_digest_matches": true,
+  "loaded_runtime_files_match_frozen_current_files": true,
+  "resolved_findings": [
+    "Settings, seek and undo invalidate pending playback; stale preview cannot auto-play after a later edit.",
+    "Native submission snapshots project/config/request before awaits and persists the exact request for uncertain-outcome reconciliation.",
+    "Project epochs plus navigation/upload intent tickets protect delayed source-load, analysis, restore and preset responses.",
+    "Worker startup freezes loaded Python identity; before/after runtime and analysis checks reject mid-job changes.",
+    "Preview cache identity binds actual analysis/scene data; interrupted or failed preview attempts use new immutable output paths and superseded queued stills are coalesced.",
+    "Restored scene paths resolve within verified cache, not a stale external absolute path.",
+    "Complete treatment and UI/cue schemas reject protected fields, malformed projects and wrong-source restores.",
+    "Actual packet PTS validation rejects unsupported retiming; source and output timing remain original.",
+    "Pullback/reframe source coverage is supplied conservatively; intentionally stationary lighting treatments are not falsely failed for lacking parallax.",
+    "Resolve cues restore baseline approach as well as background look; integer zero-transition cues retain exact source frame.",
+    "Cue keyboard focus is restored after editing; existing completed download links remain stable during progress updates.",
+    "Finished native history is separate from previews; large-text mobile layout and footer no longer overflow.",
+    "Movement-strength wording and anchor ranges now match actual supported controls."
+  ],
+  "native_output": {
+    "name": "1002_render_d36fc220c902c6c080c355e07053.mp4",
+    "sha256": "2871452c7d08e1255d92523b082ef20ecd45dbb2770421c79de952deec510149",
+    "bytes": 52645674,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "frames": 519,
+    "fps": 25.0,
+    "seconds": 20.76,
+    "preview": false,
+    "original_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871",
+    "original_bytes": 80063933,
+    "byte_identical_to_independently_visually_reviewed1001": true,
+    "visual_samples_seconds": [
+      10.56,
+      11.44,
+      15,
+      20.64
+    ],
+    "visual_findings": "Face, cap, beard, gestures and naturally blurred hand preserved. Controlled emphasis/softening and coherent parallax remain effective; no new blocking visual defect found in samples. Existing estimated-environment limits remain.",
+    "automatic_cues_source_frames": [
+      265,
+      456
+    ],
+    "native_technical_video_checks": {
+      "resolution": true,
+      "source_frame_rate": true,
+      "frame_count": true,
+      "duration": true,
+      "h264": true,
+      "pixel_format": true,
+      "complete_clean_decode": true,
+      "differential_layer_motion": true
+    },
+    "actual_browser_download_file": "/workspace/shared/cinematic-ui-review/1002_download_verified.mp4",
+    "independent_download_sha256": "2871452c7d08e1255d92523b082ef20ecd45dbb2770421c79de952deec510149",
+    "download_bytes_match_native": true
+  },
+  "browser_and_accessibility_evidence": {
+    "actual_screens_inspected": {
+      "mobile-final-full-page-140.jpg": "9ab13399c72a27fe14d6b409b7db46d3ad96c816b02bd7b7dfcfb001be81c952",
+      "mobile-final-controls-footer-140.jpg": "01ac01001874510cd1503e01856cdb58adfbe6645f1028d83a48e88945cd9df5",
+      "mobile-cue-keyboard-focus.jpg": "cc7536b1795e99ea44b3964c252991c23bb13cd5434014867c642217b04ab632",
+      "desktop-comparison-frame325.jpg": "2484f7a1da0204deac67b027664525a0dc4ebe479c61bdffb63f309974a8a9c4"
+    },
+    "phone_widths_pixels": [
+      320,
+      390,
+      430
+    ],
+    "extra_large_text_percent": 140,
+    "findings": "Legible high-contrast controls, large numeric inputs/sliders, visible keyboard focus, wrapped labels, optional Advanced section and fully usable stacked final-render footer in supplied phone-width views. Manual cue266 retains field focus; source-frame325 comparison shows original13.00s with treated360x640 frame.",
+    "comparison_record": {
+      "advancedOpen": false,
+      "after": "/api/projects/475dc5cb74c3c3d280939a7b/files/previews/9000_still_bd2a2707b04eba00125c62ca9a50.jpg",
+      "sourceFrame": "325",
+      "sourceVideoSeconds": 13,
+      "status": "Current frame ready \u00b7 360 \u00d7 640 \u00b7 masks and depth reused",
+      "view": "compare"
+    },
+    "creator_observed_interactions": "Actual accepted-source upload reopens the same bed/cache; undo restores automatic265 after manual266; native MP4 download completes. Reviewer inspected artifacts and matching code rather than driving another browser."
+  },
+  "real_API_acceptance_evidence": {
+    "path": "reviews/UI_ACCEPTANCE_TESTS.json",
+    "sha256": "92c167c2080ad857e767798615deca32323acf02981b32ba2d5c12ecac4917c2",
+    "creator_run_passed": true,
+    "checks_count": 19,
+    "all_recorded_checks_pass": true,
+    "coverage": "Protected bed/audio fields, wrong-bed restore, malformed cues, CSRF origin, traversal, exact native intent dedup, history retention, real cached previews, retry/recovery, cache invalidation, coverage margins, exact cues and unchanged source/cache."
+  },
+  "security_and_preservation_scope": "PASS within local/private-worker boundary: no source rewrite or arbitrary renderer-field injection route; output paths bounded, names rendered as text, same-origin writes/CSP enforced. Application supplies no public Internet authentication and must remain loopback/trusted network or behind existing owner-only authenticated proxy.",
+  "limits": [
+    "Managed local preview requires its worker and is temporary; no always-on public hosting or inactive-worker execution is claimed.",
+    "Draft saves are local checkpoints; durable production copies remain an operator preservation step, not an inferred cloud save.",
+    "Mobile evidence is browser viewport/keyboard testing. Physical Android, TalkBack and recipient-device saving were not observed.",
+    "Automatic cues estimate signal timing, not emotional meaning; every final artistic version still needs exact review.",
+    "Sampled visual review plus exact output identity does not certify every subpixel artifact in all possible source/configuration combinations.",
+    "No audio review, sound production, artwork generation, social publication or new standing worker was performed by this reviewer."
+  ],
+  "blocking_findings": [],
+  "readiness": "Functioning local/private control panel and exact native demonstration pass independent review. Preserve this exact source map, native output, API/browser evidence and project/cache recovery state before integration."
+}

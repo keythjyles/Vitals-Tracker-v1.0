@@ -71,10 +71,15 @@ def validate(source, output, start_frame=0, frames=None):
         trace = json.loads(trace_path.read_text())
         last = trace[-1]["layer_x_px"]
         if "foreground" in last:
+            recipe_path=output.with_suffix('.recipe.json')
+            settings=json.loads(recipe_path.read_text()).get('settings',{}) if recipe_path.exists() else {}
+            requested=abs(settings.get('travel_px',1)*settings.get('intensity',1))>1e-8
             parallax = dict(final_displacements_px=last,
                 foreground_faster=abs(last["foreground"]-last.get("actor", 0)) > abs(last["far"]-last.get("actor", 0)),
+                lateral_motion_requested=requested,
                 observed_status="renderer trace; independent image review is still required")
-            checks["differential_layer_motion"] = parallax["foreground_faster"]
+            if requested:
+                checks["differential_layer_motion"] = parallax["foreground_faster"]
     return dict(schema="GS-Cinematic-Technical-QA-1", output=output.name,
         sha256=sha256(output), bytes=output.stat().st_size, pass_=all(checks.values()),
         **{"pass": all(checks.values())}, checks=checks, audio=audio, parallax=parallax,

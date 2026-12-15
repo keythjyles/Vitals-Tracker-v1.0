@@ -1,0 +1,52 @@
+{
+  "schema": "GS-Cinematic-Control-Panel-Release-1",
+  "tool_id": "GS-TOOL-CINEMATIC-LAYERS",
+  "version": "Control Panel R1",
+  "owner_authorization": "Keyth: develop and deliver a functioning simple accessible graphical control panel, including mobile controls, cached analysis, editable presets/cues, locked accepted components and native rendering.",
+  "code_root": "tools-home/tools/cinematic-layer-engine",
+  "source_fingerprints": "reviews/UI_SOURCE_HASHES.json",
+  "operator_protocol": "CONTROL_PANEL.md",
+  "entry": "python control_panel.py",
+  "backend": "Real CPU Python/FFmpeg engine; local loopback by default",
+  "frontend": "Buildless semantic HTML/CSS/JavaScript; no CDN or artwork generation",
+  "original_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871",
+  "native_demonstration": {
+    "name": "1002_render_d36fc220c902c6c080c355e07053.mp4",
+    "sha256": "2871452c7d08e1255d92523b082ef20ecd45dbb2770421c79de952deec510149",
+    "bytes": 52645674,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "frames": 519,
+    "fps": 25,
+    "seconds": 20.76,
+    "panel_runtime_sha256": "4ced85a47fb07b67efc77497c8dac194493841854bf11aed5392c4e5ac2d0fd8",
+    "byte_identical_to_independently_inspected_1001": true
+  },
+  "verification": [
+    "19 real-source upload/API/cache/lock/recovery/cue checks passed",
+    "Actual five-second reduced-resolution preview and whole-performance native render",
+    "Native MP4 download completed through the actual GUI; copied bytes match SHA256",
+    "320/390/430px phone layouts and 140% text inspected",
+    "Keyboard cue override retains focus; undo restores exact automatic source frame",
+    "Original/treated frame325 comparison uses source time13.00s",
+    "Lighting-only five-second native render passes without demanding lateral movement"
+  ],
+  "independent_review": "reviews/UI_R1_REVIEW.json",
+  "limits": [
+    "Local/private worker must be running; managed session preview is temporary",
+    "No always-on authenticated phone URL or new provider hosting was provisioned",
+    "Physical Android and TalkBack remain unobserved",
+    "Cue suggestions estimate timing from local signals, not emotional meaning",
+    "Existing R1 scene/reconstruction limits require actual artistic review on each new bed",
+    "Source AAC stays locked; composed score replacement remains a separate sound pass"
+  ],
+  "recovery": "Preserve durable data/models/cache directories and source-bound downloaded project. Earlier R1 engine/media and exact runtime snapshots remain retained. Rollback code without deleting originals, caches, drafts or rendered versions.",
+  "adjacent_tools_changed": false,
+  "new_provider_charges": false,
+  "social_publication": false,
+  "independent_review_status": "PASS for functional local/private worker",
+  "independent_review_sha256": "08668535693d3a4d5be173ead6d81d1554a3c5c57f38f26cf79538e2b0e4efb1",
+  "reviewed_code_commit": "0b651f2ebe90474553ed4dad15e6fd52c096978e"
+}
