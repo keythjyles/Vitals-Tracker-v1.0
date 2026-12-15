@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 695,
+  "revision": 696,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22989,7 +22989,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T02:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-021758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -23010,7 +23010,44 @@
         "through": "2026-12-15T03:01:11Z",
         "complete": true,
         "scope": "Command and Recovery calendar"
-      }
+      },
+      "completedAt": "2026-12-15T03:08:20.277Z",
+      "result": {
+        "summary": "Bounded recovery and health checks performed; 67 registered review messages checked without new feedback. Daily activity report Sent and readback verified, private terminal record failed precondition; no duplicate send. New autonomy limits recorded and readback verified. Eight worker statuses checked; no dispatch, publication, spend or schedule changes.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261215-030111",
+          "sourceCommit": "6f863340b59625f67b04112f9b49f3081ce79db6",
+          "jobId": 152228993733,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T03:08:04.429Z",
+          "rev": "01662a377cf7f490000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261215-021758",
+        "healthCommit": "3018b0e7ffe5c843fe306af8121e37ec3959a4ba",
+        "healthReadbackVerified": true,
+        "blockerRegisterCommit": "51fe9837d9dc60483b330822396e4a6b9a5ff3b3",
+        "privateCheckpointRef": "GS-BLUEANGELS-CONSUMER-RECONCILE-20261215-030111",
+        "privateCheckpointReadbackVerified": false,
+        "dailyActivity": {
+          "reportId": "gs-daily-activity-2026-12-14",
+          "sentReadbackVerified": true,
+          "terminalPrivateRecord": "PRECONDITION_FAILED",
+          "receiptRecovery": "Reconcile existing Sent only; no resend."
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 1
+        }
+      },
+      "blockers": [
+        "Private terminal report/cursor checkpoint failed revision precondition after quota limit; no cursor advance for mail.",
+        "Original resource receipt unresolved; Engineering latest reports eight checks and ten held slots.",
+        "New DadX stock persistence/funding and existing Drive lifecycle/report-route limits; no independent repair review."
+      ],
+      "nextCondition": "Reconcile same Sent receipt and private checkpoint; original owners reconcile exact prior effects; reviewed repair before canary. No duplicate send or transfer."
     }
   },
   "dispatches": {
