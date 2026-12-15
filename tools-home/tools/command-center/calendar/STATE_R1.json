@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 739,
+  "revision": 740,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24687,7 +24687,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T07:46:00.119Z",
       "leaseUntil": "2026-12-15T08:06:00.119Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -24728,11 +24728,71 @@
         "started": "2026-12-15T07:46:00.119Z",
         "title": "GS05 private Metricool source 20261215T074600119Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T07:46:59.321Z",
+      "sourceReceipt": {
+        "documentId": "1r5VUDeabjVCeO-WoF0XtZAHiX2QexIGN2SlL3x0k0pw",
+        "title": "GS05 private Metricool source 20261215T074600119Z",
+        "revision": "AHj4eMT5a7foAkim2lYaLOfKgSHxXoIvNQSjUKSb-2emkQlZcb_DbYKo7gzd3zWgaqrQLgLZaRxnUxLsanMD2BnDNmZfW_AXfBx6EFDwPQ8",
+        "started": "2026-12-15T07:46:00.119Z",
+        "observedAt": "2026-12-15T07:46:25.748Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T07:46:24.171Z",
+          "instagram": "2026-12-15T07:46:25.748Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "fadbdc2992575fea7095d5d6e522c9a060412ce8bd9a45afe4427397492205b0",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "previousReportedQty": 84525,
+        "validViewRows": 164,
+        "matched": 162,
+        "matchedCurrent": 89055,
+        "matchedPrior": 84525,
+        "gain": 4530,
+        "elapsedObservationMinutes": 112.69573333333334,
+        "vpm": 40.196730310996685,
+        "newlyReturnedRows": 2,
+        "newlyReturnedViews": 687,
+        "rawResponsesUnchanged": false,
+        "limit": "FB no rows; unknown activity. Reporting window extended to Dec15 Central; matched rows only for gain; provider catch-up/freshness unverified."
+      },
+      "result": "Two due FB/IG queries saved in sole-owned native source; exact readback verified. IG 162 matched rows +4530 views over 112.70 minutes; two newly returned rows total687; no Facebook rows. Current live policy/catalog read and applied. Existing mail-health change already independently reviewed, no competing rollout.",
+      "blockers": [
+        "Facebook organic coverage, tracker ingestion, independent review, recipient download and native advertising suspension unverified.",
+        "Shared Operations prior revision-protected append failure persists; current metadata-only selector returned HTTP400, no append attempted."
+      ],
+      "nextCondition": "Existing Engineering/coordinator reconcile intake and native coverage; no replay of previous failed method use or protected append.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "sharedOperations": {
+        "status": "READ_ONLY_METADATA_SELECTOR_FAILED",
+        "reason": "HTTP400 legacy body field mask incompatible with tabs; no write attempted. Source and this CAS checkpoint preserve result."
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-064700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-064700",
+        "delivery": "PREPARED_NOT_SENT"
       }
     }
   },
