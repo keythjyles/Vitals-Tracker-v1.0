@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 672,
+  "revision": 673,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24269,7 +24269,7 @@
   "targetDispatches": {
     "6b0d936a65a48191bdf9d232a41e426e": {
       "reservationId": "gs002-recovery-r105-20261215-001758",
-      "state": "DISPATCH_REQUESTED",
+      "state": "COMPLETE_INLINE",
       "actionId": "recovery",
       "slotKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T00:17:58.000Z",
       "eventId": "92c5b75399c240fc9dccade3cb858d44_20261214",
@@ -24384,7 +24384,29 @@
         "result": "One guarded existing-task invocation returned work to the current actual GS00 chat. Current actor performed bounded network health/policy/configuration reads under its own identity. No target worker RUNNING/DONE claim, background wake, future daily/weekly execution, provider send, publication or spending was performed.",
         "nextCondition": "Existing scheduled coordinator executes its own eligible next run; actual adoption is verified separately. Preserve this terminal invocation and do not replay it."
       },
-      "scope": "One eligible coordinator recovery invocation only; no target identity or provider effects."
+      "scope": "One eligible coordinator recovery invocation only; no target identity or provider effects.",
+      "nativeInvocation": {
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true
+      },
+      "nativeAfterRun": {
+        "id": "9aa0fc37-7cd0-832b-a2bc-18c780fe46c9",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-14T23:17:58Z",
+        "started_at": "2026-12-14T23:33:54.881225Z",
+        "completed_at": "2026-12-14T23:45:07.730523Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b170e84-74d8-83ea-9751-92f3f0fb80de"
+        }
+      },
+      "nativeRunChanged": false,
+      "outcome": "BACKGROUND_ACTIVATION_NOT_ESTABLISHED",
+      "executionMode": "INLINE_SUPPORT",
+      "completedAt": "2026-12-15T00:49:38.715Z",
+      "result": "Actual run_now returned inline instructions. Bounded recovery reads of five Calendar domains, Command, improvement state and actual Resource/Storage/Coordinator native statuses by current engineering actor. No coordinator identity or own target execution assumed. No provider effect. Shared operations document read returned HTTP429 quota; original private receipt not verified.",
+      "nextCondition": "Existing coordinator actual run or new capability evidence; do not replay this reservation."
     },
     "Automation_c245a99b58bc8191afc935720dc544c1": {
       "reservationId": "coord-resources-recovery-20261213-012326",
