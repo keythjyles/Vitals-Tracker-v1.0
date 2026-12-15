@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 797,
+  "revision": 798,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26892,7 +26892,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T13:54:29.319Z",
       "leaseUntil": "2026-12-15T14:14:29.319Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -26941,11 +26941,73 @@
         "started": "2026-12-15T13:54:29.319Z",
         "title": "GS05 private Metricool source 20261215T135429319Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T13:55:18.049Z",
+      "sourceReceipt": {
+        "documentId": "1W6m20QEsDuJlTzhdq8mCZpEV5c5PAdaGvKYl1QfaRaU",
+        "title": "GS05 private Metricool source 20261215T135429319Z",
+        "revision": "AHj4eMSS_RpodlM5bD7RMUe3QBWrjiUa6AzA15UcfMmWkpkJP7jWtD8e7djvMDMPnhTlavEnjKFyYM13eoGPY-Du2wCvPUvJsU_kdsWPC1A",
+        "started": "2026-12-15T13:54:29.319Z",
+        "observedAt": "2026-12-15T13:55:13.803Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T13:55:12.216Z",
+          "instagram": "2026-12-15T13:55:13.803Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "096b087d4ce16e013a7711b6656db2eb57bfbae764ee5bd277691c1450b61430",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "validViewRows": 164,
+        "previousReportedQty": 89742,
+        "matched": 164,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 60.283833333333334,
+        "vpm": 0,
+        "newlyReturnedRows": 0,
+        "newlyReturnedViews": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "FB Reel rows absent; actual native reporting time and audience activity unknown."
+      },
+      "sharedOperations": {
+        "status": "FULL_TEXT_READ_VERIFIED_NO_WRITE",
+        "paragraphs": 1965,
+        "chars": 1533293,
+        "revision": "AHj4eMRbm4VLOZXMxnzkpbhyupNStEMH7qDUdqlfh-p0OrPH7u-Cgl4Nmts7byTo-a6UC1gBLaXrI2UugCa63qReLhpmpYoiPKCJBY3fhSo",
+        "reason": "Prior source 429 recovered; prior protected-write defect remains, no blind write retry."
+      },
+      "result": "Two authorized FB/IG source queries preserved with exact native text and private destination readback; matched IG 89742 unchanged. Original prior two board receipts verified. Current policy/catalog and improvement state used. No active change or bound review.",
+      "blockers": [
+        "Facebook coverage, tracker ingestion, recipient download, independent review and native advertising suspension remain unverified.",
+        "Prior Shared Operations protected write defect unresolved; current full text read succeeded."
+      ],
+      "nextCondition": "Existing owners reconcile source intake/native coverage and lossless private record repair; retain source and original effect IDs.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-134700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-134700",
+        "delivery": "PREPARED"
       }
     }
   },
