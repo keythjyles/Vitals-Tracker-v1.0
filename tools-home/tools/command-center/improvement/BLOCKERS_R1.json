@@ -177,6 +177,21 @@
       "nextCondition": "Verified secure funding setup and fulfillment readiness.",
       "resolutionRequires": "Actual provider funding readback or explicit cancellation.",
       "lastSurfaced": null
+    },
+    {
+      "ref": "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73",
+      "status": "OPEN",
+      "kind": "PROVIDER_PERSISTENCE",
+      "recordedAt": "2026-12-15T04:35:36.636Z",
+      "blockedResult": "Durable revision-protected production-feedback claim and daily-report terminal checkpoint in existing private operations record.",
+      "evidence": "Fresh native read followed by guarded update returned HTTP400 FAILED_PRECONDITION; Engineering and Resource original results independently reproduce the defect. Current genuine follow-up has no successful claim; original source is retained at provider. Sanitized health receipt GS-HEALTH-COORD-20261215-041758, verified commit 9b813bffe54720e0e72ea9e734f6b31865b7c483.",
+      "ownerOrProviderAction": "Existing communications and Engineering owners reconcile exact original operation and independently review a supported durable correction; no owner permission request.",
+      "consequence": "No safe duplicate-proof acknowledgment/action or private cursor advance until claim succeeds; original daily report Sent proof remains separately verified.",
+      "workContinuing": "Read-only reconciliation, existing authorized independent work, health and Command check-ins.",
+      "nextCondition": "A fresh revision-protected claim/receipt succeeds with independent private readback and duplicate-suppression regression.",
+      "resolutionRequires": "Actual successful exact claim/terminal persistence and independent representative acceptance, or explicit cancellation.",
+      "acknowledgedAt": null,
+      "lastSurfaced": null
     }
   ],
   "capabilityLimits": [
