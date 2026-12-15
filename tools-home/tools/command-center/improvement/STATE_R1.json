@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 31,
+  "revision": 32,
   "activeChange": "GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -241,7 +241,7 @@
       "problemRef": "Actual current task prompts omit Trash/Drafts; original private write failure can suppress follow-through/alerts; metadata audit and independent review retained",
       "observedAt": "2026-12-15T07:32:38.603Z",
       "leaseUntil": "2026-12-15T08:32:38.603Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -291,6 +291,18 @@
             },
             "canaryTarget": "New reviewed mail-health procedure and ONE existing hourly mail prompt; no schedule/identity/trigger change",
             "effectIntentRef": "GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3-CANARY-1: save exactpolicy, fresh old task comparison, exact prefix update, independent readback"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-15T07:37:20.690Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "7b049137f5c156d29b9cc473251e59f2781a74f45a314ffae64ffb229a8a3fb9",
+            "readbackRef": "Independent live GitHub policy blob01c05b1cd84dd66871d57a157a91393bf0607cbf exactebd95bb5... plus independent automations.peek hourly prompt5071542376...; actual reviewer/root/network_recovery_review. mail_health_hourly_readback_private.json retained",
+            "executionRef": "Actual manually executed provider5mailbox metadata paging under reviewed procedure; exact private audit receipt and independent120checks. Configuration, not unattended adoption, is canary scope.",
+            "effectIntentRef": "GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3-ROLLOUT-1: update only2remaining prompt fields and canonicalOP newestscope block with fresh expectedbaseline; independently reopen destinations; preserve all old settings and in-flight original input; native write/GSreader/adoption gaps stay OPEN"
           }
         }
       ],
