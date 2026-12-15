@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 839,
+  "revision": 840,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28547,7 +28547,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T18:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-181758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -28565,7 +28565,36 @@
         "through": "2026-12-15T18:33:49Z",
         "complete": true
       },
-      "scope": "Bounded coordinator recovery; no replay of unresolved effects"
+      "scope": "Bounded coordinator recovery; no replay of unresolved effects",
+      "result": {
+        "summary": "Bounded recovery performed. Previous original receipt verified; current board read verified. R2 typed audit canary accepted and readback verified, remains SCANNING; original owner reports recurring Trash and incomplete positive packet gate. Direct lifecycle check inconclusive. Mail watcher did not substantiate comprehensive coverage; 74 targeted messages no post-cutoff feedback; Dec14 Sent confirmed, no duplicate. Separate hosted CI dependency HTTP403 independently verified, tests skipped. Resource 24 checks/2549s/25 held slots. Health and blocker records verified.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-181758",
+        "healthBlob": "e09afccc71e272590b774e9cc8ac8002f09801cd",
+        "healthReadbackVerified": true,
+        "blockerBlob": "dd5f0631ad544e7646d375bb77a8904d26b695f3",
+        "boardRead": {
+          "commit": "01256d35eeafcb47bd34d15ac61a7282e215f0d9",
+          "jobId": 152801348452,
+          "rev": "01662b06738df270000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-181758",
+          "sourceCommit": "e9ba2c36a34dcf97d8d37fa2072d274d3a0eff83",
+          "blob": "ea3b11c81fd6084132c81e0720ce6b7fd9615502",
+          "runId": 49617443529,
+          "jobId": 152803271927,
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Original repair owner reconciles recurring Trash writer and completes positive packet and unattended acceptance; Engineering resolves hosted CI dependency; retain original claims and Resource receipt.",
+      "completionTimeBasis": "After actual observed reads and immutable check-in request readback; exact final wall-clock unavailable."
     }
   },
   "dispatches": {
@@ -31214,7 +31243,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T18:30:49Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T17:33:49Z",
+    "recovery": "2026-12-15T18:33:49Z",
     "turkey": "2026-12-15T16:47:01Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T17:38:33Z",
