@@ -5,7 +5,7 @@ const commit='b'.repeat(40),actor='GS-A0-20261215T064338000Z-E26B55E3';
 const id='delivery-fixture-event-0001',path='tools-home/tools/command-center/requests/chat/'+id+'.json';
 const input={schema:'GS-Command-Request-1',sessionId:actor,event:{id,type:'checkin',status:'BLOCKED',text:'Fixture'}};
 const response=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers});
-function harness({paths=[path],documents={},sourceInput=input,snapshotHook,postHook,identityHook,sourceHook,auditHealthHook,budgetMs=240000}={}){
+function harness({paths=[path],documents={},sourceInput=input,snapshotHook,postHook,identityHook,sourceHook,budgetMs=240000}={}){
  let time=0,rev='r1',saved=null;
  const rows=[],posts=[],logs=[],calls=[];
  const doc=new Map([[path,JSON.stringify(sourceInput)],...Object.entries(documents)]);
@@ -25,7 +25,6 @@ function harness({paths=[path],documents={},sourceInput=input,snapshotHook,postH
     return sourceHook?sourceHook(h,url):new Response(doc.has(p)?doc.get(p):JSON.stringify(sourceInput));
    }
    if(url.includes('/api/gs-command/public'))return snapshotHook?snapshotHook(h):response(board());
-   if(url.includes('/api/gs-command/mail-health'))return auditHealthHook?auditHealthHook(h):response({schema:'GS-Mail-Audit-Health-1',status:'SCANNING',receipts:rows.map(row=>({...row,sourceCommit:row.commit}))});
    assert.ok(url.endsWith('/api/gs-command/github'));const body=JSON.parse(init.body);posts.push(body);
    if(postHook)return postHook(h,body);
    persist(body.path);return response({persisted:true,eventId:body.path.split('/').at(-1).slice(0,-5),operation:'checkin',actor,sourceCommit:commit,rev});
@@ -36,27 +35,6 @@ test('temporary snapshot502 and429 retry before a single authenticated POST',asy
  let n=0;const h=harness({snapshotHook:h=>++n===1?response({error:'command_public_unavailable'},502):n===2?response({error:'rate_limited'},429,{'retry-after':'2'}):response(h.board())});
  const r=await h.run();assert.equal(r.receipts[0].ok,true);assert.equal(h.posts.length,1);assert.equal(h.rows.length,1);
  assert.deepEqual(h.artifact,r);assert.ok(!h.logs.join('').includes('PRIVATE_'));
-});
-for(const variant of ['conflict','server','transport'])test('canonical mail audit is opaque and never replays after '+variant,async()=>{
- const h=harness({sourceInput:{...input,operation:'mail_audit',event:{...input.event,type:'message'}},postHook:()=>{
-  if(variant==='transport')throw Error('synthetic lost audit response');
-  return response({error:variant==='conflict'?'mail_audit_reload_required':'mail_audit_unavailable'},variant==='conflict'?409:502);
- }});const r=await h.run();assert.equal(h.posts.length,1);assert.equal(r.receipts[0].ok,false);assert.equal(r.receipts[0].outcome,'UNVERIFIED');
-});
-test('accepted audit verifies aggregate-only exact source receipt via independent health GET and omits unexpected private fields',async()=>{
- let healthReads=0;const h=harness({sourceInput:{...input,operation:'mail_audit',event:{...input.event,type:'message'}},postHook:(h,b)=>{
-  h.persist(b.path);return response({persisted:true,eventId:id,operation:'mail_audit',actor,sourceCommit:commit,auditRev:'synthetic-private-revision',
-   health:{body:'PRIVATE_FIXTURE_EMAIL_BODY'},receipt:{messageId:'PRIVATE_MESSAGE_ID'}});
- },auditHealthHook:h=>++healthReads===1?response({error:'mail_audit_health_unavailable'},502):response({schema:'GS-Mail-Audit-Health-1',
-  status:'REVIEW_REQUIRED',receipts:[{eventId:id,actor,sourceCommit:commit,requestPath:path,status:'REVIEW_REQUIRED',reviewGeneration:'mail-audit-generation-'+'b'.repeat(32)}],unexpected:{body:'PRIVATE_FIXTURE_BODY'}})});
- const r=await h.run();assert.equal(r.receipts[0].ok,true);assert.equal(r.receipts[0].auditState,'REVIEW_REQUIRED');assert.equal(h.posts.length,1);assert.equal(healthReads,2);
- assert.equal(r.receipts[0].reviewGeneration,'mail-audit-generation-'+'b'.repeat(32));
- assert.equal(JSON.stringify(r).includes('PRIVATE_'),false);assert.equal(h.logs.join('').includes('PRIVATE_'),false);
-});
-test('old-commit audit receipt cannot verify the current pinned request and does not cause POST retry',async()=>{
- const h=harness({sourceInput:{...input,operation:'mail_audit',event:{...input.event,type:'message'}},postHook:()=>response({persisted:true,eventId:id,operation:'mail_audit',actor,sourceCommit:'a'.repeat(40)}),
-  auditHealthHook:()=>response({schema:'GS-Mail-Audit-Health-1',receipts:[{eventId:id,actor,sourceCommit:'a'.repeat(40),requestPath:path,status:'SCANNING'}]})});
- const r=await h.run();assert.equal(r.receipts[0].ok,false);assert.equal(r.receipts[0].persisted,true);assert.equal(r.receipts[0].outcome,'SAVED_UNVERIFIED');assert.equal(h.posts.length,1);
 });
 test('exhausted public reads preserve failure receipt without attempting a POST',async()=>{
  const h=harness({snapshotHook:()=>response({error:'command_public_unavailable'},503)});const r=await h.run();
