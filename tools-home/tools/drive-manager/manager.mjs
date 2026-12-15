@@ -27,6 +27,7 @@ async function api(path,{method='GET',data,headers={},body,signal}={}){
 const write=(path,data)=>api(path,{method:'POST',data,headers:{'x-request-id':crypto.randomUUID()}});
 function setConnection(connected,account={}){
  state.connected=connected;$('workspace').hidden=!connected;$('connectInfo').hidden=connected;$('connect').hidden=connected;$('disconnect').hidden=!connected;
+ $('mailRecovery').hidden=!connected||account.email!=='kjiles71@gmail.com';
  $('accountText').textContent=connected?'Connected · '+account.email:'Your files stay private. Connect your Google Drive account.';
  if(connected){state.email=account.email;state.pins=read(key('pins'),[]);state.history=read(key('history'),[]);renderPins();renderActivity();}
  else{state.selected.clear();$('selection').hidden=true;}
@@ -48,6 +49,64 @@ function renderActivity(){
  }
 }
 function record(action,result,label){state.history.unshift({key:crypto.randomUUID(),at:new Date().toISOString(),action,before:result.before,after:result.after,label});state.history=state.history.slice(0,30);save(key('history'),state.history);renderActivity();}
+async function mailRecovery(){
+ const body=showDialog('Mail record protection'),epoch=dialogEpoch;
+ body.append(node('p','Protects the selected document’s text, title and comments. The owner can remove protection; it does not prevent moving, sharing or placing the file in Trash.','dialog-note'));
+ const label=node('label','Recovery record','field'),select=node('select');
+ for(const [record,title] of [['canary','Isolated test copy'],['archive','Frozen source backup'],['original','Original shared operations record']]){const option=node('option',title);option.value=record;select.append(option);}
+ label.append(select);body.append(label);const info=node('div',undefined,'mail-protection-readback'),status=node('p');status.setAttribute('role','status');body.append(status,info);
+ let inspected=null;
+ const pendingKey=id=>key('mailProtection.'+id);
+ function persist(id,value){const k=pendingKey(id),bytes=JSON.stringify(value);localStorage.setItem(k,bytes);if(localStorage.getItem(k)!==bytes)throw Error('The protection intent could not be saved on this device. No request was sent.');}
+ function pending(id){try{return JSON.parse(localStorage.getItem(pendingKey(id))||'null');}catch{throw Error('The saved protection intent needs reconciliation before another change.');}}
+ function render(){
+  info.replaceChildren();const result=inspected;if(!result){dialogActions([button('Close',closeDialog),button('Inspect current record',inspect,'primary')]);return;}
+  const item=result.item,p=item.appProperties||{},r=item.contentRestrictions||[],held=r.length===1&&r[0].readOnly&&r[0].ownerRestricted&&p.gsMLState==='APPLIED'&&p.gsMLAction==='lock'&&r[0].reason==='GS mail recovery content protection / '+p.gsMLId+' / '+p.gsMLHash;
+  info.append(node('h3',item.name));const details=node('dl');
+  for(const [name,value] of [['Original ID',item.id],['Version',item.version],['Location',item.trashed?'In Trash':'Active'],['Read only',r.some(x=>x.readOnly)?'Yes':'No'],['Owner restricted',r.some(x=>x.ownerRestricted)?'Yes':'No'],['Protection reason',r.map(x=>x.reason||'').filter(Boolean).join('; ')||'None']]){details.append(node('dt',name),node('dd',value));}
+  info.append(details);const evidence=node('details'),receipt=node('pre',JSON.stringify(result,null,2));evidence.append(node('summary','Inspected protection receipt'),receipt);info.append(evidence);
+  let prior=pending(item.id);
+  if(prior&&prior.state!=='APPLIED'&&p.gsMLId===prior.requestId&&p.gsMLState==='APPLIED'&&p.gsMLAction===prior.input.action&&p.gsMLBefore===prior.input.expected.fingerprint&&(prior.input.action==='lock'?held:!r.length)){persist(item.id,{...prior,state:'APPLIED',receipt:result});prior=pending(item.id);}
+  const unresolved=prior&&prior.state!=='APPLIED'||p.gsMLState==='INTENT';
+  const actions=[button('Close',closeDialog),button('Inspect current record',inspect)];
+  if(unresolved)status.textContent='An earlier protection result is unresolved. Inspection only; the request will not be repeated.';
+  else if(item.trashed)status.textContent='This exact record is in Trash. Restore only the intended isolated copy before testing protection.';
+  else if(!result.writePreconditionAvailable)status.textContent='Drive did not supply an atomic write precondition. Inspection only.';
+  else{
+   status.textContent='Current provider metadata inspected. Each change saves an intent and verifies its own readback.';
+   if(!r.length&&item.capabilities?.canModifyOwnerContentRestriction===true)actions.push(button('Protect this record',()=>change('lock'),'primary'));
+   else if(held&&item.capabilities?.canRemoveContentRestriction===true)actions.push(button('Remove this GS protection',()=>change('unlock')));
+   else status.textContent='An existing restriction or missing permission prevents a protection change. Existing restrictions are preserved.';
+  }
+  dialogActions(actions);
+ }
+ async function inspect(){
+  if(state.busy)return;setBusy(true);status.textContent='Inspecting current provider metadata…';
+  try{const record=select.value,result=await api('mail-protection?record='+encodeURIComponent(record));if(epoch!==dialogEpoch||record!==select.value)return;inspected=result;render();}
+  finally{setBusy(false);}
+ }
+ async function change(action){
+  if(state.busy||!inspected)return;
+  const result=inspected,id=result.item.id,p=result.item.appProperties||{},requestId=crypto.randomUUID();
+  const input={record:result.record,action,expected:result.expected,...(action==='unlock'?{heldRequestId:p.gsMLId,heldHash:p.gsMLHash}:{})};
+  const prior=pending(id);if(prior&&prior.state!=='APPLIED')throw Error('Reconcile the earlier protection intent before another request.');
+  // Persist and read back BEFORE sending. A timeout/reload never creates a new
+  // request ID for an uncertain effect; Inspect only reconciles provider state.
+  persist(id,{requestId,input,state:'SENDING',at:new Date().toISOString()});
+  setBusy(true);select.disabled=true;status.textContent='Saving and verifying this exact protection request…';
+  try{
+   const saved=await api('mail-protection',{method:'POST',data:input,headers:{'x-request-id':requestId}});
+   if(saved.operation?.state!=='APPLIED'||saved.operation.requestId!==requestId)throw Error('The current protection result has not verified. Inspect this same request.');
+   persist(id,{requestId,input,state:'APPLIED',receipt:saved,at:new Date().toISOString()});inspected=saved;render();
+  }catch(error){
+   persist(id,{requestId,input,state:'UNKNOWN',at:new Date().toISOString()});
+   status.textContent=error.message+' The request was not repeated. Use Inspect current record.';
+   dialogActions([button('Close',closeDialog),button('Inspect current record',inspect)]);throw error;
+  }finally{select.disabled=false;setBusy(false);}
+ }
+ select.addEventListener('change',()=>{inspected=null;info.replaceChildren();status.textContent='Inspect the selected record before any change.';render();});
+ render();
+}
 async function undo(entry){
  const current=(await api('item?id='+encodeURIComponent(entry.after.id))).item;
  const fields=entry.action==='rename'?['name']:entry.action==='move'?['parents']:['trashed'];
@@ -203,6 +262,7 @@ $('clearSelected').addEventListener('click',()=>{state.selected.clear();render()
 $('newFolder').addEventListener('click',newFolder);$('pinCurrent').addEventListener('click',()=>state.location&&pin(state.location.item));$('copyLocation').addEventListener('click',()=>copyLink(state.location?.item||{id:state.folder,mimeType:FOLDER}).catch(showError));$('restoreLocation').addEventListener('click',()=>restore([state.location.item]).catch(showError));
 $('upload').addEventListener('click',()=>$('uploadInput').click());$('uploadInput').addEventListener('change',()=>{const files=[...$('uploadInput').files];$('uploadInput').value='';uploadFiles(files).catch(showError);});
 $('dialogClose').addEventListener('click',closeDialog);$('dialog').addEventListener('cancel',e=>{if(state.busy)e.preventDefault();else dialogEpoch++;});
+$('mailRecovery').addEventListener('click',()=>mailRecovery().catch(showError));
 $('disconnect').addEventListener('click',async()=>{try{await api('disconnect',{method:'POST'});setConnection(false);}catch(e){showError(e);}});
 async function start(){
  const params=new URLSearchParams(location.search),connection=params.get('connection');

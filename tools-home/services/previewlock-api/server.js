@@ -15,6 +15,7 @@ import {createStorageRuntime,createStorageStore} from './storage-runtime.mjs';
 import {createCommandAuth} from './gs-command-auth.mjs';
 import {handleCommandImport} from './gs-command-import.mjs';
 import {handleGsGmail} from './gs-gmail-route.mjs';
+import {handleGsGmailOwner} from './gs-gmail-owner-route.mjs';
 import {createGsGmail} from './gs-gmail.mjs';
 import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
 import {createCommunications} from './gs-comms.mjs';
@@ -70,6 +71,7 @@ const derivativeStore=createDerivativeDropboxStore(token);
 const storageProtectionStore=createStorageStore(token);
 const activeFamilyHolds=JSON.parse(readFileSync(new URL('../../tools/command-center/methods/examples/ACTIVE_PRODUCTION_FAMILIES_R1.json',import.meta.url),'utf8'));
 const driveManager=createDriveManager({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
+ mailRecoverySources:process.env.GS_MAIL_SOURCE_PROTECTION_JSON,
  getProductionFamilyProtection:async({email})=>{
   const [{state},{record}]=await Promise.all([derivativeStore.readState(),storageProtectionStore.read()]),snapshot=productionProtectionSnapshot(state);
   const holds=activeFamilyHolds.families.filter(f=>f.ownerEmail===email&&f.active===true);
@@ -94,6 +96,7 @@ const server=http.createServer(async(req,res)=>{
  if(await commandAuth.route(req,res,u))return;
  if(await derivativeRoute(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
+ if(await handleGsGmailOwner(req,res,u,{authenticate:commandAuth.authenticate,gmail:gsMailbox}))return;
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
  if(await performanceDriveSource.route(req,res,u))return;

@@ -4,6 +4,7 @@ import {createReadStream,createWriteStream} from 'node:fs';
 import {pipeline} from 'node:stream/promises';
 import {Transform} from 'node:stream';
 import {Readable} from 'node:stream';
+import {createMailDriveProtection, MAIL_PROTECTION_FIELDS, MailDriveProtectionError} from './gs-mail-drive-protection.mjs';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3/';
 const SCOPE = 'https://www.googleapis.com/auth/drive';
@@ -20,7 +21,7 @@ export class DriveManagerError extends Error {
  constructor(status, message) { super(message); this.status = status; }
 }
 
-export function createDriveManager({key, clientId, clientSecret, baseURL = 'https://gs-previewlock-api.onrender.com', allowedEmails = ['kjiles71@gmail.com', 'keythjyles2@gmail.com'], fetcher = fetch, clock = Date.now, getProductionFamilyProtection}) {
+export function createDriveManager({key, clientId, clientSecret, baseURL = 'https://gs-previewlock-api.onrender.com', allowedEmails = ['kjiles71@gmail.com', 'keythjyles2@gmail.com'], fetcher = fetch, clock = Date.now, getProductionFamilyProtection, mailRecoverySources}) {
  const origin = new URL(baseURL).origin;
  // Reuse the registered callback, without changing the existing audio/Field Guide flows.
  const callback = origin + '/oauth/google/callback';
@@ -89,7 +90,7 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
   if (typeof value !== 'string' || !value.trim() || value.length > 255 || /[\x00-\x1f\x7f]/.test(value)) throw new DriveManagerError(400, 'Enter a name of 1 to 255 characters.');
   return value.trim();
  }
- async function google(auth, path, {method = 'GET', parameters = {}, body, headers = {}} = {}) {
+ async function google(auth, path, {method = 'GET', parameters = {}, body, headers = {}, withMetadata = false} = {}) {
   const url = new URL(path, DRIVE);
   if (url.origin !== new URL(DRIVE).origin || !url.pathname.startsWith('/drive/v3/')) throw new DriveManagerError(400, 'Invalid Drive operation.');
   for (const [k, v] of Object.entries(parameters)) if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v));
@@ -100,7 +101,17 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
    const message = response.status === 404 ? 'Google Drive could not find this item in the connected account.' : response.status === 403 ? 'This account does not have permission for that action.' : response.status === 429 ? 'Google Drive is busy. Wait a moment, then refresh.' : 'Google Drive did not complete the request. Refresh to check the current result.';
    throw new DriveManagerError([401,403,404,409,429].includes(response.status) ? response.status : 502, reason === 'insufficientPermissions' ? 'Reconnect and approve full Drive management access.' : message);
   }
-  return response.status === 204 ? {} : response.json();
+  const result = response.status === 204 ? {} : await response.json();
+  return withMetadata ? {item: result, etag: response.headers.get('etag')} : result;
+ }
+ function mailProtection(auth) {
+  const parameters = {fields: MAIL_PROTECTION_FIELDS, supportsAllDrives: true};
+  return createMailDriveProtection({
+   sources: mailRecoverySources,
+   read: fileId => google(auth, 'files/' + fileId, {parameters, withMetadata: true}),
+   patch: (fileId, etag, body) => google(auth, 'files/' + fileId, {method: 'PATCH', parameters,
+    headers: {'if-match': etag}, body, withMetadata: true})
+  });
  }
  const file = (auth, fileId) => google(auth, 'files/' + id(fileId, true), {parameters: {fields: FILE_FIELDS, supportsAllDrives: true}});
  async function lineage(auth, current) {
@@ -309,6 +320,14 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
     const item=await file(auth,id(url.searchParams.get('id'),true));
     return json(res,200,{item,path:await lineage(auth,item)});
    }
+   if (path === '/api/drive-manager/mail-protection' && req.method === 'GET')
+    return json(res,200,await mailProtection(auth).inspect(auth.email,url.searchParams.get('record')));
+   if (path === '/api/drive-manager/mail-protection' && req.method === 'POST') {
+    const input = await data(req);
+    // Do not use the generic resolved-promise cache: every duplicate must read
+    // current provider state before asserting a protection outcome.
+    return json(res,200,await mailProtection(auth).change(auth.email,req.headers['x-request-id'],input));
+   }
    if (path === '/api/drive-manager/files' && req.method === 'GET') {
     const view=url.searchParams.get('view')||'folder', query=(url.searchParams.get('query')||'').trim();
     if (!['folder','all','recent','starred','trash','shared'].includes(view)||query.length>500) throw new DriveManagerError(400,'Choose a valid view or shorter search.');
@@ -377,8 +396,9 @@ export function createDriveManager({key, clientId, clientSecret, baseURL = 'http
    return json(res,404,{error:'This Drive Manager operation was not found.'});
   } catch(error) {
    if(res.headersSent){res.destroy();return true;}
-   const status=error instanceof DriveManagerError?error.status:502;
-   return json(res,status,{error:error instanceof DriveManagerError?error.message:'Drive Manager could not complete this request. Refresh to check the result.'},status===401?{'set-cookie':clearCookie}:{});
+   const known=error instanceof DriveManagerError||error instanceof MailDriveProtectionError;
+   const status=known?error.status:502;
+   return json(res,status,{error:known?error.message:'Drive Manager could not complete this request. Refresh to check the result.'},status===401?{'set-cookie':clearCookie}:{});
   }
  }
  // Internal adapter only: reuse the owner's existing encrypted Drive session.
