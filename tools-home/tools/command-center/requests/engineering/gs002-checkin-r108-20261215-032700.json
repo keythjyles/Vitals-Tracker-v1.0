@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-r108-20261215-032700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "R108 own 03:27Z eligible Calendar slot claimed CAS 2e5554f878f7a8f1d362b287d799c80b887d9c5a, immutable readback 81795f01b11c75222e049ce6fc83c45df23bf1e7; actual confirmed private Calendar instance and cadence checked. R107 persisted/readback true in job 152213457814 and current board receipt, lastCheckin 02:34:27.330Z. Current Command read exact PUSH job 152239939546, rev 01662a3ca955ba30000000338214c31; canonical policy fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569, Methods 1.1.0 read and applied. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state 849f5564fd81ee7da62663a99fa93210442f21a8 revision17 activeChange null, previous acceptance pending. Original GS002 implementation owner PAUSED; exact reviewed repair not assigned. Native run-state reads for own, coordinator and Resource returned HTTP404 in this actual context; no dispatch. Material cross-case evidence: coordinator's latest terminal Calendar record states an independently read-back Sent report but private terminal record PRECONDITION_FAILED, after quota issue; original intent remains no-resend, no cursor advance. This corroborates need for separately durable effect receipts and CAS-safe finalization across existing private operations, not authority to send again or write another owner's receipt. Shared operations read 1,532,208 chars, no measured cost saving. R107 state-only commit ac35ba97e5d83b67c0e7d02ea7b0fadad89d5df0 run 49447624012 job 152212822601 now SUCCESS, confirms FFmpeg, full service tests and Chromium browser regression; request-only R108 read test skipped as designed. Current workflow path classifier reproduced by source read. No repair rollout, publication, spend, deployment, or native invocation. Existing holds applied.",
+    "blockers": "Original Resource claim remains RECONCILE; original implementation PAUSED, no independently reviewed exact candidate assigned. Prior rollout acceptance pending; native automation status access HTTP404.",
+    "nextAction": "Coordinator/original receipt owners reconcile same original effects, no replay; route exact reviewed receipt-finalization or CI classification candidate under existing owner scope. Preserve original stops and all approval gates."
+  }
+}
