@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 893,
+  "revision": 894,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30446,31 +30446,30 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-224700",
         "checkinEvent": "gs05-calendar-checkin-20261215-224700",
-        "delivery": "PENDING_RECONCILIATION",
+        "delivery": "VERIFIED_JOB_RECEIPTS",
         "methodUseCommit": "88a88b0fb6a8d7eca5c862df933a2092f668c274",
         "checkinCommit": "d26c665af96bfd5dc91325ac34dc84ed32bedbf3",
         "methodUseRun": 49667811367,
         "checkinRun": 49667817814,
         "methodUseJob": 152983594357,
-        "checkinJob": null,
+        "checkinJob": 152983610955,
         "receipts": {
           "methodUse": {
-            "commit": "88a88b0fb6a8d7eca5c862df933a2092f668c274",
-            "run": 49667811367,
-            "status": "queued",
             "job": 152983594357,
-            "jobStatus": "queued"
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01662b404f6063c00000000338214c31"
           },
           "checkin": {
-            "commit": "d26c665af96bfd5dc91325ac34dc84ed32bedbf3",
-            "run": 49667817814,
-            "status": "in_progress",
-            "job": null,
-            "jobStatus": null
+            "job": 152983610955,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-15T22:53:18.655Z"
           }
         },
         "observedAt": "2026-12-15T22:52:37.597Z"
-      }
+      },
+      "reconciledAt": "2026-12-15T23:46:34.910Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T23:27:00.000Z": {
       "state": "BLOCKED",
@@ -33036,6 +33035,54 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "GS05-RECOVERY-20261215T234448Z",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "observedAt": "2026-12-15T23:46:34.910Z",
+      "status": "NO_DUE_ACTION_AT_SCAN",
+      "scan": {
+        "from": "2026-12-15T22:49:36Z",
+        "through": "2026-12-15T23:44:48Z",
+        "allFiveDomainsRead": true,
+        "noNextPages": true,
+        "ownOccurrence": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
+        "inputEventVersion": "\"3594233525727486\"",
+        "latestElapsed": "2026-12-15T22:47:00Z"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "boardRead": {
+        "commit": "d4c4da47e7081189a53c6df9b142d4e21f7e0967",
+        "job": 153015517827,
+        "rev": "01662b4a91d78750000000338214c31"
+      },
+      "improvement": {
+        "revision": 105,
+        "stateBlob": "2686e56fd2823930fab8cb0c76cc9e44b77a6614",
+        "activeChange": null,
+        "assignedReviewCount": 0
+      },
+      "actualUse": "Verified original receipts against actual jobs and matching live board; no replay, no early collection, no independent PASS. Direct public read failed; exact GitHub read succeeded after transient log 404. Avoid repeated source reads and accidental unbounded character-key output. Initial update rejected invalid argument; reread original unchanged state and corrected schema under same note ID.",
+      "recovery": {
+        "coordinatorState": "BLOCKED",
+        "dispatchAttempted": false
+      },
+      "nextCondition": "Next elapsed mapped slot with live event and fresh state; original owner retains mail/native coverage and ingestion issues.",
+      "effects": {
+        "analyticsQueries": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      }
     }
   ],
   "targetDispatches": {
@@ -33450,7 +33497,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-15T22:49:36.000Z",
+    "campaigns": "2026-12-15T23:44:48Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T23:27:59.709Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
