@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 895,
+  "revision": 896,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30603,7 +30603,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T23:45:32Z",
       "claimTimeBasis": "Observed run cutoff; write follows",
       "leaseUntil": "2026-12-16T00:05:32Z",
@@ -30630,6 +30630,50 @@
         "status": "completed",
         "completedAt": "2026-12-15T23:38:36.146716Z",
         "dispatch": false
+      },
+      "completionTimeBasis": "After actual Command snapshot, prior receipt, and immutable R137 request readback; exact completion time not separately observed",
+      "result": "Four exact-version independent AV correction reviews remain outstanding; Strong Enough blocked on existing private local-byte export/recipient download. No media/provider effects. Current policy and methods applied; R137 check-in committed and verified, live delivery pending.",
+      "boardRead": {
+        "commit": "db047955ff969d6cbb51859b5ce10744c4e288db",
+        "runId": 49677018028,
+        "jobId": 153016067726,
+        "rev": "01662b4a91d78750000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r136",
+        "commit": "3d659739ff5eab8adfdce6ef41fc938c469f6f8c",
+        "runId": 49665664497,
+        "jobId": 152975965368,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T22:40:58.253Z",
+        "independentBoardReceiptJob": 153016067726
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r137",
+        "commit": "0f23df1dfaebbee16c2707a89b15d0c52aeaf31e",
+        "blob": "9f343acc7036b831a35ad0e6d6ddbf450ade6a06",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "improvement": {
+        "revision": 105,
+        "stateBlob": "2686e56fd2823930fab8cb0c76cc9e44b77a6614",
+        "activeChange": null,
+        "finding": "Full unprojected calendar retrieval exceeded output budget; bounded typed projection succeeded and exact CAS claim preserved full remote content. Existing coordinator triage; no shared implementation."
+      },
+      "nextCondition": "Original creator or explicitly scoped role04 with demonstrated export binding executes saved 22149 exact recipe and R127 cover/package, then verifies actual bytes and recipient download; assigned independent reviewer resolves four exact corrections. Reconcile R137 exact delivery receipt before later eligible mapped work; no duplicate dispatch or rerender to fix delivery.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "dispatch": 0,
+        "spend": 0
       }
     }
   },
