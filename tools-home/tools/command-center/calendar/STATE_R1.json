@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 712,
+  "revision": 713,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23506,7 +23506,24 @@
         "checkinEvent": "gs05-calendar-checkin-20261215-034700",
         "methodUseCommit": "6d063e13ca567847e8d16c262a9a46304dd051a1",
         "checkinCommit": "b204f0dd3f3eaf8bbab224de71c3cd4ba3f90c4c",
-        "delivery": "PENDING"
+        "delivery": "PARTIAL_VERIFIED",
+        "receipts": {
+          "methodUse": {
+            "commit": "6d063e13ca567847e8d16c262a9a46304dd051a1",
+            "run": 49457968974,
+            "job": 152247708665,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "commit": "b204f0dd3f3eaf8bbab224de71c3cd4ba3f90c4c",
+            "run": 49457973456,
+            "job": 152247721432,
+            "status": 502,
+            "disposition": "Original request retained; no retry; no current verified receipt."
+          }
+        },
+        "reconciledAt": "2026-12-15T04:46:16.139Z"
       },
       "result": "Actual due FB/IG query pair preserved privately with exact readback. Prior check-in receipt verified and prior method HTTP502 preserved without replay. Shared Operations append rejected twice; no success claimed. Current Command policy/catalog applied; no assigned independent review or competing rollout.",
       "blockers": [
@@ -24475,6 +24492,28 @@
         ],
         "manualFacebook": true,
         "existingPublicationsUntouched": true
+      },
+      "lastHealthCheck": {
+        "at": "2026-12-15T04:46:16.139Z",
+        "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "operatingBlob": "7c3e24106046d50665d3719f9330626f3666b2d7",
+        "methodCatalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "improvementStateBlob": "9362869f0e2f26ad22a6b172160c980772501156",
+        "actualUse": "Read repository policy, methods and live own calendar; no active improvement transaction. Reconciled prior receipt without replay. At completed scan no eligible new slot; no provider collection or mutation. Current board read failed; no current methodContext attestation. First CAS 409, reread winning state before retry.",
+        "boardRead": {
+          "commit": "455ad0af4756c6fa4553deb6aea7012c36f4ea8e",
+          "run": 49465462209,
+          "job": 152272722552,
+          "error": "board_snapshot_unavailable"
+        },
+        "recovery": "Coordinator native get 404, state shows current recovery RUNNING; no dispatch.",
+        "privateOps": {
+          "chars": 1533293,
+          "priorAppend": "BLOCKED_PRECONDITION; no retry; no append attempted in early health check."
+        }
       }
     },
     "Automation_69a3147511408191a0cc3b00a5c89c2c": {
