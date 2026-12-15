@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 717,
+  "revision": 718,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23863,7 +23863,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T05:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r110-20261215-052700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -23883,7 +23883,72 @@
         "complete": true,
         "allFiveDomainsRead": true
       },
-      "scope": "Own bounded recovery and reviewed assigned repair only. Native status lookup returned 404; no dispatch."
+      "scope": "Own bounded recovery and reviewed assigned repair only. Native status lookup returned 404; no dispatch.",
+      "completedAt": "2026-12-15T05:30:46.953Z",
+      "result": "Bounded own Engineering support completed; prior check-in independently confirmed. Current native status lookup HTTP404; no dispatch. Demonstrated corrected tab-aware metadata and paragraph-range read without full text retrieval. Original implementation owner paused, no reviewed assigned repair; previous rollout acceptance pending. Current check-in committed and immutable readback confirmed, Command delivery pending.",
+      "boardRead": {
+        "commit": "ac73c3de58d37b07e7db9ca2e0cee153c7560812",
+        "job": 152292352259,
+        "rev": "01662a56ee4c9f60000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r109-20261215-042700",
+        "job": 152266792790,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T04:32:25.727Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r110-20261215-052700",
+        "commit": "b0e807bd4c082de41661d49fe1ea1aa4ddf2ce46",
+        "blob": "884e68fbb90b3ccd421316c76ba7335184959dab",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "9362869f0e2f26ad22a6b172160c980772501156",
+        "activeChange": null,
+        "actualUse": "Tab-aware selective metadata and exact paragraph read; same revision, no full-text reload. Exact prior receipt reconciliation and no duplicate effect.",
+        "targetedRetrieval": {
+          "legacyMaskStatus": 400,
+          "correctedMaskStatus": "SUCCESS",
+          "structuralElements": 2543,
+          "finalEndIndex": 1535836,
+          "rangeStart": 1534774,
+          "rangeEnd": 1535834,
+          "sameRevision": true,
+          "fullTextRetrieved": false,
+          "writeCASRepaired": false
+        },
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "HTTP404 own/coordinator/resources",
+        "dispatch": "WITHHELD_NATIVE_STATE_UNKNOWN_AND_PREVIOUS_INLINE_ONLY_ROUTE",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "resourceOriginalState": "RECONCILE"
+      },
+      "blockers": [
+        "Original Resource receipt unresolved; private CAS write defect persists per prior coordinator health.",
+        "Original implementation owner paused; exact independently reviewed repair not assigned.",
+        "Native run-state unavailable in current context.",
+        "Previous rollout acceptance pending."
+      ],
+      "nextCondition": "Existing owners reconcile exact effect receipts; commander routes reviewed bounded repair. Use tab-aware field masks and exact range reads; no new dispatch or resends.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
