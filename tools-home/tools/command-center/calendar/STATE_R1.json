@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 765,
+  "revision": 766,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25598,7 +25598,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T10:43:20Z",
       "claimTimeBasis": "Supplied run cutoff",
       "leaseUntil": "2026-12-15T11:03:20Z",
@@ -25619,7 +25619,59 @@
         ]
       },
       "scope": "Own FB/IG production support; all holds retained",
-      "recoveryObservation": "Current recovery slot 10:17:58 terminal BLOCKED with verified receipt; no new recovery slot elapsed at cutoff."
+      "recoveryObservation": "Current recovery slot 10:17:58 terminal BLOCKED with verified receipt; no new recovery slot elapsed at cutoff.",
+      "completionTimeBasis": "After actual board read and immutable check-in readback; exact time not asserted",
+      "result": "Current Command shows four CORRECTIONS and Strong Enough BLOCKED. R123 exact PUSH receipt independently confirmed. Current Drive upload needs connector file_uri; no demonstrated authorized local-byte bridge. Shared operations read succeeded. No changed independent review or export evidence; no competing repair, rerender or new provider route. Coordinator terminal, no dispatch.",
+      "boardRead": {
+        "commit": "147cf0efb7b663b16ab873fadc51241202189924",
+        "runId": 49521729352,
+        "jobId": 152462837655,
+        "rev": "01662a9c8dd37d70000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r123",
+        "commit": "fb01033591c5524c0514a245d24c8468f59312e4",
+        "runId": 49510136142,
+        "jobId": 152422512171,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T09:40:37.037Z",
+        "independentBoardReceiptJob": 152462837655
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r124",
+        "commit": "c442678f6e8709910d3ab0787311bbcb66b9c87b",
+        "blob": "513d2f9dec6bba9da6416feaba34501b39b3bd1b",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "73d8b09ce4805f50b168c27e57af92e3ae7e5ada",
+        "actualUse": "Direct public reader unavailable; existing fallback verified. Reconciled original R123 receipt before new check-in, no retry. Existing runtime binding defect retained through own check-in; no independently reviewed new change.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated delivery binding executes exact saved recipe/R127 and bound independent review; reconcile exact R124 PUSH receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
