@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 864,
+  "revision": 865,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29451,7 +29451,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T20:50:21.465Z",
       "leaseUntil": "2026-12-15T21:10:21.465Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -29485,11 +29485,81 @@
         "started": "2026-12-15T20:48:44.000Z",
         "title": "GS05 private Metricool source 20261215T204844000Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "RESERVED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T20:51:20.613Z",
+      "sourceReceipt": {
+        "documentId": "19foG87uCYS_bugVd93vnlJZDYlEDejHuzzbyBV8YxOU",
+        "title": "GS05 private Metricool source 20261215T204844000Z",
+        "revision": "AIABs59-j5SreQtgvOZTh3O3tfcbZC1X1SSsdzb7Y7Hq2PYActidvogbQYw0DEofMNKLrkVJBu0Hqt9lsOAT6Ho3bO0yxUD88Ns2uv7YK4w",
+        "started": "2026-12-15T20:48:44.000Z",
+        "observedAt": "2026-12-15T20:50:54.837Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T20:50:53.659Z",
+          "instagram": "2026-12-15T20:50:54.837Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "eef903c2578186cfcdfa082dc29dc914cd2e2350f564335d35e5f645ec85d3dd",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "matched": 164,
+        "validViewRows": 164,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 58.42573333333333,
+        "vpm": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "Provider source unchanged; native reporting time and actual audience activity unknown. No Facebook Reel rows is not zero audience."
+      },
+      "improvementAdoption": {
+        "stateBlob": "7559e8acccf7527834f9e90a456e09bd007d0921",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "actualUse": "Current R3-V3 CANARY, already independently reviewed; retained original owner and pending real live acceptance. No assigned exact review or competing change. Exact previous board receipts reconciled, no retry."
+      },
+      "sharedOperations": {
+        "status": "FULL_TEXT_READ_VERIFIED_NO_WRITE",
+        "paragraphs": 1965,
+        "characters": 1533293,
+        "reason": "Previous protected write defect unresolved; no retry."
+      },
+      "recovery": {
+        "coordinatorSlot": "2026-12-15T20:17:58Z",
+        "state": "BLOCKED",
+        "dispatchAttempted": false,
+        "reason": "Current coordinator already has a terminal recorded occurrence; no replacement invocation."
+      },
+      "result": "New FB/IG source queried once each, exact private native document text/hash and ownership verified. Previous two PUSH receipts and matching live session verified. Current operating instructions, Methods catalog1.1.0 and R3-V3 CANARY read. No independent review assignment.",
+      "blockers": [
+        "Facebook Reel rows absent, Instagram raw responses unchanged; native source freshness unknown; tracker ingestion and independent delivery review unverified.",
+        "Native advertising suspension and protected Shared Operations writing remain unverified."
+      ],
+      "nextCondition": "Existing owners reconcile native FB source, intake and recipient verification. Existing R3-V3 owner completes actual native/coordinator acceptance. No duplicate dispatch or provider effect.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-204700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-204700",
+        "delivery": "PREPARED"
       }
     }
   },
