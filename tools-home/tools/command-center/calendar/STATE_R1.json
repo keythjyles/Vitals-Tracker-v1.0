@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 863,
+  "revision": 864,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29202,7 +29202,7 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-194700",
         "checkinEvent": "gs05-calendar-checkin-20261215-194700",
-        "delivery": "PENDING_RECONCILIATION",
+        "delivery": "VERIFIED",
         "methodUseCommit": "a2fb1ca860cd95a45536ef56f16ae1cb52b103f6",
         "checkinCommit": "6a67f5a55a6e493161eff69b74f3b2f6ba4e7df4",
         "observedAt": "2026-12-15T19:53:57.537Z",
@@ -29212,25 +29212,20 @@
         "checkinJob": 152858113273,
         "receipts": {
           "methodUse": {
-            "run": 49632748179,
             "job": 152858078280,
-            "commit": "a2fb1ca860cd95a45536ef56f16ae1cb52b103f6",
-            "eventId": "gs05-calendar-method-use-20261215-194700",
-            "persisted": null,
-            "readbackVerified": false,
-            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:b175ea34-b01e-003e-0cce-8ccd60000000\nTime:2026-12-15T19:53:56.0877170Z</Message></Error>"
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01662b1852a63bf0000000338214c31"
           },
           "checkin": {
-            "run": 49632755995,
             "job": 152858113273,
-            "commit": "6a67f5a55a6e493161eff69b74f3b2f6ba4e7df4",
-            "eventId": "gs05-calendar-checkin-20261215-194700",
-            "persisted": null,
-            "readbackVerified": false,
-            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:8ba8d3ae-c01e-0044-1ece-8c8835000000\nTime:2026-12-15T19:53:56.6527082Z</Message></Error>"
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-15T19:54:23.056Z"
           }
         }
-      }
+      },
+      "reconciledAt": "2026-12-15T20:50:21.465Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T19:27:00.000Z": {
       "state": "BLOCKED",
@@ -29449,6 +29444,52 @@
         "scheduling": 0,
         "dispatches": 0,
         "email": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-15T20:47:00.000Z": {
+      "claimId": "gs05-calendar-20261215-204700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-15T20:50:21.465Z",
+      "leaseUntil": "2026-12-15T21:10:21.465Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T20:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "ee20ede1a96b41db0fc9db6ec07ff4c38599138c",
+      "scan": {
+        "from": "2026-12-15T19:50:12Z",
+        "through": "2026-12-15T20:48:44Z",
+        "complete": true
+      },
+      "scope": "FB/IG private analytics only; no advertising, spending, publication or routine YT/TT",
+      "boardRead": {
+        "commit": "df9d66bdb590e0f189cb7a8aa4b2705251f111a4",
+        "job": 152898515432,
+        "rev": "01662b24611f3530000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "fabefa6691be5e9513797234073a6d71c3d43446e6763911bee041b284b9e709",
+        "sourceBlob": "87b13832d7006201259b92562ba37c160c66a3b2",
+        "state": "CANONICAL_CACHED"
+      },
+      "collectionIntent": {
+        "started": "2026-12-15T20:48:44.000Z",
+        "title": "GS05 private Metricool source 20261215T204844000Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "status": "RESERVED",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ]
       }
     }
   },
@@ -32144,7 +32185,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-15T19:50:12Z",
+    "campaigns": "2026-12-15T20:48:44Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T20:24:26Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
