@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 845,
+  "revision": 846,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28809,7 +28809,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T18:51:11.748Z",
       "leaseUntil": "2026-12-15T19:11:11.748Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -28855,11 +28855,68 @@
         "started": "2026-12-15T18:51:11.748Z",
         "title": "GS05 private Metricool source 20261215T185111748Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T18:52:13.084Z",
+      "sourceReceipt": {
+        "documentId": "1CnJoUwDVtJXS9ci1UbdKanV54cp6D4azELdgMsbAKjY",
+        "title": "GS05 private Metricool source 20261215T185111748Z",
+        "revision": "AHj4eMTkDqk5NA3k8pPjTRntLsn_Sfb004uW9zCDhiWZmX9_zJQ683W_hM0_TXSwf6hevZ_2TIk1lthAyofs6SkBbo6rQsI_ZJBg0fjuOs4",
+        "started": "2026-12-15T18:51:11.748Z",
+        "observedAt": "2026-12-15T18:51:53.263Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T18:51:51.705Z",
+          "instagram": "2026-12-15T18:51:53.263Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "db17947422014f72f601da294790f30472573095091aa7781983dead30f59fc5",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "validViewRows": 164,
+        "previousReportedQty": 89742,
+        "matched": 164,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 63.948566666666665,
+        "vpm": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "Provider source unchanged; native reporting time unknown; empty FB Reels response not zero audience."
+      },
+      "sharedOperations": {
+        "status": "BLOCKED_TRANSIENT_429",
+        "reason": "Full native Docs read hit ReadRequestsPerMinutePerProject quota. No protected write attempted."
+      },
+      "result": "Two FB/IG source queries, exact native private source readback and ownership verified; previous check-in/method receipts reconciled. Current Command read, methods and R2 active canary policy applied; no own independent review assignment.",
+      "blockers": [
+        "Facebook Reel data absent; tracker ingestion, independent delivery review and native advertising suspension unverified.",
+        "Shared Operations read rate-limited; original protected write defect remains."
+      ],
+      "nextCondition": "Existing owners reconcile intake and native source coverage, complete R2 canary; retain exact source and original identifiers. No repeated uncertain operations.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-184700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-184700",
+        "delivery": "PENDING_SUBMISSION"
       }
     }
   },
