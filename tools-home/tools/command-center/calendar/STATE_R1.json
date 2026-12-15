@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 831,
+  "revision": 832,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28209,6 +28209,32 @@
       ],
       "nextCondition": "Original change owner completes exact canary and live acceptance; reconcile original effects and recover coverage without competing rollout or replay.",
       "completionTimeBasis": "Actual current provider reads and immutable check-in request; no inferred delivery."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T17:37:00.000Z": {
+      "claimId": "distribution-calendar-20261215-173700",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "nativeRunId": "091c2602-61a4-8328-8de3-bea8a5289118",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-15T17:39:34.847Z",
+      "claimTimeBasis": "Current actual Command observation; commit time separate",
+      "leaseUntil": "2026-12-15T17:59:34.847Z",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261215",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T17:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "e35400de8e57a08e2fd7a94f9c1e1d4a13a20b59",
+      "scan": {
+        "from": "2026-12-15T15:37:22Z",
+        "through": "2026-12-15T17:38:33Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": "16:37Z routine monitor coalesced; no new community window elapsed",
+      "scope": "Existing release monitor, bounded recovery; no new release authorization."
     }
   },
   "dispatches": {
