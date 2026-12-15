@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 763,
+  "revision": 764,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25540,7 +25540,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T10:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-101758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -25561,7 +25561,37 @@
         "through": "2026-12-15T10:33:57Z",
         "complete": true,
         "ownExactInstanceRead": true
-      }
+      },
+      "nativeRunId": "7a5c0a51-2684-832c-8adf-de047257153e",
+      "completedAt": "2026-12-15T10:40:27.800Z",
+      "result": {
+        "summary": "Own bounded health and recovery checks executed. Verified current Command read and exact saved check-in. Actual existing mail watcher full-folder coverage reported; independent durable cursor and separate GS mailbox not established. Own targeted read 43 AgentMail and 38 Gmail messages, no new candidate since prior observation. Existing Dec14 daily report Sent verified; no resend. Resource 16 recovery checks/1839 seconds/17 later slots held. Current shared document read succeeded; metadata wrapper omitted Trash/editability; no blind writes or restores. Engineering no independently reviewed lossless repair candidate. Daily evaluation already recorded, no duplicate; weekly future. Current household source confirms Dec7–11 care acknowledged and prospective email-only submission, preserve fax capability. No new side effects or dispatch.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-101758",
+        "healthBlob": "73d8b09ce4805f50b168c27e57af92e3ae7e5ada",
+        "healthReadbackVerified": true,
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261215-101758",
+          "sourceCommit": "8c4c2e9e5599b0e2aa48da247955b332787a0046",
+          "runId": 49520915340,
+          "jobId": 152459994008,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T10:40:15.304Z",
+          "rev": "01662a9c8dd37d70000000338214c31"
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Original private write and Resource receipt unresolved",
+        "Separate GS mailbox and durable mail cursor unverified",
+        "Independent lossless repair and poster delivery remain outstanding"
+      ],
+      "nextCondition": "Original owner reconciles original effects; independent review and verified guarded write before rollout."
     }
   },
   "dispatches": {
