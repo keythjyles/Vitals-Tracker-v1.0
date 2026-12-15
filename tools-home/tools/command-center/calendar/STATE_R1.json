@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 892,
+  "revision": 893,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30189,8 +30189,13 @@
         "checkin": {
           "eventId": "coord-calendar-checkin-20261215-221758",
           "sourceCommit": "db803fb9889154d6c3cded8a655eaef374f6d522",
-          "status": "PENDING_RECONCILIATION",
-          "reconcileBeforeRetry": true
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
+          "runId": 49665104692,
+          "jobId": 152973971986,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T22:37:55.052Z"
         },
         "externalEffects": {
           "publication": 0,
@@ -30548,7 +30553,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T23:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-231758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -30567,7 +30572,32 @@
         "from": "2026-12-15T22:33:48Z",
         "through": "2026-12-15T23:33:49Z",
         "complete": true
-      }
+      },
+      "result": {
+        "summary": "Bounded health completed; fresh Command confirmed original Regrets receipt despite initial independent-readback failure; five mailbox inventories reported complete, separate GS Gmail app connection genuinely required; primary document readable but connector omits lifecycle; prior explicit Trash evidence retained. Six recent Gmail messages, zero AgentMail in bounded window, no new owner instructions identified. Dec14 daily Sent matched; original repair private interim archive reported verified, no active change. No replay.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-231758",
+        "healthBlob": "2686e56fd2823930fab8cb0c76cc9e44b77a6614",
+        "healthReadbackVerified": true,
+        "boardRead": {
+          "commit": "96807b78a57d23959d84cdb8f21511775718b6fc",
+          "jobId": 153009873406,
+          "rev": "01662b49bb8062e0000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-231758",
+          "sourceCommit": "4e8c07a80207e8aff9a0f7bbc83713830a426450",
+          "runId": 49675646280,
+          "status": "PENDING_RECONCILIATION",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Existing canonical GS Gmail app connection decision requires owner provider authorization; original owners resolve durable source and receipt barriers; no competing rollout."
     }
   },
   "dispatches": {
@@ -33424,7 +33454,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T23:27:59.709Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T22:33:48Z",
+    "recovery": "2026-12-15T23:33:49Z",
     "turkey": "2026-12-15T21:45:29Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T22:39:59Z",
