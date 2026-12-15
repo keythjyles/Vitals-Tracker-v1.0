@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 753,
+  "revision": 754,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25150,7 +25150,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T09:38:55.976Z",
       "claimTimeBasis": "Current Command provider observation; due-slot cutoff 09:37:41Z",
       "leaseUntil": "2026-12-15T09:58:55.976Z",
@@ -25168,7 +25168,59 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own FB/IG production support; preserve all holds",
-      "recoveryObservation": "Coordinator native latest run in_progress 25032ac3-3e94-8333-9184-17fcd9fd95b8; no dispatch."
+      "recoveryObservation": "Coordinator native latest run in_progress 25032ac3-3e94-8333-9184-17fcd9fd95b8; no dispatch.",
+      "completionTimeBasis": "After actual Command read and immutable R123 request readback; precise completion timestamp not asserted",
+      "result": "Current Command confirms four CORRECTIONS and Strong Enough BLOCKED. R122 matching PUSH HTTP200 receipt independently confirmed. Current Drive upload accepts connector file_uri; local materialization provides path only. No new authorized export capability or independent review. Coordinator in_progress, no dispatch. No provider effects.",
+      "boardRead": {
+        "commit": "9ddb8197e22a050aeb122a13f664ee5adb4aa5af",
+        "runId": 49509865714,
+        "jobId": 152421562541,
+        "rev": "01662a8cdda83960000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r122",
+        "commit": "35061bfbca27d08a534820531d8870630a07b6e8",
+        "runId": 49499762880,
+        "jobId": 152387007435,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T08:41:21.034Z",
+        "independentBoardReceiptJob": 152421562541
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r123",
+        "commit": "fb01033591c5524c0514a245d24c8468f59312e4",
+        "blob": "767910cc71003806948b4effc804ea57e133a861",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "390c58f180818a3694ac040fd99a6bb5b80532a0",
+        "actualUse": "Native get HTTP404 reproduced, peek read confirms in_progress; no dispatch. Existing runtime bindings repair owner retained. Delivery gap retained in own checkin, no competing repair.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated delivery binding executes exact saved recipe/R127 and bound independent review; reconcile original R123 PUSH receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -27818,7 +27870,7 @@
     "engineering": "2026-12-15T06:31:41Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-15T06:33:49Z",
-    "turkey": "2026-12-15T07:43:21Z",
+    "turkey": "2026-12-15T09:37:41Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T08:35:06Z",
     "catalog": "2026-12-15T00:58:02Z",
