@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 41,
+  "revision": 42,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1362,6 +1362,70 @@
         "commerce": "Current milestone ledger retains Dec14 independent opening readback and outstanding supplier funding; commercial native monitoring still incomplete; no new provider actions"
       },
       "nextCondition": "Recover missing mail scan interval/cursor evidence, original Resource and Command receipt, and independently reviewed lossless private write repair; no replay.",
+      "externalEffects": {
+        "publication": 0,
+        "spending": 0,
+        "newCommunications": 0,
+        "dispatches": 0
+      }
+    },
+    {
+      "key": "GS-HEALTH-COORD-20261215-141758",
+      "actorId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "at": "2026-12-15T14:33:50Z",
+      "evidenceRef": "Actual Command read job 152615286962; Calendar claim blob 5397a9a0b4e00615922812884870111de49860ac; blocker readback 0adcf4f32697085e196b226ab6bcf6285718340e",
+      "policy": {
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "mailPolicyBlob": "01c05b1cd84dd66871d57a157a91393bf0607cbf",
+        "actualUse": "Reconciled actual mail watch outcome and registered thread reads; compared two existing account bindings on exact same document; preserved claims and no cursor advance, no business effect."
+      },
+      "observations": {
+        "board": {
+          "registeredMethods": 158,
+          "acknowledged": 49,
+          "recordedUses": 179,
+          "verifiedUses": 100,
+          "readbackJob": 152615286962,
+          "priorCheckin": "131758 original PUSH job 152572789408 persisted=true/readbackVerified=true; earlier 111758 unresolved, no replay"
+        },
+        "resource": {
+          "failedRecoveryRuns": 20,
+          "elapsedSecondsApprox": 2179,
+          "heldLaterSlots": 21,
+          "originalReceipt": "UNRESOLVED",
+          "source": "88a49e20-6224-8325-9765-d7ab2a780f1c",
+          "efficiency": "11 of 26 reads repeated; compact extraction used in this execution, billing savings unknown"
+        },
+        "mail": {
+          "watcherResult": "d1b2fe3f-afb8-8332-af1d-5d45bb0755ec",
+          "coverage": "Latest result again lacks comprehensive folder/draft evidence; existing blocker updated",
+          "targetedOverlap": "Both Gmail and personal AgentMail recent checks returned zero candidates; 34 Gmail and 40 AgentMail messages across registered and known open threads, no new post-cutoff message; no pagination/truncation",
+          "privateCursor": "Not advanced",
+          "dailyActivity": "Dec14 previously verified Sent, no resend"
+        },
+        "sharedRecord": {
+          "modifiedTime": "2026-12-15T05:46:39.765Z",
+          "readState": "Both authorized accounts exact metadata and revision read success; primary full text read success",
+          "trashState": "UNKNOWN: active filter no exact match and metadata omitted state",
+          "writeState": "Prior same-account failures both identities unresolved; no new original mutation",
+          "accountBinding": "Primary owner, secondary writer; distinct opaque user-specific revision IDs. Google Docs provider explicitly forbids sharing revision IDs across users. New credible risk, not demonstrated original cause; same-account failures already reproduced."
+        },
+        "instructionTargets": {
+          "canonicalVerified": true,
+          "nativeProjectsFreshReadback": "Not inspected in this run"
+        },
+        "ownerEffort": {
+          "newInterventions": 0,
+          "actualBillingSavings": null
+        },
+        "dailyReport": "Already recorded Dec15; weekly not due",
+        "engineering": "Actual R119 reports no reviewed candidate, targeted read HTTP429; propose explicit same-account binding audit and isolated canary under current owner/reviewer, no deployment"
+      },
+      "nextCondition": "Original owners audit actual failed read/write identity pairing and document lifecycle, independently review same-identity CAS canary and lossless continuation; reconcile original Resource receipt and watch coverage. Preserve no-replay.",
       "externalEffects": {
         "publication": 0,
         "spending": 0,
