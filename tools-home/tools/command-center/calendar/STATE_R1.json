@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 734,
+  "revision": 735,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24510,7 +24510,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T06:46:02Z",
       "claimTimeBasis": "Current run context observation",
       "leaseUntil": "2026-12-15T07:06:02Z",
@@ -24528,7 +24528,58 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own FB/IG production support; existing holds retained",
-      "recoveryObservation": "Current coordinator recovery 06:17:58 terminal BLOCKED, no fresh recovery slot due; no invocation."
+      "recoveryObservation": "Current coordinator recovery 06:17:58 terminal BLOCKED, no fresh recovery slot due; no invocation.",
+      "completionTimeBasis": "After actual current board read and immutable R120 request readback; exact time not asserted",
+      "result": "Current Command confirms four CORRECTIONS and Strong Enough BLOCKED. R119 exact matching receipt verified. Direct reader unavailable; GitHub read succeeded. Current Drive upload requires connector file_uri; no demonstrated local-byte delivery or independent AV evidence. New privacy and relaunch handoff directives observed and preserved. Coordinator latest recovery terminal, no invocation. No new media or competing improvement.",
+      "boardRead": {
+        "commit": "a9d290a854919ed9468a7eefefc0cfab0ccb44b7",
+        "runId": 49482149037,
+        "jobId": 152328058109,
+        "rev": "01662a686c2545a0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r119",
+        "commit": "e98ff8ec16de58094a70cc6e8682f1a6d21ac87b",
+        "runId": 49473707377,
+        "jobId": 152300115898,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T05:48:22.825Z",
+        "independentBoardReceiptJob": 152328058109
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r120",
+        "commit": "3495a1452fa5a987b415c0e8e6a3bef096084772",
+        "blob": "6a81c44d818b250e282e4b1ca5bbf1bd99cc7780",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "b58919cb453f92068c4ac6a618409311948dfe7c",
+        "actualUse": "Original receipt reconciled; fallback read exact job, no duplicate submission or rerender. Existing file_uri export blocker retained via own check-in. No private append or competing capacity repair; actual no new candidate.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated delivery capability completes saved recipe and R127 package; bound independent reviewer resolves corrections. Reconcile R120 exact PUSH receipt.",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
