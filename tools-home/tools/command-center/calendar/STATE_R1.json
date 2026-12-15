@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 701,
+  "revision": 702,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23136,7 +23136,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T03:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-031758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -23156,7 +23156,42 @@
         "through": "2026-12-15T03:33:49Z",
         "complete": true,
         "scope": "Command and Recovery calendar"
-      }
+      },
+      "completedAt": "2026-12-15T03:39:56.469Z",
+      "result": {
+        "summary": "Own bounded recovery and health completed; 67 review messages rechecked without new feedback, existing daily activity Sent readback reconciled without resending. Private CAS append failed precondition again; no cursor advance. Current health and Command saved/readback verified.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261215-033349",
+          "sourceCommit": "39e10b1b62505ef648303df4ef169ffcf3e48683",
+          "jobId": 152243300301,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T03:39:44.324Z",
+          "rev": "01662a3e8f6c5150000000338214c31"
+        },
+        "healthReceipt": "GS-HEALTH-COORD-20261215-031758",
+        "healthCommit": "a7346c1cbe2584597ec9ce2eb4a679f027abd9e3",
+        "healthReadbackVerified": true,
+        "privateCheckpointReadbackVerified": false,
+        "dailyActivity": {
+          "reportId": "gs-daily-activity-2026-12-14",
+          "sentReadbackVerified": true,
+          "terminalPrivateRecord": "FAILED_PRECONDITION",
+          "receiptRecovery": "Original Sent checked; no resend."
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "dispatches": 0,
+          "newCommunications": 0
+        }
+      },
+      "blockers": [
+        "Private terminal report and feedback cursor write failed precondition; source coverage not advanced privately.",
+        "Original Resource receipt unresolved; nine recovery-only checks 19m45s, ten later slots held.",
+        "No independently reviewed candidate; no competing implementation."
+      ],
+      "nextCondition": "Reconcile original private receipt and Resource effect journal, require changed evidence before another write; existing owners review durable receipt finalization and bounded indexed retrieval before canary."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T02:37:00.000Z": {
       "claimId": "distribution-calendar-20261215-023700-r327",
@@ -25905,7 +25940,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T03:30:26Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T03:01:11Z",
+    "recovery": "2026-12-15T03:33:49Z",
     "turkey": "2026-12-15T02:39:03Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T03:36:23Z",
