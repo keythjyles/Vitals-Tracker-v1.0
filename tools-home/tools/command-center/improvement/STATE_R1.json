@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 99,
+  "revision": 100,
   "activeChange": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3-V3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -983,7 +983,7 @@
       "problemRef": "R3_V2_HEALTH_INVARIANT_INDEPENDENT_REVIEW_HOLD_PRIVATE.json exactV2SHA4cec plus original unverified canonical semantic coverage; sameowner repair scope, sourcehealth false-green must be corrected",
       "observedAt": "2026-12-15T20:00:59.740Z",
       "leaseUntil": "2026-12-15T22:00:59.740Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -1019,6 +1019,27 @@
             "reviewer": "/root/network_recovery_review",
             "local": "574service80focused20Python25syntax reported; full exactreview/hostednativegates pending",
             "noActivation": true
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-15T20:25:55.254Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/network_recovery_review",
+              "sha256": "076abaad4527d7dcf60d1faf08fe75b052582385510ad10c37e4e8b1ddfa89f7",
+              "result": "PASS",
+              "reviewRef": "Independent exactsource5ca3ecbd + actualhostedvisual195c6d2e; runtime4checks+canonical3checks nativeSUCCESS/exactsource; no source/hosted implementation blocker",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "076abaad4527d7dcf60d1faf08fe75b052582385510ad10c37e4e8b1ddfa89f7",
+              "evidenceRef": "CANONICAL_MAIL_BROWSER_AUDIT_R3_V3_INDEPENDENT_HOSTED_VISUAL_ACCEPTANCE_PRIVATE.json SHA195c6d2e; actual runtime49636101221 and source-bound sixPNG artifact16925377079"
+            },
+            "canaryTarget": "Same existingGSsrv-dberk21srm7s73d4kqr0 +exactmainPR122/5canonicalPR123; real owner encryptedCAS/privatebody and existingcoordinator scheduled own-tab gates still REQUIRED",
+            "effectIntentRef": "R3_V3_CANARY_EFFECT_INTENT_PRIVATE.json"
           }
         }
       ],
