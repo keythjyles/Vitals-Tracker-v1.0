@@ -282,7 +282,15 @@
         "preservation": "Full original native body backed up and independently live-read; no original history/claim/cursor/UNKNOWN record was rewritten. Archival candidate rolled back after counterevidence and native hyperlink-recovery defect.",
         "next": "Existing Engineering/communications identifies current writer/lifecycle and demonstrates one authoritative durable original write or reviewed continuation with actual stale-writer exclusion. No new general permission needed."
       },
-      "latestEvidence": "Improvement state GS-SA00-NETWORK-REPAIR-20261215-E26B55E3 ROLLED_BACK 07:24:36Z: equally large isolated copy accepts guarded writes, original primary and secondary probes fail with definite no-effect; inverse loses 54 hyperlinks. No archival applied to original. Separate GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3 at ROLLOUT after reviewed configuration canary; does not repair original native CAS."
+      "latestEvidence": "Improvement state GS-SA00-NETWORK-REPAIR-20261215-E26B55E3 ROLLED_BACK 07:24:36Z: equally large isolated copy accepts guarded writes, original primary and secondary probes fail with definite no-effect; inverse loses 54 hyperlinks. No archival applied to original. Separate GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3 at ROLLOUT after reviewed configuration canary; does not repair original native CAS.",
+      "accountBindingDiagnosis": {
+        "at": "2026-12-15T14:33:50Z",
+        "scope": "Read-only differential check following owner hypothesis",
+        "result": "Both existing authorized identities returned the same exact private document and same modified timestamp. Primary has owner role, secondary writer; both returned nonempty but distinct user-bound revision IDs. Primary full text read recovered, 1,965 paragraphs and 1,533,293 characters. Filtered active-file search did not return exact expected ID; active/Trash status not established; no restore or mutation.",
+        "providerContract": "https://developers.google.com/workspace/docs/api/reference/rest/v1/documents — revisionId cannot be shared across users, and is only returned for edit access.",
+        "assessment": "Cross-identity revision reuse is an independently documented failure risk, not proof of original failure. Preserved R2 evidence explicitly reports same-account guarded append failures for both identities and same-size copy success, so account mismatch alone does not explain reproduced original defect.",
+        "proposedAcceptance": "Original implementation/communications owner audits exact read/write account selection; pin the same authorized document/account identity for each read-CAS-write-readback, reject a mismatched revision context before mutation, use isolated non-business canary with stale and cross-identity rejection, verify original lifecycle via supported native inspection. Retain original claim ledger and all UNKNOWN barriers; independent reviewer before any rollout."
+      }
     },
     {
       "ref": "GS-BLOCKER-FB-REEL-PIN-20261215-FF14890D",
@@ -349,18 +357,18 @@
       "resolvedAt": null,
       "lastSurfaced": "2026-12-15T11:36:01.030Z",
       "latestObservation": {
+        "at": "2026-12-15T14:33:50Z",
+        "runId": "d1b2fe3f-afb8-8332-af1d-5d45bb0755ec",
+        "completedAt": "2026-12-15T14:11:50.292745Z",
+        "evidence": "Latest actual completed untruncated result identifies unrelated Command failure and suspected renewal scam, reports revised policy applied but no explicit comprehensive account/folder/draft page evidence. This is a renewed outcome evidence gap, not proof no scan occurred.",
+        "targetedRecovery": "Both connected Gmail owner-contact overlap and personal AgentMail recent check returned zero candidates; 8 registered Gmail and 7 AgentMail review/poster threads read (34 Gmail +40 AgentMail messages; no truncation/continuations). No new message after last hourly observation. Durable cursor unchanged; original claims and separate mailbox binding remain unverified."
+      },
+      "previousObservation": {
         "at": "2026-12-15T13:36:42Z",
         "runId": "5f41fdac-7fec-8327-99d7-9671c9663a6e",
         "completedAt": "2026-12-15T13:13:37.895897Z",
         "evidence": "Actual latest native completed result now reports both Gmail accounts and all three AgentMail inboxes checked including paginated Spam, Trash and Drafts; current mail policy blob identified. Prior missing-run intervals and actual durable cursor not verified. Coverage outcome partially recovered; keep OPEN.",
         "targetedRecovery": "Both connected Gmail owner-contact overlap and personal AgentMail since 12:00Z returned zero candidates; exact daily report Sent re-read. Docs metadata HTTP429 recurring project quota; Drive exact file metadata omitted lifecycle/editability. No cursor advance, restore or duplicate side effect."
-      },
-      "previousObservation": {
-        "at": "2026-12-15T12:37:24Z",
-        "runId": "eaf1c05a-2fe0-8330-8179-50f37d34f624",
-        "completedAt": "2026-12-15T12:09:39.707064Z",
-        "evidence": "Second consecutive untruncated completed result lacks required full-folder inventory and cursor evidence; describes prior Command failure. Current scan not proven; no inference it did not run.",
-        "targetedRecovery": "Both connected Gmail owner-contact overlap and personal AgentMail recent inventory returned no candidates; no durable cursor advance. Shared Ops Docs metadata read returned 429 project quota; Drive metadata exact file returned unchanged modifiedTime but omitted Trash/editability."
       }
     }
   ],
