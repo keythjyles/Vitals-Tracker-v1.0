@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 794,
+  "revision": 795,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26790,6 +26790,34 @@
         "No independently reviewed lossless repair candidate"
       ],
       "nextCondition": "Reconcile original and current Command receipt; existing owners recover prior scan evidence and original Resource receipt, independently review guarded private-record repair."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T13:42:00.000Z": {
+      "claimId": "turkey-calendar-claim-20261215-134200-r127",
+      "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+      "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-15T13:43:29Z",
+      "claimTimeBasis": "Current run cutoff; actual write follows",
+      "leaseUntil": "2026-12-15T14:03:29Z",
+      "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261215",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T13:42:00.000Z",
+      "inputEventVersion": "\"3594233540146558\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "082f202d0f4378f1260e144130cd7f74662eac38",
+      "scan": {
+        "from": "2026-12-15T11:42:03Z",
+        "through": "2026-12-15T13:43:29Z",
+        "complete": true,
+        "ownExactInstanceRead": true,
+        "coalescedRoutineSlots": [
+          "2026-12-15T12:42:00.000Z"
+        ]
+      },
+      "scope": "Own FB/IG production support; all holds retained",
+      "recoveryObservation": "Coordinator native run f2339d64-937c-8325-889f-7ed16139fa72 completed 13:39:50Z; current recovery slot terminal BLOCKED; no dispatch."
     }
   },
   "dispatches": {
