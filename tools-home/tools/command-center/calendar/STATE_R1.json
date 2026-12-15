@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 776,
+  "revision": 777,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26046,7 +26046,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T11:43:21.232Z",
       "claimTimeBasis": "Latest actual workflow log retrieval timestamp; due cutoff supplied 11:42:03Z",
       "leaseUntil": "2026-12-15T12:03:21.232Z",
@@ -26064,7 +26064,59 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own FB/IG production support; all approval and spending holds retained",
-      "recoveryObservation": "11:17:58 recovery terminal BLOCKED in current durable state; no invocation; original coordinator uncertain check-in not retried."
+      "recoveryObservation": "11:17:58 recovery terminal BLOCKED in current durable state; no invocation; original coordinator uncertain check-in not retried.",
+      "completionTimeBasis": "After actual matching Command read and immutable R125 request readback; exact completion timestamp not asserted",
+      "result": "Current Command confirms four CORRECTIONS and Strong Enough BLOCKED. R124 exact matching PUSH receipt and independent board receipt verified. Current Drive upload needs connector file_uri; no demonstrated authorized local-byte bridge. Existing shared operations native text read succeeded. No changed acceptance or competing rollout. Prior early-log 404 resolved by checking job completion and reading original job. No dispatch or provider effects.",
+      "boardRead": {
+        "commit": "4544f04eac43ce5eadf151cc0d049fb2860840e9",
+        "runId": 49532036364,
+        "jobId": 152498635497,
+        "rev": "01662aa9dd106320000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r124",
+        "commit": "c442678f6e8709910d3ab0787311bbcb66b9c87b",
+        "runId": 49521944462,
+        "jobId": 152463525143,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T10:45:57.797Z",
+        "independentBoardReceiptJob": 152498635497
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r125",
+        "commit": "196b768e17cc4bb3920ed5cf11bf48e63c2c1249",
+        "blob": "37f426135bf7e4ab5804e80857ce3086186db40a",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "4d7ac15045b5c611622537fa396197c088deac35",
+        "actualUse": "Exact original receipts reconciled; early 404 while job in_progress resolved via job completion then original log. Existing private export binding defect retained in own check-in; no independently reviewed new candidate.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated existing delivery capability executes saved recipe/R127; bound independent reviewer resolves exact corrections; reconcile original R125 PUSH receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -28714,7 +28766,7 @@
     "engineering": "2026-12-15T11:28:31Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-15T11:33:49Z",
-    "turkey": "2026-12-15T10:43:20Z",
+    "turkey": "2026-12-15T11:42:03Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T11:37:43Z",
     "catalog": "2026-12-15T00:58:02Z",
