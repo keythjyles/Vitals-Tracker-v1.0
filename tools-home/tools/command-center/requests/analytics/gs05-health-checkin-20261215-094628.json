@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-health-checkin-20261215-094628",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual bounded December 15 health/recovery: live Command read via verified push job 152425687289, revision 01662a904f8084f0000000338214c31; policy f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c CANONICAL_CACHED and catalog 1.1.0 read. Original 0847 method-use and check-in receipts both persisted/readbackVerified, reconciled exact state by CAS commit 78507bb8de5378a7404343a11fdb33a1bc5d412e and immutable readback. Active Calendar instance verified; scan at 09:46:28Z before next slot, no unclaimed due campaign slot; no collection. Improvement protocol blob e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state 07943b91d4375f7de53964b3a745aa9d28de6e70 read; no active change or assigned production review. Coordinator ledger RUNNING, native run-state request 404, no dispatch. Shared Operations metadata field selector rejected 400 due stray space, corrected balanced selector succeeded; end index 1535836; no protected append. No new spend or publication.",
+    "blockers": "Existing Facebook organic coverage, tracker intake, recipient download, independent delivery review and native ad suspension remain unverified. Coordinator native run-state unavailable; no duplicate dispatch.",
+    "nextAction": "Preserve original receipts; next eligible actual run collects only mapped FB/IG scope; existing owners reconcile source intake and native coverage. No competing repair, no uncertain-effect replay."
+  }
+}
