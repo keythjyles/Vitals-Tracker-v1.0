@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 835,
+  "revision": 836,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28440,7 +28440,24 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-164700",
         "checkinEvent": "gs05-calendar-checkin-20261215-164700",
-        "delivery": "PREPARED"
+        "delivery": "PENDING_RECONCILIATION",
+        "methodUseCommit": "b66729ebe285331045df99b79ff4570e1a7973d3",
+        "checkinCommit": "c0b56487857994b78fc18288605bf46f5eb7a799",
+        "observedAt": "2026-12-15T17:48:49.947Z",
+        "methodUseRun": 49607007022,
+        "methodUseJob": 152765680745,
+        "receipts": {
+          "methodUse": {
+            "status": "PENDING_LOG_UNAVAILABLE",
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:d5d733cb-b01e-007e-79bc-8c80fe000000\nTime:2026-12-15T17:48:51."
+          },
+          "checkin": {
+            "status": "PENDING_LOG_UNAVAILABLE",
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:8d0201c6-a01e-0049-3ebc-8cb289000000\nTime:2026-12-15T17:48:53."
+          }
+        },
+        "checkinRun": 49607014026,
+        "checkinJob": 152765697118
       }
     }
   },
