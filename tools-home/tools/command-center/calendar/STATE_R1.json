@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 805,
+  "revision": 806,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27185,7 +27185,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T14:45:34Z",
       "claimTimeBasis": "Run observation cutoff; write follows",
       "leaseUntil": "2026-12-15T15:05:34Z",
@@ -27204,7 +27204,59 @@
         "allFiveDomainsRead": true
       },
       "scope": "Own FB/IG production support; all holds retained",
-      "recoveryObservation": "Actual coordinator native run fa965078-8314-8330-8d19-e4aaf1edc361 completed 14:43:51Z; no duplicate dispatch."
+      "recoveryObservation": "Actual coordinator native run fa965078-8314-8330-8d19-e4aaf1edc361 completed 14:43:51Z; no duplicate dispatch.",
+      "completionTimeBasis": "After actual Command read and immutable R128 request readback",
+      "result": "Four CORRECTIONS and Strong Enough BLOCKED remain in current Command. R127 exact original receipt and independent saved lastCheckin verified. Current connected upload schema requires connector file_uri, no demonstrated authorized local-byte bridge. Shared Operations read succeeded. No changed independent review/delivery evidence; no new configuration candidate, duplicate dispatch or provider effects. R128 request committed and immutable readback verified; live delivery not yet verified.",
+      "boardRead": {
+        "commit": "b77a76a1e666944459d6403981693ec60cf7a04a",
+        "runId": 49567182558,
+        "jobId": 152622566271,
+        "rev": "01662ad33d7c7f10000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r127",
+        "commit": "b983448a9b51bb6a12e6299dd2d4af2e60f1c447",
+        "runId": 49554650811,
+        "jobId": 152577881157,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T13:46:39.140Z",
+        "independentBoardReceiptJob": 152622566271
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r128",
+        "commit": "44df04a7eb01a952fa7c49728baace75dc82a569",
+        "blob": "3605b0a87353282ae632964d7b0fd4693f39a146",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "ac40a3110e7091279fc5763eb79a4d78bfa14bc9",
+        "actualUse": "Current exact production delivery gates and approval holds applied; direct public reader failed, existing exact PUSH fallback succeeded. Prior receipt reconciled before new checkin. Existing export binding defect retained; no competing candidate.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated local-byte export binding executes saved exact 22149 recipe/R127 covers and packages; bound independent reviewer resolves corrections. Reconcile original R128 receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
