@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 74,
-  "activeChange": null,
+  "revision": 78,
+  "activeChange": "GS-CANONICAL-MAIL-OWNER-READER-20261215-E26B55E3-R3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -726,6 +726,56 @@
         "diffRef": "COMMS_RUNTIME_BINDINGS_R1_CANDIDATE.json exact20filemanifest; componentsDriveR2manifest37412b51.../OwnerReaderR2manifestd00b378d...; mergedserver5539876a...",
         "rollbackRef": "Exactmain33780fbd baselinefiles and actualcurrentlylive52feec5a; targetonlyexistingGSservice with reviewedsource rollback. Keepallmail/claims/sealedgrants. Reconcileonlyownexactisolatedproviderlock beforecoderollback; newprivatekeyclearonlycurrentfingerprintmatch.",
         "acceptanceRef": "Independent exactintegrationreview + allapplicablehostedfinalheadCI/newphonefixture + exactexistingservice/deploy/readback + actualowner-onlyfullfolder/draftread and isolatedDriveinspect/lock/bothwriterdenial/unlock/bodypreservation. Underlyingoriginalsourcewrite/lifecycle andunattendedsemanticmailbindingremainoutside scopeOPEN."
+      }
+    },
+    "GS-CANONICAL-MAIL-OWNER-READER-20261215-E26B55E3-R3": {
+      "id": "GS-CANONICAL-MAIL-OWNER-READER-20261215-E26B55E3-R3",
+      "claimId": "GS-OWNER-READER-CLAIM-20261215-E26B55E3-R3",
+      "creatorId": "GS-A0-20261215T064338000Z-E26B55E3",
+      "authorityRef": "Keyth current Solve all mail and communication problems + GS_NETWORK_MAINTENANCE_R1_1, existing owner-only canonical Gmail readonly grant; previous combined batch actually ROLLED_BACK at revision74",
+      "problemRef": "Baseline owner GS Messages exposes only alias-routed saved messages; existing canonical GS grant works but no owner full-mailbox/folder/draft list and meaningful body read interface",
+      "observedAt": "2026-12-15T16:50:59.539Z",
+      "leaseUntil": "2026-12-15T18:50:59.540Z",
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-15T16:50:59.539Z",
+          "evidence": {
+            "reproductionRef": "BaselineR1.8 native live readback after cff6597 rollout; prior bafa actual owner-only canonical body + ALL25→50 paging and terminal Spam/Trash/Drafts0 established existing grant. Canonical unattended semantic review explicitly outside this repair."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-15T16:50:59.539Z",
+          "evidence": {
+            "beforeSha256": "0d5f31b289eb53d61c3f79c5e43b5b2177654c5d653cbe7f88fabfe0f6154106",
+            "afterSha256": "5db3fa89dc9fd5e007be2c991c60c19caedaf234c68559d18b3d3aa818902b89",
+            "target": "Exactly12 frozen reviewed OwnerReaderR2 files over cff6597 baseline plus2non-private evidence manifests; only existing GS runtime service. No Drive protection/config/provider/permission/schedule/worker/spending mutation.",
+            "diffRef": "CANONICAL_MAIL_OWNER_READER_R3_CANDIDATE.json; exact12file bytes equal R2 componentd00b378dd2e113bb4d7a255fb7fafdbe0d25fddcf3500ea675d80216c3545bc2; owner-reader-onlyserver7a1de4fcd8235c645ce5b6685c0bb947bc5dc5f8160494efb0d2ee55bdfc2afb",
+            "rollbackRef": "CANONICAL_MAIL_OWNER_READER_R3_BASELINE.json and cff6597; restore7existing files/deleteonly5newreader files, preserve both failedhistory manifests, all grants, journals, unread/draft states, prior UNKNOWNs; target existing GSservice only, retain private registry inactive.",
+            "acceptanceRef": "Independent exact scoped source review; all applicable finalhead hosted CI including phone/XSS and existingcommunications; actual exact deploy + owner authenticated ALL metadata paginated to terminal, Spam/Trash/Drafts terminal plus meaningful messagebody/readstate preserved; fresh independent runtime health monitor. No unattended or allsemantic claim."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-15T16:50:59.539Z",
+          "evidence": {
+            "reviewRef": "Existing R2 source independent3776298dc3b89087539c7516faa5dc980537a4de98aeeab9dc281438e49acaf7; fresh R3 rescope review in progress, no remote candidate/source or runtime effect yet;510creatorPASS0skip log6507d75b6fb432a00ee8e70eeeb83430679390c6fbdbe892be7c245b32504155"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "0d5f31b289eb53d61c3f79c5e43b5b2177654c5d653cbe7f88fabfe0f6154106",
+        "afterSha256": "5db3fa89dc9fd5e007be2c991c60c19caedaf234c68559d18b3d3aa818902b89",
+        "target": "Exactly12 frozen reviewed OwnerReaderR2 files over cff6597 baseline plus2non-private evidence manifests; only existing GS runtime service. No Drive protection/config/provider/permission/schedule/worker/spending mutation.",
+        "diffRef": "CANONICAL_MAIL_OWNER_READER_R3_CANDIDATE.json; exact12file bytes equal R2 componentd00b378dd2e113bb4d7a255fb7fafdbe0d25fddcf3500ea675d80216c3545bc2; owner-reader-onlyserver7a1de4fcd8235c645ce5b6685c0bb947bc5dc5f8160494efb0d2ee55bdfc2afb",
+        "rollbackRef": "CANONICAL_MAIL_OWNER_READER_R3_BASELINE.json and cff6597; restore7existing files/deleteonly5newreader files, preserve both failedhistory manifests, all grants, journals, unread/draft states, prior UNKNOWNs; target existing GSservice only, retain private registry inactive.",
+        "acceptanceRef": "Independent exact scoped source review; all applicable finalhead hosted CI including phone/XSS and existingcommunications; actual exact deploy + owner authenticated ALL metadata paginated to terminal, Spam/Trash/Drafts terminal plus meaningful messagebody/readstate preserved; fresh independent runtime health monitor. No unattended or allsemantic claim."
       }
     }
   },
