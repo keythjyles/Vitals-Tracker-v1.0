@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 757,
+  "revision": 758,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25273,7 +25273,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T09:41:30.286Z",
       "claimTimeBasis": "Current actual Command read observation",
       "leaseUntil": "2026-12-15T10:01:30.286Z",
@@ -25290,7 +25290,93 @@
         "complete": true
       },
       "coalescedRoutineRange": "Latest elapsed 09:37Z; prior 08:37Z routine check coalesced if not recorded; no new community window.",
-      "scope": "Existing read-only release monitor, bounded recovery; preserve all release holds."
+      "scope": "Existing read-only release monitor, bounded recovery; preserve all release holds.",
+      "completionTimeBasis": "After actual current board read, queue and coordinator checks; exact finish timestamp not asserted",
+      "result": "Fresh accessible release monitor complete, 15 disabled drafts/31 pending destinations, zero enabled or approved; one prior published row preserved. Native Facebook queue and community controls unavailable; no new community window. No external provider effects.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 16,
+        "held": 15,
+        "priorPublished": 1,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "90d32c5789f8558d8558f22369fa3fb5696791e9",
+          "job": 152423131913,
+          "rev": "01662a8f3940fb60000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "All advertised namespaces and comment controls; no CUA/native Facebook; vidIQ reply is YouTube only.",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "recovery": {
+        "coordinatorRunId": "25032ac3-3e94-8333-9184-17fcd9fd95b8",
+        "status": "in_progress",
+        "dispatch": "WITHHELD_ACTIVE_COORDINATOR_RUN",
+        "get": "404 action not found; alternate peek worked"
+      },
+      "originalActorReceipt": {
+        "ledgerBlob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "recordedGrandTotals": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "minimumInvitations": 5460
+        },
+        "activityCutoff": "2026-12-15T05:20:20.278Z",
+        "email": "OWNER_INBOX_VERIFIED per signed original actor",
+        "pendingUncertainInvitationsExcluded": 5
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "07943b91d4375f7de53964b3a745aa9d28de6e70",
+        "realUse": "Release gate, real queue readback, receipt dedup and no competing change. Corrected metadata selector and same-job log read. Existing native binding and coordinator issues retained."
+      },
+      "priorReceipt": {
+        "eventId": "distribution-checkin-20261215-073700-r11",
+        "boardReceiptObserved": true,
+        "lastCheckin": "2026-12-15T08:38:25.036Z"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261215-093700",
+        "commit": "e3f3a251b52bdcba945826a0f97da5a98504ecc4",
+        "blob": "c8fb40dc5c87256eccae33dac55ccfc424a6411b",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator demonstrate supported native Facebook binding; no competing change; reconcile exact board receipt."
     }
   },
   "dispatches": {
