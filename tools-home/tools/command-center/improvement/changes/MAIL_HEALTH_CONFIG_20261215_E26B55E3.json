@@ -1,0 +1,49 @@
+{
+  "schema": "GS-Mail-Health-Config-1",
+  "changeId": "GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3",
+  "creator": "GS-A0-20261215T064338000Z-E26B55E3",
+  "policySha256": "ebd95bb51d408e956e412b63767e4e97e43d5b67762f460c15df395742df888b",
+  "policyPath": "tools-home/tools/command-center/methods/MAIL_WATCH_HEALTH_R1.md",
+  "existingTasks": [
+    {
+      "id": "6b0d936a65a48191bdf9d232a41e426e",
+      "beforeSha256": "bedb98398a5a0cd0f80bb12728b6901e4b26355a70601f73c67477c39e6ad790",
+      "afterSha256": "f1d33541149eba6aa410fb8543f145a9dab4e7b9e3c519c70d1bc739943692a3",
+      "scheduleUnchanged": true,
+      "enabledUnchanged": true
+    },
+    {
+      "id": "6ac7c5958e608191976aad922e5178cd",
+      "beforeSha256": "c364114055d9913aa63e40ed7375c3b8a958a8409b8bce8cfcc96dfcce01934e",
+      "afterSha256": "5071542376f64fec4bffd647e22660cc4ab079226eeed1537ee85e03c6e695df",
+      "scheduleUnchanged": true,
+      "enabledUnchanged": true
+    },
+    {
+      "id": "6aeb6c867c488191be4f69c8225abd43",
+      "beforeSha256": "b6073ff38fdb9ee04cc4018e276bb6473b91073288df9095cd9a77ded9648017",
+      "afterSha256": "161dbadde45eb34da33c50c907c293e5f6785bdd3f0c5f1e1719b6d9a800aada",
+      "scheduleUnchanged": true,
+      "enabledUnchanged": true
+    }
+  ],
+  "scope": "Reviewed procedure and exact configuration targets plus manual metadata inventory of five connected mailboxes and selected relevant body reads. Background adoption, full SA response recovery and original private-write defect remain separately OPEN until actual receipts.",
+  "newWorkers": false,
+  "scheduleChanges": false,
+  "triggerChanges": false,
+  "claimStoreMigration": false,
+  "acceptance": [
+    "Exact source/prompt review and independent actual saved readbacks",
+    "Actual full metadata paging of both Gmail recent/all drafts/Spam/Trash; all3AgentMail recent/drafts plus unbounded Spam/Trash; not a full historical content review",
+    "Same existing identities/settings retained; original source/claims/unknown effects unchanged",
+    "Real source Trash/failed-write issue and GS mailbox unattended-reader gap remain OPEN, no overall-network recovery claim"
+  ],
+  "rollback": "Original prompt bytes preserved in private checkpoint; remove only this exact prefix after current-value check; retain prior canonical policy history.",
+  "canonicalInstructions": {
+    "beforeSha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+    "afterSha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+    "oldInstructionsVerbatimSuffix": true
+  },
+  "auditReceiptSha256": "da928202c86a294d45aaa564ed64acb6311f99d58cf5417b1b2cf702bedb5813",
+  "ownerHealthReservation": "Existing BLOCKERS reporting.healthAlerts, fresh SHA CAS/readback, own actual current GS00 or existing coordinator, private bodyHash and original receipt, no business-claim bypass"
+}
