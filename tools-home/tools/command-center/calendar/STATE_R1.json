@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 785,
+  "revision": 786,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26351,7 +26351,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T12:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-121758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -26375,6 +26375,33 @@
         "commit": "da0525151a9287f16ae8dcad58a59761e0e59548",
         "jobId": 152531850188,
         "rev": "01662ab4f8c04030000000338214c31"
+      },
+      "completedAt": "2026-12-15T12:44:27.104Z",
+      "result": {
+        "summary": "Bounded recovery performed. Current Command read verified. Second consecutive mail watcher result lacks full-folder evidence; targeted owner overlap no returned candidates, no full registered thread reconciliation due Docs quota HTTP429. Private source metadata exact ID read but Trash/editability omitted; no restore or mutation. Dec14 daily activity Sent readback verified. Resource reports 18 recovery checks/2010 seconds/19 later slots held. No independently reviewed repair candidate. Prior check-in remains uncertain, not replayed.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-121758",
+        "healthBlob": "4199e9d8f2c8d207f2ecfdc94e7b1f39f4f8230c",
+        "healthReadbackVerified": true,
+        "blockerBlob": "d00bd1eb9918079e930abd4dd1301b3c75ad04b3",
+        "boardRead": {
+          "commit": "da0525151a9287f16ae8dcad58a59761e0e59548",
+          "jobId": 152531850188,
+          "rev": "01662ab4f8c04030000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-121758",
+          "sourceCommit": "c7a289a782a82dae306ac638996e041e5c3faf92",
+          "runId": 49542657990,
+          "jobId": 152535729974,
+          "status": "PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T12:37:00.000Z": {
@@ -29136,7 +29163,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T12:27:30.287Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T11:33:49Z",
+    "recovery": "2026-12-15T12:33:52Z",
     "turkey": "2026-12-15T11:42:03Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T12:39:15Z",
