@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 71,
+  "revision": 72,
   "activeChange": "GS-COMMS-RUNTIME-BINDINGS-20261215-E26B55E3-R1",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -650,7 +650,7 @@
       "problemRef": "OriginalSharedOps nativeTrash/write/cursor defect; canonicalGS existingservergmail grant readerfiltersrolealias and excludesfullfolders/drafts; no safe supportedcontentprotection introspection under currentownerDrive UI",
       "observedAt": "2026-12-15T16:00:53.041Z",
       "leaseUntil": "2026-12-15T18:00:53.042Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -679,6 +679,28 @@
           "at": "2026-12-15T16:00:53.041Z",
           "evidence": {
             "reviewRef": "DriveR2independent6de686108bc6b4be1138d0ccf1611b09af03aca5a556a7114bb82b61f4f82f1f andOwnerReaderR2independent3776298dc3b89087539c7516faa5dc980537a4de98aeeab9dc281438e49acaf7; exactcombinedmanifest reviewrequested; no provider/remote mutation"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-15T16:04:42.314Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/network_recovery_review",
+              "sha256": "b5cbf74be2e2ddf47d6cb05c2bec2467332fc1183fbe41cf2abc0b238ad6da85",
+              "result": "PASS",
+              "reviewRef": "COMMS_RUNTIME_BINDINGS_R1_INDEPENDENT_REVIEW.json SHA256f98dba0d12094b25da155627a73f704e424052c5bfa81c5ee4a59b51d65032ac; PASS_FOR_HOSTED_CANARY, exact20sourcefiles+19componentunchanged+4protectedcontracts",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "b5cbf74be2e2ddf47d6cb05c2bec2467332fc1183fbe41cf2abc0b238ad6da85",
+              "evidenceRef": "Creator+independent full552servicechecks zeroSkipped; independentlogSHA25635ea5bd762175627228c18ac2b54c351aeb96ed4db47fdb6d5fb691aa76edeb6"
+            },
+            "canaryTarget": "ExactisolatedmainPR/hostedphone+communications/regressionchecks first, thenconditionaloneprivatekeyupsertdeployfalse anddeliberateexistingGSservice-onlycanarydeployment ifallfinalheadchecksPASS. LiveonlyownerreaderGET andisolatedregisteredDrivecanary; nooriginalsourcewrite/cutover,grants,auditpacket,spending ornewworkers.",
+            "effectIntentRef": "COMMS-RUNTIME-BINDINGS-CANARY-20261215-E26B55E3-R1 manifestb5cbf74b...; privateconfigkeyGS_MAIL_SOURCE_PROTECTION_JSON exactvalueSHA25606ac4e72619cc1e430a114eb0a3435c264ac5a9dcb210ee43279ba91106710fd; preserveallotherenv/serviceplans; actualproviderintents savedbeforeeachstep",
+            "scope": "Source/hostedcanaryreview only, liveprovider/networkreadiness remainsunverified"
           }
         }
       ],
