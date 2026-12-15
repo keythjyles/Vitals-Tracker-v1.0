@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>GS Messages · GS-TOOL-COMMS · R1.8</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
-<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.8</small></div><a href="/command/">Command Center</a></header>
+<title>GS Messages · GS-TOOL-COMMS · R1.9</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script type="module" src="./mail.mjs"></script></head>
+<body><header><div><h1>GS Messages</h1><small>GS-TOOL-COMMS · R1.9</small></div><a href="/command/">Command Center</a></header>
 <p id="notice" role="status" aria-live="polite">Connecting…</p><a id="signin" href="/oauth/gs-command/start" hidden>Sign in with your existing Google connection</a>
 <main id="workspace" hidden>
 <p id="connections"></p>
@@ -36,4 +36,11 @@
 <p>Email replies can be sent to grill.sergeant.collection+gs00@gmail.com.</p><p id="sms-reply-help">Use ClickSend’s inbound URL rule to notify this app at <span id="webhook"></span>.</p>
 </details>
 <section id="inbox-panel" aria-labelledby="inbox-title"><div class="inbox-toolbar"><h2 id="inbox-title">Messages and receipts</h2><div class="actions"><button id="refresh" type="button">Refresh</button><button id="sync" type="button">Check replies</button></div></div><p id="reply-routing-help" class="muted">Refresh loads saved messages. Check replies checks delivery and email replies.</p><div id="messages"></div><button id="older" type="button" hidden>Older saved messages</button></section>
+<details id="mail-reader"><summary>All GS email · Spam, Trash and Drafts</summary>
+<p>Read the connected Grill Sergeant mailbox. Opening a message does not change its read status; drafts stay unsent.</p>
+<form id="mail-read-form"><label>Mailbox view<select id="mail-view"><option value="ALL">All email, including Spam and Trash</option><option value="INBOX">Inbox</option><option value="SPAM">Spam</option><option value="TRASH">Trash</option><option value="DRAFTS">Drafts</option><option value="SENT">Sent</option></select></label><button type="submit">Load email</button></form>
+<p id="mail-status" role="status" aria-live="polite">Choose a view and load email.</p>
+<div id="mail-items"></div><button id="mail-more" type="button" hidden>More email</button>
+<article id="mail-detail" aria-label="Selected email" hidden></article>
+</details>
 </main></body></html>

@@ -1,5 +1,6 @@
 // Server-side Gmail access; messages remain untrusted correspondence.
 import {createHash} from 'node:crypto';
+import {createOwnerMailboxReader} from './gs-gmail-owner.mjs';
 const BASE = 'https://gmail.googleapis.com/gmail/v1/users/me';
 export const GS_MAILBOX = 'grill.sergeant.collection@gmail.com';
 export class GmailError extends Error {
@@ -113,5 +114,5 @@ export function createGsGmail(env = process.env, request = fetch, credentialProv
   if (!data?.id || !data.threadId) throw new GmailError(502, 'gmail_delivery_unknown', true);
   return {provider: 'gmail', mailbox: GS_MAILBOX, id: data.id, threadId: data.threadId, messageId, status: 'ACCEPTED', at: new Date().toISOString()};
  }
- return {configured, isConfigured, profile, list, read, send, reset() { cached = null; }};
+ return {configured, isConfigured, profile, list, read, send, owner: createOwnerMailboxReader({get, profile}), reset() { cached = null; }};
 }

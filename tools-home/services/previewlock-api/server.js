@@ -15,6 +15,7 @@ import {createStorageRuntime,createStorageStore} from './storage-runtime.mjs';
 import {createCommandAuth} from './gs-command-auth.mjs';
 import {handleCommandImport} from './gs-command-import.mjs';
 import {handleGsGmail} from './gs-gmail-route.mjs';
+import {handleGsGmailOwner} from './gs-gmail-owner-route.mjs';
 import {createGsGmail} from './gs-gmail.mjs';
 import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
 import {createCommunications} from './gs-comms.mjs';
@@ -94,6 +95,7 @@ const server=http.createServer(async(req,res)=>{
  if(await commandAuth.route(req,res,u))return;
  if(await derivativeRoute(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
+ if(await handleGsGmailOwner(req,res,u,{authenticate:commandAuth.authenticate,gmail:gsMailbox}))return;
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
  if(await performanceDriveSource.route(req,res,u))return;

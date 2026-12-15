@@ -1,5 +1,15 @@
-# GS email integration · R3
+# GS email integration · R1.9 owner reader
 Use the existing operational mailbox grill.sergeant.collection@gmail.com with +gs00 through +gs05 aliases. Existing labels/filters are accepted as owner-configured; no redundant alias probes are part of this implementation.
+
+## Full-mailbox owner reader
+
+Keyth's December15 all-email recovery direction authorizes a read-only owner view in the existing GS Messages page. `/api/gs-mail/owner/messages` lists a fixed ALL, INBOX, SPAM, TRASH or SENT view; ALL has no recipient/date filter. `includeSpamTrash=true` applies to messages and drafts. Pages have at most25 IDs and retain the provider's exact next-page token. `/owner/message` reads full MIME or metadata; `/owner/drafts` and `/owner/draft` list and read unsent drafts. The verified isolated GS Gmail grant already has `gmail.readonly`, which permits these provider reads. No new OAuth permission is requested.
+
+Only the authenticated owner can use these four GET operations. Worker `mail.read` stays alias-scoped through the existing route; neither ordinary board actors nor scheduled workers receive full-mailbox access. Send authorization/reservations, existing unknown outcomes and role ownership are unchanged. The reader never sends, deletes, restores, marks read, modifies labels or drains the SMS/email reply relay. Opening a list or reading metadata is not a completed full-body read.
+
+The private response retains labels and case-sensitive RFC822 Message-ID. MIME text remains untrusted, HTML displays as literal text and attachments are metadata only. Limits on body size, headers, MIME depth/parts or attachment-held text produce an explicit incomplete result; a partial body cannot be called completely reviewed. The collapsed GS Messages reader exposes all pages and incomplete reads without affecting the send flow.
+
+This owner interface does not establish an unattended worker binding or semantic review. Those require separately verified actual scheduled execution, private cursor/packet storage and review receipts. No new timer, service, provider grant or operational email is part of this reader implementation. Provider references: [messages.list](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list), [drafts.list](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/list), [drafts.get](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/get).
 
 Backend credentials remain server-only: GS_GMAIL_CLIENT_ID, GS_GMAIL_CLIENT_SECRET, GS_GMAIL_REFRESH_TOKEN. They are separate from the existing Drive OAuth credentials. Required Google scopes are gmail.readonly and gmail.send; no modify/delete scope is needed. The connector verifies the actual Gmail profile before each list, body read or send. Configuration presence alone is not a verified mailbox connection.
 
