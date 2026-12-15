@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 830,
+  "revision": 831,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28155,7 +28155,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T17:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-171758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -28175,7 +28175,40 @@
         "through": "2026-12-15T17:33:49Z",
         "complete": true
       },
-      "scope": "Bounded coordination and mail health; preserve original effects and active repair."
+      "scope": "Bounded coordination and mail health; preserve original effects and active repair.",
+      "result": {
+        "summary": "Bounded recovery completed. Prior communications runtime canary rolled back on missing strong provider ETag. Separate owner-only reader independently verified live. Exact R2 independent review and 558 tests PASS; live canary pending. Latest actual mail-watch result lacks full folder/cursor evidence. Targeted seven AgentMail and eight Gmail threads returned 74 messages, no new post-cutoff feedback in those threads. Dec14 Sent verified, no duplicate. Private source read succeeded, original guarded write and Resource receipt unresolved. Health and blocker updates verified.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-171758",
+        "healthBlob": "bf954ab1ea89e38ee9beea43089743737eacdf72",
+        "blockerBlob": "c136bf4ce922f0520721d9ea14fde2c5848dc888",
+        "boardRead": {
+          "commit": "2c535d1d7a2be58f069aaa80ecbea1f11ad6cc82",
+          "jobId": 152755681258,
+          "rev": "01662af653f1f070000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-171758",
+          "sourceCommit": "2ef52e50dc2b8f2b0af3fc3c34aaff0ccdb848f9",
+          "blob": "9bc60c37a4051d7dbbab7c2e95e3bb74e2c3d085",
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true,
+          "runId": 49604840834,
+          "jobId": 152757960186
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Private original guarded write and Resource receipt unresolved",
+        "Full mail coverage/cursors and unattended separate GS binding unverified",
+        "Exact R2 controlled live acceptance pending; score archive and poster delivery unverified"
+      ],
+      "nextCondition": "Original change owner completes exact canary and live acceptance; reconcile original effects and recover coverage without competing rollout or replay.",
+      "completionTimeBasis": "Actual current provider reads and immutable check-in request; no inferred delivery."
     }
   },
   "dispatches": {
