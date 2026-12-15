@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 833,
+  "revision": 834,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28043,7 +28043,7 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261215-154700",
         "methodUseEvent": "gs05-calendar-method-use-20261215-154700",
-        "delivery": "PENDING_RECONCILIATION",
+        "delivery": "VERIFIED",
         "methodUseCommit": "b093673759fbd7cc5d2fe3bdb9eb6f1e9266c072",
         "checkinCommit": "aa7202a28f168b3c50b5a91a1217c42661f03afb",
         "observedAt": "2026-12-15T16:48:49.319Z",
@@ -28053,16 +28053,15 @@
         "checkinJob": 152719427007,
         "receipts": {
           "methodUse": {
-            "status": "PENDING_LOG_UNAVAILABLE",
             "job": 152719474903,
-            "run": 49594125874,
-            "error": "HTTP404 log unavailable, queued"
+            "persisted": true,
+            "readbackVerified": true
           },
           "checkin": {
-            "status": "PENDING_LOG_UNAVAILABLE",
             "job": 152719427007,
-            "run": 49594132553,
-            "error": "HTTP404 log unavailable, in progress"
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-15T16:49:16.262Z"
           }
         }
       },
@@ -28074,7 +28073,8 @@
           }
         ],
         "dispatchAttempted": false
-      }
+      },
+      "reconciledAt": "2026-12-15T17:46:44.380Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T16:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261215-164200-r130",
@@ -28330,6 +28330,58 @@
         "dispatch": 0
       },
       "nextCondition": "Existing Engineering/coordinator demonstrate native FB binding; reconcile exact check-in delivery and retain all holds."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-15T16:47:00.000Z": {
+      "claimId": "gs05-calendar-20261215-164700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-15T17:47:24.226Z",
+      "leaseUntil": "2026-12-15T18:07:24.226Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T16:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "59fbbfd56cf7fd8fed5d4ebd5bee0298349c353c",
+      "scan": {
+        "from": "2026-12-15T16:44:58Z",
+        "through": "2026-12-15T17:45:30Z",
+        "complete": true
+      },
+      "scope": "FB/IG private source; no spending/publication",
+      "boardRead": {
+        "commit": "e7602dc99d791e366dfe278ce9057ac960cced39",
+        "job": 152764068510,
+        "rev": "01662afabcfba7f0000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "bf954ab1ea89e38ee9beea43089743737eacdf72",
+        "actualUse": "Existing R2 canonical mail audit CANARY already independently reviewed; no assigned role05 candidate, no competing change. Prior receipt reconciliation."
+      },
+      "collectionIntent": {
+        "started": "2026-12-15T17:47:24.226Z",
+        "title": "GS05 private Metricool source 20261215T174724226Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "status": "PREPARED",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ]
+      }
     }
   },
   "dispatches": {
@@ -30974,7 +31026,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-15T16:44:58Z",
+    "campaigns": "2026-12-15T17:45:30Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T15:32:34Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
