@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 57,
+  "revision": 58,
   "activeChange": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -457,7 +457,7 @@
       "problemRef": "Original GS05and ownresume502failures; adverse review found missing safe recovery and Retry-After/pinned-source gaps; final candidate corrects exact reproducedcases",
       "observedAt": "2026-12-15T15:06:48.695Z",
       "leaseUntil": "2026-12-15T17:06:48.695Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -507,6 +507,18 @@
             },
             "canaryTarget": "Merge reviewed self-contained runner into existing gs-command-center-r1 then one NEW harmless own registered-session checkin. No service deploy, provider sends, otherowner eventreplay or schedulechange.",
             "effectIntentRef": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R3-CANARY-1; PR114 expectedhead264fb42dfaafba823b76905b16721f44f35037a5; exact owncanary new ID; require providerreceipt/publicGET before rolloutmain."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-15T15:13:33.008Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "3188ce5e82c609980bd807324852bd3a3641d1666ce27dbeb2407b7087b5cc43",
+            "readbackRef": "Independent native job+separate HTTPpublicGET exact17assertions PASS report624f2fc4127a5580c1f070851a9223ba72cc1023b763ff7d5fc9dab7cdc8d973; GSrunnerbyteequal a167cd3994524e19ff38101c3c54b16f9dac739c4632485b098abddd0e3818a1",
+            "executionRef": "Actual NEW own checkin canary commitf28621b15a78067630cddeb7f377ea3255784a4c/run49571703717/job152638865280 status200 persisted/readbackVerifiedtrue postAttempts1; not a live transientretry exercise or oldeffectreplay",
+            "effectIntentRef": "Same-reviewed-byte rollout PR115/main expectedheadb1f75d4179a76cefe608c9d7c5bfe4e2b6ea7580, all4finalhead hosted main checksPASS; merge skiprender then actual ownmain event+nativejob/publicGET. No runtime/service/provideridentity/schedule change."
           }
         }
       ],
