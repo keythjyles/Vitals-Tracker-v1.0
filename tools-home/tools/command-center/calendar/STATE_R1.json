@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 803,
+  "revision": 804,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27012,13 +27012,36 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-134700",
         "checkinEvent": "gs05-calendar-checkin-20261215-134700",
-        "delivery": "PENDING",
+        "delivery": "PARTIAL_VERIFIED_CHECKIN_502_UNCONFIRMED",
         "methodUseCommit": "9199a08dfc453e2839212e2293bcdcd6b8146fd7",
         "checkinCommit": "b40eb4d080c94915061714a65c961be7939173b9",
         "checkinRun": 49556671846,
-        "receipts": {},
-        "observedAt": "2026-12-15T13:56:39.362Z"
-      }
+        "receipts": {
+          "methodUse": {
+            "run": 49556663449,
+            "job": 152585008136,
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01662ac881a40480000000338214c31"
+          },
+          "checkin": {
+            "run": 49556671846,
+            "job": 152585045828,
+            "status": 502,
+            "error": "github_board_unavailable",
+            "persisted": null,
+            "readbackVerified": false,
+            "liveReceiptAbsent": true,
+            "lastCheckin": "2026-12-15T12:56:56.835Z",
+            "reconcileBeforeRetry": true
+          }
+        },
+        "observedAt": "2026-12-15T13:56:39.362Z",
+        "methodUseRun": 49556663449,
+        "methodUseJob": 152585008136,
+        "checkinJob": 152585045828
+      },
+      "reconciledAt": "2026-12-15T14:44:10.437Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T14:27:00.000Z": {
       "state": "BLOCKED",
@@ -27896,22 +27919,22 @@
         "existingPublicationsUntouched": true
       },
       "lastHealthCheck": {
-        "at": "2026-12-15T05:54:15.196Z",
+        "at": "2026-12-15T14:44:10.437Z",
         "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
         "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
-        "operatingBlob": "7c3e24106046d50665d3719f9330626f3666b2d7",
         "methodCatalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
         "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
         "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
-        "improvementStateBlob": "9362869f0e2f26ad22a6b172160c980772501156",
-        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "improvementStateBlob": "ac40a3110e7091279fc5763eb79a4d78bfa14bc9",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
-        "actualUse": "Confirmed live Command and own eligible Calendar instance; source preservation performed, FB/IG only; no active improvement or assigned independent review; prior private source folder reverified and transcription corrected before effects.",
+        "actualUse": "Live confirmed Calendar scan through 14:42:03Z, no new campaign slot elapsed; prior method-use verified, check-in HTTP502 original ID preserved, live receipt absent; no retry. No active improvement or exact assigned candidate; no PASS. Current coordinator terminal claim observed; no dispatch. No collection, spend or publication.",
         "boardRead": {
-          "commit": "385693b33d7644fa56cf1c33bdc6e68300a4ed8f",
-          "job": 152302357404,
-          "rev": "01662a5b508a7b00000000338214c31"
-        }
+          "commit": "1594aea23510b640760729f564effb23b14bd081",
+          "job": 152619435609,
+          "rev": "01662ad2c55d1aa0000000338214c31"
+        },
+        "checkinIntent": "gs05-health-checkin-20261215-144203"
       }
     },
     "Automation_69a3147511408191a0cc3b00a5c89c2c": {
@@ -29800,7 +29823,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-15T13:51:56Z",
+    "campaigns": "2026-12-15T14:42:03Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T14:27:51Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
