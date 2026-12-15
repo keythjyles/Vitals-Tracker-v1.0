@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 793,
+  "revision": 794,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26734,7 +26734,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T13:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-131758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -26755,7 +26755,41 @@
         "through": "2026-12-15T13:33:49Z",
         "complete": true
       },
-      "scope": "Own bounded health/recovery; no duplicate effect; daily already recorded; weekly not due"
+      "scope": "Own bounded health/recovery; no duplicate effect; daily already recorded; weekly not due",
+      "completionTimeBasis": "After actual health readback and immutable check-in request readback; exact completion wall time not separately established",
+      "result": {
+        "summary": "Own bounded recovery and health performed. Actual current Command read verified. Latest mail watcher reports complete paged five-inbox Spam/Trash/Drafts coverage; earlier missing intervals and durable cursors still unverified. Targeted two Gmail and personal AgentMail overlap returned no candidates. Docs quota HTTP429 prevented complete registered-thread reconciliation; exact file metadata omitted Trash/editability. Dec14 daily activity Sent readback verified. Resource original receipt unresolved, 19 recovery checks/2089 seconds/20 held slots. No independently reviewed repair candidate. Prior 111758 Command job returned 502 and event absent from current receipt list; no replay. Current check-in request immutable readback verified; delivery job last observed in progress.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-131758",
+        "healthBlob": "b398dcf762a300e2f09672b886a919e400a7585b",
+        "healthReadbackVerified": true,
+        "blockerBlob": "647b3e694b6eb4c87539a6ce3b7724553abeb418",
+        "boardRead": {
+          "commit": "2a0bfc4eeaafaee84cb405745931b9a5d5ff4435",
+          "jobId": 152571025917,
+          "rev": "01662ac24e30e120000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-131758",
+          "sourceCommit": "d0c934dc6737f594672b0ed70317117e71fa7548",
+          "blob": "288c234098652efe0a536d2009f8c0f0be1f9fbb",
+          "runId": 49553184458,
+          "jobId": 152572789408,
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Private CAS, original Resource and prior Command receipt unresolved",
+        "Earlier mail intervals and durable cursor, separate GS mailbox binding and poster delivery unverified",
+        "No independently reviewed lossless repair candidate"
+      ],
+      "nextCondition": "Reconcile original and current Command receipt; existing owners recover prior scan evidence and original Resource receipt, independently review guarded private-record repair."
     }
   },
   "dispatches": {
