@@ -1,4 +1,6 @@
-# GS email integration · R1.9 owner reader
+# GS email integration · R2.0 bounded audit candidate
+
+The separately gated [canonical audit contract](MAIL_AUDIT_R1.md) adds a fixed private Drive packet path for the existing coordinator using already approved connections. It retains owner-only mailbox inspection, unchanged alias/send behavior, opaque public receipts, original UNKNOWN states and an independent native scheduled-run/read acceptance gate. A signed review attestation is not proof of unattended semantic coverage. No new schedule or provider connection is activated by this source.
 Use the existing operational mailbox grill.sergeant.collection@gmail.com with +gs00 through +gs05 aliases. Existing labels/filters are accepted as owner-configured; no redundant alias probes are part of this implementation.
 
 ## Full-mailbox owner reader

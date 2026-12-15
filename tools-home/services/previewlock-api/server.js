@@ -19,6 +19,10 @@ import {handleGsGmailOwner} from './gs-gmail-owner-route.mjs';
 import {createGsGmail} from './gs-gmail.mjs';
 import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
 import {createCommunications} from './gs-comms.mjs';
+import {createMailAuditStore, auditAwait} from './gs-mail-audit-store.mjs';
+import {createMailPacketProvider} from './gs-mail-packet.mjs';
+import {createMailAuditRuntime} from './gs-mail-audit.mjs';
+import {createMailAuditOwnerRoute} from './gs-mail-audit-route.mjs';
 import {createYouTubeAccess, createYouTubeStore, createYouTubeRoute} from './gs-youtube.mjs';
 import {handleJokeProject} from './joke-project.mjs';
 import {listAssets} from './asset-catalog.mjs';
@@ -45,7 +49,7 @@ const REFRESH=process.env.DROPBOX_REFRESH_TOKEN||'';
 const ADMIN=process.env.PREVIEWLOCK_SETUP_KEY||'';
 const commandAuth=createCommandAuth();
 const storageRuntime=createStorageRuntime(token);
-const githubBoardBridge=createGithubBoardBridge(token,{storageRuntime});
+const githubBoardBridge=createGithubBoardBridge(token,{storageRuntime,mailAudit:{health:()=>mailAudit.health(),run:(...args)=>mailAudit.run(...args)}});
 const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials());
 const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
 const communications=createCommunications({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
@@ -71,6 +75,7 @@ const derivativeStore=createDerivativeDropboxStore(token);
 const storageProtectionStore=createStorageStore(token);
 const activeFamilyHolds=JSON.parse(readFileSync(new URL('../../tools/command-center/methods/examples/ACTIVE_PRODUCTION_FAMILIES_R1.json',import.meta.url),'utf8'));
 const driveManager=createDriveManager({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
+ onMailAuditDisconnect:sessionHash=>mailAudit.revokeSession(sessionHash),
  getProductionFamilyProtection:async({email})=>{
   const [{state},{record}]=await Promise.all([derivativeStore.readState(),storageProtectionStore.read()]),snapshot=productionProtectionSnapshot(state);
   const holds=activeFamilyHolds.families.filter(f=>f.ownerEmail===email&&f.active===true);
@@ -78,6 +83,11 @@ const driveManager=createDriveManager({key:ADMIN,clientId:process.env.GOOGLE_OAU
   const protectedStorage=Object.values(record.assets||{}).filter(a=>a.provider==='google_drive'&&a.scope==='GS'&&(!a.account||a.account===account||a.account==='shared-five-batch-review')&&(a.active===true||a.activeProduction===true||['A','B','C'].includes(a.category)||a.familyId||a.familyRole||a.productionFamilyId||a.rootProductionSha256||a.activeProductionFamily===true));
   return {...snapshot,verified:true,assets:[...holds.flatMap(f=>[{folderId:f.folderId,rootProductionSha256:f.rootSha256},...f.fileIds.map(fileId=>({fileId,rootProductionSha256:f.rootSha256}))]),...protectedStorage.map(a=>({fileId:a.providerId,folderId:a.parentProviderIds?.[0],rootProductionSha256:a.rootProductionSha256}))]};
  }});
+const mailAudit=createMailAuditRuntime({store:createMailAuditStore(token),driveManager,
+ packetProvider:createMailPacketProvider({clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET}),
+ mailboxFactory:budget=>createGsGmail(process.env,(url,init={})=>fetch(url,{...init,redirect:'error',signal:AbortSignal.any([budget.signal,...(init.signal?[init.signal]:[])])}),
+  ()=>auditAwait(gsMailboxAuth.credentials(),budget.signal))});
+const mailAuditOwner=createMailAuditOwnerRoute({authenticate:commandAuth.authenticate,runtime:mailAudit});
 const derivativeRoute=createDerivativeRoute({authenticate:commandAuth.authenticate,getToken:token,driveManager,store:derivativeStore});
 const lyricLock=createLyricLock({authenticate:commandAuth.authenticate,getToken:token,driveManager});
 const send=(r,s,o)=>{r.writeHead(s,{'content-type':'application/json','cache-control':'no-store','access-control-allow-origin':'*'});r.end(JSON.stringify(o));};
@@ -95,6 +105,7 @@ const server=http.createServer(async(req,res)=>{
  if(await commandAuth.route(req,res,u))return;
  if(await derivativeRoute(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
+ if(await mailAuditOwner(req,res,u))return;
  if(await handleGsGmailOwner(req,res,u,{authenticate:commandAuth.authenticate,gmail:gsMailbox}))return;
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;

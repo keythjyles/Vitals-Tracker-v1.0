@@ -7,6 +7,8 @@ import {PRODUCTION_EVENTS, productionView} from './gs-production.mjs';
 import {StorageRuntimeError} from './storage-runtime.mjs';
 import {METHOD_EVENTS, methodsView} from './gs-methods.mjs';
 import {createInstructionReader} from './gs-command-instructions.mjs';
+import {authorizeMailAudit} from './gs-mail-audit.mjs';
+import {auditAwait,auditBudget,MailAuditError} from './gs-mail-audit-store.mjs';
 const readCanonicalInstructions=createInstructionReader();
 export const HELPERS=Object.freeze({
  coordinator:{role:'00',id:'6b0d936a65a48191bdf9d232a41e426e'},
@@ -117,9 +119,14 @@ async function sourceRequest(path,identity,request=fetch){
  const text=await response.text();if(Buffer.byteLength(text)>32768)fail(413,'request_too_large');
  try{return JSON.parse(text);}catch{fail(400,'invalid_request_json');}
 }
-export function createGithubBoardBridge(getToken,{store=createCommandStore(getToken),verify=verifyCommandGithubIdentity,readSource=sourceRequest,loadImport=loadInitialImport,storageRuntime=null,
+export function createGithubBoardBridge(getToken,{store=createCommandStore(getToken),verify=verifyCommandGithubIdentity,readSource=sourceRequest,loadImport=loadInitialImport,storageRuntime=null,mailAudit=null,clock=Date.now,
  getInstructions=readCanonicalInstructions}={}){
  return async function(req,res,url){
+  if(url.pathname==='/api/gs-command/mail-health'){
+   if(req.method!=='GET')return json(res,405,{error:'method_not_allowed'});
+   if(!mailAudit)return json(res,503,{error:'mail_audit_not_configured'});
+   try{return json(res,200,await mailAudit.health());}catch{return json(res,502,{error:'mail_audit_health_unavailable'});}
+  }
   if(url.pathname==='/api/gs-command/methods'){
    if(req.method!=='GET')return json(res,405,{error:'method_not_allowed'});
    try{const current=await store.read();return json(res,200,{rev:current.rev,...methodsView(current.ledger)});}catch{return json(res,502,{error:'methods_snapshot_unavailable'});}
@@ -138,9 +145,22 @@ export function createGithubBoardBridge(getToken,{store=createCommandStore(getTo
   }
   if(url.pathname!=='/api/gs-command/github')return false;
   if(req.method!=='POST')return json(res,405,{error:'method_not_allowed'});
+  const requestStartedAt=clock();
   try{
    let identity;try{identity=await verify(req.headers.authorization);}catch{fail(401,'unauthorized');}
-   const body=await readJson(req),input=await readSource(body.path,identity),current=await store.read();
+   const body=await readJson(req),input=await readSource(body.path,identity);
+   if(input.operation==='mail_audit'){
+    if(!mailAudit)fail(503,'mail_audit_not_configured');
+    const elapsed=clock()-requestStartedAt;
+    if(elapsed>=45000)fail(503,'mail_audit_deadline');
+    const budget=auditBudget({clock,milliseconds:45000-elapsed});
+    try{
+     const current=await auditAwait(store.read(),budget.signal),source={...identity,path:body.path};
+     const context=authorizeMailAudit(input,{board:current.ledger,source});
+     return json(res,200,await mailAudit.run(input,context,{budget}));
+    }finally{budget.close();}
+   }
+   const current=await store.read();
    if(input.operation==='read'){
     const part=body.path.slice(REQUEST_ROOT.length).split('/')[0];
     if(identity.actorId!=='251250579'||input.schema!=='GS-Command-Request-1'||input.event!==undefined||
@@ -165,7 +185,7 @@ export function createGithubBoardBridge(getToken,{store=createCommandStore(getTo
    if(!own(body,'rev')||body.rev!==current.rev)fail(409,'reload_required');
    const rev=await store.save(change.next,current.rev);
    return json(res,200,{persisted:true,rev,eventId:change.eventId,operation:change.operation,actor:change.actor,sourceCommit:identity.commit});
-  }catch(e){const known=e instanceof CommandError || (e instanceof StorageRuntimeError && /^storage_[a-z0-9_]+$/.test(e.message));return json(res,known?e.status:502,{error:known?e.message:'github_board_unavailable'});}
+  }catch(e){const known=e instanceof CommandError || (e instanceof StorageRuntimeError && /^storage_[a-z0-9_]+$/.test(e.message)) || (e instanceof MailAuditError && /^(?:mail_|gmail_)[a-z0-9_]+$/.test(e.message));return json(res,known?e.status:502,{error:known?e.message:'github_board_unavailable',...(e instanceof MailAuditError&&e.uncertain?{retryAllowed:false,outcome:'UNKNOWN'}:{})});}
  };
 }
 
