@@ -463,8 +463,10 @@
         }
       ],
       "coordinatorLatestObservation": {
-        "at": "2026-12-15T18:33:49Z",
-        "evidence": "Completed native All Email result 72d4c20e-797c-8322-af8c-be56d3a09ef7 at 18:10:48Z untruncated, reports CI defect and partial tracking but no per-folder/draft scan receipts. R2 typed canary actual job152776918330 persisted/readback true, SCANNING, not full audit. Earlier owner-recorded recurring Trash observation retained; independent connector metadata omits lifecycle fields, exact source Trash query inconclusive. Targeted 74 messages no post-cutoff feedback; no successful business cursor advanced."
+        "at": "2026-12-15T19:36:33.187Z",
+        "nativeRunId": "00121262-97a4-832d-ae39-f479dc5146e9",
+        "status": "PARTIAL_REPORTED_COVERAGE",
+        "evidence": "Latest completed native result expressly reports current policy blob and five-account paged Spam/Trash/Drafts, 359 unsent drafts. Exact native page/cursor readback and separate GS binding remain unverified; no cursor advanced."
       }
     },
     {
@@ -513,7 +515,12 @@
           "state": "AUDIT_R2_CANARY_OPEN_RECURRENT_TRASH_POSITIVE_PACKET_GATE_UNMET",
           "evidence": "Runtimef3d089e existingGSdeployLIVE17:56:50Z; canonical2691fourtargetssaved andindependentlyverified. Repair typedcanary91d858e/run49610131500/job152776918330 persisted/readbacktrue. EmptycanonicalDRAFTS/SPAM/TRASHcompleted; ALL25knownpending/1retrieved/0attestations. Privatefolder+CONFIG andoriginalOpssource areexplicitlyTrash; actorunidentified. No newDriveapproval needed. Nativeprocedure reviewed82ff008a remainsUNINSTALLED. SeparateSMSstatuscheck verifiedsame originalnativeIDDELIVERED withall52messages/immutableenvelopes/nonSMSreceipts retained; oneoldnative-ID-missingUNKNOWN staysUNKNOWN. Sourcewriter andcanonicalunattendedgateOPEN."
         }
-      ]
+      ],
+      "coordinatorLatestObservation": {
+        "at": "2026-12-15T19:36:33.187Z",
+        "status": "R2_ROLLED_BACK_R3_REPRODUCED",
+        "evidence": "Improvement state original R2 rollback 18:55Z and independent Engineering native result; owner-only reader baseline retained. R3 original owner and claim unchanged. Direct lifecycle metadata omitted Trash fields; primary Docs read succeeded then HTTP429. No repeat restoration."
+      }
     },
     {
       "ref": "GS-COMMAND-ALWAYS-ON-COMPUTE-20261215-E26B55E3",
