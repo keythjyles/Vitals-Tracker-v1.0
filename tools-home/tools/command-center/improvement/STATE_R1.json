@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 65,
-  "activeChange": "GS-MAIL-OUTCOME-EVIDENCE-20261215-E26B55E3",
+  "revision": 67,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -553,7 +553,7 @@
       "problemRef": "Existing actual hourly watch outcomes repeatedly omit comprehensive folder/draft receipts when reporting transport failure; current pre-fix alert27ef5e77 preserved as valid atissuance",
       "observedAt": "2026-12-15T15:43:38.172Z",
       "leaseUntil": "2026-12-15T16:43:38.172Z",
-      "stage": "CANARY",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -603,6 +603,32 @@
             },
             "canaryTarget": "Fresh-source CAS of one existing versioned mail-health policy; no worker settings changed",
             "effectIntentRef": "MAIL-OUTCOME-POLICY-SAVE-20261215-E26B55E3; one source update, exact prior blob required"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-15T15:49:33.490Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "c5666c06c88754d2a43fc925031140f4db6003b7c88900e89992bd6531e757b0",
+            "readbackRef": "MAIL_OUTCOME_POLICY_INDEPENDENT_SAVED_ACCEPTANCE.json SHA2560af2ff5d49e4de858f20f3b2390321474f63aabe211f0589a635d6f1be95915e; exactcanonicalblob0f72629b1c532439664b9ed1ffe85947da6063aa and unchanged3nativepromptbytes/enabled/schedules/timezone",
+            "executionRef": "ActualfreshGitHubpolicyread matches7418candidatebytes; all3existingnativepeeks retain same livepolicy pointers; no task mutations",
+            "effectIntentRef": "MAIL-OUTCOME-POLICY-SOURCE-ROLLOUT-20261215-E26B55E3; singlealreadyverifiedsourcecommit85c174767316e05e8f91e2dd6f5d737cb52c943b",
+            "scope": "SCOPED_SAVED_POLICY_SOURCE_AND_EXISTING_POINTERS; notunattendedactualfolderadoption"
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-15T15:49:33.490Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "c5666c06c88754d2a43fc925031140f4db6003b7c88900e89992bd6531e757b0",
+            "readbackRef": "MAIL_OUTCOME_POLICY_INDEPENDENT_SAVED_ACCEPTANCE.json SHA2560af2ff5d49e4de858f20f3b2390321474f63aabe211f0589a635d6f1be95915e; exactcanonicalblob0f72629b1c532439664b9ed1ffe85947da6063aa and unchanged3nativepromptbytes/enabled/schedules/timezone",
+            "executionRef": "Independent19preservation/scenarios plusactualfreshsource and3nativepointer/configreadbacks. Coordinatorhistoricalconversation_iddeltaUNKNOWNcausepreserved; noallmetadataequalityclaim",
+            "monitorRef": "Currentwatch27ef5e77 and coordinator3a6155c6 predate newpolicy source; actualnext-runadoption, completefolderoutcomes and durable privatecursor remainOPEN in existingblockers; no operationalcoverageclaim",
+            "scope": "VERIFIED_SCOPED_SAVED_POLICY_SOURCE_ONLY; unchanged nativeprompts/enabled/schedules/timezone; no runtime/provider/sends/schedules/grants changed"
           }
         }
       ],
