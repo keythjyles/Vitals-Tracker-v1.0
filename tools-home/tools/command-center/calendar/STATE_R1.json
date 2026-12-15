@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 861,
+  "revision": 862,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28983,8 +28983,12 @@
           "blob": "7d9374f04281c88528b3aebe335eb51bd48afe3b",
           "runId": 49629891390,
           "jobId": 152847876517,
-          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
-          "reconcileBeforeRetry": true
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T19:39:58.656Z",
+          "rev": "01662b1530b53ea0000000338214c31"
         },
         "externalEffects": {
           "publication": 0,
@@ -29309,7 +29313,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T20:17:58.000Z": {
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-201758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -29329,7 +29333,34 @@
         "through": "2026-12-15T20:33:50Z",
         "complete": true
       },
-      "scope": "Bounded existing coordinator recovery; preserve active repair and original effects."
+      "scope": "Bounded existing coordinator recovery; preserve active repair and original effects.",
+      "result": {
+        "summary": "Bounded recovery completed; prior original checkin independently verified. R3 V3 independent review and hosted test pass, CANARY; native scheduled acceptance outstanding. Latest mailbox watcher reports five folder/draft inventories, durable cursor and canonical GS scope remain unverified. Targeted 74 messages no post-document-cutoff feedback. Shared document read succeeded, Trash status inconclusive, no blind restore. Dec14 exact Sent exists. Resource original effect still held; 27 slots, 13/26 redundant retrievals. Current health readback verified.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-201758",
+        "healthBlob": "7559e8acccf7527834f9e90a456e09bd007d0921",
+        "healthReadbackVerified": true,
+        "boardRead": {
+          "commit": "9f441f8cdcaa9e0517e820b687c0c0796a28a22b",
+          "jobId": 152894855884,
+          "rev": "01662b217ea92540000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-201758",
+          "sourceCommit": "4fd7bbdaa8f54ae9bcb135e9cefd4d8f019ee7ef",
+          "blob": "116f44ff0a31536dc53226620adfe5b766654780",
+          "runId": 49643682835,
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Original owner completes V3 live semantic acceptance and private lifecycle/CAS reconciliation. Retain original resource receipt barrier; reduce redundant reads. No duplicate communications.",
+      "completionTimeBasis": "After actual observations and verified request readback; exact final wall clock unavailable."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T20:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261215-204200-r134",
