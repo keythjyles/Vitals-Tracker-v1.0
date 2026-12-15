@@ -47,7 +47,8 @@ def motion(cfg, index, frames, source_frame, fps):
     for cue in sorted(cfg.get("emotional_cues", []), key=lambda x: x["frame"]):
         if source_frame < cue["frame"]:
             continue
-        amount = ease((source_frame-cue["frame"]) / max(1, cue.get("transition_frames", 1)))
+        transition = cue.get("transition_frames", 1)
+        amount = 1.0 if transition <= 0 else ease((source_frame-cue["frame"]) / transition)
         for k, value in cue.get("parameters", {}).items():
             fields = k.split(".")
             target = state

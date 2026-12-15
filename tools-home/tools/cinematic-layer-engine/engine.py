@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Agent-operated, reusable source -> analysis -> recipe -> MP4 -> QA CLI."""
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -38,6 +39,11 @@ def ingest(source, family):
     dest = family / "originals" / source.name
     dest.parent.mkdir(parents=True, exist_ok=True)
     source_hash = sha256(source)
+    metadata = family / "original.json"
+    doc = dict(schema="GS-Cinematic-Original-1", name=dest.name,
+        sha256=source_hash, bytes=source.stat().st_size, immutable=True)
+    if metadata.exists() and json.loads(metadata.read_text()) != doc:
+        raise ValueError("Original registry mismatch")
     if dest.exists():
         if sha256(dest) != source_hash:
             raise ValueError("Immutable original filename already has different bytes")
@@ -46,11 +52,6 @@ def ingest(source, family):
         shutil.copy2(source, tmp)
         tmp.replace(dest)
     os.chmod(dest, 0o444)
-    metadata = family / "original.json"
-    doc = dict(schema="GS-Cinematic-Original-1", name=dest.name,
-        sha256=source_hash, bytes=dest.stat().st_size, immutable=True)
-    if metadata.exists() and json.loads(metadata.read_text()) != doc:
-        raise ValueError("Original registry mismatch")
     if not metadata.exists():
         write_json(metadata, doc)
     return dest
@@ -96,6 +97,15 @@ def main():
         return
     if args.family is None:
         parser.error("--family is required")
+    old = None
+    if args.action == "replay":
+        if args.recipe is None:
+            parser.error("--recipe is required for replay")
+        old = json.loads(args.recipe.read_text())
+        runtime = {p.name: sha256(p) for p in sorted((HERE/"cine").glob("*.py")) if p.name != "qa.py"}
+        digest = hashlib.sha256(json.dumps(runtime, sort_keys=True).encode()).hexdigest()
+        if runtime != old.get("runtime_files") or digest != old.get("runtime_sha256"):
+            raise ValueError("Exact replay renderer differs. Retrieve the pinned engine revision in the family's REBUILD.json before replay.")
     source, cache = pipeline(args)
     if args.action == "analyze":
         print(cache)
@@ -121,20 +131,29 @@ def main():
         preview = args.family / "renders" / args.revision / f"{args.recipe_number+4}_{source.stem}_comparison.mp4"
         result = comparison(paths, preview)
         write_json(preview.with_suffix(".preview.json"), result)
+        qa = validate(source, preview, args.start_frame, args.frames)
+        write_json(preview.with_suffix(".qa.json"), qa)
+        if not qa["pass"]:
+            raise RuntimeError("Comparison technical validation failed")
         write_json(args.family / "renders" / args.revision / "manifest.json", dict(outputs=results, comparison=result, artistic_review="REQUIRED"))
     else:
         if args.output is None:
             parser.error("--output is required")
         cfg = recipe(HERE/"presets.json", args.preset, overrides)
         if args.action == "replay":
-            if args.recipe is None:
-                parser.error("--recipe is required for replay")
-            old = json.loads(args.recipe.read_text())
             if old["original_sha256"] != sha256(source):
                 raise ValueError("Replay source mismatch")
             cfg = old["settings"]
             args.start_frame, args.frames = old["start_frame"], old["frames"]
-        render(source, cache, args.output, cfg, args.recipe_number, args.start_frame, args.frames)
+        result = render(source, cache, args.output, cfg, args.recipe_number, args.start_frame, args.frames)
+        from cine.qa import validate
+        qa = validate(source, args.output, args.start_frame, args.frames)
+        if old is not None:
+            qa["exact_replay_bytes"] = result["output_sha256"] == old["output_sha256"]
+            qa["pass"] = qa["pass"] and qa["exact_replay_bytes"]
+        write_json(args.output.with_suffix(".qa.json"), qa)
+        if not qa["pass"]:
+            raise RuntimeError("Single-output technical validation failed")
 
 
 if __name__ == "__main__":

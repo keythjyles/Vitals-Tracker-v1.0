@@ -82,6 +82,13 @@ python engine.py render --source /path/26206.mp4 --family /path/family \
 
 Exact cached replay, into a new immutable output:
 
+Use the pinned renderer revision named in the family's `REBUILD.json`. Replay
+refuses a different runtime, scene or analysis fingerprint, and verifies exact
+output bytes after rendering. The full Courage401–405 run uses source commit
+`0c5af4b401a9b25f99ae7960293cce56dd16da46`; later wrapper/instant-cue fixes retain
+that original implementation and media. The acceptance run separately verifies
+a complete cached C replay against the identical original MP4 hash.
+
 ```bash
 python engine.py replay --source /path/26206.mp4 --family /path/family \
   --cache /path/cache --models models --recipe /path/reviewed.recipe.json \
