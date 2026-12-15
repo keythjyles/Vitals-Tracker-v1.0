@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 781,
+  "revision": 782,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26260,7 +26260,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T12:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r117-20261215-122700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -26283,7 +26283,72 @@
         "complete": true,
         "allFiveDomainsReadThrough": "2026-12-15T12:25:56Z"
       },
-      "scope": "Own bounded engineering recovery and checkpoint; no original owner mutation, dispatch or provider effect."
+      "scope": "Own bounded engineering recovery and checkpoint; no original owner mutation, dispatch or provider effect.",
+      "completedAt": "2026-12-15T12:28:48Z",
+      "completedTimeBasis": "Verified check-in request commit provider timestamp",
+      "result": "Bounded recovery completed. Command and R116 persisted/readback verified. Original owner paused; no exact independently reviewed candidate. Native status unavailable HTTP404; targeted Docs paragraph read HTTP429. No external effect.",
+      "boardRead": {
+        "commit": "9f7159a6df397194644fbe3b7f42d1001c29962c",
+        "job": 152525397866,
+        "rev": "01662aad4493e200000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r116-20261215-112700",
+        "commit": "6fa7d659b939cbc955e633d07a6bc0d736a6b9a7",
+        "job": 152491608955,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T11:31:23.980Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r117-20261215-122700",
+        "commit": "3760543b0d8ac8d204c5dd3672e3992d2a274a6e",
+        "blob": "9b9eb79ef5776f9b69c2f5d92b18ae466a414f41",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "4d7ac15045b5c611622537fa396197c088deac35",
+        "activeChange": null,
+        "actualUse": "Read actual procedures, verified R116 and own CAS readback; preserve scope, no replay; two request-only CI test jobs skipped. No full document retrieved or source changed.",
+        "targetedRead": {
+          "metadata": "PASS",
+          "structuralElements": 2543,
+          "endIndex": 1535836,
+          "paragraph": "HTTP429",
+          "retry": false
+        },
+        "correction": "Overlarge output from nested summaries/string key enumeration; narrowed projection to exact IDs and bounded relevant fields.",
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "HTTP404",
+        "originalResourceClaim": "resources-calendar-20261214-c63a6321",
+        "originalResourceState": "RECONCILE",
+        "dispatch": "WITHHELD_UNKNOWN_NATIVE_STATE"
+      },
+      "blockers": [
+        "Original source guarded write/terminal receipt unresolved",
+        "Original owner paused and no exact independently reviewed repair assigned",
+        "Transient Docs quota and native status binding errors"
+      ],
+      "nextCondition": "Existing owners reconcile original receipt and lifecycle; exact independently reviewed lossless repair assignment before mutation. Verify R117 same-ID Command receipt.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
