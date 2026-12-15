@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 855,
+  "revision": 856,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31457,6 +31457,56 @@
         "dispatches": 0
       },
       "nextCondition": "Resolve original receipt/effects under same claim; no later resource claim or retry until action-wide barrier reconciled. Do not repeat existing funding request."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261215T201851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ff5f8280-4290-8321-b2f9-ccc89825ef63",
+      "observedAt": "2026-12-15T20:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "latestElapsed": "2026-12-15T19:23:26.000Z",
+      "heldLaterSlots": 27,
+      "sourceStateBlob": "6f01a34d6455a624316fa2cd614a5ebe8bc3774a",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Applied action-wide uncertainty barrier, current live occurrence contract, no duplicate invocation, no new media or provider effects; no live board acknowledgment claimed.",
+      "scan": {
+        "from": "2026-12-14T17:18:50Z",
+        "through": "2026-12-15T20:18:51Z",
+        "allFiveDomainsRead": true,
+        "complete": true,
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorLastRun": "370df7b5-c6c4-832b-8c7b-f6f26d94259c",
+        "nativeCompletedAt": "2026-12-15T19:40:12.523985Z",
+        "dispatch": "WITHHELD_RECENT_NATIVE_COMPLETION"
+      },
+      "observations": {
+        "completedRunsIn25RecordWindow": 24,
+        "elapsedSeconds": 2401.287,
+        "historyHasMore": true,
+        "windowNotLifetime": true,
+        "sharedOperationsModifiedAt": "2026-12-15T05:46:39.765Z",
+        "trashState": "UNKNOWN_METADATA_OMITTED",
+        "privateWrite": "NOT_ATTEMPTED_ORIGINAL_UNCERTAINTY",
+        "activeImprovement": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3-V3",
+        "stage": "INDEPENDENT_REVIEW",
+        "priorCandidate": "CLOSED_NO_CHANGE_BEFORE_CANARY",
+        "gitHubReadsBeforeCheckpoint": 26,
+        "repeatedReads": 13,
+        "billingSavings": "UNKNOWN"
+      },
+      "nextCondition": "Original repair owner completes independent R3 V3 review and native acceptance; reconcile original resource effect journal without replay. Compact initial retrieval to avoid duplicate scans. This sanitized Calendar recovery note is not a private document write, board acknowledgment, or proof of coordinator receipt.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0,
+        "newCommunications": 0
+      }
     }
   ],
   "targetDispatches": {
