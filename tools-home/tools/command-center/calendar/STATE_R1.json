@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 860,
+  "revision": 861,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29336,7 +29336,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T20:43:38Z",
       "claimTimeBasis": "Provided actual run cutoff; write follows",
       "leaseUntil": "2026-12-15T21:03:38Z",
@@ -29360,6 +29360,59 @@
         "coordinatorNativeRun": "d07b312c-018c-8324-8a26-b53f57200512",
         "status": "in_progress",
         "dispatch": false
+      },
+      "completionTimeBasis": "After actual R134 check-in immutable readback; completion time not separately observed",
+      "result": "Four units CORRECTIONS with independent AV coverage incomplete; Strong Enough private export binding unproven. No new accepted correction. Prior R133 receipt independently confirmed; current check-in request committed and immutable readback verified; live delivery pending. No competing change.",
+      "boardRead": {
+        "commit": "b626795826497a7949a580d43359aa0358fd0ba6",
+        "runId": 49643114438,
+        "jobId": 152895271060,
+        "rev": "01662b217ea92540000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fabefa6691be5e9513797234073a6d71c3d43446e6763911bee041b284b9e709",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r133",
+        "commit": "c5ab33d2690b65a70bda67aedb7ee907ce0d032e",
+        "runId": 49631709585,
+        "jobId": 152854460560,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T19:48:58.267Z",
+        "independentBoardReceiptJob": 152895271060
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r134",
+        "commit": "0d3bb33ba337adf2a0c2946f0e012f858bc240f5",
+        "blob": "43b05c1de30b6b13856c04b4af3dd2f2481f9a09",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "reconcileBeforeRetry": true
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "61092e89e59aa4d8c1ab6cf771dfe5d25e382991",
+        "actualUse": "Applied exact methods and current policy to review and recipient download gates; confirmed original receipt. Direct public reader unavailable; GitHub fallback succeeded. Existing active mail audit R3 V3 remains under original owner. Existing export gap recorded; no competing change or blind retry.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated existing export binding executes exact saved 22149 recipe/R127 cover/packages; assigned reviewer independently accepts corrected versions. Reconcile original R134 receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
       }
     }
   },
