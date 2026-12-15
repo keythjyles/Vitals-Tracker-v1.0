@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 97,
+  "revision": 99,
   "activeChange": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3-V3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -983,7 +983,7 @@
       "problemRef": "R3_V2_HEALTH_INVARIANT_INDEPENDENT_REVIEW_HOLD_PRIVATE.json exactV2SHA4cec plus original unverified canonical semantic coverage; sameowner repair scope, sourcehealth false-green must be corrected",
       "observedAt": "2026-12-15T20:00:59.740Z",
       "leaseUntil": "2026-12-15T22:00:59.740Z",
-      "stage": "REPRODUCED",
+      "stage": "INDEPENDENT_REVIEW",
       "history": [
         {
           "from": "OBSERVED",
@@ -994,9 +994,45 @@
             "architecture": "SameDesign3c17d7c3e/browserprotocol3/no new providerpurpose orDrive dependency",
             "currentBaseline": "05c9LIVE/f1cb tree +canonical fivebeforeblobs unchanged; V2staging retainedclosedunmerged"
           }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-15T20:08:58.021Z",
+          "evidence": {
+            "target": "Exact34 runtime source paths over main05c9 and separate5canonical targets; existingGSserviceonly",
+            "beforeSha256": "57146dda921406a2718d9c98d307007ebd6b57d81a44dc7fcafed54ae7fc2ee6",
+            "afterSha256": "076abaad4527d7dcf60d1faf08fe75b052582385510ad10c37e4e8b1ddfa89f7",
+            "diffRef": "Frozen V3 c6ff193db3969b20e4b9d8e1bf9ba6237977e867/treedce7ac16693f6f26dc90d655c967bef1f845ed6e and exact34runtime+5canonical patches",
+            "rollbackRef": "Exactbaseline57146dda/main05c9/f1cb+5canonicalbeforeblobs, actualbeforetreeverified; stopnewpurpose/readbackbefore rollback and retainall encrypted packets/history/unknowns",
+            "acceptanceRef": "Independent exactV3 source and adversehealth PASS; hostedactualChromium320/360/390 syntheticvisuals/regressions; ownercookie activation+encryptedCAS/immutablepacket/fullnativeinline read; actualexistingcoordinatorown-tab scheduledsemanticread+opaque review. No root substitute or continuouscoverageclaim.",
+            "stageScope": "Unmerged draftsource/hostedtesting only beforeCANARY; V2closedunmergedPR121/sourcefailure retained",
+            "noNewGrantPromptScheduleWorkerSpend": true
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-15T20:08:58.026Z",
+          "evidence": {
+            "sha256": "076abaad4527d7dcf60d1faf08fe75b052582385510ad10c37e4e8b1ddfa89f7",
+            "reviewer": "/root/network_recovery_review",
+            "local": "574service80focused20Python25syntax reported; full exactreview/hostednativegates pending",
+            "noActivation": true
+          }
         }
       ],
-      "uncertainEffect": null
+      "uncertainEffect": null,
+      "plan": {
+        "target": "Exact34 runtime source paths over main05c9 and separate5canonical targets; existingGSserviceonly",
+        "beforeSha256": "57146dda921406a2718d9c98d307007ebd6b57d81a44dc7fcafed54ae7fc2ee6",
+        "afterSha256": "076abaad4527d7dcf60d1faf08fe75b052582385510ad10c37e4e8b1ddfa89f7",
+        "diffRef": "Frozen V3 c6ff193db3969b20e4b9d8e1bf9ba6237977e867/treedce7ac16693f6f26dc90d655c967bef1f845ed6e and exact34runtime+5canonical patches",
+        "rollbackRef": "Exactbaseline57146dda/main05c9/f1cb+5canonicalbeforeblobs, actualbeforetreeverified; stopnewpurpose/readbackbefore rollback and retainall encrypted packets/history/unknowns",
+        "acceptanceRef": "Independent exactV3 source and adversehealth PASS; hostedactualChromium320/360/390 syntheticvisuals/regressions; ownercookie activation+encryptedCAS/immutablepacket/fullnativeinline read; actualexistingcoordinatorown-tab scheduledsemanticread+opaque review. No root substitute or continuouscoverageclaim.",
+        "stageScope": "Unmerged draftsource/hostedtesting only beforeCANARY; V2closedunmergedPR121/sourcefailure retained",
+        "noNewGrantPromptScheduleWorkerSpend": true
+      }
     }
   },
   "health": [
