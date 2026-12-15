@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 823,
+  "revision": 824,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27947,7 +27947,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T16:47:42.603Z",
       "leaseUntil": "2026-12-15T17:07:42.603Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -27987,11 +27987,51 @@
         "started": "2026-12-15T16:47:42.603Z",
         "title": "GS05 private Metricool source 20261215T164742603Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "INTENT",
+        "status": "READBACK_VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T16:47:56.345Z",
+      "sourceReceipt": {
+        "title": "GS05 private Metricool source 20261215T164742603Z",
+        "started": "2026-12-15T16:47:42.603Z",
+        "queryCount": 2,
+        "observedAt": "2026-12-15T16:47:50.665Z",
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T16:47:48.673Z",
+          "instagram": "2026-12-15T16:47:50.665Z"
+        },
+        "documentId": "17a2KamSEy8wiMYIkh2Is9ifMTU9ppqUi1Lk4oltjz5Y",
+        "revision": "AIABs5_DCx9sdmQcICaIuY30b2OLxMx9Op83Oe3Mb6sjVSDIVyAshTwyXuv4UjKJbwj6WsZa2mtmTZ0G0b7h-dhbUscCgp_lk2bux3Ohy0I",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "bytes": 55662
+      },
+      "sourcePreservationStatus": "VERIFIED_TEXT_PRIVATE_HASH_PENDING",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "validViewRows": 164,
+        "previousReportedQty": 89742,
+        "limit": "Aggregate comparison only until matched prior source read; no FB Reel data is not zero native views."
+      },
+      "result": "Actual two FB/IG source queries and native source readback; hash and independent delivery/ingestion pending.",
+      "blockers": [
+        "Independent delivery, intake and native ad suspension unverified.",
+        "Shared Operations read hit HTTP429; no protected write."
+      ],
+      "nextCondition": "Reconcile original exact source and receipts, no replay; existing owners retain active communications canary.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0
       }
     }
   },
