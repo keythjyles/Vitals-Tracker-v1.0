@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 782,
+  "revision": 783,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26348,6 +26348,33 @@
         "deployment": 0,
         "email": 0,
         "dispatches": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T12:17:58.000Z": {
+      "state": "RUNNING",
+      "claimId": "coord-calendar-recovery-20261215-121758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "claimedAt": "2026-12-15T12:37:24Z",
+      "leaseUntil": "2026-12-15T12:57:24Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261215",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T12:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "aa03103e305560f7271959eabb37e3c956d2812a",
+      "scope": "Own bounded read-only recovery and health; previous uncertain board event not replayed",
+      "scan": {
+        "from": "2026-12-15T11:33:49Z",
+        "through": "2026-12-15T12:33:52Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "da0525151a9287f16ae8dcad58a59761e0e59548",
+        "jobId": 152531850188,
+        "rev": "01662ab4f8c04030000000338214c31"
       }
     }
   },
