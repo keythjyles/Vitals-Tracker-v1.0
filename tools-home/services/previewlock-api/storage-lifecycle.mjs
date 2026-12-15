@@ -44,6 +44,7 @@ const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 
 function protectedReason(asset) {
  if (!isObject(asset)) return 'invalid_asset';
+ if (asset.appProperties?.gsTool === 'GS-MAIL-AUDIT' || asset.gsMailAuditRole || /GS_Canonical_Mail_Private_(?:Review_Index|Generation)_|GS Canonical Mail Private Review Generations|[\\/]Command Center[\\/]mail-audit(?:-browser-r3(?:-packet-[A-Za-z0-9_-]+)?)?\.json(?:[\\/]|$)/i.test((asset.location || '') + '/' + (asset.name || ''))) return 'protected_private_mail_record';
  const artifact=asset.libraryArtifactType || asset.library_artifact_type || asset.artifactType;
  if(['deep_research_report','site'].includes(artifact) || asset.siteMetadata?.projectId || asset.site_metadata?.project_id ||
    (asset.backing_conversation_id && asset.widget_session_id && asset.widget_state)) return 'protected_native_artifact';
