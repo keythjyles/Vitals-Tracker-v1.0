@@ -74,17 +74,19 @@
     "lastPreparedOwnerFacingDate": "2026-12-15",
     "mailHealthConfig": {
       "reference": "GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3",
-      "status": "REVIEWED_CANARY_SAVED_ROLLOUT_IN_PROGRESS",
+      "status": "SOURCE_AND_ALL_THREE_CONFIGURATIONS_VERIFIED_MANUAL_METADATA_AND_HEALTH_EMAIL_DEMONSTRATED",
       "scope": "Procedure/config/manualmetadata scope, no fullbackgroundautonomy claim",
       "scheduledAdoption": "UNOBSERVED; consume actual next existing run/sourcehash/destination receipts. Event-only quiet time without an event is normal.",
       "fiveMailboxManualInventory": "Current manual metadata receipts preserved privately; both Gmail Spam/Trash/drafts + all3AgentMail unbounded Spam/Trash/drafts. Selected current draft bodies inspected; full historicalcontent review not claimed.",
       "originalPrivateWriteBlocker": "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73",
-      "lastUpdatedAt": "2026-12-15T07:36:19.957546+00:00"
+      "lastUpdatedAt": "2026-12-15T07:42:13.643Z",
+      "independentReadbackRef": "mail_health_rollout_independent_readback.json SHA2562491f6ddf87c3e3393c50eef8d0e2b36f100b8bd4cf3a5786269fcd9c14a3907",
+      "effectiveCanonicalPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c"
     },
     "healthAlerts": {
       "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73/first-owner-health-email": {
         "key": "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73/first-owner-health-email",
-        "state": "SENDING",
+        "state": "DELIVERED_TO_OWNER_INBOX",
         "actorSessionId": "GS-A0-20261215T064338000Z-E26B55E3",
         "bodySha256": "1ca1e70214fa181b512e281bd942f56e9c863c2c7f2d70f61a2ddddfea5d0ce9",
         "subject": "SA00 recovery: email works; tracking repair remains open",
@@ -92,9 +94,12 @@
         "intentAt": "2026-12-15T07:41:10.459Z",
         "exactReviewRef": "mail_health_owner_email_independent_review.json SHA25608d4c62ef28e9b1b099c2eaa99898eeb5ec3a33cb55a3bc9d0c5f095f511fc56",
         "scope": "One NEW health status/failure email under current owner instruction; not an earlier uncertain report retry or business-action claim",
-        "actualProviderReceipt": null,
-        "privateEvidenceRef": "SA00_Network_Status_Email_R1.txt plus private exact send/readback checkpoint",
-        "reconcileBeforeRetry": true
+        "actualProviderReceipt": "Exact provider message/thread receipt retained privately in health_alert_confirmed_delivery_private.json",
+        "privateEvidenceRef": "health_alert_confirmed_delivery_private.json; owner mailbox nativeINBOX readback matched original RFC822 ID; no resend",
+        "reconcileBeforeRetry": true,
+        "resultAt": "2026-12-15T07:42:13.643Z",
+        "recipientDelivered": true,
+        "oneProviderSend": true
       }
     }
   },
