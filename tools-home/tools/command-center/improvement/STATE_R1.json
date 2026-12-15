@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 22,
+  "revision": 24,
   "activeChange": "GS-SA00-NETWORK-REPAIR-20261215-E26B55E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -159,7 +159,7 @@
       "problemRef": "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73; actual native 1533293-char snapshot and explicit watcher coverage gap",
       "observedAt": "2026-12-15T06:49:47.754Z",
       "leaseUntil": "2026-12-15T08:49:47.757Z",
-      "stage": "REPRODUCED",
+      "stage": "INDEPENDENT_REVIEW",
       "history": [
         {
           "from": "OBSERVED",
@@ -168,9 +168,38 @@
           "evidence": {
             "reproductionRef": "production/MESSENGER_FB_IG_RELEASE_20261215_FF14890D.json; actual native current full text read1965/1533293; actual existing prompts omit Trash/Drafts"
           }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-15T06:58:18.379Z",
+          "evidence": {
+            "beforeSha256": "707f487f79ffae9dc8a34fe1519cad86dbb8797c9f7b2f910691526ed9d213c1",
+            "afterSha256": "be7a4e29743da0d774b424088b529a5edc6e9523a5f2efc7535cc47005f769f3",
+            "target": "Same private Shared Operations native record + existing All Email/Personal/Coordinator prompts",
+            "diffRef": "improvement/changes/SA00_NETWORK_REPAIR_20261215_E26B55E3.json",
+            "rollbackRef": "Exact frozen native archive + capacity_archive_index_private.json + preserved private automation_baselines.json; no overwriting concurrent legitimate edit",
+            "acceptanceRef": "Independent exact native canary/rollback/stale-revision/preservation and prompt readbacks; separate actual next watcher adoption"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-15T06:58:18.381Z",
+          "evidence": {
+            "reviewRef": "network_capacity_independent_review.json hash1c932690596481160e9a3aaa77ac12fa71547866c95af1fc0cd8692f8bfc7877; prompt manifest under independent review; original not mutated"
+          }
         }
       ],
-      "uncertainEffect": null
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "707f487f79ffae9dc8a34fe1519cad86dbb8797c9f7b2f910691526ed9d213c1",
+        "afterSha256": "be7a4e29743da0d774b424088b529a5edc6e9523a5f2efc7535cc47005f769f3",
+        "target": "Same private Shared Operations native record + existing All Email/Personal/Coordinator prompts",
+        "diffRef": "improvement/changes/SA00_NETWORK_REPAIR_20261215_E26B55E3.json",
+        "rollbackRef": "Exact frozen native archive + capacity_archive_index_private.json + preserved private automation_baselines.json; no overwriting concurrent legitimate edit",
+        "acceptanceRef": "Independent exact native canary/rollback/stale-revision/preservation and prompt readbacks; separate actual next watcher adoption"
+      }
     }
   },
   "health": [
