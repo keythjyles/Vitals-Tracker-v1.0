@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 800,
+  "revision": 801,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27016,7 +27016,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T14:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r119-20261215-142700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -27037,7 +27037,63 @@
         "through": "2026-12-15T14:27:51Z",
         "complete": true
       },
-      "scope": "Own bounded recovery; original owner PAUSED, no provider mutation, no duplicate dispatch."
+      "scope": "Own bounded recovery; original owner PAUSED, no provider mutation, no duplicate dispatch.",
+      "result": "Bounded recovery completed; R118 Command persistence and independent readback verified; R119 exact GitHub check-in request readback verified, board delivery pending. No independently reviewed candidate; original Engineering owner PAUSED; Docs metadata HTTP429; no mutation or replay.",
+      "boardRead": {
+        "commit": "7b2e00d08a7503e6778ca079200c1ab111e786b8",
+        "job": 152608532668,
+        "rev": "01662acf59931700000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r118-20261215-132700",
+        "commit": "079c54fbb91ab73e4ff6770e79fc2d7b40194c9c",
+        "job": 152565853729,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T13:29:08.935Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r119-20261215-142700",
+        "commit": "d5f71ba2f34b7e261f1224464f1f670322fb170a",
+        "blob": "b58af72c1dec01e44c380dedbeb8b86a9ad35413",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "b398dcf762a300e2f09672b886a919e400a7585b",
+        "activeChange": null,
+        "actualUse": "Verified ownership and current Command; preserved original Resource receipt, no replay; two request-only full test jobs skipped. Targeted metadata only; HTTP429, no retry. Oversized output corrections via compact projections; costs unmeasured."
+      },
+      "recovery": {
+        "coordinatorNativeRun": "f2339d64-937c-8325-889f-7ed16139fa72",
+        "resourceNativeRun": "88a49e20-6224-8325-9765-d7ab2a780f1c",
+        "resourceRecoveryRunsReported": 20,
+        "resourceRecoveryElapsedSecondsReported": 2179,
+        "resourceHeldSlotsReported": 21,
+        "dispatch": "WITHHELD_EXISTING_INLINE_ONLY_ROUTE_NO_REPLAY"
+      },
+      "blockers": [
+        "Original private document guarded write and receipt unresolved",
+        "Original owner paused; no independently reviewed repair assignment",
+        "Docs HTTP429"
+      ],
+      "nextCondition": "Same receipt reconciliation; independent lossless repair assignment; verify R119 exact delivery.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
