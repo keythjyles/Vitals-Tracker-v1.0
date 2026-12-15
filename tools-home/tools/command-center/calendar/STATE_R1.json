@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 744,
+  "revision": 745,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24582,12 +24582,12 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T07:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-071758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "nativeRunId": null,
+      "nativeRunId": "392e5b29-4974-8331-b12f-75abf0a6ddbd",
       "claimedAt": "2026-12-15T07:33:49Z",
       "claimTimeBasis": "Provided run context; actual native run ID unavailable",
       "leaseUntil": "2026-12-15T07:53:49Z",
@@ -24603,7 +24603,23 @@
         "from": "2026-12-15T06:33:49Z",
         "through": "2026-12-15T07:33:49Z",
         "complete": true
-      }
+      },
+      "completedAt": "2026-12-15T07:41:07.494448Z",
+      "result": {
+        "summary": "Actual native completed result and original persisted Command receipt matched via current public read; no new provider effects reported. Original private persistence defect remains.",
+        "boardReceipt": {
+          "eventId": "coord-calendar-checkin-20261215-071758",
+          "commit": "845b17000c37a09620479c61eb1647b79f375147",
+          "runId": 49490114599,
+          "savedLastCheckin": "2026-12-15T07:41:08.888Z",
+          "publicReadJob": 152384185008
+        },
+        "nativeResultVerified": true
+      },
+      "blockers": [
+        "Private document CAS and Resource receipt unresolved."
+      ],
+      "nextCondition": "Lossless reviewed repair and actual original effect reconciliation."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T07:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261215-074200-r121",
