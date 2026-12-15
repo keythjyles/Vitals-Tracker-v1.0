@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 685,
+  "revision": 686,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22455,7 +22455,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T01:49:34.143Z",
       "leaseUntil": "2026-12-15T02:09:34.143Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -22496,7 +22496,7 @@
         "started": "2026-12-15T01:49:34.143Z",
         "title": "GS05 private Metricool source 20261215T014934143Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "SAVED_READBACK_PENDING",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
@@ -22518,8 +22518,51 @@
         },
         "queryCount": 2,
         "providerResponsesEqualPrior": true,
-        "readbackStatus": "PENDING",
-        "reason": "Document write succeeded; verification script failed at TextEncoder (unavailable), subsequent Docs read rate limited HTTP429. Do not recollect or recreate."
+        "readbackStatus": "VERIFIED",
+        "reason": "Document write succeeded; verification script failed at TextEncoder (unavailable), subsequent Docs read rate limited HTTP429. Do not recollect or recreate.",
+        "bytes": 54643,
+        "sha256": "0aa2524aecaa906e871a2acb78f41e042a5eefcbcd9beb9baa1ce5b9fed79bb7",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "readbackScope": "Reconstructed expected envelope from confirmed byte-identical prior responses and actual timestamps; previous hash also matched.",
+        "resolvedVerificationDefect": "TextEncoder unavailable and temporary Docs HTTP429; tested explicit UTF-8 SHA256 and exact readback; no duplicate collection."
+      },
+      "completedAt": "2026-12-15T01:51:18.581Z",
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "validViewRows": 162,
+        "elapsedObservationMinutes": 55.1882,
+        "rawResponsesUnchanged": true,
+        "limit": "FB no rows; actual activity unknown."
+      },
+      "result": "Two FB/IG queries preserved privately, exact reconstructed source and private ownership verified; previous method-use verified, check-in HTTP502 retained without replay. No assigned independent review; no competing rollout.",
+      "blockers": [
+        "Facebook organic coverage, tracker ingestion, independent review, recipient download and native advertising suspension unverified."
+      ],
+      "nextCondition": "Existing owners reconcile original source intake/native coverage; do not replay uncertain sends.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "sharedOperations": {
+        "status": "VERIFIED",
+        "stableMarker": "GS05 — 2026-12-15 01:49:54.652Z",
+        "revision": "AHj4eMSLW0z6DpGXtI5RJb-aK_aX2gAl3Wfee6jTRDZfNe4pGg_zQUYVMqX8danG5ZPprOgs5Fx2vJ3tJ5wpOECBQ8ZrsNXpDOeB1QNtCOM",
+        "markerCount": 1,
+        "exactText": true
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-014700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-014700",
+        "delivery": "PENDING",
+        "methodUseCommit": "72284f0ac6c5a4aa7911b46d48ea6e010295106e",
+        "checkinCommit": "37c76c3aa8ace7a1d2f2cac2f3fb4d21ff486770"
       }
     }
   },
