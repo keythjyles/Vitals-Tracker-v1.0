@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 788,
+  "revision": 789,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26543,7 +26543,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T12:54:14.037Z",
       "leaseUntil": "2026-12-15T13:14:14.037Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -26584,11 +26584,66 @@
         "started": "2026-12-15T12:54:14.037Z",
         "title": "GS05 private Metricool source 20261215T125414037Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "RESERVED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T12:55:17.727Z",
+      "sourceReceipt": {
+        "documentId": "19YdQnVwlgY5ZQjF0HSog7RRjD0dnxOwTmtTGaquRa5w",
+        "title": "GS05 private Metricool source 20261215T125414037Z",
+        "revision": "AHj4eMSkSjBkFimrzgp8iU5V54hM-YKWDZKmM9TuBBJvAlm74PON8JrIx1uJJQBp3Oxu0thS7f7McnT-CZ7mGRKVC5tIepoUo-KUqo9gxSM",
+        "started": "2026-12-15T12:54:14.037Z",
+        "observedAt": "2026-12-15T12:54:56.773Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T12:54:55.603Z",
+          "instagram": "2026-12-15T12:54:56.773Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "0266951186f3954c0256b089c1bd79dadda3c6a7d7ae08cbe2f517bb21148068",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "previousReportedQty": 89742,
+        "validViewRows": 164,
+        "matched": 164,
+        "gain": 0,
+        "matchedPrior": 89742,
+        "elapsedObservationMinutes": 61.814883333333334,
+        "vpm": 0,
+        "newlyReturnedRows": 0,
+        "newlyReturnedViews": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "Provider reporting times unknown; Facebook reel rows missing are not zero views."
+      },
+      "result": "Actual due FB/IG queries preserved and native exact private source readback verified. No reporting change; no assigned independent review or active improvement. Prior Command receipts verified and reconciled under original IDs.",
+      "blockers": [
+        "Facebook organic coverage, live tracker ingestion, independent delivery review and native advertising suspension unverified.",
+        "Initial prior-source Docs read returned 429; later bounded read recovered. Shared Operations previous protected-write blocker not retried. Coordinator native run-state connector returned 404; existing terminal Calendar receipt preserved, no invocation."
+      ],
+      "nextCondition": "Existing engineering/coordinator reconcile Facebook coverage and private tracker intake, retain exact source and no-retry barriers. No provider action until eligible new slot.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-124700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-124700",
+        "delivery": "RESERVED"
       }
     }
   },
