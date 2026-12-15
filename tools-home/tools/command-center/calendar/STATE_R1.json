@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 747,
+  "revision": 748,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24965,8 +24965,8 @@
         "complete": true,
         "scope": "Command calendar; own recovery only"
       },
-      "completedAt": "2026-12-15T08:42:38.528Z",
-      "completionTimeBasis": "Last observed actual workflow log retrieval timestamp; final ledger write follows.",
+      "completedAt": "2026-12-15T08:42:51.835Z",
+      "completionTimeBasis": "Actual matching Command check-in persisted and independently read back; terminal evidence write follows.",
       "result": {
         "summary": "Bounded recovery and mail-health adoption observation complete; prior original checkin persisted and reconciled. Actual existing full-mail watcher applied revised policy and reported five-mailbox full-folder inventory, durable coverage unverified. Targeted current overlap probes no new owner-sender candidates, no duplicate email. Exact previous daily activity Sent found. Original document metadata read and exact-ID Trash checks inconclusive, no repeated write/restore. Current health and blocker adoption readbacks verified.",
         "healthReceipt": "GS-HEALTH-COORD-20261215-081758",
@@ -24982,8 +24982,12 @@
           "commit": "d70341e4e46695ade2b388fc1be021dc66e62c6a",
           "runId": 49499997026,
           "jobId": 152387776941,
-          "status": "PENDING_VERIFICATION",
-          "reconcileBeforeRetry": true
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T08:42:51.835Z",
+          "rev": "01662a82508eea30000000338214c31"
         },
         "mailAdoption": {
           "policyBlob": "01c05b1cd84dd66871d57a157a91393bf0607cbf",
@@ -24998,10 +25002,9 @@
         }
       },
       "blockers": [
-        "Original private CAS and Resource receipt unresolved; current exact source Trash/editability not exposed; separate GS mailbox binding and durable full-folder cursor unverified.",
-        "Current checkin workflow pending; exact original request must be reconciled before retry."
+        "Original private CAS and Resource receipt unresolved; current exact source Trash/editability not exposed; separate GS mailbox binding and durable full-folder cursor unverified."
       ],
-      "nextCondition": "Reconcile exact original pending board receipt; original repair owner and Engineering advance independent reviewed lossless native-source repair, verify actual durable coverage and Resource receipt. No duplicate effect."
+      "nextCondition": "Original repair owner and Engineering advance independent reviewed lossless native-source repair; verify durable coverage and original Resource receipt. No duplicate effect."
     }
   },
   "dispatches": {
