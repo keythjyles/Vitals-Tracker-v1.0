@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 30,
+  "revision": 31,
   "activeChange": "GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -241,7 +241,7 @@
       "problemRef": "Actual current task prompts omit Trash/Drafts; original private write failure can suppress follow-through/alerts; metadata audit and independent review retained",
       "observedAt": "2026-12-15T07:32:38.603Z",
       "leaseUntil": "2026-12-15T08:32:38.603Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -270,6 +270,27 @@
           "at": "2026-12-15T07:32:38.604Z",
           "evidence": {
             "reviewRef": "Independent /root/network_recovery_review reviewing final exactmanifest7b049137... and actual private audit receipt; no overall recovery claim"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-15T07:35:05.325Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/network_recovery_review",
+              "sha256": "7b049137f5c156d29b9cc473251e59f2781a74f45a314ffae64ffb229a8a3fb9",
+              "result": "PASS",
+              "reviewRef": "mail_health_independent_source_review.json SHA256907e0c47691dd48bc0595d884de4d7a7893c045982373e6b2f55c167885371ff; scoped source/config/manualmetadata review only",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "7b049137f5c156d29b9cc473251e59f2781a74f45a314ffae64ffb229a8a3fb9",
+              "evidenceRef": "120 independent source/config/manualmetadata assertions; mail_audit_receipt_private.json hashda928202c86a294d45aaa564ed64acb6311f99d58cf5417b1b2cf702bedb5813"
+            },
+            "canaryTarget": "New reviewed mail-health procedure and ONE existing hourly mail prompt; no schedule/identity/trigger change",
+            "effectIntentRef": "GS-MAIL-HEALTH-CONFIG-20261215-E26B55E3-CANARY-1: save exactpolicy, fresh old task comparison, exact prefix update, independent readback"
           }
         }
       ],
