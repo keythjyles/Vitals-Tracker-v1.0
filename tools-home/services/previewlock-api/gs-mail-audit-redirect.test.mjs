@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import {auditBudget,auditRequest,createMailAuditStore,createMailPacketStore,MAIL_AUDIT_OWNER,MAIL_AUDIT_PROTOCOL} from './gs-mail-audit-store.mjs';
+import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
+import {createGsGmail} from './gs-gmail.mjs';
+const env={GS_GMAIL_CLIENT_ID:'synthetic-client',GS_GMAIL_CLIENT_SECRET:'synthetic-secret',GS_GMAIL_REFRESH_TOKEN:'synthetic-refresh-token',GS_COMMAND_SESSION_KEY:'synthetic-key'};
+async function loopback(status,route,action){let sinkCalls=0,originalCalls=0;const sink=http.createServer(async(req,res)=>{for await(const chunk of req)void chunk;sinkCalls++;res.end('{}');});await new Promise(r=>sink.listen(0,'127.0.0.1',r));
+ const server=http.createServer(async(req,res)=>{for await(const chunk of req)void chunk;if(route(req)){originalCalls++;res.writeHead(status,{location:'http://127.0.0.1:'+sink.address().port+'/wrong-origin'});res.end();return;}res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(req.url==='/token'?{access_token:'synthetic-access',expires_in:3600}:{emailAddress:MAIL_AUDIT_OWNER}));});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const request=(url,init)=>{assert.equal(init.redirect,'error');const u=new URL(url);return fetch('http://127.0.0.1:'+server.address().port+u.pathname+u.search,init);};
+ try{await action(request);assert.equal(originalCalls,1);assert.equal(sinkCalls,0,'no credential, bearer or encrypted packet forwarded cross-origin');}finally{server.closeAllConnections();sink.closeAllConnections();await Promise.all([new Promise(r=>server.close(r)),new Promise(r=>sink.close(r))]);}}
+for(const status of [307,308]){
+ test('existing sealed GS grant read rejects '+status+' without forwarding Dropbox bearer',async()=>loopback(status,r=>r.url.endsWith('/download'),async request=>{const b=auditBudget();try{const reader=createGsMailboxAuth({env,getToken:async()=>'fixture-token',request:auditRequest(request,b)});await assert.rejects(reader.credentials());}finally{b.close();}}));
+ test('canonical Gmail refresh fails closed on '+status+' without forwarding token form',async()=>loopback(status,r=>r.url==='/token',async request=>{const b=auditBudget();try{await assert.rejects(createGsGmail(env,auditRequest(request,b)).profile());}finally{b.close();}}));
+ test('canonical Gmail body/profile transport fails closed on '+status+' without forwarding bearer',async()=>loopback(status,r=>r.url.endsWith('/profile'),async request=>{const b=auditBudget();try{await assert.rejects(createGsGmail(env,auditRequest(request,b)).profile());}finally{b.close();}}));
+ test('new whole encrypted state upload rejects '+status+' as UNKNOWN without replay',async()=>loopback(status,r=>r.url.endsWith('/upload'),async request=>{const s=createMailAuditStore(async()=>'fixture-token',{env,request});await assert.rejects(s.save({schema:'GS-Mail-Browser-Audit-3',mailbox:MAIL_AUDIT_OWNER,clientHash:s.clientHash,purpose:{},receipts:[]},null),e=>e.message==='mail_audit_save_unknown'&&e.uncertain);}));
+ test('immutable encrypted packet upload rejects '+status+' as UNKNOWN without replay',async()=>loopback(status,r=>r.url.endsWith('/upload'),async request=>{const s=createMailPacketStore(async()=>'fixture-token',{env,request});await assert.rejects(s.create({schema:'GS-Mail-Review-Packet-3',protocol:MAIL_AUDIT_PROTOCOL,mailbox:MAIL_AUDIT_OWNER,purposeId:'mail-browser-purpose-'+'a'.repeat(32),generation:'mail-browser-generation-'+'b'.repeat(32),items:[]}),e=>e.message==='mail_audit_save_unknown'&&e.uncertain);}));
+ test('encrypted state read rejects '+status+' without forwarding stored credential',async()=>loopback(status,r=>r.url.endsWith('/download'),async request=>{const s=createMailAuditStore(async()=>'fixture-token',{env,request});await assert.rejects(s.read(),/storage_unavailable/);}));
+}

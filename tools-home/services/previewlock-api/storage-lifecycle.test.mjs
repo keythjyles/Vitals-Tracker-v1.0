@@ -279,3 +279,15 @@ test('production-family identity overrides stale temporary completion and duplic
  // Eligible unrelated intermediates keep the established retention/dependency path.
  assert.equal(plan(asset()).eligible.length,1);
 });
+test('private mail index/generations and their encrypted custody record cannot be relabeled as disposable production waste',()=>{
+ for(const patch of [{name:'GS_Canonical_Mail_Private_Review_Index_R1.json'},
+  {name:'GS_Canonical_Mail_Private_Generation_example.json'},
+  {name:'GS Canonical Mail Private Review Generations'},
+  {name:'mail-audit.json',location:'/Grill Sergeant/Command Center/mail-audit.json'},
+  {name:'mail-audit-browser-r3.json',location:'/Grill Sergeant/Command Center/mail-audit-browser-r3.json'},
+  {name:'mail-audit-browser-r3-packet-mail-browser-purpose-abc-mail-browser-generation-def.json',location:'/Grill Sergeant/Command Center/mail-audit-browser-r3-packet-mail-browser-purpose-abc-mail-browser-generation-def.json'},
+  {name:'renamed.json',appProperties:{gsTool:'GS-MAIL-AUDIT'}},
+  {name:'renamed.json',gsMailAuditRole:'owner-private-generation'}]){
+  const current=asset(patch);assert.equal(classifyAsset(current).protected,true);assert.equal(plan(current).eligible.length,0);
+ }
+});
