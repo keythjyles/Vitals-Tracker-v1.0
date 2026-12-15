@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 838,
+  "revision": 839,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28190,10 +28190,14 @@
           "eventId": "coord-calendar-checkin-20261215-171758",
           "sourceCommit": "2ef52e50dc2b8f2b0af3fc3c34aaff0ccdb848f9",
           "blob": "9bc60c37a4051d7dbbab7c2e95e3bb74e2c3d085",
-          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
-          "reconcileBeforeRetry": true,
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
           "runId": 49604840834,
-          "jobId": 152757960186
+          "jobId": 152757960186,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T17:38:40.912Z",
+          "rev": "01662afa146c0880000000338214c31"
         },
         "externalEffects": {
           "publication": 0,
@@ -28541,6 +28545,27 @@
         "email": 0,
         "dispatches": 0
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T18:17:58.000Z": {
+      "state": "RUNNING",
+      "claimId": "coord-calendar-recovery-20261215-181758",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "claimedAt": "2026-12-15T18:33:49Z",
+      "leaseUntil": "2026-12-15T18:53:49Z",
+      "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261215",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T18:17:58.000Z",
+      "inputEventVersion": "\"3594233537202430\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "bc78264f2af05443840e79e541f21ffa7e18e93a",
+      "scan": {
+        "from": "2026-12-15T17:33:49Z",
+        "through": "2026-12-15T18:33:49Z",
+        "complete": true
+      },
+      "scope": "Bounded coordinator recovery; no replay of unresolved effects"
     }
   },
   "dispatches": {
