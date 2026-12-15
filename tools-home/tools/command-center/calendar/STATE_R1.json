@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 738,
+  "revision": 739,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24610,7 +24610,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T07:43:21Z",
       "claimTimeBasis": "Runtime context observation",
       "leaseUntil": "2026-12-15T08:03:21Z",
@@ -24627,7 +24627,60 @@
         "complete": true,
         "ownExactInstanceRead": true
       },
-      "scope": "Own authorized FB/IG production support; all holds retained"
+      "scope": "Own authorized FB/IG production support; all holds retained",
+      "completionTimeBasis": "After actual board read and immutable check-in readback; exact completion time not asserted",
+      "result": "Current Command confirms four CORRECTIONS and Strong Enough BLOCKED. R120 exact matching PUSH receipt independently verified. Direct public reader unavailable, GitHub fallback succeeded. Current Drive upload requires connector file_uri; no demonstrated authorized local-byte bridge. No accepted correction or new provider mutation. Current coordinator native result completed, no duplicate dispatch. Existing mail-health change retained; no competing rollout.",
+      "boardRead": {
+        "commit": "e9cfff87573ed52a88678e3aabf87026c4d5634c",
+        "runId": 49490691513,
+        "jobId": 152356426482,
+        "rev": "01662a7484e91080000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r120",
+        "commit": "3495a1452fa5a987b415c0e8e6a3bef096084772",
+        "runId": 49482315894,
+        "jobId": 152328620692,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T06:48:26.103Z",
+        "independentBoardReceiptJob": 152356426482
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r121",
+        "commit": "93f83d3a1cd0c00058b9b3d89602598cb0ab4f9a",
+        "blob": "cf8ed068ab02792d5cde139f4862cc9244b0d3fa",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "7efa48de908e8bea0fea0d9de437bce9d85f09d2",
+        "actualUse": "Original receipt verified before new check-in; direct public read unavailable, existing fallback succeeded. Existing local-byte delivery gap retained, no competing change or owner handoff. New mail-health policy read; existing implementation owner retains control.",
+        "configurationChange": false
+      },
+      "recoveryObservation": "Coordinator actual native run392e5b29-4974-8331-b12f-75abf0a6ddbd completed07:41:07.494448Z; no invocation.",
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated delivery capability completes saved recipe and R127 package; bound independent reviewer resolves corrections. Reconcile R121 exact PUSH receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-15T06:47:00.000Z": {
       "claimId": "gs05-calendar-20261215-064700",
