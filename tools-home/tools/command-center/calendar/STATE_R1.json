@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 697,
+  "revision": 698,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -23050,7 +23050,7 @@
       "nextCondition": "Reconcile same Sent receipt and private checkpoint; original owners reconcile exact prior effects; reviewed repair before canary. No duplicate send or transfer."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T03:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r108-20261215-032700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -23070,7 +23070,70 @@
         "complete": true,
         "scope": "Own mapped Command & Recovery calendar"
       },
-      "scope": "Own bounded Engineering support; native run lookup unavailable, no ownership transfer or provider mutation."
+      "scope": "Own bounded Engineering support; native run lookup unavailable, no ownership transfer or provider mutation.",
+      "completedAt": "2026-12-15T03:32:00Z",
+      "result": "Bounded support completed. No reviewed assigned repair, original implementation owner paused. Fresh native automation status queries returned 404; no dispatch. R107 delivery verified, R108 request saved and immutable readback verified; Command delivery pending. New corroboration: coordinator reported verified Sent effect and failed private terminal CAS; preserve original intent and no resend.",
+      "boardRead": {
+        "commit": "9a439892e028c504254d5f1f4ffe1d12f1cec6db",
+        "job": 152239939546,
+        "rev": "01662a3ca955ba30000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r107-20261215-022700",
+        "job": 152213457814,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T02:34:27.330Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r108-20261215-032700",
+        "commit": "3e4e5fe26c0365849fc9e21319a1a0cd9f2a058c",
+        "blob": "70eb3cad172cdda6958f37c6ddab1ce4bffaabf3",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "849f5564fd81ee7da62663a99fa93210442f21a8",
+        "activeChange": null,
+        "actualUse": "Preserved scope and no-resend barriers; no competing change; no spend; current methods applied.",
+        "sharedOpsCharacters": 1532208,
+        "ciEvidence": {
+          "commit": "ac35ba97e5d83b67c0e7d02ea7b0fadad89d5df0",
+          "run": 49447624012,
+          "job": 152212822601,
+          "result": "SUCCESS full service/media/browser regression; source classifier reproduced"
+        },
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "HTTP404 for own/coordinator/resources",
+        "coordinatorPriorClaim": "coord-calendar-recovery-20261215-021758",
+        "coordinatorPriorTerminal": "BLOCKED",
+        "newCrossCase": "Sent readback verified per coordinator record; private terminal precondition failed, original intent no-resend",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "resourceOriginalState": "RECONCILE",
+        "dispatch": "WITHHELD_NATIVE_STATE_UNKNOWN_AND_INLINE_ONLY_ROUTE"
+      },
+      "blockers": [
+        "Original Resource effect journal unresolved.",
+        "Original implementation owner paused; no independently reviewed repair candidate assigned.",
+        "Previous rollout acceptance pending.",
+        "Native status unavailable in current context."
+      ],
+      "nextCondition": "Original owners reconcile exact effects; coordinator routes independently reviewed candidate within existing ownership; no replay.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
