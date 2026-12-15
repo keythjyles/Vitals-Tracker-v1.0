@@ -82,7 +82,17 @@
       "lastUpdatedAt": "2026-12-15T07:42:13.643Z",
       "independentReadbackRef": "mail_health_rollout_independent_readback.json SHA2562491f6ddf87c3e3393c50eef8d0e2b36f100b8bd4cf3a5786269fcd9c14a3907",
       "effectiveCanonicalPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
-      "lastAdoptionEvidenceAt": "2026-12-15T08:36:23.219Z"
+      "lastAdoptionEvidenceAt": "2026-12-15T08:36:23.219Z",
+      "outcomeEvidencePolicy": {
+        "reference": "GS-MAIL-OUTCOME-EVIDENCE-20261215-E26B55E3",
+        "status": "VERIFIED_SCOPED_SAVED_POLICY_SOURCE_ONLY",
+        "sha256": "c5666c06c88754d2a43fc925031140f4db6003b7c88900e89992bd6531e757b0",
+        "sourceBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "independentRef": "MAIL_OUTCOME_POLICY_INDEPENDENT_SAVED_ACCEPTANCE.json SHA2560af2ff5d49e4de858f20f3b2390321474f63aabe211f0589a635d6f1be95915e",
+        "nativeSettingsScope": "All3 existing promptbytes/pointers/enabled/schedules/timezone preserved; coordinatorhistoricalconversation_iddeltaUNKNOWNcause retained",
+        "actualNextRunUse": "UNOBSERVED; existingoutcomegapopen",
+        "noOperationalCoverageClaim": true
+      }
     },
     "healthAlerts": {
       "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73/first-owner-health-email": {
@@ -424,6 +434,25 @@
         "observedConnectedAt": "2026-12-15T15:35:12.515Z",
         "providerGrantObserved": true,
         "credentialsExposed": false
+      }
+    },
+    {
+      "ref": "GS-COMMAND-ALWAYS-ON-COMPUTE-20261215-E26B55E3",
+      "status": "OPEN",
+      "kind": "PROVIDER_FREE_COMPUTE_AVAILABILITY_AND_OWNER_SPENDING_DECISION",
+      "recordedAt": "2026-12-15T15:54:06.434Z",
+      "blockedResult": "Remove intentional idle spin-down from the existing GS Command backend; this alone never guarantees continuous provider/ChatGPT/mail execution.",
+      "evidence": "Current Render exactGSservice srv-dberk21srm7s73d4kqr0 on freecompute/singleinstance/notSuspended. Official render.com/docs/free documents15minuteidle spin-down/~1minute restart and750workspacefreehours; official APIhosting currently publishes smallestpaid always-on computeUSD7/monthbeforeusage. This is a verified availability limitation, not demonstrated original502cause.",
+      "ownerOrProviderAction": "Approve exactreviewed existingGSservice-only recurringcompute base up toUSD7/month beforechange. Preserveotherresources/workspaceplan/schedules; noadditionalgeneralexecutionapprovalneeded.",
+      "consequence": "Idle sleep remains possible under currentfreeplan. Othermail/Commandfixes continuewithinexistingauthority.",
+      "workContinuing": "IndependentreviewedCommanddeliveryretry installed; actuallive2POSTretry succeeded; newDriveprimaryconnectionverified, twoauthenticatedownerattachmentmails recoveredfromSpam, all359draftrepresentationsretrievedwithno sends; runtimebinding/sourcefixes preparingindependentreview.",
+      "nextCondition": "Exactownerpaidcomputeapproval then currentexistingproviderpriceplanreadback, oneapprovedchange and savedprovider/service/Commandreadback; stopifbaseprice>7ornewpaidaddonrequired.",
+      "resolutionRequires": "Actual intendedservicepaidcompute/idlebehavior proof or explicitownercancellation; permission/acknowledgmentaloneinsufficient.",
+      "decisionRef": "GS_COMMAND_HOSTING_IDLE_LIMIT_DECISION_R1.json SHA25650515248feeb3f934670a022ae4fc64fea6a102a16bf0fd81e2f13392e990957",
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "at": "2026-12-15T15:54:06.435Z",
+        "evidence": "Currentprogress explainsfreeidlelimit andpublished7USDbase, paiddecisionpreparing; no upgradeexecuted."
       }
     }
   ],
