@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 882,
+  "revision": 883,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30158,7 +30158,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T22:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-221758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -30176,7 +30176,31 @@
         "from": "2026-12-15T21:33:55Z",
         "through": "2026-12-15T22:33:48Z",
         "complete": true
-      }
+      },
+      "result": {
+        "summary": "Current Command read verified; prior 211758 original receipt persisted and independently read back. R3 V3 rolled back at 22:14Z after actual scheduled native gate failed; no competing repair. Existing owner reader remains verified within interactive scope. Latest hourly watcher lacks per-folder outcome evidence; bounded personal AgentMail and both Gmail recent owner-source searches returned no matches; not full coverage. Dec14 daily Sent matched, no resend. Primary Docs metadata read returned provider project read quota HTTP429; no blind restore or protected write. Latest Resource completed result: 24 recent checks, 38m22s, 29 held slots; durable limited checkpoint reported, original receipt unresolved. Methods50/159 acknowledged,100/186 verified. Current health record saved/read back.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-221758",
+        "healthBlob": "68b12d0bc6575087862fe4bd78c1fb751658bc7f",
+        "healthReadbackVerified": true,
+        "boardRead": {
+          "commit": "fa066219b45fd9fab85da053791cfbfc2baec4f6",
+          "jobId": 152972890565,
+          "rev": "01662b3c6bcf45f0000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-221758",
+          "sourceCommit": "db803fb9889154d6c3cded8a655eaef374f6d522",
+          "status": "PENDING_RECONCILIATION",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Existing repair owner reconcile original storage writer and receipt, design supported unattended route with independent real acceptance; current watcher provide actual folder/cursor evidence. No repeat uncertain effects."
     }
   },
   "dispatches": {
@@ -32977,7 +33001,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T21:22:21Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T21:33:55Z",
+    "recovery": "2026-12-15T22:33:48Z",
     "turkey": "2026-12-15T21:45:29Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T21:39:58Z",
