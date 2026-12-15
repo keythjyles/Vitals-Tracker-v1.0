@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 693,
+  "revision": 694,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22560,9 +22560,25 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-014700",
         "checkinEvent": "gs05-calendar-checkin-20261215-014700",
-        "delivery": "PENDING",
+        "delivery": "PARTIAL_VERIFIED",
         "methodUseCommit": "72284f0ac6c5a4aa7911b46d48ea6e010295106e",
-        "checkinCommit": "37c76c3aa8ace7a1d2f2cac2f3fb4d21ff486770"
+        "checkinCommit": "37c76c3aa8ace7a1d2f2cac2f3fb4d21ff486770",
+        "receipts": {
+          "methodUse": {
+            "commit": "72284f0ac6c5a4aa7911b46d48ea6e010295106e",
+            "run": 49441777170,
+            "job": 152192818672,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "commit": "37c76c3aa8ace7a1d2f2cac2f3fb4d21ff486770",
+            "run": 49441783614,
+            "job": 152192825319,
+            "conclusion": "failure",
+            "disposition": "No verified receipt; retain exact request, no replay."
+          }
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T02:27:00.000Z": {
@@ -22868,7 +22884,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T02:49:32.941Z",
       "leaseUntil": "2026-12-15T03:09:32.941Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -22908,11 +22924,68 @@
         "started": "2026-12-15T02:49:32.941Z",
         "title": "GS05 private Metricool source 20261215T024932941Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "INTENT",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ]
+      },
+      "completedAt": "2026-12-15T02:50:57.504Z",
+      "sourceReceipt": {
+        "documentId": "17pQTbWyz1P0I4LcYbvfwDsL1RXqxSZCl8s5DJacKPHk",
+        "title": "GS05 private Metricool source 20261215T024932941Z",
+        "revision": "AHj4eMSkwQiUb22CqGK4iIaqeE2enoMuhU9hQJecPUPFqPOYZd9qKSgIWjY9EbJkOu3ef55c2S6KuU4368hQ8OCFhiyPK9utvppCxxknmiI",
+        "started": "2026-12-15T02:49:32.941Z",
+        "observedAt": "2026-12-15T02:49:51.638Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T02:49:50.001Z",
+          "instagram": "2026-12-15T02:49:51.638Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "queryCount": 2,
+        "bytes": 54643,
+        "sha256": "a7e1fb0bc0717b0693ece986f6173c605370aa8eb427e8018422363f8111d9d7",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "hashSelfTest": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "validViewRows": 162,
+        "elapsedObservationMinutes": 59.94976666666667,
+        "rawResponsesUnchanged": true,
+        "limit": "FB no rows; actual activity unknown."
+      },
+      "result": "Two FB/IG queries preserved privately; exact native text, hash, owner and parent verified. Previous method receipt verified, check-in workflow failed and retained without replay. No assigned independent review or competing rollout.",
+      "blockers": [
+        "Facebook organic coverage, tracker ingestion, independent review, recipient download and native advertising suspension unverified."
+      ],
+      "nextCondition": "Existing owners reconcile source intake and native coverage; no uncertain send replay.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "sharedOperations": {
+        "status": "VERIFIED",
+        "stableMarker": "GS05 — 2026-12-15 02:49:51.638Z",
+        "revision": "AHj4eMRuG95yukhyWGsQj5jSgEOGWO0VR1qjAcoasULRHZoB6_WMi340gGAsw8phPCG6zAl4Iw_X07XZdyiH2NCH0xwKd9ii4O-no4ZZ7yg",
+        "markerCount": 1,
+        "exactText": true
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-024700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-024700",
+        "methodUseCommit": "385ef769d6a8e2faa72d0af8549406aa5449d70f",
+        "checkinCommit": "eb368396ec7648b68dc87ed6a61a049655584f19",
+        "delivery": "PENDING"
       }
     }
   },
