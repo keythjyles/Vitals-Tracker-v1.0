@@ -18,6 +18,8 @@ The available Instagram snapshot for December 1–15 contains 35 reels. The Dece
 
 This supports the first-test recommendation; it does not prove which film will perform best on YouTube or TikTok. Publication ages differ, completion/retention fields are unavailable, and the current Facebook Metricool query returned no rows. The Messenger’s early Instagram sample of 97 views is too immature to rank fairly. Confession’s December 9 publication has 1,991 views, 56 shares and nine saves; those figures are not asserted as exact-byte results for the B candidate.
 
+Before cleanup, native inventory showed **20 YouTube views and 126 TikTok views** for this same release copy. Improved audience classification remains a hypothesis to test.
+
 ## Work required for each film
 
 1. Lock the single release copy and preserve its full emotional closing. Confirm current approved/non-obsolete status and exact release provenance before upload. Check exact audio, ending and native platform previews before release.
