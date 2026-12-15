@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 850,
+  "revision": 851,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29008,7 +29008,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T19:47:35.022Z",
       "leaseUntil": "2026-12-15T20:07:35.022Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261215",
@@ -29033,6 +29033,65 @@
         "currentRecoverySlot": "2026-12-15T19:17:58.000Z",
         "state": "BLOCKED",
         "dispatch": false
+      },
+      "completedAt": "2026-12-15T19:48:39.611Z",
+      "result": "Current Command work: units1/2/3/5 independent FIX reviews, no continuous playback/listening, unit4 Strong Enough blocked by original local-byte export binding. No new source or accepted correction; no re-render or provider effect. Current instructions and methods applied to completion gates. Prior R132 receipt and current board lastCheckin confirmed. R133 check-in committed and immutable readback verified, live receipt pending.",
+      "boardRead": {
+        "commit": "06daba89c25742049deac23bd581c948e5c20ce8",
+        "runId": 49631431059,
+        "jobId": 152853380644,
+        "rev": "01662b1530b53ea0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r132",
+        "commit": "45064a251d8277c8d0bb2165441802f7d34c3c19",
+        "runId": 49618737694,
+        "jobId": 152807915106,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T18:45:39.101Z",
+        "independentBoardReceiptJob": 152853380644
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r133",
+        "commit": "c5ab33d2690b65a70bda67aedb7ee907ce0d032e",
+        "blob": "6b124c16a4d3c64b2b4336423e51ed1c6465b82f",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "reconcileBeforeRetry": true,
+        "workflowRuns": [
+          {
+            "id": 49631709585,
+            "status": "in_progress"
+          }
+        ]
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "879290301bb7adfadb9717ef109192ee5c4afb08",
+        "actualUse": "Verified current policy/methods, preserved exact AV and recipient-download gates. Direct reader failed, established GitHub fallback verified. Current R3 mail repair active under original creator. Board projection error corrected by keyed-object iteration and bounded fields. Existing export-binding and independent review defects recorded via own check-in. No competing implementation.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough authorized private local-byte export and tested recipient download"
+      ],
+      "nextCondition": "Original creator or scoped role04 with demonstrated existing export binding executes exact saved 22149 recipe/R127 cover/packages; bound independent reviewer resolves four corrections. Reconcile original R133 receipt.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
       }
     }
   },
