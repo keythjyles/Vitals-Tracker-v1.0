@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 848,
+  "revision": 849,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -28587,8 +28587,12 @@
           "blob": "ea3b11c81fd6084132c81e0720ce6b7fd9615502",
           "runId": 49617443529,
           "jobId": 152803271927,
-          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
-          "reconcileBeforeRetry": true
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T18:39:23.411Z",
+          "rev": "01662b07a5eddec0000000338214c31"
         },
         "externalEffects": {
           "publication": 0,
@@ -28949,7 +28953,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T19:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-191758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -28967,7 +28971,37 @@
         "through": "2026-12-15T19:33:49Z",
         "complete": true
       },
-      "scope": "Bounded coordinator recovery; preserve original claims and existing active change"
+      "scope": "Bounded coordinator recovery; preserve original claims and existing active change",
+      "nativeRunId": "370df7b5-c6c4-832b-8c7b-f6f26d94259c",
+      "result": {
+        "summary": "Bounded recovery executed. Original R2 rollback independently corroborated, R3 reproduced not live. Five mailbox coverage reported, exact durable receipts incomplete; 74 targeted thread messages no new post-observation feedback. Prior original Command checkin verified, current board read verified. Primary private read then 429 and omitted lifecycle fields. Resource original receipt unresolved. No duplicate external effects.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-191758",
+        "healthBlob": "879290301bb7adfadb9717ef109192ee5c4afb08",
+        "healthReadbackVerified": true,
+        "blockerBlob": "f20f3fb4c3f4b73e83dde7c30bd33998f1d56694",
+        "boardRead": {
+          "commit": "8233574d4e0da6e9b8bfad5a4e879f2918b9ac7e",
+          "jobId": 152845445747,
+          "rev": "01662b1286885260000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-191758",
+          "sourceCommit": "e1d1aed5aeeae3624ddf277d1a6182a82543fc48",
+          "blob": "7d9374f04281c88528b3aebe335eb51bd48afe3b",
+          "runId": 49629891390,
+          "jobId": 152847876517,
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Original R3 owner advances tested repair and identifies lifecycle writer; preserve original protected claims and reconcile resource receipt; confirm full mail coverage and open deliverables.",
+      "completionTimeBasis": "After verified actual provider and GitHub readbacks; no inferred delivery."
     }
   },
   "dispatches": {
