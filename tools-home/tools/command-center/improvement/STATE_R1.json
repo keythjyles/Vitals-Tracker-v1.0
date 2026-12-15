@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 102,
-  "activeChange": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3-V3",
+  "revision": 103,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -983,7 +983,7 @@
       "problemRef": "R3_V2_HEALTH_INVARIANT_INDEPENDENT_REVIEW_HOLD_PRIVATE.json exactV2SHA4cec plus original unverified canonical semantic coverage; sameowner repair scope, sourcehealth false-green must be corrected",
       "observedAt": "2026-12-15T20:00:59.740Z",
       "leaseUntil": "2026-12-15T22:00:59.740Z",
-      "stage": "CANARY",
+      "stage": "ROLLED_BACK",
       "history": [
         {
           "from": "OBSERVED",
@@ -1040,6 +1040,17 @@
             },
             "canaryTarget": "Same existingGSsrv-dberk21srm7s73d4kqr0 +exactmainPR122/5canonicalPR123; real owner encryptedCAS/privatebody and existingcoordinator scheduled own-tab gates still REQUIRED",
             "effectIntentRef": "R3_V3_CANARY_EFFECT_INTENT_PRIVATE.json"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLED_BACK",
+          "at": "2026-12-15T22:14:17.059Z",
+          "evidence": {
+            "sha256": "57146dda921406a2718d9c98d307007ebd6b57d81a44dc7fcafed54ae7fc2ee6",
+            "readbackRef": "R3_V3_INDEPENDENT_ACTUAL_ROLLBACK_ACCEPTANCE_PRIVATE.json SHA256be0d87d588f26049ea8464c550c20fbc979e1c121e583c6cdcee42917a8b9717; actual STOP retained; main180ff/F1cb existing GS deployLIVE21:56:06Z; canonical871848 restores exactly5source targets and all outside newer operations; independent native R1.9 reader and exact3provider custody readbacks.",
+            "reason": "Mandatory genuine scheduled-native gate failed: actual coordinator reports no browser/computer controls, zero audit requests/no private review. Source/purpose recovery succeeded; canonical unattended coverage and full network health remain OPEN. No acceptance waiver, grant or source restoration, send retry or new worker.",
+            "concurrentStateCheckRef": "R3_V3_GLOBAL_TERMINAL_IMMEDIATE_PRECHECK_PRIVATE.json; fresh owned CANARY with no uncertainEffect, actual first-parent5-only preservation and full baseline1478blobs+34paths; all other global changes/health retained."
           }
         }
       ],
