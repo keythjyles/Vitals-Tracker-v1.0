@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 886,
+  "revision": 887,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30334,7 +30334,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T22:51:04.645Z",
       "leaseUntil": "2026-12-15T23:11:04.645Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -30354,7 +30354,7 @@
         "started": "2026-12-15T22:49:36.000Z",
         "title": "GS05 private Metricool source 20261215T224936000Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "RESERVED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
@@ -30365,6 +30365,83 @@
         "state": "BLOCKED",
         "dispatchAttempted": false,
         "reason": "Existing coordinator occurrence present; no duplicate invocation."
+      },
+      "completedAt": "2026-12-15T22:52:05.994Z",
+      "boardRead": {
+        "commit": "63b534e8c229559db9e9dfe0a3b08abada715732",
+        "job": 152982340606,
+        "rev": "01662b3f7d14bf00000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "sourceReceipt": {
+        "documentId": "1avHybLmq-51M9QUugqJx4I515ASXvSX7OEX85H-ILqQ",
+        "title": "GS05 private Metricool source 20261215T224936000Z",
+        "revision": "AIABs5-yeq7TxNAf7AmTh7StTNb5Nwqv4ctWCZVwlQqo6bjN2r1ZZ9dVFeXnq4HphMqVUYsj-PeiYapkvQTaBasVsz9TxU35XAUDQiNOnvw",
+        "started": "2026-12-15T22:49:36.000Z",
+        "observedAt": "2026-12-15T22:51:35.724Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T22:51:34.511Z",
+          "instagram": "2026-12-15T22:51:35.724Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "25c75f3eed135c421b022e5423f2b337b9a91b33d22bd077bdc7e2ca7431b8b4",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 89742,
+        "matched": 164,
+        "validViewRows": 164,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 59.302083333333336,
+        "vpm": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "Provider reporting time and true audience activity unknown; Facebook no Reel rows is not zero audience."
+      },
+      "improvementAdoption": {
+        "stateBlob": "68b12d0bc6575087862fe4bd78c1fb751658bc7f",
+        "revision": 104,
+        "activeChange": null,
+        "actualUse": "R3-V3 terminal ROLLED_BACK 22:14:17Z after genuine coordinator scheduled browser gate failed (no controls, zero audit requests). Independent rollback readback recorded by original owner; no review assigned to GS05; no competing implementation. Applied current canonical mail health escalation and current catalog to own delivery evidence and preserved no-ad/no-spend holds. Prior exact PUSH job receipts verified, no duplicate retry. Reproduced unchanged provider results; recommend existing owners investigate native freshness rather than treating repeated zero deltas as audience inactivity."
+      },
+      "sharedOperations": {
+        "status": "FULL_TEXT_READ_NO_WRITE",
+        "reason": "Previous protected write defect unresolved; did not retry."
+      },
+      "result": "FB/IG source retrieved exactly once per platform, private native text/hash/permissions/parent read back. Current Command fallback verified. Prior original job receipts verified. No assigned independent review or dispatch.",
+      "blockers": [
+        "Facebook Reel coverage; native freshness; tracker ingestion; independent delivery review; protected Shared Operations writing; native advertising suspension not verified.",
+        "R3-V3 failed unattended scheduled browser gate and was rolled back by original owner."
+      ],
+      "nextCondition": "Existing owners reconcile native coverage, source freshness, intake and recipient review; coordinator retains unresolved mail coverage in daily autonomy report. No reactivation, new grant or duplicate effects.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-224700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-224700",
+        "delivery": "INTENT_RECORDED"
       }
     }
   },
