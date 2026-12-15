@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 58,
-  "activeChange": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R3",
+  "revision": 59,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -457,7 +457,7 @@
       "problemRef": "Original GS05and ownresume502failures; adverse review found missing safe recovery and Retry-After/pinned-source gaps; final candidate corrects exact reproducedcases",
       "observedAt": "2026-12-15T15:06:48.695Z",
       "leaseUntil": "2026-12-15T17:06:48.695Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -519,6 +519,19 @@
             "readbackRef": "Independent native job+separate HTTPpublicGET exact17assertions PASS report624f2fc4127a5580c1f070851a9223ba72cc1023b763ff7d5fc9dab7cdc8d973; GSrunnerbyteequal a167cd3994524e19ff38101c3c54b16f9dac739c4632485b098abddd0e3818a1",
             "executionRef": "Actual NEW own checkin canary commitf28621b15a78067630cddeb7f377ea3255784a4c/run49571703717/job152638865280 status200 persisted/readbackVerifiedtrue postAttempts1; not a live transientretry exercise or oldeffectreplay",
             "effectIntentRef": "Same-reviewed-byte rollout PR115/main expectedheadb1f75d4179a76cefe608c9d7c5bfe4e2b6ea7580, all4finalhead hosted main checksPASS; merge skiprender then actual ownmain event+nativejob/publicGET. No runtime/service/provideridentity/schedule change."
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-15T15:17:33.265Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "3188ce5e82c609980bd807324852bd3a3641d1666ce27dbeb2407b7087b5cc43",
+            "readbackRef": "Independent final19assertions PASS38911dd1f2c8e882658f84c58ae8adf28abfc18687d3bde380c29956c11a7ec9; currentmain/GS/pinnedexecutionrunner allbyteequal a167cd3994524e19ff38101c3c54b16f9dac739c4632485b098abddd0e3818a1",
+            "executionRef": "ActualGS owncanary49571703717/job152638865280 andMAIN ownverification49573029633/job152643509405, each200/persisted/readbackVerified/onePOST, exactnewown IDs and sourcecommit33780fb/main +f28621b/GS verified. All3GS and4main finalhead hostedregressionsPASS.",
+            "monitorRef": "Independent separate publicGET matches actualmainreceipt+rev+savedrootBLOCKEDsession. Existing Render exactservice ignored mainmerge3203eff+request33780fb; no runtime/service/permissions/schedules changed. Native transientretrybranches tested with meaningful adversefixtures, not exercised by either liveonePOSTcanary.",
+            "scope": "PASS SCOPED COMMAND DELIVERY JOB RECOVERY ONLY. OriginalGS05/ownresume failed eventIDs unchanged/unreplayed; full mail privateOps writer/lifecycle/cursors, canonicalGSunattendedreader, historicalUNKNOWN sends and continuousruntime limitations remainOPEN. No whole-network healthclaim."
           }
         }
       ],
