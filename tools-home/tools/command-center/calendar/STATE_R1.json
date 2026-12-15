@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 890,
+  "revision": 891,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30468,7 +30468,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T23:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r128-20261215-232700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -30494,7 +30494,58 @@
           "2026-12-15T22:27:00Z"
         ]
       },
-      "scope": "Bounded engineering support only. Current live Command confirms primary owner PAUSED; no independently assigned repair, no provider mutation, no dispatch."
+      "scope": "Bounded engineering support only. Current live Command confirms primary owner PAUSED; no independently assigned repair, no provider mutation, no dispatch.",
+      "completionTimeBasis": "Actual current run; exact immutable check-in and claim readbacks; no invented completion timestamp.",
+      "result": "Bounded engineering recovery executed; fresh Command fallback succeeded after check-in submission. Primary Engineering owner PAUSED; no active improvement transaction or newly assigned independently reviewed repair. Live accepted email-reader rollback remains verified. Resource original receipt unresolved, 30 later slots held. Native own and coordinator status recovered, no dispatch. Shared Operations metadata read succeeds, original guarded write/lifecycle unresolved.",
+      "boardRead": {
+        "commit": "47801209f44f0f41af07f35aef9327381635ab9e",
+        "run": 49673916773,
+        "job": 153005217319,
+        "rev": "01662b46a6242560000000338214c31",
+        "verified": true,
+        "observedAt": "2026-12-15T23:27:59.709Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r128-20261215-232634",
+        "commit": "d7011eebf250cb8be98088ac9d205f46e4993e85",
+        "blob": "1dc0bcf1204e8e50960e85b57e4285d58b83100e",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "stateBlob": "68b12d0bc6575087862fe4bd78c1fb751658bc7f",
+        "activeChange": null,
+        "actualUse": "Exact current authority and paused owner check; live Calendar validation and CAS claim; independent Render readback; original effects not replayed. Oversized initial projections and repeated workflow-status lookups were avoidable; measured savings unknown.",
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "RECOVERED",
+        "resourceOriginalReceipt": "UNRESOLVED",
+        "resourceHeldSlotsReported": 30,
+        "resourceReportRunId": "c5f42789-e4b8-8321-a931-3703be4c619f",
+        "resourceRedundantReads": "11/26",
+        "sharedDocMetadata": "SUCCESS",
+        "sharedDocWrite": "UNVERIFIED",
+        "dispatch": "WITHHELD"
+      },
+      "blockers": [
+        "Unattended mailbox processing and shared-source write/lifecycle not verified; original Resource receipt remains unresolved; primary owner PAUSED and no independently reviewed assigned replacement candidate; R128 delivery awaits exact PUSH receipt."
+      ],
+      "nextCondition": "Reconcile exact R128 PUSH receipt and saved lastCheckin; original commander and reviewer establish supported unattended access and assign bounded repair; original Resource owner reconcile original receipt without new effect. Preserve all holds and existing schedules.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -33349,7 +33400,7 @@
   "actionCursors": {
     "campaigns": "2026-12-15T22:49:36.000Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-15T21:22:21Z",
+    "engineering": "2026-12-15T23:27:59.709Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-15T22:33:48Z",
     "turkey": "2026-12-15T21:45:29Z",
