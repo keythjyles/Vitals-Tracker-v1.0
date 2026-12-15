@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 769,
+  "revision": 770,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25791,6 +25791,30 @@
         "status": "READ_LIMITED_NO_WRITE",
         "error": "Initial legacy body field mask rejected 400 with tabs; second mask missing closing parenthesis rejected 400; corrected balanced mask then returned provider HTTP429 read quota. Prior protected write failure remains. No write or further read retry attempted."
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T11:27:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "gs002-calendar-r116-20261215-112700",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "nativeRunId": "5f08dd66-edb4-8322-999d-95452a44deca",
+      "claimedAt": "2026-12-15T11:30:04.755Z",
+      "leaseUntil": "2026-12-15T11:50:04.755Z",
+      "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261215",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T11:27:00.000Z",
+      "inputEventVersion": "\"3594233528139198\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "7e76451872b29aeb07737fa7b6a98f43ae95b721",
+      "scan": {
+        "from": "2026-12-15T10:27:27Z",
+        "through": "2026-12-15T11:28:31Z",
+        "complete": true,
+        "allFiveDomainsRead": true
+      },
+      "scope": "Own bounded engineering recovery; original implementation not resumed without exact reviewed candidate."
     }
   },
   "dispatches": {
