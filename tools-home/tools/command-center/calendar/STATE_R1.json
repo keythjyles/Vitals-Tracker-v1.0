@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 723,
+  "revision": 724,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24055,7 +24055,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T05:52:43.732Z",
       "leaseUntil": "2026-12-15T06:12:43.732Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
@@ -24098,12 +24098,68 @@
         "started": "2026-12-15T05:52:43.732Z",
         "title": "GS05 private Metricool source 20261215T055243732Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
         ],
         "folderVerification": "Corrected transcription after read-only 404; actual prior native source parent and sole-owner folder metadata verified; no external collection or create attempted before correction."
+      },
+      "sourceReceipt": {
+        "documentId": "1z68KSi-ZGFd3TG4HcKOPDw5LxyJadgQKvINsyc6jSH8",
+        "title": "GS05 private Metricool source 20261215T055243732Z",
+        "started": "2026-12-15T05:52:43.732Z",
+        "observedAt": "2026-12-15T05:53:44.004Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-15T05:53:42.447Z",
+          "instagram": "2026-12-15T05:53:44.004Z"
+        },
+        "revision": "AHj4eMRhGF14CxX64AQZByqrZnrFM4KqcoFjJrRzTkhBdrRII1erEl-uLo3ux2-PCUP5ZT2r9wkRSFkkOsZil2CUnHMsS9RLSIcarzCa_3Q",
+        "rows": {
+          "facebook": 0,
+          "instagram": 162
+        },
+        "queryCount": 2,
+        "bytes": 54643,
+        "sha256": "91b35b6635266c9686f4432ef96b969618fcf5cabfbe0b56222df4a0cd33d9ea",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "hashSelfTest": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "currentQty": 84525,
+        "previousReportedQty": 84525,
+        "validViewRows": 162,
+        "matched": 162,
+        "gain": 0,
+        "elapsedObservationMinutes": 125.97283333333333,
+        "rawResponsesUnchanged": true,
+        "limit": "FB no rows; actual activity unknown; no provider data freshness claim."
+      },
+      "completedAt": "2026-12-15T05:54:15.196Z",
+      "result": "Due FB/IG source preserved privately; actual current live Command recovered via verified push read; prior health check persisted as seen in own lastCheckin; no independent review assigned or active change. Source preservation verified; intake and full delivery unverified.",
+      "blockers": [
+        "Facebook organic coverage, tracker ingestion, recipient download, independent review, native advertising suspension unverified.",
+        "Shared Operations prior revision-protected append rejected; no retry of same effect; current bounded health read measured 1,533,293 characters."
+      ],
+      "nextCondition": "Existing owners reconcile intake/native coverage; use indexed checkpoint retrieval candidate with independent review. No uncertain-effect replay.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "vidiqCalls": 0
+      },
+      "sharedOperations": {
+        "status": "READ_ONLY_PRIOR_APPEND_BLOCKED",
+        "chars": 1533293,
+        "reason": "Prior revision-protected append rejected; authoritative own Calendar source receipt preserved; no further duplicate large-document append attempted."
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261215-054700",
+        "checkinEvent": "gs05-calendar-checkin-20261215-054700",
+        "delivery": "PREPARED"
       }
     }
   },
@@ -24845,7 +24901,7 @@
         "existingPublicationsUntouched": true
       },
       "lastHealthCheck": {
-        "at": "2026-12-15T04:46:16.139Z",
+        "at": "2026-12-15T05:54:15.196Z",
         "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
         "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
         "operatingBlob": "7c3e24106046d50665d3719f9330626f3666b2d7",
@@ -24853,17 +24909,13 @@
         "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
         "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
         "improvementStateBlob": "9362869f0e2f26ad22a6b172160c980772501156",
-        "actualUse": "Read repository policy, methods and live own calendar; no active improvement transaction. Reconciled prior receipt without replay. At completed scan no eligible new slot; no provider collection or mutation. Current board read failed; no current methodContext attestation. First CAS 409, reread winning state before retry.",
+        "policySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "actualUse": "Confirmed live Command and own eligible Calendar instance; source preservation performed, FB/IG only; no active improvement or assigned independent review; prior private source folder reverified and transcription corrected before effects.",
         "boardRead": {
-          "commit": "455ad0af4756c6fa4553deb6aea7012c36f4ea8e",
-          "run": 49465462209,
-          "job": 152272722552,
-          "error": "board_snapshot_unavailable"
-        },
-        "recovery": "Coordinator native get 404, state shows current recovery RUNNING; no dispatch.",
-        "privateOps": {
-          "chars": 1533293,
-          "priorAppend": "BLOCKED_PRECONDITION; no retry; no append attempted in early health check."
+          "commit": "385693b33d7644fa56cf1c33bdc6e68300a4ed8f",
+          "job": 152302357404,
+          "rev": "01662a5b508a7b00000000338214c31"
         }
       }
     },
