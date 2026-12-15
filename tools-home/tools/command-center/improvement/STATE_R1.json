@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 60,
-  "activeChange": null,
+  "revision": 65,
+  "activeChange": "GS-MAIL-OUTCOME-EVIDENCE-20261215-E26B55E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -543,6 +543,77 @@
         "diffRef": "improvement/changes/COMMAND_DELIVERY_RECOVERY_R3_20261215_E26B55E3.json; PR114finalhead264fb42dfaafba823b76905b16721f44f35037a5",
         "rollbackRef": "Exact originalrunner byte baseline aab8957ff/commit4f91a107 preserved; current candidatecompare before restoration; all receipts/effects/unknowns retained",
         "acceptanceRef": "Independent exactcandidate review and fullaffectedCI; harmless own newevent on reviewedGSrunner with actual matching path/commit/event receipt and independentpublicreadback; exact code readback on main andGS; no originalopaque replay/provider change."
+      }
+    },
+    "GS-MAIL-OUTCOME-EVIDENCE-20261215-E26B55E3": {
+      "id": "GS-MAIL-OUTCOME-EVIDENCE-20261215-E26B55E3",
+      "claimId": "GS-MAIL-OUTCOME-CLAIM-20261215-E26B55E3",
+      "creatorId": "GS-A0-20261215T064338000Z-E26B55E3",
+      "authorityRef": "Keyth direct all-email/SA00 recovery and GS_NETWORK_MAINTENANCE_R1_1",
+      "problemRef": "Existing actual hourly watch outcomes repeatedly omit comprehensive folder/draft receipts when reporting transport failure; current pre-fix alert27ef5e77 preserved as valid atissuance",
+      "observedAt": "2026-12-15T15:43:38.172Z",
+      "leaseUntil": "2026-12-15T16:43:38.172Z",
+      "stage": "CANARY",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-15T15:43:38.172Z",
+          "evidence": {
+            "reproductionRef": "Native actual completed results dd12f6a3/eaf1c05a/d1b2fe3f/27ef5e77 lack comprehensive folder outcome; policy baseline ebd95bb51d408e956e412b63767e4e97e43d5b67762f460c15df395742df888b"
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-15T15:43:38.172Z",
+          "evidence": {
+            "beforeSha256": "ebd95bb51d408e956e412b63767e4e97e43d5b67762f460c15df395742df888b",
+            "afterSha256": "c5666c06c88754d2a43fc925031140f4db6003b7c88900e89992bd6531e757b0",
+            "target": "Existing methods/MAIL_WATCH_HEALTH_R1.md only; actual three existing worker prefixes already point to it. No schedule/prompt or provider change.",
+            "diffRef": "MAIL_WATCH_HEALTH_R1_OUTCOME_CANDIDATE.md single919byte insertion; every original byte retained",
+            "rollbackRef": "Remote baseline blob01c05b1cd84dd66871d57a157a91393bf0607cbf; only fresh matching source can be safely reversed; preserve later edits",
+            "acceptanceRef": "Independent exactsource14checks+5scenarios; fresh GitHub CAS/readback and all3existing prompt pointers/native settings retained; actual next-run adoption tracked separately not claimed by config."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-15T15:43:38.172Z",
+          "evidence": {
+            "reviewRef": "MAIL_WATCH_HEALTH_R1_OUTCOME_INDEPENDENT_REVIEW.json SHA256bf56a355e355e8c6ad722c6cfde1a5bdcf4c160648f14ff2f2bebf9a6f4f3a86"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-15T15:43:38.172Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/network_recovery_review",
+              "sha256": "c5666c06c88754d2a43fc925031140f4db6003b7c88900e89992bd6531e757b0",
+              "result": "PASS",
+              "reviewRef": "MAIL_WATCH_HEALTH_R1_OUTCOME_INDEPENDENT_REVIEW.json SHA256bf56a355e355e8c6ad722c6cfde1a5bdcf4c160648f14ff2f2bebf9a6f4f3a86",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "c5666c06c88754d2a43fc925031140f4db6003b7c88900e89992bd6531e757b0",
+              "evidenceRef": "Independent14preservation/scopechecks+5historical/newfailure/currentrecovery scenarios"
+            },
+            "canaryTarget": "Fresh-source CAS of one existing versioned mail-health policy; no worker settings changed",
+            "effectIntentRef": "MAIL-OUTCOME-POLICY-SAVE-20261215-E26B55E3; one source update, exact prior blob required"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "ebd95bb51d408e956e412b63767e4e97e43d5b67762f460c15df395742df888b",
+        "afterSha256": "c5666c06c88754d2a43fc925031140f4db6003b7c88900e89992bd6531e757b0",
+        "target": "Existing methods/MAIL_WATCH_HEALTH_R1.md only; actual three existing worker prefixes already point to it. No schedule/prompt or provider change.",
+        "diffRef": "MAIL_WATCH_HEALTH_R1_OUTCOME_CANDIDATE.md single919byte insertion; every original byte retained",
+        "rollbackRef": "Remote baseline blob01c05b1cd84dd66871d57a157a91393bf0607cbf; only fresh matching source can be safely reversed; preserve later edits",
+        "acceptanceRef": "Independent exactsource14checks+5scenarios; fresh GitHub CAS/readback and all3existing prompt pointers/native settings retained; actual next-run adoption tracked separately not claimed by config."
       }
     }
   },
