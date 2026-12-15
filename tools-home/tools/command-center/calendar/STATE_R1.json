@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 732,
+  "revision": 733,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24174,7 +24174,7 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-054700",
         "checkinEvent": "gs05-calendar-checkin-20261215-054700",
-        "delivery": "METHOD_USE_FAILED_CHECKIN_PENDING",
+        "delivery": "PARTIAL_VERIFIED_METHOD_USE_FAILED",
         "methodUseCommit": "714267706c3dde4fe5fdeeebd8f616e3daaf7030",
         "checkinCommit": "ff19a5869abd902ed0afd16c0d347a28bf8db015",
         "receipts": {
@@ -24187,7 +24187,10 @@
           "checkin": {
             "run": 49474807743,
             "job": 152303722747,
-            "status": "in_progress"
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-15T05:55:46.530Z",
+            "rev": "01662a5cf7894530000000338214c31"
           }
         }
       },
@@ -24198,8 +24201,16 @@
         "next": "Existing Engineering owner inspect exact deployed native source parser/coverage and reconcile source receipt; independent review exact change before rollout. No implementation here.",
         "messageCommit": "f43a08a893359cf8f2fec8e836848133d1b534dc",
         "messageEventId": "gs05-fb-converter-coverage-20261215",
-        "messageDelivery": "PENDING_VERIFICATION"
-      }
+        "messageDelivery": "VERIFIED",
+        "messageReceipt": {
+          "run": 49474938465,
+          "job": 152304142045,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "01662a5d470453d0000000338214c31"
+        }
+      },
+      "receiptReconciliationRef": "gs05-board-read-20261215-064329; actual original PUSH job logs inspected; no replay"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T06:27:00.000Z": {
       "state": "BLOCKED",
