@@ -205,3 +205,8 @@ test('missing parent metadata or mismatched provider identity cannot hide an anc
   });
  }
 });
+
+test('legacy GS-MAIL-AUDIT artifacts and descendants remain protected from explicit owner cleanup with zero PATCH',async t=>{
+ const f=fixture();f.files.get('cpFolderFixture').appProperties={gsTool:'GS-MAIL-AUDIT'};const h=await harness(t,f),{session}=await h.login();
+ const result=await(await h.post('/api/drive-manager/change',session,{action:'trash',ids:['reportFixture12']},'mail-audit-marker-protected')).json();assert.equal(result.complete,false);assert.equal(f.calls.filter(c=>c.method==='PATCH').length,0);
+});
