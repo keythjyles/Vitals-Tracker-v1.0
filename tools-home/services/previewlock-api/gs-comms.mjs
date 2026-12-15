@@ -291,6 +291,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
  async function route(req, res, url) {
   const files = {'/command/messages/': ['communications.html', 'text/html; charset=utf-8'],
    '/command/messages/app.mjs': ['communications.mjs', 'text/javascript; charset=utf-8'],
+   '/command/messages/mail.mjs': ['owner-mail.mjs', 'text/javascript; charset=utf-8'],
    '/command/messages/style.css': ['communications.css', 'text/css; charset=utf-8'],
    '/command/messages/key/': ['communications-key.html', 'text/html; charset=utf-8'],
    '/command/messages/key.mjs': ['communications-key.mjs', 'text/javascript; charset=utf-8'],
