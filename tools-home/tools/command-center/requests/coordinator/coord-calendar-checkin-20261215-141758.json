@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "6b0d936a65a48191bdf9d232a41e426e",
+  "sessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+  "event": {
+    "id": "coord-calendar-checkin-20261215-141758",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual Command read verified; prior 131758 original check-in persisted and independently read back. Account-binding diagnostic: same private source and modified timestamp, primary owner and secondary writer both readable, distinct user-specific revision IDs; provider contract prohibits cross-user revision reuse. Prior R2 same-account failures on both identities mean account mismatch alone is not established root cause. Primary full read succeeded; original active/Trash state not verified. Latest mail result again lacks full-folder evidence; targeted both Gmail/personal AgentMail and 74 messages in known registered/open threads found no new post-cutoff instructions. Health and blocker CAS readbacks verified. Resource reports 20 unsuccessful recovery checks, 2179 seconds, 21 held slots. Current methods 49/158 acknowledged, 100/179 verified. No business mutation, dispatch or duplicate communications.",
+    "blockers": "Private guarded write, original Resource receipt, earlier 111758 Command outcome and comprehensive mail coverage/cursors remain unresolved; original lifecycle unknown. No independently reviewed repair candidate.",
+    "nextAction": "Existing Engineering/communications owners audit original read/write account selection, bind each revision to exact authenticated account, test stale/cross-account rejection on isolated canary and inspect original lifecycle. Preserve original claim/UNKNOWN effects and no-replay; reconcile missing scan evidence and original receipt."
+  }
+}
