@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 812,
+  "revision": 813,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27469,7 +27469,7 @@
       "claimId": "coord-calendar-recovery-20261215-151758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T15:33:49Z",
       "claimTimeBasis": "run observation cutoff",
       "leaseUntil": "2026-12-15T15:53:49Z",
@@ -27485,6 +27485,32 @@
         "through": "2026-12-15T15:33:49Z",
         "complete": true,
         "ownExactInstanceRead": true
+      },
+      "completionTimeBasis": "After actual health/blocker and immutable check-in request readbacks; exact completion clock not exposed",
+      "result": {
+        "summary": "Scoped Command recovery R3 independently verified; actual current Command read and prior 141758 original check-in receipt verified. Primary document read successful; independent Trash-state check inconclusive. Existing authorized owner's connection approval/positive native binding recorded; repair capability still unverified. Both Gmail and personal AgentMail scoped searches no new inbound candidate; full registered-thread recheck incomplete. Latest watcher outcome lacks folder scan evidence; gap updated. Prior Dec14 daily Sent verified. Resource 21 unsuccessful checks/2255 seconds/22 held later slots. Daily already reported, weekly future. No competing rollout or external effects.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-151758",
+        "healthBlob": "b3683fd36cc003366af9b7a95199628b00602f0b",
+        "healthReadbackVerified": true,
+        "blockerBlob": "87ac741b08deff586585201f86ecc58235f484b7",
+        "boardRead": {
+          "commit": "dbb9a8d543c7157056b8ece2f450187bf0a96f22",
+          "jobId": 152661403222,
+          "rev": "01662ade5c729e30000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-151758",
+          "sourceCommit": "9f1bd25c3f1aec99c6ea7bc2571a251fcfe6c781",
+          "blob": "b8c5f2ec8ff019da2109d0eff022637d9007696c",
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-15T15:37:00.000Z": {
