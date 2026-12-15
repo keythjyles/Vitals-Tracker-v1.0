@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 854,
+  "revision": 855,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29201,7 +29201,31 @@
         "delivery": "PENDING_RECONCILIATION",
         "methodUseCommit": "a2fb1ca860cd95a45536ef56f16ae1cb52b103f6",
         "checkinCommit": "6a67f5a55a6e493161eff69b74f3b2f6ba4e7df4",
-        "observedAt": "2026-12-15T19:53:36.539Z"
+        "observedAt": "2026-12-15T19:53:57.537Z",
+        "methodUseRun": 49632748179,
+        "methodUseJob": 152858078280,
+        "checkinRun": 49632755995,
+        "checkinJob": 152858113273,
+        "receipts": {
+          "methodUse": {
+            "run": 49632748179,
+            "job": 152858078280,
+            "commit": "a2fb1ca860cd95a45536ef56f16ae1cb52b103f6",
+            "eventId": "gs05-calendar-method-use-20261215-194700",
+            "persisted": null,
+            "readbackVerified": false,
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:b175ea34-b01e-003e-0cce-8ccd60000000\nTime:2026-12-15T19:53:56.0877170Z</Message></Error>"
+          },
+          "checkin": {
+            "run": 49632755995,
+            "job": 152858113273,
+            "commit": "6a67f5a55a6e493161eff69b74f3b2f6ba4e7df4",
+            "eventId": "gs05-calendar-checkin-20261215-194700",
+            "persisted": null,
+            "readbackVerified": false,
+            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:8ba8d3ae-c01e-0044-1ece-8c8835000000\nTime:2026-12-15T19:53:56.6527082Z</Message></Error>"
+          }
+        }
       }
     }
   },
