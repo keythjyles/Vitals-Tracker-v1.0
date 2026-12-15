@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 40,
+  "revision": 41,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1300,6 +1300,68 @@
         "engineering": "Latest recorded engineering occurrence reports no independently reviewed repair candidate; no competing rollout"
       },
       "nextCondition": "Existing watcher recover both missing scan intervals and supply paged folder/cursor receipts; original private record and Resource receipt owners reconcile same transaction; quota recovery before further Docs read.",
+      "externalEffects": {
+        "publication": 0,
+        "spending": 0,
+        "newCommunications": 0,
+        "dispatches": 0
+      }
+    },
+    {
+      "key": "GS-HEALTH-COORD-20261215-131758",
+      "actorId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "at": "2026-12-15T13:36:42Z",
+      "evidenceRef": "Command read job 152571025917; Calendar claim readback bdfafe3e1df574fcf9616f07406b78035f593455; blocker readback 647b3e694b6eb4c87539a6ce3b7724553abeb418",
+      "policy": {
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "mailPolicyBlob": "01c05b1cd84dd66871d57a157a91393bf0607cbf",
+        "actualUse": "Compared actual latest mail-watch run with required outcome, targeted owner overlap, daily Sent dedup, verified original Command job failure and current board receipt list; preserved original claim and no cursor advance."
+      },
+      "observations": {
+        "board": {
+          "registeredMethods": 157,
+          "acknowledged": 48,
+          "recordedUses": 178,
+          "verifiedUses": 100,
+          "readbackJob": 152571025917,
+          "priorCheckin": "Original 111758 job returned 502; absent from current receipt list; outcome still unconfirmed, no retry."
+        },
+        "resource": {
+          "failedRecoveryRuns": 19,
+          "elapsedSecondsApprox": 2089,
+          "heldLaterSlots": 20,
+          "originalReceipt": "UNRESOLVED",
+          "source": "Actual Resource completed native result 75a25754-8234-8325-875d-7891a36c6999"
+        },
+        "mail": {
+          "watcherResult": "5f41fdac-7fec-8327-99d7-9671c9663a6e",
+          "coverage": "Five connected inboxes full-folder/draft scan reported again; prior missing intervals, durable cursor and separate GS mailbox unverified.",
+          "targetedOverlap": "Both connected Gmail owner-contact and personal AgentMail from 12:00Z returned no candidates.",
+          "dailyActivity": "Dec14 exact Sent, recipient, body and Reply-To readback verified, no resend.",
+          "privateCursor": "Not advanced; registered threads not fully rechecked due Docs quota."
+        },
+        "sharedRecord": {
+          "modifiedTime": "2026-12-15T05:46:39.765Z",
+          "trashState": "UNKNOWN; metadata omitted Trash/editability",
+          "readState": "Docs metadata read HTTP429 project read quota",
+          "writeState": "Prior defect unresolved; no blind retry or restoration"
+        },
+        "instructionTargets": {
+          "canonicalVerified": true,
+          "nativeProjectsFreshReadback": "UNAVAILABLE_IN_THIS_CONTEXT"
+        },
+        "ownerEffort": {
+          "newInterventions": 0,
+          "actualBillingSavings": null
+        },
+        "dailyReport": "Prior daily evaluation recorded; weekly not due",
+        "engineering": "R118 actual result no independently reviewed repair candidate",
+        "commerce": "Current milestone ledger retains Dec14 independent opening readback and outstanding supplier funding; commercial native monitoring still incomplete; no new provider actions"
+      },
+      "nextCondition": "Recover missing mail scan interval/cursor evidence, original Resource and Command receipt, and independently reviewed lossless private write repair; no replay.",
       "externalEffects": {
         "publication": 0,
         "spending": 0,
