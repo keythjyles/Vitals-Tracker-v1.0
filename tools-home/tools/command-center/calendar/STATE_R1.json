@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 758,
+  "revision": 759,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25115,10 +25115,28 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-084700",
         "checkinEvent": "gs05-calendar-checkin-20261215-084700",
-        "delivery": "PENDING_VERIFICATION",
+        "delivery": "VERIFIED",
         "methodUseCommit": "fe8445f0b5995ebfbfb9424292af07ec991f0173",
         "checkinCommit": "4a753fb5e669e803df2084e75a61be6b952c0424",
-        "methodUseRun": 49501399547
+        "methodUseRun": 49501399547,
+        "receipts": {
+          "methodUse": {
+            "run": 49501399547,
+            "job": 152392539148,
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01662a843b46e1c0000000338214c31"
+          },
+          "checkin": {
+            "run": 49501407621,
+            "job": 152392580144,
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01662a842ad6eaa0000000338214c31",
+            "lastCheckin": "2026-12-15T08:51:06.433Z"
+          }
+        },
+        "reconciledAt": "2026-12-15T09:45:57.214Z"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-15T09:00:00.000Z": {
