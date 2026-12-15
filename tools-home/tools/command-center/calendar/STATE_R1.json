@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 884,
+  "revision": 885,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30208,7 +30208,7 @@
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "nativeRunId": "8d5ac123-e774-8324-9466-c042c5458123",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T22:41:10.451Z",
       "claimTimeBasis": "GitHub API observed time; commit time separate",
       "leaseUntil": "2026-12-15T23:01:10.451Z",
@@ -30225,7 +30225,110 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Existing 16:00 community pass and release monitor; preserve all holds and uncertain effects."
+      "scope": "Existing 16:00 community pass and release monitor; preserve all holds and uncertain effects.",
+      "completionTimeBasis": "Actual post-claim scheduler read and immutable request readback; precise completion timestamp unobserved",
+      "result": "Release monitor verified 15 disabled drafts/31 pending targets, zero enabled, zero registered approvals; prior published row preserved. 16:00 community window blocked native controls; zero attempted or confirmed actions.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 16,
+        "held": 15,
+        "priorPublished": 1,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED"
+      },
+      "community": {
+        "localDate": "2026-12-15",
+        "window": "16:00",
+        "replies": "BLOCKED_NATIVE_CONTROL",
+        "likes": "BLOCKED_NATIVE_CONTROL",
+        "invitations": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Advertised namespaces and tool names for organic FB reply/Like/invite/pin and browser/CUA; none",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "bd92eb0e0bc61d9075792dace418377eeac65e15",
+          "job": 152976209994,
+          "rev": "01662b3da5234640000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "sharedOperations": "HTTP400 legacy selector; corrected tabs selector HTTP429 quota; no write or further retry"
+      },
+      "originalActorReceipt": {
+        "ledgerBlob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "recordedGrandTotals": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "minimumInvitations": 5460
+        },
+        "activityCutoff": "2026-12-15T05:20:20.278Z",
+        "email": "OWNER_INBOX_VERIFIED per signed original actor",
+        "pendingUncertainInvitationsExcluded": 5
+      },
+      "recovery": {
+        "coordinatorRunId": "3e90974b-a3e0-8326-85f3-4a3aaa7a33b8",
+        "status": "completed",
+        "ownRecoverySlotState": "BLOCKED",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "68b12d0bc6575087862fe4bd78c1fb751658bc7f",
+        "activeChange": null,
+        "previousChange": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3-V3",
+        "stage": "ROLLED_BACK",
+        "realUse": "Exact release gate and prior receipts, native-binding failure reproduced, corrected tab selector exposes quota429. Existing independently reviewed rollback preserved; no competing change."
+      },
+      "priorReceipt": {
+        "eventId": "distribution-checkin-20261215-213700",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T21:41:46.331Z",
+        "evidenceJob": 152976209994
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261215-223700",
+        "commit": "4f4cf70b21707b97202c0ead92654f4d06957c36",
+        "blob": "2cc598cd3f595dc7274795f102430c04aa457e04",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator demonstrate authenticated native controls; preserve missed window and reconcile prior effects before catch-up; verify exact board receipt."
     }
   },
   "dispatches": {
