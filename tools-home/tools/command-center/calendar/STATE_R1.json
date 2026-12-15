@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 822,
+  "revision": 823,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27782,7 +27782,7 @@
       },
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261215-144700",
-        "delivery": "PENDING_RECONCILIATION",
+        "delivery": "VERIFIED",
         "methodUseEvent": "gs05-calendar-method-use-20261215-144700",
         "methodUseCommit": "77f8869c19c8c36910ff45103d6ecf0b25d48efc",
         "methodUseRun": 49580198381,
@@ -27792,26 +27792,22 @@
         "checkinJob": 152669257218,
         "receipts": {
           "methodUse": {
-            "type": "methodUse",
-            "eventId": "gs05-calendar-method-use-20261215-144700",
-            "commit": "77f8869c19c8c36910ff45103d6ecf0b25d48efc",
-            "run": 49580198381,
             "job": 152669229762,
-            "status": "PENDING_LOG_UNAVAILABLE",
-            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:144a7c00-d01"
+            "run": 49580198381,
+            "persisted": true,
+            "readbackVerified": true
           },
           "checkin": {
-            "type": "checkin",
-            "eventId": "gs05-calendar-checkin-20261215-144700",
-            "commit": "5c5f137fab4053e4fe3206f6ca39d6914f920aee",
-            "run": 49580203897,
             "job": 152669257218,
-            "status": "PENDING_LOG_UNAVAILABLE",
-            "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:84489e16-401"
+            "run": 49580203897,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-15T15:46:42.333Z"
           }
         },
         "observedAt": "2026-12-15T15:46:19.294Z"
-      }
+      },
+      "reconciledAt": "2026-12-15T16:47:42.603Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T15:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261215-154200-r129",
@@ -27945,6 +27941,58 @@
         }
       },
       "nextCondition": "Existing change owner completes reviewed canary, reconcile original source/cursor and receipt barriers, verify archive/poster delivery and current check-in receipt."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-15T15:47:00.000Z": {
+      "claimId": "gs05-calendar-20261215-154700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-15T16:47:42.603Z",
+      "leaseUntil": "2026-12-15T17:07:42.603Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-15T15:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "59a6271cdaad2fe4a23f07941a4928230e898305",
+      "scope": "FB/IG private collection only; no spending, publication or routine YT/TT",
+      "scan": {
+        "from": "2026-12-15T15:42:26Z",
+        "through": "2026-12-15T16:44:58Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "c199e0d1d2bd4de2efebf390aab76a8d530b6947",
+        "job": 152717168035,
+        "rev": "01662aed0a054250000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "5610f2b90dfafff9718f512f77f6479bd9790967",
+        "actualUse": "Existing communications change CANARY with independent hosted review; no competing change. No own production binding. Existing capacity review queued absent exact assigned candidate."
+      },
+      "collectionIntent": {
+        "started": "2026-12-15T16:47:42.603Z",
+        "title": "GS05 private Metricool source 20261215T164742603Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "status": "INTENT",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ]
+      }
     }
   },
   "dispatches": {
@@ -30589,7 +30637,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-15T15:42:26Z",
+    "campaigns": "2026-12-15T16:44:58Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T15:32:34Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
