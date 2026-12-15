@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 686,
+  "revision": 687,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -22564,6 +22564,31 @@
         "methodUseCommit": "72284f0ac6c5a4aa7911b46d48ea6e010295106e",
         "checkinCommit": "37c76c3aa8ace7a1d2f2cac2f3fb4d21ff486770"
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T02:27:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "gs002-calendar-r107-20261215-022700",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "nativeRunId": "3e38ce1f-afd8-8326-aa8b-a4f0ef623149",
+      "claimedAt": "2026-12-15T02:32:25Z",
+      "leaseUntil": "2026-12-15T02:52:25Z",
+      "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261214",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-15T02:27:00.000Z",
+      "inputEventVersion": "\"3594233528139198\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "10aeb2f5465123a1a6844bf055ba1350235ca01b",
+      "scope": "Own engineering bounded recovery and reviewed assigned repair only; preserve original implementation stop and all release/spend holds.",
+      "scan": {
+        "from": "2026-12-15T00:46:59Z",
+        "through": "2026-12-15T02:31:06Z",
+        "complete": true,
+        "scope": "Own mapped Command & Recovery calendar",
+        "coalescedRoutineSlot": "2026-12-15T01:27:00.000Z",
+        "reason": "Prior run observed before slot; routine checks coalesce to latest elapsed slot."
+      }
     }
   },
   "dispatches": {
@@ -25192,7 +25217,7 @@
   "actionCursors": {
     "campaigns": "2026-12-15T01:47:36Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-15T00:46:59Z",
+    "engineering": "2026-12-15T02:31:06Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-15T01:33:50Z",
     "turkey": "2026-12-15T00:44:58Z",
