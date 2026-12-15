@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 802,
+  "revision": 803,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -26791,8 +26791,13 @@
           "blob": "288c234098652efe0a536d2009f8c0f0be1f9fbb",
           "runId": 49553184458,
           "jobId": 152572789408,
-          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
-          "reconcileBeforeRetry": true
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T13:39:14.737Z",
+          "rev": "01662ac48f4253b0000000338214c31",
+          "reconciliation": "Original PUSH job 152572789408 receipt recovered, no resend."
         },
         "externalEffects": {
           "publication": 0,
@@ -27096,7 +27101,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-15T14:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261215-141758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -27116,7 +27121,41 @@
         "from": "2026-12-15T13:33:49Z",
         "through": "2026-12-15T14:33:50Z",
         "complete": true
-      }
+      },
+      "completionTimeBasis": "Current health and blocker readback; immutable check-in request readback verified; delivery pending at last observation.",
+      "result": {
+        "summary": "Actual account-binding diagnosis: same exact private record readable under primary owner and secondary writer, distinct user-specific revisions; provider forbids cross-user reuse. Existing same-account failures on both bindings mean original cause is unproven. Latest mail-watch result lacks full-folder evidence; both Gmail/personal AgentMail overlap and 74 registered/open-thread messages reviewed, no new post-cutoff messages. Original private write, Resource receipt, separate GS mailbox and durable mail coverage unresolved; no reviewed candidate. Prior 131758 Command receipt verified; 111758 still unresolved. No business effects.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-141758",
+        "healthBlob": "ac40a3110e7091279fc5763eb79a4d78bfa14bc9",
+        "healthReadbackVerified": true,
+        "blockerBlob": "0adcf4f32697085e196b226ab6bcf6285718340e",
+        "boardRead": {
+          "commit": "1f2e7631b4528bb98f490abe3b809abdcf9661a0",
+          "jobId": 152615286962,
+          "rev": "01662ad12a191310000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-141758",
+          "sourceCommit": "9f4c4d3420f22e026570a90de5ab3ce54cf4c0bd",
+          "blob": "2fcd4ba9e72db7f55c2114a9d7ab478c4bb19c42",
+          "runId": 49566208266,
+          "jobId": 152619082003,
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Private guarded write/lifecycle, original Resource receipt and 111758 Command outcome unresolved",
+        "Missing full mail coverage/cursor evidence and separate GS mailbox binding",
+        "No independent reviewed repair"
+      ],
+      "nextCondition": "Audit original read/write identity and lifecycle, independently review same-account guarded canary and stale/cross-identity rejection; reconcile exact original effects and missing mail scans; no duplicate send or rollout."
     }
   },
   "dispatches": {
