@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 675,
+  "revision": 676,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21919,9 +21919,26 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261214-234700",
         "checkinEvent": "gs05-calendar-checkin-20261214-234700",
-        "delivery": "PENDING",
+        "delivery": "PARTIAL_VERIFIED",
         "methodUseCommit": "4b30921a831efd3832397942adf1ab60cf265b37",
-        "checkinCommit": "2417b20c590a344a07674c95c5ef2f3557bea18b"
+        "checkinCommit": "2417b20c590a344a07674c95c5ef2f3557bea18b",
+        "receipts": {
+          "methodUse": {
+            "commit": "4b30921a831efd3832397942adf1ab60cf265b37",
+            "run": 49423944522,
+            "job": 152131330673,
+            "status": 502,
+            "disposition": "No repeat; current board did not show matching receipt."
+          },
+          "checkin": {
+            "commit": "2417b20c590a344a07674c95c5ef2f3557bea18b",
+            "run": 49423948643,
+            "job": 152131345155,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-14T23:54:53.819Z"
+          }
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T00:42:00.000Z": {
@@ -22144,6 +22161,59 @@
         "dispatch": 0
       },
       "boardCheckinEventId": "distribution-checkin-20261215-003700-r324"
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-15T00:47:00.000Z": {
+      "claimId": "gs05-calendar-20261215-004700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-15T00:54:23.504Z",
+      "leaseUntil": "2026-12-15T01:14:23.504Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261214",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-14T00:00:00",
+      "slotStartUtc": "2026-12-15T00:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "7dcd2e92a45b0070e2110f77297cb03f978243ae",
+      "scope": "FB/IG private source only; no spend/publication/vidIQ/YT/TT",
+      "scan": {
+        "from": "2026-12-14T23:51:28Z",
+        "through": "2026-12-15T00:52:31Z",
+        "complete": true,
+        "scope": "own mapped calendar"
+      },
+      "boardRead": {
+        "commit": "889f6679a7c6c563e53780bf4afc6ce54820869c",
+        "job": 152163488542,
+        "rev": "01662a18e7176b20000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "5fdf8c09322db3c15f8ccf80db00b51c7fc80afb",
+        "actualUse": "Reviewed current acceptance barrier and proposed repair queue; no assigned candidate in independent review stage; prior check-in receipt verified, prior method HTTP 502 preserved without replay."
+      },
+      "collectionIntent": {
+        "started": "2026-12-15T00:54:23.504Z",
+        "title": "GS05 private Metricool source 20261215T005423504Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "status": "INTENT",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ]
+      },
+      "recovery": "Read current recovery claim and target dispatch; no new invocation."
     }
   },
   "dispatches": {
@@ -24770,7 +24840,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-14T23:51:28Z",
+    "campaigns": "2026-12-15T00:52:31Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-15T00:46:59Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
