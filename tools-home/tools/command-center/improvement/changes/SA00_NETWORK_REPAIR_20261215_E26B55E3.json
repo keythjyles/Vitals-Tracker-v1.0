@@ -1,0 +1,54 @@
+{
+  "schema": "GS-SA00-Network-Repair-Manifest-1",
+  "changeId": "GS-SA00-NETWORK-REPAIR-20261215-E26B55E3",
+  "creatorId": "GS-A0-20261215T064338000Z-E26B55E3",
+  "capacity": {
+    "requestSha256": "99d7fbb6ae86cb3652439803dd61f163b08733dad908f3e6121593ea764ef392",
+    "privateArchiveIndexSha256": "572b7b0dae271721c9b5f35169cf5248b4d156c900b335626c481d7ffab8d722",
+    "originalTextSha256": "f0f5e0c52f80518906d3d1f6e9a748e67ef3c295154faa70994e5941db555edc",
+    "originalClaimDocumentRetained": true,
+    "allStructuredRecordsRetained": true,
+    "expectedFullNativeUTF16Approx": 945700
+  },
+  "automationUpdates": [
+    {
+      "id": "6b0d936a65a48191bdf9d232a41e426e",
+      "title": "GS Agent Board Watch",
+      "beforePromptSha256": "bedb98398a5a0cd0f80bb12728b6901e4b26355a70601f73c67477c39e6ad790",
+      "afterPromptSha256": "f6f2f7ea14ded4bf975f64f2ccc40d8ad71f7e870e01799cfda82844d4ab4410",
+      "addedCharacters": 5026,
+      "scheduleUnchanged": true,
+      "enabledUnchanged": true,
+      "oldPromptVerbatim": true
+    },
+    {
+      "id": "6ac7c5958e608191976aad922e5178cd",
+      "title": "All Email Message Watch",
+      "beforePromptSha256": "c364114055d9913aa63e40ed7375c3b8a958a8409b8bce8cfcc96dfcce01934e",
+      "afterPromptSha256": "0744b1893be7716ae7f43f2d4c819c81c6d431c0ca91e78e4488f04cd251ec50",
+      "addedCharacters": 5026,
+      "scheduleUnchanged": true,
+      "enabledUnchanged": true,
+      "oldPromptVerbatim": true
+    },
+    {
+      "id": "6aeb6c867c488191be4f69c8225abd43",
+      "title": "Personal AgentMail Watch",
+      "beforePromptSha256": "b6073ff38fdb9ee04cc4018e276bb6473b91073288df9095cd9a77ded9648017",
+      "afterPromptSha256": "7404c28aaef11f55cf1fb95f929a32ffbb86c385603bf2672e6d44532baa343c",
+      "addedCharacters": 5026,
+      "scheduleUnchanged": true,
+      "enabledUnchanged": true,
+      "oldPromptVerbatim": true
+    }
+  ],
+  "scheduleChanges": false,
+  "triggerChanges": false,
+  "newWorkers": false,
+  "permissionsExpanded": false,
+  "unresolvedEffectsRetained": true,
+  "canary": "Isolated native copy, guarded reduction, actual append/readback, stale revision refusal, full reconstruction, same RFC822 dedup and UNKNOWN/no-retry tests",
+  "rollout": "Fresh baseline/readback; one original same-account guarded batch only; then exact additive prompt updates; no email/draft/publication effects",
+  "acceptance": "Exact native retention/append proof and independently reopened prompt readbacks; next actual mail/coordinator execution adoption separate; unresolved sender/provider bindings explicitly open",
+  "rollback": "Frozen complete native backup; reconstruct exact text with paragraph/index map; do not overwrite a concurrent legitimate edit or reverse external effects; prompt baseline preserved verbatim"
+}
