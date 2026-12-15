@@ -101,7 +101,32 @@
         "resultAt": "2026-12-15T07:42:13.643Z",
         "recipientDelivered": true,
         "oneProviderSend": true
+      },
+      "GS-COMMS-DRIVE-AUTH-20261215-E26B55E3/owner-connection-notice": {
+        "key": "GS-COMMS-DRIVE-AUTH-20261215-E26B55E3/owner-connection-notice",
+        "state": "SENDING",
+        "actorSessionId": "GS-A0-20261215T064338000Z-E26B55E3",
+        "bodySha256": "c215ecaaa087d93881e68bc7f16659e3a6e1d10e1a006c0fd6b79e56b310d571",
+        "subject": "Command delivery repaired — Drive connection approval needed",
+        "route": "Existing authorized owner-only AgentMail route",
+        "intentAt": "2026-12-15T15:27:55.241Z",
+        "exactReviewRef": "GS_Drive_Approval_Notice_R3_Independent_Review.json SHA2565dbb59e28fe0c7fcad203b9e5d8594fa132a15a5f0653b8bed8f421817d7339e",
+        "scope": "ONE new required connection/approval notice under standing owner email instruction; no link, no other recipients, no old unknown-report retry",
+        "reconcileBeforeRetry": true,
+        "actualProviderReceipt": null
       }
+    },
+    "commandDeliveryRecovery": {
+      "reference": "GS-COMMAND-DELIVERY-RECOVERY-20261215-E26B55E3-R3",
+      "status": "VERIFIED_SCOPED_DELIVERY_JOB_ONLY",
+      "at": "2026-12-15T15:27:55.241Z",
+      "candidateSha256": "3188ce5e82c609980bd807324852bd3a3641d1666ce27dbeb2407b7087b5cc43",
+      "reviewRef": "Independent final38911dd1f2c8e882658f84c58ae8adf28abfc18687d3bde380c29956c11a7ec9",
+      "actualReceipts": [
+        "GS49571703717/job152638865280",
+        "MAIN49573029633/job152643509405"
+      ],
+      "scope": "Both existing approved workflow branches exactreviewed runner; two NEW own ordinary checkins persisted/readback verified onePOST each. Transient recovery branches testedadversarially, not exercisedlive. No whole-service continuous uptime/privateOps/GSmail or oldUNKNOWN closure."
     }
   },
   "items": [
@@ -369,6 +394,24 @@
         "completedAt": "2026-12-15T13:13:37.895897Z",
         "evidence": "Actual latest native completed result now reports both Gmail accounts and all three AgentMail inboxes checked including paginated Spam, Trash and Drafts; current mail policy blob identified. Prior missing-run intervals and actual durable cursor not verified. Coverage outcome partially recovered; keep OPEN.",
         "targetedRecovery": "Both connected Gmail owner-contact overlap and personal AgentMail since 12:00Z returned zero candidates; exact daily report Sent re-read. Docs metadata HTTP429 recurring project quota; Drive exact file metadata omitted lifecycle/editability. No cursor advance, restore or duplicate side effect."
+      }
+    },
+    {
+      "ref": "GS-COMMS-DRIVE-AUTH-20261215-E26B55E3",
+      "status": "OPEN",
+      "kind": "REQUIRED_SPECIFIC_PLATFORM_APPROVAL",
+      "recordedAt": "2026-12-15T15:27:55.241Z",
+      "blockedResult": "Verify existing primary-owner DriveManager full Drive session for a narrowly reviewed safe operations-source repair capability; no claim that this grant alone repairs writer/lifecycle.",
+      "evidence": "Native DriveManager has no connected owner session. Existing same-GSservice /drive/connect reaches Google unverified-app testing warning; automatic approval review rejected Continue because exact app/permission grant not explicitly approved. Source uses full drive scope; pending current-chat owner question explicitly names read/write scope and account. No grant or new content lock happened.",
+      "ownerOrProviderAction": "Owner answers one current-chat scoped GS DriveManager connection question. If approved, proceed only with actual verified sameapp/account/fullDrive scope; do not bypass platform check or request credentials in chat.",
+      "consequence": "Only this owner-session source-protection path waits. Command delivery repair verified; existing mail retrieval/other authorized work continues.",
+      "workContinuing": "Prepared scoped provider-capability design; existing hourly five-mailbox watch remains enabled; canonical GS mail binding, original writer/lifecycle and historical unknown outcomes remain separately open.",
+      "nextCondition": "Actual owner approval of this specific app/connection, then observed Google authorization and native owner-session verification; isolated lock test before any original source/cutover.",
+      "resolutionRequires": "Actual connected intended primary account plus successfully reviewed affected capability; an acknowledgment or permission alone does not prove repair.",
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "at": "2026-12-15T15:27:55.241Z",
+        "evidence": "Specific connection approval question pending; automatic review rejection and fullDrive risk explained."
       }
     }
   ],
