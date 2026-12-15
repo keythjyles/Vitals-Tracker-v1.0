@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 740,
+  "revision": 741,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24777,7 +24777,7 @@
       "result": "Two due FB/IG queries saved in sole-owned native source; exact readback verified. IG 162 matched rows +4530 views over 112.70 minutes; two newly returned rows total687; no Facebook rows. Current live policy/catalog read and applied. Existing mail-health change already independently reviewed, no competing rollout.",
       "blockers": [
         "Facebook organic coverage, tracker ingestion, independent review, recipient download and native advertising suspension unverified.",
-        "Shared Operations prior revision-protected append failure persists; current metadata-only selector returned HTTP400, no append attempted."
+        "Shared Operations previous revision-protected append remains held. Current metadata-only read corrected and verified; no write attempted."
       ],
       "nextCondition": "Existing Engineering/coordinator reconcile intake and native coverage; no replay of previous failed method use or protected append.",
       "providerEffects": {
@@ -24786,13 +24786,22 @@
         "vidiqCalls": 0
       },
       "sharedOperations": {
-        "status": "READ_ONLY_METADATA_SELECTOR_FAILED",
-        "reason": "HTTP400 legacy body field mask incompatible with tabs; no write attempted. Source and this CAS checkpoint preserve result."
+        "status": "METADATA_READ_VERIFIED_NO_APPEND",
+        "providerEndIndex": 1535836,
+        "paragraphElements": 2543,
+        "revision": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "correction": "Initial legacy field mask and then unbalanced tab field mask both returned HTTP400; corrected tabs selector read succeeded. Prior revision-protected append failure held; no write attempted. Prevention: use balanced tabs(tabProperties,documentTab(body(content(endIndex)))) for metadata only."
       },
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261215-064700",
         "checkinEvent": "gs05-calendar-checkin-20261215-064700",
-        "delivery": "PREPARED_NOT_SENT"
+        "delivery": "PENDING_READBACK",
+        "methodUseCommit": "cc22b7d58de0ab01f967007d4c102666209eaf0f",
+        "checkinCommit": "66714e44760a17392b953f864db453c280fef5a1",
+        "methodUseRun": 49491174449,
+        "methodUseJob": 152357989404,
+        "checkinRun": 49491180235,
+        "checkinJob": 152358012896
       }
     }
   },
