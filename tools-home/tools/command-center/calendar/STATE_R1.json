@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 820,
+  "revision": 821,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -27502,8 +27502,15 @@
           "eventId": "coord-calendar-checkin-20261215-151758",
           "sourceCommit": "9f1bd25c3f1aec99c6ea7bc2571a251fcfe6c781",
           "blob": "b8c5f2ec8ff019da2109d0eff022637d9007696c",
-          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
-          "reconcileBeforeRetry": true
+          "status": "VERIFIED",
+          "reconcileBeforeRetry": false,
+          "runId": 49578810657,
+          "jobId": 152664335504,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-15T15:40:09.534Z",
+          "rev": "01662adf96a33380000000338214c31",
+          "reconciliation": "Actual original PUSH job and current board saved-session readback; no replay"
         },
         "externalEffects": {
           "publication": 0,
@@ -27889,7 +27896,7 @@
       "claimId": "coord-calendar-recovery-20261215-161758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T16:33:49Z",
       "leaseUntil": "2026-12-15T16:53:49Z",
       "providerEventId": "92c5b75399c240fc9dccade3cb858d44_20261215",
@@ -27904,7 +27911,34 @@
         "through": "2026-12-15T16:33:49Z",
         "complete": true
       },
-      "scope": "Bounded coordinator recovery and mail health only; no replay of unresolved effects"
+      "scope": "Bounded coordinator recovery and mail health only; no replay of unresolved effects",
+      "completionTimeBasis": "After actual current board read and verified health/blocker and immutable check-in request readbacks; exact final clock unavailable",
+      "result": {
+        "summary": "Bounded recovery performed. Original 151758 receipt verified. Current watch reports five-mailbox full-folder audit, 359 drafts unsent; durable cursor and separate GS mailbox unresolved. 81 scoped cross-provider thread messages read; no new post-cutoff message. Original archive and poster delivery unverified. Primary private text read succeeded, metadata omits Trash/restrictions. Existing independent communications source review and 552 service checks PASS, active CANARY pending live acceptance. Resource 22 unsuccessful checks/2345 seconds/23 held later slots. No duplicate sends or competing repair.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-161758",
+        "healthBlob": "5610f2b90dfafff9718f512f77f6479bd9790967",
+        "healthReadbackVerified": true,
+        "blockerBlob": "5338304b0f02ae5cbe74c6844fa9ea917fb693ef",
+        "boardRead": {
+          "commit": "e29e277dd1577f406216e9c020f91eec989ed16c",
+          "jobId": 152709851396,
+          "rev": "01662aec000ed750000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261215-161758",
+          "sourceCommit": "c91c92299acfdd74afad3394b246375524c3f27b",
+          "blob": "ea8fdead537ae848b0a265e91fbbaa2a100d623e",
+          "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Existing change owner completes reviewed canary, reconcile original source/cursor and receipt barriers, verify archive/poster delivery and current check-in receipt."
     }
   },
   "dispatches": {
