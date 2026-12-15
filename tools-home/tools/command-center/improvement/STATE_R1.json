@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 25,
-  "activeChange": "GS-SA00-NETWORK-REPAIR-20261215-E26B55E3",
+  "revision": 26,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -159,7 +159,7 @@
       "problemRef": "GS-BLOCKER-PRIVATE-CAS-20261214-C4FEDE73; actual native 1533293-char snapshot and explicit watcher coverage gap",
       "observedAt": "2026-12-15T06:49:47.754Z",
       "leaseUntil": "2026-12-15T08:49:47.757Z",
-      "stage": "CANARY",
+      "stage": "ROLLED_BACK",
       "history": [
         {
           "from": "OBSERVED",
@@ -209,6 +209,17 @@
             },
             "canaryTarget": "Exact full native isolated copy, no external consumers or sends",
             "effectIntentRef": "SA00-E26B55E3-CANARY-REDUCE-1; execute reviewed1649request batch once with immediately fresh same-account requiredRevisionId; reconcile readback before retry"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLED_BACK",
+          "at": "2026-12-15T07:24:36.447Z",
+          "evidence": {
+            "sha256": "707f487f79ffae9dc8a34fe1519cad86dbb8797c9f7b2f910691526ed9d213c1",
+            "readbackRef": "old_canary_rollback_readback_private.json: exact original1965paragraphs/source unchanged; only live canary hourly prefix restored and actual task readback matches baseline; other2prompts never mutated",
+            "reason": "Do not force archival after control counterevidence. Oversized exact copy writes successfully; actual original primary/secondary216unit probes fail with definite no-effect. Inverse preserved text/indexes but loses54hyperlinks; no archival was applied to original. Source Trash/restore/lifecycle requires separate correctly scoped recovery. Failed canary/private copies retained. Replan coverage separately; no hidden successful repair claim.",
+            "concurrentStateCheckRef": "Fresh native same-source readbacks show own markers absent and original paragraphs exact; fresh hourly prompt compared to exact own candidate before restore; current readback baseline matches; no concurrent edit overwritten"
           }
         }
       ],
