@@ -191,7 +191,42 @@
       "nextCondition": "A fresh revision-protected claim/receipt succeeds with independent private readback and duplicate-suppression regression.",
       "resolutionRequires": "Actual successful exact claim/terminal persistence and independent representative acceptance, or explicit cancellation.",
       "acknowledgedAt": null,
-      "lastSurfaced": null
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "at": "2026-12-15T05:52:54.242Z",
+        "evidence": "Owner told mail delivery and watcher work; a short append fails and record exceeds Google's published size limit. Existing records preserved; no full recovery claimed."
+      },
+      "latestReproduction": {
+        "actor": "GS-A0-20261215T051838399Z-FF14890D",
+        "at": "2026-12-15T05:52:54.242Z",
+        "reference": "production/MESSENGER_FB_IG_RELEASE_20261215_FF14890D.json",
+        "bodyTextCharacters": 1533293,
+        "googlePublishedCharacterLimit": 1020000,
+        "limitSource": "https://support.google.com/drive/answer/37603?hl=en",
+        "noOpResult": "Fresh same-account Docs requiredRevisionId accepted an absent-sentinel replaceAllText request; document text unchanged.",
+        "appendResult": "Independently reviewed 330-byte own canary, fresh same-account revision, endOfSegmentLocation tab t.0: HTTP400 FAILED_PRECONDITION.",
+        "readback": "Canary absent. All 1,965 paragraph text/index records exactly equal prior native read. No retry or unrelated claim/cursor/mail mutation.",
+        "causeAssessment": "Over-limit size is a likely cause; generic provider error does not expressly establish capacity as its reason.",
+        "fullRepair": "NOT_VERIFIED"
+      }
+    },
+    {
+      "ref": "GS-BLOCKER-FB-REEL-PIN-20261215-FF14890D",
+      "status": "OPEN",
+      "kind": "NATIVE_CONTROL_LIMIT",
+      "recordedAt": "2026-12-15T05:52:54.242Z",
+      "blockedResult": "Pin the already-posted Stars/DadX comment 4739582352939008 on Messenger Facebook reel 1142221735350358.",
+      "evidence": "Actual reel URL and existing exact Stars/DadX text/clickable DadX card read back. Native comment menu offers Edit and Delete only; no Pin action. Later browser/CDP attach failure blocks further native inspection. No duplicate comment or pin-success claim.",
+      "ownerOrProviderAction": "Existing Distribution/Engineering verify a supported native Facebook pin route. No general publishing approval is missing; do not resend the existing comment.",
+      "consequence": "Facebook Messenger is published with the correct supporting comment, but that comment is not verified pinned.",
+      "workContinuing": "Messenger is live on Facebook and Instagram; Instagram's exact DadX comment 18124625965989728 is verified Pinned.",
+      "nextCondition": "A supported native Pin action and actual saved Pinned/Unpin readback on this same Facebook comment, or explicit owner cancellation.",
+      "resolutionRequires": "Real pinned-state evidence on comment 4739582352939008 or explicit cancellation. Acknowledgment alone is not resolution.",
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "at": "2026-12-15T05:52:54.242Z",
+        "evidence": "Owner was told Instagram pin confirmed; Facebook comment saved, but its inspected menu has no Pin action."
+      }
     }
   ],
   "capabilityLimits": [
