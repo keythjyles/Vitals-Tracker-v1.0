@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 668,
+  "revision": 669,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -21929,7 +21929,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T00:44:58Z",
       "claimTimeBasis": "actual run observation",
       "leaseUntil": "2026-12-15T01:04:58Z",
@@ -21948,7 +21948,60 @@
         "ownExactInstanceRead": true
       },
       "scope": "Own GS04 FB/IG production support; preserve all holds",
-      "recoveryObservation": "Existing coordinator prior occurrence terminal; known run_now inline-only defect retained; current native status and own receipt reconciled before any dispatch."
+      "recoveryObservation": "Existing coordinator prior occurrence terminal; known run_now inline-only defect retained; current native status and own receipt reconciled before any dispatch.",
+      "completionTimeBasis": "After actual current Command read and immutable check-in request readback; exact completion timestamp not asserted",
+      "result": "Fresh own Command read succeeded; four units remain CORRECTIONS and Strong Enough BLOCKED. Original R113 receipt reconciled from matching PUSH and independently observed in fresh board. Current Drive upload contract still requires file_uri; existing local-byte export unavailable in this context. No independent AV acceptance or new media. Coordinator last native run terminal; new due recovery had no established background invocation route, existing inline defect not repeated.",
+      "boardRead": {
+        "commit": "11c8947ccae3c3faef2ce49d05ba1d8c6719ee5c",
+        "runId": 49432096174,
+        "jobId": 152159665007,
+        "rev": "01662a0e42a87d10000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "fd3a2cac00c585250c20f615422d169be802fb6440dd7c21331fff7dcf873569",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261214-r113",
+        "commit": "f1b78e51af3c1420a7c190cda6bfa013989cdb6f",
+        "runId": 49422848771,
+        "jobId": 152127524808,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-14T23:48:01.522Z",
+        "independentBoardReceiptJob": 152159665007
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261215-r114",
+        "commit": "516e2025819b00c0e41922c767090688ee9096ae",
+        "blob": "06e21fabf47da4a9e97815ebd5bf255f0239fb0d",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "note": "Own fresh board read completed after check-in request; state here records verified latest outcome."
+      },
+      "improvementEvidence": {
+        "authorityRef": "GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlobObserved": "5fdf8c09322db3c15f8ccf80db00b51c7fc80afb",
+        "actualUse": "Exact prior receipt independently reconciled, no repeat render or unsafe alternate export. Current observed upload interface requires connector file_uri. Existing worker runtime binding and receipt recovery queue retains scope; no competing change.",
+        "configurationChange": false
+      },
+      "blockers": [
+        "Units1/2/3/5 independent exact AV acceptance",
+        "Strong Enough existing private export and tested recipient download"
+      ],
+      "nextCondition": "Original creator/export actor and bound reviewer complete exact requirements. Reconcile R114 exact PUSH receipt. Maintain existing runtime binding/receipt recovery owners and no duplicate effects.",
+      "platformFocusRef": "GS-PLATFORM-FOCUS-20261212-A766C708",
+      "providerEffects": {
+        "newMedia": 0,
+        "publication": 0,
+        "spending": 0,
+        "scheduling": 0,
+        "dispatches": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
