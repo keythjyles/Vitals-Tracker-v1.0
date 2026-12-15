@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 857,
+  "revision": 858,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -29229,7 +29229,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-15T19:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r125-20261215-192700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -29251,7 +29251,62 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded engineering read-only support; preserve paused owner, active commander repair and all original barriers."
+      "scope": "Bounded engineering read-only support; preserve paused owner, active commander repair and all original barriers.",
+      "completionTimeBasis": "Exact immutable check-in commit readback",
+      "result": "Bounded engineering recovery complete; R124 Command receipt verified. R3 V2 rejected before canary, V3 remains independent review with original commander. Accepted live baseline independently verified; no implementation or dispatch. Resource sanitized checkpoint reports saved, original receipt unresolved.",
+      "boardRead": {
+        "commit": "b3222bb9a80c0379a3086aab1cb7c45d9e5ca2ef",
+        "job": 152881138247,
+        "rev": "01662b1af0c20730000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r124-20261215-192510",
+        "commit": "f6960ec4f60f82b42e1b82436b9bdb081c5f94b7",
+        "job": 152839150028,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T19:28:02.758Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r125-20261215-202426",
+        "commit": "7850c344cea62d927d22f6508b676094d052d567",
+        "blob": "eb516f9c7cec1198441e45eae6b0e2e71367f4ff",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "stateBlob": "1fc331b594aff592530a12cd7814b50f91d6975e",
+        "activeChange": "GS-CANONICAL-MAIL-BROWSER-AUDIT-20261215-E26B55E3-R3-V3",
+        "actualUse": "CAS claim/readback and exact prior receipt; independent Render baseline readback; protected original transaction owner and no replay; corrected Docs field mask, broad output projection and string enumeration identified.",
+        "measuredSavings": null
+      },
+      "recovery": {
+        "nativeStatus": "RECOVERED",
+        "coordinatorNativeRun": "370df7b5-c6c4-832b-8c7b-f6f26d94259c",
+        "resourceNativeRun": "ff5f8280-4290-8321-b2f9-ccc89825ef63",
+        "resourceHeldSlotsReported": 27,
+        "resourceOriginalReceipt": "UNRESOLVED",
+        "dispatch": "WITHHELD_PRIOR_INLINE_ONLY_ROUTE"
+      },
+      "blockers": [
+        "R3 V3 independent/hosted and operational acceptance pending with original repair owner. Original Resource receipt and shared document write/lifecycle defect unresolved. Prior coordinator recovery invocation returned inline-only; no competing wake attempted."
+      ],
+      "nextCondition": "Original commander and independent reviewer complete exact V3 acceptance; preserve rollback and original claims. Verify exact R125 PUSH delivery and original Resource receipt before retry. Continue bounded recovery under existing owner.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
