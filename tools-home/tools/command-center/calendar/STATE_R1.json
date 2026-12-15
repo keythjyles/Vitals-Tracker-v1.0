@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 743,
+  "revision": 744,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -24827,7 +24827,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-15T08:35:06Z",
       "claimTimeBasis": "Provided current execution cutoff",
       "leaseUntil": "2026-12-15T08:55:06Z",
@@ -24843,7 +24843,87 @@
         "through": "2026-12-15T08:35:06Z",
         "complete": true
       },
-      "scope": "Existing release monitor and bounded recovery only; no new community window."
+      "scope": "Existing release monitor and bounded recovery only; no new community window.",
+      "completionTimeBasis": "After verified 08:36:42Z board read and actual queue checks; exact finish timestamp not exposed",
+      "result": "15 held drafts, 31 pending destinations, no enabled pending or approved releases; one prior published row preserved. Native Facebook unavailable, no new community window. No external effects.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 16,
+        "held": 15,
+        "priorPublished": 1,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "c2b9ce05f8a4536984a4a53855d859547daab3ad",
+          "job": 152384375787,
+          "rev": "01662a7ec59dc390000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Advertised namespaces and matching action names; no browser/CUA or native Facebook organic controls",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "recovery": {
+        "coordinatorRunId": "b890c426-7cfc-8328-ae26-68308bb954a3",
+        "status": "in_progress",
+        "dispatch": "WITHHELD_ACTIVE_COORDINATOR_RUN"
+      },
+      "originalActorReceipt": {
+        "ledgerBlob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "recordedGrandTotals": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "minimumInvitations": 5460
+        },
+        "activityCutoff": "2026-12-15T05:20:20.278Z",
+        "email": "OWNER_INBOX_VERIFIED per signed original actor",
+        "pendingUncertainInvitationsExcluded": 5
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "f966bb319ff1581e59e531f66cdfe7735948a2ee",
+        "realUse": "Current release approval and actual queue readback; no duplicate dispatch or receipt, no competing change"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261215-073700-r11",
+        "commit": "d97454894441984777f0f10f76e13754b0d50e5a",
+        "blob": "2a640f3e1fce0b5086c99f74249f82dd86460b54",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator demonstrate supported signed-in native Facebook binding; preserve all holds; reconcile exact board delivery."
     }
   },
   "dispatches": {
