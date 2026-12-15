@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 754,
+  "revision": 755,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -25122,7 +25122,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-15T09:00:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-self-eval-daily-20261215-090000",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -25143,7 +25143,29 @@
         "from": "2026-12-15T08:33:49Z",
         "through": "2026-12-15T09:33:49Z",
         "complete": true
-      }
+      },
+      "result": {
+        "summary": "First due daily evaluation executed: representative actual worker outcomes, current Command/policy/catalog, prior owner-facing daily report, outstanding limits and ranked repair candidates reconciled. Current recovery wait worsened; no reviewed lossless replacement available. No duplicate daily report, no competing rollout.",
+        "healthReceipt": "GS-HEALTH-COORD-20261215-DAILY-090000",
+        "healthBlob": "07943b91d4375f7de53964b3a745aa9d28de6e70",
+        "healthReadbackVerified": true,
+        "boardRead": {
+          "commit": "812bee492b90eb482616464074bbb6b9ea94d232",
+          "jobId": 152419996695,
+          "rev": "01662a8cdda83960000000338214c31"
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "blockers": [
+        "Independent reviewed lossless original private-source repair not available; receipt recovery and separate mailbox binding remain open."
+      ],
+      "nextCondition": "Existing Engineering/communications owners reconcile source lifecycle and provide independently reviewed guarded-save canary with duplicate/UNKNOWN preservation. Daily review is recorded, not a claim of completed repair.",
+      "completionTimeBasis": "After verified daily health write 3c5b48b7cc8d1e182a01688dc981baf4375c965f; exact wall-clock completion not separately available."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-15T08:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261215-084200-r123",
@@ -27874,7 +27896,8 @@
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-15T08:35:06Z",
     "catalog": "2026-12-15T00:58:02Z",
-    "farm": "2026-12-14T06:57:43Z"
+    "farm": "2026-12-14T06:57:43Z",
+    "self-evaluation-daily": "2026-12-15T09:33:49Z"
   },
   "pendingDated": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/calendar-signin-followup/2026-12-12T22:26:34.000Z": {
