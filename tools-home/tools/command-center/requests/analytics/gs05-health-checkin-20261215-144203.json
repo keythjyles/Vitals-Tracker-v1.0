@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-health-checkin-20261215-144203",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual bounded recovery Dec15: confirmed live private Calendar instance, complete scan 13:51:56Z–14:42:03Z; no new due campaign slot. Prior 134700 method-use PUSH receipt persisted/readback verified (job 152585008136); original check-in job 152585045828 returned 502 and live board has no matching receipt. Original ID preserved; this is a distinct current health check, not replay. Reconciliation and own policy adoption checkpoint CAS commit 82c6d32136b651627f5137f3b59f5eed46b3bb2d independently read back. Live Command read job 152619435609, policy f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c CANONICAL_CACHED; improvement state ac40a3110e7091279fc5763eb79a4d78bfa14bc9 no active change. Private-capacity review request retained; no exact candidate/test evidence available for independent PASS. Coordinator terminal ledger observed; no dispatch. No collection, publication, spending, or schedule mutation.",
+    "blockers": "Prior check-in 502 remains unconfirmed; FB coverage, tracker intake, independent delivery review, protected Shared Operations writing and native ad suspension remain unverified.",
+    "nextAction": "Reconcile original receipt without replay; review exact capacity candidate when available through existing owner; process only a later eligible Calendar slot."
+  }
+}
