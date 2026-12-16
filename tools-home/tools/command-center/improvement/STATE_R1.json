@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 159,
-  "activeChange": "GS-COMMAND-MEMORY-RECOVERY-20261216-D885ED8E",
+  "revision": 160,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -1553,7 +1553,7 @@
       "problemRef": "Verified 512Mi repeated OOM through evt-dchcj9vf3r2c73bo3v1g17:25:59Z;12.76MB ledger/31.66MB performance state; reproduced independent eight concurrent ledger downloads; settled mutex retains complete performance update result",
       "observedAt": "2026-12-16T17:31:11.021Z",
       "leaseUntil": "2026-12-16T19:01:11.021Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -1617,6 +1617,18 @@
             "readbackRef": "ExactGitHubtree20d132885049e6bd607fbcacd061142383a41725 equalslocallystaged7files and independentmanifest28e67c35. PR138 clean/head73cdb518/main4518fc84 freshchecked; independentd743bd59readback savedbb671853.",
             "executionRef": "All4hostedcanaryPASS: Command49861099870,Studio49861099332,Clip49861099812,Lyric49861099704attempt2. OriginalLyric isolatedbrowserseconddeviceeditracefailurepreserved; reviewer dependencyexclusionproof616a8f23 saved3503e686; no source/testgateweakened. Local590/590service/92focused and independent84PASS.",
             "effectIntentRef": "MergeONLYPR138expectedhead73cdb518 with[skip render]; verifyexactmaintree/ignoredcommit andunchangedGSplan/service; triggerONLYsrv-dberk21srm7s73d4kqr0 thenobserveactualnewdeployLIVE. Preservecanonicalstate/ledgers/schedules/privacy. Verifycurrentpublicboard andoriginalregistration/checkinoutcomesbeforeretrysameevents; independent15minruntimeacceptancebeforeresolution."
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-16T18:03:33.098Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+            "readbackRef": "Exact deployed merge d4107b6fbc078c42777a00d1f1ad2d376046b80f/tree20d132885049e6bd607fbcacd061142383a41725 equals reviewed seven-file manifest; independent reviewer fetched every deployed blob and matched all hashes. Canonical live acceptance reviewSHA87147cd80e35db90fae889e33c9b021c3d4eb4b37ea8f708fbdb049b195de28e saved and read back under improvement/review/COMMAND_MEMORY_LIVE_ACCEPTANCE_20261216_D885ED8E.json.",
+            "executionRef": "Existing GS-only deploydep-dchcrplbedkc73eb8c50 LIVE17:45:11.014366Z, unchanged0.5c-512mb/oneinstance. Local590,focused92,independent84 and all4 exact PR plus all4 exact main suites PASS. Actual health/dashboard/public read200; own original registration replay reconciled zeroPOST failure then same job persisted17:46:47Z; actual new checkin49863558998/job153654599929 persisted/readback once17:47:50Z and independent public own ACTIVE readback. Automatic unforced17:50:12.811 and17:55:14.725 collections592snapshots each, success then partial status preserved. Separate owner-only health email sent once and exact primary GmailINBOX receipt verified; original business claims/wake/mail-source limits remain OPEN.",
+            "monitorRef": "Independent /root/recovery_review PASS exact87147cd8: 31 samples of new ht7qd instance17:45:41–18:00:41Z span900s; RSS180.391–304.719MiB/latest243.852MiB under512MiB. No post-LIVE failure/restart/plan/instance-change events; exactdeploy unchanged. Final /health/publicboard/performancehealth200 at18:00:47–18:00:58Z; actual scoped runtime952.584s. This verifies current reproduced amplification/retention repair and bounded live stability, not arbitrary future history growth, physical Android, mail business-log recovery, publication or inactive-chat wake."
           }
         }
       ],
