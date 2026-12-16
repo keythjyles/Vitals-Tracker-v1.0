@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1003,
+  "revision": 1004,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34347,7 +34347,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T15:49:06.913Z",
       "leaseUntil": "2026-12-16T16:09:06.913Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -34374,7 +34374,8 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "CLAIMED_NO_QUERY_YET"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "documentId": "1EexorfHdlDWKin57M1sivxn80rKk2yjh1NwW_wgpiAg"
       },
       "scope": "FB/IG priority; one fresh IG query, existing direct FB collector retained; no spend/publication",
       "recovery": {
@@ -34389,6 +34390,74 @@
         "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
         "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
         "state": "CANONICAL_CACHED"
+      },
+      "completedAt": "2026-12-16T15:50:34.196Z",
+      "sourceReceipt": {
+        "documentId": "1EexorfHdlDWKin57M1sivxn80rKk2yjh1NwW_wgpiAg",
+        "title": "GS05 private Metricool source 20261216T154906913Z",
+        "revision": "AIABs59hPLvctm_DlY1Zjhu-I5oy865UsOcbfPrZQcuMQQh374eW0awynBs3u1fl30EuzxDY7mSuqRRqid3_x9CpBrSHegXdNj3iVnXmCXk",
+        "started": "2026-12-16T15:49:06.913Z",
+        "observedAt": "2026-12-16T15:49:34.682Z",
+        "retrievedAtUtc": {
+          "instagram": "2026-12-16T15:49:34.682Z"
+        },
+        "rows": {
+          "instagram": 0
+        },
+        "queryCount": 1,
+        "bytes": 627,
+        "sha256": "447fe5caad168d3820d9e1535b68a6b70b34d86cc29c6655a7c618ca81fcde54",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "EXISTING_DIRECT_COLLECTOR_NO_DUPLICATE_FALLBACK",
+          "lastVerifiedDeployment": "4518fc8419500cc4989c136aeedbb0ed338233bd",
+          "freshPrivateMeasurements": null
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "improvementAdoption": {
+        "revision": 153,
+        "stateBlob": "1be76a1461a0e328d2458a506b048bb9bfff3675",
+        "activeChange": null,
+        "review": "No active candidate or own assigned production review; no fabricated PASS.",
+        "actualUse": "Read current Command via matching PUSH, current method documents and policy; live Calendar instance and CAS claim; reconciled previous two receipts; one IG query; source readback and exact correction; did not repeat known oversized FB fallback or dispatch unresolved coordinator."
+      },
+      "correctedMistake": {
+        "task": "Native IG source envelope",
+        "effect": "First native revision encoded response text wrapper instead of original provider JSON; 702 bytes.",
+        "cause": "Connector returned top-level text property; initial normalization used JSON.stringify wrapper.",
+        "correction": "Same document revision-guarded text replacement, original inner response preserved; 627 bytes exact readback. No requery or duplicate doc.",
+        "verification": "Final Docs revision and exact text match; owner-only direct folder verified before correction. Intake of earlier revision not observed.",
+        "prevention": "Check typeof result.text first, parse original response and assert headers/rows before native create; preserve raw text, not wrapper."
+      },
+      "result": "One fresh IG empty response preserved, prior two Command receipts reconciled. FB direct collector prior acceptance retained; no new private FB readings. Native envelope wrapper corrected in place; ingestion not verified.",
+      "blockers": [
+        "IG empty feed; tracker ingestion and independent delivery review not verified; native ad suspension unverified.",
+        "Original coordinator claim remains RECONCILE; no duplicate dispatch."
+      ],
+      "nextCondition": "Existing source owner reconcile IG feed and original ingestion; retain direct FB collector; review original recovery effects before any retry.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-154700",
+        "methodUseEvent": "gs05-calendar-method-use-20261216-154700",
+        "delivery": "INTENT_SAVED_NOT_SUBMITTED",
+        "receipts": {}
       }
     }
   },
