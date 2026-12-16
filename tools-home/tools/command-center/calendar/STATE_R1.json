@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 950,
+  "revision": 951,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32552,7 +32552,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": null,
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T08:39:56.999Z",
       "claimTimeBasis": "Live Command observation, actual write follows",
       "leaseUntil": "2026-12-16T08:59:56.999Z",
@@ -32576,6 +32576,51 @@
         "nativeResult": "no_update",
         "originalClaimState": "RUNNING",
         "dispatch": false
+      },
+      "completionTimeBasis": "Actual post-claim immutable request readback; exact completion timestamp not independently observed",
+      "result": "Four CORRECTIONS; one BLOCKED; 0/5 independently cleared. Existing private local-byte-to-file_uri export capability not demonstrated; no rerender, no publication.",
+      "boardRead": {
+        "commit": "716cd7659d4c8119d2f167ff856eb806333fe199",
+        "runId": 49755620799,
+        "jobId": 153277630712,
+        "rev": "01662bc389972cd0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "exactSourceMatch": true
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r143",
+        "commit": "dfcc32a768732a8342c0100fa8ddd097675ebe70",
+        "runId": 49745992999,
+        "jobId": 153245693572,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T07:41:31.842Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r144",
+        "commit": "6f6947d68df9588c0b479c6db4cdb960095f12f5",
+        "blob": "32cbad5f70ddfd9f1e784210bc6c4767a285f73e",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "improvement": {
+        "revision": 121,
+        "stateBlob": "ef7af54abd503aeb8b94e1a8bfd74cce42cec2ee",
+        "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "finding": "Repeated oversized diagnostic output; bounded projections succeeded. Native coordinator peek available; original RUNNING ledger claim still unresolved. First finalization write definitively rejected HTTP409; same original claim reconciled on fresh SHA. Existing owner triage only."
+      },
+      "nextCondition": "Original authorized creator or scoped role04 demonstrates private byte export and recipient route; bound independent reviewer clears four corrected artifacts. Original coordinator reconciles same claim before any new dispatch.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
       }
     }
   },
