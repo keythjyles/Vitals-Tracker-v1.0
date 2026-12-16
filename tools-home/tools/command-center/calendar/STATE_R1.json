@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1012,
+  "revision": 1013,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38062,6 +38062,68 @@
         "spending": 0
       },
       "rollback": "Append-only note; remove exact note only under fresh CAS preserving intervening changes and original claims."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T171852Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "f5928491-f9e8-8331-b801-54ee4338e7dc",
+      "observedAt": "2026-12-16T17:18:52Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T16:23:26.000Z",
+      "heldLaterSlots": 48,
+      "sourceStateBlob": "e7bfaee45bfd229cde27ac5159e947eb689bc40e",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "GitHub fallback policy, methods, improvement and Calendar sources retrieved; applied original-claim barrier and no competing rollout, no board identity borrowing or provider mutation. Live Command endpoint inaccessible. No current live SHA256 attestation.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "from": "2026-12-14T17:18:50Z",
+        "through": "2026-12-16T17:18:52Z",
+        "returnedEvents": 25,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorNativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "nativeStatus": "completed",
+        "nativeCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "unresolvedCoordinatorClaims": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          }
+        ],
+        "dispatch": "WITHHELD; prior effect/dispatch reconciliation unresolved",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2521.201,
+        "privateDocument": "1965 paragraphs read; exact original claim references recovery notes only, not original effect journal. No Docs mutation.",
+        "improvementStateBlob": "1be76a1461a0e328d2458a506b048bb9bfff3675",
+        "activeChange": null,
+        "dadXMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "efficiency": "32 GitHub file retrieval attempts through CAS read, 15 distinct paths, 17 repeated; 2 commit reads separate. Unbounded output and a local formatting error required selective rereads; avoid these in future. State 1,990,471 characters at initial read. Elapsed duration not billable credits; actual credit cost unknown. No original journal recovered. Priority existing durable receipt finalization plus compact revision-indexed reads; no implementation/independent new review claimed.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing coordinator reconcile original exact effects and review receipt finalization; no later resource claim or duplicate invocation while barriers remain.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove exact note only under fresh CAS preserving intervening changes, original claims and receipts."
     }
   ],
   "targetDispatches": {
