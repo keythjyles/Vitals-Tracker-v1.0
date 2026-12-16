@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import {setImmediate as nextTurn} from 'node:timers/promises';
-import {createHash} from 'node:crypto';
-import {createFacebookSource,facebookVideoTargets,facebookReelMetrics,FACEBOOK_REEL_SOURCE,FACEBOOK_SCOPES} from './gs-performance-facebook.mjs';
+import {createHash,createHmac} from 'node:crypto';
+import {createFacebookSource,facebookVideoTargets,facebookReelTargets,facebookReelMetrics,FACEBOOK_REEL_SOURCE,FACEBOOK_SCOPES} from './gs-performance-facebook.mjs';
 import {PerformanceStore,createMemoryAdapter,emptyState,upsertPublication,appendMetricSnapshot} from './gs-performance-store.mjs';
 import {scopedViewPoints,widgetSummary} from './gs-performance-accounting.mjs';
 import {performanceGrid} from './gs-performance-grid.mjs';
@@ -14,11 +14,11 @@ import {runCollectionCycle,createPerformanceScheduler} from './gs-performance-co
 const pageId='61595288664671',videoId='100001',secret='f'.repeat(32),sessionKey='isolated_facebook_connection_key_32_bytes',userToken='isolated-user-token-'+ 'u'.repeat(30),pageToken='isolated-page-token-'+ 'p'.repeat(30);
 function grantAdapter(){let record=null,rev=0;return {async read(){return {record:record?structuredClone(record):null,rev:rev?String(rev):null};},async save(value,expected){assert.equal(expected,rev?String(rev):null);record=structuredClone(value);return String(++rev);},inspect(){return record;}};}
 function fixture(options={}){
- let ms=Date.parse('2026-12-15T20:00:00Z'),views=100,mode='',requestLatency=0,calls=[],grant=grantAdapter();
- const videoIds=options.videoIds||[videoId],knownVideos=new Set(videoIds);
+ let ms=Date.parse('2026-12-15T20:00:00Z'),views=100,mode='',requestLatency=0,calls=[],grant=grantAdapter(),batchItem=null,batchTransport=null,directTransport=null;
+ const transports=[],batches=[];
+ const videoIds=options.videoIds||[videoId],reelVideoIds=options.reelVideoIds||[],knownVideos=new Set([...videoIds,...reelVideoIds]);
  const store=new PerformanceStore(createMemoryAdapter(options.state||emptyState()));
- const request=async(url,init)=>{
-  ms+=requestLatency;
+ const respond=async(url,init)=>{
   const u=new URL(url),path=u.pathname.replace(/^\/v27\.0\//,''),token=init.headers?.authorization;calls.push({path,method:init.method||'GET',url,token});
   if(path==='oauth/access_token'){assert.equal(init.method,'POST');assert.equal(u.searchParams.has('client_secret'),false);assert.equal(init.body.get('client_secret'),secret);return Response.json({access_token:userToken,expires_in:5184000});}
   if(path==='me/permissions')return Response.json({data:FACEBOOK_SCOPES.filter(x=>!(mode==='missing_permission'&&x==='read_insights')&&!(mode==='missing_user_content'&&x==='pages_read_user_content')).map(permission=>({permission,status:'granted'}))});
@@ -36,6 +36,13 @@ function fixture(options={}){
    assert.equal(u.searchParams.get('metric'),'page_media_view');assert.equal(u.searchParams.get('period'),'day');assert.equal(Number(u.searchParams.get('until'))-Number(u.searchParams.get('since')),172800);
    return Response.json(options.authorizationInsights??{data:[{id:pageId+'/insights/page_media_view/day',name:'page_media_view',period:'day',values:[{value:0,end_time:'2026-12-15T00:00:00+0000'}]}]});
   }
+  if(path===pageId+'/video_reels'){
+   if(options.reelError)return Response.json({error:{code:options.reelError,message:'private provider text '+pageToken}},{status:options.reelError===200?403:400});
+   const offset=Number(u.searchParams.get('after')||0);
+   if(options.reelPages)return Response.json(options.reelPages[offset/50]);
+   const ids=reelVideoIds.slice(offset,offset+50),more=offset+ids.length<reelVideoIds.length;
+   return Response.json({data:ids.map(id=>({id,description:'Inventory reel '+id,updated_time:'2026-12-15T10:00:00Z'})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
+  }
   if(path===pageId+'/published_posts'){
    const offset=Number(u.searchParams.get('after')||0),ids=videoIds.slice(offset,offset+50),more=offset+ids.length<videoIds.length;
    return Response.json({data:ids.map(id=>({id:pageId+'_post_'+id,message:'Coach, keep going',created_time:'2026-12-14T18:00:00Z',attachments:{data:[{media_type:'video',target:{id,url:'https://www.facebook.com/reel/'+id}}]}})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
@@ -48,9 +55,30 @@ function fixture(options={}){
   }
   throw Error('Unexpected test request '+path);
  };
+ const request=async(url,init)=>{
+  ms+=requestLatency;
+  const u=new URL(url),path=u.pathname.replace(/^\/v27\.0\//,'');transports.push({path,method:init.method||'GET',signal:init.signal});
+  if(path!==''){if(directTransport){const response=await directTransport({path,signal:init.signal});if(response!==undefined)return response;}return respond(url,init);}
+  assert.equal(u.origin,'https://graph.facebook.com');assert.equal(u.search,'');assert.equal(init.method,'POST');assert.equal(init.redirect,'error');
+  assert.equal(init.headers.authorization,'Bearer '+pageToken);assert.equal(init.body.get('access_token'),pageToken);assert.equal(init.body.get('appsecret_proof'),createHmac('sha256',secret).update(pageToken).digest('hex'));assert.equal(init.body.get('include_headers'),'true');
+  const operations=JSON.parse(init.body.get('batch'));assert.ok(operations.length>0&&operations.length<=50);batches.push(operations);
+  for(const op of operations){
+   assert.deepEqual(Object.keys(op).sort(),['method','relative_url']);assert.equal(op.method,'GET');assert.match(op.relative_url,/^\d{5,40}(?:\/video_insights)?\?/);
+   const nested=new URL(op.relative_url,'https://graph.facebook.com/v27.0/');assert.equal(nested.origin,'https://graph.facebook.com');assert.ok(!nested.searchParams.has('access_token')&&!nested.searchParams.has('appsecret_proof'));
+   if(nested.pathname.endsWith('/video_insights')){assert.deepEqual([...nested.searchParams.keys()].sort(),['metric','period']);assert.equal(nested.searchParams.get('period'),'lifetime');assert.ok(['fb_reels_total_plays','fb_reels_total_plays,post_video_view_time,post_video_avg_time_watched,post_video_followers'].includes(nested.searchParams.get('metric')));}
+   else{assert.deepEqual([...nested.searchParams.keys()],['fields']);assert.equal(nested.searchParams.get('fields'),'id,from,title,description,created_time,permalink_url,length');}
+  }
+  if(batchTransport){const response=await batchTransport({operations,signal:init.signal});if(response!==undefined)return response;}
+  const replies=[];
+  for(const [index,op]of operations.entries()){
+   const response=await respond(new URL(op.relative_url,'https://graph.facebook.com/v27.0/'),{headers:init.headers}),reply={code:response.status,headers:[...response.headers].map(([name,value])=>({name,value})),body:await response.text()};
+   replies.push(batchItem?await batchItem(reply,{op,index,url:new URL(op.relative_url,'https://graph.facebook.com/v27.0/')}):reply);
+  }
+  return Response.json(replies);
+ };
  const make=()=>createFacebookSource({store,grantStore:grant,authenticate:req=>req.headers.authorization==='Bearer owner'?{kind:'owner'}:null,key:sessionKey,env:{GS_FACEBOOK_APP_ID:'123456',GS_FACEBOOK_APP_SECRET:secret},request,clock:()=>ms,cycleBudgetMs:options.cycleBudgetMs??45000});
  let source=make();
- return {source,store,grant,calls,setMode:v=>mode=v,setViews:v=>views=v,setRequestLatency:v=>requestLatency=v,setNow:v=>ms=v,advance:(n=300000)=>ms+=n,now:()=>new Date(ms).toISOString(),restart:()=>source=make(),connect:async()=>{const b=await source.begin();assert.ok(b.url.startsWith('https://www.facebook.com/v27.0/dialog/oauth?'));await source.finish({state:b.state,cookie:b.state,code:'isolated-code'});}};
+ return {source,store,grant,calls,transports,batches,setBatchItem:v=>batchItem=v,setBatchTransport:v=>batchTransport=v,setDirectTransport:v=>directTransport=v,setMode:v=>mode=v,setViews:v=>views=v,setRequestLatency:v=>requestLatency=v,setNow:v=>ms=v,advance:(n=300000)=>ms+=n,now:()=>new Date(ms).toISOString(),restart:()=>source=make(),connect:async()=>{const b=await source.begin();assert.ok(b.url.startsWith('https://www.facebook.com/v27.0/dialog/oauth?'));await source.finish({state:b.state,cookie:b.state,code:'isolated-code'});}};
 }
 
 // Drive actual scheduled callbacks, whether repeating or one-shot, without a
@@ -178,34 +206,175 @@ test('cached owned-video polls retain duration and the real ownership check expi
  assert.equal(f.calls.filter(c=>c.path===videoId).length,1);
  f.advance(2*3600000);await f.source.collect();state=await f.store.read();assert.equal(state.publications[0].durationSeconds,19);assert.notEqual(state.publications[0].facebookOwnershipVerifiedAtUtc,original);assert.equal(f.calls.filter(c=>c.path===videoId).length,2);
 });
-test('actual scheduler saves consecutive five-minute readings despite400ms provider time and variable storage reads',async t=>{
+test('actual scheduler saves consecutive five-minute readings despite500ms provider time and variable storage reads',async t=>{
  const f=fixture();await f.connect();f.setRequestLatency(100);
  const originalRead=f.store.read.bind(f.store);let reads=0;
  t.mock.method(f.store,'read',async()=>{f.advance([900,700,600,12,31,9,1][reads++]??1);return originalRead();});
  const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,env:{},clock:()=>Date.parse(f.now())});t.after(()=>scheduler.stop());
  await scheduler.start();await nextTurn();assert.equal(timers.pending.size,1);const firstRun=(await originalRead()).collectionRuns.find(r=>r.source===FACEBOOK_REEL_SOURCE);
- assert.equal(Date.parse(firstRun.completionTimestampUtc)-Date.parse(firstRun.executionTimestampUtc),1000,'first source read600ms plus four provider responses100ms each');
+ assert.equal(Date.parse(firstRun.completionTimestampUtc)-Date.parse(firstRun.executionTimestampUtc),1100,'first source read600ms plus five provider responses100ms each, including Reel inventory');
  f.setViews(150);await timers.fire();f.setViews(200);await timers.fire();
  const saved=await originalRead(),runs=saved.collectionRuns.filter(r=>r.source===FACEBOOK_REEL_SOURCE),views=saved.metricSnapshots.filter(r=>r.metricName==='views');
  assert.deepEqual(views.map(r=>r.metricValue),[100,150,200]);assert.deepEqual(runs.map(r=>r.resultStatus),['success','success','success']);assert.equal(timers.pending.size,1);
  for(let i=1;i<runs.length;i++){const interval=Date.parse(runs[i].executionTimestampUtc)-Date.parse(runs[i-1].executionTimestampUtc);assert.ok(interval>=300000&&interval<301000,'consecutive collections stay about5minutes apart, not10: '+interval);}
 });
 
-test('a 51-Reel paginated catalog is refreshed together with matching five-minute baselines',async()=>{
- const ids=Array.from({length:51},(_,i)=>String(200000+i)),f=fixture({videoIds:ids});await f.connect();
- const first=await f.source.collect();assert.equal(first.status,'success');assert.equal(first.discoveredPubs,51);assert.equal(first.insertedSnapshots,204);
- f.advance();f.setViews(150);const second=await f.source.collect();assert.equal(second.status,'success');assert.equal(second.insertedSnapshots,204);
- const s=await f.store.read(),grid=performanceGrid(s,f.now(),'facebook');assert.equal(grid.rows.length,51);assert.equal(grid.totals.qty,7650);assert.equal(grid.totals.gain,2550);assert.equal(grid.totals.vpm,510);
+test('all 104 paginated Reels refresh together twice with five-minute baselines and honest batch quota counts',async()=>{
+ const ids=Array.from({length:104},(_,i)=>String(200000+i)),f=fixture({videoIds:ids});await f.connect();const start=f.transports.length;
+ const first=await f.source.collect();assert.equal(first.status,'success');assert.equal(first.discoveredPubs,104);assert.equal(first.insertedSnapshots,416);assert.equal(first.requestCount,213);assert.equal(first.transportRequestCount,11);assert.equal(f.transports.length-start,11);
+ assert.deepEqual(f.batches.map(b=>b.length),[50,50,50,50,4,4]);
+ f.advance();f.setViews(150);const second=await f.source.collect();assert.equal(second.status,'success');assert.equal(second.insertedSnapshots,416);assert.equal(second.requestCount,109);assert.equal(second.transportRequestCount,8);
+ assert.deepEqual(f.batches.slice(6).map(b=>b.length),[50,50,4],'fresh ownership proof avoids another metadata read');
+ const s=await f.store.read(),grid=performanceGrid(s,f.now(),'facebook');assert.equal(grid.rows.length,104);assert.equal(grid.totals.qty,15600);assert.equal(grid.totals.gain,5200);assert.equal(grid.totals.vpm,1040);
  assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids);assert.ok(grid.rows.every(r=>r.qty===150&&r.gain===50&&r.vpm===10&&!r.stale&&Date.parse(r.observedAtUtc)-Date.parse(r.baselineAtUtc)===300000));
- const probes=f.calls.filter(c=>c.path.endsWith('/video_insights'));assert.equal(probes.length,102);assert.equal(new Set(probes.slice(51).map(c=>c.path)).size,51);
+ const probes=f.calls.filter(c=>c.path.endsWith('/video_insights'));assert.equal(probes.length,208);assert.equal(new Set(probes.slice(104).map(c=>c.path)).size,104);
+ assert.deepEqual(s.collectionRuns.map(r=>[r.requestCount,r.transportRequestCount,r.forced]),[[213,11,false],[109,8,false]]);
 });
 
-test('a partial 51-Reel pass resumes its saved cursor after restart when the real time budget expires',async t=>{
- const ids=Array.from({length:51},(_,i)=>String(200000+i)),f=fixture({videoIds:ids,cycleBudgetMs:5000});await f.connect();f.setRequestLatency(1000);
+test('partial 104-Reel batches resume the first unfinished video after restart and preserve every saved sibling',async t=>{
+ const ids=Array.from({length:104},(_,i)=>String(200000+i)),f=fixture({videoIds:ids,cycleBudgetMs:7000});await f.connect();f.setRequestLatency(1000);
  t.mock.method(Date,'now',()=>Date.parse(f.now()));
- const first=await f.source.collect();assert.equal(first.status,'partial');assert.equal(first.budgetLimited,true);assert.equal(first.insertedSnapshots,4);assert.equal((await f.store.read()).checkpoints.facebook_graph.videoOffset,1);
- f.advance();f.restart();const second=await f.source.collect();assert.equal(second.status,'partial');assert.equal(second.budgetLimited,true);assert.equal(second.insertedSnapshots,4);
- const s=await f.store.read();assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids.slice(0,2));assert.equal(s.checkpoints.facebook_graph.videoOffset,2);
+ const first=await f.source.collect();assert.equal(first.status,'partial');assert.equal(first.budgetLimited,true);assert.equal(first.insertedSnapshots,200);assert.equal((await f.store.read()).checkpoints.facebook_graph.videoOffset,50);
+ f.advance();f.restart();const second=await f.source.collect();assert.equal(second.status,'partial');assert.equal(second.budgetLimited,true);assert.equal(second.insertedSnapshots,200);
+ let s=await f.store.read();assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids.slice(0,100));assert.equal(s.checkpoints.facebook_graph.videoOffset,100);
+ f.advance();f.restart();await f.source.collect();s=await f.store.read();assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids);assert.equal(s.checkpoints.facebook_graph.videoOffset,46);
+ assert.equal(s.metricSnapshots.length,600);assert.equal(s.collectionRuns.length,3);
+});
+test('104 Reels fit the unchanged 45-second budget with one-second transport latency and no overlapping batches',async t=>{
+ const f=fixture({videoIds:Array.from({length:104},(_,i)=>String(200000+i))});await f.connect();f.setRequestLatency(1000);t.mock.method(Date,'now',()=>Date.parse(f.now()));
+ let active=0,maximum=0;f.setBatchTransport(async()=>{maximum=Math.max(maximum,++active);await nextTurn();active--;});
+ const started=Date.parse(f.now()),result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.insertedSnapshots,416);assert.equal(result.transportRequestCount,11);assert.equal(Date.parse(f.now())-started,11000);assert.equal(maximum,1);assert.equal(result.budgetLimited,false);
+});
+test('metadata batches reject foreign, mismatched, missing and malformed ownership before any insights for those IDs',async()=>{
+ const ids=Array.from({length:104},(_,i)=>String(200000+i)),f=fixture({videoIds:ids});await f.connect();
+ f.setBatchItem((reply,{url})=>{
+  if(url.pathname.endsWith('/video_insights'))return reply;
+  const id=url.pathname.split('/').at(-1);
+  if(id===ids[49])return {...reply,body:JSON.stringify({id,from:{id:'999999'}})};
+  if(id===ids[50])return {...reply,body:JSON.stringify({id:ids[49],from:{id:pageId}})};
+  if(id===ids[51])return null;
+  if(id===ids[52])return {...reply,body:'malformed provider text '+pageToken};
+  return reply;
+ });
+ const result=await f.source.collect();assert.equal(result.status,'partial');assert.equal(result.discoveredPubs,100);assert.equal(result.held.length,4);
+ for(const id of ids){const metadata=f.calls.findIndex(c=>c.path===id),insights=f.calls.findIndex(c=>c.path===id+'/video_insights');if(ids.slice(49,53).includes(id))assert.equal(insights,-1);else assert.ok(metadata>=0&&insights>metadata);}
+ const s=await f.store.read();assert.equal(s.metricSnapshots.length,400);assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids.filter((_,i)=>i<49||i>52));assert.ok(!JSON.stringify({s,result}).includes(pageToken));
+});
+test('positional null and malformed insights stay unknown while successful siblings keep their exact IDs and observed zero',async()=>{
+ const ids=Array.from({length:8},(_,i)=>String(200000+i)),f=fixture({videoIds:ids});await f.connect();
+ f.setBatchItem((reply,{url,index})=>{
+  if(!url.pathname.endsWith('/video_insights'))return reply;
+  if(index===0||index===5)return {...reply,body:JSON.stringify({data:[{name:'fb_reels_total_plays',period:'lifetime',values:[{value:index===0?17:0}]}]})};
+  return [null,null,{...reply,body:'bad JSON '+pageToken},{code:500,body:JSON.stringify({error:{code:2,message:userToken}})},{...reply,body:'{"data":[]}'},null,{code:'200',body:reply.body},{...reply,body:'[]'}][index];
+ });
+ const result=await f.source.collect(),s=await f.store.read();assert.equal(result.status,'partial');assert.equal(result.insertedSnapshots,2);assert.equal(result.held.length,6);
+ assert.deepEqual(s.publications.map(p=>p.nativePublicationId),[ids[0],ids[5]]);assert.deepEqual(s.metricSnapshots.map(v=>v.metricValue),[17,0]);assert.equal(s.checkpoints.facebook_graph.videoOffset,0);
+ for(const value of [pageToken,userToken,'bad JSON'])assert.ok(!JSON.stringify({result,s,status:await f.source.status()}).includes(value));
+});
+test('per-item rate, auth and permission failures preserve successful siblings and keep restart/manual backoff',async()=>{
+ for(const [status,code,expected,error]of [[429,4,'rate_limited','facebook_rate_limited'],[401,190,'auth_expired','facebook_authorization_required'],[403,200,'error','facebook_permission_required']]){
+  const ids=['200000','200001','200002'],f=fixture({videoIds:ids});await f.connect();await f.source.collect();f.advance();f.setViews(150);
+  f.setBatchItem((reply,{url})=>url.pathname==='/v27.0/'+ids[1]+'/video_insights'?{code:status,headers:[{name:'Retry-After',value:'900'}],body:JSON.stringify({error:{code,message:'untrusted '+pageToken+' '+secret}})}:reply);
+  const result=await f.source.collect(),s=await f.store.read();assert.equal(result.status,expected);assert.equal(result.errorCategory,error);assert.equal(result.insertedSnapshots,8);assert.equal(s.metricSnapshots.length,20);assert.equal(s.checkpoints.facebook_graph.failures,1);
+  const latest=performanceGrid(s,f.now(),'facebook').rows;assert.deepEqual(ids.map(id=>latest.find(r=>r.nativePublicationId===id)?.qty??s.metricSnapshots.filter(v=>v.publicationId.endsWith(id)&&v.metricName==='views').at(-1)?.metricValue),[150,100,150]);
+  assert.equal(Date.parse(result.nextEligibleUtc)-Date.parse(f.now()),status===429?900000:600000);
+  const transports=f.transports.length;f.advance(61000);f.restart();assert.equal((await f.source.collect({force:true})).status,'skipped_checkpoint');assert.equal(f.transports.length,transports);
+  for(const value of [pageToken,secret,'untrusted'])assert.ok(!JSON.stringify({result,s,status:await f.source.status()}).includes(value));
+ }
+});
+test('explicit per-item rate/auth/permission statuses survive malformed bodies and untrusted retry headers',async()=>{
+ for(const [status,body,error]of [[429,'bad provider JSON '+pageToken,'facebook_rate_limited'],[401,undefined,'facebook_authorization_required'],[403,'[]','facebook_permission_required'],[429,JSON.stringify({error:{code:{toString:pageToken}}}),'facebook_rate_limited'],[200,'{"error":{"code":190}}','facebook_authorization_required']]){
+  const ids=['200000','200001'],f=fixture({videoIds:ids});await f.connect();
+  f.setBatchItem((reply,{url})=>url.pathname==='/v27.0/'+ids[1]+'/video_insights'?{code:status,body,headers:[{name:'retry-after',value:{toString:pageToken,valueOf:pageToken}}]}:reply);
+  const result=await f.source.collect(),s=await f.store.read();assert.equal(result.errorCategory,error);assert.equal(result.insertedSnapshots,4);assert.equal(s.metricSnapshots.length,4);assert.equal(s.publications[0].nativePublicationId,ids[0]);assert.ok(s.checkpoints.facebook_graph.failures>0);assert.equal(Date.parse(result.nextEligibleUtc)-Date.parse(f.now()),600000);assert.ok(!JSON.stringify({s,result}).includes(pageToken));
+ }
+});
+test('definite direct or batch provider errors arriving at the45-second boundary retain their complete backoff',async t=>{
+ for(const transport of ['direct','batch'])for(const [status,code,error]of [[429,4,'facebook_rate_limited'],[401,190,'facebook_authorization_required'],[403,200,'facebook_permission_required']]){
+  const f=fixture();await f.connect();t.mock.method(Date,'now',()=>Date.parse(f.now()));
+  const response=()=>{f.advance(45000);return Response.json({error:{code,message:pageToken}},{status,headers:{'retry-after':'900'}});};
+  if(transport==='batch')f.setBatchTransport(response);else f.setDirectTransport(({path})=>path===pageId+'/published_posts'?response():undefined);
+  const result=await f.source.collect(),s=await f.store.read();assert.equal(result.errorCategory,error);assert.equal(result.insertedSnapshots,0);assert.equal(s.metricSnapshots.length,0);assert.equal(Date.parse(result.nextEligibleUtc)-Date.parse(f.now()),status===429?900000:600000);assert.equal(s.checkpoints.facebook_graph.failures,1);assert.notEqual(result.errorCategory,'facebook_cycle_budget');assert.ok(!JSON.stringify({s,result}).includes(pageToken));
+ }
+});
+test('declared, streamed or failed batch bodies cannot erase explicit rate/auth/permission status',async()=>{
+ for(const kind of ['declared','streamed','failed'])for(const [status,error]of [[429,'facebook_rate_limited'],[401,'facebook_authorization_required'],[403,'facebook_permission_required']]){
+  const f=fixture();await f.connect();f.setBatchTransport(()=>{
+   const headers={'retry-after':'900',...(kind==='declared'?{'content-length':'1048577'}:{})};
+   const body=kind==='failed'?new ReadableStream({start(controller){controller.error(Error('private body failure '+pageToken));}}):kind==='streamed'?'x'.repeat(1048577):'{}';
+   return new Response(body,{status,headers});
+  });
+  const result=await f.source.collect(),s=await f.store.read();assert.equal(result.errorCategory,error);assert.equal(result.insertedSnapshots,0);assert.equal(s.metricSnapshots.length,0);assert.equal(Date.parse(result.nextEligibleUtc)-Date.parse(f.now()),status===429?900000:600000);assert.ok(!JSON.stringify({s,result}).includes(pageToken));
+ }
+});
+test('malformed metadata identities and captions cannot discard successful earlier batches or enter insights unchecked',async()=>{
+ const ids=Array.from({length:104},(_,i)=>String(200000+i)),f=fixture({videoIds:ids});await f.connect();
+ f.setBatchItem((reply,{url})=>{
+  if(url.pathname.endsWith('/video_insights'))return reply;
+  const id=url.pathname.split('/').at(-1),data=JSON.parse(reply.body);
+  if(id===ids[50])data.id={toString:null};
+  if(id===ids[51])data.from.id={toString:pageToken};
+  if(id===ids[52]){data.title={toString:null};data.description={toString:pageToken};}
+  return {...reply,body:JSON.stringify(data)};
+ });
+ const result=await f.source.collect(),s=await f.store.read();assert.equal(result.status,'partial');assert.equal(result.insertedSnapshots,408);assert.equal(s.publications.length,102);assert.equal(result.held.length,2);
+ for(const id of ids.slice(50,52))assert.ok(!f.calls.some(c=>c.path===id+'/video_insights'));
+ assert.ok(ids.slice(0,50).every(id=>s.publications.some(p=>p.nativePublicationId===id)));assert.equal(s.publications.find(p=>p.nativePublicationId===ids[52]).publicationTitle,'Coach, keep going');assert.ok(!JSON.stringify({s,result}).includes(pageToken));
+});
+test('a metadata rate limit stops before insights or another batch and saves the first unfinished offset',async()=>{
+ const ids=Array.from({length:104},(_,i)=>String(200000+i)),f=fixture({videoIds:ids});await f.connect();
+ f.setBatchItem((reply,{index})=>index===0?{code:429,body:JSON.stringify({error:{code:4,message:pageToken}})}:reply);
+ const result=await f.source.collect(),s=await f.store.read();assert.equal(result.status,'rate_limited');assert.equal(result.insertedSnapshots,0);assert.equal(f.batches.length,1);assert.equal(s.checkpoints.facebook_graph.videoOffset,1);assert.equal(f.calls.filter(c=>c.path.endsWith('/video_insights')).length,0);
+});
+test('only code100 items use the fixed primary-metric fallback, with positional results preserved',async()=>{
+ const ids=['200000','200001','200002','200003'],f=fixture({videoIds:ids});await f.connect();
+ f.setBatchItem((reply,{url})=>url.pathname.endsWith('/video_insights')&&url.searchParams.get('metric').includes(',')&&[ids[1],ids[3]].some(id=>url.pathname.includes('/'+id+'/'))?{code:400,body:'{"error":{"code":100}}'}:reply);
+ const result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.insertedSnapshots,16);assert.equal(result.requestCount,13);assert.equal(result.transportRequestCount,6);
+ const fallback=f.batches.at(-1);assert.deepEqual(fallback.map(op=>op.relative_url.split('/')[0]),[ids[1],ids[3]]);assert.ok(fallback.every(op=>new URL(op.relative_url,'https://graph.facebook.com/').searchParams.get('metric')==='fb_reels_total_plays'));
+});
+test('a budget ending before fallback cannot advance past its unfinished earlier item or lose later successful siblings',async t=>{
+ const ids=Array.from({length:50},(_,i)=>String(200000+i)),f=fixture({videoIds:ids,cycleBudgetMs:5000});await f.connect();f.setRequestLatency(1000);t.mock.method(Date,'now',()=>Date.parse(f.now()));
+ f.setBatchItem((reply,{url})=>url.pathname==='/v27.0/'+ids[1]+'/video_insights'?{code:400,body:'{"error":{"code":100}}'}:reply);
+ const first=await f.source.collect(),s=await f.store.read();assert.equal(first.status,'partial');assert.equal(first.budgetLimited,true);assert.equal(first.insertedSnapshots,196);assert.equal(s.checkpoints.facebook_graph.videoOffset,1);assert.equal(s.publications.length,49);
+ f.advance();f.setBatchItem(null);f.restart();const second=await f.source.collect();assert.equal(second.status,'success');assert.equal(second.insertedSnapshots,200);const saved=await f.store.read();assert.equal(saved.publications.length,50);assert.equal(saved.metricSnapshots.length,396);assert.equal(f.batches.at(-1)[0].relative_url.split('/')[0],ids[1]);
+});
+test('malformed envelopes and either declared or streamed bodies over1MiB retain history without raw provider text',async()=>{
+ for(const [response,error]of [[()=>Response.json([]),'facebook_response_invalid'],[()=>Response.json({data:[]}),'facebook_response_invalid'],[()=>new Response('not JSON '+pageToken),'facebook_response_invalid'],[()=>new Response('{}',{headers:{'content-length':'1048577'}}),'facebook_response_too_large'],[()=>new Response('x'.repeat(1048577)),'facebook_response_too_large']]){
+  const f=fixture();await f.connect();await f.source.collect();f.advance();f.setViews(150);f.setBatchTransport(response);
+  const result=await f.source.collect(),s=await f.store.read();assert.equal(result.status,'no_observations');assert.equal(result.insertedSnapshots,0);assert.equal(result.held[0].error,error);assert.equal(s.metricSnapshots.length,4);assert.equal(performanceGrid(s,f.now(),'facebook').rows[0].qty,100);assert.ok(!JSON.stringify({result,s}).includes(pageToken));
+ }
+});
+test('batch transport aborts use the15-second or remaining-cycle bound and redact thrown provider details',async t=>{
+ const captured=[],timeouts=AbortSignal.timeout.bind(AbortSignal);
+ t.mock.method(AbortSignal,'timeout',delay=>{captured.push(delay);return timeouts(delay);});
+ for(const budget of [45000,1200]){
+  const f=fixture({cycleBudgetMs:budget});await f.connect();captured.length=0;
+  f.setBatchTransport(async({signal})=>{assert.ok(signal instanceof AbortSignal);throw Error('provider timeout '+pageToken);});
+  const result=await f.source.collect();assert.equal(result.status,'no_observations');assert.equal(result.held[0].error,'facebook_network_unavailable');assert.equal(result.insertedSnapshots,0);assert.ok(captured.every(delay=>delay>0&&delay<=Math.min(budget,15000)));assert.equal(captured.length,4);assert.ok(!JSON.stringify({result,state:await f.store.read()}).includes(pageToken));
+ }
+});
+test('a 301-row saved catalog uses the300 selection ceiling, honestly marks the limit and rotates across restart',async()=>{
+ const ids=Array.from({length:301},(_,i)=>String(200000+i)),state=emptyState();
+ for(const id of ids){const pub=upsertPublication(state,{publicationId:'saved_'+id,platform:'facebook',platformAccountId:pageId,nativePublicationId:id,publicationTitle:'Saved '+id});pub.facebookOwnershipVerifiedAtUtc='2026-12-15T19:59:00Z';}
+ const f=fixture({state,videoIds:ids});await f.connect();const first=await f.source.collect(),saved=await f.store.read();assert.equal(first.status,'partial');assert.equal(first.inventoryLimited,true);assert.equal(first.insertedSnapshots,1200);assert.equal(saved.publications.length,301);assert.equal(saved.checkpoints.facebook_graph.videoOffset,300);assert.equal(saved.checkpoints.facebook_graph.discoveryAfter,'150');assert.equal(f.calls.filter(c=>ids.includes(c.path)).length,0);
+ f.advance();f.restart();const second=await f.source.collect(),s=await f.store.read();assert.equal(second.status,'partial');assert.equal(second.insertedSnapshots,1200);assert.equal(s.publications.length,301);assert.equal(s.metricSnapshots.length,2400);assert.equal(s.checkpoints.facebook_graph.videoOffset,299);assert.equal(s.metricSnapshots.filter(x=>x.metricName==='views'&&x.publicationId==='saved_'+ids[300]).length,1);assert.match(second.coverage,/completeness is not established/);
+});
+test('invalid or future cached ownership never bypasses a fresh metadata check',async()=>{
+ for(const proof of ['not-a-date','2027-12-15T19:59:00Z']){
+  const f=fixture();await f.connect();await f.source.collect();await f.store.update(s=>{s.publications[0].facebookOwnershipVerifiedAtUtc=proof;});f.advance();f.setMode('foreign_video');const requests=f.calls.filter(c=>c.path.endsWith('/video_insights')).length;
+  const result=await f.source.collect();assert.equal(result.status,'no_observations');assert.equal(result.held[0].error,'facebook_video_not_owned_by_selected_page');assert.equal(f.calls.filter(c=>c.path.endsWith('/video_insights')).length,requests);assert.equal((await f.store.read()).metricSnapshots.length,4);
+ }
+});
+test('only a boolean true can force collection and every durable run records the actual mode',async()=>{
+ const f=fixture();await f.connect();await f.source.collect();f.advance(61000);const requests=f.transports.length;
+ for(const force of [false,'true','false',1,{}])assert.equal((await f.source.collect({force})).status,'skipped_checkpoint');assert.equal(f.transports.length,requests);
+ assert.equal((await f.source.collect({force:true})).forced,true);assert.deepEqual((await f.store.read()).collectionRuns.map(r=>r.forced),[false,true]);
+});
+test('negative or very large saved rotation offsets normalize before selecting any video',async()=>{
+ const ids=['200000','200001','200002'],f=fixture({videoIds:ids});await f.connect();await f.source.collect();
+ for(const [saved,expected]of [[-1,0],[Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER%ids.length]]){
+  await f.store.update(s=>{s.checkpoints.facebook_graph.videoOffset=saved;});f.advance();f.restart();const result=await f.source.collect();assert.equal(result.status,'success');assert.equal((await f.store.read()).checkpoints.facebook_graph.videoOffset,expected);assert.equal(f.batches.at(-1)[0].relative_url.split('/')[0],ids[expected]);
+ }
 });
 test('adaptive scheduler retains provider backoff, manual minimum and pause/stop/start single-flight guards',async t=>{
  const f=fixture();await f.connect();f.setRequestLatency(100);
@@ -309,4 +478,49 @@ test('real HTTP app connection endpoints enforce owner and native refresh requir
   const refresh=await paired(true);assert.equal((await post('/api/gs-performance/widget/refresh',{},refresh)).status,200);const snapshot=await(await fetch(base+'/api/gs-performance/widget',{headers:{authorization:'Bearer '+refresh}})).json();assert.equal(snapshot.grid.rows[0].qty,100);
   assert.equal((await post('/api/gs-performance/settings',{autoCollect:false},refresh)).status,403);assert.equal((await fetch(base+'/api/gs-performance/facebook/status',{headers:{authorization:'Bearer '+refresh}})).status,403);
  }finally{await new Promise(r=>server.close(r));}
+});
+
+test('flat Reel inventory validates native IDs without treating edit time as publication time',()=>{
+ const items=facebookReelTargets([{id:'2060364017987114',description:'Before I drop dead, son',updated_time:'2026-12-15T10:00:00Z'},{id:'935514319550964'},{id:'2060364017987114',description:'Updated title'},{id:'https://evil.invalid'},{id:Number.MAX_SAFE_INTEGER+1}]);
+ assert.equal(items.length,2);assert.equal(items[0].title,'Updated title');assert.equal(items[0].publishedAtUtc,null);assert.equal(items[1].publicationUrl,'https://www.facebook.com/reel/935514319550964');assert.throws(()=>facebookReelTargets({}),/facebook_reel_inventory_invalid/);
+});
+
+test('Reels absent from Page posts are discovered and measured from the native Reel inventory',async()=>{
+ const ids=['2060364017987114','935514319550964'],f=fixture({videoIds:[],reelVideoIds:ids});await f.connect();const result=await f.source.collect(),state=await f.store.read();
+ assert.equal(result.status,'success');assert.equal(result.reelInventory.discovered,2);assert.deepEqual(state.publications.map(p=>p.nativePublicationId).sort(),ids.sort());assert.ok(state.publications.every(p=>p.facebookOwnershipVerifiedAtUtc));assert.deepEqual(performanceGrid(state,f.now()).rows.map(r=>r.qty),[100,100],'Only actual mocked provider metrics become quantities, not the native tile labels');assert.equal(result.discoveredPubs,2);
+});
+
+test('the same native Reel in both inventories is measured and counted once',async()=>{
+ const f=fixture({reelVideoIds:[videoId]});await f.connect();const result=await f.source.collect(),state=await f.store.read();assert.equal(state.publications.length,1);assert.equal(result.discoveredPubs,1);assert.equal(f.calls.filter(c=>c.path===videoId+'/video_insights').length,1);assert.equal(performanceGrid(state,f.now()).totals.qty,100);
+});
+
+test('combined104 post videos plus3 Reel-only IDs refresh on consecutive five-minute passes without duplicates',async()=>{
+ const posts=Array.from({length:104},(_,i)=>String(200000+i)),reels=['2060364017987114','935514319550964','2615928868832965'],f=fixture({videoIds:posts,reelVideoIds:[...reels,posts[0]]});await f.connect();
+ const first=await f.source.collect();assert.equal(first.status,'success');assert.equal(first.discoveredPubs,107);assert.equal(first.insertedSnapshots,428);assert.equal(first.requestCount,219);assert.equal(first.transportRequestCount,11);
+ f.advance();f.setViews(175);f.restart();const second=await f.source.collect(),s=await f.store.read(),grid=performanceGrid(s,f.now(),'facebook');assert.equal(second.status,'success');assert.equal(second.insertedSnapshots,428);assert.equal(second.requestCount,112);assert.equal(second.transportRequestCount,8);assert.equal(grid.rows.length,107);assert.equal(grid.totals.qty,18725);assert.ok(grid.rows.every(row=>row.qty===175&&row.gain===75&&row.vpm===15));assert.equal(new Set(s.publications.map(p=>p.nativePublicationId)).size,107);assert.ok(s.publications.every(p=>p.facebookOwnershipVerifiedAtUtc));
+});
+
+test('inventory-only ID rows retain the known caption, publication date and cached ownership',async()=>{
+ const f=fixture({videoIds:[],reelVideoIds:[videoId],reelPages:[{data:[{id:videoId}]}],durationSeconds:19});await f.connect();await f.source.collect();const before=(await f.store.read()).publications[0];
+ f.advance();f.setViews(150);const result=await f.source.collect(),after=(await f.store.read()).publications[0];assert.equal(result.status,'success');assert.equal(after.publicationTitle,before.publicationTitle);assert.equal(after.publicationTitle,'Keep going, son');assert.equal(after.publishedAtUtc,before.publishedAtUtc);assert.equal(after.publishedAtUtc,'2026-12-14T18:00:00.000Z');assert.equal(after.durationSeconds,19);assert.equal(after.facebookOwnershipVerifiedAtUtc,before.facebookOwnershipVerifiedAtUtc);assert.equal(f.calls.filter(c=>c.path===videoId).length,1);
+});
+
+test('unmeasured Reel IDs survive inventory pagination, a partial batch budget and source restart',async t=>{
+ const ids=Array.from({length:160},(_,i)=>String(600000+i)),f=fixture({videoIds:[],reelVideoIds:ids,cycleBudgetMs:7000});await f.connect();f.setRequestLatency(1000);t.mock.method(Date,'now',()=>Date.parse(f.now()));const first=await f.source.collect(),a=await f.store.read();
+ assert.equal(first.reelInventory.pages,3);assert.equal(first.reelInventory.more,true);assert.equal(a.checkpoints.facebook_graph.reelsDiscoveryAfter,'150');assert.equal(a.publications.length,150);assert.equal(a.publications.filter(p=>!p.facebookOwnershipVerifiedAtUtc).length,100);assert.equal(a.metricSnapshots.filter(x=>x.metricName==='views').length,50);assert.equal(first.budgetLimited,true);assert.equal(a.checkpoints.facebook_graph.videoOffset,50);
+ for(const p of a.publications.filter(p=>!p.facebookOwnershipVerifiedAtUtc))assert.ok(!a.metricSnapshots.some(s=>s.publicationId===p.publicationId),'Registration must not fabricate zero views');
+ f.advance();f.setRequestLatency(0);f.restart();const second=await f.source.collect(),b=await f.store.read();assert.equal(second.reelInventory.discovered,10);assert.equal(b.checkpoints.facebook_graph.reelsDiscoveryAfter,null);assert.equal(b.publications.length,160);assert.ok(b.publications.every(p=>p.facebookOwnershipVerifiedAtUtc));assert.equal(new Set(b.metricSnapshots.filter(s=>s.metricName==='views').map(s=>s.publicationId)).size,160);
+});
+
+test('unsupported or ungranted Reel inventory keeps existing native Page-post metrics working',async()=>{
+ for(const error of [100,200]){const f=fixture({reelError:error});await f.connect();const result=await f.source.collect();assert.equal(result.status,'partial');assert.ok(result.reelInventory.errorCategory);assert.equal(result.inventoryLimited,true);assert.equal(performanceGrid(await f.store.read(),f.now()).totals.qty,100);assert.equal((await f.source.status()).connected,true);assert.ok(!JSON.stringify(result).includes(pageToken));}
+});
+
+test('Reel inventory cannot bypass Page ownership verification',async()=>{
+ const f=fixture({videoIds:[],reelVideoIds:[videoId]});await f.connect();f.setMode('foreign_video');const result=await f.source.collect(),state=await f.store.read();assert.equal(result.held[0].error,'facebook_video_not_owned_by_selected_page');assert.equal(state.publications.length,0);assert.equal(state.metricSnapshots.length,0);
+});
+
+test('empty Reel pages continue by safe cursors and malformed cursors preserve working metrics',async()=>{
+ const f=fixture({videoIds:[],reelVideoIds:[videoId],reelPages:[{data:[],paging:{next:'https://evil.invalid/never-follow',cursors:{after:'50'}}},{data:[{id:videoId}]}]});await f.connect();const result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.reelInventory.pages,2);assert.equal(performanceGrid(await f.store.read(),f.now()).totals.qty,100);assert.ok(f.calls.every(c=>new URL(c.url).hostname==='graph.facebook.com'));
+ const g=fixture({reelPages:[{data:[],paging:{next:'https://evil.invalid/no-cursor'}}]});await g.connect();const bad=await g.source.collect();assert.equal(bad.status,'partial');assert.equal(bad.reelInventory.errorCategory,'facebook_reel_paging_invalid');assert.equal(performanceGrid(await g.store.read(),g.now()).totals.qty,100);
 });
