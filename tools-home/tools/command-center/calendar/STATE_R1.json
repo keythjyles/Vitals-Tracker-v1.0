@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 972,
+  "revision": 973,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33392,7 +33392,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T11:40:27Z",
       "claimTimeBasis": "Observed live board timestamp before write; run cutoff 11:39:51Z",
       "leaseUntil": "2026-12-16T12:00:27Z",
@@ -33411,7 +33411,57 @@
         "nextPageToken": null,
         "ownExactInstanceRead": true
       },
-      "scope": "Existing role04 production support; no new release, spending or role transfer."
+      "scope": "Existing role04 production support; no new release, spending or role transfer.",
+      "completionTimeBasis": "Actual board and checkpoint immutable readback; exact completion UTC unobserved",
+      "result": "0/5 current batch postable; four CORRECTIONS, one Strong Enough BLOCKED. No new artifact or independent AV acceptance; no external production effects.",
+      "boardRead": {
+        "commit": "9991ac219a6542478877eb0d9658cdd57ee57a57",
+        "runId": 49788189447,
+        "jobId": 153388706629,
+        "rev": "01662bebe22cf8a0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r146",
+        "commit": "417fc7cf08bc96190935d50daadd709c1f325b91",
+        "runId": 49777904999,
+        "jobId": 153353296331,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T10:43:33.056Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r147",
+        "commit": "3092cf5c7597d471ab058f700856fcbef8bf6ad9",
+        "blob": "2233a3b42980f1da6b0e59262197c73eca3b4573",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "ledgerState": "RUNNING",
+        "nativeStatus": "UNKNOWN; current get route returned 404 prior to action",
+        "dispatch": false
+      },
+      "improvement": {
+        "revision": 136,
+        "stateBlob": "d31e2918eb1595fbff5b28e83b71986e66900708",
+        "activeChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+        "finding": "Diagnostic truncation and missing all-day search details reproduced; corrected through bounded projection and exact read_event. Own check-in records evidence; no competing rollout or claimed independent review."
+      },
+      "nextCondition": "Original bound reviewer exact AV and method evidence; original private export route and verified recipient download for Strong Enough; same-ID coordinator reconciliation.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
+      }
     }
   },
   "dispatches": {
