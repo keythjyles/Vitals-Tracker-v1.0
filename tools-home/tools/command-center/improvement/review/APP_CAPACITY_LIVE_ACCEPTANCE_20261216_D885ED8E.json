@@ -1,0 +1,277 @@
+{
+  "schema": "GS-Independent-Capacity-Live-Acceptance-1",
+  "reviewedAtUtc": "2026-12-16T19:25:54.696008+00:00",
+  "result": "PASS_BOUNDED_LIVE_ACCEPTANCE",
+  "scope": "Exact manual light-cockpit/current-model capacity repair on the existing GS service. No continuous availability or unrelated mail/release completion claim.",
+  "deployment": {
+    "id": "dep-dchdta29lscs73c1kjk0",
+    "commit": "f0e7d1cebd739fcf842e3bf856c5579adb439070",
+    "tree": "034fcc96a84b2abe2fccffdcc0a50263aeb2599f",
+    "reviewedHead": "d3ebe8e2d87882d2acaebfaab351051f4b122f17",
+    "manifestSHA256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+    "exactFileCount": 43,
+    "remoteGitBlobMismatches": 0,
+    "wholeReviewedAndDeployedTreeEqual": true,
+    "liveAtUtc": "2026-12-16T18:56:58.539217Z",
+    "statusAtFinalRead": "live",
+    "instance": "srv-dberk21srm7s73d4kqr0-m2xsf",
+    "plan": "0.5c-512mb",
+    "configuredInstances": 1,
+    "cpuLimit": 0.5,
+    "containerLimitBytes": 536870912
+  },
+  "observationWindow": {
+    "firstServiceHealthCompletedAtUtc": "2026-12-16T18:58:17.283079+00:00",
+    "lastServiceHealthCompletedAtUtc": "2026-12-16T19:23:20.704888+00:00",
+    "actualSampleSpanSeconds": 1503.421809,
+    "samples": 51,
+    "targetIntervalSeconds": 30,
+    "ordinaryEndCompletedAtUtc": "2026-12-16T19:23:38.150406+00:00",
+    "beyondPriorRepairFailureWindow": true,
+    "singleOriginalBoot": "2026-12-16T18:56:56.560Z",
+    "http200Samples": 51,
+    "changedBootsOrCheckpointErrors": 0,
+    "providerReadAtUtc": "2026-12-16T19:24:31.285Z"
+  },
+  "memoryAndProtection": {
+    "actualAccountingAvailableEverySample": true,
+    "accounting": "Conservative maximum of actual processRSS and total cgroupCurrent, zero file-cache credit.",
+    "maxServiceSampleUsedBytes": 288165888,
+    "maxServerReportedSampledPeakUsedBytes": 313393152,
+    "lastServiceSampleUsedBytes": 193794048,
+    "sampledLevels": {
+      "NORMAL": 51
+    },
+    "deferralsAtStart": 0,
+    "deferralsAtEnd": 0,
+    "gcRecoveriesAtEnd": 0,
+    "staleFallbackResponsesAtEnd": 0,
+    "checkpointErrorAtEnd": null,
+    "activeReserveBytes": 67108864,
+    "archiveBootstrapReserveBytes": 201326592,
+    "safetyBytes": 33554432,
+    "interpretation": "No sampled warning/critical pressure or admission deferral during this window. Pressure rejection/GC fallback was covered offline, not exercised by these normal live samples."
+  },
+  "renderReadback": {
+    "newInstanceMemorySamples": 55,
+    "maxReportedMemoryBytes": 253870080,
+    "lastReportedMemoryBytes": 225116160,
+    "lastMetricAtUtc": "2026-12-16T19:24:00Z",
+    "failureRestartPlanOrInstanceChangeEvents": [],
+    "eventsReturned": 4,
+    "newDeployBeyondAcceptedDeploy": false,
+    "oldInstanceDrain": "Oldht7qd metrics end18:59:00Z; current m2xsf series continues. Configured and reported instance count remains1.",
+    "interpretation": "Provider memory_usage and application conservative RSS/cgroup accounting are reported separately; neither is an unsampled absolute peak."
+  },
+  "ordinaryReadbacks": {
+    "start": [
+      {
+        "requestedAtUtc": "2026-12-16T18:57:54.441002+00:00",
+        "path": "/health",
+        "status": 200,
+        "bytes": 807,
+        "durationMs": 5072,
+        "completedAtUtc": "2026-12-16T18:57:59.513028+00:00",
+        "summary": {
+          "service": "gs-previewlock-api",
+          "status": "ok"
+        }
+      },
+      {
+        "requestedAtUtc": "2026-12-16T18:57:59.513135+00:00",
+        "path": "/api/gs-command/public",
+        "status": 200,
+        "bytes": 1000390,
+        "durationMs": 7983,
+        "completedAtUtc": "2026-12-16T18:58:07.496278+00:00",
+        "summary": {
+          "schema": 2
+        }
+      },
+      {
+        "requestedAtUtc": "2026-12-16T18:58:07.496417+00:00",
+        "path": "/api/gs-performance/health",
+        "status": 200,
+        "bytes": 317,
+        "durationMs": 5086,
+        "completedAtUtc": "2026-12-16T18:58:12.582402+00:00",
+        "summary": {
+          "service": "gs-performance-monitor",
+          "status": "ok",
+          "updatedAtUtc": "2026-12-16T18:57:31.944Z",
+          "snapshotsCount": 2843,
+          "publicationsCount": 566
+        }
+      }
+    ],
+    "end": [
+      {
+        "requestedAtUtc": "2026-12-16T19:23:20.763183+00:00",
+        "path": "/health",
+        "status": 200,
+        "bytes": 807,
+        "durationMs": 3121,
+        "completedAtUtc": "2026-12-16T19:23:23.884413+00:00",
+        "summary": {
+          "service": "gs-previewlock-api",
+          "status": "ok"
+        }
+      },
+      {
+        "requestedAtUtc": "2026-12-16T19:23:23.884458+00:00",
+        "path": "/api/gs-command/public",
+        "status": 200,
+        "bytes": 1001951,
+        "durationMs": 8910,
+        "completedAtUtc": "2026-12-16T19:23:32.794241+00:00",
+        "summary": {
+          "schema": 2
+        }
+      },
+      {
+        "requestedAtUtc": "2026-12-16T19:23:32.794273+00:00",
+        "path": "/api/gs-performance/health",
+        "status": 200,
+        "bytes": 317,
+        "durationMs": 5355,
+        "completedAtUtc": "2026-12-16T19:23:38.148991+00:00",
+        "summary": {
+          "service": "gs-performance-monitor",
+          "status": "ok",
+          "updatedAtUtc": "2026-12-16T19:19:30.567Z",
+          "snapshotsCount": 2843,
+          "publicationsCount": 566
+        }
+      }
+    ],
+    "forcedCollections": 0
+  },
+  "currentStateAndFreshness": {
+    "initialActiveBytes": 3099705,
+    "finalActiveBytes": 3096328,
+    "finalActiveSHA256": "f656309e6a7b1e0c7b85bf932deceba0e2ec323d11a4b54c243a914077d494ba",
+    "initialAndFinalRawMetricCount": 2843,
+    "maxRetainedPerMetric": 1,
+    "processedGridRows": 304,
+    "latestMetricObservedAtUtc": "2026-12-16T19:19:22.365Z",
+    "initialMetricObservedAtUtc": "2026-12-16T18:54:16.379Z",
+    "observationAdvanced": true,
+    "currentSourceUpdatedAtUtc": "2026-12-16T19:19:30.567Z",
+    "finalCockpitBytes": 128723,
+    "finalCockpitSHA256": "775abf33f016c8d0ce3a8d23f554819b2d1fc305af754cd21c728c1e3d222be9",
+    "finalCockpitObservedAtUtc": "2026-12-16T19:19:22.365Z",
+    "finalCockpitSourceUpdatedAtUtc": "2026-12-16T19:19:30.567Z",
+    "retainedProcessedVersions": 1,
+    "ordinaryUnforcedRuns": [
+      {
+        "executionTimestampUtc": "2026-12-16T18:58:56.260Z",
+        "completionTimestampUtc": "2026-12-16T18:59:24.580Z",
+        "resultStatus": "success",
+        "insertedSnapshots": 592,
+        "forced": false,
+        "errorCategory": null
+      },
+      {
+        "executionTimestampUtc": "2026-12-16T19:03:58.142Z",
+        "completionTimestampUtc": "2026-12-16T19:04:29.819Z",
+        "resultStatus": "partial",
+        "insertedSnapshots": 592,
+        "forced": false,
+        "errorCategory": null
+      },
+      {
+        "executionTimestampUtc": "2026-12-16T19:08:59.942Z",
+        "completionTimestampUtc": "2026-12-16T19:09:30.209Z",
+        "resultStatus": "success",
+        "insertedSnapshots": 592,
+        "forced": false,
+        "errorCategory": null
+      },
+      {
+        "executionTimestampUtc": "2026-12-16T19:14:01.954Z",
+        "completionTimestampUtc": "2026-12-16T19:14:31.370Z",
+        "resultStatus": "partial",
+        "insertedSnapshots": 592,
+        "forced": false,
+        "errorCategory": null
+      },
+      {
+        "executionTimestampUtc": "2026-12-16T19:19:03.953Z",
+        "completionTimestampUtc": "2026-12-16T19:19:28.909Z",
+        "resultStatus": "success",
+        "insertedSnapshots": 592,
+        "forced": false,
+        "errorCategory": null
+      }
+    ],
+    "meaning": "Five ordinary source cycles advanced observations while the raw current count stayed2843. SUCCESS/PARTIAL statuses are preserved; this does not assert complete provider coverage.",
+    "independentComparison": {
+      "schema": "GS-Independent-Live-Comparison-1",
+      "cycle1ObservedAtUtc": "2026-12-16T18:59:17.222Z",
+      "cycle2ObservedAtUtc": "2026-12-16T19:04:22.662Z",
+      "cycle2SourceUpdatedAtUtc": "2026-12-16T19:04:33.051Z",
+      "cycle2Bytes": 128728,
+      "cycle2SHA256": "10dcc6b8c8b9b6fb481e18b324f21d31929eaabec45bc23ed3bf6e98f001ddb0",
+      "rows": 304,
+      "advancedComparableRowsChecked": 149,
+      "mismatches": 0,
+      "fieldsChecked": [
+        "previousQty",
+        "baselineAtUtc",
+        "gain",
+        "vpm"
+      ]
+    }
+  },
+  "archiveCutover": {
+    "path": "/Grill Sergeant/GS Performance Monitor/state.json",
+    "id": "id:lnTiunUsDy8AAAAAAAAbDQ",
+    "finalRevision": "01662c4cfb617a30000000338214c31",
+    "actualMigrationSourceRevision": "01662c4cfb617a30000000338214c31",
+    "exactRevisionMatches": true,
+    "bytes": 38085087,
+    "serverModified": "2026-12-16T18:54:58Z",
+    "migrationAtUtc": "2026-12-16T18:57:16.366Z",
+    "readAfterOldInstanceDrain": true,
+    "activeFileId": "id:lnTiunUsDy8AAAAAAAAt5g",
+    "activeFinalRevision": "01662c527902b7d0000000338214c31",
+    "reconciliationRequired": false,
+    "meaning": "The original archive revision remains exactly the revision captured by the actual migration; no intervening old-instance archive effects were found to reconcile."
+  },
+  "preReleaseEvidence": {
+    "independentSourceReviewSHA256": "41b083362b0e19ef339dee71c2800e1fdcd86894691360899fa79413df565f3f",
+    "independentHostedAddendumSHA256": "63e4894ece0e42cb269ef19505517d2df98ecba4b84ed6489e495f2c21f045a1",
+    "independentExactFinalFocusedTests": 19,
+    "exactMainFourSuites": "SUCCESS, independently read back; see capacity-main-checks.json",
+    "signedApkSHA256": "0cbd3520a4c3d5eb1504d7cd27e2a9df0dec5d43b5d1089f8551b970190ec9a5",
+    "androidRuntime": "Successful unchanged exact APK/source closure,67+67 ordinary checks and65 overlay checks; physicalSamsung unobserved."
+  },
+  "nonblockingTelemetryPolish": [
+    {
+      "severity": "LOW",
+      "issue": "Saved-summary cache caption still says full history load; state-file load is the narrower description."
+    },
+    {
+      "severity": "LOW",
+      "issue": "largestResponseBytes covers performanceViews projections; direct cockpit response sizes are included in traffic responseBytes but not that largest-projection counter."
+    }
+  ],
+  "remainingHonestLimits": [
+    "Physical Samsung installation/pairing and behavior remain unobserved; installed3.1 keeps old client polling until the signed3.2Update is installed.",
+    "Manual display refresh is independent of the authorized source monitor five-minute cadence, which remains active.",
+    "This is a completed25-minute bounded live observation, not continuous monitoring or a permanent no-OOM guarantee.",
+    "The guard covers heavy performance operations, not every application subsystem; source/connection/provider coverage limits remain.",
+    "No external pressure email/push monitor, Render billing/quota view or ChatGPT-credit meter was created. The capacity page polls only while visible.",
+    "Original Shared Operations Trash/recovery/business claim limits and UNKNOWN barriers remain separate and unresolved. Passing this repair does not authorize replay of another actor\u2019s mail/release.",
+    "Archived history is preserved separately. Full historical analytics are unavailable from the latest-only active model; rollback must reconcile newer active effects before restoring an old writer."
+  ],
+  "reviewerWrites": "Private scratch evidence only. No provider/repository/board/email/identity/schedule writes; bounded sampling process completed and exited.",
+  "evidenceSHA256": {
+    "capacity-live-samples.json": "01db28cf4d03dde85433ae9b32198300afcfdf112365c602cfec124ffc42e8ce",
+    "capacity-live-provider-final.json": "e386b4d591602420983ffa72f9bf6a8fa9584356d8504db9a56410f17baf5f51",
+    "capacity-deployed-proof.json": "90fd4cd15d8a46758126e0a7c7448f2ec2ef4b0a9b38d87eed256f0696e8dbf2",
+    "capacity-final-data-independent.json": "dca29126f7803dee909bff0bec4561b3bbce9036244538fc4b513061f8db16ec",
+    "capacity-live-comparison-proof.json": "1392a21850315597553889d5287bdfd0adb3e626836428d541e7c4a27c92db1a",
+    "capacity-main-checks.json": "f655ea371fd41bd7d7b22ddab50c1f2be2714de3ad1fe34c414df7a8951dc160"
+  }
+}
