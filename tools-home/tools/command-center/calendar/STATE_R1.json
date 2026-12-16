@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 900,
+  "revision": 901,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30753,7 +30753,7 @@
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "nativeRunId": "d259903f-758c-8324-871e-e4fba1c1df97",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T00:33:40.681Z",
       "claimTimeBasis": "Observed current live Command read; commit time separate",
       "leaseUntil": "2026-12-16T00:53:40.681Z",
@@ -30770,7 +30770,88 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Accessible release monitor and bounded recovery, no new community window; preserve foreground native claims and all holds."
+      "scope": "Accessible release monitor and bounded recovery, no new community window; preserve foreground native claims and all holds.",
+      "completionTimeBasis": "Actual post-claim Metricool read and immutable check-in request readback; exact completion timestamp not observed",
+      "result": "Fresh accessible release monitor completed: 15 disabled drafts /31 pending targets; zero enabled or registered approvals. All held UUIDs match. Native FB remains unobserved; no new community window.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 16,
+        "held": 15,
+        "priorPublished": 1,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED"
+      },
+      "community": {
+        "localDate": "2026-12-15",
+        "window": "NO_NEW_WINDOW",
+        "prior16": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "3e2741fb8ba5ba8af4760a3509b0b602bd85c9c2",
+          "job": 153042209119,
+          "rev": "01662b56ac01a700000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "sharedOperations": "HTTP400 invalid field mask; corrected tab-aware selector returned body; full audit/Trash/write unverified"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Advertised namespaces and tool names; no organic FB reply/Like/invite/pin or CUA browser action",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "recovery": {
+        "coordinatorRunId": "218299d3-017c-8331-b3dd-d1792dd0e16f",
+        "status": "completed",
+        "ownRecoverySlotState": "BLOCKED",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "2686e56fd2823930fab8cb0c76cc9e44b77a6614",
+        "activeChange": null,
+        "realUse": "Exact approval gate and prior receipt reconciliation; native gap reproduced; Docs field mask correction verified read, not write; no competing change."
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261215-233700",
+        "commit": "99730ca600fe84e35ab2a0fe103d04d082cc32fc",
+        "blob": "5733243b0b6c0a3d68fcb8b461d3eea49399537e",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator demonstrate actual native controls and guarded write; reconcile this exact board event before retry."
     }
   },
   "dispatches": {
@@ -33732,7 +33813,7 @@
     "recovery": "2026-12-15T23:33:49Z",
     "turkey": "2026-12-15T23:45:32Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-15T22:39:59Z",
+    "distribution": "2026-12-16T00:33:40.681Z",
     "catalog": "2026-12-15T00:58:02Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
