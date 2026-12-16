@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 165,
+  "revision": 166,
   "activeChange": "GS-APP-CAPACITY-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1650,7 +1650,7 @@
       "problemRef": "Render evt-dchd6pnf3r2c73bost90 at18:07:34.708Z512Mi OOM; sequential30s app polling reloads full31.7MB state",
       "observedAt": "2026-12-16T18:14:35.074Z",
       "leaseUntil": "2026-12-16T20:14:35.074Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1704,6 +1704,18 @@
             },
             "canaryTarget": "Only existingGS Render srv-dberk21srm7s73d4kqr0, unchanged512Mi oneinstance; bounded latest-file/bootstrap cutover with originalarchive-finalrev acceptance",
             "effectIntentRef": "GS-APP-CAPACITY-20261216-D885ED8E/render-one-instance-cutover; mergePR139 [skip render], verifyignoredauto-deploy andexactmainchecks, singlemanualGS-targetdeploy; no otherresource/providerstate rollback"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-16T19:01:59.382Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+            "readbackRef": "Exactmainf0e7d1ce/tree034fcc96 with43hashesmatch; newdep-dchdta29lscs73c1kjk0 LIVE18:56:58.539Z on unchanged512Mi/singleinstance; currentfilea8dee99f/2843metrics,128484Bcockpite5517fef/304rows; currentModel.archiveRev01662c4cfb617a30000000338214c31 matchesdrainedoriginal38,085,087Barchive metadata",
+            "executionRef": "LiveownerbrowsermanualRefreshactuallyadvancedproviderobservation18:54:16.379→18:59:17Z anddisplayedtwofreshsignificantmovers152views/30.31VPMand75views/14.96VPM/+83%; /api/service-health andpublicCommand200,0deferrals,0servererrors; noforcedprovidercollection",
+            "effectIntentRef": "GS-APP-CAPACITY-20261216-D885ED8E/complete-single-instance-rollout; samealready-canariedoneinstanceonly, existingcollectorcyclesplusindependent25minuteactualmonitorbeforeVERIFIED; noseconddeploy"
           }
         }
       ],
