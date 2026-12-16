@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 154,
+  "revision": 157,
   "activeChange": "GS-COMMAND-MEMORY-RECOVERY-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1553,9 +1553,49 @@
       "problemRef": "Verified 512Mi repeated OOM through evt-dchcj9vf3r2c73bo3v1g17:25:59Z;12.76MB ledger/31.66MB performance state; reproduced independent eight concurrent ledger downloads; settled mutex retains complete performance update result",
       "observedAt": "2026-12-16T17:31:11.021Z",
       "leaseUntil": "2026-12-16T19:01:11.021Z",
-      "stage": "OBSERVED",
-      "history": [],
-      "uncertainEffect": null
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-16T17:34:50.418Z",
+          "evidence": {
+            "reproductionRef": "Independent same-size fixtures: 8Command reads12.74MB->8parses/+109.13MiBRSS;8performance reads32.58MB->8parses/+312.13MiBRSS; baseline tick retains2entire metric arrays duringblockedFB; actual provider512MiOOMevents through17:25:59Z."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-16T17:34:50.423Z",
+          "evidence": {
+            "target": "Existing GS backend: in-flight Command/performance read sharing, one shared Command store, value-free update queue and narrow retained collection projections; current512Mi plan and every savedrecord unchanged",
+            "beforeSha256": "3c7c2d74f49aa76796aa895242dd060db39e27325be597b7d8ef614ee5201b64",
+            "afterSha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+            "diffRef": "Seven-file candidate manifest28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b at baseline4518fc8419500cc4989c136aeedbb0ed338233bd",
+            "rollbackRef": "Fresh-read exact7files; revert only this manifest to preserved4518fc84 versions (remove onlynewtest) through [skip render] reviewed commit; targetONLYsrv-dberk21srm7s73d4kqr0; never rollbacksavedledgers/providerhistory. Preserve concurrent legitimatediffs.",
+            "acceptanceRef": "Independent exact7file/hash review,92focused+fullservice+existing4hostedregressions; samecurrentplan targetedexactcommitLIVE; actualhealth/static/publicboard+ownregister/checkinreceipt and performance snapshot; independent15minuteOOM/restart/RSS observation. Mail watcher runs/readablemail do not prove repairedsharedbusinessclaim log."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-16T17:34:50.426Z",
+          "evidence": {
+            "reviewer": "/root/recovery_review",
+            "sha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+            "reviewRef": "Requested independent exact7file review; focused92PASS; full service initial run environment fixtures missing (sparsecheckout), no code change to hide failures."
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "target": "Existing GS backend: in-flight Command/performance read sharing, one shared Command store, value-free update queue and narrow retained collection projections; current512Mi plan and every savedrecord unchanged",
+        "beforeSha256": "3c7c2d74f49aa76796aa895242dd060db39e27325be597b7d8ef614ee5201b64",
+        "afterSha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+        "diffRef": "Seven-file candidate manifest28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b at baseline4518fc8419500cc4989c136aeedbb0ed338233bd",
+        "rollbackRef": "Fresh-read exact7files; revert only this manifest to preserved4518fc84 versions (remove onlynewtest) through [skip render] reviewed commit; targetONLYsrv-dberk21srm7s73d4kqr0; never rollbacksavedledgers/providerhistory. Preserve concurrent legitimatediffs.",
+        "acceptanceRef": "Independent exact7file/hash review,92focused+fullservice+existing4hostedregressions; samecurrentplan targetedexactcommitLIVE; actualhealth/static/publicboard+ownregister/checkinreceipt and performance snapshot; independent15minuteOOM/restart/RSS observation. Mail watcher runs/readablemail do not prove repairedsharedbusinessclaim log."
+      }
     }
   },
   "health": [
