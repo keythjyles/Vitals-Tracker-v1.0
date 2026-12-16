@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 925,
+  "revision": 926,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31593,7 +31593,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T02:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261216-021758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -31614,14 +31614,44 @@
       "scope": "Bounded recovery, targeted mail and due owner report; no replay.",
       "dailyReport": {
         "reportId": "gs-daily-activity-2026-12-15",
-        "state": "SENDING",
+        "state": "SENT_READBACK_VERIFIED",
         "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
         "coverageStart": "2026-12-15T03:01:11Z",
         "coverageEnd": "2026-12-16T02:33:49Z",
         "privateClaim": "FAILED_PRECONDITION; prior private record read no matching report; exact Sent search no matching report",
         "scope": "One owner-only daily activity email, no other recipient or business-action claim; private text/receipt kept in provider",
-        "reconcileBeforeRetry": true
-      }
+        "reconcileBeforeRetry": true,
+        "sentAt": "2026-12-16T02:38:21.825Z",
+        "privateReceiptLocation": "Existing AgentMail Sent exact report; private journal terminal write blocked; no resend",
+        "recipientDelivery": "UNVERIFIED",
+        "independentReview": "UNAVAILABLE"
+      },
+      "completedAt": "2026-12-16T02:38:21.825Z",
+      "result": {
+        "summary": "Bounded recovery completed with new private CAS defect and daily owner report Sent verified. Five-mailbox coverage reported; separate GS mailbox and historical coverage unknown. Original Five Things clarification 409 unverified; no replay. Current Command read and previous checkin verified. Current checkin pending.",
+        "healthReceipt": "GS-HEALTH-COORD-20261216-021758",
+        "healthBlob": "86b1dbf359e3719946762711172e76d368a99a24",
+        "healthReadbackVerified": true,
+        "boardRead": {
+          "commit": "c9cf4159f522e81c8786004541713826ce421233",
+          "jobId": 153104487592,
+          "rev": "01662b70bb87c560000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261216-021758",
+          "sourceCommit": "b503c6f356d6570beb76782c25ff72000f94dd81",
+          "runId": 49703479417,
+          "status": "PENDING_RECONCILIATION",
+          "reconcileBeforeRetry": true
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 1,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Reconcile original receipt and private lifecycle/write cause, separate GS connection, native access, and resource journal; no replay."
     }
   },
   "dispatches": {
@@ -34690,7 +34720,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T02:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-16T01:33:49Z",
+    "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T01:44:03Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-16T02:01:26Z",
