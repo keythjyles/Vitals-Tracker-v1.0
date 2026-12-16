@@ -15,6 +15,68 @@ function asset(id,category='D'){
  return {assetId:id,provider:'dropbox',providerId:'id:'+id,scope:'GS',name:id+'.mp4',location:'/Grill Sergeant/Fixture/'+id+'.mp4',sizeBytes:size,rev:'rev-'+id,hash:{algorithm:'dropbox-content-hash',value:(id==='temp'?'a':id==='final'?'b':'c').repeat(64)},category,classificationVerified:true,classificationEvidence:'Verified fixture manifest',projectIds:['fixture-project'],classifiedAt:'2026-11-20T00:00:00Z',temporaryKind:'intermediate-render',dependencies:[],dependenciesVerified:true,dependencyVerifiedAt:'2026-12-06T17:00:00Z'};
 }
 function catalog(){return {assets:[asset('temp'),asset('final','B'),asset('source','A')],providers:{dropbox:{access:'verified-read',indexComplete:true,totalStorageUsedBytes:null,capacityBytes:null}},projects:[{id:'fixture-project',scope:'GS',status:'COMPLETE',completionVerified:true,completedAt:'2026-11-20T00:00:00Z',completionReceiptRef:'Fixture exact completion',publicationRequired:false,finalPreservationVerified:true,finalPreservationReceipt:'Fixture final metadata',sourcePreservationVerified:true,sourcePreservationReceipt:'Fixture source metadata',preservedAssets:[{assetId:'final',role:'final'},{assetId:'source',role:'source'}]}]};}
+function deferredRead(){let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});return {promise,resolve,reject};}
+const nextTurn=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('snapshot coalesces cold and expired catalog loads while retaining caller-specific board summaries',async()=>{
+ const base=memory();let now=NOW,reads=0,gate=deferredRead();
+ const store={async read(){reads++;await gate.promise;return base.read();}},r=createStorageRuntime(async()=>'fixture-secret',{store,clock:()=>now});
+ const boards=Array.from({length:8},(_,i)=>({tasks:{['fixture-task-'+i]:{status:'DONE',assignedAt:'2026-11-20'}}}));
+ for(let cycle=0;cycle<2;cycle++){
+  const pending=boards.map(board=>r.snapshot(board));await nextTurn();assert.equal(reads,cycle+1);
+  gate.resolve();const values=await Promise.all(pending);
+  for(let i=0;i<values.length;i++)assert.deepEqual(values[i].boardCompletionJobs.map(j=>j.projectId),['fixture-task-'+i]);
+  values[0].policy.testMutation=true;assert.equal((await r.snapshot()).policy.testMutation,undefined);
+  assert.equal(reads,cycle+1,'a warm cache does not reload');
+  now+=30001;gate=deferredRead();
+ }
+});
+
+test('snapshot releases a failed shared load and permits the next request to retry',async()=>{
+ const base=memory(),gate=deferredRead();let reads=0;
+ const store={async read(){reads++;if(reads===1)await gate.promise;return base.read();}},r=createStorageRuntime(async()=>'fixture-secret',{store,clock});
+ const pending=Array.from({length:8},()=>r.snapshot());const settled=Promise.allSettled(pending);
+ await nextTurn();assert.equal(reads,1);gate.reject(Error('fixture catalog unavailable'));
+ assert.ok((await settled).every(x=>x.status==='rejected'&&x.reason.message==='fixture catalog unavailable'));
+ assert.equal((await r.snapshot()).rev,null);assert.equal(reads,2);
+});
+
+test('snapshot also recovers after a synchronously thrown catalog read',async()=>{
+ const base=memory();let reads=0;
+ const store={read(){if(++reads===1)throw Error('fixture synchronous read failure');return base.read();}},r=createStorageRuntime(async()=>'fixture-secret',{store,clock});
+ const results=await Promise.allSettled([r.snapshot(),r.snapshot()]);
+ assert.ok(results.every(x=>x.status==='rejected'&&x.reason.message==='fixture synchronous read failure'));assert.equal(reads,1);
+ assert.equal((await r.snapshot()).rev,null);assert.equal(reads,2);
+});
+
+test('an older pending snapshot cannot overwrite a newer verified catalog save',async()=>{
+ const base=memory(),stale=await base.read(),gate=deferredRead();let reads=0;
+ const store={async read(){if(++reads===1){await gate.promise;return stale;}return base.read();},save:base.save},r=createStorageRuntime(async()=>'fixture-secret',{store,clock});
+ const pending=r.snapshot();await nextTurn();
+ const id='fixture-snapshot-save-race-0001',saved=await r.run(input(id,'ingest',catalog()));
+ gate.resolve();const result=await pending;
+ assert.equal(result.rev,saved.storageRev);assert.ok(result.receiptIds.includes(id));
+ const warm=await r.snapshot();assert.equal(warm.rev,saved.storageRev);assert.ok(warm.receiptIds.includes(id));assert.equal(reads,2);
+});
+
+test('a failed older snapshot uses a newer verified save without discarding its cache',async()=>{
+ const base=memory(),gate=deferredRead();let reads=0;
+ const store={async read(){if(++reads===1)await gate.promise;return base.read();},save:base.save},r=createStorageRuntime(async()=>'fixture-secret',{store,clock});
+ const pending=r.snapshot();await nextTurn();
+ const id='fixture-snapshot-save-race-0002',saved=await r.run(input(id,'ingest',catalog()));
+ gate.reject(Error('fixture obsolete catalog read failed'));const result=await pending;
+ assert.equal(result.rev,saved.storageRev);assert.ok(result.receiptIds.includes(id));
+ assert.equal((await r.snapshot()).rev,saved.storageRev);assert.equal(reads,2);
+});
+
+test('a failed save does not make a failed snapshot appear fresh',async()=>{
+ const base=memory(),gate=deferredRead();let reads=0;
+ const store={async read(){if(++reads===1)await gate.promise;return base.read();},async save(){throw Error('fixture unverified save');}},r=createStorageRuntime(async()=>'fixture-secret',{store,clock});
+ const pending=r.snapshot();const outcome=assert.rejects(pending,/fixture catalog read failed/);await nextTurn();
+ await assert.rejects(()=>r.run(input('fixture-snapshot-save-race-0003','ingest',catalog())),/fixture unverified save/);
+ gate.reject(Error('fixture catalog read failed'));await outcome;
+ assert.equal((await r.snapshot()).rev,null);assert.equal(reads,3);
+});
 function mockDropbox(store,{unknownDelete=false,changedTemp=false,quotaDenied=false}={}){
  const files=Object.fromEntries(catalog().assets.map(a=>[a.providerId,{'.tag':'file',id:a.providerId,name:a.name,path_display:a.location,path_lower:a.location.toLowerCase(),size:a.sizeBytes,rev:a.rev,content_hash:a.hash.value}]));
  let removed=false,deleteCalls=0,metadataReads=0;

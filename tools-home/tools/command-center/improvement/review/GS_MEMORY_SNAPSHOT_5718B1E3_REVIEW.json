@@ -1,0 +1,143 @@
+{
+  "schema": "GS-Memory-Snapshot-Independent-Review-1",
+  "changeId": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+  "observedAtUtc": "2026-12-16T08:43:14.382Z",
+  "reviewerId": "/root/memory_review",
+  "reviewerRole": "Temporary independent review agent; no persistent worker or numbered ownership created",
+  "creatorId": "GS-A0-20261215T143313000Z-5718B1E3",
+  "independentOfCreator": true,
+  "baselineCommit": "b312e2bdcc2acd5a5a5212818361dc92ffcf8819",
+  "beforeManifestSha256": "0d7aa8bff6227bad950ab5a749fd34150696ce931a456a7c1653753546a1ffae",
+  "afterManifestSha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515",
+  "manifestAlgorithm": "SHA256 of compact UTF-8 JSON object sorted by repository path; each value is exact file SHA256",
+  "beforeFiles": {
+    "tools-home/services/previewlock-api/storage-runtime.mjs": "b44dcef37d36c45c6b19bbc65448f7fa6fd371da14903776a78507a844463992",
+    "tools-home/services/previewlock-api/storage-runtime.test.mjs": "47902452b585b586ce2b83a12ce6f6e7cc5c23aaecca7118d9cbc0a833ec21f4"
+  },
+  "reviewedFiles": {
+    "tools-home/services/previewlock-api/storage-runtime.mjs": "0956b75be1611cb6f098e9464dfbb9b53dc4ed4ecf24b9473b71915726742adb",
+    "tools-home/services/previewlock-api/storage-runtime.test.mjs": "2516225bc2d72eecb7c98b0a97fc5c5a40ffd3aebdf1e2b5f1fb5c8938fd071d"
+  },
+  "result": "PASS",
+  "readiness": "READY_FOR_CANARY",
+  "scope": "Only storage-runtime.mjs and its storage-runtime.test.mjs regression coverage. Share concurrent snapshot catalog download/parse; keep the established 30-second cache and per-caller board summary.",
+  "findings": [
+    {
+      "severity": "none",
+      "status": "PASS",
+      "topic": "Bounded cold and expired fan-out",
+      "evidence": "snapshotLoad is assigned synchronously before the first await. Concurrent snapshot callers share one pending load. The fulfilled pending result is undefined and its reference is cleared in finally."
+    },
+    {
+      "severity": "none",
+      "status": "PASS",
+      "topic": "Verified save wins over older snapshot",
+      "evidence": "The load captures prior cached identity and only replaces that identity if unchanged. Existing persist() saves and verifies the provider result before replacing cache with an isolated clone. Late old success cannot overwrite it; old failure can use that newer verified cache."
+    },
+    {
+      "severity": "none",
+      "status": "PASS",
+      "topic": "Failure recovery and freshness",
+      "evidence": "Asynchronous and synchronous read failures reject all affected callers and clear the pending load. An expired previous cache does not turn a failed load into success. A failed concurrent save does not install a new cache."
+    },
+    {
+      "severity": "none",
+      "status": "PASS",
+      "topic": "Caller isolation",
+      "evidence": "Only catalog loading is shared. summary(cached.record, board) still runs independently for each caller, retaining individual completion jobs and fresh mutable output copies."
+    },
+    {
+      "severity": "none",
+      "status": "PASS",
+      "topic": "Provider and preservation boundaries",
+      "evidence": "No provider mutation path, CAS guard, write/readback behavior, asset classification, history retention, OAuth permission, service plan, worker, or schedule changed."
+    }
+  ],
+  "tests": {
+    "independentlyExecutedStorageSuite": {
+      "command": "node --test --test-reporter=dot tools-home/services/previewlock-api/storage-runtime.test.mjs",
+      "passed": 31,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "additionalReviewerChecks": {
+      "passed": 3,
+      "failed": 0,
+      "checks": [
+        "Eight callers on an expired cache share one rejected read and all receive that error",
+        "A later caller retries the failed expired load and obtains the new revision",
+        "Mutating one caller generated completion job does not mutate another response or the cached source"
+      ]
+    },
+    "fullServiceSuite": "Not independently executed by this reviewer; creator owns its exact-candidate full-suite evidence"
+  },
+  "syntheticMemoryExperiment": {
+    "productionDataAccessed": false,
+    "method": "Four separate Node child processes, --expose-gc --input-type=module. Baseline source read with git show at exact baseline commit and only its unchanged lifecycle import resolved to file URL; candidate imported from its exact reviewed file. No files or provider state were mutated.",
+    "nodeVersion": "v24.24.0",
+    "fixture": {
+      "catalogBytes": 5602674,
+      "assets": 4000,
+      "provider": "synthetic Dropbox metadata only",
+      "perAssetEvidenceCharacters": 1108,
+      "readDelayMs": 10,
+      "clockMs": 0
+    },
+    "results": [
+      {
+        "variant": "baseline",
+        "concurrentCalls": 1,
+        "catalogReads": 1,
+        "baselineRssBytes": 65126400,
+        "sampledPeakRssBytes": 94355456,
+        "sampledGrowthBytes": 29229056,
+        "processMaxRssBytes": 94355456
+      },
+      {
+        "variant": "candidate",
+        "concurrentCalls": 1,
+        "catalogReads": 1,
+        "baselineRssBytes": 60293120,
+        "sampledPeakRssBytes": 94633984,
+        "sampledGrowthBytes": 34340864,
+        "processMaxRssBytes": 94633984
+      },
+      {
+        "variant": "baseline",
+        "concurrentCalls": 8,
+        "catalogReads": 8,
+        "baselineRssBytes": 65159168,
+        "sampledPeakRssBytes": 194650112,
+        "sampledGrowthBytes": 129490944,
+        "processMaxRssBytes": 194650112
+      },
+      {
+        "variant": "candidate",
+        "concurrentCalls": 8,
+        "catalogReads": 1,
+        "baselineRssBytes": 60399616,
+        "sampledPeakRssBytes": 131571712,
+        "sampledGrowthBytes": 71172096,
+        "processMaxRssBytes": 131571712
+      }
+    ],
+    "observedEightCallerPeakReductionBytes": 63078400,
+    "interpretation": "Same synthetic burst reduces full catalog reads from 8 to 1 and the observed process peak by 63,078,400 bytes. Single-call observed peak is comparable. RSS observations are single-run measurements, not a universal memory bound or proof of the live OOM cause."
+  },
+  "issues": [],
+  "limits": [
+    "The actual Render 2026-12-16T08:29:26Z OOM is verified by the parent provider event. This review did not capture a production heap trace or identify its exact allocation source.",
+    "The synthetic experiment proves an avoidable allocation amplifier in current source, not that this amplifier caused that specific production restart.",
+    "Other server workloads, raw-ledger reads, uploads, and caches remain unchanged; this repair cannot guarantee every workload fits 512 MiB.",
+    "Actual deployed code identity, provider memory trend, restart events, and representative live behavior must be verified after rollout.",
+    "The separate Meta permission/Page authorization and two real automatic Facebook five-minute collection receipts remain outside this repair; physical Android acceptance is unobserved."
+  ],
+  "rollback": {
+    "baselineCommit": "b312e2bdcc2acd5a5a5212818361dc92ffcf8819",
+    "files": [
+      "tools-home/services/previewlock-api/storage-runtime.mjs",
+      "tools-home/services/previewlock-api/storage-runtime.test.mjs"
+    ],
+    "rule": "Restore only the two candidate files if the current destination still matches this reviewed candidate; preserve all catalogs, ledger/history, pending outcomes, credentials, provider records, and unrelated concurrent changes."
+  }
+}

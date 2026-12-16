@@ -82,7 +82,7 @@ export function createStorageStore(getToken,{request=fetch}={}){
 
 /** Authentication is supplied by the existing owner-attested Command bridge. */
 export function createStorageRuntime(getToken,{request=fetch,store=createStorageStore(getToken,{request}),clock=Date.now}={}){
- let queue=Promise.resolve(),cached=null;
+ let queue=Promise.resolve(),cached=null,snapshotLoad=null;
  const serial=fn=>{const pending=queue.then(fn,fn);queue=pending.catch(()=>{});return pending;};
  async function provider(path,body){
   let response;try{response=await request(API+path,{method:'POST',headers:{authorization:'Bearer '+await getToken(),'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000),redirect:'error'});}catch{fail(502,'storage_provider_outcome_unknown');}
@@ -138,7 +138,18 @@ export function createStorageRuntime(getToken,{request=fetch,store=createStorage
    boardCompletionJobs:board?reconcileCompletions({production:board.production,tasks:{...record.projects,...board.tasks},previousJobs:record.jobs,now:iso(clock)}).created:[]};
  }
  async function snapshot(board){
-  if(!cached||cached.until<=clock()){const current=await store.read();cached={...current,until:clock()+30000};}
+  if(!cached||cached.until<=clock()){
+   if(!snapshotLoad){
+    const previous=cached;
+    // Share the catalog download/parse, but keep each caller's board summary.
+    // A verified concurrent save replaces cached; an older read must not undo it.
+    const pending=Promise.resolve().then(()=>store.read()).then(current=>{
+     if(cached===previous)cached={...current,until:clock()+30000};
+    },error=>{if(cached===previous||!cached)throw error;});
+    snapshotLoad=pending;
+    try{await pending;}finally{if(snapshotLoad===pending)snapshotLoad=null;}
+   }else await snapshotLoad;
+  }
   return {...summary(cached.record,board),rev:cached.rev};
  }
  async function query(url){
