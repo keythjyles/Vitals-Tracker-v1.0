@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 119,
-  "activeChange": "GS-PERFORMANCE-APP-RELEASE-20261216-313DA3F8",
+  "revision": 120,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -1137,7 +1137,7 @@
       "problemRef": "Final source/consumer correction to GS-PERF-FB-SOURCE-20261215-313DA3F8. Original metrics/grant and actual live5min remain OPEN.",
       "observedAt": "2026-12-16T07:05:25.978Z",
       "leaseUntil": "2026-12-16T11:05:25.978Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -1202,6 +1202,24 @@
             "readbackRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_APP_R7_CANARY_313DA3F8.json; all36current files matched reviewed manifest, realHTTP downloads and70isolated tests pass.",
             "executionRef": "Actual local execution07:10:53Z final-canary-tests.log SHA99e52b3d8439d0f7995d9798963c896799d151173e60f4d798a4785b1c171512; no realMeta grant or data accepted.",
             "effectIntentRef": "GS_PERFORMANCE_APP_RELEASE_R7_EVIDENCE_313DA3F8.json#rolloutIntent; mergePR127 exacta37 with [skip render], deliberate deployment existingGSonly after observed skip; no spend/plan/worker/schedule change."
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-16T07:17:53.857Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "5899d5dc066ac252576541ece60e60f5e3217f1efcdb569f1f14ef7f9e78134d",
+            "readbackRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_APP_R7_PRODUCTION_313DA3F8.json and GS_PERFORMANCE_APP_R7_INDEPENDENT_LIVE_313DA3F8.json. Actuallive1165:bothAPKaliases78227B/SHA8a01 and servedclient modules matchexactreviewedbytes; R3ownerUIloads anddirectFBRefreshreportsapp_setup_required while retainingDec10readings.",
+            "executionRef": "Actual targeted GS-only deploydep-dch3je0u01pc73ftckig LIVE2026-12-16T07:13:00.879052Z at1165c554c7e013bde588732e1d136bfa3ba1bdf4; actualsource/download readbacks07:14Z andownerUI07:15Z.",
+            "monitorRef": "Publiccanonicalpolicyf135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c preserved; unchangedprivatehistory dates truthful. Independentlive6682b09cbcb0d95b5cfcf18e02d29003893371852498f0cf4e717c49f0760e65. LiveCopyreported160 but CloudBrowser clipboardAPI empty, actuallivecopiedcontents unverified; exacthosted/native clipboardchecksPASS.",
+            "acceptedScope": "ONLY planned code/browser/native/download release, not taskcompletion. OriginalFacebook-source blocker remainsOPEN. No Meta registration/app/Pagegrant or two realunattendedcycles accepted; physicalSamsungunobserved; freehost/paiddecisionunchanged.",
+            "unmetOutcomeRefs": [
+              "GS-PERF-FB-SOURCE-20261215-313DA3F8",
+              "GS-COMMAND-ALWAYS-ON-COMPUTE-20261215-E26B55E3",
+              "GS-PERF-LIVE-OWNER-5718B1E3"
+            ]
           }
         }
       ],
