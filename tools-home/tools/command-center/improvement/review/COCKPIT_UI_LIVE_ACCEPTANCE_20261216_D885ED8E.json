@@ -1,0 +1,66 @@
+{
+  "schema": "GS-Cockpit-UI-Live-Acceptance-1",
+  "changeId": "GS-COCKPIT-UI-20261216-D885ED8E",
+  "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "status": "DEPLOYING_ACCEPTANCE_PENDING",
+  "manifestSha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+  "sourceCommit": "49783d3bf47b5cba2371cf60db2a073035d59662",
+  "treeSha": "bff6b467e1c00be6d69e2c7a90a0d8076a91d78c",
+  "reviewRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_INDEPENDENT_REVIEW_20261216_D885ED8E.json",
+  "independentOriginalSha256": "65ce7e7077e309c7cf2b274a984763e7095f8bcfa70fedff83e21a79644825b9",
+  "requiredMainChecks": [
+    {
+      "id": 49891522335,
+      "name": "LyricLock independent acceptance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49891522308,
+      "name": "GS Studio checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49891522880,
+      "name": "ClipLock cutter checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49891522321,
+      "name": "GS Command regression",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "automaticDeploy": {
+    "outcome": "IGNORED",
+    "eventId": "evt-dchersgm7kps73at10h0",
+    "atUtc": "2026-12-16T20:00:50.639816Z"
+  },
+  "deployment": {
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "id": "dep-dchetg40916s73csko10",
+    "trigger": "api",
+    "startedAtUtc": "2026-12-16T20:04:16.1505Z",
+    "status": "build_in_progress"
+  },
+  "predeployHealth": {
+    "observedAtUtc": "2026-12-16T20:02:25.793Z",
+    "bootedAtUtc": "2026-12-16T18:56:56.560Z",
+    "level": "NORMAL",
+    "usedBytes": 207323136,
+    "limitBytes": 536870912,
+    "percent": 38.6,
+    "deferrals": 0
+  },
+  "acceptancePending": [
+    "Exact deploy LIVE at the intended commit",
+    "Served public assets match reviewed source hashes",
+    "Normal signed-in browser manual refresh and Top10/custom/All/card readback",
+    "Bounded current metadata, lightweight memory health and no unexpected deploy/restart event"
+  ],
+  "preservation": "No provider plan, source-collection cadence, active history/current model, worker identity/schedule, original mail-send claim or native APK change."
+}
