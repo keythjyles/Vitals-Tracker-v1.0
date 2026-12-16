@@ -23,7 +23,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||u
 try{
   const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));
   for(const width of [320,390,430,1440]){
-    await page.setViewportSize({width,height:900});await page.goto(base+'/tools/gs-performance/');await page.getByText('Today in Central Time',{exact:true}).waitFor();
+    await page.setViewportSize({width,height:900});await page.goto(base+'/tools/gs-performance/');await page.locator('.performance-table').waitFor();await page.locator('details.legacy-overview > summary').click();await page.getByText('Today in Central Time',{exact:true}).waitFor();
     const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(size.scroll<=size.width+1,JSON.stringify({width,...size}));checks.push('dashboard width '+width);
     await page.screenshot({path:output+'/dashboard-'+width+'.png',fullPage:false});
   }

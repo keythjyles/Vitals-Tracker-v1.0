@@ -1,3 +1,4 @@
+import {createFacebookSource} from './gs-performance-facebook.mjs';
 // GS PreviewLock — practical Dropbox upload and playback service.
 import http from 'node:http';
 import {createDerivativeRoute,createDerivativeDropboxStore} from './gs-derivative-route.mjs';
@@ -56,14 +57,15 @@ const youtubeAccess=createYouTubeAccess({key:process.env.GS_COMMAND_SESSION_KEY|
 const youtubeRoute=createYouTubeRoute({access:youtubeAccess,authenticate:commandAuth.authenticate});
 const performanceStore=new PerformanceStore(createDropboxAdapter(token));
 const performanceEvidence=createEvidenceStorage(token);
-const performanceRoute=createPerformanceRoute({store:performanceStore,authenticate:commandAuth.authenticate,youtubeAccess,gsMailbox});
-const performanceExtra=createPerformanceExtra({store:performanceStore,authenticate:commandAuth.authenticate,evidence:performanceEvidence});
+const facebookSource=createFacebookSource({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/facebook-connection.json',{maxBytes:262144}),authenticate:commandAuth.authenticate,origin:BASE});
+const performanceRoute=createPerformanceRoute({store:performanceStore,authenticate:commandAuth.authenticate,youtubeAccess,facebookSource,gsMailbox});
+const performanceExtra=createPerformanceExtra({store:performanceStore,authenticate:commandAuth.authenticate,evidence:performanceEvidence,facebookSource});
 const performanceDriveSource=createPerformanceDriveSource({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,
  clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
  store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-connection.json'),
  archiveStore:sha=>createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-'+sha+'.json',{maxBytes:1048576}),
  authenticate:commandAuth.authenticate});
-const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource});
+const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,facebookSource,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource});
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
@@ -98,6 +100,7 @@ const server=http.createServer(async(req,res)=>{
  if(await handleGsGmailOwner(req,res,u,{authenticate:commandAuth.authenticate,gmail:gsMailbox}))return;
  if(await communications.route(req,res,u))return;
  if(await youtubeRoute(req,res,u))return;
+ if(await facebookSource.route(req,res,u))return;
  if(await performanceDriveSource.route(req,res,u))return;
  if(await lyricLock.route(req,res,u))return;
  if(u.pathname.startsWith('/api/gs-performance')||u.pathname.startsWith('/tools/gs-performance')){

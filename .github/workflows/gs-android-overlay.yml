@@ -1,6 +1,6 @@
 # Root integrates this into .github/workflows/gs-android-overlay.yml.
 # Explicit push/manual build; no recurring schedule or paid service.
-name: GS Android floating overlay
+name: GS Android performance app and overlay
 on:
   workflow_dispatch:
   push:
@@ -69,11 +69,11 @@ jobs:
           import datetime,hashlib,json,os,pathlib
           p=pathlib.Path('tools-home/tools/gs-performance/android/dist')
           log=pathlib.Path('overlay-acceptance.txt')
-          passed=log.exists() and 'OK (' in log.read_text()
+          passed=log.exists() and 'OK (' in log.read_text() and all(pathlib.Path('full-app-'+str(width)+'-acceptance.txt').exists() and 'OK (' in pathlib.Path('full-app-'+str(width)+'-acceptance.txt').read_text() for width in [960,1080])
           files={str(f.relative_to(p)):{'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(p.rglob('*')) if f.is_file() and f.name!='runtime-receipt.json'}
           target=p/'acceptance/cross-app-target.json'
           other=json.loads(target.read_text()) if target.exists() else None
-          r={'schema':'GS-Android-Runtime-Acceptance-2','commit':os.environ['GS_ANDROID_SOURCE_COMMIT'],'atUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'actualRuntimeAccepted':passed,'device':'API36 x86_64 emulator; 1440x3120 at560dpi','otherApp':other['package'] if other else None,'crossAppTarget':other,'physicalSamsungTest':False,'deliveryApk':'gs-floating-monitor-v2.apk','artifacts':files,'logSha256':hashlib.sha256(log.read_bytes()).hexdigest() if log.exists() else None}
+          r={'schema':'GS-Android-Runtime-Acceptance-2','commit':os.environ['GS_ANDROID_SOURCE_COMMIT'],'atUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'actualRuntimeAccepted':passed,'device':'API36 x86_64 emulator; 1440x3120 at560dpi','otherApp':other['package'] if other else None,'crossAppTarget':other,'physicalSamsungTest':False,'deliveryApk':'gs-performance-v3.apk','artifacts':files,'logSha256':hashlib.sha256(log.read_bytes()).hexdigest() if log.exists() else None}
           (p/'runtime-receipt.json').write_text(json.dumps(r,indent=2)+'\n')
           print('Actual runtime accepted:',passed)
           PYRECEIPT
@@ -84,4 +84,5 @@ jobs:
           path: |
             tools-home/tools/gs-performance/android/dist/
             overlay-acceptance.txt
+            full-app-*-acceptance.txt
           retention-days: 30

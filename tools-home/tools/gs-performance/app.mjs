@@ -1,3 +1,4 @@
+import {createLiveGrid} from './live-grid.mjs';
 import {fourLineGraph,overviewExtras,screenshotPanel} from './enhancements.mjs';
 // GS Live Performance Monitor — R1 Frontend Application
 // Accessible mobile-first PWA client (zero external dependencies)
@@ -28,6 +29,7 @@ const state = {
 };
 
 const $ = id => document.getElementById(id);
+const liveGrid=createLiveGrid({api,onSelect:id=>{state.selectedPubId=id;switchTab('detail');}});
 
 function escapeHtml(s) {
   return String(s ?? '')
@@ -66,6 +68,7 @@ async function api(path, options = {}) {
   const res = await fetch(path, {...options, headers, credentials: 'same-origin'});
   if (res.status === 401) {
     state.authenticated = false;
+    liveGrid.clear();
     $('auth-bar').hidden = false;
     throw new Error('Authentication required');
   }
@@ -208,6 +211,8 @@ function renderOverview() {
     : `<span class="badge warn">0 connected</span>`;
 
   el.innerHTML = `
+    <div id="live-grid"></div>
+    <details class="legacy-overview"><summary>More analytics and publication details</summary>
     ${overviewExtras(s)}
     <div class="kpi-grid">
       <div class="card">
@@ -282,7 +287,7 @@ function renderOverview() {
 
     <h2>Publications (${state.publications.length})</h2>
     <div id="pub-list">
-      ${state.publications.length === 0 ? '<div class="card"><p>No observations yet. Use Refresh Now for connected sources or submit a screenshot.</p></div>' : ''}
+      ${state.publications.length === 0 ? '<div class="card"><p>No observations yet. Connect Facebook and use Refresh Now.</p></div>' : ''}
       ${state.publications.map(p => {
         const freshCls = p.freshness.status === 'fresh' ? 'good' : p.freshness.status === 'aging' ? 'warn' : 'bad';
         const trend = p.velocityChangePct !== null ? `${p.velocityChangePct >= 0 ? '+' : ''}${p.velocityChangePct}%` : (p.vpm > 0 ? 'Active' : 'Flat');
@@ -315,7 +320,9 @@ function renderOverview() {
         `;
       }).join('')}
     </div>
+    </details>
   `;
+  liveGrid.attach($('live-grid'));
 
   $('f-platform').value = state.filters.platform;
   $('f-category').value = state.filters.category;
@@ -838,9 +845,10 @@ async function boot() {
   $('refresh-btn').addEventListener('click', async () => {
     try {
       setStatus('Running live collection cycle…');
-      await api('/api/gs-performance/admin/refresh', {method: 'POST'});
+      const result=await liveGrid.refresh();
       await loadOverview();
-      setStatus('Live refresh complete at ' + fmtCentral(new Date().toISOString()));
+      const fb=result.results?.find(r=>r.source?.startsWith('facebook_graph:'));
+      setStatus(fb?.observedAtUtc?'Facebook readings: '+fmtCentral(fb.observedAtUtc):'Saved readings retained · Facebook '+(fb?.errorCategory||fb?.status||'connection needed'));
     } catch (err) {
       setStatus('Refresh error: ' + err.message);
     }
@@ -849,13 +857,21 @@ async function boot() {
   try {
     const sess = await fetch('/api/gs-command/session', {credentials: 'same-origin'}).then(r => r.json());
     if (!sess.connected) {
+      liveGrid.clear();
       $('auth-bar').hidden = false;
       setStatus('Sign in required to view private Grill Sergeant analytics.');
       return;
     }
     state.authenticated = true;
-    await loadOverview();
-    setStatus('Ready · Last refreshed ' + fmtCentral(state.summary?.lastSuccessfulRefreshUtc));
+    liveGrid.restore();
+    $('tab-overview').innerHTML='<div id="live-grid"></div>';
+    liveGrid.attach($('live-grid'));
+    await Promise.all([loadOverview(),liveGrid.load()]);
+    setInterval(()=>{if(!document.hidden&&state.authenticated)liveGrid.load().catch(()=>{});},30000);
+    setStatus('Performance readings loaded · measurement times are shown in the grid.');
+    if(new URL(location.href).searchParams.get('connect')==='facebook')await liveGrid.connectionPanel();
+    const fbOutcome=new URL(location.href).searchParams.get('facebook');
+    if(fbOutcome){history.replaceState(null,'',location.pathname);setStatus('Facebook connection: '+fbOutcome);if(fbOutcome==='choose_page')await liveGrid.connectionPanel();if(fbOutcome==='connected')liveGrid.refresh().catch(()=>{});}
     const driveOutcome=new URL(location.href).searchParams.get('drive_source');
     if(driveOutcome){document.querySelector('[data-tab="sources"]').click();setStatus(driveOutcome==='connected'?'Private metrics connection saved. Import the preserved source when ready.':'Private metrics connection: '+driveOutcome);}
   } catch (err) {

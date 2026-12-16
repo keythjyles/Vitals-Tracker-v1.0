@@ -90,6 +90,10 @@ jobs:
         run: node tools-home/services/previewlock-api/gs-performance.browser.mjs
         env:
           NODE_PATH: /tmp/gs-command-browser/node_modules
+      - name: Verify direct API grid, phone numbers, Refresh and clipboard
+        run: node tools-home/services/previewlock-api/gs-performance-api.browser.mjs
+        env:
+          NODE_PATH: /tmp/gs-command-browser/node_modules
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -100,7 +104,9 @@ jobs:
         if: always()
         with:
           name: gs-performance-browser-acceptance
-          path: /tmp/gs-performance-browser/
+          path: |
+            /tmp/gs-performance-browser/
+            /tmp/gs-performance-api-browser/
           retention-days: 30
   board-delivery:
     needs: [changes, test]

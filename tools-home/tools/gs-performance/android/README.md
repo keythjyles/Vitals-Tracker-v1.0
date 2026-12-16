@@ -1,28 +1,30 @@
-# GS Floating Monitor — native Android v2
+# GS Performance — native Android v3
 
-This is the actual native `TYPE_APPLICATION_OVERLAY` implementation. An installed PWA alone cannot draw above other Android applications. User installation and `SYSTEM_ALERT_WINDOW` approval remain mandatory phone actions.
+The ordinary app opens directly to the six-column performance grid with Refresh, Copy, Share and a Facebook connection link. Overlay permission is optional. The retained floating monitor uses native `TYPE_APPLICATION_OVERLAY` only when separately enabled.
 
-User guide: [install.html](install.html). Install **dist/gs-floating-monitor-v2.apk** only. The separate acceptance APK is for an isolated emulator/test device and is not needed on Keyth's phone.
+User guide: [install.html](install.html). Install **dist/gs-performance-v3.apk** only. The separate acceptance APK is for an isolated emulator/test device and is not needed on Keyth's phone.
+
+The v3 install coexists with v2 because the established v2 signing key was unavailable in the verified archive and local cache. Preserve the private v3 installation key for updates. API setup and semantics: [FACEBOOK_API_R3.md](../FACEBOOK_API_R3.md).
 
 ## Runtime
 
-- Android package `com.grillsergeant.performance`, version 2.0 / code 2, minimum API26 and target API36.
+- Android install package `com.grillsergeant.performance.live`, version 3.0 / code 3, minimum API26 and target API36.
 - Plain Android Java, no third-party app runtime, ads, telemetry, paid SDK or new scheduled worker.
 - A user-started foreground service with `specialUse` type maintains a draggable, nonfocusable overlay. Ordinary underlying apps remain usable outside its bounded touch surface. Android may hide overlays on protected screens.
 - Optional expanded Facebook Stars rows show only known values (including true0 and signed today counter corrections): Stars received, Stars today, Earned today, Earned total, Paid out. Earned amounts are labelled estimates, payout stays separate, and missing/null fields are hidden. Today deltas may be negative and carry a Correction label; absolute received/totalearned/payout figures require nonnegative values. Revenue fields are integer US cents,100cents=$1.00. Each known total/today/payout group displays its own nested `stars.metricEvidence` as-of date, source and coverage; absent evidence is marked unavailable. The overall view-refresh timestamp never substitutes for Stars evidence. No Stars balance or feed is assumed.
 - Collapsed total views/today growth/current VPM/hottest video; breakout VPS/hourly pace/VPM-per-minute acceleration/followers today. Width220–400dp, text80–150%, collapse/expand, manual refresh, optional adaptive30–900-second choices, visible source-observation timestamp/stale state, dashboard/settings/dismiss controls. The effective width is capped to the usable display.
 - No boot receiver, automatic background start, wake lock or battery-exemption request. Automatic saved-data GETs pause while the screen is off and stop with dismissal. Failed network requests back off. Only one request is in flight. A changed selection discards the old in-flight response.
 - Dismissal stops the service and offers a regular Restore notification; tapping Restore first opens the visible activity, then starts the service, respecting newer Android foreground-start restrictions. App icon restoration also works if notifications are unavailable.
-- API calls use fixed HTTPS GS host, standard TLS, no redirects, bounded response size and timeouts. Read-only device token encrypted with Android Keystore AES-GCM; keys are non-exportable. App backups are disabled. No tokens or pairing codes are logged.
+- API calls use fixed HTTPS GS host, standard TLS, no redirects, bounded response size and timeouts. Scoped performance read/refresh device token encrypted with Android Keystore AES-GCM; keys are non-exportable. App backups are disabled. No tokens or pairing codes are logged.
 
 ## Pairing contract
 
 1. App generates random PKCE verifier/challenge and state, saving only pending pairing state in private preferences for ten minutes.
-2. External normal browser opens `/tools/gs-performance/pair.html?challenge=...&state=...`, using the existing owner Command cookie. No embedded Google sign-in or copied owner token.
+2. External normal browser opens `/tools/gs-performance/pair.html?challenge=...&state=...&app=live`, using the existing owner Command cookie. No embedded Google sign-in or copied owner token.
 3. Owner page POSTs `/api/gs-performance/widget/pair` with challenge/state and existing owner CSRF headers. Response `{code,expiresAtUtc}` is one use and short lived.
-4. Browser opens `gsperformance://pair?code=...&state=...`; app requires an exact pending state and expiry.
+4. Browser opens `gsperformancelive://pair?code=...&state=...`; app requires an exact pending state and expiry.
 5. App POSTs `/api/gs-performance/widget/exchange` with code/verifier over HTTPS; stores returned `{token,expiresAtUtc}` encrypted. No bearer token in the custom-scheme URL.
-6. App GETs `/api/gs-performance/widget?platform=...&publicationId=...` with read-only Bearer token. It never accesses admin APIs. Individual publication takes precedence over platform.
+6. App GETs `/api/gs-performance/widget?platform=...&publicationId=...` with a scoped Bearer token. Refresh POSTs only `/api/gs-performance/widget/refresh`. It never accesses admin or credential APIs. Individual publication takes precedence over platform.
 
 Optional Stars response fields: `starsReceived`, `starsToday`, `starsRevenueTodayCents`, `starsRevenueTotalCents`, `starsPaidOutCents`.
 
@@ -42,7 +44,7 @@ The first build creates a private installation signing key and random password *
 
 ## Actual runtime acceptance
 
-`ci-workflow-proposal.yml` is an unscheduled proposed integration for the existing GitHub repository. Root must copy it to the actual `.github/workflows` path before it can run. Its mere presence is not a test result.
+The existing unscheduled `.github/workflows/gs-android-overlay.yml` tests the committed signed APK. Its presence is not a test result. FullAppAcceptance tests the normal screen, complete numbers, Copy and filtering at 320/360dp with overlay permission denied; OverlayAcceptance then tests the optional overlay with permission granted.
 
 The separate custom instrumentation APK uses the same signing certificate as its paired app APK. It runs only when explicitly installed and invoked through Android instrumentation, with overlay permission granted in that isolated emulator. **No fixture or fixture-loading exported Intent exists in the user application.** No fake-data mode or test server is part of the user APK. Only the test APK writes its conspicuously labelled synthetic fixture directly to the isolated target app's private preferences; it clears the fixture on exit.
 

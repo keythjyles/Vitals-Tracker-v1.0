@@ -30,9 +30,9 @@ print('Pinned Android API36 / build tools36.0.0 / ECJ3.33.0 verified')
 PY
 GS_ANDROID_TOOLS="$GS_ANDROID_CACHE/sdk/build-tools/36.0.0"
 GS_ANDROID_PLATFORM="$GS_ANDROID_CACHE/sdk/platforms/android-36/android.jar"
-GS_ANDROID_KEYSTORE="${GS_ANDROID_KEYSTORE:-$GS_ANDROID_CACHE/private-signing/gs-floating-monitor.p12}"
+GS_ANDROID_KEYSTORE="${GS_ANDROID_KEYSTORE:-$GS_ANDROID_CACHE/private-signing/gs-performance-live.p12}"
 GS_ANDROID_KEY_PASSWORD_FILE="${GS_ANDROID_KEY_PASSWORD_FILE:-$GS_ANDROID_CACHE/private-signing/password.txt}"
-GS_ANDROID_KEY_ALIAS="${GS_ANDROID_KEY_ALIAS:-gs-floating-monitor}"
+GS_ANDROID_KEY_ALIAS="${GS_ANDROID_KEY_ALIAS:-gs-performance-live}"
 if [[ ! -f "$GS_ANDROID_KEYSTORE" ]]; then
     mkdir -p "$(dirname -- "$GS_ANDROID_KEYSTORE")" "$(dirname -- "$GS_ANDROID_KEY_PASSWORD_FILE")"
     chmod 700 "$(dirname -- "$GS_ANDROID_KEYSTORE")"
@@ -69,15 +69,15 @@ PY
     "$GS_ANDROID_TOOLS/apksigner" verify --verbose --print-certs "$GS_ANDROID_SOURCE/dist/$name" > "$stage/signature.txt"
     printf '%s\n' "Built and signature-verified: $name"
 }
-build_apk app "$GS_ANDROID_SOURCE/app/src/main/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/main/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM" gs-floating-monitor-v2.apk
-build_apk acceptance "$GS_ANDROID_SOURCE/app/src/androidTest/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/androidTest/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM:$GS_ANDROID_CACHE/out/app/classes" gs-floating-monitor-acceptance-v2.apk
+build_apk app "$GS_ANDROID_SOURCE/app/src/main/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/main/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM" gs-performance-v3.apk
+build_apk acceptance "$GS_ANDROID_SOURCE/app/src/androidTest/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/androidTest/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM:$GS_ANDROID_CACHE/out/app/classes" gs-performance-acceptance-v3.apk
 python3 - <<'PY'
 import hashlib,json,os,pathlib,subprocess
 src=pathlib.Path(os.environ['GS_ANDROID_SOURCE']);cache=pathlib.Path(os.environ['GS_ANDROID_CACHE'])
 files={str(p.relative_to(src)):{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in sorted(src.rglob('*')) if p.is_file() and p.suffix not in ['.apk','.idsig'] and 'dist' not in p.parts}
 apks={p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in sorted((src/'dist').glob('*.apk'))}
 signature=(cache/'out/app/signature.txt').read_text()
-record={'schema':'GS-Android-Build-2','targetSdk':36,'minSdk':26,'version':'2.0','builder':'Pinned ECJ + official Android SDK aapt2/D8/apksigner','sources':files,'apks':apks,'signatureVerification':signature,'runtimeAcceptance':'NOT_RUN by build; separate actual emulator/device receipt required','physicalSamsungAcceptance':'NOT_RUN','signingKey':'Private external build cache; never commit signing files or password'}
+record={'schema':'GS-Android-Build-3','targetSdk':36,'minSdk':26,'version':'3.0','builder':'Pinned ECJ + official Android SDK aapt2/D8/apksigner','sources':files,'apks':apks,'signatureVerification':signature,'runtimeAcceptance':'NOT_RUN by build; separate actual emulator/device receipt required','physicalSamsungAcceptance':'NOT_RUN','signingKey':'Private external build cache; never commit signing files or password'}
 (src/'dist/build-receipt.json').write_text(json.dumps(record,indent=2)+'\n')
 print(json.dumps(apks,indent=2))
 PY

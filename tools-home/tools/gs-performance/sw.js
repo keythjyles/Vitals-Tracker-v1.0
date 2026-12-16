@@ -1,9 +1,11 @@
-const CACHE_NAME = 'gs-perf-shell-v1';
+const CACHE_NAME = 'gs-perf-shell-v3';
 const SHELL_ASSETS = [
   '/tools/gs-performance/',
   '/tools/gs-performance/index.html',
   '/tools/gs-performance/style.css',
   '/tools/gs-performance/app.mjs',
+  '/tools/gs-performance/live-grid.mjs',
+  '/tools/gs-performance/enhancements.mjs',
   '/tools/gs-performance/manifest.webmanifest',
   '/tools/gs-performance/icon.svg'
 ];

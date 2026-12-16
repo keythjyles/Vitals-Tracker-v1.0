@@ -25,6 +25,8 @@ import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
     private SharedPreferences prefs;
+    private PerformancePage performance;
+    private boolean settingsPage;
     private TextView status;
     private LinearLayout body;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -55,6 +57,13 @@ public final class MainActivity extends Activity {
         body.addView(button, new LinearLayout.LayoutParams(-1, -2));
     }
     private void buildPage() {
+        if(performance!=null)performance.pause();
+        lastRenderedSummary=prefs.getString("lastSummary","{}");
+        settingsPage=false;
+        performance=new PerformancePage(this,worker,prefs,this::pair,()->{performance.pause();settingsPage=true;buildSettingsPage();});
+        performance.show();status=performance.status;
+    }
+    private void buildSettingsPage() {
         lastRenderedSummary = prefs.getString("lastSummary", "{}");
         ScrollView scroll = new ScrollView(this); scroll.setFillViewport(true); scroll.setBackgroundColor(Color.BLACK);
         body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL); body.setPadding(dp(16), dp(16), dp(16), dp(24));
@@ -65,6 +74,7 @@ public final class MainActivity extends Activity {
             else { top = insets.getSystemWindowInsetTop(); bottom = insets.getSystemWindowInsetBottom(); }
             scroll.setPadding(0, top, 0, bottom); return insets;
         });
+        button("Back to performance readings", this::buildPage);
         TextView title = text("GS Floating Monitor", 28); title.setTextColor(Color.rgb(255, 220, 0));
         status = text("Checking connection…", 20); status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         text("Pair once, allow floating access, then tap Show monitor. Drag its title to move it above your other apps.", 20);
@@ -112,7 +122,7 @@ public final class MainActivity extends Activity {
         button("Apply settings and refresh", () -> { if (OverlayService.running) startService(new Intent(this, OverlayService.class).setAction(OverlayService.REFRESH)); else showMonitor(); });
         button("Forget this device pairing", () -> {
             stopService(new Intent(this, OverlayService.class)); new SecureToken(this).clear();
-            prefs.edit().remove("lastSummary").apply(); updateStatus();
+            prefs.edit().remove("lastSummary").remove("lastGrid").apply(); updateStatus();
         });
         text("Restore using this app’s icon or its notification. Some secure apps and Android permission screens intentionally hide overlays. This app does not read your other apps or capture their screens.", 18);
     }
@@ -148,6 +158,7 @@ public final class MainActivity extends Activity {
     }
     private void updateStatus() {
         if (status == null || exchanging) return;
+        if(!settingsPage){if(performance!=null)performance.resume();return;}
         boolean paired = new SecureToken(this).read() != null;
         status.setText((paired ? "Paired" : "Not paired") + " · " + (Settings.canDrawOverlays(this) ? "Floating access allowed" : "Floating access needed") + "\n" + (OverlayService.running ? "Monitor running" : "Monitor dismissed"));
     }
@@ -160,7 +171,7 @@ public final class MainActivity extends Activity {
             String verifier = randomUrl(32), state = randomUrl(24);
             String challenge = android.util.Base64.encodeToString(MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII)), android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP | android.util.Base64.NO_PADDING);
             prefs.edit().putString("pairVerifier", verifier).putString("pairState", state).putLong("pairStarted", System.currentTimeMillis()).commit();
-            Uri url = Uri.parse(Api.DASHBOARD + "pair.html").buildUpon().appendQueryParameter("challenge", challenge).appendQueryParameter("state", state).build();
+            Uri url = Uri.parse(Api.DASHBOARD + "pair.html").buildUpon().appendQueryParameter("challenge", challenge).appendQueryParameter("state", state).appendQueryParameter("app","live").build();
             startActivity(new Intent(Intent.ACTION_VIEW, url));
         } catch (Exception failed) { status.setText("Could not open pairing. Try again."); }
     }
@@ -168,7 +179,7 @@ public final class MainActivity extends Activity {
         if (intent == null) return;
         if (OverlayService.SHOW.equals(intent.getAction())) restoreOnResume = true;
         Uri uri = intent.getData();
-        if (uri == null || !"gsperformance".equals(uri.getScheme()) || !"pair".equals(uri.getHost())) return;
+        if (uri == null || !"gsperformancelive".equals(uri.getScheme()) || !"pair".equals(uri.getHost())) return;
         setIntent(new Intent(this, MainActivity.class)); // Do not retain the one-use code in activity state.
         String state = uri.getQueryParameter("state"), code = uri.getQueryParameter("code");
         String expected = prefs.getString("pairState", ""), verifier = prefs.getString("pairVerifier", "");
@@ -184,12 +195,13 @@ public final class MainActivity extends Activity {
                 String token = response.getString("token"), expires = response.getString("expiresAtUtc");
                 if (token.length() < 32 || token.length() > 4096) throw new IllegalStateException();
                 Instant.parse(expires); new SecureToken(this).save(token, expires);
-                message = "Paired. Allow floating access, then tap Show monitor.";
+                message = "Connected. Loading performance readings…";
             } catch (Exception failed) { message = "Pairing could not finish. Tap Pair again; no password is needed in this app."; }
             prefs.edit().remove("pairVerifier").remove("pairState").remove("pairStarted").commit();
             final String result = message;
-            runOnUiThread(() -> { exchanging = false; status.setText(result); });
+            runOnUiThread(() -> { exchanging = false; if(!settingsPage&&performance!=null){performance.load(false);} status.setText(result); });
         });
     }
-    @Override protected void onDestroy() { worker.shutdown(); super.onDestroy(); }
+    @Override protected void onPause() { if(performance!=null)performance.pause();super.onPause(); }
+    @Override protected void onDestroy() { if(performance!=null)performance.pause();worker.shutdown(); super.onDestroy(); }
 }

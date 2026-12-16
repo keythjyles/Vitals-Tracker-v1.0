@@ -1,3 +1,4 @@
+import {performanceGrid} from './gs-performance-grid.mjs';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {widgetSummary,centralDay,midnightUtc} from './gs-performance-accounting.mjs';
 import {appendStarsReport,starsSummary} from './gs-performance-stars.mjs';
@@ -6,17 +7,22 @@ const eq=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&t
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const send=(res,status,data)=>{res.writeHead(status,headers);res.end(JSON.stringify(data));return true;};
 async function body(req,max=6e6){let raw='';for await(const c of req){raw+=c;if(Buffer.byteLength(raw)>max)throw Object.assign(Error('request_too_large'),{status:413});}try{return JSON.parse(raw||'{}');}catch{throw Object.assign(Error('invalid_json'),{status:400});}}
-export function createPerformanceExtra({store,authenticate,evidence,env=process.env,now=()=>new Date().toISOString()}){
+export function createPerformanceExtra({store,authenticate,evidence,facebookSource=null,env=process.env,now=()=>new Date().toISOString()}){
   const secret=env.GS_COMMAND_SESSION_KEY||env.PREVIEWLOCK_SETUP_KEY||'';
   const codes=new Map();
   const sign=v=>createHmac('sha256',secret).update('GS performance read only v2:'+v).digest('base64url');
-  const issue=()=>{const data=Buffer.from(JSON.stringify({scope:'performance.widget.read',expiresAt:Date.parse(now())+30*86400000,nonce:randomBytes(24).toString('base64url')})).toString('base64url');return data+'.'+sign(data);};
-  function readToken(req){const token=String(req.headers.authorization||'').replace(/^Bearer /,'');if(token.length>1500||!secret)return false;const [data,mac,extra]=token.split('.');if(extra||!data||!eq(mac,sign(data)))return false;try{const x=JSON.parse(Buffer.from(data,'base64url'));return x.scope==='performance.widget.read'&&x.expiresAt>Date.parse(now());}catch{return false;}}
+  const issue=(refresh=false)=>{const data=Buffer.from(JSON.stringify({scope:'performance.widget.read',refresh,expiresAt:Date.parse(now())+30*86400000,nonce:randomBytes(24).toString('base64url')})).toString('base64url');return data+'.'+sign(data);};
+  function readToken(req,needRefresh=false){const token=String(req.headers.authorization||'').replace(/^Bearer /,'');if(token.length>1500||!secret)return false;const [data,mac,extra]=token.split('.');if(extra||!data||!eq(mac,sign(data)))return false;try{const x=JSON.parse(Buffer.from(data,'base64url'));return x.scope==='performance.widget.read'&&(!needRefresh||x.refresh===true)&&x.expiresAt>Date.parse(now());}catch{return false;}}
   async function route(req,res,url){
-    const p=url.pathname,actor=authenticate(req),owner=actor?.kind==='owner';
+    const p=url.pathname,actor=await authenticate(req),owner=actor?.kind==='owner';
     if(p==='/api/gs-performance/widget'&&req.method==='GET'){
       if(!owner&&!readToken(req))return send(res,401,{error:'unauthorized'});
-      return send(res,200,widgetSummary(await store.read(),now(),{platform:url.searchParams.get('platform')||'',publicationId:url.searchParams.get('publicationId')||''}));
+      const snapshot=await store.read();return send(res,200,{...widgetSummary(snapshot,now(),{platform:url.searchParams.get('platform')||'',publicationId:url.searchParams.get('publicationId')||''}),grid:performanceGrid(snapshot,now(),url.searchParams.get('platform')||'')});
+    }
+    if(p==='/api/gs-performance/widget/refresh'&&req.method==='POST'){
+      if(!owner&&!readToken(req,true))return send(res,403,{error:'refresh_pairing_required'});
+      if(!facebookSource)return send(res,503,{error:'facebook_source_unavailable'});
+      return send(res,200,await facebookSource.collect({force:true}));
     }
     if(p==='/api/gs-performance/widget/pair'&&req.method==='POST'){
       if(!owner||!secret)return send(res,403,{error:'owner_required'});
@@ -25,7 +31,7 @@ export function createPerformanceExtra({store,authenticate,evidence,env=process.
       for(const [k,v] of codes)if(v.expire<Date.parse(now()))codes.delete(k);
       if(codes.size>=100)return send(res,429,{error:'too_many_pairings'});
       const code=randomBytes(32).toString('base64url'),expire=Date.parse(now())+300000;
-      codes.set(createHash('sha256').update(code).digest('hex'),{challenge:b.challenge,expire});
+      codes.set(createHash('sha256').update(code).digest('hex'),{challenge:b.challenge,expire,refresh:b.refresh===true});
       return send(res,201,{code,expiresAtUtc:new Date(expire).toISOString()});
     }
     if(p==='/api/gs-performance/widget/exchange'&&req.method==='POST'){
@@ -34,7 +40,7 @@ export function createPerformanceExtra({store,authenticate,evidence,env=process.
       const key=createHash('sha256').update(b.code).digest('hex'),record=codes.get(key);
       if(!record||record.expire<Date.parse(now())||!eq(record.challenge,createHash('sha256').update(b.verifier).digest('base64url')))return send(res,403,{error:'pair_exchange_expired_or_invalid'});
       codes.delete(key);
-      return send(res,201,{token:issue(),expiresAtUtc:new Date(Date.parse(now())+30*86400000).toISOString()});
+      return send(res,201,{token:issue(record.refresh),expiresAtUtc:new Date(Date.parse(now())+30*86400000).toISOString()});
     }
     if(!p.startsWith('/api/gs-performance/'))return false;
     const shotResolve=p.match(/^\/api\/gs-performance\/screenshots\/([a-f0-9]{64})\/resolve$/);
