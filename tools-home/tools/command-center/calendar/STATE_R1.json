@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 910,
+  "revision": 911,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31088,7 +31088,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T01:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r130-20261216-012700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -31110,7 +31110,19 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded engineering recovery only; actual primary owner PAUSED, improvement state activeChange null; no provider mutation or competing implementation."
+      "scope": "Bounded engineering recovery only; actual primary owner PAUSED, improvement state activeChange null; no provider mutation or competing implementation.",
+      "result": "Bounded read-only recovery completed. Required separate board check-in was blocked by the tool safety gate; no delivery or retry claimed.",
+      "blockers": [
+        "Separate check-in write unavailable in this execution; no new repair transaction authorized."
+      ],
+      "nextCondition": "Reconcile original check-in path and supported permission before any subsequent submission. Preserve all existing holds.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
