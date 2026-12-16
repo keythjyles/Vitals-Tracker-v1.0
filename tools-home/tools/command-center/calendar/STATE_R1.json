@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1052,
+  "revision": 1053,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39643,6 +39643,61 @@
         "spending": 0
       },
       "rollback": "Remove only exact appended note with fresh CAS, retain original claims, unrelated records and monotonic revision."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T231851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "8219c204-d1d0-832d-812b-d031fd8ca69b",
+      "observedAt": "2026-12-16T23:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "d25b41736a6ae089f5fc7ca10eed87bae4090e5e",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T22:23:26.000Z",
+      "heldLaterSlots": 54,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+      "libraryVersion": "1.1.0",
+      "methodUse": "Recovery-only: preserve original uncertain effects, distinguish prior independently verified work from new delivery; no new media or DONE claim. Live Command endpoint unavailable; source fallback read.",
+      "calendar": {
+        "domainsRead": 5,
+        "instances": 25,
+        "nextPages": 0,
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownVersion": "\"3594233534592702\"",
+        "ownContractMatched": true,
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "coordinatorBarrier": "RECONCILE",
+        "dispatch": "WITHHELD: unresolved original effects and prior inline-only route",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2710.812,
+        "privateCheckpoint": "Readable private register, original effect journal not established; prior conditional write rejected. No repeated write attempted; sanitized fallback only.",
+        "improvementStateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "activeChange": null,
+        "commercial": "DadX and commercial milestone blobs unchanged; earlier independent 30 listing/public checkout path acceptance preserved, actual funding and fulfillment unverified. No new marketplace acceptance.",
+        "efficiency": "29 GitHub file retrievals before write, 15 distinct paths, 14 repeated reads (including avoidable oversized output and required fresh CAS); ledger 2074772 characters. Work credit consumption unknown.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing coordinator reconcile original effects. Propose compact durable per-claim receipts with independent reviewer and crash-recovery acceptance before rollout; no competing implementation.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact appended note with fresh CAS and monotonic revision; preserve all claims and unrelated records."
     }
   ],
   "targetDispatches": {
