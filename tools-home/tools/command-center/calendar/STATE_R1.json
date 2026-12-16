@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1040,
+  "revision": 1041,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35338,7 +35338,7 @@
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T21:32:06Z",
       "leaseUntil": "2026-12-16T21:52:06Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -35355,7 +35355,40 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-16T20:27:00Z",
-      "nativeRunLimit": "Current execution context supplies no native run ID; not invented."
+      "nativeRunLimit": "Current execution context supplies no native run ID; not invented.",
+      "completedAt": "2026-12-16T21:35:00Z",
+      "result": "Bounded read-only verification completed: post-cockpit deployment 86 new-instance memory samples peak274.6MiB/latest235.7MiB of512; 56 HTTP200, 3 HTTP404, zero HTTP502 through21:32:06Z; filtered first event page shows no failures or restarts, pagination incomplete. Current Command authority and catalog observed; prior check-in verified. No new reviewed candidate assigned, no competing effects.",
+      "blockers": [
+        "Original storage/resources/recovery effect journals RECONCILE",
+        "No new reviewed assigned candidate",
+        "Full event pagination and current policy section coverage not confirmed"
+      ],
+      "nextCondition": "Original owners reconcile exact original journals and provide reviewed assigned candidate; no uncertain replay.",
+      "observations": {
+        "boardReadJob": 153821109945,
+        "boardRev": "01662c66f405d890000000338214c31",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "improvementRevision": 174,
+        "activeChange": null,
+        "ownDefect": "Object.keys applied to policy string generated massive output; repeated board/metrics reads; bound fields and type-check before serialization. Savings unmeasured."
+      },
+      "boardReceipt": {
+        "eventId": "gs002-checkin-20261216-213206",
+        "sourceCommit": "b983b1aa98c6eb3e5db254f6d724326e54a48495",
+        "requestBlob": "4235d33742f3984c576154fa45bfac6b8a7bfc0b",
+        "requestReadbackVerified": true,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "deployment": 0
+      }
     }
   },
   "dispatches": {
