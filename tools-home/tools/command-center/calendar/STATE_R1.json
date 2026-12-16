@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 896,
+  "revision": 897,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33160,6 +33160,60 @@
         "publication": 0,
         "spending": 0,
         "dispatches": 0
+      }
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T001851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "5be5286f-84c8-8321-a121-b4e98e02dbe7",
+      "observedAt": "2026-12-16T00:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-15T23:23:26.000Z",
+      "heldLaterSlots": 31,
+      "sourceStateBlob": "ef4d83e456952dba9970a3f83f2ac1e74465fc09",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Current policy, calendar recovery protocol and applicable delivery/cover/narration methods read. Retained original action-wide barrier, no replay, no release or spending. Direct Command read unavailable; connected GitHub fallback, no board writer attestation.",
+      "scan": {
+        "allFiveDomainsRead": true,
+        "windowFrom": "2026-12-13T23:00:00Z",
+        "windowThrough": "2026-12-16T00:18:51Z",
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261215",
+        "ownEventVersion": "\"3594233534592702\"",
+        "ownCursorNotAdvanced": true,
+        "scope": "Bounded scan covers saved resources cursor; not full historical coverage for all domains. Own event confirmed private and contract matched."
+      },
+      "recovery": {
+        "coordinatorLastRun": "218299d3-017c-8331-b3dd-d1792dd0e16f",
+        "nativeCompletedAt": "2026-12-15T23:38:36.146716Z",
+        "dispatch": "WITHHELD_RECENT_NATIVE_COMPLETION"
+      },
+      "observations": {
+        "completedRunsIn25RecordWindow": 24,
+        "elapsedSeconds": 2308,
+        "windowNotLifetime": true,
+        "sharedOperationsModifiedAt": "2026-12-15T05:46:39.765Z",
+        "targetedOriginalCheckpointRead": "Primary Docs read succeeded; 1965 paragraphs, extracted matching recovery notes but no verified original effect journal. Prior quota error not reproduced. No write attempted.",
+        "improvementStateBlob": "2686e56fd2823930fab8cb0c76cc9e44b77a6614",
+        "activeChange": null,
+        "latestRepair": "R3 V3 rolled back; current coordinator reports 57-file private recovery archive, independent board read and separate GS Gmail connection required. Owner action already surfaced in coordinator result; no repeat notice.",
+        "dadXLastCoordinatorEvidence": "Historical Dec14 23:37:55Z ledger: 30 public available listings; 8 Printify funding unverified. No fresh checkout or order.",
+        "commercial": "Existing M4 critical and verified L2 routes retained. No new commercial poll while original action blocked.",
+        "gitHubFileReadsBeforeCheckpoint": 22,
+        "repeatedFileReads": 7,
+        "actualBillingSavings": "UNKNOWN",
+        "newOwnerIntervention": 0
+      },
+      "nextCondition": "Existing coordinator/Engineering: locate and reconcile exact original effect journal without replay; independently review a durable receipt finalization route separate from failing document dependency, preserving original uncertainty and rollback. Coordinator may inspect sanitized note; actual acknowledgment unverified. No competing rollout.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
       }
     }
   ],
