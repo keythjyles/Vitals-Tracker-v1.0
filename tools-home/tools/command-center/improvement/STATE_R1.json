@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 173,
-  "activeChange": "GS-COCKPIT-UI-20261216-D885ED8E",
+  "revision": 174,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -1751,7 +1751,7 @@
       "problemRef": "Livewebcockpitwaslimitedtothresholded12rows,largewrappedmobilecards,withoutresizablegrid/detail/watchfeatures; ownerwantsatleastTop10andadjustableALL,currentmovementpercentages,pinnednewrelease,collapsedcompactUI",
       "observedAt": "2026-12-16T19:37:45.602Z",
       "leaseUntil": "2026-12-16T21:37:45.602Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -1820,6 +1820,29 @@
             "executionRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/49890348165",
             "effectIntentRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#releaseIntent",
             "releaseCondition": "Wait for all4 exact-main checks, verify commit_ignored and no automatic deployment, then ONE targeted API deployment of only srv-dberk21srm7s73d4kqr0; reconcile any uncertain result before retry."
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-16T20:10:14.199Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+            "readbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_LIVE_ACCEPTANCE_20261216_D885ED8E.json@fd26df4ae928d8c74e5421e569cbc6c44eb45b5d",
+            "executionRef": "Render dep-dchetg40916s73csko10 LIVE exact49783d3bf47b5cba2371cf60db2a073035d59662; normal signed-in browser default10/custom37/All304/card/watch and manual Refresh observed",
+            "monitorRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_LIVE_ACCEPTANCE_20261216_D885ED8E.json#postdeployHealth-and-events",
+            "independentReviewRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_INDEPENDENT_REVIEW_20261216_D885ED8E.json",
+            "sourceMainChecks": [
+              49891522335,
+              49891522308,
+              49891522880,
+              49891522321
+            ],
+            "limits": "No material unresolved acceptance limit for this web scope. Physical APK and original mail/recovery constraints remain separate and preserved.",
+            "independentLiveConcurrenceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_LIVE_INDEPENDENT_CONCURRENCE_20261216_D885ED8E.json",
+            "independentLiveConcurrenceSha256": "01c6cb0086552144c7c75051c34954fa839e807d1aa6c803d084c3a4c5032445",
+            "freshIndependentHealth": "2026-12-16T20:09:10.859Z: NORMAL24.6%,0deferrals,304ready/noerror/sameboot"
           }
         }
       ],
