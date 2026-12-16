@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1016,
+  "revision": 1017,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38209,6 +38209,68 @@
         "spending": 0
       },
       "rollback": "Remove exact note only under fresh CAS preserving intervening changes, original claims and receipts."
+    },
+    {
+      "id": "gs05-health-20261216-174231",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "observedAt": "2026-12-16T17:43:44.528Z",
+      "status": "BLOCKED_CURRENT_BOARD_READ_DUE_UNCLAIMED",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "61222a46ea315ce6f45a794d8bab0734c36742a7",
+        "revision": 158,
+        "activeChange": "GS-COMMAND-MEMORY-RECOVERY-20261216-D885ED8E",
+        "stage": "CANARY",
+        "candidateSha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+        "review": "Already independently reviewed by existing /root/recovery_review; no role05 assignment or self-review. Live canary acceptance pending."
+      },
+      "scan": {
+        "from": "2026-12-16T15:47:01Z",
+        "through": "2026-12-16T17:42:31Z",
+        "complete": true,
+        "eventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
+        "eventVersion": "\"3594233525727486\"",
+        "latestElapsed": "2026-12-16T16:47:00.000Z",
+        "dueKey": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-16T16:47:00.000Z",
+        "existingClaim": null,
+        "cursorUnchanged": true
+      },
+      "boardRead": {
+        "commit": "71847d73aa5896a2f1317438ef304144388c6259",
+        "run": 49862669909,
+        "job": 153651486621,
+        "status": 502,
+        "error": "board_snapshot_unavailable",
+        "postAttempts": 0,
+        "outcome": "NOT_ATTEMPTED",
+        "retryAllowed": false
+      },
+      "priorCheckin": {
+        "event": "gs05-health-checkin-20261216-164507",
+        "requestBlob": "6004207806c80954a60724ad1d82dfb4e7f0fc3c",
+        "delivery": "UNKNOWN_NOT_RETRIED"
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-health-checkin-20261216-174231",
+        "checkinCommit": "c1c550a484401de265319be94f0debdf4f7250f8",
+        "delivery": "PENDING_READBACK"
+      },
+      "actualUse": "Repository instructions, current methods and grid requirements, live exact Calendar instance, improvement candidate state and original coordinator RECONCILE barrier inspected. Actual new board snapshot failed; no live acknowledgment or substantive provider work. No duplicate original request or advertising/spending/publication.",
+      "nextCondition": "Existing owner completes already reviewed memory recovery; verify current live authority and original receipt before proceeding; no new consent or owner work.",
+      "effects": {
+        "analyticsQueries": 0,
+        "dispatches": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact appended note with fresh CAS, preserving all other changes."
     }
   ],
   "targetDispatches": {
