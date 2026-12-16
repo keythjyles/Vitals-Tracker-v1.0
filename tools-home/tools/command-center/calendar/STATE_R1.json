@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1050,
+  "revision": 1051,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35635,7 +35635,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T22:48:16.741Z",
       "leaseUntil": "2026-12-16T23:08:16.741Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -35671,13 +35671,73 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "documentId": "1RKORs9kOXrJE1A7GqvYvzMnUZAtB5Rp-LFGyuNfFU8w"
       },
       "scope": "FB/IG only; private folder verified accessible again on designated account; no duplicate FB fallback or spend",
       "recovery": {
         "dispatchAttempted": false,
         "reason": "Prior coordinator uncertainty must remain reconciled by existing owner, no new dispatch."
-      }
+      },
+      "completedAt": "2026-12-16T22:49:13.877Z",
+      "sourceReceipt": {
+        "documentId": "1RKORs9kOXrJE1A7GqvYvzMnUZAtB5Rp-LFGyuNfFU8w",
+        "title": "GS05 private Metricool source 20261216T224816741Z",
+        "revision": "AIABs5_BDC1X4Ld07emomFj_Cg_Akt3OOKPcL4HHFTcH49n-thx51-w0vDYtrdeBmYCS0mwmPKnlHzEa_0JhI6lPzCpTzhCYFmkr0kmaFBc",
+        "started": "2026-12-16T22:48:16.741Z",
+        "observedAt": "2026-12-16T22:48:48.086Z",
+        "bytes": 627,
+        "sha256": "af2860aa082bdff725e9329315b437180df7f5a0d9a2cf5d5a23492cecdedb73",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "hashSelfTest": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0
+        }
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "EXISTING_DIRECT_COLLECTOR_NO_DUPLICATE_FALLBACK",
+          "freshPrivateMeasurements": null
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "revision": 174,
+        "activeChange": null,
+        "review": "No active eligible candidate; no independent PASS recorded.",
+        "actualUse": "Exact live Command via PUSH, policy/catalog read, registered calendar check and CAS claim; prior original receipts reconciled; exact private destination visibility reverified and one IG source saved and read back. No competing repair."
+      },
+      "result": "Previous folder metadata HTTP404 is no longer reproduced: exact original private folder accessible as sole owner; new private doc created and exact readback verified. Previous checkin and recovery message persisted/readback verified. IG feed remains empty, not zero views.",
+      "blockers": [
+        "Instagram source returned zero Reel records; actual metrics, tracker ingestion and independent delivery review remain unverified.",
+        "Fresh Facebook measurements and native advertising suspension not independently verified."
+      ],
+      "nextCondition": "Existing analytics source owner reconcile empty IG feed/intake; previous source-folder access recovery now observed, do not create replacement folder or broaden access. Preserve existing direct FB collector.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-224700",
+        "messageEvent": "gs05-source-folder-restored-20261216-224700",
+        "delivery": "INTENT_SAVED"
+      },
+      "rollback": "Fresh CAS only; preserve original source/receipts, no replay of external effect."
     }
   },
   "dispatches": {
