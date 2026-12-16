@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 166,
-  "activeChange": "GS-APP-CAPACITY-20261216-D885ED8E",
+  "revision": 167,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -1650,7 +1650,7 @@
       "problemRef": "Render evt-dchd6pnf3r2c73bost90 at18:07:34.708Z512Mi OOM; sequential30s app polling reloads full31.7MB state",
       "observedAt": "2026-12-16T18:14:35.074Z",
       "leaseUntil": "2026-12-16T20:14:35.074Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -1716,6 +1716,19 @@
             "readbackRef": "Exactmainf0e7d1ce/tree034fcc96 with43hashesmatch; newdep-dchdta29lscs73c1kjk0 LIVE18:56:58.539Z on unchanged512Mi/singleinstance; currentfilea8dee99f/2843metrics,128484Bcockpite5517fef/304rows; currentModel.archiveRev01662c4cfb617a30000000338214c31 matchesdrainedoriginal38,085,087Barchive metadata",
             "executionRef": "LiveownerbrowsermanualRefreshactuallyadvancedproviderobservation18:54:16.379→18:59:17Z anddisplayedtwofreshsignificantmovers152views/30.31VPMand75views/14.96VPM/+83%; /api/service-health andpublicCommand200,0deferrals,0servererrors; noforcedprovidercollection",
             "effectIntentRef": "GS-APP-CAPACITY-20261216-D885ED8E/complete-single-instance-rollout; samealready-canariedoneinstanceonly, existingcollectorcyclesplusindependent25minuteactualmonitorbeforeVERIFIED; noseconddeploy"
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-16T19:27:26.559Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+            "readbackRef": "Exactmainf0e7d1ce/tree034fcc96/43hashmatch; targeteddep-dchdta29lscs73c1kjk0 LIVE18:56:58.539217Z,same512Mi/0.5CPU/oneinstance. Currentfinal3,096,328B SHA f656309e6a7b1e0c7b85bf932deceba0e2ec323d11a4b54c243a914077d494ba; cockpit128,723B SHA775abf33f016c8d0ce3a8d23f554819b2d1fc305af754cd21c728c1e3d222be9; original38,085,087BarchiveRev01662c4cfb617a30000000338214c31 equalsactualmigrationandfreshpostdrainproviderreads.",
+            "executionRef": "FiveunforcednormalFBcollectioncycles18:58:56–19:19:28advancedactualobservations18:54:16.379→19:19:22.365,592newobservationspercyclewithsuccess/partial/success/partial/successpreserved.2843currentmetrics/max1pergroup/304rows.149actualnewcomparisonsmatchimmediatepriorcheckpointwith0mismatches. Owncheckin416c300c/run49879047434 persisted+readbacktrue; coordinatormessage578db571/run49881372223 persisted+readbacktrue; liveownerbrowsermanualRefreshverifiedsignificantmoversandquietfilmgrandtotals; exactpublicv5downloadhash0cbd352matchesreviewedAPK.",
+            "monitorRef": "Independent PASS_BOUNDED_LIVE_ACCEPTANCE improvement/review/APP_CAPACITY_LIVE_ACCEPTANCE_20261216_D885ED8E.json SHA6d715da8bb56feac8cbf00881c3873f506dca29d3d004b89ffab3541075aaff9 saved40660b58513e32a19600506f568baa2ac532a02f/exactreadbackadf91c3b.51/51HTTP200samples18:58:17.283–19:23:20.705Z span1503.422s,sameboot,0deferrals/0checkpointerrors; sampledconservativemax274.82MiB,serverobservedpeak298.88MiB,final184.82MiB; freshRendernoOOM/restart/newdeploy/planorinstancechange; finalhealth/publicboard/performancehealth200.",
+            "scope": "Currentmemory/appamplificationandlatest-onlyboundedcurrentmodelverifiedunderthiswindow. Originalarchiveandnonmetricclaims/receipts/ownerspreserved. PhysicalSamsungUpdate/behaviorunobservedandseparatelyOPEN; privateOpsTrash/originalcoordinatorRECONCILEandotherunresolvedlimitsunchanged. Usageislocalmemory/observedbodybytes,notaccountquota/ChatGPTcredits; noexternalalertemitterclaimed. Twononblockingtelemetrypolishitemsretainedinreview."
           }
         }
       ],
