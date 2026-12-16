@@ -1,0 +1,123 @@
+{
+  "schema": "GS-Independent-Reel-Inventory-Source-Review-1",
+  "reviewRef": "GS-PERFORMANCE-REEL-INVENTORY-PR135-5718B1E3",
+  "reviewerId": "/root/memory_review",
+  "reviewerRole": "Temporary independent code and synthetic-fixture reviewer",
+  "result": "PASS_SOURCE_SCOPE_AFTER_CORRECTIONS",
+  "reviewedAtUtc": "2026-12-16T13:29:18.913Z",
+  "candidate": {
+    "repository": "keythjyles/Vitals-Tracker-v1.0",
+    "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/135",
+    "baseCommit": "a18d7657a6d3073410766ca03efdf769c0cfbf11",
+    "reviewedImmutableHead": "27350df0918eb6e416f8d7ad8043cec2bdaa37dd",
+    "reviewedTree": "93deb08b45e6f0a43f1246b3a738569874286fcb",
+    "manifestDefinition": "SHA256 of compact UTF-8 JSON array [{path,bytes,sha256},...] in the displayed order",
+    "manifestSha256": "7e0bc0505a9717315b80d50373aa50571b31147cdf117b4b71a832f69fda19d9",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "bytes": 33273,
+        "sha256": "18975232e32fa15b9fe765a7deffc21e775457e91d14dce1a81a042d1265569b",
+        "gitBlobSha": "175e58c81349fe28f0098333cf78929fb459ded8"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "bytes": 48345,
+        "sha256": "e7953b7841b53141a1700105d9ec8418a7d565e5df013179c521e9b75da5096b",
+        "gitBlobSha": "b0dca3e3e5bf984ae5d9f4690e486a74aac429dd"
+      }
+    ],
+    "exactRemoteBinding": "The reviewer independently fetched both files and the Git commit at immutable head 27350df0 through the connected GitHub app. Each returned Git blob SHA equals git hash-object of the locally exercised bytes. Review is not bound to an intermediate source-only commit or stale PR metadata."
+  },
+  "scope": "Only the two Facebook source/test files versus base a18 are reviewed. Concurrent clipboard UI work is excluded. This is source acceptance, not evidence that the real Page grant supports GET video_reels.",
+  "priorFindings": {
+    "originalUnacceptedSourceSha256": "62d99fe41ace6f4e25d55222d36d77df6554dda0677e196a565e3545529ed7b9",
+    "originalUnacceptedManifestSha256": "66a942072cb4ae770cafa96cb9299c0aaaefbc39884ed2768800f404cd0cb0e0",
+    "items": [
+      {
+        "ref": "INVENTORY-VERIFIED-DATE-ERASURE",
+        "severity": "HIGH",
+        "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+        "reproduction": "An inventory-only video first saved a verified publication date. The next cached-owner poll overwrote it with null because the inventory provides no publication timestamp.",
+        "resolution": "mergeTarget retains the known publication date when new discovery omits it. Missing inventory descriptions also retain the known title. Independent repeated polls preserved both without refetching cached Video metadata; updated_time was not substituted."
+      },
+      {
+        "ref": "INVENTORY-SHARED-BUDGET-STARVATION",
+        "severity": "MEDIUM",
+        "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+        "reproduction": "Three synthetic slow inventory responses exhausted the existing 45s cycle before any known native metric request.",
+        "resolution": "Inventory has its own deadline of at most 5s or one fifth of the cycle budget, and GET timeouts are clamped to its remaining allowance. Independent fake elapsed-time reproduction stopped inventory after one slow response and still saved known native metrics. Production cycleBudgetMs remains 45000."
+      },
+      {
+        "ref": "INVENTORY-EXPIRED-CURSOR-STALL",
+        "severity": "MEDIUM",
+        "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+        "reproduction": "An expired persisted Reel cursor returned Graph 100 every cycle and was saved again unchanged, preventing head discovery.",
+        "resolution": "A qualifying error with a saved cursor permits one bounded head restart within the existing three-call loop. Independent reproduction requested expired_cursor then the head, measured the formerly missing fixture ID, cleared the old cursor, retained sanitized reset diagnostics, and used only one inventory request on the following healthy cycle."
+      }
+    ]
+  },
+  "independentValidation": {
+    "focusedSuite": {
+      "command": "node --test --test-reporter=dot tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "passed": 42,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "additionalRiskProbeGroups": {
+      "passed": 6,
+      "failed": 0,
+      "exitCode": 0,
+      "method": "Fresh Node process importing actual candidate source and the existing synthetic fixture prefix. Only synthetic request behavior/elapsed time was adjusted in memory; creator files were not edited.",
+      "coverage": [
+        "Repeated inventory-only polling retains the actual publication date; when description is omitted it also retains the known title. Metadata edit time never becomes publication time.",
+        "The original slow-inventory elapsed-time reproduction now stops additional inventory pages, labels the inventory budget error, and still records actual fixture metrics for the already-working video.",
+        "An expired cursor gets exactly one bounded head restart and reaches the formerly missing fixture ID; subsequent healthy polling does not repeat the stale cursor.",
+        "Of 150 registered fixture publications, 100 have actual view measurements and 50 remain unmeasured: pending rows have qty/source/scope null, no snapshots or ownership proof, and are excluded from totals. Measured total remains 10000. Later foreign-owner findings add no metrics/proof; newly attempted foreign IDs are not registered.",
+        "Authorization expiry and rate limits preserve backoff. Unsupported, permission-denied, null and oversized inventory responses preserve working post metrics as partial results with redacted error categories.",
+        "An empty inventory page advances by its validated cursor. Foreign paging URLs are never fetched; all synthetic calls stay on graph.facebook.com. Video creation metadata supplies the publication timestamp."
+      ],
+      "exactSourceAndTestHashesVerifiedAfterAllGroups": true,
+      "actualMetaRequests": false
+    },
+    "creatorReportedWiderValidation": {
+      "performanceCoreR2AndFacebookPassed": 63,
+      "independentlyRerunByThisReviewer": false
+    },
+    "hostedCiInspectedByThisReviewer": false
+  },
+  "sourceReviewFindings": [
+    "New inventory discovery uses the fixed numeric Page GET path, bounded calls and existing authorized Page token. No new scope, OAuth flow, publishing route or credential exposure is introduced.",
+    "Flat inventory IDs merge and deduplicate with existing Page publications and attachment discoveries; edit timestamps are not treated as publication timestamps.",
+    "Pending registrations survive paging and collection limits without generating zero views or claimed metric observations. A later normal pass must still verify ownership and obtain native metrics.",
+    "Unsupported or ungranted inventory reads remain visible partial diagnostics while existing working native metrics continue. Authorization expiry and rate limits retain their guarded failure path.",
+    "Existing Page identity, per-video ownership, native fb_reels_total_plays semantics, encrypted grant, CAS storage, single-flight collection, 100-video ceiling, 45s production deadline and normal 300s cadence are retained.",
+    "No outstanding material source defect found in this corrected exact candidate."
+  ],
+  "documentationAndCapability": {
+    "primaryGuide": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+    "documentationBasis": "The Get a List of Reels guide explicitly documents GET Page/video_reels. The generated edge reference contradicts it by describing reading as unavailable.",
+    "actualCurrentGrantGetCapability": "UNOBSERVED",
+    "missingRealReelsRecovered": "UNOBSERVED",
+    "meaning": "Synthetic success proves implementation behavior only. The existing release owner must observe the real endpoint/authorization result, verify the known missing Reel IDs and ownership, and save real metric/grid receipts. No scope expansion is inferred."
+  },
+  "limits": [
+    "This review does not establish complete historical inventory or that every stored video receives a new reading every five minutes; paging, the 100-video selection cap, provider latency and time budgets remain bounded.",
+    "Unknown registrations are metadata, not measured videos. Their grid quantities remain unavailable and excluded. Existing pending metadata can remain after a later foreign-owner finding, without receiving metric or ownership proof.",
+    "Explicit provider descriptions may update labels. Only missing metadata retention is covered here; immutable canonical titles are not promised.",
+    "No actual Meta GET, production collection, live Page lookup, provider mutation, deployment, visual phone or physical Android acceptance was performed by this reviewer.",
+    "Merge onto newer main must retain the exact reviewed two-file bytes; final hosted checks, owned serialized release and live-provider acceptance remain separate."
+  ],
+  "readiness": "PASS for the exact corrected source manifest. Ready for the existing source owner to continue its authorized serialized workflow; no competing claim, deployment or additional owner approval is created.",
+  "reviewerActions": {
+    "creatorSourceEdits": false,
+    "creatorTestEdits": false,
+    "oauthOrCredentialRetrieval": false,
+    "mergeOrDeployment": false,
+    "boardOrClaimMutation": false,
+    "newWorkerOrAgent": false,
+    "artifactWrittenOnly": "tools-home/tools/command-center/improvement/review/GS_PERFORMANCE_REEL_INVENTORY_PR135_REVIEW_5718B1E3.json",
+    "metaApiRequests": false,
+    "readOnlyGitHubSourceFetches": 3
+  }
+}
