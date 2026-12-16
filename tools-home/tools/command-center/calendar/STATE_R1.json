@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 937,
+  "revision": 938,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32094,7 +32094,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "a82621c7-48d4-8332-bd8f-b38235db76da",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T03:46:20.254Z",
       "claimTimeBasis": "Live Command observation; write follows",
       "leaseUntil": "2026-12-16T04:06:20.254Z",
@@ -32119,6 +32119,53 @@
         "coordinatorNativeRun": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
         "status": "in_progress",
         "dispatch": false
+      },
+      "completionTimeBasis": "Actual post-claim immutable request readback; exact completion timestamp not independently observed",
+      "result": "Current live batch 0 postable. Four independent AV correction reviews remain FIX; Strong Enough blocked by original private local-byte export and tested recipient download capability. Current policy and methods applied; no media or provider effects.",
+      "boardRead": {
+        "commit": "4f9b36106d1eb5b3ec2961a6f3719683820679dc",
+        "runId": 49712731958,
+        "jobId": 153136962704,
+        "rev": "01662b81c19bcbb0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "exactSourceMatch": true
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r140",
+        "commit": "6f72a32bf8b456f74e185166051815aca36f10ae",
+        "runId": 49703408578,
+        "jobId": 153106082341,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T02:39:46.957Z",
+        "independentBoardReceiptJob": 153136962704
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r141",
+        "commit": "a9f5f5cce309f27cfaefbca04edb0365c47a2a9f",
+        "blob": "954734881978fb8ba41d1e0a50ccb4d6e67faf69",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "improvement": {
+        "revision": 110,
+        "stateBlob": "cbe13e96944b03b6979a869dddd7d34e29c2d5c0",
+        "activeChange": "GS-PERFORMANCE-DIRECT-API-20261215-313DA3F8",
+        "finding": "Keyed batch projection TypeError and unbounded diagnostic output reproduced; bounded Object.values projection succeeded. Existing owner triage; no competing change."
+      },
+      "nextCondition": "Original creator or explicitly scoped existing role04 with demonstrated original local-byte-to-file_uri capability executes exact saved 22149 recipe/R127 package and verifies recipient download; bound independent reviewer resolves four AV gaps. Existing improvement owner triages type-safe projection finding without competing implementation. Reconcile R141 receipt under same ID; retain all stops and exact release holds.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "dispatch": 0,
+        "spend": 0,
+        "email": 0
       }
     }
   },
