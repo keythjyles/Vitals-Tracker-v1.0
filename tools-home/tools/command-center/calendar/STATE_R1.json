@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 990,
+  "revision": 991,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31931,7 +31931,7 @@
       "reconciledAt": "2026-12-16T03:46:06.185Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "RECONCILE",
       "claimId": "coord-calendar-recovery-20261216-031758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -31951,7 +31951,15 @@
         "through": "2026-12-16T03:33:49Z",
         "complete": true
       },
-      "scope": "Bounded coordination and mail health, no replay."
+      "scope": "Bounded coordination and mail health, no replay.",
+      "reconciliation": {
+        "observedAt": "2026-12-16T14:04:16Z",
+        "nativeRunId": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "nativeStatus": "no_update",
+        "nativeCompletedAt": "2026-12-16T04:01:25.382640Z",
+        "evidence": "Original expected coordinator check-in path returned 404; earlier 02:17:58 check-in independently verified, not the original 03:17:58 claim. Private source Docs read returned 429; actual original external effects unknown.",
+        "nextCondition": "Reconcile original private/provider and board receipts; action-wide barrier remains; no redispatch or replacement."
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-16T03:37:00.000Z": {
       "claimId": "distribution-calendar-20261216-033700",
@@ -33998,6 +34006,23 @@
         },
         "receipts": {}
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-16T09:00:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "coord-self-eval-daily-20261216-b20f6597",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "nativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+      "claimedAt": "2026-12-16T14:04:16Z",
+      "leaseUntil": "2026-12-16T14:24:16Z",
+      "providerEventId": "7da3d4c1f0e5474e91a4a5debd431560_20261216T090000Z",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-16T03:00:00-06:00",
+      "slotStartUtc": "2026-12-16T09:00:00.000Z",
+      "inputEventVersion": "\"3594537119387870\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "6046145e61bc235c38cc3848fad8651e258a46c7",
+      "scope": "Daily review; existing unresolved recovery claim retained; no provider sends or competing rollout."
     }
   },
   "dispatches": {
