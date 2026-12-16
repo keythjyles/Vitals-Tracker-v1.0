@@ -8,9 +8,11 @@ export const FACEBOOK_REEL_SOURCE='facebook_graph:fb_reels_total_plays:'+FACEBOO
 export const FACEBOOK_SCOPES=Object.freeze(['pages_show_list','pages_read_engagement','read_insights','pages_manage_engagement','pages_read_user_content']);
 const GRAPH='https://graph.facebook.com/'+FACEBOOK_GRAPH_VERSION+'/', SCHEMA='GS-Performance-Facebook-Connection-1';
 const COOKIE='__Host-gs-performance-facebook', PREFIX='gs-performance-facebook.';
-// Modest catalogs can refresh together; the existing wall-clock deadline still
-// bounds each pass. Larger inventories retain the rotating cursor.
-const MAX_VIDEOS_PER_CYCLE=100;
+// Fixed read batches reduce transport latency, not provider quota usage. The
+// deadline and rotating cursor still bound catalogs larger than one pass.
+const MAX_VIDEOS_PER_CYCLE=300,MAX_BATCH_READS=50;
+const VIDEO_FIELDS='id,from,title,description,created_time,permalink_url,length';
+const REEL_METRICS='fb_reels_total_plays,post_video_view_time,post_video_avg_time_watched,post_video_followers';
 const numericId=v=>typeof v==='string'&&/^\d{5,40}$/.test(v);
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -21,6 +23,18 @@ class FacebookError extends Error{constructor(code,status=502,retryAfterSeconds=
 const fail=(code,status,retry)=>{throw new FacebookError(code,status,retry);};
 const safe=e=>e instanceof FacebookError?e.message:'facebook_source_unavailable';
 const cursor=v=>typeof v==='string'&&v.length<=4096&&/^[A-Za-z0-9_+/=.-]+$/.test(v)?v:null;
+
+// Reel inventory is flat; unlike Page posts, it has no attachment targets.
+// updated_time is an edit time, not proof of when the video was published.
+export function facebookReelTargets(reels){
+ if(!Array.isArray(reels)||reels.length>1000)fail('facebook_reel_inventory_invalid');
+ const found=new Map();
+ for(const reel of reels){
+  if(!numericId(reel?.id))continue;
+  found.set(reel.id,{videoId:reel.id,title:typeof reel.description==='string'&&reel.description.trim()?reel.description.slice(0,1000):null,publishedAtUtc:null,publicationUrl:'https://www.facebook.com/reel/'+reel.id});
+ }
+ return [...found.values()];
+}
 
 // Follow only same-provider attachment targets, never arbitrary paging URLs.
 export function facebookVideoTargets(posts){
@@ -77,27 +91,67 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   const appSecret=env.GS_FACEBOOK_APP_SECRET||env.FACEBOOK_APP_SECRET||env.META_APP_SECRET||value.app?.secret;
   return numericId(String(appId||''))&&typeof appSecret==='string'&&/^[a-fA-F0-9]{32,128}$/.test(appSecret)?{id:String(appId),secret:appSecret}:null;
  }
- async function jsonResponse(response){
-  if(Number(response.headers.get('content-length'))>1048576)fail('facebook_response_too_large');
-  const chunks=[];let bytes=0;
-  if(response.body)for await(const chunk of response.body){bytes+=chunk.byteLength;if(bytes>1048576)fail('facebook_response_too_large');chunks.push(Buffer.from(chunk));}
-  const text=Buffer.concat(chunks).toString('utf8');
-  let data;try{data=JSON.parse(text);}catch{fail('facebook_response_invalid');}
-  if(!response.ok||data.error){
-   const code=Number(data.error?.code),retry=Math.min(21600,Math.max(60,Number(response.headers.get('retry-after'))||300));
-   if(response.status===429||[4,17,32,613,80001].includes(code))fail('facebook_rate_limited',429,retry);
-   if(response.status===401||code===190)fail('facebook_authorization_required',401);
-   if(response.status===403||[10,200,283].includes(code))fail('facebook_permission_required',403);
-   if(code===100)fail('facebook_metric_or_object_unavailable',422);
-   fail('facebook_request_failed',502);
+ function responseError(status,data,retryAfter){
+  if(status>=200&&status<300&&!Object.hasOwn(data,'error'))return null;
+  const code=count(data.error?.code),seconds=typeof retryAfter==='string'||typeof retryAfter==='number'?Number(retryAfter):NaN,retry=Math.min(21600,Math.max(60,seconds||300));
+  if(status===429||[4,17,32,613,80001].includes(code))return new FacebookError('facebook_rate_limited',429,retry);
+  if(status===401||code===190)return new FacebookError('facebook_authorization_required',401);
+  if(status===403||[10,200,283].includes(code))return new FacebookError('facebook_permission_required',403);
+  if(code===100)return new FacebookError('facebook_metric_or_object_unavailable',422);
+  return new FacebookError('facebook_request_failed',502);
+ }
+ function responseFailure(code,status,retryAfter){
+  const error=responseError(status,{},retryAfter);if([401,403,429].includes(error?.status))throw error;
+  fail(code);
+ }
+ function responseData(text,status,retryAfter,allowArray=false){
+  let data;try{data=JSON.parse(text);}catch{}
+  if(!data||typeof data!=='object'||(!allowArray&&Array.isArray(data))){
+   // An explicit failure status remains meaningful even if its body is absent
+   // or malformed. In particular, do not erase mandatory provider backoff.
+   responseFailure('facebook_response_invalid',status,retryAfter);
   }
+  const error=responseError(status,data,retryAfter);if(error)throw error;
   return data;
  }
+ async function jsonResponse(response){
+  const retry=response.headers.get('retry-after');
+  if(Number(response.headers.get('content-length'))>1048576)responseFailure('facebook_response_too_large',response.status,retry);
+  const chunks=[];let bytes=0;
+  try{if(response.body)for await(const chunk of response.body){bytes+=chunk.byteLength;if(bytes>1048576)responseFailure('facebook_response_too_large',response.status,retry);chunks.push(Buffer.from(chunk));}}
+  catch(e){if(e instanceof FacebookError)throw e;responseFailure('facebook_network_unavailable',response.status,retry);}
+  const text=Buffer.concat(chunks).toString('utf8');
+  return responseData(text,response.status,retry,true);
+ }
  async function graph(path,token,params={},config=null,timeoutMs=15000){
-  if(!/^(?:debug_token|me(?:\/(?:accounts|permissions))?|\d{5,40}(?:\/(?:published_posts|video_insights|insights))?)$/.test(path))fail('facebook_path_invalid',400);
+  if(!/^(?:debug_token|me(?:\/(?:accounts|permissions))?|\d{5,40}(?:\/(?:published_posts|video_reels|video_insights|insights))?)$/.test(path))fail('facebook_path_invalid',400);
   const q=new URLSearchParams(params);if(config?.secret)q.set('appsecret_proof',createHmac('sha256',config.secret).update(token).digest('hex'));
   let response;try{response=await request(GRAPH+path+'?'+q,{headers:{authorization:'Bearer '+token,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(timeoutMs)});}catch{fail('facebook_network_unavailable');}
   return jsonResponse(response);
+ }
+ // No caller-supplied methods, paths, parameters, tokens or arbitrary URLs can
+ // enter a subrequest. Metadata and the two existing metric sets are the entire
+ // batch surface; OAuth and Page authorization continue through direct reads.
+ async function graphBatch(ids,kind,token,config,timeoutMs){
+  if(!Array.isArray(ids)||!ids.length||ids.length>MAX_BATCH_READS||ids.some(id=>!numericId(id))||!['metadata','insights','primary'].includes(kind))fail('facebook_batch_invalid',400);
+  const params=kind==='metadata'?{fields:VIDEO_FIELDS}:{metric:kind==='primary'?'fb_reels_total_plays':REEL_METRICS,period:'lifetime'};
+  const batch=ids.map(id=>({method:'GET',relative_url:id+(kind==='metadata'?'':'/video_insights')+'?'+new URLSearchParams(params)}));
+  const body=new URLSearchParams({access_token:token,batch:JSON.stringify(batch),include_headers:'true'});
+  if(config?.secret)body.set('appsecret_proof',createHmac('sha256',config.secret).update(token).digest('hex'));
+  let data;
+  try{data=await jsonResponse(await request(GRAPH,{method:'POST',body,headers:{authorization:'Bearer '+token,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(timeoutMs)}));}
+  catch(e){if(e instanceof FacebookError)throw e;fail('facebook_network_unavailable');}
+  if(!Array.isArray(data)||data.length!==ids.length)fail('facebook_response_invalid');
+  // Meta returns one positional result per read, including null for unfinished
+  // items. Never compact the array or let one malformed item shift another ID.
+  return data.map(reply=>{
+   try{
+    if(reply===null)fail('facebook_batch_item_unavailable');
+    if(!reply||typeof reply!=='object'||!Number.isInteger(reply.code)||reply.code<100||reply.code>599)fail('facebook_response_invalid');
+    const retry=Array.isArray(reply.headers)?reply.headers.find(h=>typeof h?.name==='string'&&h.name.toLowerCase()==='retry-after')?.value:null;
+    return {data:responseData(typeof reply.body==='string'?reply.body:'',reply.code,retry)};
+   }catch(e){return {error:e instanceof FacebookError?e:new FacebookError('facebook_response_invalid')};}
+  });
  }
  async function exchange(params,config){
   let response;try{response=await request(GRAPH+'oauth/access_token',{method:'POST',body:new URLSearchParams({client_id:config.id,client_secret:config.secret,...params}),redirect:'error',signal:AbortSignal.timeout(15000)});}catch{fail('facebook_network_unavailable');}
@@ -200,44 +254,99 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   return value.selected?'connected':'choose_page';
  }
  async function status(){
-  try{const {value}=await load(),s=await store.read();return {configured:Boolean(app(value)),connected:Boolean(value.selected),page:value.selected?{id:value.selected.id,name:value.selected.name}:null,pages:value.pages.map(p=>({id:p.id,name:p.name})),needsPageSelection:value.pages.length>0&&!value.selected,requiredScopes:FACEBOOK_SCOPES,callbackUri:callback,lastRun:s.checkpoints.facebook_graph?.lastResult||null,error:connectionStatus,pageDiscovery:pageDiscovery?{...pageDiscovery}:null,reportingNote:'Reel plays include replays. Meta may delay reporting. Published-post discovery is a limited inventory, not the complete account history.'};}catch(e){return {configured:false,connected:false,error:safe(e),callbackUri:callback,requiredScopes:FACEBOOK_SCOPES};}
+  try{const {value}=await load(),s=await store.read();return {configured:Boolean(app(value)),connected:Boolean(value.selected),page:value.selected?{id:value.selected.id,name:value.selected.name}:null,pages:value.pages.map(p=>({id:p.id,name:p.name})),needsPageSelection:value.pages.length>0&&!value.selected,requiredScopes:FACEBOOK_SCOPES,callbackUri:callback,lastRun:s.checkpoints.facebook_graph?.lastResult||null,error:connectionStatus,pageDiscovery:pageDiscovery?{...pageDiscovery}:null,reportingNote:'Reel plays include replays. Meta may delay reporting. Reel inventory and published posts are combined; historical completeness must be reconciled against the Page.'};}catch(e){return {configured:false,connected:false,error:safe(e),callbackUri:callback,requiredScopes:FACEBOOK_SCOPES};}
  }
  async function runCollect({force=false}={}){
+  force=force===true;
   const started=new Date(clock()).toISOString(),state=await store.read(),cp=state.checkpoints.facebook_graph||{};
   if((force&&clock()-Date.parse(cp.lastRunUtc)<60000)||(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0)))return {source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',nextEligibleUtc:cp.nextEligibleUtc,errorCategory:cp.lastResult?.errorCategory||null};
-  const result={source:FACEBOOK_REEL_SOURCE,forced:force===true,status:'unavailable',requestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Published posts API inventory only; historical account completeness is not established.'};
+  const result={source:FACEBOOK_REEL_SOURCE,forced:force===true,status:'unavailable',requestCount:0,transportRequestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Reel inventory plus published posts; historical account completeness is not established.',reelInventory:{pages:0,discovered:0,more:false,errorCategory:null}};
   try{
    const {value}=await load(),config=app(value);if(!config)fail('facebook_app_setup_required',409);if(!value.selected)fail(value.pages.length?'facebook_choose_page':'facebook_authorization_required',401);
-   const page=value.selected,deadline=Date.now()+cycleBudgetMs;let budgetLimited=false,processed=0;
-   const call=async(path,params)=>{const remaining=deadline-Date.now();if(remaining<1)fail('facebook_cycle_budget');result.requestCount++;try{return await graph(path,page.token,params,config,Math.min(15000,remaining));}catch(e){if(Date.now()>=deadline)fail('facebook_cycle_budget');throw e;}};
+   const page=value.selected,deadline=Date.now()+cycleBudgetMs;let budgetLimited=false,processed=0,stopError=null;
+   const call=async(path,params,timeoutMs=15000)=>{const remaining=deadline-Date.now();if(remaining<1)fail('facebook_cycle_budget');result.requestCount++;result.transportRequestCount++;try{return await graph(path,page.token,params,config,Math.min(15000,remaining,Math.max(1,timeoutMs)));}catch(e){if(Date.now()>=deadline&&!(e instanceof FacebookError&&[401,403,429].includes(e.status)))fail('facebook_cycle_budget');throw e;}};
+   const callBatch=async(items,kind)=>{const remaining=deadline-Date.now();if(remaining<1)fail('facebook_cycle_budget');result.requestCount+=items.length;result.transportRequestCount++;try{return await graphBatch(items.map(item=>item.video.videoId),kind,page.token,config,Math.min(15000,remaining));}catch(e){if(Date.now()>=deadline&&!(e instanceof FacebookError&&[401,403,429].includes(e.status)))fail('facebook_cycle_budget');throw e;}};
    const identity=await call('me',{fields:'id,name'});if(String(identity.id)!==page.id)fail('facebook_wrong_page',403);
    const targets=new Map();
    for(const pub of state.publications)if(pub.platform==='facebook'&&pub.platformAccountId===page.id&&numericId(pub.nativePublicationId))targets.set(pub.nativePublicationId,{videoId:pub.nativePublicationId,title:pub.publicationTitle,publishedAtUtc:pub.publishedAtUtc,publicationUrl:pub.publicationUrl,previous:pub});
+   const mergeTarget=video=>{const old=targets.get(video.videoId),merged={...old,...video,title:video.title||old?.title||'Facebook Reel '+video.videoId,publishedAtUtc:video.publishedAtUtc||old?.publishedAtUtc||null};targets.set(video.videoId,merged);return merged;};
+   const reelTargets=new Map();let reelAfter=cursor(cp.reelsDiscoveryAfter),reelPaginationLimited=false;
+   // Discovery is additive; reserve the rest of the existing45s cycle for
+   // measurements even when the new inventory endpoint is slow.
+   const reelDeadline=Date.now()+Math.min(5000,cycleBudgetMs/5);
+   try{
+    for(let i=0;i<3;i++){
+     const remaining=reelDeadline-Date.now();if(remaining<1)fail('facebook_reel_inventory_budget');
+     let data;
+     try{data=await call(page.id+'/video_reels',{limit:'50',...(reelAfter?{after:reelAfter}:{})},remaining);}
+     catch(e){
+      if(['facebook_authorization_required','facebook_rate_limited','facebook_permission_required'].includes(e.message))throw e;
+      if(Date.now()>=reelDeadline)fail('facebook_reel_inventory_budget');
+      if(reelAfter&&e.message==='facebook_metric_or_object_unavailable'&&!result.reelInventory.cursorReset){reelAfter=null;result.reelInventory.cursorReset=true;result.reelInventory.cursorErrorCategory=safe(e);continue;}
+      throw e;
+     }
+     for(const video of facebookReelTargets(data.data))reelTargets.set(video.videoId,mergeTarget(video));
+     const more=Boolean(data.paging?.next),next=more?cursor(data.paging?.cursors?.after):null;
+     if(more&&!next)fail('facebook_reel_paging_invalid');
+     reelPaginationLimited=more;reelAfter=next;result.reelInventory.pages++;
+     if(!more)break;
+    }
+   }catch(e){
+    // An unavailable inventory read must not stop already-working metrics.
+    // Authentication expiry/rate limits still retain their normal backoff.
+    if(['facebook_authorization_required','facebook_rate_limited'].includes(e.message))throw e;
+    if(e.message==='facebook_cycle_budget')budgetLimited=true;
+    result.reelInventory.errorCategory=safe(e);reelPaginationLimited=true;
+   }
+   result.reelInventory.discovered=reelTargets.size;result.reelInventory.more=reelPaginationLimited;
    let after=cursor(cp.discoveryAfter),paginationLimited=false;
    for(let i=0;i<3;i++){
     let data;try{data=await call(page.id+'/published_posts',{fields:'id,message,created_time,attachments.limit(100){media_type,type,title,target,subattachments.limit(100){media_type,type,title,target}}',limit:'50',...(after?{after}:{})});}catch(e){if(e.message==='facebook_cycle_budget'){budgetLimited=true;break;}throw e;}
-    for(const video of facebookVideoTargets(data.data))targets.set(video.videoId,{...targets.get(video.videoId),...video});
+    for(const video of facebookVideoTargets(data.data))mergeTarget(video);
     paginationLimited=Boolean(data.paging?.next);after=paginationLimited?cursor(data.paging?.cursors?.after):null;
     if(paginationLimited&&!after)fail('facebook_paging_invalid');if(!after)break;
    }
-   const list=[...targets.values()].sort((a,b)=>a.videoId.localeCompare(b.videoId)),offset=Number.isSafeInteger(cp.videoOffset)?cp.videoOffset:0;
-   const selected=Array.from({length:Math.min(list.length,MAX_VIDEOS_PER_CYCLE)},(_,i)=>list[(offset+i)%list.length]);
+   const list=[...targets.values()].sort((a,b)=>a.videoId.localeCompare(b.videoId)),offset=list.length&&Number.isSafeInteger(cp.videoOffset)&&cp.videoOffset>=0?cp.videoOffset%list.length:0;
+   const selected=Array.from({length:Math.min(list.length,MAX_VIDEOS_PER_CYCLE)},(_,i)=>({video:list[(offset+i)%list.length],finished:false}));
    const collected=[],held=[];
-   for(const video of selected){
+   const priority=e=>({facebook_permission_required:1,facebook_authorization_required:2,facebook_rate_limited:3}[e?.message]||0);
+   const hold=(item,e)=>{item.finished=true;held.push({videoId:item.video.videoId,error:safe(e)});if(priority(e)>priority(stopError)||(priority(e)===3&&priority(stopError)===3&&e.retryAfterSeconds>stopError.retryAfterSeconds))stopError=e;};
+   const readBatch=async(items,kind)=>{
+    if(!items.length)return [];
+    try{return await callBatch(items,kind);}catch(e){if(e.message==='facebook_cycle_budget'){budgetLimited=true;return null;}return items.map(()=>({error:e}));}
+   };
+   const acceptInsights=(item,reply,fallback=null)=>{
+    if(reply.error){if(fallback&&reply.error.message==='facebook_metric_or_object_unavailable'){fallback.push(item);return;}hold(item,reply.error);return;}
     try{
-     // A shared post is not proof the embedded video belongs to this Page.
-     if(!video.previous?.facebookOwnershipVerifiedAtUtc||clock()-Date.parse(video.previous.facebookOwnershipVerifiedAtUtc)>86400000){
-      const meta=await call(video.videoId,{fields:'id,from,title,description,created_time,permalink_url,length'});
-      if(String(meta.id)!==video.videoId||String(meta.from?.id)!==page.id){held.push({videoId:video.videoId,error:'facebook_video_not_owned_by_selected_page'});processed++;continue;}
-      video.title=String(meta.title||meta.description||video.title).slice(0,1000);video.publishedAtUtc=iso(meta.created_time)||video.publishedAtUtc;video.durationSeconds=typeof meta.length==='number'&&meta.length>=0?meta.length:null;video.ownershipVerifiedAtUtc=new Date(clock()).toISOString();
-     }
-     let data;
-     try{data=await call(video.videoId+'/video_insights',{metric:'fb_reels_total_plays,post_video_view_time,post_video_avg_time_watched,post_video_followers',period:'lifetime'});}
-     catch(e){if(e.message!=='facebook_metric_or_object_unavailable')throw e;data=await call(video.videoId+'/video_insights',{metric:'fb_reels_total_plays',period:'lifetime'});}
-     const metrics=facebookReelMetrics(data);if(metrics.views===undefined){held.push({videoId:video.videoId,error:'facebook_views_not_returned'});processed++;continue;}
-     collected.push({video,metrics,observedAtUtc:new Date(clock()).toISOString()});processed++;
-    }catch(e){if(e.message==='facebook_cycle_budget'){budgetLimited=true;break;}if(['facebook_rate_limited','facebook_authorization_required','facebook_permission_required'].includes(e.message))throw e;held.push({videoId:video.videoId,error:safe(e)});processed++;}
+     if(!Array.isArray(reply.data.data))fail('facebook_response_invalid');
+     const metrics=facebookReelMetrics(reply.data);if(metrics.views===undefined)fail('facebook_views_not_returned');
+     collected.push({video:item.video,metrics,observedAtUtc:new Date(clock()).toISOString()});item.finished=true;
+    }catch(e){hold(item,e instanceof FacebookError?e:new FacebookError('facebook_response_invalid'));}
+   };
+   for(let start=0;start<selected.length;start+=MAX_BATCH_READS){
+    const chunk=selected.slice(start,start+MAX_BATCH_READS);
+    // A shared post is not proof of ownership. Only fresh, finite cached proof
+    // or exact metadata returned before insights can admit a video to that batch.
+    const unverified=chunk.filter(({video})=>{const verified=Date.parse(video.previous?.facebookOwnershipVerifiedAtUtc);return !Number.isFinite(verified)||verified>clock()||clock()-verified>86400000;});
+    const metadata=await readBatch(unverified,'metadata');if(!metadata)break;
+    metadata.forEach((reply,i)=>{
+     const item=unverified[i],video=item.video;if(reply.error){hold(item,reply.error);return;}
+     const meta=reply.data;
+     if(meta.id!==video.videoId||meta.from?.id!==page.id){hold(item,new FacebookError('facebook_video_not_owned_by_selected_page'));return;}
+     const title=typeof meta.title==='string'&&meta.title?meta.title:typeof meta.description==='string'&&meta.description?meta.description:video.title;
+     video.title=(typeof title==='string'?title:'Facebook Reel '+video.videoId).slice(0,1000);video.publishedAtUtc=iso(meta.created_time)||video.publishedAtUtc;video.durationSeconds=typeof meta.length==='number'&&Number.isFinite(meta.length)&&meta.length>=0?meta.length:null;video.ownershipVerifiedAtUtc=new Date(clock()).toISOString();
+    });
+    if(stopError)break;
+    const eligible=chunk.filter(item=>!item.finished),insights=await readBatch(eligible,'insights');if(!insights)break;
+    const fallback=[];insights.forEach((reply,i)=>acceptInsights(eligible[i],reply,fallback));
+    if(stopError)break;
+    const primary=await readBatch(fallback,'primary');if(!primary)break;
+    primary.forEach((reply,i)=>acceptInsights(fallback[i],reply));if(stopError)break;
    }
+   // A batch can finish later siblings while an earlier fallback is unfinished.
+   // Advance only the contiguous completed prefix, never the number of successes.
+   while(processed<selected.length&&selected[processed].finished)processed++;
+   const inventoryLimited=paginationLimited||reelPaginationLimited||budgetLimited||list.length>MAX_VIDEOS_PER_CYCLE||processed<selected.length;
    // All observations commit atomically through the existing durable CAS store.
    const written=await store.update(draft=>{let insertedSnapshots=0,discoveredPubs=0;
     const accountId='acct_fb_'+page.id;upsertAccount(draft,{accountId,platform:'facebook',displayName:page.name,externalAccountId:page.id,connectionStatus:'connected',sourceProvider:FACEBOOK_REEL_SOURCE,lastCheckedAtUtc:started});
@@ -252,11 +361,24 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
      for(const [metricName,metricValue]of Object.entries(metrics)){const inserted=appendMetricSnapshot(draft,{publicationId:pub.publicationId,observationTimestampUtc:observedAtUtc,providerReportingTimestampUtc:null,source:FACEBOOK_REEL_SOURCE,metricName,metricValue,metricScope:'facebook_specific',qualityStatus:'provider_delayed',sourceReference:'graph:'+FACEBOOK_GRAPH_VERSION+':page:'+page.id+':video:'+video.videoId+':lifetime:fb_reels_total_plays',unit:metricName.includes('seconds')?'seconds':'count'});if(inserted.inserted)insertedSnapshots++;}
      if(!existing)discoveredPubs++;
     }
-    draft.checkpoints.facebook_graph={...(draft.checkpoints.facebook_graph||{}),discoveryAfter:after,videoOffset:list.length?(offset+processed)%list.length:0,inventoryLimited:paginationLimited||budgetLimited,heldObjects:held};return {insertedSnapshots,discoveredPubs};
+    // Keep unmeasured inventory IDs across paging/budget boundaries. These are
+    // registrations only: no zero views, metric provenance or ownership proof.
+    // A later normal cycle must still verify the selected Page owns the video.
+    const attempted=new Set([...collected.map(r=>r.video.videoId),...held.map(r=>r.videoId)]);
+    for(const video of reelTargets.values()){
+     if(attempted.has(video.videoId)||draft.publications.some(p=>p.platform==='facebook'&&p.platformAccountId===page.id&&p.nativePublicationId===video.videoId))continue;
+     const productionId='prod_fb_'+page.id+'_'+video.videoId;
+     if(!draft.productions.some(p=>p.productionId===productionId))upsertProduction(draft,{productionId,title:video.title,assetVersion:'Unmapped'});
+     upsertPublication(draft,{publicationId:'pub_fb_'+page.id+'_'+video.videoId,productionId,accountId,platform:'facebook',platformAccountId:page.id,nativePublicationId:video.videoId,publicationTitle:video.title,publicationUrl:video.publicationUrl,publishedAtUtc:null,dataSource:FACEBOOK_REEL_SOURCE,collectionStatus:'active',versionLabel:'Unmapped',designation:'unclassified'});
+     discoveredPubs++;
+    }
+    draft.checkpoints.facebook_graph={...(draft.checkpoints.facebook_graph||{}),discoveryAfter:after,reelsDiscoveryAfter:reelAfter,videoOffset:list.length?(offset+processed)%list.length:0,inventoryLimited,heldObjects:held};return {insertedSnapshots,discoveredPubs};
    });
    Object.assign(result,written.result);
    if(written.receipt?.persisted!==true)fail('facebook_observation_write_unverified');
-   result.status=collected.length?(held.length||budgetLimited?'partial':'success'):'no_observations';result.observedAtUtc=collected.at(-1)?.observedAtUtc||null;result.held=held;result.inventoryLimited=paginationLimited||budgetLimited;result.budgetLimited=budgetLimited;connectionStatus=null;
+   result.status=collected.length?(held.length||inventoryLimited?'partial':'success'):'no_observations';result.observedAtUtc=collected.at(-1)?.observedAtUtc||null;result.held=held;result.inventoryLimited=inventoryLimited;result.budgetLimited=budgetLimited;connectionStatus=null;
+   // Preserve completed siblings and the cursor before applying provider backoff.
+   if(stopError)throw stopError;
   }catch(e){connectionStatus=safe(e);result.status=e.status===429?'rate_limited':e.status===401?'auth_expired':'error';result.errorCategory=safe(e);result.retryAfterSeconds=e.retryAfterSeconds||null;}
   const done=new Date(clock()).toISOString();
   const checkpoint=await store.update(draft=>{
@@ -265,7 +387,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
    // Normal cadence starts with the collection, while provider failures retain
    // their full delay from completion. The scheduler follows this saved due time.
    draft.checkpoints.facebook_graph={...old,failures,lastRunUtc:done,lastResult:result,nextEligibleUtc:new Date(Date.parse(failed?done:started)+seconds*1000).toISOString()};
-   draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,forced:force===true,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:result.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
+   draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,forced:force===true,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,transportRequestCount:result.transportRequestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:result.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
    return draft.checkpoints.facebook_graph.nextEligibleUtc;
   });
   result.nextEligibleUtc=checkpoint.result;
