@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 980,
+  "revision": 981,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33603,7 +33603,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T12:47:38.092Z",
       "leaseUntil": "2026-12-16T13:07:38.092Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -33636,11 +33636,83 @@
       "collectionIntent": {
         "started": "2026-12-16T12:47:38.092Z",
         "title": "GS05 private Metricool source 20261216T124738092Z",
-        "status": "CLAIMED",
+        "status": "PARTIAL_SOURCE_PRESERVED",
         "providerQueries": [
           "instagram"
         ],
-        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3"
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "documentId": "1uRU17z9VWRxYM7GUsp4u5i8JW7drjfhTApQQPonYCv4"
+      },
+      "completedAt": "2026-12-16T12:48:31.010Z",
+      "sourceReceipt": {
+        "documentId": "1uRU17z9VWRxYM7GUsp4u5i8JW7drjfhTApQQPonYCv4",
+        "title": "GS05 private Metricool source 20261216T124738092Z",
+        "revision": "AIABs5_YQs7na3P74KLsdkwSk1sVtHesqtmGfznpAOYc-_mUCPwmzzLmGD6SabqQCXbfea1kasLDmyLiyRXK7nz337jFBnCOAv93uJNB3Mk",
+        "started": "2026-12-16T12:47:38.092Z",
+        "observedAt": "2026-12-16T12:48:24.338Z",
+        "retrievedAtUtc": {
+          "instagram": "2026-12-16T12:48:24.338Z"
+        },
+        "rows": {
+          "facebook": null,
+          "instagram": 0
+        },
+        "queryCount": 1,
+        "bytes": 627,
+        "sha256": "69754e8581c7eae656d98395e7cc03905c05422ff526ddaca746d7c6c4c48557",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "providerAttempts": {
+        "facebook": {
+          "status": "NOT_REPEATED_KNOWN_OVERSIZE",
+          "reason": "Existing bound Page source rollout; prior identical full query rejected twice."
+        },
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "at": "2026-12-16T12:48:24.338Z",
+          "rows": 0
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null,
+        "reason": "No reliable comparative live source verification in this check."
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "stateBlob": "ee96a12d7bb336cf0d6ea83a9141b596bbfe4e6f",
+        "revision": 144,
+        "activeChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+        "stage": "ROLLOUT",
+        "review": "Existing independent source review; no new assigned role05 review. Actual live acceptance separate.",
+        "actualUse": "Current policy and method catalog read; exact due occurrence claimed; skipped known oversized query and original recovery barrier; one fresh IG attempt, private source verification as recorded."
+      },
+      "result": "Fresh Instagram response preserved privately with exact readback; no broader completion claim.",
+      "blockers": [
+        "Live FB collector steady-cycle acceptance remains pending; no duplicate implementation or oversized query.",
+        "Tracker ingestion and independent delivery review, native ad suspension unverified."
+      ],
+      "nextCondition": "Existing owner completes bound-page rollout and independent live-cycle acceptance; reconcile actual ingestion and original recovery claim before any replay.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-124700",
+        "delivery": "NOT_YET_SUBMITTED"
       }
     }
   },
@@ -37200,7 +37272,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-16T10:48:13.002Z",
+    "campaigns": "2026-12-16T12:47:21.807Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T12:27:48Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
