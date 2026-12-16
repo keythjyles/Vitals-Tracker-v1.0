@@ -6,6 +6,11 @@ const stamp=v=>v?new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',mon
 const keys=['title','qty','gain','growthPercent','vpm','vpmDeltaPercent'];
 const labels=['Title','Qty','Gain','Growth %','VPM','VPM Δ%'];
 const CACHE='gs-performance-grid-v3';
+const copyTitle=value=>{
+ const first=String(value??'').split(/\r\n?|\n|\u2028|\u2029/).find(line=>line.trim())||'—';
+ const chars=Array.from(first.replace(/\s+/gu,' ').trim());
+ return chars.length>64?chars.slice(0,63).join('').trimEnd()+'…':chars.join('');
+};
 
 export function createLiveGrid({api,onSelect=()=>{}}){
  let data=null,target=null,sizing=null,filter='',sort='gain',descending=true,facebook=null,loading=null,refreshing=null,notice='';
@@ -18,9 +23,9 @@ export function createLiveGrid({api,onSelect=()=>{}}){
  }
  function totals(selected){const counted=selected.filter(r=>r.excludedFromTotals!==true),known=counted.filter(r=>r.qty!==null),valid=counted.filter(r=>r.gain!==null),baseline=valid.reduce((s,r)=>s+r.previousQty,0),gain=valid.reduce((s,r)=>s+r.gain,0),aligned=new Set(valid.map(r=>r.baselineAtUtc+'|'+r.observedAtUtc));return {qty:known.length?known.reduce((s,r)=>s+r.qty,0):null,gain:valid.length?gain:null,growthPercent:baseline>0?100*gain/baseline:null,vpm:valid.length&&aligned.size===1&&valid.every(r=>r.vpm!==null)?valid.reduce((s,r)=>s+r.vpm,0):null};}
  const cells=r=>[r.title,number(r.qty),signed(r.gain),percent(r.growthPercent),number(r.vpm,2),r.deltaLabel||'—'];
- function copyText(){const selected=rows(),t=totals(selected);return ['GS Performance · '+stamp(data?.observedAtUtc),labels.join('\t'),...selected.map(r=>cells(r).join('\t')),['TOTAL · '+selected.length,number(t.qty),signed(t.gain),percent(t.growthPercent),number(t.vpm,2),'—'].join('\t'),data?.note||''].join('\n');}
- function fallback(text){const dialog=document.createElement('dialog');dialog.className='grid-copy-dialog';dialog.innerHTML='<label>Copy performance readings<textarea readonly></textarea></label><button type="button">Close</button>';dialog.querySelector('textarea').value=text;dialog.querySelector('button').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();const box=dialog.querySelector('textarea');box.focus();box.select();}
- async function copy(){const text=copyText();try{await navigator.clipboard.writeText(text);notice='Copied '+rows().length+' videos with their measurement time.';render();}catch{fallback(text);}}
+ function copyText(){const selected=rows(),t=totals(selected);return [labels.join('\t'),...selected.map(r=>[copyTitle(r.title),...cells(r).slice(1)].join('\t')),['TOTAL · '+selected.length,number(t.qty),signed(t.gain),percent(t.growthPercent),number(t.vpm,2),'—'].join('\t')].join('\n');}
+ function fallback(text){const dialog=document.createElement('dialog');dialog.className='grid-copy-dialog';dialog.innerHTML='<label>Copy grid<textarea readonly></textarea></label><button type="button">Close</button>';dialog.querySelector('textarea').value=text;dialog.querySelector('button').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();const box=dialog.querySelector('textarea');box.focus();box.select();}
+ async function copy(){const text=copyText();try{await navigator.clipboard.writeText(text);notice='Copied '+rows().length+' grid rows and the total.';render();}catch{fallback(text);}}
  function chart(selected){
   const valid=selected.filter(r=>r.gain!==null),height=Math.max(42,valid.length*18+20),max=Math.max(1,...valid.map(r=>Math.abs(r.gain)));
   if(!valid.length)return '<p class="grid-footnote">A gain chart appears after two matching API readings.</p>';
@@ -28,7 +33,7 @@ export function createLiveGrid({api,onSelect=()=>{}}){
  }
  function render(){
   if(!target)return;const selected=rows(),t=totals(selected);
-  target.innerHTML='<div class="grid-toolbar"><div role="group" aria-label="Platform filter">'+[['','All'],['facebook','FB'],['instagram','IG']].map(([value,label])=>'<button type="button" data-filter="'+value+'" aria-pressed="'+(filter===value)+'">'+label+'</button>').join('')+'</div><div><button type="button" data-copy>Copy</button><button type="button" data-share>Share</button></div></div>'+
+  target.innerHTML='<div class="grid-toolbar"><div role="group" aria-label="Platform filter">'+[['','All'],['facebook','FB'],['instagram','IG']].map(([value,label])=>'<button type="button" data-filter="'+value+'" aria-pressed="'+(filter===value)+'">'+label+'</button>').join('')+'</div><div><button type="button" data-copy aria-label="Copy grid">Copy</button><button type="button" data-share>Share</button></div></div>'+
    '<p class="grid-freshness" role="status">Readings: '+esc(stamp(data?.observedAtUtc))+(selected.some(r=>r.stale)?' · Older readings':'')+'</p>'+
    '<div class="grid-connection"><span>'+esc(facebook?.connected?'Facebook: '+facebook.page.name:facebook?.configured?'Connect Facebook to load current Reel data.':'Facebook API connection setup is needed.')+'</span> <button type="button" data-facebook>'+(facebook?.connected?'Facebook connection':'Connect Facebook')+'</button></div>'+
    '<div class="performance-table-container"><table class="performance-table" aria-label="Live performance grid"><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+labels.map((label,i)=>'<th scope="col" aria-sort="'+(sort===keys[i]?(descending?'descending':'ascending'):'none')+'"><button type="button" data-sort="'+keys[i]+'">'+label+'</button>'+(i<5?'<span role="separator" aria-label="Resize '+label+' column" data-divider="'+i+'" tabindex="0"></span>':'')+'</th>').join('')+'</tr></thead><tbody>'+selected.map(r=>'<tr class="'+r.platform+'"><td><button type="button" data-publication="'+esc(r.publicationId)+'" title="'+esc(r.title)+'">'+esc(r.title)+'</button></td>'+cells(r).slice(1).map((cell,i)=>'<td'+(i>=3?' class="velocity '+esc(r.direction)+'"':'')+'>'+esc(cell)+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr><th scope="row">TOTAL · '+selected.length+'</th><td>'+number(t.qty)+'</td><td>'+signed(t.gain)+'</td><td>'+percent(t.growthPercent)+'</td><td>'+number(t.vpm,2)+'</td><td>—</td></tr></tfoot></table></div>'+
