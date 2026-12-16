@@ -1,0 +1,105 @@
+{
+  "schema": "GS-Performance-Full-Grid-Independent-Review-2",
+  "atUtc": "2026-12-16T12:40:34.294273+00:00",
+  "reviewer": "/root/grid_reviewer \u2014 temporary independent reviewer; no permanent identity adopted",
+  "decision": "PASS_EXACT_CORRECTED_TWO_FILE_CANDIDATE_FOR_CANARY__LIVE_ALL_ELIGIBLE_ROWS_ACCEPTANCE_PENDING",
+  "baselineCommit": "54d271d174b3206645849f14ec673c45acc25700",
+  "candidateManifestSha256": "2552ea9191f91c93d56faa6f877a871143236d0c9a25e2d7bf898adb28c62c5d",
+  "manifestEncoding": "Compact UTF-8 JSON array of {path,bytes,sha256}, supplied order, no newline",
+  "files": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+      "bytes": 29138,
+      "sha256": "8474181488dd75087908effe157ad2c111898c18cf9e24725e7565c2a9815d2b"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "bytes": 40202,
+      "sha256": "86350caf8364099814843fe87571b1eb24c5b1d2b028ad5c26cec41e9e573e54"
+    }
+  ],
+  "findingResolution": {
+    "priorDecision": "FIX_REQUIRED_BUDGET_CURSOR_PROGRESS",
+    "priorManifestSha256": "4cc19d5ce1e2d70d0ff4cade8ac17ad1f94e394caac0a1d7affe083b488d22a5",
+    "priorReviewPath": "/workspace/scratch/f63b6c308200/GS_Performance_Full_Grid_Independent_Review_R1_FIX.json",
+    "priorReviewSha256": "b3fd32bbbceac3081095a00d7cc10c367717f33082001bac2f6fb9c12bbb2cd5",
+    "status": "FIXED_ON_THIS_EXACT_MANIFEST",
+    "independentRecheck": "Original controlled Date.now plus observation-clock51video budget/restart reproduction now passes: first pass only200000/offset1, next restarted pass saves200001/offset2. The older FIX artifact remains unchanged."
+  },
+  "sourceFindings": [
+    {
+      "severity": "PASS",
+      "scope": "Bounded batch coverage",
+      "finding": "Selection always starts at durable videoOffset and takes min(target count,100). A complete modest-catalog pass covers every target; partial and larger passes retain fair cursor progression."
+    },
+    {
+      "severity": "PASS",
+      "scope": "Existing controls",
+      "finding": "The provider request wall-clock deadline remains45seconds, with durable storage outside that interval. Existing Page/owned-video identity checks, five scopes, encryption, replay protection, optional-provider isolation, one timer, single-flight, backoff and manual minimum interval remain unchanged."
+    },
+    {
+      "severity": "PASS",
+      "scope": "Receipt metadata",
+      "finding": "Actual result and durable run receipt gain Boolean forced:force===true. This records the initiating call flag only; it does not identify an actor, assert a trigger origin, retroactively classify old runs, or relabel a shared in-flight run when another caller joins."
+    }
+  ],
+  "validation": {
+    "independentFocusedSuite": {
+      "command": "node --test gs-performance-facebook.test.mjs",
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "independentAdversarialCases": [
+      {
+        "case": "101video ceiling / durable rotation across restart",
+        "result": "PASS",
+        "evidence": "First pass100publications/offset100; next restarted pass reaches the previously omitted101st ID, total101publications/200view snapshots/offset99."
+      },
+      {
+        "case": "51video limited-budget progress across restart",
+        "result": "PASS",
+        "evidence": "Controlled wall-clock5second passes are partial with budgetLimited/inventoryLimited true; saved publications progress1\u21922 on distinct consecutive IDs and cursor1\u21922; no fabricated zeroes."
+      },
+      {
+        "case": "Exact forced metadata",
+        "result": "PASS",
+        "evidence": "Default initial actual run has forced:false. Later explicit force:true is recorded true in both result and durable receipt. Existing focused single-flight test preserves the original initiating run flag."
+      }
+    ],
+    "creatorFullServiceLog": {
+      "path": "/workspace/scratch/f63b6c308200/full-grid-service-tests-final.log",
+      "inspectedSummary": {
+        "tests": 549,
+        "pass": 549,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "provenance": "Creator execution log independently inspected; full suite not redundantly rerun by reviewer."
+    },
+    "baselineReproduction": {
+      "path": "/workspace/scratch/f63b6c308200/full-grid-before-reproduction.log",
+      "provenance": "Creator pre-fix54baseline51catalog reproduction preserved; prior independent cursor failure separately preserved."
+    }
+  },
+  "remainingAcceptance": [
+    "Required exact-head hosted CI and single targeted deployment readback",
+    "Two real non-forced collection cycles with current eligible native ID cohort all observed in each pass and real approximately300second per-Reel intervals",
+    "Reconcile incidental/forced/overlapping startup runs using actual receipt fields without inferring actor identity",
+    "Verify actual provider budget and inventory coverage rather than infer from status success",
+    "Complete historical account inventory remains unproved",
+    "Physical Android/Samsung acceptance remains unobserved",
+    "No full-app PASS"
+  ],
+  "effects": {
+    "reviewerProductSourceEdits": false,
+    "liveMetaGraphCalls": false,
+    "credentialAccess": false,
+    "permissionOrConfigChanges": false,
+    "mergesOrDeployments": false,
+    "testProviderRequests": "Isolated in-memory mocks only",
+    "localReviewArtifactWritten": true
+  }
+}
