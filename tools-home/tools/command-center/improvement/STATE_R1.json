@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 158,
+  "revision": 159,
   "activeChange": "GS-COMMAND-MEMORY-RECOVERY-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1553,7 +1553,7 @@
       "problemRef": "Verified 512Mi repeated OOM through evt-dchcj9vf3r2c73bo3v1g17:25:59Z;12.76MB ledger/31.66MB performance state; reproduced independent eight concurrent ledger downloads; settled mutex retains complete performance update result",
       "observedAt": "2026-12-16T17:31:11.021Z",
       "leaseUntil": "2026-12-16T19:01:11.021Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1605,6 +1605,18 @@
             },
             "canaryTarget": "PR138 exacthead73cdb5181493a84624d13308d55c9b9caa424d26/tree20d132885049e6bd607fbcacd061142383a41725; hostedruns49861099704/49861099332/49861099812/49861099870",
             "effectIntentRef": "OnlyisolatedhostedCI canary; requireall4PASS/exactmainbase/headbeforemergewith[skiprender]; thenverifymainignoredcommitandmanuallydeployONLYexistingsrv-dberk21srm7s73d4kqr0 withoutplan/settingschange; preservedsourcerollback4518fc84 andstoredhistories."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-16T17:43:35.610Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+            "readbackRef": "ExactGitHubtree20d132885049e6bd607fbcacd061142383a41725 equalslocallystaged7files and independentmanifest28e67c35. PR138 clean/head73cdb518/main4518fc84 freshchecked; independentd743bd59readback savedbb671853.",
+            "executionRef": "All4hostedcanaryPASS: Command49861099870,Studio49861099332,Clip49861099812,Lyric49861099704attempt2. OriginalLyric isolatedbrowserseconddeviceeditracefailurepreserved; reviewer dependencyexclusionproof616a8f23 saved3503e686; no source/testgateweakened. Local590/590service/92focused and independent84PASS.",
+            "effectIntentRef": "MergeONLYPR138expectedhead73cdb518 with[skip render]; verifyexactmaintree/ignoredcommit andunchangedGSplan/service; triggerONLYsrv-dberk21srm7s73d4kqr0 thenobserveactualnewdeployLIVE. Preservecanonicalstate/ledgers/schedules/privacy. Verifycurrentpublicboard andoriginalregistration/checkinoutcomesbeforeretrysameevents; independent15minruntimeacceptancebeforeresolution."
           }
         }
       ],
