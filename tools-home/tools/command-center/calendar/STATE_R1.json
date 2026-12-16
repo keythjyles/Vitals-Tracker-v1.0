@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 934,
+  "revision": 935,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31942,7 +31942,7 @@
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "nativeRunId": "2f3c6edf-77ec-8324-a9be-0d4a5e20286e",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T03:39:20.154Z",
       "claimTimeBasis": "Current live Command observation; commit time separate",
       "leaseUntil": "2026-12-16T03:59:20.154Z",
@@ -31959,7 +31959,117 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Accessible release monitor; previous evening window already attempted and blocked; reconcile exact first-film relaunch evidence without duplicate publication; preserve all release holds."
+      "scope": "Accessible release monitor; previous evening window already attempted and blocked; reconcile exact first-film relaunch evidence without duplicate publication; preserve all release holds.",
+      "completionTimeBasis": "Post-claim Metricool read and immutable check-in request readback; exact completion timestamp not independently observed",
+      "result": "Fresh accessible release monitor: 15 disabled drafts/31 pending destinations, zero enabled pending or registered approvals, all held UUIDs match. One earlier published row untouched. Reconciled exact signed first-film relaunch; fresh Dec15 Metricool YT/TT both rows[] (missing not zero). No new community window; native access gap unchanged.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 16,
+        "held": 15,
+        "priorPublished": 1,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED"
+      },
+      "community": {
+        "localDate": "2026-12-15",
+        "window": "NO_NEW_WINDOW",
+        "prior20": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN"
+      },
+      "relaunch": {
+        "scope": "Exact first-film monitoring only, not broad queue restoration",
+        "originalActorHandoffs": [
+          "relaunch-public-monitoring-handoff-20261216-7c1ddba7",
+          "relaunch-new-ids-analytics-20261216-7c1ddba7"
+        ],
+        "sourceSha256": "62df28f24df1d7cec22ba55e288949e07e1b7d1b89bb5266941cb98159c13be7",
+        "youtube": {
+          "id": "SNXfgyvup8Q",
+          "url": "https://www.youtube.com/shorts/SNXfgyvup8Q",
+          "originalActorReportedPublic": true,
+          "freshMetricoolRows": 0
+        },
+        "tiktok": {
+          "id": "7719724843297426702",
+          "url": "https://www.tiktok.com/@the.grill.sergeant/video/7719724843297426702",
+          "originalActorReportedPublic": true,
+          "freshMetricoolRows": 0
+        },
+        "nativeIndependentRead": "UNOBSERVED_BY_THIS_RUN",
+        "currentAudienceMetrics": "UNKNOWN"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "0a69683ff9fd904aff9c34ccafc538ff11dee12f",
+          "job": 153133755383,
+          "rev": "01662b803e0d94c0000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "sharedOperations": "Direct indexed text read returned 1965 paragraphs; applicable excerpts inspected; full audit/Trash/write unverified"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Actual advertised namespaces/actions; no supported authenticated FB organic reply/Like/invite/pin/planner or CUA binding",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "recovery": {
+        "coordinatorRunId": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "status": "in_progress",
+        "dispatch": "NONE",
+        "ownRunState": "Verified via supported peek after get action-not-found"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "cbe13e96944b03b6979a869dddd7d34e29c2d5c0",
+        "activeChange": "GS-PERFORMANCE-DIRECT-API-20261215-313DA3F8",
+        "realUse": "Exact release and receipt rules applied; native gap reproduced. Direct Docs text and supported automation peek succeeded. Avoidable context inflation reproduced: Object.keys on instruction string emitted character indexes; use compact typed-field extraction. No competing change or measured cost claim."
+      },
+      "priorReceipt": {
+        "eventId": "distribution-checkin-20261216-023700",
+        "savedEventObserved": true,
+        "lastCheckin": "2026-12-16T02:43:41.853Z",
+        "evidenceJob": 153133755383
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261216-033700",
+        "commit": "4b86b12f3e07954e5345876c5a076aa73368e756",
+        "blob": "21a513b667de8251dfcb5d2a8ba41ed1339f1aef",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "workflowRun": 49711979214
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator demonstrate authenticated native controls and accepted performance source. Keep exact release holds, reconcile same checkin receipt without replay, no duplicate first-film release."
     }
   },
   "dispatches": {
