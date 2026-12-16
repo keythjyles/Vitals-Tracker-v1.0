@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 912,
+  "revision": 913,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31125,7 +31125,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T01:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261216-011758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -31143,7 +31143,46 @@
         "through": "2026-12-16T01:33:49Z",
         "complete": true
       },
-      "scope": "Bounded coordinator recovery, no replay of unresolved effects"
+      "scope": "Bounded coordinator recovery, no replay of unresolved effects",
+      "completedAt": "2026-12-16T01:39:51.541Z",
+      "completionTimeBasis": "Last verified board-delivery receipt observation; final state write follows",
+      "result": {
+        "summary": "Bounded recovery performed. Current and previous Command checkins verified; exact invalid_status DadX rejection reproduced, separately routed own message and verified readback, no original retry. Latest watcher reported full paged five-mailbox scan, historical and durable cursor evidence still incomplete; direct recent searches and 67 messages across 13 known legacy review threads found no new post-observation human correction in those threads. Separate new Regrets S09A still approval already captured by watcher and source read directly; motion not verified, no duplicate response. Instagram security incident reported by watcher; native recovery unknown. Original private document readable but lifecycle metadata omitted; no restore. Latest due daily activity already Sent. Resource original receipt unresolved; 32 held slots. Health verified. No competing rollout.",
+        "healthReceipt": "GS-HEALTH-COORD-20261216-011758",
+        "healthBlob": "9a78a0254919d2b7766bccd485381cb21e0273d6",
+        "healthReadbackVerified": true,
+        "boardRead": {
+          "commit": "93dd0039d9641e2e69fa15f136a3b14840844eee",
+          "jobId": 153074969829,
+          "rev": "01662b6426c0ce60000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261216-011758",
+          "sourceCommit": "0d07d7d2612b432ba4e5676ed45c2bddcfecea15",
+          "runId": 49694629659,
+          "jobId": 153076714881,
+          "persisted": true,
+          "readbackVerified": true,
+          "savedLastCheckin": "2026-12-16T01:39:39.954Z",
+          "rev": "01662b659658a600000000338214c31",
+          "status": "VERIFIED"
+        },
+        "dadxCorrectiveRoute": {
+          "eventId": "coord-dadx-invalid-status-20261216-011758",
+          "sourceCommit": "bc1ce401fa26eed122a049b0b90c99938b4711b2",
+          "jobId": 153076423508,
+          "persisted": true,
+          "readbackVerified": true,
+          "recipientAcknowledgment": "UNVERIFIED"
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Original owners reconcile exact remaining requests and receipts; durable private writer and separate GS binding remain open; no blind restore or original replay. DadX owner reconcile rejected check-in and continue exact reviewed work. Verify native Instagram recovery."
     }
   },
   "dispatches": {
@@ -34157,7 +34196,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T01:30:39Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-16T00:33:52Z",
+    "recovery": "2026-12-16T01:33:49Z",
     "turkey": "2026-12-15T23:45:32Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-16T00:33:40.681Z",
