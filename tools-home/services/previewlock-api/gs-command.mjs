@@ -169,10 +169,11 @@ export function commandView(state, actor) {
  return result;
 }
 export function createCommandStore(getToken, request = fetch) {
+ let pendingRead = null;
  async function call(url, init = {}) {
   return request(url, {...init, headers: {authorization: 'Bearer ' + await getToken(), ...init.headers}, signal: AbortSignal.timeout(20000)});
  }
- async function read() {
+ async function load() {
   const r = await call('https://content.dropboxapi.com/2/files/download', {method: 'POST', headers: {'dropbox-api-arg': JSON.stringify({path: COMMAND_PATH})}});
   if (r.ok) {
    let ledger, metadata;
@@ -185,7 +186,14 @@ export function createCommandStore(getToken, request = fetch) {
   if (r.status === 409 && error?.error?.['.tag'] === 'path' && error.error.path?.['.tag'] === 'not_found') return {ledger: emptyLedger(), rev: null};
   fail(502, 'command_storage_unavailable');
  }
- async function save(ledger, rev) {
+ async function read() {
+  // Readers only inspect this revision; reducers create a separate working copy.
+  // Share the download/parse while it is pending, without caching later reads.
+  const pending = pendingRead || (pendingRead = load());
+  try { return await pending; }
+  finally { if (pendingRead === pending) pendingRead = null; }
+ }
+ async function persist(ledger, rev) {
   validateLedger(ledger);
   if (rev === null) {
    const mk = await call('https://api.dropboxapi.com/2/files/create_folder_v2', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({path: COMMAND_ROOT, autorename: false})});
@@ -203,6 +211,10 @@ export function createCommandStore(getToken, request = fetch) {
   const verify = await call('https://content.dropboxapi.com/2/files/download', {method: 'POST', headers: {'dropbox-api-arg': JSON.stringify({path: 'rev:' + receipt.rev})}});
   if (!verify.ok || await verify.text() !== body) fail(502, 'command_readback_failed');
   return receipt.rev;
+ }
+ async function save(ledger, rev) {
+  try { return await persist(ledger, rev); }
+  finally { pendingRead = null; }
  }
  return {read, save};
 }

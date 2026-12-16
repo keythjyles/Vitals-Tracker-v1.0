@@ -385,16 +385,16 @@ export async function runCollectionCycle({
   now = () => new Date().toISOString()
 }) {
   const cycleStart = now();
-  const state = await store.read();
   const results = [];
   if(facebookSource)results.push(await facebookSource.collect({force}));
   // The foreground scheduler must finish even when an unrelated provider stalls.
   // Ordinary manual/all-source callers keep the existing default behavior.
   if(facebookOnly)return {cycleStart,results,newAlerts:[]};
+  const {checkpoints = {}} = await store.read();
 
   const shouldPollSource = (sourceKey, minIntervalMin = 5) => {
     if (force) return true;
-    const cp = state.checkpoints?.[sourceKey];
+    const cp = checkpoints[sourceKey];
     if (!cp?.nextEligibleUtc) return true;
     return Date.parse(cycleStart) >= Date.parse(cp.nextEligibleUtc);
   };
@@ -404,7 +404,7 @@ export async function runCollectionCycle({
     const ytRes = await collectYouTube({store, youtubeAccess, now});
     results.push(ytRes);
   } else {
-    results.push({source: 'youtube_data_api_v3', status: 'skipped_checkpoint', nextEligibleUtc: state.checkpoints.youtube_data_api_v3.nextEligibleUtc});
+    results.push({source: 'youtube_data_api_v3', status: 'skipped_checkpoint', nextEligibleUtc: checkpoints.youtube_data_api_v3.nextEligibleUtc});
   }
 
   // 2. Printify
@@ -467,12 +467,12 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
   let active = false;
   let auxiliaryRunning = false;
 
-  async function auxiliary(state) {
+  async function auxiliary(processedInboxFiles) {
     if (!active || auxiliaryRunning) return;
     auxiliaryRunning = true;
     try {
       try {
-        if(evidence)for(const item of await evidence.readInbox(state.processedInboxFiles||[])){
+        if(evidence)for(const item of await evidence.readInbox(processedInboxFiles||[])){
           try{await store.update(s=>{const result=ingestBatch(s,item.batch);s.processedInboxFiles||=[];s.processedInboxFiles.push(item.version);return result;});}catch{ /* retain bad evidence for review */ }
         }
       } catch { console.error('GS Performance optional evidence import unavailable'); }
@@ -495,7 +495,7 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
     running = true;
     let nextAt = clock() + intervalMs;
     try {
-      const state=await store.read();if(state.settings.autoCollect===false)return;
+      const {settings,processedInboxFiles}=await store.read();if(settings.autoCollect===false)return;
       const cycle = await runCollectionCycle({store, youtubeAccess, gsMailbox, facebookSource, facebookOnly:Boolean(facebookSource), env, now: () => new Date(clock()).toISOString()});
       const facebook = cycle.results.find(r => r.source?.startsWith('facebook_graph:'));
       const due = Date.parse(facebook?.nextEligibleUtc);
@@ -508,7 +508,7 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
       }
       // One bounded auxiliary flight preserves the existing imports and other
       // providers, without holding the single Facebook timer or overlapping itself.
-      void auxiliary(state);
+      void auxiliary(processedInboxFiles);
     } catch (err) {
       console.error('GS Performance scheduler error:', err?.message || err);
     } finally {
