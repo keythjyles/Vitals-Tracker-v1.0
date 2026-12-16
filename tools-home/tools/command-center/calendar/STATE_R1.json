@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 999,
+  "revision": 1000,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -37513,6 +37513,65 @@
         "spending": 0
       },
       "rollback": "Append only; remove exact note on fresh CAS only if necessary, preserve all intervening edits and original claims."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T151850Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "0c33a2fd-5e4c-8331-8e85-588936213f0f",
+      "observedAt": "2026-12-16T15:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T14:23:26.000Z",
+      "heldLaterSlots": 46,
+      "sourceStateBlob": "9cfc5e7e8fd23db50e8177c8b866262af16ca024",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "GitHub fallback current policy/Calendar/recovery/improvement/method and platform scope retrieved; exact delivery, thumbnail, narration and derivative procedures inspected. Applied no-replay, no-borrowed-identity and release/spend holds. Direct public Command endpoint inaccessible; current blob identifiers observed, live canonical SHA256 not freshly verified.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "from": "2026-12-16T06:00:00Z",
+        "through": "2026-12-16T15:18:51Z",
+        "returnedEvents": 8,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "ownCursorNotAdvanced": true,
+        "limitation": "Bounded current-day health scan only, not a complete scan from older saved cursors; no work claim or dated cursor advanced."
+      },
+      "recovery": {
+        "coordinatorNativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "nativeStatus": "completed",
+        "nativeCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "priorClaimId": "coord-calendar-recovery-20261216-031758",
+        "priorClaimState": "RECONCILE",
+        "dispatch": "WITHHELD_UNRESOLVED_ORIGINAL_EFFECT_AND_RECENT_COMPLETED_RUN",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2442.813,
+        "privateDocument": "Shared Operations read succeeded, 1965 paragraphs; original claim references in recovery notes, no verified original effect journal. No Docs write.",
+        "improvementState": "revision153; activeChange null; GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8 VERIFIED at14:25:54Z.",
+        "performance": "Existing independent final receipt confirms release4518fc8419500cc4989c136aeedbb0ed338233bd live14:15:41Z, two 149-row automatic cohorts 302.832s apart, correct baseline continuity, zero math errors; final postdeploy Page connected/current149 rows; native R4 emulator acceptance and signed APK. Owner email Sent readback recorded14:23:12Z, not receipt by recipient. Physical Samsung and historical inventory completeness remain unobserved. This worker read evidence, did not repeat test or send.",
+        "dadX": "Milestone blob ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged; no fresh native checkout/product verification during blocked action.",
+        "commercial": "Milestone blob49dcde19a776617ebc2707b821af73201ef89885 unchanged; M1/M3/M4 critical, M2 native crop pending. No fresh revenue or native Marketplace evidence.",
+        "efficiency": "29 repository file retrievals through this CAS read, 16 distinct paths and 13 repeats including required revision checks; oversized initial result required selective re-fetches. State payload about1.96M chars per full fetch. Terminal run elapsed time not billable credit measurement. Recommend original Engineering/coordinator address durable effect receipts independent of Docs, then revision-keyed compact retrieval; test interrupted effect, CAS conflict, duplicate rejection and rollback; no competing rollout.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing coordinator completed a real run, original owner/effect journal still unresolved; route sanitized evidence through existing notes for coordinator. No retry or next resource claim until exact reconciliation.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Append-only checkpoint; remove exact note by fresh CAS preserving intervening edits and all original claims."
     }
   ],
   "targetDispatches": {
