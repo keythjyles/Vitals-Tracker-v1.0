@@ -1,0 +1,116 @@
+{
+  "schema": "GS-Independent-Facebook-Batch-Inventory-Review-R4",
+  "atUtc": "2026-12-16T13:27:42.947645+00:00",
+  "reviewer": "temporary independent /root/grid_reviewer; no permanent identity adopted",
+  "status": "PASS_EXACT_BACKEND_FOR_CANARY__LIVE_SOURCE_ACCEPTANCE_OPEN",
+  "candidateCommit": "8dcf4c3e76d9593fb628166f60a5303deecfbaee",
+  "candidateTree": "8ee3474ec3b307af205218b47758598c311e9c27",
+  "backendManifest": {
+    "path": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/reviewed-backend-manifest.json",
+    "sha256": "d61ff74c8538e09d39b18c84ee68cd243f3da5c9ff597be01e2e04873ef8bfd9",
+    "actualEntries": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "bytes": 38311,
+        "sha256": "7bf1a7898ee9462e9fcbccfafa49af8460df3950102e6939a969e0a6380fc4dd"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "bytes": 69199,
+        "sha256": "2cb29236e213178e8c5ccf11d738aba4f9a750d1a3ab6c95791f607f5f20ce0a"
+      }
+    ],
+    "encoding": "UTF-8 compact JSON array, path/bytes/sha256 field order, no newline"
+  },
+  "combinedCandidateIdentity": {
+    "manifestPath": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/reviewed-24file-manifest.json",
+    "sha256": "a18522e6bffb891956a1b8b40b54e51aefde9bf8958f2c6052960d13d96f782a",
+    "entries": 24,
+    "all24GitCommitPathsIndependentlyVerified": true,
+    "evidence": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/exact24-commit-check.json",
+    "scopeCaveat": "Exact24 identity check is not runtime acceptance. Native99fa APK in this commit subsequently has a genuine Android title-parity failure and must be corrected/reviewed separately before combined release."
+  },
+  "independentChecks": [
+    {
+      "check": "Actual final backend source/security/metric/inventory/cursor review",
+      "result": "PASS"
+    },
+    {
+      "check": "node --test tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "result": "PASS",
+      "tests": 58
+    },
+    {
+      "check": "Three independent adversarial fixtures on same frozen source",
+      "result": "PASS",
+      "tests": 3,
+      "path": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/integrated-adversarial.test.mjs",
+      "log": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/integrated-adversarial.log",
+      "logSha256": "375a48585b9e8e9fe57cc3452a75336cb9e3fae88c7d6cf08b43adaefb7c7e51"
+    },
+    {
+      "check": "node --check and git diff --check",
+      "result": "PASS"
+    },
+    {
+      "check": "Creator full service575/575 and focused58/58 actual logs/validation read and hashes verified",
+      "result": "PASS_LOG_READBACK",
+      "validation": "/workspace/scratch/f63b6c308200/facebook-batch-validation/integrated-r4/validation.json",
+      "validationSha256": "f881e5e4e9d4a6dad19b8889483891d377792b2299b89068873cb2c8e79b67a2",
+      "serviceLogSha256": "60180670c60cb4e880fd16558f295749d87ff977894703224eccb7b9b498eeb4"
+    }
+  ],
+  "works": [
+    "Only fixed GET metadata/insights/primary subrequests for strict numeric IDs, <=50 per batch; top-level token/proof stay server-side. No arbitrary path/method/token/URL input. Same five approved scopes and encrypted connection storage unchanged.",
+    "Exact selected Page identity plus fresh finite cached ownership or strict per-video metadata identity precedes insights. Invalid/future cached ownership must revalidate.",
+    "Actual lifetime fb_reels_total_plays remains the only view definition. Missing/null/partial/error reads never become zero; explicit zero and decimal watch-time conversion preserved.",
+    "Positional array mapping, null/malformed item isolation, successful sibling persistence and contiguous completed-prefix cursor survive partial budget/restart. <=300 cap/deadline/inventory limits stay explicit.",
+    "Reel-only inventory IDs deduplicate with Page posts; unmeasured registrations preserve unknown metrics and do not fabricate ownership. Known caption/publication date/duration survive ID-only cached rows; updated_time is not used as publication time.",
+    "Logical Graph quota count and HTTP transport count are separate. Fixed45-second provider budget, single flight, scheduler and manual minimum/backoff remain intact.",
+    "Definite rate/auth/permission errors retain classification/Retry-After at deadline and for malformed/oversized/failed bodies. Provider text/tokens are absent from persisted/public status results."
+  ],
+  "routineFindingsResolved": [
+    {
+      "finding": "Explicit429/900s at45s deadline was converted into normal budget exhaustion",
+      "severity": "material retry/backoff defect before freeze",
+      "finalStatus": "FIXED; independent actual-clock fixture preserves900second delay and restart forced guard"
+    },
+    {
+      "finding": "ID-only Reel inventory could clear known caption/date while ownership cache skips metadata",
+      "severity": "data preservation defect",
+      "finalStatus": "FIXED; independent cached19second video case preserves exact caption/date/duration/proof"
+    },
+    {
+      "finding": "Toxic JSON identity/caption coercions could discard earlier successful metadata/insight chunks",
+      "severity": "partial-result durability defect",
+      "finalStatus": "FIXED; strict identity/string fields and independent second-chunk case persist103 siblings/412 snapshots"
+    }
+  ],
+  "unresolvedSourceFindings": [],
+  "primaryContractEvidence": [
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/batch-requests/",
+      "openedRef": "turn991993279view1",
+      "basis": "50 subrequest limit, positional per-item responses/null failures and separately counted logical quota."
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/guides/secure-requests/",
+      "openedRef": "turn991993279view0",
+      "basis": "Official GET batch example includes access_token and appsecret_proof at the top-level form."
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+      "openedRef": "turn428719272view0",
+      "basis": "Get a List of Reels documents GET v27 Page/video_reels. Generated Page/video_reels reference still contradicts it; same-grant production behavior is not established by docs or fixtures."
+    }
+  ],
+  "liveAcceptanceStillOpen": [
+    "Actual same-grant Page/video_reels and Meta batch transport compatibility; fixtures did not contact Meta.",
+    "Missing native IDs2060364017987114,935514319550964,2615928868832965 must appear with actual provider plays and correct ownership; no tile quantity is fabricated.",
+    "Full current eligible catalog must refresh twice in actual automatic approximately300second passes with same-cohort durable row baselines/arithmetic; original100-cap source updated only100of104 at13:03 and is not full-current acceptance.",
+    "Historical inventory completeness must be reconciled against the real Page; inventoryLimited:false alone is not proof.",
+    "Signed native v4 runtime currently blocked by actual Android49806341471 title-parity failure; physical Samsung/update/always-on remain unobserved."
+  ],
+  "protocol": "Keep original creator-owned exclusive claim ROLLOUT and original acceptance/evidence intact. This backend review does not verify the whole claim, weaken acceptance, reset stages or clear a lease.",
+  "effects": "No real provider/browser/credential/OAuth/config request, product-source mutation, board write, new timer/worker, merge/push/deploy or owner approval by reviewer."
+}
