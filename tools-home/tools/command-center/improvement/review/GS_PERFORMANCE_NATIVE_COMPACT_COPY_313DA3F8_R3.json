@@ -1,0 +1,62 @@
+{
+  "freshInstrumentationCompilation": true,
+  "freshTestDexMatchesSignedAcceptanceApk": true,
+  "dexSha256": "6c55f2518ac41e8a09d966a42327b35e051a87cd741911d9e3712bb2195e448f",
+  "testApkSha256": "b03705a6fc861dfd302d8730706b9a142aa77266cab9b24e876e80a6e33a05c6",
+  "sameProductionCertificate": true,
+  "productionApkByteUnchanged": true,
+  "productionApkSha256": "f5f26f641e857f4adab078b0b841d02eda6af99aa97e93ba72437534ad3608f8",
+  "androidRuntime": "PENDING R3 actual run; both earlier failures retained",
+  "schema": "GS-Independent-Native-Compact-Copy-Review-R3",
+  "atUtc": "2026-12-16T13:48:26.503546+00:00",
+  "status": "PASS_EXACT_INSTRUMENTATION_CORRECTION_FOR_RUNTIME__NATIVE_RELEASE_HELD_PENDING_PASS",
+  "creatorManifest": {
+    "path": "/tmp/gs-native-copy-check/native-copy-v4-r3-manifest.json",
+    "sha256": "6089704dcd2526bed1d34fa3aa3628f9bd6eda3f30983982f45f52d41c4bb380",
+    "entries": 22,
+    "encoding": "Lexically sorted [path,bytes,sha256] tuples; compactJSON/noLF"
+  },
+  "creatorReceiptSha256": "56f1b87b23340a8ad241a4d295774b182a107299973feaba7bf182a7112b26a8",
+  "instrumentationSourceSha256": "78cb03f918af92fac8c31212cdd1d52042213806443307e0c6b8ebe89f32d122",
+  "deltaFromImmutableR2Commit359": "Exactly5 files: FullAppAcceptance.java, build-receipt.json, compact-copy-v4-checks.json, acceptance APK and its public idsig. Productsource/appAPK/appidsig/rootalias/route/buildflow unchanged.",
+  "works": [
+    "Caption verification now traverses real TextViews on the UI thread, requires exact original getText, nonempty visible bounds, full contentDescription and exact underlying row. It no longer equates transformed accessibility text with raw caption.",
+    "IG filter verification uses the same native-text lookup with a bounded10second wait, so it is not vacuously satisfied by preexisting AX transformation.",
+    "All13 title boundary assertions remain unchanged fromR2, and all exact Copy/Share/sort/filter/empty-grid payload assertions remain unchanged.",
+    "Fresh independent ECJ instrumentation compilation+D8 output equals the actual signed b037 APK DEX exactly; required existing production certificate independently verifies. Product f5f26 remains byte-identical to independently reviewedR2."
+  ],
+  "findings": [],
+  "readiness": "Ready for parent-owned exact-commit hosted Android runtime run. Nativev4 remains held until actual320/360 full-app Copy/Share/filter and overlay checks pass and images are independently inspected.",
+  "priorIndependentReview": {
+    "path": "/workspace/scratch/f63b6c308200/GS_Performance_Native_Compact_Copy_Independent_Review_R2.json",
+    "sha256": "58efb6abfed6e882295b909aff8afb033c73fa79f6a92889b2fb201f17086845",
+    "historyPreserved": true
+  },
+  "retainedFailures": [
+    {
+      "run": 49806341471,
+      "apk": "99fa0ec248f3c2ddef0fa258d45b0d499ba36d7fd13e975dfe769f888187193d",
+      "failure": "after8 NEL title parity; actualRuntimeAccepted:false"
+    },
+    {
+      "run": 49809293907,
+      "apk": "f5f26f641e857f4adab078b0b841d02eda6af99aa97e93ba72437534ad3608f8",
+      "testApk": "e316a0e60032ffe93aeeb40128ec1093880a99888cdf4033b01d221da90d2d0b",
+      "failure": "after27 raw caption AX assertion; actualRuntimeAccepted:false",
+      "logSha256": "a5c1556cc03a183d68bbb053c3d27a3ca6988a08c85aecbbc469496735f6e554",
+      "receiptSha256": "41f25575c8bb74fbc2caf955a61253d12990e36a6269d73c3416903b4e627811",
+      "zipSha256": "d941fe2e43f1deae95a3b927775418f3192bd7667d8ad4d974c98acc77116395"
+    }
+  ],
+  "platformDiagnosisEvidence": {
+    "localSource": "/tmp/gs-native-failure-49809293907/SingleLineTransformationMethod-android16.java",
+    "sha256": "f3ed8a945ff530030d9fbcf35ef2fc5a604dc91b9b5b11981e9d14d09fe4b1ed",
+    "observed": "Read actual source character mappings: newline maps tospace, CR maps toFEFF. This supports the exact observed AX/raw-caption mismatch; it is not a native runtime result."
+  },
+  "limits": [
+    "R3 actual runtime still pending.",
+    "No physicalSamsung install/update/pairing/always-on acceptance.",
+    "Backend source-only R5 rollout is independently reviewed and preserves currentnativev3; nativev4 completion remains separate."
+  ],
+  "effects": "No product/test source edits, key or credential reads, signing, browser/provider call, workflow dispatch, board write, merge or deployment by reviewer."
+}
