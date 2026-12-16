@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 984,
+  "revision": 985,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33739,7 +33739,7 @@
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T13:27:46Z",
       "leaseUntil": "2026-12-16T13:47:46Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -33754,6 +33754,24 @@
         "through": "2026-12-16T13:27:46Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "completedAt": "2026-12-16T13:30:00Z",
+      "result": "Bounded engineering recovery: prior Command receipt verified, current authority/methods observed and applied; PR133 exact a18d7657 LIVE on existing service at12:49:39Z, no fresh complete grid/cycle acceptance. Original owner has active rollout and peer review candidate; no competing change. Coordinator original terminal native no_update still ledger RUNNING, Resource original journal missing, 44 later slots held per actual native report. Daily self-evaluation dated obligation due09:00Z retained for original coordinator. No external effects.",
+      "nextCondition": "Existing implementation owner completes reviewed rollout and live data acceptance; original receipt owners reconcile original effect journals. No dispatch over unresolved claim.",
+      "boardReceipt": {
+        "eventId": "gs002-checkin-20261216-132746",
+        "sourceCommit": "46d983e91b150b9b9c2283b3ede7f854badad6b1",
+        "requestBlob": "f828ecdc045e9a6e0b0bd2e500bdaad0b9155ba7",
+        "requestReadbackVerified": true,
+        "status": "PENDING_RECONCILIATION"
+      },
+      "sourceEvidence": {
+        "boardJob": 153457177717,
+        "priorReceiptJob": 153419292354,
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "renderDeploy": "dep-dch8h92vcj2c73a9rkb0",
+        "resourceRun": "423fac3b-9a28-8331-830f-a1ee91bb0875"
       }
     }
   },
@@ -37377,7 +37395,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T12:47:21.807Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T12:27:48Z",
+    "engineering": "2026-12-16T13:27:46Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T12:43:14Z",
