@@ -114,8 +114,10 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   let targets=null;
   for(const grant of data.granular_scopes){
    if(!FACEBOOK_SCOPES.includes(grant?.scope)||grant.target_ids===undefined)continue;
-   if(!Array.isArray(grant.target_ids)||grant.target_ids.length>1000||grant.target_ids.some(id=>!numericId(id)))fail('facebook_granted_page_unverified',403);
-   const allowed=new Set(grant.target_ids);targets=targets===null?allowed:new Set([...targets].filter(id=>allowed.has(id)));
+   if(!Array.isArray(grant.target_ids)||grant.target_ids.length>1000)fail('facebook_granted_page_unverified',403);
+   const ids=grant.target_ids.map(id=>typeof id==='number'&&Number.isSafeInteger(id)&&id>=0?String(id):id);
+   if(ids.some(id=>!numericId(id)))fail('facebook_granted_page_unverified',403);
+   const allowed=new Set(ids);targets=targets===null?allowed:new Set([...targets].filter(id=>allowed.has(id)));
   }
   // An absent target list may cover all assets, but does not identify a Page.
   // Never guess an ID, enumerate additional businesses or query several assets.

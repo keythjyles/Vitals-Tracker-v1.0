@@ -136,10 +136,14 @@ test('direct Page proof rejects invalid app, token type, scopes and expiry befor
  }
 });
 test('absent, conflicting, multiple or malformed granular targets cannot guess a Page or broaden discovery',async()=>{
- for(const granular_scopes of [[],[{scope:'pages_show_list'}],[{scope:'pages_show_list',target_ids:[pageId,'999999']}],[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights',target_ids:['999999']}],[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights',target_ids:[]}],[{scope:'pages_show_list',target_ids:['https://evil.invalid']}],[{scope:'pages_show_list',target_ids:pageId}]]){
+ for(const granular_scopes of [[],[{scope:'pages_show_list'}],[{scope:'pages_show_list',target_ids:[pageId,'999999']}],[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights',target_ids:['999999']}],[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights',target_ids:[]}],[{scope:'pages_show_list',target_ids:['https://evil.invalid']}],[{scope:'pages_show_list',target_ids:pageId}],...[-1,0,1.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1].map(id=>[{scope:'pages_show_list',target_ids:[id]}])]){
   const f=fixture({pages:[],tokenDebug:directGrant({granular_scopes})});await assert.rejects(f.connect(),/facebook_(?:no_pages_returned|granted_page_unverified)/);assert.equal((await f.source.status()).connected,false);assert.ok(!f.calls.some(c=>c.path===pageId||c.path==='999999'));
  }
  const f=fixture({pages:[],tokenDebug:directGrant({granular_scopes:[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights'}]})});await f.connect();assert.equal((await f.source.status()).connected,true,'an absent list adds no restriction but cannot supply a target itself');
+});
+test('lossless numeric granular IDs normalize before intersecting with the same string Page ID',async()=>{
+ const granular_scopes=FACEBOOK_SCOPES.map((scope,i)=>({scope,target_ids:i%2?[pageId]:[Number(pageId)]}));
+ const f=fixture({pages:[],tokenDebug:directGrant({granular_scopes})});await f.connect();assert.deepEqual((await f.source.status()).page,{id:pageId,name:'Grill Sergeant'});assert.equal(f.calls.filter(c=>c.path===pageId).length,1);
 });
 test('direct Page token substitution and missing tokens fail without an analytics read',async()=>{
  for(const directPage of [{id:'999999',access_token:pageToken},{id:pageId,access_token:''},{id:pageId,access_token:'short'}]){
