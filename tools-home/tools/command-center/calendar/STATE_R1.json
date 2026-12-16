@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1039,
+  "revision": 1040,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35132,9 +35132,13 @@
         "sourceCommit": "158fd57ae8e1963cf993da6575663b6be9bfc73f",
         "requestBlob": "205370f3ccf3f4e3fe1d682e99979f2d3d8a67d7",
         "requestReadbackVerified": true,
-        "status": "PENDING",
-        "persisted": null,
-        "readbackVerified": false
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "jobId": 153771595779,
+        "runId": 49896603988,
+        "lastCheckin": "2026-12-16T20:25:29.280Z",
+        "rev": "01662c6138eedd70000000338214c31"
       },
       "providerEffects": {
         "publication": 0,
@@ -35328,6 +35332,30 @@
         "checkinCommit": "6d54e5fc5bc9004db3190e83a2fd4963229652af"
       },
       "rollback": "Preserve existing receipt and source; fresh CAS only, no external effect replay."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T21:27:00.000Z": {
+      "claimId": "gs002-calendar-20261216-212700-recovery",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-16T21:32:06Z",
+      "leaseUntil": "2026-12-16T21:52:06Z",
+      "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
+      "providerOccurrenceStart": "2026-12-16T00:00:00",
+      "slotStartUtc": "2026-12-16T21:27:00.000Z",
+      "inputEventVersion": "\"3594233528139198\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "1247fcf61a8caf019a6be734550593a54365cd76",
+      "scope": "Bounded engineering recovery and read-only sustained stability verification; no competing change or provider mutation",
+      "scan": {
+        "from": "2026-12-16T20:22:47Z",
+        "through": "2026-12-16T21:32:06Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": "2026-12-16T20:27:00Z",
+      "nativeRunLimit": "Current execution context supplies no native run ID; not invented."
     }
   },
   "dispatches": {
@@ -39595,7 +39623,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T20:47:37Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T20:22:47Z",
+    "engineering": "2026-12-16T21:32:06Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T20:42:01Z",
