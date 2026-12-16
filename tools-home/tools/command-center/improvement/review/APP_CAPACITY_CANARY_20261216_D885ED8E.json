@@ -1,0 +1,134 @@
+{
+  "schema": "GS-Independent-Capacity-Canary-Review-1",
+  "reviewedAtUtc": "2026-12-16T18:50:58.320008+00:00",
+  "reviewer": "Independent recovery reviewer; separate from candidate creator",
+  "result": "PASS_READY_FOR_CANARY",
+  "scope": "Exact source, signed APK, offline state integrity, capacity defenses and intended phone crops. This is not production cutover or sustained-live acceptance.",
+  "candidate": {
+    "head": "d3ebe8e2d87882d2acaebfaab351051f4b122f17",
+    "base": "d4107b6fbc078c42777a00d1f1ad2d376046b80f",
+    "pullRequest": 139,
+    "manifestSHA256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+    "beforeSHA256": "16a68f9618cccaa6163dff5359584daa8e9c7d2483e304ca8d3d3d7eb8b80c39",
+    "files": 43,
+    "localManifestMismatches": 0,
+    "remotePRGitBlobMismatches": 0,
+    "remotePRExtraOrMissingFiles": 0
+  },
+  "sourceFindings": {
+    "materialUnresolved": [],
+    "works": [
+      "Only current per-metric observations and one processed comparison are retained in the active model; nonmetric fields preserved.",
+      "CAS migration writes a new active destination and reads it back; original archive has no write path in the new adapter.",
+      "Read-only cockpit GET uses a small persisted checkpoint; it does not load raw history or force provider collection.",
+      "Full-screen native and web cockpit read on opening/manual refresh; optional overlay defaults OFF while preserving pairing and signing identity.",
+      "Global heavy-performance queue, real RSS/cgroup admission, zero cache credit, rate-limited GC/recheck, body-size preflight and honest 503/stale fallbacks are present.",
+      "Capacity telemetry is bounded, local and sanitized; active64MiB+32MiB and archive192MiB+32MiB reserves are distinguished."
+    ],
+    "minorPolish": [
+      {
+        "severity": "LOW",
+        "file": "tools-home/tools/gs-performance/capacity.mjs",
+        "issue": "The saved-summary cache sentence still says full history load; state-file load is more exact after migration. No admission or data behavior depends on it."
+      }
+    ]
+  },
+  "independentVerification": {
+    "focusedExactFinalSuite": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "log": "recovery_review/capacity-frozen-final-tests.log"
+    },
+    "adversarial": [
+      "Dirty inactive-file bytes cannot manufacture headroom",
+      "Unknown RSS reports UNKNOWN and denies admission",
+      "Actual widget wrapper returns503 with Retry-After30 and retained-reading text"
+    ],
+    "streamParser": {
+      "validComparisonsPassed": 20,
+      "malformedFormsAccepted": 0,
+      "utf8RecordByteLimitBypassed": false
+    },
+    "privateRealStateMigration": {
+      "archiveBytes": 31656249,
+      "archiveSHA256": "d455ad4ffd67fa23aa6f166c724da3d8d8fcd36399bb6566db166b8a857bf955",
+      "metricCountBefore": 47661,
+      "metricCountAfter": 2843,
+      "activeBytes": 3091354,
+      "rows": 304,
+      "differingRows": 0,
+      "nonmetricFieldsPreserved": true
+    }
+  },
+  "creatorLoadEvidenceIndependentlyInspected": {
+    "artifact": "private-recovery/capacity-bounded-load.json",
+    "sha256": "6fdf02db43f483ae9938f3fcc86ba9169d1388f2e6b4ff275dd31604a9487d4f",
+    "fixtureArchiveBytes": 31656249,
+    "residentBallastBytes": 115343360,
+    "acceleratedCollectionCycles": 12,
+    "cockpitReadsReported": 120,
+    "archiveReads": 1,
+    "rawMetricCountConstant": true,
+    "firstActiveBytes": 3089834,
+    "lastActiveBytes": 3087659,
+    "maxSampledRssBytes": 405815296,
+    "deferrals": 0,
+    "observationsAdvancedEveryCycle": true,
+    "limits": "Accelerated local load, simulated512MiB admission using processRSS, not a one-hour Render observation. Creator full608-test result is separate from the independent19-test rerun."
+  },
+  "android": {
+    "unchangedClosureHead": "2e63d454372f86d2d331cb06116a20edd6778fdc",
+    "deliveryApkSHA256": "0cbd3520a4c3d5eb1504d7cd27e2a9df0dec5d43b5d1089f8551b970190ec9a5",
+    "deliveryBytes": 78227,
+    "package": "com.grillsergeant.performance.live",
+    "version": "3.2",
+    "versionCode": 5,
+    "productionCertificateSHA256": "9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d",
+    "v4AndV5SignatureIndependentlyVerified": true,
+    "sourceReceiptFilesVerified": 17,
+    "runtimeRun": 49875210138,
+    "runtimeJob": 153695862149,
+    "runtimeArtifact": 17034788357,
+    "runtimeZipSHA256": "e9208865d37a52f9baa2a4c20756624b5515b497270aa95946bd7e8226a8f0c9",
+    "runtimeArtifactHashesVerified": 44,
+    "runtimeApkEqualsFrozenLocalRelease": true,
+    "runtimeAccepted": true,
+    "ordinaryAppChecksPerWidth": 67,
+    "ordinaryAppWidths": [
+      960,
+      1080
+    ],
+    "overlayChecks": 65,
+    "runtimeDevice": "API36 x86_64 emulator; 1440x3120 at560dpi",
+    "physicalSamsungTest": false
+  },
+  "visualReview": {
+    "actualImagesIndependentlyInspected": {
+      "cockpit-320.png": "0a0502db54677b49771971a66bc7607838cc33d6b44344046feed43a75e0a097",
+      "cockpit-390.png": "37236122be202da614a28e6fcab8c91ebf77b3aa0c5930dcf10218bfd0a66232",
+      "capacity-320.png": "3f71027b344bb07708793b218d0ed242dd6133a74afe5612ebe7783b1f74aa62",
+      "capacity-390.png": "cc26e4034bd8339b94b8bb2948519226dd1ab31ca26653658f359ebc45e1e066",
+      "full-app-960.png": "294169b91e3eadba30b561edec74405113d62584eac85d738309cb4748aed4a8",
+      "full-app-1080.png": "8544803219a756f60824f55ea7f6bbafad33f68ccac02a5d8af1be45fa085731",
+      "overlay-above-other-app.png": "3caa71cd11059741ba3fd4dfa74d3b6595fb463e0f46f2f621d0a6dc1d0f2a76"
+    },
+    "result": "PASS",
+    "findings": "320/390px web cards wrap without horizontal clipping; manual-refresh notice, current totals and significant movers are readable. Native960/1080 crops preserve controls, six numeric columns, zero/unknown distinction and TOTAL; overlay is visibly above the ordinary browser. Native screenshots use Show all after explicit acceptance-test selection. Crops are synthetic fixtures, not proof of live pairing or owner data.",
+    "binding": "Cockpit/native render structure and all Android closure bytes are unchanged after2e63. The two telemetry text/status edits require new-head hosted checks; older capacity crops establish layout only, not revised wording."
+  },
+  "requiredLiveAcceptance": [
+    "Wait for required exact-head hosted suites to pass. Android new-head path skip is acceptable only with unchanged closure/APK hash proof from the successful2e63 runtime.",
+    "Bind deployed commit/tree to this manifest; confirm same512MiB plan and one instance.",
+    "After the old instance drains, independently verify final state.json archive revision equals the migration source revision; reconcile any actual old-instance changes before accepting cutover.",
+    "Verify the small authenticated checkpoint and advancing current-state observations through ordinary existing collection cycles, with memory and failure/restart events over a bounded real observation window."
+  ],
+  "honestLimits": [
+    "Physical Samsung installation, pairing and behavior have not been observed. Installed3.1 code retains old client polling until the signed update is installed; new backend still serves its small checkpoint.",
+    "Existing authorized collection cadence continues; manual display refresh does not mean source collection stopped.",
+    "Warnings appear in the usage page/Render logs; this change does not establish external email/push alerts, billing/quota telemetry or ChatGPT-credit monitoring.",
+    "Capacity admission covers heavy performance operations, not every other application subsystem. It is a guard and bounded evidence, not a continuous no-OOM guarantee.",
+    "Original archive remains available; latest-only active state cannot supply full historical analytics. Rollback must reconcile post-cutover active observations/nonmetric effects before restoring an old writer."
+  ],
+  "reviewerMutations": "Only private scratch evidence and tests. No repository/provider/board/email/identity/schedule writes."
+}
