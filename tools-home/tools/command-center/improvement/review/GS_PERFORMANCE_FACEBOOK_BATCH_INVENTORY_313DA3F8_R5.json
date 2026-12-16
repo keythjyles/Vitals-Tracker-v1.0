@@ -1,0 +1,133 @@
+{
+  "schema": "GS-Independent-Facebook-Batch-Inventory-Review-R5",
+  "atUtc": "2026-12-16T13:40:51.906143+00:00",
+  "reviewer": "temporary independent /root/grid_reviewer; no permanent identity adopted",
+  "status": "PASS_EXACT_TWO_FILE_BACKEND_FOR_CANARY__LIVE_SOURCE_ACCEPTANCE_OPEN",
+  "candidateCommit": "3591678f1025035e16056a7f4b322621522ecc18",
+  "candidateTree": "6ae82dacd8fccfee4b2eba01dd199c3e983f1bba",
+  "backendManifest": {
+    "path": "/workspace/scratch/f63b6c308200/facebook-batch-validation/integrated-r5-final/backend-file-manifest.json",
+    "sha256": "bff0e07c5232c58ac1ed6b229326b38ce4e64a4dbfeac47ca42339fca90ca9da",
+    "actualEntries": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "bytes": 39079,
+        "sha256": "471452bd28693cea6b7fa38b110062d0106df6fee6bd27bde7aa2e123b27c795"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "bytes": 74812,
+        "sha256": "006dfafcd9b5bce47afc126f36e548d9cf40f1ed8ade89e4e307a29250183b46"
+      }
+    ],
+    "encoding": "UTF-8 compact JSON array, path/bytes/sha256 fields, no newline"
+  },
+  "combinedCandidateIdentity": {
+    "priorIntegrationCommit": "3591678f1025035e16056a7f4b322621522ecc18",
+    "all24PathsIndependentlyVerified": true,
+    "evidence": "/workspace/scratch/f63b6c308200/performance-r2-r5-independent-exact24-check.json",
+    "scopeCaveat": "This identity check is not combined runtime acceptance. Both actual nativev4 Android failures remain retained, so only the backend source/test pair is approved for canary by this report."
+  },
+  "independentChecks": [
+    {
+      "check": "Actual exact R5 delta from frozen R4, plus final permission-boundary correction",
+      "result": "PASS"
+    },
+    {
+      "check": "node --test tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "tests": 64,
+      "result": "PASS_INDEPENDENT_EXECUTION"
+    },
+    {
+      "check": "Five independently derived adversarial fixtures on final471/006 bytes",
+      "tests": 5,
+      "result": "PASS",
+      "test": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/r5-final-adversarial.test.mjs",
+      "log": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/r5-final-adversarial.log",
+      "logSha256": "667e857b6cedf798b9e0c66e9ed14af8821d064feb2ad4ae081f40bff1563ca4",
+      "includes": "Actual pending optional read aborted after246ms under240ms inventory subbudget; knownQty100 still durable. 429/900s deadline/backoff, toxic metadata sibling persistence, caption/date preservation and truthful403 subdeadline all pass."
+    },
+    {
+      "check": "Full creator service581/581 and focused64/64 logs read and exact hashes verified",
+      "result": "PASS_LOG_READBACK",
+      "validation": "/workspace/scratch/f63b6c308200/facebook-batch-validation/integrated-r5-final/validation.json",
+      "validationSha256": "abfb5960ca1b32746dc3d62bd279bf68438dd4c536ec028e9904efd7d7cdedd4",
+      "serviceLogSha256": "6e16fa6046a8505e99f19a2923ebd9f6d77f1997a696dd093da950117a4fc546"
+    },
+    {
+      "check": "All24 then-current359 commit paths matched reviewed native/backend exact bytes, and root canonical manifests reconstructed/hashed",
+      "result": "PASS_IDENTITY_ONLY",
+      "evidence": "/workspace/scratch/f63b6c308200/performance-r2-r5-independent-exact24-check.json"
+    }
+  ],
+  "works": [
+    "Only fixed GET metadata/insights/primary subrequests for strict numeric IDs, <=50 per batch; top-level token/proof stay server-side. No arbitrary path/method/token/URL input. Same five approved scopes and encrypted connection storage unchanged.",
+    "Exact selected Page identity plus fresh finite cached ownership or strict per-video metadata identity precedes insights. Invalid/future cached ownership must revalidate.",
+    "Actual lifetime fb_reels_total_plays remains the only view definition. Missing/null/partial/error reads never become zero; explicit zero and decimal watch-time conversion preserved.",
+    "Positional array mapping, null/malformed item isolation, successful sibling persistence and contiguous completed-prefix cursor survive partial budget/restart. <=300 cap/deadline/inventory limits stay explicit.",
+    "Reel-only inventory IDs deduplicate with Page posts; unmeasured registrations preserve unknown metrics and do not fabricate ownership. Known caption/publication date/duration survive ID-only cached rows; updated_time is not used as publication time.",
+    "Logical Graph quota count and HTTP transport count are separate. Fixed45-second provider budget, single flight, scheduler and manual minimum/backoff remain intact.",
+    "Definite rate/auth/permission errors retain classification/Retry-After at deadline and for malformed/oversized/failed bodies. Provider text/tokens are absent from persisted/public status results.",
+    "Reel discovery has at most5seconds within the unchanged45second provider budget (20% for shortened test cycles); its pending/slow failure cannot consume the known-metric collection window.",
+    "A saved Reel cursor rejected with code100 gets at most one reset within the existing three attempts; no arbitrary pagingURL is followed and working Page-post discovery remains independent.",
+    "Shared target merge preserves known captions, publication timestamps and cached duration when either inventory lacks values; edit time never becomes publication time.",
+    "An explicit optional inventory403 at5seconds retains facebook_permission_required while known metrics still persist; auth/rate remain fatal with normal backoff."
+  ],
+  "routineFindingsResolved": [
+    {
+      "finding": "Explicit429/900s at45s deadline was converted into normal budget exhaustion",
+      "severity": "material retry/backoff defect before freeze",
+      "finalStatus": "FIXED; independent actual-clock fixture preserves900second delay and restart forced guard"
+    },
+    {
+      "finding": "ID-only Reel inventory could clear known caption/date while ownership cache skips metadata",
+      "severity": "data preservation defect",
+      "finalStatus": "FIXED; independent cached19second video case preserves exact caption/date/duration/proof"
+    },
+    {
+      "finding": "Toxic JSON identity/caption coercions could discard earlier successful metadata/insight chunks",
+      "severity": "partial-result durability defect",
+      "finalStatus": "FIXED; strict identity/string fields and independent second-chunk case persist103 siblings/412 snapshots"
+    },
+    {
+      "finding": "R5 inventory subdeadline hid explicit403 as inventory_budget",
+      "severity": "truthful compatibility diagnostic regression",
+      "finalStatus": "FIXED; independent exact5000ms403 fixture retains permission_required and knownQty100",
+      "beforeLog": "/workspace/scratch/f63b6c308200/facebook-batch-independent-check/r5-inventory-permission-boundary-before.log"
+    }
+  ],
+  "unresolvedSourceFindings": [],
+  "primaryContractEvidence": [
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/batch-requests/",
+      "openedRef": "turn991993279view1",
+      "basis": "50 subrequest limit, positional per-item responses/null failures and separately counted logical quota."
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/guides/secure-requests/",
+      "openedRef": "turn991993279view0",
+      "basis": "Official GET batch example includes access_token and appsecret_proof at the top-level form."
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+      "openedRef": "turn428719272view0",
+      "basis": "Get a List of Reels documents GET v27 Page/video_reels. Generated Page/video_reels reference still contradicts it; same-grant production behavior is not established by docs or fixtures."
+    }
+  ],
+  "liveAcceptanceStillOpen": [
+    "Actual same-grant Page/video_reels and Meta batch transport compatibility; fixtures did not contact Meta.",
+    "Missing native IDs2060364017987114,935514319550964,2615928868832965 must appear with actual provider plays and correct ownership; no tile quantity is fabricated.",
+    "Full current eligible catalog must refresh twice in actual automatic approximately300second passes with same-cohort durable row baselines/arithmetic; original100-cap source updated only100of104 at13:03 and is not full-current acceptance.",
+    "Historical inventory completeness must be reconciled against the real Page; inventoryLimited:false alone is not proof.",
+    "Nativev4 is held: actual Android49806341471 failed NEL parity on original99fa; correctedf5f26 actual Android49809293907 failed the full-caption assertion after27. No native4 runtime/physicalSamsung/always-on approval; backend source-only release preserves existing nativev3."
+  ],
+  "protocol": "Keep original creator-owned exclusive claim ROLLOUT and original acceptance/evidence intact. This backend review does not verify the whole claim, weaken acceptance, reset stages or clear a lease.",
+  "effects": "Reviewer ran local isolated fixtures, read public primary documentation and local artifacts only; no actual Meta/browser/credential/OAuth/config request, product-source mutation, board write, new timer/worker, merge/push/deploy or owner approval.",
+  "releaseScope": "Only the two exact backend source/test bytes below. Parent is preparing a source-only branch from a370 with existing nativev3 unchanged; subsequent commit binding/readback must preserve this exact two-file manifest. Nativev4 remains held separately.",
+  "supersedesBackendReview": {
+    "path": "/workspace/scratch/f63b6c308200/GS_Performance_Facebook_Batch_Inventory_Independent_Review_R4.json",
+    "sha256": "0a23726398b7be7ed4619faf82045fa00af720207e10d9fe554a3d903cca7469",
+    "historyPreserved": true
+  },
+  "readiness": "No routine backend defect remains. Exact two-file471/006 backend is ready for parent-owned source-only hosted checks/canary and controlled live readback. No nativev4 or full-app runtime approval is supplied."
+}
