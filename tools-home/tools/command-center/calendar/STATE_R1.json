@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 952,
+  "revision": 953,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32458,7 +32458,32 @@
         "checkinEvent": "gs05-calendar-checkin-20261216-074700",
         "methodUseEvent": "gs05-calendar-method-use-20261216-074700",
         "messageEvent": "gs05-source-transport-defect-20261216-074700",
-        "delivery": "INTENT_SAVED_NOT_SUBMITTED"
+        "delivery": "VERIFIED_JOB_RECEIPTS",
+        "reconciledAt": "2026-12-16T08:55:14.777Z",
+        "receipts": {
+          "checkin": {
+            "commit": "8f7078d15ec4d60f7b498085cba507e3cec9ce8e",
+            "run": 49747430332,
+            "job": 153250433357,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-16T07:51:52.646Z"
+          },
+          "methodUse": {
+            "commit": "a3d9f35d68aa47b673201684b9c0b1ec01bb5e53",
+            "run": 49747424083,
+            "job": 153250416038,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "message": {
+            "commit": "4d023791c4510eac66aa596da3e0048716ab2ed8",
+            "run": 49747437099,
+            "job": 153250413126,
+            "persisted": true,
+            "readbackVerified": true
+          }
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T07:27:00.000Z": {
@@ -32628,7 +32653,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T08:54:05.465Z",
       "leaseUntil": "2026-12-16T09:14:05.465Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -32657,11 +32682,88 @@
         "started": "2026-12-16T08:51:56.000Z",
         "title": "GS05 private Metricool source 20261216T085156000Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "INTENT",
+        "status": "PARTIAL_SOURCE_PRESERVED",
         "providerQueries": [
           "facebook",
           "instagram"
-        ]
+        ],
+        "actualAttempts": 2
+      },
+      "completedAt": "2026-12-16T08:55:14.777Z",
+      "sourceReceipt": {
+        "documentId": "11LR5EO_4K0pgddUJBXLkfDsCt4seRsS7AZc1-lptEzw",
+        "title": "GS05 private Metricool source 20261216T085156000Z",
+        "revision": "AIABs59sCCtbg_KyVIVLA0DHP68k_qYwmYIEM6iyoVTiVIVqoxYs1aWI05Ob6CjCGMiE0xZ2CeqwPzTMBplNKdX76a7VzqiGutTvDryo1GY",
+        "started": "2026-12-16T08:51:56.000Z",
+        "observedAt": "2026-12-16T08:54:30.272Z",
+        "retrievedAtUtc": {
+          "instagram": "2026-12-16T08:54:30.272Z"
+        },
+        "queryCount": 2,
+        "bytes": 461,
+        "sha256": "9cec40e8a61b7f3a201e468802daa8735c49e08ea65ab0bde2db83218e27c6a3",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "rows": {
+          "facebook": null,
+          "instagram": 0
+        }
+      },
+      "providerAttempts": {
+        "facebook": {
+          "status": "RESPONSE_SIZE_REJECTED",
+          "at": "2026-12-16T08:54:29.019Z",
+          "error": "38,120 tokens exceeds 25,000; no rows returned"
+        },
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "at": "2026-12-16T08:54:30.272Z",
+          "rows": 0
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null,
+        "previousLastObservedQty": 89742,
+        "previousLastObservedReels": 164,
+        "reason": "No usable matched source rows; not zero audience."
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "stateBlob": "c1a26ab85496fc1d73899a079a1d94233bee77c5",
+        "revision": 126,
+        "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "stage": "ROLLOUT",
+        "review": "No INDEPENDENT_REVIEW candidate or assigned production review. Existing independent memory candidate review already passed in state; no additional PASS or competing repair.",
+        "actualUse": "Current canonical policy and method catalog applied; exact live due claim and two fixed-scope fresh attempts, same transport error reproduced. Preserve partial private source. Direct board HTTP unavailable, fallback log initially not available until job complete; prior three delivery receipts verified. No unreviewed change to date/metric scope, no additional queries. Repeated full-range query consumed one request without new coverage; recommend existing owner bounded reviewed source correction before repeating known rejected payload."
+      },
+      "result": "Current due action attempted, same FB size rejection and empty IG source, partial native Doc verified. Previous three board receipts reconciled. No new release, spend or dispatch.",
+      "blockers": [
+        "Facebook response-size limit and empty Instagram data; audience activity unknown.",
+        "Private ingestion/independent review/native ad suspension unverified; exact first-film YT/TT source route not established.",
+        "Earlier coordinator RUNNING unresolved despite native no_update. No dispatch."
+      ],
+      "nextCondition": "Existing owner completes previously routed bounded source correction and verified Meta connection; reconcile private intake and previous recovery without replay; retain first-film scope only.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-084700",
+        "methodUseEvent": "gs05-calendar-method-use-20261216-084700",
+        "delivery": "INTENT_SAVED_NOT_SUBMITTED"
       }
     }
   },
