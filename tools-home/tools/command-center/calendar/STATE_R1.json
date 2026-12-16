@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 968,
+  "revision": 969,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33276,7 +33276,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T10:48:13.002Z",
       "leaseUntil": "2026-12-16T11:08:13.002Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -33315,7 +33315,74 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "CLAIMED"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "actualAttempts": 1
+      },
+      "completedAt": "2026-12-16T10:49:12.242Z",
+      "sourceReceipt": {
+        "documentId": "1e7-vBK5KS39uRtPxA6kjxZpqdOhZaVDSP5Ru8YeEgBE",
+        "title": "GS05 private Metricool source 20261216T104813002Z",
+        "revision": "AIABs5-dBCqxDsIHYdgj1MB_0nw2IgnE8JFqA6ratrLKtQhg5bd-nWFCQMTSXmXaCKdqKEinKl_mA5TbQj4oZpl1ihVo27lr3C1ZY76a_zo",
+        "observedAt": "2026-12-16T10:48:33.422Z",
+        "bytes": 627,
+        "sha256": "c05751772918ce128bc8ce54d71e18811416dba95d3b530f5bbefa2f36cddc54",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0,
+          "facebook": null
+        }
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "at": "2026-12-16T10:48:33.422Z",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "HELD_KNOWN_TRANSPORT_LIMIT",
+          "reason": "Two prior 38120 vs25000 rejections; no reviewed bounded fallback; actual native callback facebook_analyze_page_required reported by assigned owner."
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "revision": 126,
+        "stateBlob": "c1a26ab85496fc1d73899a079a1d94233bee77c5",
+        "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "stage": "ROLLOUT",
+        "review": "No independent review assigned; source owner reports narrow Page-task candidate in preparation, not yet queued exact review. Do not steal expired global claim.",
+        "actualUse": "Current board read, live matched Calendar, own CAS claim, previous two actual delivery receipts reconciled, private source native readback; held repeated oversized FB query; no new permission request."
+      },
+      "result": "One fresh Instagram query returned empty rows; source preserved and exact readback verified. Current board confirms credential transfer and single Page consent succeeded but callback failed facebook_analyze_page_required; actual binding not established. Existing source owner preparing narrow fix; active memory rollout not closed. Prior receipts reconciled. No new spend/release/dispatch.",
+      "blockers": [
+        "FB transport/native Page binding; IG empty; tracker ingestion, independent delivery review, native ad suspension unverified.",
+        "Memory rollout owner must reconcile prior acceptance before next global change; coordinator RUNNING barrier retained."
+      ],
+      "nextCondition": "Original owners reconcile memory rollout and Page-task candidate/actual binding; no blind OAuth replay or duplicate permission question. Reviewed bounded fallback before repeating known oversized query.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-104700",
+        "methodUseEvent": "gs05-calendar-method-use-20261216-104700",
+        "delivery": "INTENT_NOT_SUBMITTED"
       }
     }
   },
@@ -36741,7 +36808,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-16T09:47:27.280Z",
+    "campaigns": "2026-12-16T10:48:13.002Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T10:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
