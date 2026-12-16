@@ -59,6 +59,14 @@ The existing **Command Center · Produce 5 · GS-PRODUCTION-1** initiates five d
 - Optimized viewing: large sticky phone preview, collapsible sections, Clean/Expand view and small/centered crop checks. Read the canonical protocol and current source before production; preserve image/project/output identity and inspect actual output/crops.
 - Independent exact-version READY, six local model checks and actual browser/export/recovery checks passed. Physical Android/iOS/Safari/cloud backup are not claimed. Same-browser recovery is local, and there is no invented global native chat invocation or automatic model/client-state bridge.
 
+## Cinematic Layer Engine · GS-TOOL-CINEMATIC-LAYERS · R2
+
+Use for ordinary requests to add cinematic camera movement, parallax, focus, selective light or composition to an already-accepted performance. [Open the hosted tool](https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/cinematic-layer-engine/). Canonical source is main: tools-home/tools/cinematic-layer-engine/; read [hosted protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/main/tools-home/tools/cinematic-layer-engine/HOSTED_PANEL.md), HOSTED_RELEASE_R2.json and exact independent review. The immutable browser/r2/release-manifest.json binds runtime and dependencies; original R1 private studio source remains preserved.
+
+Inputs are the exact accepted visual bed and optional reviewed R1 analysis cache; the agent resolves existing project/family identities through authorized files rather than asking Keyth to recover setup information. Editable source-bound presets/cues control movement, lighting, focus, composition and settling. Outputs are actual reduced previews, complete native MP4s and exact source/analysis/runtime/output recipes. No acting regeneration, performance retiming, score editing, artwork generation or automatic social release.
+
+Requires a supported WebCodecs/Web Locks/IndexedDB browser for the hosted path, or the documented private Python/FFmpeg studio runtime. Source and working caches remain device-local; downloaded project/cache/render/recipe artifacts go through the existing permanent-family delivery method. Browser cache and a registered link are not verified cloud preservation. Browser RVM/depth/OpenCV analysis is an experimental single-steady-shot path; difficult reconstruction uses the independently reviewed studio cache. Final video still needs independent exact-version artistic review. Actual deployment/test limits are in the release receipt; physical-phone/assistive-tool behavior is not inferred from width simulation. No invented global invocation, automatic client-state bridge, new provider service, worker or schedule.
+
 ## Registering the next in-chat tool
 
 Reuse this catalog and the existing Command board. Add no standing worker, service, timer or separate board merely to register a tool.

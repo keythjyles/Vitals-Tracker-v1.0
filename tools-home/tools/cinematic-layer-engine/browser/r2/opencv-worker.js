@@ -1,0 +1,7 @@
+// Fixed, hash-verified OpenCV distribution. The accepted actor is never inpainted.
+let ready;
+async function cvReady(){if(ready)return ready;ready=(async()=>{
+ const url='https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',r=await fetch(url);if(!r.ok)throw Error('OpenCV background reconstruction could not load.');const b=await r.arrayBuffer(),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!=='19b46167b59efbef9cc3836264b0b657110833e4b1df84282004b8b3141c048d')throw Error('OpenCV integrity verification failed.');
+ const script=URL.createObjectURL(new Blob([b],{type:'application/javascript'}));try{importScripts(script);}finally{URL.revokeObjectURL(script);}
+ await new Promise((resolve,reject)=>{if(self.cv.Mat)resolve();else self.cv.then(()=>resolve(),reject);});if(typeof self.cv.inpaint!=='function')throw Error('OpenCV inpainting is unavailable.');})();return ready;}
+self.onmessage=async({data})=>{let src,mask,out;try{await cvReady();const cv=self.cv;src=cv.matFromArray(data.height,data.width,data.depth?cv.CV_32FC1:cv.CV_8UC3,data.image);mask=cv.matFromArray(data.height,data.width,cv.CV_8UC1,data.mask);out=new cv.Mat();cv.inpaint(src,mask,out,3,cv.INPAINT_TELEA);const result=data.depth?Float32Array.from(out.data32F):Uint8Array.from(out.data);self.postMessage({result},[result.buffer]);}catch(e){self.postMessage({error:e.message||String(e)});}finally{src?.delete();mask?.delete();out?.delete();}};

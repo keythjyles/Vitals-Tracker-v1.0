@@ -1,3 +1,13 @@
+## Cinematic Layer Engine · GS-TOOL-CINEMATIC-LAYERS · R2
+
+- Purpose: programmable cinematic treatment of accepted performance beds; preserve acting, original audio, source clock and identity. No artwork/avatar generation.
+- Live entry: https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/cinematic-layer-engine/ (verify actual deployed R2 before claiming availability).
+- Canonical source: tools-home/tools/cinematic-layer-engine/ on main; immutable browser/r2 package, source inventory and dependency hashes in browser/r2/release-manifest.json. Original R1 studio engine/reviews retained.
+- Operation: HOSTED_PANEL.md and guide.html; existing Tools R11 navigation and both manifests. Controls, undo, presets/cues, current-frame/five-second previews, source-bound analysis cache and native whole-source MP4 export are real operations.
+- Dependencies: pinned RVM/Depth Anything, ONNX Runtime Web1.22.0 and OpenCV4.10; byte-identical pinned SxLock R26 export adapter and Mediabunny1.62.1-gs1 snapshots. No adjacent tool/backend changes.
+- Verification: tests/browser-hosting.cjs, HOSTED_RELEASE_R2.json and reviews/HOSTED_R2_REVIEW.json separate code, tests, live deployment and actual media review. Browser analysis is experimental for single steady shots; physical Android/TalkBack remains separately observed.
+- Recovery: preserve permanent original/family and downloaded project/cache/video/recipe. Browser cache is temporary, not a cloud receipt. Reselect exact source to repair local source; single-tab ownership and committed job journals protect recovery. Scoped rollback removes the new entry/navigation only, retaining immutable versions and all media/data. No new standing worker, schedule, service or paid provider.
+
 # Tools and media export audit
 
 ## December 3, 2026 media insertion alignment

@@ -1,0 +1,29 @@
+{
+  "schema": "GS-Cinematic-Independent-Review-1",
+  "reviewer": "/root/cinematic_review",
+  "creator": "/root",
+  "status": "CHANGES_REQUIRED",
+  "source_window_seconds": [2, 7],
+  "versions": [
+    {"treatment": "A", "file": "201_26206_control_2-7s.mp4", "sha256": "f6eba1ac343dbb4bc17055e31948792953babbdaf1beadba4bd0db19b1701d02"},
+    {"treatment": "B", "file": "202_26206_push_2-7s.mp4", "sha256": "8e5c9e3588c098d351fa0e038715daca98b810ecfcc4b4094b4f11e25161dba5"},
+    {"treatment": "C", "file": "203_26206_conviction_2-7s.mp4", "sha256": "6fa99ed31ba1961d64ed8f0f0c91344f2bf0d477583f804d28ec59734d1c5c5b"},
+    {"treatment": "D", "file": "204_26206_combined_2-7s.mp4", "sha256": "76bf4d342820c37400b0984241efbc02f9e6827d99e9d6360c8e9297621307f3"},
+    {"treatment": "comparison", "file": "205_26206_comparison_2-7s.mp4", "sha256": "5bab14ea8433b5a8285d0e2e3336dcc035c7e66edccccb5cdf29a560371d9f73"}
+  ],
+  "inspection": {"actual_MP4_samples_output_seconds": {"C": [0, 2.48, 4.88], "D": [4.88], "matched_A": [0]}, "resolution_limit": "Native1080 frame request exceeded Video Tool response budget; visual inspection used720px short side.", "limitations": ["Sampled visual inspection, not continuous full-rate human playback.", "Subjective audio and physical Android playback not verified."]},
+  "verified_improvements": [
+    "Prior angular patches behind upper-left cap no longer present at inspected times.",
+    "Mirrored flag boundary artifact removed.",
+    "Porch post now shifts as a coherent object.",
+    "Actor face, beard, hand and clothing remain intact.",
+    "Differential depth movement remains visible; D's softening/lighting supports the focal point."
+  ],
+  "residual_defects": [
+    {"id": "R2-VIS-01", "severity": "major", "treatment": "C", "output_seconds": [0, 4.88], "location": "Right chair finial/upright, native approximately x980-1050/y625-910", "finding": "A second thin gold/white prop outline survives behind and right of the independently moved finial; absent in matched A.", "likely_cause": "Far-plane live-source composite replaces pixels only inside true object alpha, leaving blurred highlight/fringe pixels outside the mask. Far overscan moves that remnant separately.", "requested_fix": "Use expanded object-removal masks for lower backplate composites while retaining true alpha for visible object layers; independently recheck a new hash."},
+    {"id": "R2-VIS-02", "severity": "minor", "treatment": "C", "output_seconds": [4.88], "location": "Left porch-post edge around native x80-100", "finding": "Thin vertical residual/streak remains after primary post travel.", "requested_fix": "Include this fringe in coherent object removal and recheck."}
+  ],
+  "technical_validation": {"files_checked": 5, "all_native_1080x1920": true, "all_125frames_25fps_5seconds": true, "all_decode_clean": true, "all_audio_start": 0, "all_audio_duration": 5, "audio_payload_sha256_all_files": "7109cb4c9e426d5448df0dcadded3d8e163518764425b1554dabbd696311494b", "audio_matches_R1_timing_validated_payload": true},
+  "reproducibility_note": "Final recipe must bind immutable scene assets and renderer/runtime digest, not only the reusable actor-analysis cache identity.",
+  "next_action": "Narrow lower-plane object-removal fix; immutable new pilot C/D and independent recheck before full promotion."
+}

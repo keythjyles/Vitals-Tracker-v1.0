@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111b26">
+  <title>GS · Cinematic Layer Engine</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#treatment">Skip to treatment controls</a>
+<header>
+  <div class="brand"><span class="gs">GS</span><div><p class="eyebrow">GRILL SERGEANT · PRODUCTION</p><h1>Cinematic Layer Engine</h1></div></div>
+  <label class="text-size">Text size<select id="textSize"><option value="100">Standard</option><option value="120">Large</option><option value="140">Extra large</option></select></label>
+</header>
+<main>
+  <section class="source card" aria-labelledby="sourceHeading">
+    <div class="section-top"><h2 id="sourceHeading">Accepted visual bed</h2><label class="button secondary file-button">Load accepted video<input id="fileInput" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v"></label></div>
+    <label for="projectSelect">Open a preserved bed</label><select id="projectSelect"><option value="">Select a video</option></select>
+    <div class="source-info"><strong id="sourceName">Load your accepted performance to begin</strong><span id="sourceMeta"></span></div>
+    <div class="locks"><span>Performance locked</span><span>Original audio locked</span></div>
+    <p class="help">Each video opens a separate project. Cinematography settings never overwrite its original performance or audio.</p>
+    <div id="analysisState" class="status-box" role="status">Connecting to engine…</div>
+    <button id="analyzeButton" class="secondary" hidden>Analyze this bed</button>
+  </section>
+  <div class="workspace">
+    <section class="viewer card" aria-labelledby="previewHeading">
+      <div class="section-top"><h2 id="previewHeading">Preview</h2><span class="badge">360p working preview</span></div>
+      <label for="viewMode">Compare picture</label><select id="viewMode"><option value="after">Treatment</option><option value="before">Original</option><option value="compare">Original + treatment</option></select>
+      <div id="monitor" class="monitor" data-view="after">
+        <figure class="original-pane"><div class="picture"><video id="originalVideo" playsinline muted preload="metadata" aria-label="Locked original performance"></video></div><figcaption>Original</figcaption></figure>
+        <figure class="treated-pane"><div class="picture"><video id="treatedVideo" playsinline muted preload="metadata" aria-label="Rendered treatment preview" hidden></video><img id="stillImage" alt="Current treated frame" hidden><p id="emptyPreview">Your accepted picture will appear here.</p></div><figcaption>Treatment</figcaption></figure>
+      </div>
+      <div class="readout"><strong id="frameReadout">Source frame 0</strong><span id="timeReadout">00:00.00</span></div>
+      <label for="playhead">Source position</label><input id="playhead" type="range" min="0" max="1" value="0" step="1" aria-valuetext="Frame 0">
+      <div class="transport"><button id="startButton" class="secondary">Start</button><button id="backButton" class="secondary" aria-label="Previous source frame">−1 frame</button><button id="nextButton" class="secondary" aria-label="Next source frame">+1 frame</button><label>Source frame<input id="frameNumber" type="number" min="0" value="0" step="1"></label></div>
+      <button id="previewButton" class="primary wide">Play 5-second preview</button>
+      <button id="stopButton" class="secondary wide" hidden>Pause preview</button>
+      <p id="previewStatus" class="help" role="status">Adjust a control to update the current frame. Play renders five seconds from this position.</p>
+    </section>
+    <section id="treatment" class="treatment card" aria-labelledby="treatmentHeading">
+      <div class="section-top"><h2 id="treatmentHeading">Cinematography</h2><div class="history"><button id="undoButton" class="secondary" disabled>Undo</button><button id="redoButton" class="secondary" disabled>Redo</button></div></div>
+      <label for="presetSelect">Treatment preset</label><select id="presetSelect"></select>
+      <p id="presetDescription" class="help"></p>
+      <div id="generalControls"></div>
+      <label for="direction">Camera direction</label><select id="direction"><option value="1">Travel right</option><option value="-1">Travel left</option></select>
+      <div class="preset-save"><label for="presetName">Save these settings as a preset</label><div class="inline"><input id="presetName" type="text" maxlength="60" placeholder="My treatment"><button id="savePreset" class="secondary">Save preset</button></div></div>
+      <details id="advanced"><summary>Advanced settings</summary>
+        <label for="combinePreset">Combine with another recipe</label><div class="inline"><select id="combinePreset"></select><button id="combineButton" class="secondary">Combine</button></div>
+        <p class="help">The additional recipe replaces its named settings. All controls remain editable.</p>
+        <div id="advancedControls"></div>
+        <label for="acceleration">Acceleration curve</label><select id="acceleration"><option value="smootherstep">Gentle start and finish</option><option value="smoothstep">Smooth</option><option value="linear">Constant</option></select>
+        <p class="help">Hank remains one rigid image layer. Source margins adjust automatically for pullbacks and reframing. These controls cannot deform or retime his performance.</p>
+        <div class="inline"><button id="saveProject" class="secondary">Download project</button><label class="button secondary file-button">Restore project<input id="restoreProject" type="file" accept=".json,application/json"></label></div>
+        <p id="draftState" class="help" role="status">Treatment drafts save automatically.</p>
+      </details>
+    </section>
+    <section class="cues card" aria-labelledby="cuesHeading">
+      <div class="section-top"><h2 id="cuesHeading">Emotional cues</h2><label class="check"><input id="autoCues" type="checkbox" checked>Automatic timing</label></div>
+      <p class="help">Suggested timing follows movement and vocal emphasis. It does not judge emotional meaning. Edit every cue by source frame, or switch to manual timing.</p>
+      <div id="cueList"></div>
+      <button id="addCue" class="secondary">Add cue at current frame</button>
+      <button id="resetCues" class="secondary">Restore automatic cues</button>
+    </section>
+    <section class="outputs card" aria-labelledby="outputsHeading">
+      <h2 id="outputsHeading">Finished renders</h2><p class="help">Final output uses every source frame at its native resolution. Each render saves a separate numbered video and exact recipe.</p>
+      <div id="renderJobs"><p>No finished renders for this bed yet.</p></div>
+    </section>
+  </div>
+  <div id="errorBox" class="error" role="alert" hidden></div>
+</main>
+<footer class="render-bar"><div><strong id="renderSpec">Native 1080p final</strong><span id="saveStatus" role="status">Engine connecting…</span></div><button id="renderButton" class="primary" disabled>Render finished video</button></footer>
+</body></html>

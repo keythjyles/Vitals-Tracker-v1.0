@@ -1,0 +1,73 @@
+{
+  "schema": "GS-Cinematic-Hosted-Release-2",
+  "tool_id": "GS-TOOL-CINEMATIC-LAYERS",
+  "version": "R2",
+  "status": "CANDIDATE_NOT_DEPLOYED",
+  "date": "2026-12-16",
+  "session_id": "GS-A0-20261215T010823000Z-DC22DE8C",
+  "authorization": "Keyth explicitly requests the functioning tool hosted in existing Vitals Tracker/GitHub website.",
+  "entry": "https://keythjyles.github.io/Vitals-Tracker-v1.0/tools-home/tools/cinematic-layer-engine/",
+  "source_root": "tools-home/tools/cinematic-layer-engine/",
+  "runtime_manifest": "browser/r2/release-manifest.json",
+  "runtime_package_sha256": "3e72f9aa42abc4e583c01b333a8a4894f5c0f940a9638145174820c35131b6e0",
+  "retained_r1_merge": "23d72fe4bf31bbf4b37a135f3263d28cc966c310",
+  "main_baseline": "1165c554c7e013bde588732e1d136bfa3ba1bdf4",
+  "protocol": "HOSTED_PANEL.md",
+  "guide": "guide.html",
+  "tests": "tests/browser-hosting.cjs",
+  "independent_review": "reviews/HOSTED_R2_REVIEW.json",
+  "deployment": {
+    "state": "PENDING",
+    "commit": null,
+    "pages_run": null,
+    "live_readback": null
+  },
+  "automatic_pilot": {
+    "state": "IN_PROGRESS",
+    "source": "26206_browser_analysis_test_3to8s.mp4",
+    "native_dimensions": [
+      1080,
+      1920
+    ],
+    "frames": 125,
+    "fps": 25,
+    "parent_original_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871"
+  },
+  "corrected_whole_performance": {
+    "state": "PENDING",
+    "expected_source_frames": 519,
+    "expected_seconds": 20.76,
+    "expected_dimensions": [
+      1080,
+      1920
+    ]
+  },
+  "verified_first_candidate_before_integrity_fixes": {
+    "state": "HISTORICAL_NOT_CURRENT_RELEASE",
+    "sha256": "ab169755bf2e9a4ccd3288ee6f4df7f42e4ebe77cd23148084a07c9b315601e5",
+    "bytes": 26983289,
+    "frames": 519,
+    "fps": 25,
+    "seconds": 20.76,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "aac_packet_bytes_identical": true,
+    "checks_passed": 9
+  },
+  "limits": [
+    "Browser automatic reconstruction is experimental for a single steady shot; imported reviewed R1 SAM2/LaMa cache supports difficult shots.",
+    "Browser cache is not permanent cloud storage. Keep original and portable project/cache/video/recipe in the permanent family.",
+    "Physical Android and TalkBack are UNOBSERVED.",
+    "Cue suggestions are visual timing, not emotional/score understanding.",
+    "Artistic review is separate from encoded-file validation."
+  ],
+  "new_service": false,
+  "new_schedule": false,
+  "new_paid_provider": false,
+  "artwork_or_avatar_generation": false,
+  "private_media_committed": false,
+  "adjacent_tool_or_backend_changes": false,
+  "rollback": "Restore new Tools entry/manifests/catalog from main baseline; retain all source versions, original media, cache, outputs and recipes. R1 private engine remains preserved."
+}
