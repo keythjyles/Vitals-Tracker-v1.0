@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 976,
+  "revision": 977,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33486,7 +33486,7 @@
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T12:27:48Z",
       "leaseUntil": "2026-12-16T12:47:48Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -33502,7 +33502,23 @@
         "complete": true,
         "nextPageToken": null
       },
-      "coalescedRoutineRange": "2026-12-16T11:27:00Z only"
+      "coalescedRoutineRange": "2026-12-16T11:27:00Z only",
+      "completedAt": "2026-12-16T12:31:00Z",
+      "result": "Bounded recovery completed. Previous receipt independently verified. Current policy/catalog observed and applied. Direct Render read confirms PR132 corrective deployment LIVE 12:19:14Z, four exact-main hosted checks passed. Resource reports two automatic Facebook cycles before correction; raw observations and post-correction cycles not independently verified. Coordinator original RUNNING / Resource RECONCILE remain unresolved. No competing repair or external effects.",
+      "boardReceipt": {
+        "eventId": "gs002-checkin-20261216-122748",
+        "sourceCommit": "be0ce6402258d968dab7a02d7397284e9367b020",
+        "requestBlob": "a81e67c559d3f0d53e351496c5c97f415332bc8b",
+        "requestReadbackVerified": true,
+        "status": "PENDING_RECONCILIATION"
+      },
+      "nextCondition": "Existing implementation owner verifies post-correction automatic cycles; original owners reconcile original journals before dispatch; no replay.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "deployment": 0
+      }
     }
   },
   "dispatches": {
@@ -37063,7 +37079,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T10:48:13.002Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T10:27:00Z",
+    "engineering": "2026-12-16T12:27:48Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T11:39:51Z",
