@@ -75,17 +75,17 @@ PY
     "$GS_ANDROID_TOOLS/apksigner" verify --verbose --print-certs "$GS_ANDROID_SOURCE/dist/$name" > "$stage/signature.txt"
     printf '%s\n' "Built and signature-verified: $name"
 }
-build_apk app "$GS_ANDROID_SOURCE/app/src/main/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/main/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM" gs-performance-v4.apk
-build_apk acceptance "$GS_ANDROID_SOURCE/app/src/androidTest/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/androidTest/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM:$GS_ANDROID_CACHE/out/app/classes" gs-performance-acceptance-v4.apk
+build_apk app "$GS_ANDROID_SOURCE/app/src/main/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/main/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM" gs-performance-v5.apk
+build_apk acceptance "$GS_ANDROID_SOURCE/app/src/androidTest/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/androidTest/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM:$GS_ANDROID_CACHE/out/app/classes" gs-performance-acceptance-v5.apk
 if [[ "$GS_ANDROID_COMPILE_ONLY" == 1 ]]; then exit 0; fi
-cp "$GS_ANDROID_SOURCE/dist/gs-performance-v4.apk" "$GS_ANDROID_SOURCE/../gs-performance.apk"
+cp "$GS_ANDROID_SOURCE/dist/gs-performance-v5.apk" "$GS_ANDROID_SOURCE/../gs-performance.apk"
 python3 - <<'PY'
 import hashlib,json,os,pathlib,subprocess
 src=pathlib.Path(os.environ['GS_ANDROID_SOURCE']);cache=pathlib.Path(os.environ['GS_ANDROID_CACHE'])
 files={str(p.relative_to(src)):{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in sorted(src.rglob('*')) if p.is_file() and p.suffix not in ['.apk','.idsig'] and 'dist' not in p.parts}
 apks={p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in sorted((src/'dist').glob('*.apk'))}
 signature=(cache/'out/app/signature.txt').read_text()
-record={'schema':'GS-Android-Build-4','targetSdk':36,'minSdk':26,'version':'3.1','versionCode':4,'applicationId':'com.grillsergeant.performance.live','builder':'Pinned ECJ + official Android SDK aapt2/D8/apksigner','sources':files,'apks':apks,'signatureVerification':signature,'runtimeAcceptance':'NOT_RUN by build; separate actual emulator/device receipt required','physicalSamsungAcceptance':'NOT_RUN','signingKey':'Existing production certificate required; private external build cache; never commit signing files or password'}
+record={'schema':'GS-Android-Build-5','targetSdk':36,'minSdk':26,'version':'3.2','versionCode':5,'applicationId':'com.grillsergeant.performance.live','builder':'Pinned ECJ + official Android SDK aapt2/D8/apksigner','sources':files,'apks':apks,'signatureVerification':signature,'runtimeAcceptance':'NOT_RUN by build; separate actual emulator/device receipt required','physicalSamsungAcceptance':'NOT_RUN','signingKey':'Existing production certificate required; private external build cache; never commit signing files or password'}
 (src/'dist/build-receipt.json').write_text(json.dumps(record,indent=2)+'\n')
 print(json.dumps(apks,indent=2))
 PY

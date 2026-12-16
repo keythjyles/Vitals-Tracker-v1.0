@@ -32,8 +32,8 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 adb shell wm size 1440x3120
 adb shell wm density 560
-adb install -r "$GS_ANDROID_DIST/gs-performance-v4.apk"
-adb install -r "$GS_ANDROID_DIST/gs-performance-acceptance-v4.apk"
+adb install -r "$GS_ANDROID_DIST/gs-performance-v5.apk"
+adb install -r "$GS_ANDROID_DIST/gs-performance-acceptance-v5.apk"
 adb shell appops set com.grillsergeant.performance.live SYSTEM_ALERT_WINDOW deny
 for GS_PHONE_WIDTH in 960 1080; do
     adb shell wm size "${GS_PHONE_WIDTH}x2400"

@@ -1,4 +1,5 @@
 import {performanceGrid} from './gs-performance-grid.mjs';
+import {currentGrid} from './gs-current-performance.mjs';
 // GS Live Performance Monitor — R1
 // Authenticated HTTP API router and static PWA server for /tools/gs-performance/
 
@@ -30,6 +31,10 @@ import {
 } from './gs-performance-collectors.mjs';
 
 const STATIC_FILES = {
+  '/tools/service-health/':['capacity.html','text/html; charset=utf-8'],
+  '/tools/service-health/capacity.mjs':['capacity.mjs','text/javascript; charset=utf-8'],
+  '/tools/gs-performance/cockpit/':['cockpit.html','text/html; charset=utf-8'],
+  '/tools/gs-performance/cockpit/cockpit.mjs':['cockpit.mjs','text/javascript; charset=utf-8'],
   '/tools/gs-performance/ocr/core/tesseract-core-simd-lstm.wasm':['@node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm','application/wasm'],
   '/tools/gs-performance/ocr/core/tesseract-core-lstm.wasm':['@node_modules/tesseract.js-core/tesseract-core-lstm.wasm','application/wasm'],
   '/tools/gs-performance/ocr/core/tesseract-core-simd-lstm.wasm.js':['@node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js','text/javascript; charset=utf-8'],
@@ -51,8 +56,9 @@ const STATIC_FILES = {
   '/tools/gs-performance/android/dist/gs-floating-monitor-v2.apk': ['android/dist/gs-floating-monitor-v2.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/android/dist/gs-performance-v3.apk': ['android/dist/gs-performance-v3.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/android/dist/gs-performance-v4.apk': ['android/dist/gs-performance-v4.apk','application/vnd.android.package-archive'],
+  '/tools/gs-performance/android/dist/gs-performance-v5.apk': ['android/dist/gs-performance-v5.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/guide.html': ['guide.html','text/html; charset=utf-8'],
-  '/tools/gs-performance/gs-performance.apk': ['android/dist/gs-performance-v4.apk','application/vnd.android.package-archive'],
+  '/tools/gs-performance/gs-performance.apk': ['android/dist/gs-performance-v5.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/icon.svg': ['icon.svg', 'image/svg+xml; charset=utf-8']
 };
 
@@ -175,6 +181,7 @@ export function createPerformanceRoute({
   authenticate,
   youtubeAccess = null,
   facebookSource = null,
+  views = null,
   gsMailbox = null,
   env = process.env,
   now = () => new Date().toISOString()
@@ -206,6 +213,7 @@ export function createPerformanceRoute({
 
     // 2. Public non-sensitive health endpoint
     if (path === '/api/gs-performance/health' && req.method === 'GET') {
+      if(views)return sendJson(res,200,await views.read('health'));
       const state = await store.read();
       const connectedCount = state.accounts.filter(a => a.connectionStatus === 'connected').length;
       return sendJson(res, 200, {
@@ -228,7 +236,7 @@ export function createPerformanceRoute({
 
     const nowIso = now();
 
-    if(path==='/api/gs-performance/grid'&&req.method==='GET')return sendJson(res,200,performanceGrid(await store.read(),nowIso,url.searchParams.get('platform')||''));
+    if(path==='/api/gs-performance/grid'&&req.method==='GET')return sendJson(res,200,views?await views.read('grid',{platform:url.searchParams.get('platform')||''}):currentGrid(await store.read(),nowIso,url.searchParams.get('platform')||''));
 
     // 3. Accounts & Source Capability Matrix
     if (path === '/api/gs-performance/accounts' && req.method === 'GET') {

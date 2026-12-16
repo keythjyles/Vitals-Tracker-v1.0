@@ -422,7 +422,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
     await store.update(s=>{if(s.checkpoints.facebook_graph)s.checkpoints.facebook_graph.nextEligibleUtc=null;});return send(res,200,{connected:true,page:{id:value.selected.id,name:value.selected.name}});
    }
    return send(res,404,{error:'not_found'});
-  }catch(e){return send(res,e.status||502,{error:safe(e)});}
+  }catch(e){if(e.status===503)res.setHeader?.('retry-after','30');return send(res,e.status||502,{error:safe(e)});}
  }
  return {route,status,collect,begin,finish};
 }

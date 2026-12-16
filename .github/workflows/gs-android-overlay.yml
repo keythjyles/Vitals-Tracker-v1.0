@@ -74,7 +74,7 @@ jobs:
           files={str(f.relative_to(p)):{'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(p.rglob('*')) if f.is_file() and f.name!='runtime-receipt.json'}
           target=p/'acceptance/cross-app-target.json'
           other=json.loads(target.read_text()) if target.exists() else None
-          r={'schema':'GS-Android-Runtime-Acceptance-2','commit':os.environ['GS_ANDROID_SOURCE_COMMIT'],'atUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'actualRuntimeAccepted':passed,'device':'API36 x86_64 emulator; 1440x3120 at560dpi','otherApp':other['package'] if other else None,'crossAppTarget':other,'physicalSamsungTest':False,'deliveryApk':'gs-performance-v4.apk','artifacts':files,'logSha256':hashlib.sha256(log.read_bytes()).hexdigest() if log.exists() else None}
+          r={'schema':'GS-Android-Runtime-Acceptance-2','commit':os.environ['GS_ANDROID_SOURCE_COMMIT'],'atUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'actualRuntimeAccepted':passed,'device':'API36 x86_64 emulator; 1440x3120 at560dpi','otherApp':other['package'] if other else None,'crossAppTarget':other,'physicalSamsungTest':False,'deliveryApk':'gs-performance-v5.apk','artifacts':files,'logSha256':hashlib.sha256(log.read_bytes()).hexdigest() if log.exists() else None}
           (p/'runtime-receipt.json').write_text(json.dumps(r,indent=2)+'\n')
           print('Actual runtime accepted:',passed)
           PYRECEIPT

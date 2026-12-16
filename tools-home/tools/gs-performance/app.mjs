@@ -865,7 +865,7 @@ async function boot() {
     $('tab-overview').innerHTML='<div id="live-grid"></div>';
     liveGrid.attach($('live-grid'));
     await Promise.all([loadOverview(),liveGrid.load()]);
-    setInterval(()=>{if(!document.hidden&&state.authenticated)liveGrid.load().catch(()=>{});},30000);
+    // Owner direction: this display reads on open and manual Refresh only.
     setStatus('Performance readings loaded · measurement times are shown in the grid.');
     if(new URL(location.href).searchParams.get('connect')==='facebook')await liveGrid.connectionPanel();
     const fbOutcome=new URL(location.href).searchParams.get('facebook');

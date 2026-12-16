@@ -1,4 +1,8 @@
 import {createFacebookSource} from './gs-performance-facebook.mjs';
+import {createCapacityMonitor} from './gs-capacity.mjs';
+import {createPerformanceViews} from './gs-performance-views.mjs';
+import {createCockpit} from './gs-cockpit.mjs';
+import {createCurrentPerformanceAdapter,CURRENT_PERFORMANCE_PATH} from './gs-current-performance.mjs';
 // GS PreviewLock — practical Dropbox upload and playback service.
 import http from 'node:http';
 import {createDerivativeRoute,createDerivativeDropboxStore} from './gs-derivative-route.mjs';
@@ -56,11 +60,15 @@ const youtubeAccess=createYouTubeAccess({key:process.env.GS_COMMAND_SESSION_KEY|
  expectedChannelId:process.env.GS_YOUTUBE_CHANNEL_ID||'UCxAxAQfCu8gnDzeRb1gPNcQ',store:createYouTubeStore(token),
  operationStore:createYouTubeStore(token,fetch,'/Grill Sergeant/Command Center/youtube-operations.json',{maxBytes:1048576}),origin:BASE});
 const youtubeRoute=createYouTubeRoute({access:youtubeAccess,authenticate:commandAuth.authenticate});
-const performanceStore=new PerformanceStore(createDropboxAdapter(token));
+const capacity=createCapacityMonitor();
+const cockpit=createCockpit({storage:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/cockpit-current.json',{maxBytes:262144})});
+const currentPerformance=createCurrentPerformanceAdapter({archive:createDropboxAdapter(token,fetch,undefined,capacity),active:createDropboxAdapter(token,fetch,CURRENT_PERFORMANCE_PATH,capacity,64*1048576),capacity});
+const performanceStore=new PerformanceStore(currentPerformance,{capacity,onSnapshot:cockpit.observe});
+const performanceViews=createPerformanceViews({store:performanceStore,capacity});
 const performanceEvidence=createEvidenceStorage(token);
 const facebookSource=createFacebookSource({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/facebook-connection.json',{maxBytes:262144}),authenticate:commandAuth.authenticate,origin:BASE});
-const performanceRoute=createPerformanceRoute({store:performanceStore,authenticate:commandAuth.authenticate,youtubeAccess,facebookSource,gsMailbox});
-const performanceExtra=createPerformanceExtra({store:performanceStore,authenticate:commandAuth.authenticate,evidence:performanceEvidence,facebookSource});
+const performanceRoute=createPerformanceRoute({store:performanceStore,authenticate:commandAuth.authenticate,youtubeAccess,facebookSource,gsMailbox,views:performanceViews});
+const performanceExtra=createPerformanceExtra({store:performanceStore,authenticate:commandAuth.authenticate,evidence:performanceEvidence,facebookSource,views:performanceViews,cockpit});
 const performanceDriveSource=createPerformanceDriveSource({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,
  clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
  store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-connection.json'),
@@ -95,6 +103,9 @@ async function token(){
 async function metadata(path,t){const r=await fetch('https://api.dropboxapi.com/2/files/get_metadata',{method:'POST',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({path})});if(!r.ok)throw Error('Dropbox metadata failed');return r.json()}
 const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url||'/',BASE);
+ capacity.track(req,res);
+ if(u.pathname==='/api/service-health'&&req.method==='GET')return send(res,200,{...await capacity.status(),readCache:performanceViews.stats(),cockpit:cockpit.status(),currentModel:currentPerformance.status()});
+ if(u.pathname.startsWith('/tools/service-health/')){if(await performanceRoute(req,res,u))return;return send(res,404,{error:'not_found'});}
  if(await commandAuth.route(req,res,u))return;
  if(await derivativeRoute(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
@@ -105,7 +116,7 @@ const server=http.createServer(async(req,res)=>{
  if(await performanceDriveSource.route(req,res,u))return;
  if(await lyricLock.route(req,res,u))return;
  if(u.pathname.startsWith('/api/gs-performance')||u.pathname.startsWith('/tools/gs-performance')){
-  try{if(await performanceExtra(req,res,u))return;if(await performanceRoute(req,res,u))return;}catch{return send(res,502,{error:'performance_unavailable'});}
+  try{if(await performanceExtra(req,res,u))return;if(await performanceRoute(req,res,u))return;}catch(error){if(error.status===503){res.setHeader('retry-after','30');return send(res,503,{error:'capacity_protection',message:'Saved observations retained. Heavy refresh is waiting for memory.',retryAfterSeconds:30});}return send(res,502,{error:'performance_unavailable'});}
  }
  if(req.method==='GET'&&['/','/health'].includes(u.pathname))return send(res,200,{service:'gs-previewlock-api',status:'ok',performanceMonitorVersion:2,lyricLockVersion:1,commandVersion:10.2,methodsLibraryVersion:'1.0.0',storageLifecycleVersion:1.1,commandOwnerAuthConfigured:commandAuth.configured,assetCatalogVersion:2,jokeProjectVersion:1,cutJokeletVersion:1,productionStagesVersion:1,contentReviewVersion:1,jokeLabProductionVersion:1,gemini:geminiHealth(),audioSaveVersion:1,audioDriveVersion:1,audioDriveConfigured:audioDrive.configured,driveManagerVersion:1,driveManagerConfigured:driveManager.configured,audioDeleteVersion:1,audioClassificationVersion:1,scribeHistoryVersion:1,dropboxReady:Boolean(KEY&&SECRET&&REFRESH),privateDriveReady:googleDriveReady()});
  if(await driveManager.route(req,res,u))return;
@@ -271,5 +282,6 @@ const server=http.createServer(async(req,res)=>{
 });server.listen(PORT,'0.0.0.0',()=>{console.log('PreviewLock listening');if(geminiConfiguration().configured)void checkGeminiAccess();if(process.env.GEMINI_EXPERIMENT_RUN_ID)void token().then(t=>runExperiment(t)).then(result=>console.log('Gemini experiment',JSON.stringify(result))).catch(()=>console.error('Gemini experiment stopped; inspect durable record before retry'))});
 
 // Existing service only; no separate worker, paid service or new recurring automation.
+capacity.start();
 performanceScheduler.start();
 

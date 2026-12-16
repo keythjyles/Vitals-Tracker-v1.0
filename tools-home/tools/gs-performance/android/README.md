@@ -1,16 +1,16 @@
-# GS Performance — native Android 3.1 (version code 4)
+# GS Performance — native Android 3.2 (version code 5)
 
 The ordinary app opens directly to the six-column performance grid with Refresh, Copy, Share and a Facebook connection link. Overlay permission is optional. The retained floating monitor uses native `TYPE_APPLICATION_OVERLAY` only when separately enabled.
 
-User guide: [install.html](install.html). Install **dist/gs-performance-v4.apk** only. The separate acceptance APK is for an isolated emulator/test device and is not needed on Keyth's phone.
+User guide: [install.html](install.html). Install **dist/gs-performance-v5.apk** only. The separate acceptance APK is for an isolated emulator/test device and is not needed on Keyth's phone.
 
-Version 3.1 updates v3 using the same package and production signing certificate (SHA256 `9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d`). Android's Update action preserves the existing encrypted device connection, preferences and optional overlay setup. The historical v3 APK is retained unchanged. The v3/v4 installation coexists with v2 because the established v2 signing key was unavailable in the verified archive and local cache. API setup and semantics: [FACEBOOK_API_R3.md](../FACEBOOK_API_R3.md).
+Version 3.2 updates v3 using the same package and production signing certificate (SHA256 `9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d`). Android's Update action preserves the existing encrypted device connection, preferences and optional overlay setup. The historical v3 APK is retained unchanged. The v3/v4 installation coexists with v2 because the established v2 signing key was unavailable in the verified archive and local cache. API setup and semantics: [FACEBOOK_API_R3.md](../FACEBOOK_API_R3.md).
 
 Copy and Share use one formatter: the six column headings, all currently filtered/sorted rows and TOTAL, separated by tabs and line breaks. Exported titles use their first nonempty line, collapse ECMAScript whitespace to single spaces and stay within 64 Unicode code points (63 plus an ellipsis when shortened). Full captions remain unchanged in stored data and the native display. Numeric, true-zero, unknown and excluded-from-total semantics are unchanged. Observation time and provider notes remain visible in the app.
 
 ## Runtime
 
-- Android install package `com.grillsergeant.performance.live`, version 3.1 / code 4, minimum API26 and target API36.
+- Android install package `com.grillsergeant.performance.live`, version 3.2 / code 5, minimum API26 and target API36.
 - Plain Android Java, no third-party app runtime, ads, telemetry, paid SDK or new scheduled worker.
 - A user-started foreground service with `specialUse` type maintains a draggable, nonfocusable overlay. Ordinary underlying apps remain usable outside its bounded touch surface. Android may hide overlays on protected screens.
 - Optional expanded Facebook Stars rows show only known values (including true0 and signed today counter corrections): Stars received, Stars today, Earned today, Earned total, Paid out. Earned amounts are labelled estimates, payout stays separate, and missing/null fields are hidden. Today deltas may be negative and carry a Correction label; absolute received/totalearned/payout figures require nonnegative values. Revenue fields are integer US cents,100cents=$1.00. Each known total/today/payout group displays its own nested `stars.metricEvidence` as-of date, source and coverage; absent evidence is marked unavailable. The overall view-refresh timestamp never substitutes for Stars evidence. No Stars balance or feed is assumed.
@@ -63,3 +63,7 @@ Pending manual Samsung checks: install actual phone APK, existing-account pairin
 - https://developer.android.com/privacy-and-security/keystore
 - https://www.samsung.com/us/support/troubleshoot/TSG10004868/
 - https://www.samsung.com/us/support/answer/ANS10003636/
+
+## Version3.2 lightweight/manual behavior
+
+Full screen reads the compact current checkpoint on open and manualRefresh only; there is no30-second polling loop and Refresh does not force a provider collection. Significant moves are shown by default (gain100+, or gain25+ with at least50% pace change and5VPM); Showall is an explicit optional display control. One migration sets overlay refreshOFF, preserving connection/identity and allowing a later explicit cadence choice. The backend replaces one cockpit-current.json checkpoint, carrying only current metrics and comparison fields; it does not append a cockpit history or retain descriptions. The original source history remains separate. V4 APKs are preserved. PhysicalSamsung installation/pairing acceptance still needs observation.

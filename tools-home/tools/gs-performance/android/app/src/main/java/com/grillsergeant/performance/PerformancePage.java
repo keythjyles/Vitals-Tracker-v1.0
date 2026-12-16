@@ -43,8 +43,7 @@ final class PerformancePage {
     private TextView notice;
     TextView status;
     private String platform = "", sort = "gain";
-    private boolean descending = true, busy, active;
-    private final Runnable poll = new Runnable() { @Override public void run() { if (active) { load(false); handler.postDelayed(this, 30000); } } };
+    private boolean descending = true, busy, active, showAll = false;
     PerformancePage(Activity activity, ExecutorService worker, SharedPreferences prefs, Runnable pair, Runnable settings) {
         this.activity = activity; this.worker = worker; this.prefs = prefs; this.pair = pair; this.settings = settings;
         try { JSONArray saved=new JSONArray(prefs.getString("fullColumnWidths","[]"));float sum=0;boolean valid=saved.length()==6;for(int i=0;i<6&&valid;i++){double w=saved.getDouble(i);valid=w>=7&&w<=45;sum+=w;}if(valid&&Math.abs(sum-100)<.01)for(int i=0;i<6;i++)weights[i]=(float)saved.getDouble(i); }catch(Exception ignored){}
@@ -59,16 +58,17 @@ final class PerformancePage {
         root = new LinearLayout(activity); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(Color.BLACK); root.setPadding(dp(8), dp(12), dp(8), dp(12));
         activity.setContentView(root);
         root.setOnApplyWindowInsetsListener((view, insets) -> { root.setPadding(dp(8), dp(8)+insets.getSystemWindowInsetTop(), dp(8), dp(8)+insets.getSystemWindowInsetBottom()); return insets; });
-        TextView name = text("GS Performance",24); name.setTextColor(Color.rgb(255,220,0)); root.addView(name);
-        root.addView(text("GS-TOOL-PERFORMANCE · R3.1 · Central Time",11));
+        TextView name = text("GS Light Cockpit",24); name.setTextColor(Color.rgb(255,220,0)); root.addView(name);
+        root.addView(text("Manual refresh · Current checkpoint · Central Time",11));
         LinearLayout actions = new LinearLayout(activity);
-        actions.addView(button("Refresh", () -> load(true)), new LinearLayout.LayoutParams(0,dp(46),1));
+        actions.addView(button("Refresh", () -> load(false)), new LinearLayout.LayoutParams(0,dp(46),1));
         actions.addView(button("Copy", this::copy), new LinearLayout.LayoutParams(0,dp(46),1));
         actions.addView(button("Share", this::share), new LinearLayout.LayoutParams(0,dp(46),1)); root.addView(actions);
         status = text("Loading saved readings…",14); status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE); root.addView(status);
         LinearLayout filter = new LinearLayout(activity);
         for (String p : new String[]{"", "facebook", "instagram"}) filter.addView(button(p.isEmpty()?"All":p.equals("facebook")?"FB":"IG", () -> { platform=p; prefs.edit().putString("fullPlatform",p).apply(); render(); }), new LinearLayout.LayoutParams(0,dp(42),1));
         root.addView(filter);
+        Button movement = button("Show all", () -> {}); movement.setOnClickListener(v -> {showAll=!showAll;movement.setText(showAll?"Show significant moves":"Show all");render();}); root.addView(movement);
         LinearLayout headings = new LinearLayout(activity); headings.setBackgroundColor(Color.rgb(16,38,56));
         for (int i=0;i<labels.length;i++) {
             final int index=i; TextView h=cell(labels[i],i,11,true); h.setContentDescription("Sort by "+labels[i]);
@@ -88,15 +88,17 @@ final class PerformancePage {
         bottom.addView(button("Overlay settings",settings),new LinearLayout.LayoutParams(0,dp(42),1));root.addView(bottom);
         render(); resume();
     }
-    void resume() { if(active)return;active=true;load(false);handler.postDelayed(poll,30000); }
-    void pause() { active=false;handler.removeCallbacks(poll); }
+    void resume() { if(active)return;active=true;load(false); }
+    void pause() { active=false; }
     private TextView cell(String value,int i,float size,boolean bold) {
         TextView v=text(value,size);v.setSingleLine(true);v.setHorizontallyScrolling(false);if(i==0&&!bold)v.setEllipsize(TextUtils.TruncateAt.END);else v.setAutoSizeTextTypeUniformWithConfiguration(6,Math.round(size),1,TypedValue.COMPLEX_UNIT_SP);v.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);v.setPadding(dp(2),0,dp(2),0);if(bold)v.setTypeface(null,Typeface.BOLD);return v;
     }
     private ArrayList<JSONObject> selected() {
-        ArrayList<JSONObject> list=new ArrayList<>();JSONArray source=snapshot.optJSONArray("rows");if(source!=null)for(int i=0;i<source.length();i++){JSONObject r=source.optJSONObject(i);if(r!=null&&(platform.isEmpty()||platform.equals(r.optString("platform"))))list.add(r);}
+        ArrayList<JSONObject> list=platformRows();if(!showAll)list.removeIf(r -> !significant(r));
         Collections.sort(list,(a,b)->{if(sort.equals("title"))return(descending?-1:1)*a.optString(sort).compareToIgnoreCase(b.optString(sort));boolean am=missing(a,sort),bm=missing(b,sort);if(am||bm)return am?(bm?0:1):-1;return(descending?-1:1)*Double.compare(a.optDouble(sort),b.optDouble(sort));});return list;
     }
+    private ArrayList<JSONObject> platformRows(){ArrayList<JSONObject> list=new ArrayList<>();JSONArray source=snapshot.optJSONArray("rows");if(source!=null)for(int i=0;i<source.length();i++){JSONObject r=source.optJSONObject(i);if(r!=null&&(platform.isEmpty()||platform.equals(r.optString("platform"))))list.add(r);}return list;}
+    private boolean significant(JSONObject r){try{if(r.optBoolean("stale",false)||System.currentTimeMillis()-Instant.parse(r.optString("observedAtUtc")).toEpochMilli()>1800000)return false;}catch(Exception e){return false;}return Math.abs(r.optDouble("gain",0))>=100||Math.abs(r.optDouble("gain",0))>=25&&r.optDouble("vpm",0)>=5&&Math.abs(r.optDouble("vpmDeltaPercent",0))>=50;}
     private static boolean missing(JSONObject o,String key) { return !o.has(key)||o.isNull(key)||!Double.isFinite(o.optDouble(key)); }
     private static String number(double value,int digits) { NumberFormat n=NumberFormat.getNumberInstance(Locale.US);n.setMaximumFractionDigits(digits);n.setMinimumFractionDigits(digits);return n.format(value); }
     private String formatted(JSONObject row,int i) {
@@ -112,9 +114,9 @@ final class PerformancePage {
         for(int i=0;i<6;i++)total.addView(cell(values[i],i,i==1?14:11,true),new LinearLayout.LayoutParams(0,dp(34),weights[i]));
         String observed=snapshot.optString("observedAtUtc","");status.setText("Readings: "+stamp(observed));
         boolean excluded=false;for(JSONObject row:list)if(row.optBoolean("excludedFromTotals",false)){excluded=true;break;}
-        notice.setText(list.isEmpty()?"Connect Facebook in the full dashboard once. Refresh then pulls Reel data directly.":"Reel plays include replays. Provider reporting may lag. "+(excluded?"Combined or unverified counts are excluded from TOTAL. ":"")+"Hold a heading to adjust width.");
+        notice.setText(list.isEmpty()?"No significant moves. Quiet films are hidden. Refresh reads the latest saved checkpoint.":"Automatic refresh OFF. Latest checkpoint only. "+(excluded?"Unverified counts are excluded from TOTAL. ":"")+"Quiet films are hidden unless Show all is selected.");
     }
-    private String[] totals(ArrayList<JSONObject> list){double qty=0,gain=0,baseline=0,vpm=0;int known=0,comparable=0;String interval=null;boolean aligned=true;for(JSONObject r:list){if(r.optBoolean("excludedFromTotals",false))continue;if(!missing(r,"qty")){known++;qty+=r.optDouble("qty");}if(!missing(r,"gain")){comparable++;gain+=r.optDouble("gain");baseline+=r.optDouble("previousQty");String key=r.optString("baselineAtUtc")+"|"+r.optString("observedAtUtc");if(interval==null)interval=key;else if(!interval.equals(key))aligned=false;if(missing(r,"vpm"))aligned=false;else vpm+=r.optDouble("vpm");}}return new String[]{"TOTAL · "+list.size(),known>0?number(qty,0):"—",comparable>0?(gain>0?"+":"")+number(gain,0):"—",baseline>0?number(100*gain/baseline,1)+"%":"—",comparable>0&&aligned?number(vpm,2):"—","—"};}
+    private String[] totals(ArrayList<JSONObject> displayed){ArrayList<JSONObject> list=platformRows();double qty=0,gain=0,baseline=0,vpm=0;int known=0,comparable=0;String interval=null;boolean aligned=true;for(JSONObject r:list){if(r.optBoolean("excludedFromTotals",false))continue;if(!missing(r,"qty")){known++;qty+=r.optDouble("qty");}if(!missing(r,"gain")){comparable++;gain+=r.optDouble("gain");baseline+=r.optDouble("previousQty");String key=r.optString("baselineAtUtc")+"|"+r.optString("observedAtUtc");if(interval==null)interval=key;else if(!interval.equals(key))aligned=false;if(missing(r,"vpm"))aligned=false;else vpm+=r.optDouble("vpm");}}return new String[]{"TOTAL · "+list.size(),known>0?number(qty,0):"—",comparable>0?(gain>0?"+":"")+number(gain,0):"—",baseline>0?number(100*gain/baseline,1)+"%":"—",comparable>0&&aligned?number(vpm,2):"—","—"};}
     private static String stamp(String value) { try{return DateTimeFormatter.ofPattern("MMM d, h:mm:ss a 'CT'",Locale.US).withZone(ZoneId.of("America/Chicago")).format(Instant.parse(value));}catch(Exception ignored){return "not yet available";} }
     void load(boolean collect) {
         if(busy||!active)return;String token=new SecureToken(activity).read();if(token==null){status.setText("Connect this app once to load your readings.");return;}busy=true;if(collect)status.setText("Pulling Facebook metrics…");

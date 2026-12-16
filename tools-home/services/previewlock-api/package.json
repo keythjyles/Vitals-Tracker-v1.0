@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js",
+    "start": "node --expose-gc server.js",
     "postinstall": "node gs-performance-ocr-build.mjs"
   },
   "engines": {
