@@ -1,0 +1,160 @@
+{
+  "schema": "GS-R5-Two-Automatic-Full-Measured-Cohorts-Independent-Acceptance-1",
+  "atUtc": "2026-12-16T14:10:30.204862+00:00",
+  "status": "PASS_ACTUAL_TWO_AUTOMATIC_FULL_CURRENT_MEASURED_COHORTS__HISTORICAL_COMPLETENESS_LIMITED",
+  "scope": "149 currently measured Facebook native Reel-play rows. This is not a claim that every historical Page asset has measurable Reel plays.",
+  "sourceRelease": {
+    "commit": "16c399c36beca909002d0f195bc19f850289c5ce",
+    "tree": "7bb30899f3ffbdd2419fb26f41ab3125c5ce603c",
+    "manifestSha256": "bff0e07c5232c58ac1ed6b229326b38ce4e64a4dbfeac47ca42339fca90ca9da",
+    "sourceSha256": "471452bd28693cea6b7fa38b110062d0106df6fee6bd27bde7aa2e123b27c795",
+    "deploy": "dep-dch9d46tlv9c738ehs60",
+    "liveAtUtc": "2026-12-16T13:49:06.547409Z",
+    "pageId": "1375923085607491"
+  },
+  "firstIndependentReadback": {
+    "path": "/workspace/scratch/f63b6c308200/GS_Performance_R5_Live_1400_First_Auto_Independent_Readback.json",
+    "sha256": "4ec195dde3ac7cdf2d9160fc8b8bd8601c28f1f17e866a597f88de86f18ee748"
+  },
+  "automaticPair": [
+    {
+      "runId": "fb_f79937dacbf8a776fa31",
+      "forced": false,
+      "startUtc": "2026-12-16T13:59:37.218Z",
+      "completedUtc": "2026-12-16T14:00:05.810Z",
+      "status": "success",
+      "requestCount": 153,
+      "transportRequestCount": 7,
+      "snapshots": 592,
+      "held": [],
+      "budgetLimited": false,
+      "inventoryLimited": false,
+      "reelInventory": {
+        "pages": 1,
+        "discovered": 49,
+        "more": false,
+        "errorCategory": null
+      },
+      "all149RowsInRun": true,
+      "qty": 500082,
+      "gain": 275
+    },
+    {
+      "runId": "fb_8de410e080b5a11a01f6",
+      "forced": false,
+      "startUtc": "2026-12-16T14:04:40.050Z",
+      "completedUtc": "2026-12-16T14:05:14.106Z",
+      "status": "partial",
+      "requestCount": 158,
+      "transportRequestCount": 11,
+      "snapshots": 592,
+      "held": [
+        {
+          "videoId": "1703525754679037",
+          "error": "facebook_views_not_returned"
+        }
+      ],
+      "budgetLimited": false,
+      "inventoryLimited": true,
+      "reelInventory": {
+        "pages": 2,
+        "discovered": 100,
+        "more": true,
+        "errorCategory": "facebook_reel_inventory_budget"
+      },
+      "all149RowsInRun": true,
+      "qty": 500277,
+      "gain": 195
+    }
+  ],
+  "timing": {
+    "consecutiveAutomaticStartIntervalSeconds": 302.832,
+    "perRowMeasuredIntervalMinSeconds": 309.446,
+    "perRowMeasuredIntervalMaxSeconds": 314.457,
+    "nextEligibleUtc": "2026-12-16T14:09:40.050Z",
+    "failures": 0,
+    "interpretation": "Observed automatic starts were five minutes and2.832seconds apart. Per-row measurement times include transport timing and are used directly in VPM. No exact300second or uninterrupted-lifetime service guarantee is asserted."
+  },
+  "latestGrid": {
+    "generatedAtUtc": "2026-12-16T14:09:00.601Z",
+    "rows": 149,
+    "currentCohortUnchanged": true,
+    "newIds": [],
+    "all149ObservedDuringSecondRun": true,
+    "allSource": "facebook_graph:fb_reels_total_plays:v27.0",
+    "allScope": "facebook_specific",
+    "stale": 0,
+    "excluded": 0,
+    "observationGroups": [
+      {
+        "atUtc": "2026-12-16T14:05:00.533Z",
+        "rows": 49
+      },
+      {
+        "atUtc": "2026-12-16T14:05:05.511Z",
+        "rows": 50
+      },
+      {
+        "atUtc": "2026-12-16T14:05:09.957Z",
+        "rows": 50
+      }
+    ],
+    "qty": 500277,
+    "gain": 195,
+    "growthPercent": 0.038993605048772,
+    "totalVpm": null,
+    "totalVpmDeltaPercent": null,
+    "independentlyRecalculatedQty": 500277,
+    "independentlyRecalculatedGain": 195,
+    "independentlyRecalculatedGrowthPercent": 0.038993605048772,
+    "allRowGainGrowthVpmDeltaErrors": [],
+    "exact149PreviousQtyBaselineTimestampMismatchCount": 0,
+    "comparison": "All149 second-pass rows were matched by exact publicationId to the first automatic DOM snapshot. Each second previousQty equals first qty, and each second baselineAtUtc equals first observedAtUtc. Snapshot counts were not used as a proxy for per-row coverage.",
+    "totalVelocityReason": "Different actual per-row intervals retain an unknown aggregate VPM/delta."
+  },
+  "knownThreeIds": [
+    {
+      "publicationId": "pub_fb_1375923085607491_2060364017987114",
+      "qty": 85456,
+      "previousQty": 85452,
+      "gain": 4,
+      "observedAtUtc": "2026-12-16T14:05:05.511Z",
+      "baselineAtUtc": "2026-12-16T13:59:55.500Z"
+    },
+    {
+      "publicationId": "pub_fb_1375923085607491_935514319550964",
+      "qty": 66703,
+      "previousQty": 66703,
+      "gain": 0,
+      "observedAtUtc": "2026-12-16T14:05:09.957Z",
+      "baselineAtUtc": "2026-12-16T14:00:00.268Z"
+    },
+    {
+      "publicationId": "pub_fb_1375923085607491_2615928868832965",
+      "qty": 2391,
+      "previousQty": 2391,
+      "gain": 0,
+      "observedAtUtc": "2026-12-16T14:05:05.511Z",
+      "baselineAtUtc": "2026-12-16T13:59:55.500Z"
+    }
+  ],
+  "sourceContractObserved": [
+    "Same already granted Page connection returned canonical Reel inventory and exact native fb_reels_total_plays measurements.",
+    "Actual logical versus transport counts demonstrate fixed GET batching:153/7 and158/11. No quota reduction is claimed.",
+    "Both automatic runs refreshed all149 current measured rows. Limited optional discovery did not starve those measurements.",
+    "Known zeros remain zeros. The unsupported held object remains unknown and is not replaced with another view definition or fabricated zero."
+  ],
+  "retainedAttributionAndHistory": [
+    "13:49 new-style and old-style runs began0.283seconds apart; both receipts remain, and no instance/actor attribution is invented.",
+    "13:54:13.900 forced:true pass is a baseline only and is not one of these automatic passes; its origin remains unknown.",
+    "The three previously missing native IDs were already present before the R5 release; their recovery is not credited to this release."
+  ],
+  "limits": [
+    "Account-wide historical completeness is not established. The second pass still reports bounded optional inventory discovery and one held object without Reel plays.",
+    "This verifies the observed automatic pair, not universal always-on execution or future provider availability/reporting latency.",
+    "Physical Samsung acceptance remains unobserved; native emulator acceptance is separately verified on exactef43/cc086.",
+    "Production browser clipboard readback remains unknown due the CUA adapter limitation; isolated browser and actual native clipboard tests are separate evidence."
+  ],
+  "protocolConclusion": "The measured149-row two-automatic-cycle cadence and continuity criterion is supported by actual independent evidence. Do not broaden this into complete historical inventory, physical-device acceptance or a whole-claim verification beyond the saved original acceptance scope.",
+  "effects": "Independent owner API DOM GETs and local report only. No Refresh, POST, provider/OAuth/credential/settings action, remote message, source edit, new timer, merge or deployment by reviewer."
+}
