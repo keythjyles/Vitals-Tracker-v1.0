@@ -25,5 +25,8 @@ try{
  for(const decision of ['KEEP','EDIT','HOLD','REMOVE','PUBLISH']){response=await request({method:'POST',body:JSON.stringify({decision,notes:'Test '+decision,sha256:'a'.repeat(64),rev})});assert.equal(response.status,200);const saved=await response.json();assert.equal(saved.persisted,true);rev=saved.rev;const loaded=await(await request()).json();assert.equal(loaded.rev,rev);assert.equal(loaded.review.decision,decision)}
  response=await request({method:'POST',body:JSON.stringify({decision:'KEEP',notes:'stale',sha256:'a'.repeat(64),rev:'1'})});assert.equal(response.status,409);
  response=await request({method:'POST',body:JSON.stringify({decision:'BAD',notes:'',sha256:'a'.repeat(64),rev})});assert.equal(response.status,400);
- assert.equal(files.size,1);const record=[...files.values()][0];assert.equal(record.data.history.length,5);console.log('PASS: cloud review persistence, all decisions, history, auth, stale-write rejection, invalid input');process.exit(0);
+ // This server also starts the performance collector; its own checkpoint is
+ // independent of the exact review document and must not weaken these checks.
+ const reviews=[...files.entries()].filter(([path])=>path.startsWith('/Grill Sergeant/Content Reviews/'));
+ assert.deepEqual(reviews.map(([path])=>path),['/Grill Sergeant/Content Reviews/gs-0123456789abcdef.json']);const record=reviews[0][1];assert.equal(record.data.history.length,5);console.log('PASS: cloud review persistence, all decisions, history, auth, stale-write rejection, invalid input');process.exit(0);
 }catch(e){console.error(e);process.exit(1)}

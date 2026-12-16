@@ -381,12 +381,16 @@ export async function runCollectionCycle({
   env = process.env,
   request = fetch,
   force = false,
+  facebookOnly = false,
   now = () => new Date().toISOString()
 }) {
   const cycleStart = now();
   const state = await store.read();
   const results = [];
   if(facebookSource)results.push(await facebookSource.collect({force}));
+  // The foreground scheduler must finish even when an unrelated provider stalls.
+  // Ordinary manual/all-source callers keep the existing default behavior.
+  if(facebookOnly)return {cycleStart,results,newAlerts:[]};
 
   const shouldPollSource = (sourceKey, minIntervalMin = 5) => {
     if (force) return true;
@@ -461,6 +465,23 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
   let timer = null;
   let running = false;
   let active = false;
+  let auxiliaryRunning = false;
+
+  async function auxiliary(state) {
+    if (!active || auxiliaryRunning) return;
+    auxiliaryRunning = true;
+    try {
+      try {
+        if(evidence)for(const item of await evidence.readInbox(state.processedInboxFiles||[])){
+          try{await store.update(s=>{const result=ingestBatch(s,item.batch);s.processedInboxFiles||=[];s.processedInboxFiles.push(item.version);return result;});}catch{ /* retain bad evidence for review */ }
+        }
+      } catch { console.error('GS Performance optional evidence import unavailable'); }
+      try {
+        if(facebookSource)await runCollectionCycle({store,youtubeAccess,gsMailbox,env,now:()=>new Date(clock()).toISOString()});
+      } catch { console.error('GS Performance optional provider collection unavailable'); }
+      if(driveSource)void driveSource.collect().catch(()=>{});
+    } finally { auxiliaryRunning = false; }
+  }
 
   function schedule(at) {
     if (!active) return;
@@ -475,8 +496,7 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
     let nextAt = clock() + intervalMs;
     try {
       const state=await store.read();if(state.settings.autoCollect===false)return;
-      if(evidence){for(const item of await evidence.readInbox(state.processedInboxFiles||[])){try{await store.update(s=>{const result=ingestBatch(s,item.batch);s.processedInboxFiles||=[];s.processedInboxFiles.push(item.version);return result;});}catch{ /* retain bad evidence for review; never fabricate success */ }}}
-      const cycle = await runCollectionCycle({store, youtubeAccess, gsMailbox, facebookSource, env, now: () => new Date(clock()).toISOString()});
+      const cycle = await runCollectionCycle({store, youtubeAccess, gsMailbox, facebookSource, facebookOnly:Boolean(facebookSource), env, now: () => new Date(clock()).toISOString()});
       const facebook = cycle.results.find(r => r.source?.startsWith('facebook_graph:'));
       const due = Date.parse(facebook?.nextEligibleUtc);
       if (Number.isFinite(due) && due > clock()) {
@@ -486,9 +506,9 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
         // ordinary checks for the other sources, waking sooner if Facebook is due.
         nextAt = ['success', 'partial', 'no_observations'].includes(facebook.status) ? Math.max(nextAt, due) : Math.min(nextAt, due);
       }
-      // The optional native-Docs transport has its own single-flight guard. It cannot
-      // hold up existing Dropbox/native collection, including later scheduler ticks.
-      if(driveSource)void driveSource.collect().catch(()=>{});
+      // One bounded auxiliary flight preserves the existing imports and other
+      // providers, without holding the single Facebook timer or overlapping itself.
+      void auxiliary(state);
     } catch (err) {
       console.error('GS Performance scheduler error:', err?.message || err);
     } finally {
