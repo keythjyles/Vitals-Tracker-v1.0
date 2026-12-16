@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1045,
+  "revision": 1046,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35387,9 +35387,13 @@
         "sourceCommit": "b983b1aa98c6eb3e5db254f6d724326e54a48495",
         "requestBlob": "4235d33742f3984c576154fa45bfac6b8a7bfc0b",
         "requestReadbackVerified": true,
-        "status": "PENDING",
-        "persisted": null,
-        "readbackVerified": false
+        "status": "VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "jobId": 153822217242,
+        "runId": 49910521107,
+        "lastCheckin": "2026-12-16T21:34:58.277Z",
+        "rev": "01662c70c1006c00000000338214c31"
       },
       "providerEffects": {
         "publication": 0,
@@ -35477,6 +35481,28 @@
         "messageJob": 153836199770
       },
       "rollback": "Preserve claim and prior receipt; no external provider write to reverse. Fresh SHA only; no retry of uncertain effects."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T22:27:00.000Z": {
+      "claimId": "gs002-calendar-20261216-222700-recovery",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-16T22:34:00Z",
+      "leaseUntil": "2026-12-16T22:54:00Z",
+      "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
+      "providerOccurrenceStart": "2026-12-16T00:00:00",
+      "slotStartUtc": "2026-12-16T22:27:00.000Z",
+      "inputEventVersion": "\"3594233528139198\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "7276896554f028c04b7c65904cf82d91ab56aa49",
+      "scope": "Bounded engineering recovery and read-only verification; no competing implementation or dispatch",
+      "scan": {
+        "from": "2026-12-16T21:32:06Z",
+        "through": "2026-12-16T22:31:58Z",
+        "complete": true,
+        "nextPageToken": null
+      }
     }
   },
   "dispatches": {
