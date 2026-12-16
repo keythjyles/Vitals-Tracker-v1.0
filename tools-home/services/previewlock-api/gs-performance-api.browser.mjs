@@ -29,6 +29,7 @@ try{
   assert.match(await page.locator('tfoot').innerText(),/402,575/);assert.match(await page.locator('tfoot').innerText(),/\+3,628/);
   const layout=await page.evaluate(()=>({page:document.documentElement.scrollWidth,width:innerWidth,cells:[...document.querySelectorAll('.performance-table td:not(:first-child),.performance-table tfoot th,.performance-table thead th button')].map(e=>({text:e.textContent,scroll:e.scrollWidth,width:e.clientWidth}))}));
   assert.ok(layout.page<=layout.width+1,JSON.stringify(layout));assert.deepEqual(layout.cells.filter(c=>c.scroll>c.width+1),[],JSON.stringify({width,cells:layout.cells}));
+  const clippedPrefixes=await page.locator('.performance-table tbody td:first-child button').evaluateAll(buttons=>buttons.filter(button=>{const range=document.createRange();range.setStart(button.firstChild,0);range.setEnd(button.firstChild,1);return range.getBoundingClientRect().left<button.getBoundingClientRect().left-1;}).map(button=>button.textContent));assert.deepEqual(clippedPrefixes,[],'Title prefixes must remain visible at'+width);
   await page.screenshot({path:output+'/full-app-'+width+'.png',fullPage:false});checks.push('all six columns and full402575/+3628 numbers fit at'+width);
  }
  await page.setViewportSize({width:360,height:932});
