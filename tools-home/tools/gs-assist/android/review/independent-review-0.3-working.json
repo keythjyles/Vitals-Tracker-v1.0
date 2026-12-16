@@ -1,0 +1,145 @@
+{
+  "schema": "GS-Assist-0.3-Working-Independent-Review",
+  "atUtc": "2026-12-14T17:44:51.003280+00:00",
+  "reviewer": "/root/ig_research_review; same independent temporary reviewer",
+  "result": "FIX_PENDING_RECHECK",
+  "scope": "Working source defect log only. Source is under correction; line references reflect reviewed tool reads. This is not a finished-artifact release review, native acceptance, Meta permission determination or proof of Samsung/AICore operation.",
+  "sourceHashesAtWorkingCapture": [
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/NativeAutopilot.java",
+      "bytes": 33594,
+      "sha256AtWorkingCapture": "358ac445ec6288575c4ad9c1079652524944582e68102e5ac9af8b5bd8e51c7f"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/NativeScene.java",
+      "bytes": 10551,
+      "sha256AtWorkingCapture": "279244b4fa4b46f057952d22ab82cb0d6d6929f35dbb0fc149365c1bc53c6c60"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/AutonomousAction.java",
+      "bytes": 3418,
+      "sha256AtWorkingCapture": "76dffee3d8bdf1a42c2600db27fae9cb0f6bef6ccc72ded63ed1e0b8099654e6"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/AutoLedger.java",
+      "bytes": 5153,
+      "sha256AtWorkingCapture": "b8b9530962332605e21859852f4a0e1e0116fd9cddb5b018cd4191ea63f2125c"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/AutopilotPolicy.java",
+      "bytes": 8893,
+      "sha256AtWorkingCapture": "2b40989c77a98190dbd39ba8fb031b019fb579f4256df910f342b02e5228a0e9"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/SessionSchedule.java",
+      "bytes": 540,
+      "sha256AtWorkingCapture": "bf39296241ebe9b07547a39cee60e1e350c22bc79c936dbfe0462bb422e41ce8"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/LinkActivity.java",
+      "bytes": 4316,
+      "sha256AtWorkingCapture": "a1d00bdbf8a8d7e633e5b832b09aa67482365593184524d7ae8eb50bfceab83a"
+    },
+    {
+      "path": "app/src/main/java/com/grillsergeant/assist/AssistService.java",
+      "bytes": 38808,
+      "sha256AtWorkingCapture": "47d44014c5fd2999fd8e097c0a500dcdf92e201dc8b46c174a07635f798e451d"
+    }
+  ],
+  "remainingFindings": [
+    {
+      "id": "03-W1",
+      "severity": "HIGH",
+      "state": "CREATOR_PROPOSING_CORRECTION",
+      "references": [
+        "NativeAutopilot.java:181-192",
+        "NativeAutopilot.java:210-215"
+      ],
+      "issue": "Copied URI is sealed to a newly read frame after clipboard return, with no pre-copy frame/source-generation continuity. A recycled identically captioned card can inherit the old URI. Broad3.5-second window-transition allowance and ignored scroll/subtree events also preserve cached actor proof through unrelated changes.",
+      "correction": "Reprove current acting identity, restore a package-resolved exact entity, bind copy request to the pre-menu candidate/body/control frame, require its continuity on return, and invalidate sealed proof on unexplained scroll/rebind/account/window changes. Allow only exact expected completion deltas after dispatch.",
+      "tests": "Silent actor change and identically captioned card replacement during link/model return must produce zero outbound clicks."
+    },
+    {
+      "id": "03-W2",
+      "severity": "HIGH",
+      "state": "RECHECK_AFTER_ACTOR_REPROOF_IMPLEMENTATION",
+      "references": [
+        "NativeScene.java:39-48",
+        "NativeAutopilot.java:70-90"
+      ],
+      "issue": "Selected actor row is matched by display label while the copied URI belongs to the viewed profile. Access/admin controls plus a viewed Page URI are not sufficient to establish the acting Page; same-name distinct Pages remain a correlation risk.",
+      "correction": "Traverse a recognized current-actor route and bind the resulting own identity to the configured stable actor, rather than combine a label from one surface with an arbitrary viewed-profile URI. Fail closed on missing/ambiguous native evidence.",
+      "tests": "An admin viewing GS while acting personally, and two same-name Facebook Pages with different IDs, must not bind the wrong actor."
+    },
+    {
+      "id": "03-W3",
+      "severity": "HIGH",
+      "state": "CREATOR_REPORTED_CORRECTED_AWAITING_RECHECK",
+      "references": [
+        "NativeScene.java:52-55"
+      ],
+      "issue": "Reviewed source still allowed unscoped Follow candidates and Button-class fallback for Following statistics; completion used either-label OR and could confirm contradictory Follow/Following labels.",
+      "correction": "Creator reports recognized current-profile action/container selection and completion, no Button-only fallback, and strict both-label state confirmation. Independently reread corrected bytes before closing.",
+      "tests": "Recommendation-row Follow, Button/id-empty Following statistic, and contradictory labels must not dispatch/confirm the viewed profile action."
+    },
+    {
+      "id": "03-W4",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "references": [
+        "NativeAutopilot.java:192"
+      ],
+      "issue": "Selected/checked state alone can confirm UI_LIKED even if the node still says Like.",
+      "correction": "Use strict completed semantic state for success. Treat selected/checked ambiguous controls as ineligible before dispatch and UNKNOWN after it.",
+      "tests": "Unchanged Like with selected=true must not produce UI_LIKED."
+    },
+    {
+      "id": "03-W5",
+      "severity": "MEDIUM",
+      "state": "CREATOR_REPORTED_FIX_IN_PROGRESS",
+      "references": [
+        "AssistService.java:242-246",
+        "NativeAutopilot.java:38-56",
+        "NativeAutopilot.java:90"
+      ],
+      "issue": "Scheduled start bypasses manual-command/voice/context cleanup; common continuations are not gated by window; manual Stop can be followed by same-slot automatic restart.",
+      "correction": "Common quiesce/start and native/continuation window guards; consume or hold current slot for manual Start/Stop. Gate immediately before outbound dispatch too.",
+      "tests": "Pending manual command at scheduled start, late callback across window closure, Stop before minute tick, DST/day rollover and slot restart."
+    },
+    {
+      "id": "03-W6",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "references": [
+        "NativeAutopilot.java:207"
+      ],
+      "issue": "Inner refreshed Search bounds/id mismatch returns without stopping or scheduling another stage; run strands until watchdog.",
+      "correction": "Use an explicit terminal changed-control stop, as the outer snapshot mismatch already does."
+    },
+    {
+      "id": "03-W7",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "references": [
+        "CommandPolicy.java:53-57",
+        "NativeAutopilot.java:66-68"
+      ],
+      "issue": "Inherited warning phrases omit temporarily-blocked/action-blocked and security/checkpoint challenges. A blocked action may stop only as UNKNOWN without persistent warning hold, allowing later scheduled attempts on other targets.",
+      "correction": "Conservative platform warning/challenge recognition plus persistent hold; explicit standing-review/resume path only. Do not claim exhaustive/localized detection.",
+      "tests": "Native warning-dialog fixture must latch hold and block later scheduled/manual starts."
+    }
+  ],
+  "correctionsObservedSincePriorPass": [
+    "Final outbound-node eligibility is repeated before semantic click.",
+    "Durable entity-key normalization now unifies IG p/reel shortcodes, proven FB numeric aliases and rejects unsupported active-platform identities.",
+    "Actor ledger identity is now a configured stable URI; Facebook selected-actor role is required, with further actor-route continuity review pending.",
+    "Requested and immediate Following counts are separate; reciprocal observations are actor-scoped and inserted records begin unknown.",
+    "Typed Search and Back have foreground/window guards; most null continuations now stop; a hard20-minute watchdog is present.",
+    "Clipboard reading waits for input focus; optional voice stops the new autopilot; Quiet uses the session summary flag.",
+    "Wrong-account fixture now runs with empty ledger and checks rejection status; unchanged Follow statistic case and SQLite reopen are included, not mislabeled as process-death acceptance."
+  ],
+  "nativeTestStatus": "Creator reports an emulator booted, then transport was lost before fixture install. No independent install, fixture result, real Meta action, Samsung or AICore inference has been observed in this review pass. Synthetic native fixtures with injected model can validate engine behavior, not real-platform compatibility.",
+  "proposedReproofAssessment": "Reprove actor immediately before each outbound action, restore with explicit package-resolved ACTION_VIEW, recopy with pre-copy frame continuity and sealed generation guard is a feasible stronger controlled-test design. Unsupported links/roles must stop; these remain UI observations, never server/cryptographic proof.",
+  "actions": "Read-only source/tool inspection plus this working log. No app source changes, public engagement, new agent, worker or schedule was created by reviewer.",
+  "updatedAtUtc": "2026-12-14T17:46:04.299514+00:00"
+}
