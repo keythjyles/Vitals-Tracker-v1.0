@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 922,
+  "revision": 923,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31515,7 +31515,7 @@
       "nextCondition": "Existing Engineering/coordinator demonstrate authenticated native controls; preserve holds and reconcile exact board receipt."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T02:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r131-20261216-022700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -31536,7 +31536,61 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded engineering support; live Command original owner PAUSED; no active change or authorized new implementation. No external provider mutation."
+      "scope": "Bounded engineering support; live Command original owner PAUSED; no active change or authorized new implementation. No external provider mutation.",
+      "completedAt": "2026-12-16T02:28:48Z",
+      "result": "Bounded recovery completed; current Command authority and exact source policy read; original engineering owner PAUSED, improvement activeChange null, no independently reviewed candidate assigned. Current check-in GitHub persistence and immutable readback verified; final board delivery pending.",
+      "boardRead": {
+        "commit": "84faec90139c28b4262b9f12bded4e29fc6b5bf9",
+        "run": 49701654936,
+        "job": 153100247293,
+        "rev": "01662b7042731ba0000000338214c31",
+        "verified": true,
+        "observedAt": "2026-12-16T02:27:35.160Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r131-20261216-022700",
+        "commit": "bc19b8ed8a39220c6907dddcbc93008acfebb5bc",
+        "blob": "a687d51393295a1a8313129b5fc496db59debaac",
+        "run": 49701852557,
+        "job": 153100906719,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "stateBlob": "9a78a0254919d2b7766bccd485381cb21e0273d6",
+        "activeChange": null,
+        "actualUse": "Applied current authority, scope and no-replay safeguards; exact Calendar event and current native status read; CAS claim and immutable readback; independently read live deployment. Reproduced excessive output by enumerating string keys; use type-safe bounded projections and combine first reads. Measured savings unknown."
+      },
+      "recovery": {
+        "resourceHeldSlotsReported": 33,
+        "completedChecks": 24,
+        "elapsedSeconds": 2346,
+        "redundantRetrievals": "12/27",
+        "source": "Resource checkpoint in calendar state notes; not an independent original receipt verification",
+        "sharedDocRead": "SUCCESS",
+        "sharedDocWrite": "UNVERIFIED",
+        "resourceOriginalReceipt": "UNRESOLVED",
+        "dispatch": "WITHHELD",
+        "priorR130": "No matching saved check-in observed; prior safety-blocked request not retried"
+      },
+      "blockers": [
+        "No assigned independently reviewed replacement repair; guarded shared-record write, unattended mailbox coverage and original Resource effect journal unresolved."
+      ],
+      "nextCondition": "Reconcile exact R131 delivery; original owners and independent reviewer establish supported unattended access and original-effect journal before any new bounded repair. Preserve prior stops and uncertainty barriers.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -34603,7 +34657,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T01:48:09Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T01:30:39Z",
+    "engineering": "2026-12-16T02:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T01:33:49Z",
     "turkey": "2026-12-16T01:44:03Z",
