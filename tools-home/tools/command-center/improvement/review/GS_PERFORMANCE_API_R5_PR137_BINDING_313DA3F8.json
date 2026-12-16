@@ -1,0 +1,32 @@
+{
+  "schema": "GS-Independent-R5-PR137-Exact-Binding-1",
+  "atUtc": "2026-12-16T13:41:31.449339+00:00",
+  "status": "PASS_EXACT_SOURCE_ONLY_CANDIDATE_FOR_CANARY",
+  "commit": "ab8c77aeaaa640bcac70d8a9f1a154fda7a834a3",
+  "tree": "7bb30899f3ffbdd2419fb26f41ab3125c5ce603c",
+  "base": "a370e1a0df8a8137318e0fb28d59d6d991c8a684",
+  "onlyChangedPaths": [
+    "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+    "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs"
+  ],
+  "backendManifestSha256": "bff0e07c5232c58ac1ed6b229326b38ce4e64a4dbfeac47ca42339fca90ca9da",
+  "independentReview": {
+    "path": "/workspace/scratch/f63b6c308200/GS_Performance_Facebook_Batch_Inventory_Independent_Review_R5.json",
+    "sha256": "d1960ed46625c0835508fefc9b13a05ec833490e1cdbfa91cd58eb23daeb3cf8",
+    "reviewAppliesWithoutSourceChange": true
+  },
+  "nativeV3Downloads": {
+    "tools-home/tools/gs-performance/android/dist/gs-performance-v3.apk": {
+      "bytes": 78227,
+      "sha256": "8a01b590013161867e171f59f2b6ab8746a940a86c749163529958fb5615508b"
+    },
+    "tools-home/tools/gs-performance/gs-performance.apk": {
+      "bytes": 78227,
+      "sha256": "8a01b590013161867e171f59f2b6ab8746a940a86c749163529958fb5615508b"
+    }
+  },
+  "allOtherFilesUnchangedFromBase": true,
+  "nativeV4Included": false,
+  "nativeV4Acceptance": "HELD separately; two actual Android failures retained. No native4 or physicalSamsung acceptance in this review.",
+  "liveSourceAcceptance": "OPEN pending same-grant provider compatibility, missingnativeID reconciliation and two full-current automatic source passes."
+}
