@@ -1,0 +1,66 @@
+{
+  "schema": "GS-Owned-Rollout-Correction-1",
+  "ref": "GS-PERFORMANCE-POLL-ISOLATION-20261216-313DA3F8-R1",
+  "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+  "parentChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+  "parentClaim": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-CLAIM",
+  "parentStage": "ROLLOUT",
+  "originalCriteriaPreserved": true,
+  "originalArtifact": {
+    "pr": 131,
+    "head": "f955ac4d8aacb9f750e860de86d9f35682310997",
+    "deployedCommit": "d333a3a817fe276418836c04249ff7419644824b",
+    "tree": "501c45b0705ba12b9c8c7d22cf65719fbf69f389",
+    "manifestSha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+    "deployId": "dep-dch7k6lg1s2s73bjrg0g",
+    "liveAtUtc": "2026-12-16T11:47:49.504166Z",
+    "acceptance": "Exact source/Page binding/manual owned-Reel measurements PASS; automatic two-cycle source acceptance FAIL/OPEN, not erased or promoted.",
+    "actualManualRun": "fb_afaaf0c68b9b7e641ef7",
+    "independentLiveReviewSha256": "70a040bf70ebbed00b27420996e08bf634fc6688a5001d2f2a79e48ec14f0576"
+  },
+  "failure": {
+    "actualLog": "2026-12-16T11:55:07.145658131Z srv-dberk21srm7s73d4kqr0-ptt8h GS Performance scheduler error: fetch failed",
+    "inferenceLimit": "Generic log does not identify which fetch failed.",
+    "independentReadback": "Owner accounts/grid independently read at 11:59Z: only manual 11:50 run, deadline11:55 past, thirty native fb_reels_total_plays:v27.0 rows sum128915.",
+    "reproduction": "Three actual before-source regression cases fail: rejected optional import yields no Facebook snapshots; pending optional import and pending legacy provider hold foreground scheduler."
+  },
+  "candidate": {
+    "pr": 132,
+    "head": "30843093c602c12cc54f0ebb05930455268ea9da",
+    "tree": "634ae22e06837503a9a2b2009f89996f4207b5cb",
+    "beforeSha256": "c72750e08da51dcfcb5a1ff945e1d6b3bd41108a7563af62ff2dda9fcb2dfe27",
+    "afterSha256": "0ef8e9236240e41ca7140d681559f5d5340b8514915bb3e8374ee4782fd5dab9",
+    "manifestDefinition": "SHA256 UTF8 compact JSON array [{path,bytes,sha256},...] ordered collectors.mjs,facebook.test.mjs,content-review.test.mjs; no final newline",
+    "files": [
+      "tools-home/services/previewlock-api/gs-performance-collectors.mjs",
+      "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "tools-home/services/previewlock-api/content-review.test.mjs"
+    ],
+    "behavior": "Existing single adaptive Facebook timer finishes independent of optional imports/legacy providers; one auxiliary flight preserves existing duties without overlap. Default all-source callers unchanged. No additional timer/service/worker/schedule/plan/env/scope/OAuth change.",
+    "retainedPageProofSourceSha256": "6d3566eee935e07c80a2a9327cace1a3df88ca9e7de9d2c565b3511e06990e15"
+  },
+  "validation": {
+    "serviceTests": {
+      "passed": 547,
+      "failed": 0
+    },
+    "focusedFacebookTests": {
+      "passed": 30,
+      "failed": 0
+    },
+    "beforeSourceRegressionFailures": 3,
+    "hostedChecks": "Required on exact candidate and exact resulting main commit before deploy",
+    "independentExactReview": "PENDING; mandatory before any merge/deploy, record immutable review+exact manifest in next creator-signed recordHealth phase"
+  },
+  "effectIntents": {
+    "merge": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-POLL132-MERGE-ONCE",
+    "deploy": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-POLL132-DEPLOY-ONCE",
+    "target": "Only existing srv-dberk21srm7s73d4kqr0 workspace tea-d6rno2aa214c73bjm3ag, current $7 one0.5c512mb instance",
+    "guards": "Expected-head merge [skip render]; exact tree/source readback and allmainCI; verify automatic commit ignored and no existing matching deployment before one targeted trigger. Preserve encrypted grant/data and original receipt history. No extra OAuth or manual refresh for automatic acceptance."
+  },
+  "acceptance": {
+    "required": "Original current claim remains ROLLOUT, same owner/lease/plan/history. Require real scheduled native Reel observations and two subsequent consecutive automatic300s cycles, durable grid readbacks, matching native ID intervals and independent exact review. No source/app completion claim before these observed outcomes.",
+    "limits": "Inventory rotates/limited; five-minute collector starts do not imply every Reel is observed every5m. Report actual matching-ID intervals and inventory scope. Physical Android unobserved; provider reporting may lag.",
+    "rollback": "Known deployed baseline d333a3a817fe276418836c04249ff7419644824b; before-file manifest c72750e08da51dcfcb5a1ff945e1d6b3bd41108a7563af62ff2dda9fcb2dfe27. Check destination for concurrent legitimate changes. Keep private Page connection, durable metric observations and all dispatch/UNKNOWN receipts."
+  }
+}
