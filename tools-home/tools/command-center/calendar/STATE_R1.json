@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1034,
+  "revision": 1035,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35141,7 +35141,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T20:43:12.006Z",
       "claimTimeBasis": "Verified board observation, lower bound on write",
       "leaseUntil": "2026-12-16T21:03:12.006Z",
@@ -35162,7 +35162,57 @@
       "coalescedRoutineSlots": [
         "2026-12-16T19:42:00.000Z"
       ],
-      "scope": "Existing role04 production support; exact private delivery and independent review holds"
+      "scope": "Existing role04 production support; exact private delivery and independent review holds",
+      "completionTimeBasis": "Immutable check-in readback; exact completion UTC unobserved",
+      "result": "Current queue four CORRECTIONS, Strong Enough BLOCKED, 0/5 independently cleared. Bound reviewer PAUSED. Drive upload requires connector file_uri; no original local-byte export binding established. Shared operations read restored; no private write.",
+      "boardRead": {
+        "commit": "367ebd9f4dbc80f9def9367b7c498490cf107158",
+        "runId": 49900209026,
+        "jobId": 153784824366,
+        "rev": "01662c6138eedd70000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r155",
+        "commit": "612ccc0cf23230962bb85f4919fec035bf61eaca",
+        "runId": 49887675251,
+        "jobId": 153739957048,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T19:42:39.645Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r156",
+        "commit": "fdbcc47bdcc37a338eec59650fa7d2db8d58da25",
+        "blob": "a09990b6ad2cdede2b82caad71a6bcb799c885db",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "ledgerState": "RECONCILE",
+        "nativeStatus": "UNKNOWN: HTTP404 Action not found",
+        "dispatch": false
+      },
+      "improvement": {
+        "revision": 174,
+        "stateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "activeChange": null,
+        "finding": "Broad diagnostic output truncated, bounded key projections recovered exact mapping/state. Check-in contains evidence and recommendation; no competing or unreviewed change."
+      },
+      "nextCondition": "Original authorized independent AV/method review, private local-byte export and recipient download; reconcile original R152/R153 and coordinator receipts.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
+      }
     }
   },
   "dispatches": {
