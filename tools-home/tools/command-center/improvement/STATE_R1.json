@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 125,
+  "revision": 126,
   "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1241,7 +1241,7 @@
       "problemRef": "Renderevt-dch4npnf3r2c73be54d0 OOM512Mi08:29:26Z; exactb312synthetic8coldstorage.snapshot requests cause8catalogreads+112MiBRSS; livecausalattributionunproven",
       "observedAt": "2026-12-16T08:38:19.772Z",
       "leaseUntil": "2026-12-16T10:08:19.772Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1291,6 +1291,18 @@
             },
             "canaryTarget": "IsolatedPR129 exacthead2f9c74dc98c528e735587097cca6a2d3aa4b20e5 tree811df75d8329317017626cea3005f766df663733; required4hostedregressionruns49756297051/49756297016/49756297171/49756297465.",
             "effectIntentRef": "OnlyisolatedCIcanary now. AfterallrequiredchecksPASS,currenthead/claimreconcile andfreshpredeployintent, mergeexactPR129 with[skiprender] then deliberatelydeployONLYexistingGSsrv-dberk21srm7s73d4kqr0, approved$7planunchanged."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-16T08:47:25.618Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515",
+            "readbackRef": "PR129 source content read back from exact head2f9c74dc98c528e735587097cca6a2d3aa4b20e5 equals reviewed storage-runtime SHA0956b75b. PR clean/mergeable, base exactb312, head unchanged. Independent review3f69af8b; stateCANARY125 readback verified.",
+            "executionRef": "All four exact-head hosted runs SUCCESS: GS Command49756297465 (534service+browser/performance/regressions), Studio49756297051, LyricLock49756297016, ClipLock49756297171. Local534service,19Python,31storage; reviewer31storage+3adversarial and same-fixture memory8reads->1.",
+            "effectIntentRef": "GS-MEMORY-ROLLOUT-20261216-5718B1E3: merge ONLY PR129 expectedhead2f9c74dc98c528e735587097cca6a2d3aa4b20e5 using[skip render]; verify merge/source tree/protected files, observe GS ignored commit, then trigger ONLY existing srv-dberk21srm7s73d4kqr0. Preserve current approved$7one-instance0.5c-512mb, credentials, histories, all provider grants/timers. On failure use savedexactb312source-onlyrollback afterconcurrenthashread. After actualLIVE, checkpublic/health, protectedAPK/livefiles and memory/restarts for>=15min representativeordinarytraffic. NooverallFacebook5mclaim."
           }
         }
       ],
