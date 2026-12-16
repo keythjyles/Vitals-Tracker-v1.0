@@ -1,0 +1,110 @@
+{
+  "schema": "GS-Cinematic-Hosted-Deployment-Metadata-Review-R2",
+  "verdict": "PASS",
+  "scope": "Exact deployment receipt, release metadata and current catalog draft only. Existing code/media reviews remain unchanged; no new render or runtime edit.",
+  "reviewed_release": {
+    "final_candidate": "2bad6785812cbdfd32d744533e35c2c276dae811",
+    "main_merge": "d7897456a25bb339ac401b3d667cf4a918942bf0",
+    "pull_request": 128,
+    "runtime_package_sha256": "3e72f9aa42abc4e583c01b333a8a4894f5c0f940a9638145174820c35131b6e0",
+    "runtime_file_count": 18,
+    "local_runtime_inventory_rechecked": true,
+    "main_commit_manifest_independently_read": true,
+    "runtime_mismatches": [],
+    "entry_sha256": "f080f15788d0ed7cb1ebb6f694464bf8d01b85c939455caeb974a8d15cc77699"
+  },
+  "exact_metadata": [
+    {
+      "path": "tools-home/tools/cinematic-layer-engine/reviews/HOSTED_R2_DEPLOYMENT_RECEIPT.json",
+      "sha256": "e61e0b98a08459b9922c91aed54c32f02a2521ed984d2c0befc9786f52adb2aa",
+      "result": "PASS"
+    },
+    {
+      "path": "tools-home/tools/cinematic-layer-engine/HOSTED_RELEASE_R2.json",
+      "sha256": "55466af0233e58b4f6385f8e72d4ae13efe13961a3511825ce52eab56ec42a5c",
+      "result": "PASS"
+    },
+    {
+      "path": "/workspace/scratch/8af8ff81979c/gs-cinematic-hosting-20261216/canonical-catalog-r2.md",
+      "sha256": "08974401f5a2095ac982d6aa743a3164b761f9809bbc5c3ee13202beb9fa744c",
+      "result": "PASS_CURRENT_HOSTED_ENTRY_DRAFT"
+    }
+  ],
+  "deployment_evidence": {
+    "pages_run": 49748506056,
+    "pages_native_jobs_independently_checked": [
+      {
+        "id": 153253883842,
+        "name": "build",
+        "conclusion": "success"
+      },
+      {
+        "id": 153254273774,
+        "name": "deploy",
+        "conclusion": "success"
+      },
+      {
+        "id": 153254273880,
+        "name": "report-build-status",
+        "conclusion": "success"
+      }
+    ],
+    "main_native_ci_independently_checked": [
+      {
+        "run": 49748508725,
+        "job": 153253885232,
+        "name": "Cinematic browser",
+        "conclusion": "success"
+      },
+      {
+        "run": 49748508696,
+        "job": 153253952111,
+        "name": "Command regression test",
+        "conclusion": "success",
+        "note": "Changes job succeeded; unrelated board-delivery job was skipped."
+      },
+      {
+        "run": 49748508777,
+        "job": 153253885398,
+        "name": "CapLock prototype",
+        "conclusion": "success"
+      }
+    ],
+    "main_browser_log_independently_read": {
+      "job": 153253885232,
+      "checks_passed": 9,
+      "dependencyMode": "actual network requests",
+      "source": "GS_PERPLEXED_CLOSEUP_REACTION_ORIGINAL_v01-silent-v02.mp4",
+      "physicalAndroid": "UNOBSERVED"
+    },
+    "live_http_receipt_validation": "All21 recorded HTTP200 readbacks match their expected hashes, local reviewed sizes/bytes and complete18-file runtime inventory. Entry, Tools menu and runtime manifest are included.",
+    "live_browser_scope": "Creator's saved live CUA/accessibility-tree observation now records the actual post-initialization message, nine populated preset options and controls awaiting an accepted source. The recorded live visit loaded no media. This reviewer checked the receipt, source consistency and native GitHub evidence; did not launch a second browser or rerender.",
+    "post_init_status": "Browser engine ready. Load an accepted MP4 to begin. No server setup or sign-in is required.",
+    "honest_separation": "Deployed live initialization is distinct from prior actual automatic/full native rendering, downloaded-file review, network CI and Library delivery evidence. The receipt and release preserve that distinction."
+  },
+  "catalog_review": {
+    "baseline_repository": "keythjyles/Vitals-Tracker-v1.0",
+    "baseline_ref": "gs-command-center-r1",
+    "baseline_path": "tools-home/tools/command-center/INCHAT_TOOLS.md",
+    "baseline_git_blob": "698d8acb59ce0f78e55e02d01263f63d52e8533a",
+    "result": "Current Hosted R2 entry added before retained R1 studio/control-panel sections. Removing the added R2 block reproduces all previous catalog text, with only one additional terminal newline.",
+    "scope": "Permanent website and Tools route, frozen source, actual test/delivery evidence, private device-local execution, experimental reconstruction, original-performance protection and physical-phone limits are accurately stated. No new worker, schedule, service, provider budget, global chat invocation or social-release authority is introduced.",
+    "canonical_write": "Draft review only; creator retains responsibility for canonical catalog write and exact readback."
+  },
+  "preserved_evidence": {
+    "implementation_and_media_review_sha256": "aff192e4e13a7dfcfc3a71e0a01f8c807c54af4380c3c61ee6b05686154e745c",
+    "integration_review_sha256": "43eca9747d5035208d1c65729583634bd48c4987609ba28ace1dd076b41f0d2c",
+    "full_mp4_sha256": "9ced09d763db1260821a5dd489cd57ec5ac5e85b9c4787059bb9a104a3717c8a",
+    "automatic_mp4_sha256": "999a9fe0484a757f489fd7a88c3d05cf7ae2cd80b34e8f9f9eea009abc14f86e",
+    "picture_changes": false
+  },
+  "limits_retained": [
+    "Physical Android/TalkBack and physical-device download remain UNOBSERVED.",
+    "Automatic reconstruction remains experimental with the previously recorded minor late post/flag artifacts; difficult scenes use reviewed studio analysis.",
+    "Device-local cache is working storage, not permanent or cross-device backup.",
+    "The live empty-state observation is not represented as a private Courage render performed in that live tab.",
+    "Each production picture still needs independent exact-file artistic review; this engine deployment does not authorize social publication."
+  ],
+  "blocking_metadata_defects": [],
+  "reviewer_actions": "Read-only local metadata, frozen source and native GitHub job/log inspection, then this review artifact. No runtime edit, new media review, rerender, browser/server launch, deployment, external message, new worker or schedule."
+}

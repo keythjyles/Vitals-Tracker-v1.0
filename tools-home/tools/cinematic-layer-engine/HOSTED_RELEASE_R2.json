@@ -2,7 +2,7 @@
   "schema": "GS-Cinematic-Hosted-Release-2",
   "tool_id": "GS-TOOL-CINEMATIC-LAYERS",
   "version": "R2",
-  "status": "REVIEWED_READY_TO_PUBLISH",
+  "status": "DEPLOYED_LIVE_VERIFIED",
   "date": "2026-12-16",
   "session_id": "GS-A0-20261215T010823000Z-DC22DE8C",
   "authorization": "Keyth explicitly requests the functioning tool hosted in existing Vitals Tracker/GitHub website.",
@@ -17,10 +17,13 @@
   "tests": "tests/browser-hosting.cjs",
   "independent_review": "reviews/HOSTED_R2_REVIEW.json",
   "deployment": {
-    "state": "PENDING",
-    "commit": null,
-    "pages_run": null,
-    "live_readback": null
+    "state": "DEPLOYED_LIVE_VERIFIED",
+    "commit": "d7897456a25bb339ac401b3d667cf4a918942bf0",
+    "pages_run": 49748506056,
+    "live_readback": "reviews/HOSTED_R2_DEPLOYMENT_RECEIPT.json",
+    "verified_at": "2026-12-16T08:03:45.449844+00:00",
+    "runtime_files_matched": 18,
+    "entry_and_tools_navigation_verified": true
   },
   "automatic_pilot": {
     "state": "TECHNICAL_PASS_ARTISTIC_EXPERIMENTAL",
@@ -99,5 +102,6 @@
   "source_hub_sha256": "f99cdde21f48efefe0c2ee53e8edd67fe7dcda4bb56000aceaa4684f2e6198a0",
   "ci_scope": "Actual browser analysis/render workflow runs on browser runtime, entry, presets and test-code changes; review/delivery metadata alone does not repeat expensive analysis.",
   "media_receipt_count": 4,
-  "all_media_download_readbacks_verified": true
+  "all_media_download_readbacks_verified": true,
+  "reviewed_final_candidate": "2bad6785812cbdfd32d744533e35c2c276dae811"
 }
