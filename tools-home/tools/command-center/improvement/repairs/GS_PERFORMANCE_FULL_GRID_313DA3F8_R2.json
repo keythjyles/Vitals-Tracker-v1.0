@@ -1,0 +1,60 @@
+{
+  "schema": "GS-Owned-Rollout-Correction-1",
+  "ref": "GS-PERFORMANCE-FULL-GRID-20261216-313DA3F8-R2",
+  "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+  "parentChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+  "parentClaim": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-CLAIM",
+  "originalPlanAndAcceptancePreserved": true,
+  "baseline": {
+    "commit": "54d271d174b3206645849f14ec673c45acc25700",
+    "tree": "634ae22e06837503a9a2b2009f89996f4207b5cb",
+    "deployId": "dep-dch82vjl550s739ce230",
+    "liveAtUtc": "2026-12-16T12:19:14.944334Z",
+    "priorRepairManifest": "0ef8e9236240e41ca7140d681559f5d5340b8514915bb3e8374ee4782fd5dab9",
+    "retainedOriginalAcceptance": "PR131 d333/b162 Pageproof+native2automaticcycles reviewb0c975af; missed55fetch and rollingpaired20reads retained, no history cleanup."
+  },
+  "problem": {
+    "ownerGoal": "Open the app with the freshest current grid, automatic updates every five minutes and useful Refresh/Copy.",
+    "actualIndependentReadback": "12:25 steady run fb_822daff55cf13cbaae15 success120snapshots; grid53native rows, only30observed12:25 and23still12:20. Five-minute collector cadence alone does not update the complete current grid.",
+    "reproduction": "51-video paginated fixture against actual54 source FAIL30!=51; current candidate collects51 at both passes with matching300s per-row baselines."
+  },
+  "candidate": {
+    "pr": 133,
+    "head": "3061a53e3ed0675f5b94b8fcda9e66f6d66a630a",
+    "tree": "d872b93bd772c5bc247a78228b34ef0d0e847e10",
+    "beforeSha256": "cbed879238ac5a7b6850f4e789d060aaaf38efd19f1c44ab65a967cbfe13ad49",
+    "afterSha256": "2552ea9191f91c93d56faa6f877a871143236d0c9a25e2d7bf898adb28c62c5d",
+    "manifestDefinition": "Compact UTF8 JSON array [{path,bytes,sha256},...] Facebook source then Facebook test; no newline",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "bytes": 29138,
+        "sha256": "8474181488dd75087908effe157ad2c111898c18cf9e24725e7565c2a9815d2b"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "bytes": 40202,
+        "sha256": "86350caf8364099814843fe87571b1eb24c5b1d2b028ad5c26cec41e9e573e54"
+      }
+    ],
+    "behavior": "Ceiling30to100 withsame45s deadline; ALWAYS rotatefromdurableoffset foranynonemptylist, preservingpartialprogress below100andafterrestart. Addforced:force===true boolean toactualcollectionresults/runreceipts toretaininvocationmode withoutcalleridentity. No modefield is proofofphysicaltrigger; preserves original ownership/scopes/grant/backoff/sourceisolation.",
+    "validation": "549service/32focusedPASS.51paginated fullcohorttwo5mcases; controlledrealwallclock51/5s partial/restart progresses200000->200001(offset1->2), afterindependentfinding. Manual/singleflightreceipts assertforcedfalse/true asactualfirstinvocation. Exactindependentreview/hostedchecks requiredbeforeeffects."
+  },
+  "effectIntents": {
+    "merge": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-POLL133-MERGE-ONCE",
+    "deploy": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-POLL133-DEPLOY-ONCE",
+    "guards": "Expected-head squash[skip render]; exacttree/files +all4mainchecks beforeoneexistingGSdeploy; verifyignoredauto/noexistingmatchingdeployment/currentmain. No newresource,worker,timer,schedule,plan,env,scope,secret,OAuth or manualRefresh."
+  },
+  "acceptance": {
+    "state": "KeeporiginalcurrentclaimROLLOUT unchanged; append uniquely keyed recordHealth repairreceipts usingfreshCAS/readback.",
+    "required": "Actual steady automatic postrelease passes include all currently eligible native IDs in the current grid; two consecutive complete-current-grid passes about300s apart, durable snapshots, actual per-row baselines and independent quantity/gain/growth/VPM/delta arithmetic. Do not misclassify transientpairedreads acrossrollingdeployment as five-minute cycles.",
+    "limits": "Morethan100videos or providerlatency beyond45s can still produce rotating/partialcoverage; Meta reporting lag/fullhistoricalinventory remainunverified. Never claim everyfutureReel always5m regardlessofprovider. PhysicalSamsung/pairingunobserved.",
+    "rollback": "Knownlive54d271d174b3206645849f14ec673c45acc25700 beforemanifestcbed8792; preserve allactual Pagegrants/metrics/receipts and concurrentlegitimatechanges, never erasepairedobservations or replayOAuth."
+  },
+  "supersedes": {
+    "ref": "GS-PERFORMANCE-FULL-GRID-20261216-313DA3F8-R1",
+    "commit": "22bf6adf713e5d0244c0ae97c7420d19c75efe29",
+    "status": "WITHHELD_UNRELEASED",
+    "finding": "Independent real-wall-clock fixture found a partial51-video pass belowthe100ceiling ignoredsavedoffset and repeatedlyrefetchedfirstvideo; preserveoldcandidate4cc19d5c, no merge/deploy ofit."
+  }
+}
