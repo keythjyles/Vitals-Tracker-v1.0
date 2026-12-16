@@ -1,0 +1,77 @@
+{
+  "schema": "GS-Performance-Meta-Setup-Receipt-1",
+  "actor": "GS-A0-20261216T023657000Z-313DA3F8",
+  "observedAtUtc": "2026-12-16T08:25:41.202Z",
+  "app": {
+    "id": "1473796108171899",
+    "name": "GS Performance Monitor",
+    "businessPortfolioId": "3011709252530267",
+    "businessVerified": false,
+    "published": false,
+    "created": true,
+    "createSubmittedOnce": true,
+    "creationApproval": "Currentowneraction-time answer: Approve creating the app under Meta’s terms",
+    "securePasswordReauth": "BrowserAuth submitted; credentialvalue neverseen orstoredbyassistant",
+    "callback": "https://gs-previewlock-api.onrender.com/oauth/gs-performance/facebook/callback",
+    "callbackSaved": true,
+    "callbackValidator": "This is a valid redirect URI for this application",
+    "httpsEnforced": true,
+    "strictRedirects": true,
+    "appDomain": "gs-previewlock-api.onrender.com",
+    "appDomainSaved": true
+  },
+  "permissionAvailability": {
+    "read_insights": "Ready for testing",
+    "pages_read_engagement": "Ready for testing",
+    "pages_show_list": "Ready for testing (usecase default)",
+    "public_profile": "usecase default",
+    "business_management": "usecase default; notrequestedbycollector",
+    "pages_manage_engagement": "Add rejected beforeeffect",
+    "pages_read_user_content": "Notadded; dependencyreviewpending"
+  },
+  "approvalReview": {
+    "result": "REJECTED",
+    "action": "Add pages_manage_engagement to this existingMetaapp",
+    "reason": "Grantscreate/edit/deletePagecomments beyondread-onlymetricsrequest.",
+    "decisionRef": "GS-PERF-META-INSIGHTS-SCOPE-20261216-313DA3F8",
+    "ownerQuestion": "Approve requiredMeta permissions forReelmetrics whilecodeonlyreadsmetrics, orkeepread-onlyaccess",
+    "ownerAnswer": "PENDING",
+    "noBypass": true
+  },
+  "independentContractReview": {
+    "reviewer": "/root/grid_reviewer",
+    "currentSource": "a37b526a9804404b98f884c503c6d9e2b5893fd4",
+    "sourceSha256": "d1a2f9099aa09dfb0289537abece54f2e958828c2243d5c9a3dba4e8891c3562",
+    "findings": "CurrentofficialVideoInsightsrequiresmanage-engagement/read-insights/ANALYZEPageToken forReelplaysincludingreplays. ItsdocumenteddependencyclosureincludesPageusercontent. ManualBusinessLoginconfig_idoptional; no mandatoryconfigcreated. No documented narrowerendpoint preservingthesamemetricfound; PagePost3secondviewsnotanexactsubstitute. ActualruntimeMetaenforcementunobserved.",
+    "primarySources": [
+      "https://developers.facebook.com/docs/graph-api/reference/video/video_insights/",
+      "https://developers.facebook.com/documentation/development/permissions",
+      "https://developers.facebook.com/documentation/facebook-login/facebook-login-for-business",
+      "https://developers.facebook.com/docs/graph-api/reference/insights/"
+    ]
+  },
+  "monitorPreparation": {
+    "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/?connect=facebook",
+    "tabId": "1326900109",
+    "ownerConnectionFormOpen": true,
+    "appIdFilled": true,
+    "appSecretStillEmpty": true,
+    "settingsSubmitted": false,
+    "appSecretRead": false,
+    "appSecretTransferred": false,
+    "userPageGrantCreated": false,
+    "oauthBeginAttempted": false,
+    "liveFacebookDataAccepted": false,
+    "existingStatusErrorObserved": "facebook_oauth_state_invalid; existingsharedstatus, not a newOAuth attempt bythisactor"
+  },
+  "unchanged": {
+    "deployedCommit": "1165c554c7e013bde588732e1d136bfa3ba1bdf4",
+    "signedApkSha256": "8a01b590013161867e171f59f2b6ab8746a940a86c749163529958fb5615508b",
+    "servicePlan": "Free",
+    "newSpending": false,
+    "newSchedules": false,
+    "commentMutations": 0,
+    "newSends": 0
+  },
+  "nextAction": "Awaitrequiredownerpermissiondecision. Do not re-askappTerms, retryappcreation orreplaydeniedgrant. Afterexactauthority, recheckactualMetaappstateandpermissions, completeprivatecredentialsetupandPageOAuth; verifyactualdurableReelmeasurementsandtwoautomatic5mcycles. Existingpaidalways-ondecisionremainsseparate/unapproved."
+}
