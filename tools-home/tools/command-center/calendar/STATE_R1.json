@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 960,
+  "revision": 961,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32954,7 +32954,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T09:48:53.080Z",
       "leaseUntil": "2026-12-16T10:08:53.080Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -32982,11 +32982,85 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "CLAIMED"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "actualAttempts": 1
       },
       "recovery": {
         "dispatchAttempted": false,
         "reason": "Original coordinator recovery 03:17:58Z remains RUNNING; no replacement dispatch."
+      },
+      "completedAt": "2026-12-16T09:49:55.270Z",
+      "sourceReceipt": {
+        "documentId": "19RgucXe2VPYOyhSyOYC7w0aL0zcQfoI4ElOI1kKMZZI",
+        "title": "GS05 private Metricool source 20261216T094853080Z",
+        "revision": "AIABs5-QgASLge1KxUOLu5r63C0Zpj1XvvtCFN4mlZMTqqXBcTbyY5gwYA5klQMOzlPLJ06UFBTF8s-xoZNxRE_3fJ_GUjzsgp17IoVZn3U",
+        "observedAt": "2026-12-16T09:49:28.382Z",
+        "retrievedAtUtc": {
+          "instagram": "2026-12-16T09:49:28.382Z"
+        },
+        "queryCount": 1,
+        "bytes": 627,
+        "sha256": "48760692c1fe89a03270ec57a791e39cb2861734bdde6ce4294ecd70b9bd642e",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "rows": {
+          "facebook": null,
+          "instagram": 0
+        }
+      },
+      "providerAttempts": {
+        "facebook": {
+          "status": "HELD_KNOWN_TRANSPORT_LIMIT",
+          "reason": "Prior two actual attempts rejected 38120 vs25000; no changed reviewed bounded query or actual native grant observed. No third identical failed query; no substitution or change to date/metric scope."
+        },
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "at": "2026-12-16T09:49:28.382Z",
+          "rows": 0
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null,
+        "previousLastObservedQty": 89742,
+        "previousLastObservedReels": 164
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "improvementAdoption": {
+        "stateBlob": "c1a26ab85496fc1d73899a079a1d94233bee77c5",
+        "revision": 126,
+        "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "stage": "ROLLOUT",
+        "review": "No queued independent review or assigned production work. Board signed rollout receipt reports exact deployment live, no independent final acceptance asserted by this worker.",
+        "actualUse": "Fresh board fallback and live Calendar match, fresh CAS claim, previous two actual receipts reconciled; avoid third identical FB transport rejection; fresh fixed IG response preserved without interpreting empty rows as zero. No new owner handoff, no competing rollout."
+      },
+      "result": "One fresh IG query returned empty rows and header count 0, exact private source saved/read back. FB deliberately held after two identical transport failures pending reviewed bounded query or native access. Meta registration/scope approval progress on board; exact secret transfer decision still existing-owner route, not duplicated. Current memory rollout remains active in durable state. No new release, spending or dispatch.",
+      "blockers": [
+        "Facebook source transport and native grant unresolved; IG empty result, no current views/gain/VPM.",
+        "Private intake, independent delivery review and native ad suspension not independently verified.",
+        "Original coordinator recovery RUNNING claim retained; no duplicate dispatch."
+      ],
+      "nextCondition": "Existing source owners reconcile exact Meta secret-transfer permission and single Page grant; complete actual readback and reviewed bounded fallback query. Existing creator owns memory rollout; preserve original coordinator uncertainty. No duplicate owner question.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-094700",
+        "methodUseEvent": "gs05-calendar-method-use-20261216-094700",
+        "delivery": "NOT_SUBMITTED"
       }
     }
   },
