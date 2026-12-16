@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat:GS-A0-20261215T143313000Z-5718B1E3",
+  "sessionId": "GS-A0-20261215T143313000Z-5718B1E3",
+  "event": {
+    "id": "gs-urgent-mail-route-resume-5718b1e3-1797421388062",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS-A0-20261215T143313000Z-5718B1E3 | Resuming on actual new owner instruction: use email as well as Command for urgent coordination, so the existing mail client can dispatch to the appropriate worker. Exact existing source owner313/current claim preserved; no duplicate runtime or OAuth. PR131 source support was fully reviewed and peer actually ACKed/adopted it. Root is verifying existing sender/monitored-reader route and reconciling recent worker messages before a single urgent handoff; no claimed wake from a board message or email alone. Current live board was read at resume, canonical operating instructions/communications protocol reread for exact route.",
+    "blockers": "Actual event-reader delivery and target worker dispatch require receipts; do not assume an email wakes another chat. Facebook live data/two automatic cycles remain unverified pending original source release.",
+    "nextAction": "Check existing monitored inbox and outgoing history for the same PR131 handoff, send only a genuinely new necessary signed update through an already connected route, record provider/recipient/read/dispatch evidence separately, and update Command. Keep the app work moving with the original source owner; no new account, worker, timer, scope or repeated owner approval."
+  }
+}
