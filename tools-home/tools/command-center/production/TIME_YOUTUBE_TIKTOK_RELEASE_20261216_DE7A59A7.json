@@ -101,5 +101,126 @@
     "dailyReporting": "Unresolved synchronization limit must remain in existing daily report until actual saved resolution",
     "next": "Reconcile same registration request after service recovery; never adopt another session ID"
   },
-  "nextAction": "No further publication or YouTube thumbnail action. Retain exact IDs; board synchronization remains blocked pending service recovery."
+  "nextAction": "No further publication or YouTube thumbnail action. Retain exact IDs; board synchronization remains blocked pending service recovery.",
+  "independentPublicationReadback": {
+    "reviewer": "/root/time_release_copy_review (temporary independent QA)",
+    "readback_utc": "2026-12-16T16:55:51.518872+00:00",
+    "operation": "Read-only; one bounded Metricool query; no polling or mutations",
+    "source_tool": "mcp__codex_apps__metricool_getscheduledposts",
+    "source_query": {
+      "brandId": "7457339",
+      "fromDate": "2026-12-16T10:45:00-06:00",
+      "toDate": "2026-12-16T11:15:00-06:00",
+      "timezone": "America/Chicago"
+    },
+    "local_package": {
+      "path": "/workspace/scratch/e9b6897928a0/time_release/release_package.json",
+      "sha256": "c0734f9fca4a31efa27cbbb1a706fde18754fd022597be91271c2fcc1bf57d77",
+      "matches_independently_reviewed_version": true
+    },
+    "results": [
+      {
+        "platform": "youtube",
+        "record_id": 471482097,
+        "uuid": "1303604574215553664",
+        "provider": {
+          "network": "youtube",
+          "id": "zVellKaoa8E",
+          "status": "PUBLISHED",
+          "publicUrl": "https://www.youtube.com/shorts/zVellKaoa8E",
+          "detailedStatus": "Published"
+        },
+        "publicationDate": {
+          "dateTime": "2026-12-16T10:52:00",
+          "timezone": "America/Chicago"
+        },
+        "settings": {
+          "title": "Son, Time Slips Away | Time Is Irrecoverable",
+          "type": "short",
+          "privacy": "public",
+          "tags": [
+            "Time Is Irrecoverable",
+            "Father and Son",
+            "Fatherhood",
+            "Dad Advice",
+            "Life Lessons",
+            "Grill Sergeant"
+          ],
+          "madeForKids": false,
+          "isAiGeneratedContent": true,
+          "notifySubscribers": true
+        },
+        "caption": "Son, time slips away.\n\nTo every dad who worked hard to give his family a good life: make time to live it with them. The days become years, and the moments with your son are ones you cannot get back.\n\nSend this to your son. Tell him you love him. Tell him you are proud.\n\nTime Is Irrecoverable\nA Grill Sergeant Short Film\nMusic by Glasco\n\nFollow Grill Sergeant for more films about fatherhood, love and life.\nSay what matters before it is too late.\n\nShop DadX:\nhttps://0mbvzw-au.myshopify.com/\n\n#FatherAndSon #Fatherhood #DadAdvice #GrillSergeant #Shorts",
+        "caption_sha256": "58cc079afe62c12f317b408a85c45b1349e668c847f5968eb3e86d4c77afbbde",
+        "checks": {
+          "one_correct_platform_only": true,
+          "published": true,
+          "expected_platform_id": true,
+          "expected_public_url": true,
+          "public_setting": true,
+          "ai_disclosure_enabled": true,
+          "caption_exactly_matches_reviewed_sha256": true,
+          "caption_exactly_matches_local_package": true,
+          "caption_exactly_matches_local_text_file": true,
+          "title_matches_reviewed_package": true,
+          "glasco_credit_exact": true,
+          "dadx_link_exact": true,
+          "not_draft": true,
+          "owner_thumbnail_exclusion_recorded": true,
+          "no_thumbnail_fields_in_returned_record": true
+        },
+        "result": "PASS for provider publication receipt and returned metadata"
+      },
+      {
+        "platform": "tiktok",
+        "record_id": 471482481,
+        "uuid": "6069190118332056376",
+        "provider": {
+          "network": "tiktok",
+          "id": "7719946019311488286",
+          "status": "PUBLISHED",
+          "publicUrl": "https://www.tiktok.com/@the.grill.sergeant/video/7719946019311488286",
+          "detailedStatus": "Published"
+        },
+        "publicationDate": {
+          "dateTime": "2026-12-16T10:52:00",
+          "timezone": "America/Chicago"
+        },
+        "settings": {
+          "privacyOption": "PUBLIC_TO_EVERYONE",
+          "title": "Time Is Irrecoverable",
+          "photoCoverIndex": 0,
+          "isAigc": true
+        },
+        "caption": "Son, time slips away.\n\nOne day, you will wish you had more time with him. Make the call. Make the memories. Say “I love you” while he can hear it.\n\nSend this to your dad. Tell him what he means to you.\n\nTime Is Irrecoverable\nA Grill Sergeant Short Film\nMusic by Glasco\n\nFollow Grill Sergeant for more films about fathers, sons and the words that matter.\n\nShop DadX:\nhttps://0mbvzw-au.myshopify.com/\n\n#FatherAndSon #Dad #Family #LifeLessons #GrillSergeant",
+        "caption_sha256": "df07701d4b16fed28058897624deed1a7744c415ec1e25b67438b10b77f6c020",
+        "checks": {
+          "one_correct_platform_only": true,
+          "published": true,
+          "expected_platform_id": true,
+          "expected_public_url": true,
+          "public_setting": true,
+          "ai_disclosure_enabled": true,
+          "caption_exactly_matches_reviewed_sha256": true,
+          "caption_exactly_matches_local_package": true,
+          "caption_exactly_matches_local_text_file": true,
+          "title_matches_reviewed_package": true,
+          "glasco_credit_exact": true,
+          "dadx_link_exact": true,
+          "not_draft": true
+        },
+        "result": "PASS for provider publication receipt and returned metadata"
+      }
+    ],
+    "overall_result": "PASS for both publication receipts, public settings, AI disclosure, exact reviewed captions, titles, credit, link, and single-platform targeting",
+    "thumbnail_observation": {
+      "youtube_thumbnail_fields_returned": [],
+      "local_package_excludes_thumbnail": true,
+      "limit": "The returned record contains no thumbnail fields and the exact local package excludes a thumbnail. This readback alone cannot prove which optional fields were present in the original submission; the creator must retain its original request evidence to attest no thumbnail was submitted."
+    },
+    "limits": [
+      "Metricool publication receipt and metadata were independently verified. No native platform page, playback, crop, audio, animation, final platform disclosure rendering, or media SHA256 was checked in this bounded readback.",
+      "The source response included creator identifiers; they are excluded from this bounded artifact."
+    ]
+  }
 }
