@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 970,
+  "revision": 971,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36396,6 +36396,72 @@
         "publication": 0,
         "spending": 0
       }
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T111851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "9691ca97-9bc4-8331-a2f6-274dafb8c7d4",
+      "observedAt": "2026-12-16T11:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T10:23:26.000Z",
+      "heldLaterSlots": 42,
+      "sourceStateBlob": "c25ff19fa78b04d99c148e486847aa890607c92b",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "catalogSha256PriorCoordinator": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Canonical GitHub fallback policy, method catalog/README/delivery/thumbnail/narration, platform and improvement documents retrieved; applied same-ID uncertainty barrier, no competing rollout, scope/stop/approval boundaries. Git blob SHAs fresh; prior canonical SHA256 not a fresh board attestation.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "windowThrough": "2026-12-16T11:18:51Z",
+        "noNextPages": true,
+        "returnedEvents": 24,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorLastRun": "5cdcefda-53d8-8321-ae26-f88697f83129",
+        "nativeCompletedAt": "2026-12-16T05:33:49.509235Z",
+        "nativeStatus": "no_update",
+        "staleMinutes": 345,
+        "unresolvedClaims": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RUNNING"
+          }
+        ],
+        "dispatch": "WITHHELD_ACTION_WIDE_RUNNING_BARRIER",
+        "exactCheckpointAcknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2308.681,
+        "originalCheckpointRead": "Shared Operations 1965 paragraphs, original claim references recovery notes only; original external-effect journal unverified. No write attempted.",
+        "improvementStateBlob": "57905109f97e2703cc074d14a377cd1ecd599c4f",
+        "memoryChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3 VERIFIED at 10:56Z; independent 900.383s live monitor, 30 samples 196.89–338.11 MiB; original owner 126 one-minute samples max411529200 B, latest294297600 B, no failure/restart since deploy per ledger. Controlled 8->1 reads (87.5% reduction). Original OOM causal attribution and billing benefit unknown.",
+        "activeChange": "GS-PERFORMANCE-PAGE-TASKS-20261216-313DA3F8",
+        "activeChangeStage": "ROLLOUT",
+        "activeChangeEvidence": "Independent exact-manifest and canary evidence recorded; live Meta Page binding and two five-minute collection cycles not verified.",
+        "dadX": "Ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged; 30 public listings and order-free payment-method path independently reported Dec14, eight funding gaps; no fresh checkout.",
+        "commercial": "Ledger 49dcde19a776617ebc2707b821af73201ef89885 M1/M3/M4 critical, M2 prepared native crop pending, prior escalation receipts retained.",
+        "efficiency": "First multi-file result truncated due to oversized excerpts; subsequent selective reads repeated state/registry/README/improvement and policy. 24 GitHub reads before this write (including fresh CAS read); 9 repeats by path, including required CAS. Avoidable subset not precisely isolated. Full Docs retrieval filtered in memory. Billing unknown.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing performance rollout retains exclusive transaction. Original resource and coordinator actors reconcile unchanged original IDs. Next proposed repair: durable effect journal independent of Docs, then revision-triggered bounded reads; independent review required. No competing implementation.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Checkpoint-only append; remove this exact note only with fresh CAS and concurrent-state check if needed; original claims unchanged."
     }
   ],
   "targetDispatches": {
