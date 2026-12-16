@@ -677,7 +677,9 @@
           "readInsightsReadyForTesting": true,
           "pagesReadEngagementReadyForTesting": true,
           "pageGrantCreated": false,
-          "appSecretTransferred": false
+          "appSecretTransferred": false,
+          "appDomain": "gs-previewlock-api.onrender.com",
+          "appDomainSaved": true
         },
         "permissionReview": {
           "action": "Add pages_manage_engagement inMeta PageAPIapp",
@@ -688,7 +690,9 @@
           "decisionRef": "GS-PERF-META-INSIGHTS-SCOPE-20261216-313DA3F8",
           "ownerAnswer": "PENDING",
           "noBypass": true
-        }
+        },
+        "currentCheckpointRef": "improvement/changes/GS_PERFORMANCE_META_SETUP_R1_313DA3F8.json",
+        "checkinDeliveryRef": "GS-PERF-CHECKIN-UNVERIFIED-20261216-313DA3F8"
       }
     },
     {
@@ -711,6 +715,22 @@
       "nextCondition": "Existingreader connected; designatedprivatefolderactive; actualoriginalDoc export/archive/idempotentimport and durable readback/restart.",
       "resolutionRequires": "Real verified reader/importresult or explicit ownercancellation; configuration/consent alone insufficient.",
       "decisionRef": "GS-PERF-GOOGLE-CONSENT-20261210-ECD0CD7D"
+    },
+    {
+      "ref": "GS-PERF-CHECKIN-UNVERIFIED-20261216-313DA3F8",
+      "status": "OPEN",
+      "recordedAt": "2026-12-16T08:33:26.694Z",
+      "sourceOwner": "GS-A0-20261216T023657000Z-313DA3F8",
+      "kind": "COMMAND_STATUS_WRITE_UNVERIFIED",
+      "blockedResult": "VerifiedPAUSEDstatusandfinalsourcecheckpointonliveCommandboard; actualMetaappsettingsandGitHubcheckpointarepreserved.",
+      "evidence": "Originaleventperformance-meta-scope-pause-20261216-313da3f8 /commit4e3e7000d0972c3c7edfba8a0b1f232ab8da17c9 /run49753157087 /job153269341908 failed08:29:32Z withHTTP502invalid_service_response,4internalpostattempts,outcomeUNVERIFIED,retryAllowedfalse. Freshpublicread08:31:04Z hadnooriginalreceiptandownstatusACTIVElast08:15:36; absencealoneisnotproofnoeffect.",
+      "ownerOrProviderAction": "Originalactor/existingEngineering-coordinatorreconcilethisexactoperationandunderlyingresponsebeforeanyretry. No newuserpermissionneededforthisbookkeeping; doNOTrerunjob/newIDtobypassuncertainty.",
+      "workContinuing": "Metaapp1473796108171899created; callback/domainstoredbyprovider; readmetricssetupready. Sourcepermissiondecisionstillpendingseparately. DetailedMeta/GitHubfallbackcheckpointdurable; originalcheckin notdeclaredcomplete.",
+      "nextCondition": "Actualoriginalreceipt/persistedstate independentlyreconciled, ororiginalprovideroperationprovennoeffectbeforeapprovedsafe retry.",
+      "resolutionRequires": "Observedoriginaloutcomeandverifiedsavedcheckin; timeoutandfailedjobnotresolution.",
+      "reporting": "IncludeineveryexistingDAILYautonomyreportuntilactualresolution/ownercancellation; no newnotificationtimer.",
+      "evidenceRef": "improvement/changes/GS_PERFORMANCE_META_CHECKIN_UNVERIFIED_R1_313DA3F8.json",
+      "retryPerformed": false
     }
   ],
   "capabilityLimits": [
