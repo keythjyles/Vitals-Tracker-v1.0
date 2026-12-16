@@ -1,0 +1,195 @@
+{
+  "schema": "GS-Independent-Cockpit-UI-Review-1",
+  "reviewedAtUtc": "2026-12-16T20:00:51.458555+00:00",
+  "changeId": "GS-COCKPIT-UI-20261216-D885ED8E",
+  "result": "PASS_READY_FOR_TARGETED_RELEASE",
+  "candidateCommit": "396161087e5ef35f1d7b7091f995ebb919efe163",
+  "baselineCommit": "f0e7d1cebd739fcf842e3bf856c5579adb439070",
+  "manifestSHA256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+  "beforeSHA256": "011d0fae161146276329b3da03242271b6ddf851b0024b4f1b1b7fed22e76d9d",
+  "exactFileCount": 8,
+  "localSHA256Mismatches": 0,
+  "remotePRGitBlobMismatches": 0,
+  "pullRequest": 140,
+  "intendedScope": "Web cockpit grid and small additive checkpoint card metadata; signed Android package, current-state/history model, source cadence, capacity guards, identities, schedules and provider plan remain unchanged.",
+  "independentTests": {
+    "exactFocusedSuite": {
+      "pass": 17,
+      "fail": 0,
+      "log": "recovery_review/cockpit-ui-frozen-tests.log"
+    },
+    "actualPrivate304RowFixture": {
+      "result": "PASS",
+      "actualRows": 304,
+      "unchangedBaseFields": 13,
+      "unchangedTotals": true,
+      "projectionBytes": 218601,
+      "responseBytes": 265944,
+      "detailRowsOmitted": 0,
+      "customRankedCountsVerified": [
+        10,
+        37,
+        99
+      ],
+      "allRowsVerified": 304,
+      "noMatchDoesNotAlterTotals": true,
+      "copyRows37PlusHeaderAndTotals": true,
+      "projectionAsOfUtc": "2026-12-16T19:20:00Z",
+      "note": "Synthetic clock for deterministic stale flags; original private304-row live fixture. No provider collection or repository edit."
+    },
+    "raceAndCompatibility": "Focused regressions verify delayed old reads cannot replace newer checkpoints, equivalent timestamp spellings upgrade metadata, older/incompatible engagement remains unavailable and400-row detail enrichment preserves base readings under its test budget."
+  },
+  "hosted": {
+    "allFourExactPRChecks": "SUCCESS, independently read back",
+    "fullService": {
+      "tests": 620,
+      "pass": 620,
+      "fail": 0,
+      "run": 49890348165,
+      "job": 153749481485,
+      "independentlyReadActualLog": true
+    },
+    "browser": {
+      "run": 49890348165,
+      "artifactId": 17043855565,
+      "zipSHA256": "929f1ec7e91838d6799a5bc9312fbcee8a17a59eac05bb611bf2ca09d5323d62",
+      "downloadedZipVerified": true,
+      "acceptance": {
+        "result": "PASS",
+        "checks": [
+          {
+            "width": 320,
+            "geometry": {
+              "overflow": false,
+              "rowHeights": [
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "nowrap": true,
+              "clipped": true,
+              "gridOverflow": true
+            },
+            "controlsCauseFetch": false,
+            "rowsAll": 48,
+            "customCount": 37
+          },
+          {
+            "width": 390,
+            "geometry": {
+              "overflow": false,
+              "rowHeights": [
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "nowrap": true,
+              "clipped": true,
+              "gridOverflow": true
+            },
+            "controlsCauseFetch": false,
+            "rowsAll": 48,
+            "customCount": 37
+          },
+          {
+            "width": 1440,
+            "geometry": {
+              "overflow": false,
+              "rowHeights": [
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "nowrap": true,
+              "clipped": true,
+              "gridOverflow": false
+            },
+            "controlsCauseFetch": false,
+            "rowsAll": 48,
+            "customCount": 37
+          }
+        ],
+        "reads": 9,
+        "pageErrors": [],
+        "manualOnly": true
+      }
+    }
+  },
+  "actualVisualReview": {
+    "result": "PASS",
+    "nineInspectedCropsSHA256": {
+      "cockpit-default-320.png": "dbd49b90452a9c8e5d67cbfdbe5f5a76c5600b73310869a0b86a1d4b175b3568",
+      "cockpit-card-1440.png": "c1eda96cb95ee227a24d5519fd69262848d87048dc1158ef4e7e711435908023",
+      "cockpit-all-320.png": "35fe1501604991b363d5f04ed8718fe7ddeac553756f835c49227f84c8872574",
+      "cockpit-all-1440.png": "d944e4054d5c81801c568a8b6ccc20612b2cf9b9fd6e19c71171bb6c2614b71b",
+      "cockpit-default-1440.png": "e1191fd43d87734db6ee699e9ee2e2beafeeb97158a255212811b40d759396fe",
+      "cockpit-card-390.png": "3adc921606dec26e4dc80180f77c157ea19435612961d22425ef058e2ebcb769",
+      "cockpit-card-320.png": "5e4abfc7fb2949cdcd8c1753faba37274fbf881e7da8fb6734a75974253452f8",
+      "cockpit-default-390.png": "15a7a5aa4ae6eded3cdf8a1b6daf428cdd31157ac06cfb560237c01162a1f590",
+      "cockpit-all-390.png": "4d48c63128df73c9dad68b1761473b974a5b099b6088608032d7e7eae615a1de"
+    },
+    "findings": [
+      "Default10 rows, ALL mode and one film card were visually inspected at320,390and1440px.",
+      "The table remains a compact no-wrap grid; actual browser measured every default row exactly32px. Title clipping and horizontal scrolling within the grid are intentional; the page itself does not overflow.",
+      "Settings and detail sections start collapsed; the card screenshots show one section explicitly expanded by the test.",
+      "Film cards distinguish measured0 from unavailable\u2014, use a safe post link and expose watch/unwatch without a data fetch.",
+      "Visible sort direction, divider handles, selected-row count, independent totals and watched-release marker are present."
+    ],
+    "materialIssues": [],
+    "nonblockingPolish": [
+      {
+        "severity": "LOW",
+        "location": "cockpit.html platform selector max-width90px",
+        "issue": "The combined FB + IG option clips its final character in the supplied crops. Accessible Platform label and filtering remain correct.",
+        "disposition": "Accepted as nonblocking polish for this exact release; no source mutation was requested."
+      }
+    ]
+  },
+  "behaviorReadiness": [
+    "Top10 is a rank selection without a mandatory gain threshold; positive custom counts and ALL are honored.",
+    "Watched quiet/unknown releases are added alongside ranked rows without duplicated IDs; full platform totals do not change with count, search or watch mode.",
+    "Column widths, row/text size and watched IDs persist in this browser; arbitrary controls do not call the API.",
+    "Unknown values sort last in both directions; negative corrections stayREV; growth, gain, VPM and VPM change remain distinct.",
+    "The checkpoint stays latest-only; optional bounded details are derived from already-loaded current data and admitted within the detail budget."
+  ],
+  "limits": [
+    "This review does not yet prove the new source is deployed. Required exact-main checks, exact deployed commit/tree and served-asset readback, one normal browser refresh and lightweight health/checkpoint readback remain release acceptance steps.",
+    "Pins/layout preferences are local to this browser, not cross-device subscriptions. Watching does not force collection or publish a film.",
+    "Missing or budget-omitted detail fields remain unavailable. Exact matching reading time/source/scope is required for engagement figures; no daily/history data is manufactured.",
+    "The compact phone grid uses horizontal scrolling and adjustable widths; not every numeric column is simultaneously visible at320/390px.",
+    "No physical Samsung native-app update or acceptance is asserted; APK bytes are unchanged by this web task.",
+    "No new persistent monitor, external alert, provider plan or spending scope is created. Existing mail/recovery limitations remain separate.",
+    "A new25-minute memory observation was not rerun because the active model/capacity guards are unchanged; this is targeted UI and bounded-view metadata validation."
+  ],
+  "canonicalCandidateReviewed": {
+    "commit": "544bedba30fe916c41087fa9f43ee5715e90a6b9",
+    "blob": "a9eb13c036e93c73c70f6605c951263a11968868"
+  },
+  "reviewerActions": "Read-only source/provider inspection and private test/evidence writes only; no repository, provider, board, email, identity or schedule mutations.",
+  "evidenceSHA256": {
+    "cockpit-ui-hosted-proof.json": "35541f83c2bfb5ce2fd607937f71bd567f73415fd46900107c2be9d945955a73",
+    "cockpit-ui-real-data-proof.json": "2cf02c4df85d66f51d939b48d486c139bfb285d8908c05472425da8d95707535",
+    "cockpit-ui-frozen-tests.log": "4f95b189f4cc89f6c16a323fbcb1e5cfb8f633a131d8bb9b5431a06347b004e1"
+  }
+}
