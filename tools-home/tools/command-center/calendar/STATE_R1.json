@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 981,
+  "revision": 982,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33712,7 +33712,26 @@
       },
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261216-124700",
-        "delivery": "NOT_YET_SUBMITTED"
+        "methodUseEvent": "gs05-calendar-method-use-20261216-124700",
+        "checkinCommit": "91bf8c46f64fce60caa0e75fa51b8efe5accd557",
+        "methodUseCommit": "3a1aecf094a4c6feef9f3dbbeb04df38f2a5481f",
+        "delivery": "PENDING_READBACK",
+        "runs": {
+          "methodUse": {
+            "commit": "3a1aecf094a4c6feef9f3dbbeb04df38f2a5481f",
+            "run": 49800392120,
+            "job": null,
+            "status": "PENDING",
+            "conclusion": null
+          },
+          "checkin": {
+            "commit": "91bf8c46f64fce60caa0e75fa51b8efe5accd557",
+            "run": 49800401121,
+            "job": 153430831318,
+            "status": "queued",
+            "conclusion": null
+          }
+        }
       }
     }
   },
