@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 161,
+  "revision": 162,
   "activeChange": "GS-APP-CAPACITY-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1650,8 +1650,19 @@
       "problemRef": "Render evt-dchd6pnf3r2c73bost90 at18:07:34.708Z512Mi OOM; sequential30s app polling reloads full31.7MB state",
       "observedAt": "2026-12-16T18:14:35.074Z",
       "leaseUntil": "2026-12-16T20:14:35.074Z",
-      "stage": "OBSERVED",
-      "history": [],
+      "stage": "REPRODUCED",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-16T18:43:44.912Z",
+          "evidence": {
+            "reproductionRef": "recovery_review/capacity-diagnosis.json SHA21a7d502eb456f394b52dce12edcb228dd77d262dae8ef6907e4da0f82bcd52e; exact Render512Mi OOM evt-dchd6pnf3r2c73bost90; real31,656,249B history reload per30s nativepoll; private-recovery/capacity-bounded-load.json proves12boundedupdates/120cockpitreads withonearchive read,2843latestmetricsconstant,0deferrals,387.02MiB max sampledRSS including110MiBballast",
+            "ownerCorrection": "Lightcockpit/manualdefault/latestcomparison/significantmovers; originalhistoryseparatepreserved",
+            "candidateRef": "PR139 head2e63d454372f86d2d331cb06116a20edd6778fdc, awaitinghostedchecksandexactreview"
+          }
+        }
+      ],
       "uncertainEffect": null
     }
   },
