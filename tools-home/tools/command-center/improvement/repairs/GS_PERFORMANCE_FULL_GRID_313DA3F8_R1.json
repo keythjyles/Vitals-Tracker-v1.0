@@ -1,0 +1,52 @@
+{
+  "schema": "GS-Owned-Rollout-Correction-1",
+  "ref": "GS-PERFORMANCE-FULL-GRID-20261216-313DA3F8-R1",
+  "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+  "parentChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+  "parentClaim": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-CLAIM",
+  "originalPlanAndAcceptancePreserved": true,
+  "baseline": {
+    "commit": "54d271d174b3206645849f14ec673c45acc25700",
+    "tree": "634ae22e06837503a9a2b2009f89996f4207b5cb",
+    "deployId": "dep-dch82vjl550s739ce230",
+    "liveAtUtc": "2026-12-16T12:19:14.944334Z",
+    "priorRepairManifest": "0ef8e9236240e41ca7140d681559f5d5340b8514915bb3e8374ee4782fd5dab9",
+    "retainedOriginalAcceptance": "PR131 d333/b162 Pageproof+native2automaticcycles reviewb0c975af; missed55fetch and rollingpaired20reads retained, no history cleanup."
+  },
+  "problem": {
+    "ownerGoal": "Open the app with the freshest current grid, automatic updates every five minutes and useful Refresh/Copy.",
+    "actualIndependentReadback": "12:25 steady run fb_822daff55cf13cbaae15 success120snapshots; grid53native rows, only30observed12:25 and23still12:20. Five-minute collector cadence alone does not update the complete current grid.",
+    "reproduction": "51-video paginated fixture against actual54 source FAIL30!=51; current candidate collects51 at both passes with matching300s per-row baselines."
+  },
+  "candidate": {
+    "pr": 133,
+    "head": "9ddf774b67c555a1699b6009cec074341637ebf6",
+    "tree": "dc1d1ef3d3503a41f98b30c4c964df6846b2d7cf",
+    "beforeSha256": "cbed879238ac5a7b6850f4e789d060aaaf38efd19f1c44ab65a967cbfe13ad49",
+    "afterSha256": "4cc19d5ce1e2d70d0ff4cade8ac17ad1f94e394caac0a1d7affe083b488d22a5",
+    "manifestDefinition": "Compact UTF8 JSON array [{path,bytes,sha256},...] Facebook source then Facebook test; no newline",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "sha256": "ea9708bcce585fbf37f41859de02ae539ab2462020e537bb70b2bea09c0e0fc0"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "sha256": "27817949d591c03189a61e5bef80bea217846d78d8293b77846800b90176afef"
+      }
+    ],
+    "behavior": "Increase only bounded per-cycle video ceiling30to100. Existing45s wall-clock budget, per-request aborts, Page/ownership proof, safe metrics, encrypted grant, single-flight/backoff and larger-inventory rotating offset stay intact. Optional-import isolation from132 stays intact.",
+    "validation": "548service/31focused PASS; real51paginated before-source failure and after-source two-cycles/204snapshots perpass/51matchingbaselines/totals checked. Exact independentreview+allhostedchecks required beforeeffects."
+  },
+  "effectIntents": {
+    "merge": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-POLL133-MERGE-ONCE",
+    "deploy": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-POLL133-DEPLOY-ONCE",
+    "guards": "Expected-head squash[skip render]; exacttree/files +all4mainchecks beforeoneexistingGSdeploy; verifyignoredauto/noexistingmatchingdeployment/currentmain. No newresource,worker,timer,schedule,plan,env,scope,secret,OAuth or manualRefresh."
+  },
+  "acceptance": {
+    "state": "KeeporiginalcurrentclaimROLLOUT unchanged; append uniquely keyed recordHealth repairreceipts usingfreshCAS/readback.",
+    "required": "Actual steady automatic postrelease passes include all currently eligible native IDs in the current grid; two consecutive complete-current-grid passes about300s apart, durable snapshots, actual per-row baselines and independent quantity/gain/growth/VPM/delta arithmetic. Do not misclassify transientpairedreads acrossrollingdeployment as five-minute cycles.",
+    "limits": "Morethan100videos or providerlatency beyond45s can still produce rotating/partialcoverage; Meta reporting lag/fullhistoricalinventory remainunverified. Never claim everyfutureReel always5m regardlessofprovider. PhysicalSamsung/pairingunobserved.",
+    "rollback": "Knownlive54d271d174b3206645849f14ec673c45acc25700 beforemanifestcbed8792; preserve allactual Pagegrants/metrics/receipts and concurrentlegitimatechanges, never erasepairedobservations or replayOAuth."
+  }
+}
