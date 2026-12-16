@@ -596,10 +596,12 @@
         "credentialsExposed": false
       },
       "latestObservation": {
-        "at": "2026-12-15T21:27:45.852394+00:00",
-        "state": "APPROVED_PRIMARY_ACCESS_WORKS_ORIGINAL_SOURCE_CURRENTLY_EXPLICIT_TRASH",
-        "evidence": "Existing approved primary GS Drive Manager returned exact original operations document via authenticated native GET at21:25:37Z: trashedtrue, explicitlyTrashedtrue; its Download parent is active and primary owner matches. Provider access is working; an auth reconnect does not establish original source active/writable. The metadata does not identify the acting person or app, does not timestamp the Trash action and does not explain the earlier composite index mismatch or append FAILED_PRECONDITION. No new source append/restore/protection mutation or retry; complete prior private backup retained. Original writer/conditional capability remains open.",
-        "ownerOrProviderAction": "Existing source owner/Engineering identifies the lifecycle actor and verifies an authorized stable active source and exact same-account writer/CAS before resuming source writes. No repeat Drive approval inferred."
+        "at": "2026-12-16T17:39:25.369Z",
+        "state": "EXACT_PRIMARY_SOURCE_NATIVE_DOCS_TRASH_CONFIRMED_DURING_OWNER_OUTAGE_RECOVERY",
+        "evidence": "Signed-in primary Google Docs native UI displays File is in trash for exact original operations source on December16. Connector metadata omits Trash/writer capabilities and both filtered searches returned no exact item, so neither establishesactive/writable state. No blind restore, claim replay or duplicate email attempted.",
+        "affectedOutcome": "Personal AgentMail Watch received actual Time request13:53:15Z and ran13:53:33–14:00:05Z but reported publication/requiredemails OPEN due broken privateCAS log; no direct response in that actual incoming thread.",
+        "workContinuing": "All5mailroutes readable; broad hourly watcher completed through17:10:47Z and surfaced elevenCommandfailurealerts. SeparateCommandOOMrepairPR138 independentlyreviewed and hostedCI inprogress.",
+        "nextAction": "Identifyactual lifecycleactor and establishreviewedstableactiveprivateCASsourcebefore affectedbusinesssends. Existingprovideraccessisnotreconnectblocked; keeporiginalclaims/UNKNOWNtransactions."
       },
       "previousRuntimeObservation": {
         "at": "2026-12-15T16:33:49Z",
@@ -621,6 +623,12 @@
           "at": "2026-12-15T18:59:16.470Z",
           "state": "AUDIT_R2_ACTUALLY_STOPPED_AND_ROLLED_BACK_RECURRENT_TRASH_STILL_OPEN",
           "evidence": "ExactpurposeSTOPPED actual18:33:47Z; encryptedrev01662b0646e76450000000338214c31. Three same-ID native restores individuallypositive18:25–27Z, then all3explicitTrashagain18:33:48–49Z; no furtherrestoreloop or sourceappendretry. R2generationneverreserved/created; preserved1retrieved/25knownpending/0attestation. Actualruntimebaseline05c9LIVEdep-dcgoln8m7kps739f4id0 at18:47:20Z; canonicalPR120mergef9ed saved prior4targets withneweropsstatepreserved. Independentactualrollbackd986240abca1fab6bc71ce73ce5bde37c7eabfbdb21d3b7a8d5fde6c80edc207; globalROLLED_BACKrev89/readbackcommitf2e0630. NativeR1.9ownerreaderALL25/Emailverified, earlierfull133inventory/readerscope retained. R3browser-backed audit architecture/localimplementation only; no newprovider/config activation. Currentforeground5route sweepthrough18:46:37Z foundall359draft/msgIDsstable,4newGmailMIME/1knownapprovalthreadread, no newSpam/Trashinthewindow; historicalSpambodiesnotreread, canonicalGSseparate. No newspendingauthority."
+        },
+        {
+          "at": "2026-12-15T21:27:45.852394+00:00",
+          "state": "APPROVED_PRIMARY_ACCESS_WORKS_ORIGINAL_SOURCE_CURRENTLY_EXPLICIT_TRASH",
+          "evidence": "Existing approved primary GS Drive Manager returned exact original operations document via authenticated native GET at21:25:37Z: trashedtrue, explicitlyTrashedtrue; its Download parent is active and primary owner matches. Provider access is working; an auth reconnect does not establish original source active/writable. The metadata does not identify the acting person or app, does not timestamp the Trash action and does not explain the earlier composite index mismatch or append FAILED_PRECONDITION. No new source append/restore/protection mutation or retry; complete prior private backup retained. Original writer/conditional capability remains open.",
+          "ownerOrProviderAction": "Existing source owner/Engineering identifies the lifecycle actor and verifies an authorized stable active source and exact same-account writer/CAS before resuming source writes. No repeat Drive approval inferred."
         }
       ],
       "coordinatorLatestObservation": {
@@ -628,7 +636,7 @@
         "status": "R2_ROLLED_BACK_R3_REPRODUCED",
         "evidence": "Improvement state original R2 rollback 18:55Z and independent Engineering native result; owner-only reader baseline retained. R3 original owner and claim unchanged. Direct lifecycle metadata omitted Trash fields; primary Docs read succeeded then HTTP429. No repeat restoration."
       },
-      "lastObservedAt": "2026-12-15T21:27:45.852394+00:00"
+      "lastObservedAt": "2026-12-16T17:39:25.369Z"
     },
     {
       "ref": "GS-COMMAND-ALWAYS-ON-COMPUTE-20261215-E26B55E3",
@@ -1296,6 +1304,17 @@
       "resolvedAt": null,
       "lastSurfaced": null,
       "sourceSessionId": "GS-A0-20261216T084210000Z-EACDAB82"
+    },
+    {
+      "ref": "GS-COMMAND-MEMORY-RECOVERY-20261216-D885ED8E",
+      "status": "OPEN",
+      "verifiedAt": "2026-12-16T17:39:25.369Z",
+      "affectedOutcome": "Commanddashboard/publicboard/GitHubdelivery returning502 duringrepeated512Mi memorykills; ownerrequestcoordinatorrecoverycannotcompleteuntilruntime stable",
+      "evidence": "ActualRenderalert15:10:46Z; provider server_failed oomKilled512Mi events through17:25:59Z and current502health/static; exactactiveGSserviceoneserver0.5c-512mb. FreshGitHubread49859426330 NOT_ATTEMPTED/postAttempts0 due502. Originalselfregistration80ea4c1e remainsunverifieduntilreceipt.",
+      "currentAction": "Independentlyreviewed sevenfiles/manifest28e67c35/PR138 head73cdb518; local590PASS, independent84PASS;4hostedregressionsinprogress withoneunrelatedLyricLockbrowserfailedattemptpreservedandsolefailedjobretry.",
+      "ownerActionNow": "No new ownerpermission or spending request. Current existingplan authorized; no scaleorservicechange.",
+      "nextAction": "Allrequiredchecks, targetonlyexistingGSservice, exactcommitlive read/write/correctoriginaleventreconciliation andindependent15minmemory/restartacceptance; thenexistingcoordinatormanualrunwithoutschedulechange.",
+      "resolutionRequires": "Actualexactversiondeployment, restoredboardread/write receipts andboundedindependentlyverifiedstability; submittingrequest/configurationdoesnotresolve."
     }
   ],
   "capabilityLimits": [
