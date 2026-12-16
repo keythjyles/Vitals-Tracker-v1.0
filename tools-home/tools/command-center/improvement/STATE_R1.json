@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 109,
+  "revision": 110,
   "activeChange": "GS-PERFORMANCE-DIRECT-API-20261215-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1074,8 +1074,17 @@
       "problemRef": "GS-PERF-FB-SOURCE-20261215-313DA3F8; user rejects screenshot-only workflow; actual source/manual-refresh failure reproduced in current session.",
       "observedAt": "2026-12-16T02:55:18.069Z",
       "leaseUntil": "2026-12-16T06:55:18.069Z",
-      "stage": "OBSERVED",
-      "history": [],
+      "stage": "REPRODUCED",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-16T03:30:11.776Z",
+          "evidence": {
+            "reproductionRef": "Verified R2.3.2 live Refresh changed the cycle header but left data at Dec10 15:52:36CT/173100; Facebook capability manual_only; actual v2 APK start screen only overlay controls. Current baseline180ff88 reproduced against source and recorded GS_Performance_App_Status_20261215_313DA3F8; direct owner requested API implementation."
+          }
+        }
+      ],
       "uncertainEffect": null
     }
   },
