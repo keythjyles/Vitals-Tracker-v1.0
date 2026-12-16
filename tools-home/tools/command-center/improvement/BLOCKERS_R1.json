@@ -685,7 +685,7 @@
           "appDomainSaved": true,
           "pagesManageEngagementReadyForTesting": true,
           "pagesReadUserContentReadyForTesting": true,
-          "backendPageBound": false
+          "backendPageBound": true
         },
         "permissionReview": {
           "action": "Add pages_manage_engagement inMeta PageAPIapp",
@@ -739,7 +739,7 @@
           "localServiceTests": "537/537 PASS after restoring sparse testfixtures; prior environment failures retained",
           "independent": "Exact20focused+5adversarial PASS; /root/grid_reviewer",
           "hosted": "ALL4PASS:49778304843/49778302311/49778302221/49778302266; Commandtest153354648487",
-          "deployed": false,
+          "deployed": true,
           "serializationDependency": {
             "stateRevision": 126,
             "changeId": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
@@ -766,9 +766,14 @@
               "failureRestartAvailabilityEvents": "[]\n\n cursor: \"\"",
               "scope": "Observed ordinary traffic sample; no universal512MB/OOM causal guarantee."
             },
-            "recoveryDecisionRef": "GS-PERF-DEPLOYMENT-RECOVERY-20261216-313DA3F8"
-          }
-        }
+            "recoveryDecisionRef": "GS-PERF-DEPLOYMENT-RECOVERY-20261216-313DA3F8",
+            "resolved": true,
+            "resolvedBy": "Original memory actor5718 closed its own claim127; Page-task code owner313 then completed PR130 release and owns current BOUND-PAGE claim141. No ownership exception needed."
+          },
+          "latestDeployedCommit": "d333a3a817fe276418836c04249ff7419644824b"
+        },
+        "latestResolvedAt": "2026-12-16T12:14:19.580Z",
+        "latestResult": "RESOLVED: actual correct Page bound, real native Reel data persisted, two consecutive automatic cycles and six-column grid independently verified. Earlier attempt/approval fields are historical evidence."
       },
       "independentConnectionCheckpoint": {
         "at": "2026-12-16T11:29:50.194Z",
@@ -811,7 +816,7 @@
         "originalOwnersPreserved": true
       },
       "latestActualConnection": {
-        "observedAt": "2026-12-16T11:58:09.143Z",
+        "observedAt": "2026-12-16T12:16:01.549Z",
         "actor": "GS-A0-20261215T143313000Z-5718B1E3",
         "pageId": "1375923085607491",
         "pageName": "Grill Sergeant",
@@ -824,9 +829,16 @@
         "requestCount": 64,
         "insertedSnapshots": 120,
         "discoveredPubs": 30,
-        "observedAtUtc": "2026-12-16T11:50:46.683Z",
-        "nextEligibleUtc": "2026-12-16T11:55:03.796Z",
+        "observedAtUtc": "2026-12-16T12:05:34.166Z",
+        "nextEligibleUtc": "2026-12-16T12:10:10.345Z",
         "gridReadback": {
+          "generatedAtUtc": "2026-12-16T12:07:06.651Z",
+          "displayedRows": 53,
+          "sourceTaggedFiniteQuantityRows": 53,
+          "excludedRows": 0,
+          "qty": 142838,
+          "gain": 345,
+          "measurableBaselineRowsChecked": 32,
           "columns": [
             "Title",
             "Qty",
@@ -835,18 +847,17 @@
             "VPM",
             "VPM Δ%"
           ],
-          "observedNativeVideos": 30,
-          "displayedRows": 32,
-          "excludedRows": 2,
-          "discoveredInventoryPlays": 128915,
-          "accountCompletenessVerified": false,
-          "firstMatchedBaselinesAvailable": false
+          "completeAccountInventoryVerified": false
         },
         "directCandidatePages": 1,
         "directVerifiedPages": 1,
         "extraBusinessPermissionAdded": false,
-        "twoAutomaticCyclesVerified": false,
-        "independentLiveSourceReview": "review/GS_PERFORMANCE_GRANTED_PAGE_PROOF_PR131_LIVE_REVIEW_5718B1E3.json SHA224c079fe361dd7002bf73c23e0f4e82ab4ca5e217cefa485cbc672d7a3e76cf saved ops3e37c090"
+        "twoAutomaticCyclesVerified": true,
+        "independentLiveSourceReview": "review/GS_PERFORMANCE_GRANTED_PAGE_PROOF_PR131_LIVE_REVIEW_5718B1E3.json SHA224c079fe361dd7002bf73c23e0f4e82ab4ca5e217cefa485cbc672d7a3e76cf saved ops3e37c090",
+        "latestRunId": "fb_b4ee68c206d217b9de2f",
+        "latestExecutionTimestampUtc": "2026-12-16T12:05:10.345Z",
+        "latestCompletionTimestampUtc": "2026-12-16T12:05:37.637Z",
+        "independentAutomaticReview": "review/GS_PERFORMANCE_FACEBOOK_AUTOMATIC_ACCEPTANCE_5718B1E3.json SHAb0c975af19565fadc9c47a84cb7f9e1da1966f74c482e33ac2f94401b875ba2d @ ea000e66"
       },
       "resolvedAt": "2026-12-16T12:14:19.580Z",
       "resolutionSourceSessionId": "GS-A0-20261215T143313000Z-5718B1E3",
@@ -910,6 +921,44 @@
         "observation": "Independent review observed22 unchanged-source rows change labels from native video descriptions to published-post captions across polls.",
         "effect": "Native IDs, quantities and checked gain/growth/VPM arithmetic remained correct; literal display-title consistency is not claimed.",
         "nextAction": "Original Engineering/source owner applies a consistent caption/title precedence respecting existing manual overrides in a separately reviewed maintenance change."
+      },
+      "firstActualConnectionCheckpoint": {
+        "observedAt": "2026-12-16T11:58:09.143Z",
+        "actor": "GS-A0-20261215T143313000Z-5718B1E3",
+        "pageId": "1375923085607491",
+        "pageName": "Grill Sergeant",
+        "configured": true,
+        "connected": true,
+        "source": "facebook_graph:fb_reels_total_plays:v27.0",
+        "firstRunId": "fb_afaaf0c68b9b7e641ef7",
+        "executionTimestampUtc": "2026-12-16T11:50:03.796Z",
+        "completionTimestampUtc": "2026-12-16T11:50:51.854Z",
+        "requestCount": 64,
+        "insertedSnapshots": 120,
+        "discoveredPubs": 30,
+        "observedAtUtc": "2026-12-16T11:50:46.683Z",
+        "nextEligibleUtc": "2026-12-16T11:55:03.796Z",
+        "gridReadback": {
+          "columns": [
+            "Title",
+            "Qty",
+            "Gain",
+            "Growth %",
+            "VPM",
+            "VPM Δ%"
+          ],
+          "observedNativeVideos": 30,
+          "displayedRows": 32,
+          "excludedRows": 2,
+          "discoveredInventoryPlays": 128915,
+          "accountCompletenessVerified": false,
+          "firstMatchedBaselinesAvailable": false
+        },
+        "directCandidatePages": 1,
+        "directVerifiedPages": 1,
+        "extraBusinessPermissionAdded": false,
+        "twoAutomaticCyclesVerified": false,
+        "independentLiveSourceReview": "review/GS_PERFORMANCE_GRANTED_PAGE_PROOF_PR131_LIVE_REVIEW_5718B1E3.json SHA224c079fe361dd7002bf73c23e0f4e82ab4ca5e217cefa485cbc672d7a3e76cf saved ops3e37c090"
       }
     },
     {
