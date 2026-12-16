@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 171,
+  "revision": 173,
   "activeChange": "GS-COCKPIT-UI-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1751,7 +1751,7 @@
       "problemRef": "Livewebcockpitwaslimitedtothresholded12rows,largewrappedmobilecards,withoutresizablegrid/detail/watchfeatures; ownerwantsatleastTop10andadjustableALL,currentmovementpercentages,pinnednewrelease,collapsedcompactUI",
       "observedAt": "2026-12-16T19:37:45.602Z",
       "leaseUntil": "2026-12-16T21:37:45.602Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1783,6 +1783,43 @@
             "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json",
             "sourceCommit": "396161087e5ef35f1d7b7091f995ebb919efe163",
             "testsRef": "Existing CI runs for PR140 exact candidate"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-16T20:01:54.723Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/recovery_review",
+              "sha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+              "result": "PASS",
+              "reviewRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_INDEPENDENT_REVIEW_20261216_D885ED8E.json",
+              "originalReceiptRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_REVIEWER_ORIGINAL_20261216_D885ED8E.json",
+              "originalReceiptSha256": "65ce7e7077e309c7cf2b274a984763e7095f8bcfa70fedff83e21a79644825b9",
+              "limits": [],
+              "scopeLimitsRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_REVIEWER_ORIGINAL_20261216_D885ED8E.json#limits"
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+              "evidenceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#tests"
+            },
+            "canaryTarget": "Isolated existing hosted real-browser fixture at320/390/1440px; exact8-file candidate, no provider collection",
+            "effectIntentRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#acceptance"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-16T20:01:54.729Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+            "readbackRef": "PR140 all4 checks PASS; source main49783d3bf47b5cba2371cf60db2a073035d59662 treebff6b467e1c00be6d69e2c7a90a0d8076a91d78c equals reviewed candidate; actual artifact17043855565 digest929f1ec7e91838d6799a5bc9312fbcee8a17a59eac05bb611bf2ca09d5323d62",
+            "executionRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/49890348165",
+            "effectIntentRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#releaseIntent",
+            "releaseCondition": "Wait for all4 exact-main checks, verify commit_ignored and no automatic deployment, then ONE targeted API deployment of only srv-dberk21srm7s73d4kqr0; reconcile any uncertain result before retry."
           }
         }
       ],
