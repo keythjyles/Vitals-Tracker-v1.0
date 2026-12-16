@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1055,
+  "revision": 1056,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35784,7 +35784,7 @@
       "claimId": "gs05-calendar-20261216-234700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T23:51:43.341Z",
       "leaseUntil": "2026-12-17T00:11:43.341Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -35818,12 +35818,71 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "documentId": "1Jjq8dw38NkUC2T6cwGl1l4--3vBQi7apVh7aD2epOL4"
       },
       "recovery": {
         "dispatchAttempted": false,
         "reason": "Original coordinator recovery RECONCILE remains."
-      }
+      },
+      "completedAt": "2026-12-16T23:52:48.714Z",
+      "sourceReceipt": {
+        "documentId": "1Jjq8dw38NkUC2T6cwGl1l4--3vBQi7apVh7aD2epOL4",
+        "title": "GS05 private Metricool source 20261216T234904000Z",
+        "revision": "AIABs5_IB4Erc7ZxXHek3ou0Ka8u8dHswMXJeZqVXFxBqOvKWYcJYS6XKwRB5_eHfYWHEeskiLEgOrAQ1El0VJtL5zK7C-w5YTTkBa_Y278",
+        "started": "2026-12-16T23:49:04.000Z",
+        "observedAt": "2026-12-16T23:52:05.708Z",
+        "bytes": 627,
+        "sha256": "8c241eeb6b179a9a50d67c06b74c59f25c779b4f618fb0604af5edef52d7f5c0",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0
+        }
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "EXISTING_DIRECT_COLLECTOR_NO_DUPLICATE_FALLBACK",
+          "freshPrivateMeasurements": null
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "revision": 174,
+        "activeChange": null,
+        "review": "No active eligible candidate; no independent PASS recorded.",
+        "actualUse": "Current Command via PUSH, live Calendar and CAS claim, prior exact receipts reconciled, designated private folder and exact current native source readback verified."
+      },
+      "result": "Current IG source returned no rows; verified preservation. Previous board check-in and source-restored message confirmed. No material change in IG availability.",
+      "blockers": [
+        "IG actual metrics, tracker intake, independent method review, fresh FB metrics and native ad suspension unverified.",
+        "Coordinator original RECONCILE remains."
+      ],
+      "nextCondition": "Original analytics source owner reconcile empty source/intake; preserve direct FB collector and no-spend hold.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-234700",
+        "checkinCommit": "4efda2284ffd23c1b65e474eb9c3b31b9b975a9f",
+        "delivery": "PENDING_READBACK"
+      },
+      "rollback": "Preserve source/receipt and use fresh CAS for corrections; no effect replay."
     }
   },
   "dispatches": {
@@ -40194,7 +40253,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-16T22:47:03Z",
+    "campaigns": "2026-12-16T23:49:04Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
