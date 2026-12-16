@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 929,
+  "revision": 930,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31800,7 +31800,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T02:51:54.799Z",
       "leaseUntil": "2026-12-16T03:11:54.799Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -31820,7 +31820,7 @@
         "started": "2026-12-16T02:50:24.000Z",
         "title": "GS05 private Metricool source 20261216T025024000Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
@@ -31835,7 +31835,78 @@
       "boardRead": {
         "commit": "890007f9a9deda651de11c536ca6ec60d0d29eae",
         "job": 153111501215,
-        "status": "PENDING_READBACK"
+        "rev": "01662b75933b7bb0000000338214c31"
+      },
+      "completedAt": "2026-12-16T02:53:23.521Z",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "sourceReceipt": {
+        "documentId": "178K6ZT5DvxDZuUuVmpC-VrmVH2QGk0LH9mFqFObp9jc",
+        "title": "GS05 private Metricool source 20261216T025024000Z",
+        "revision": "AIABs5-OXt7sQDnHUIpdMmwroC-PiRM8ifa2fpbTypkN629nGNVgulJ7t8ngR2PNUCBI50WpQahVRySt1lA1VfNqVbcmsQWKI5-sVHc2qS4",
+        "started": "2026-12-16T02:50:24.000Z",
+        "observedAt": "2026-12-16T02:52:55.617Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-16T02:52:53.736Z",
+          "instagram": "2026-12-16T02:52:55.617Z"
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "1e667801c92c820b24a7db24066c36ae162080152fdb34708f33ce8d6b884e44",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        }
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "matched": 164,
+        "currentQty": 89742,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 62.59061666666667,
+        "vpm": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "Observed provider responses unchanged, actual audience activity/source reporting freshness unknown; missing Facebook data is not zero audience."
+      },
+      "improvementAdoption": {
+        "stateBlob": "86b1dbf359e3719946762711172e76d368a99a24",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "revision": 108,
+        "activeChange": null,
+        "actualUse": "Current canonical policy and catalog read, exact private source preservation verified, prior original board receipts reconciled, no active candidate or queued assigned review. Temporary board-log 404 resolved after job completion; corrected local hash preflight and Docs selector before collection, without duplicate source queries. Persistent stale/missing FB/IG source reproduced; preserve observation and route source freshness verification to existing owners rather than requiring owner screenshots. No competing implementation."
+      },
+      "sharedOperations": {
+        "status": "READ_VERIFIED_NO_WRITE",
+        "reason": "Existing protected write defect not retried."
+      },
+      "result": "Two actual platform queries; exact private native source text/hash/sole owner/direct parent verified; prior receipts verified against current board. No independent review assigned.",
+      "blockers": [
+        "Facebook Reel coverage, actual provider freshness, tracker ingestion, independent delivery review, protected Shared Operations writing and native ad suspension unverified."
+      ],
+      "nextCondition": "Existing owners reconcile native coverage, provider freshness, private intake, independent review and ad suspension. No replay of this observation.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261216-024700",
+        "checkinEvent": "gs05-calendar-checkin-20261216-024700",
+        "delivery": "PREPARED"
       }
     }
   },
