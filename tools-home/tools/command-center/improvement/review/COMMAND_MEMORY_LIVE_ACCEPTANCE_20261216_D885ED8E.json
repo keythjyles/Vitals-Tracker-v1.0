@@ -1,0 +1,203 @@
+{
+  "schema": "GS-Independent-Live-Acceptance-1",
+  "reviewerId": "/root/recovery_review",
+  "observedAt": "2026-12-16T18:02:31.333748+00:00",
+  "result": "PASS",
+  "readiness": "SCOPED_MEMORY_REPAIR_LIVE_ACCEPTED",
+  "manifestSha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+  "originalSourceReviewSha256": "d743bd59768850e8bedd34b3b3d29d42ccd0f4604787b67276ad16be225e2d97",
+  "serviceId": "srv-dberk21srm7s73d4kqr0",
+  "deployId": "dep-dchcrplbedkc73eb8c50",
+  "deployedCommit": "d4107b6fbc078c42777a00d1f1ad2d376046b80f",
+  "deployedTree": "20d132885049e6bd607fbcacd061142383a41725",
+  "deployedFiles": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-command.mjs",
+      "sha256": "89eb75dc6c142c0dba19bbd1fac9743e737babff8458276f1fa1c31da5549fb4",
+      "reviewedGitBlob": "9a8f96495813ffa035ecf26f10ebfc4d6bc14483",
+      "deployedGitBlob": "9a8f96495813ffa035ecf26f10ebfc4d6bc14483",
+      "matches": true
+    },
+    {
+      "path": "tools-home/services/previewlock-api/server.js",
+      "sha256": "7b248b799d230558ba57710a7ababd3cbea0b93861e21d399887a2e7ec4754d5",
+      "reviewedGitBlob": "075dc00cb076e27326e3f7a3fb57ec82404b77d6",
+      "deployedGitBlob": "075dc00cb076e27326e3f7a3fb57ec82404b77d6",
+      "matches": true
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-store.mjs",
+      "sha256": "2778957fbb4bba7ee80e545805d4e725203a5d9c9e76069f55e758f46f5ed046",
+      "reviewedGitBlob": "288ecc181624320d725282bb2a729481fd412341",
+      "deployedGitBlob": "288ecc181624320d725282bb2a729481fd412341",
+      "matches": true
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-collectors.mjs",
+      "sha256": "c19fe2e2a18cd7657d5b7749b32b4e4691e303ef8b49382b8df16a4b249a3a6e",
+      "reviewedGitBlob": "fcc3ef3fc8ba050e0105cfa60c4436f730a1a055",
+      "deployedGitBlob": "fcc3ef3fc8ba050e0105cfa60c4436f730a1a055",
+      "matches": true
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+      "sha256": "ae7f65afe634d53d6cad94c3b32bb6f4fe2157dae3e3229a913727f6481e2654",
+      "reviewedGitBlob": "5ed81a2700c8a34a3becd01f9250a5516f937b43",
+      "deployedGitBlob": "5ed81a2700c8a34a3becd01f9250a5516f937b43",
+      "matches": true
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "sha256": "1a3288537b0cf84995ee3b8d37e0d836115270a15ca63ff8b3559f1ff585d177",
+      "reviewedGitBlob": "6e5cb9cb1be7292032cd3f357d9080994d0dd1ba",
+      "deployedGitBlob": "6e5cb9cb1be7292032cd3f357d9080994d0dd1ba",
+      "matches": true
+    },
+    {
+      "path": "tools-home/services/previewlock-api/memory-recovery.test.mjs",
+      "sha256": "64e255de4580b2f2460ae26bebc9bdfecb05b76e0403f0d8818e7ae46a2b589b",
+      "reviewedGitBlob": "261eab35f4fa95f46ca4c3530048a92e3d4361d2",
+      "deployedGitBlob": "261eab35f4fa95f46ca4c3530048a92e3d4361d2",
+      "matches": true
+    }
+  ],
+  "serviceConfiguration": {
+    "id": "srv-dberk21srm7s73d4kqr0",
+    "plan": "0.5c-512mb",
+    "instances": 1,
+    "suspended": "not_suspended"
+  },
+  "deploymentFinishedAt": "2026-12-16T17:45:11.014366Z",
+  "wallWindow": {
+    "initialIndependentHealthStartedAt": "2026-12-16T17:45:54.464493+00:00",
+    "lastIndependentHttpCompletedAt": "2026-12-16T18:01:03.598641+00:00",
+    "secondsSinceLiveAtFinalHttp": 952.584
+  },
+  "metricWindow": {
+    "instanceId": "srv-dberk21srm7s73d4kqr0-ht7qd",
+    "firstSampleAt": "2026-12-16T17:45:41Z",
+    "lastSampleAt": "2026-12-16T18:00:41Z",
+    "spanSeconds": 900.0,
+    "sampleResolutionSeconds": 30,
+    "sampleCount": 31,
+    "minimumBytes": 189153280,
+    "maximumBytes": 319520770,
+    "latestBytes": 255696900,
+    "minimumMiB": 180.391,
+    "maximumMiB": 304.719,
+    "latestMiB": 243.852,
+    "limitBytes": 536870900,
+    "newInstanceOnly": true
+  },
+  "events": {
+    "queriedSince": "2026-12-16T17:45:11Z",
+    "types": [
+      "server_failed",
+      "server_restarted",
+      "deploy_ended",
+      "instance_count_changed",
+      "plan_changed"
+    ],
+    "failureRestartPlanOrInstanceChangeCount": 0,
+    "observedDeploySucceeded": true
+  },
+  "independentHttp": {
+    "initial": [
+      {
+        "path": "/health",
+        "status": 200,
+        "observedAt": "2026-12-16T17:45:54.464493+00:00",
+        "elapsedSeconds": 4.006,
+        "bytes": 807,
+        "facts": {
+          "service": "gs-previewlock-api",
+          "status": "ok",
+          "commandVersion": 10.2
+        }
+      },
+      {
+        "path": "/api/gs-command/public?at=20261216T174554Z",
+        "status": 200,
+        "observedAt": "2026-12-16T17:45:58.470344+00:00",
+        "elapsedSeconds": 4.296,
+        "bytes": 998501,
+        "facts": {
+          "authority": "COMMAND",
+          "revision": "01662c35eae80b60000000338214c31",
+          "sessions": 181,
+          "tasks": 6,
+          "receipts": 200,
+          "policy": "CANONICAL_CACHED"
+        }
+      }
+    ],
+    "final": [
+      {
+        "path": "/health",
+        "status": 200,
+        "observedAt": "2026-12-16T18:00:47.418014+00:00",
+        "elapsedSeconds": 5.468,
+        "bytes": 807,
+        "facts": {
+          "service": "gs-previewlock-api",
+          "status": "ok",
+          "commandVersion": 10.2
+        }
+      },
+      {
+        "path": "/api/gs-command/public?at=1797444047",
+        "status": 200,
+        "observedAt": "2026-12-16T18:00:52.886346+00:00",
+        "elapsedSeconds": 5.963,
+        "bytes": 1000264,
+        "facts": {
+          "authority": "COMMAND",
+          "revision": "01662c3f1bce3800000000338214c31",
+          "sessions": 182,
+          "tasks": 6,
+          "receipts": 200,
+          "policy": "CANONICAL"
+        }
+      },
+      {
+        "path": "/api/gs-performance/health",
+        "status": 200,
+        "observedAt": "2026-12-16T18:00:58.849641+00:00",
+        "elapsedSeconds": 4.749,
+        "bytes": 191,
+        "facts": {
+          "service": "gs-performance-monitor",
+          "status": "ok",
+          "commandVersion": null
+        }
+      }
+    ]
+  },
+  "independentSavedBoardCheckin": {
+    "publicReadAt": "2026-12-16T17:48:57.515137+00:00",
+    "revision": "01662c3df76afbb0000000338214c31",
+    "sessionId": "GS-A0-20261216T173033635Z-D885ED8E",
+    "status": "ACTIVE",
+    "savedAt": "2026-12-16T17:47:45.208Z"
+  },
+  "blockingIssues": [],
+  "blockingCapabilityLimits": [],
+  "limits": [
+    "This accepts the exact deployed memory-amplification/retention repair for the observed representative15minute window. It does not establish continuous future operation or capacity for arbitrary history growth/concurrency.",
+    "Public performance health returned200. Root separately observed the actual17:50/17:55 unforced Facebook collections; reviewer did not independently repeat provider collection or inspect their private source rows.",
+    "Mail sourceTrash/business claims, scheduled background wake limits, publishing status and broader network issues are outside this scoped memory-repair acceptance and remain independently tracked."
+  ],
+  "evidenceFiles": [
+    "live-metric-samples.json",
+    "monitor-initial.json",
+    "monitor-midpoint.json",
+    "monitor-ten-minute.json",
+    "monitor-final-data.json",
+    "initial-http.json",
+    "mid-public.json",
+    "final-http.json",
+    "deployed-source-proof.json",
+    "exact-review.json",
+    "permanent-tests.log"
+  ]
+}
