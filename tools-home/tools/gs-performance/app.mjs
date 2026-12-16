@@ -844,10 +844,8 @@ async function boot() {
 
   $('refresh-btn').addEventListener('click', async () => {
     try {
-      setStatus('Running live collection cycle…');
-      const result=await liveGrid.refresh();
-      await loadOverview();
-      const fb=result.results?.find(r=>r.source?.startsWith('facebook_graph:'));
+      setStatus('Refreshing Facebook readings…');
+      const fb=await liveGrid.refresh();
       setStatus(fb?.observedAtUtc?'Facebook readings: '+fmtCentral(fb.observedAtUtc):'Saved readings retained · Facebook '+(fb?.errorCategory||fb?.status||'connection needed'));
     } catch (err) {
       setStatus('Refresh error: ' + err.message);
