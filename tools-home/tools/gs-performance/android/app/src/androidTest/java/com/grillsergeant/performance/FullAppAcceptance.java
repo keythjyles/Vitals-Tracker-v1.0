@@ -6,6 +6,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -28,8 +29,9 @@ public final class FullAppAcceptance extends Instrumentation {
     private void checkedMain(Runnable work){final Throwable[] error={null};runOnMainSync(()->{try{work.run();}catch(Throwable e){error[0]=e;}});if(error[0]!=null)throw new AssertionError(error[0]);}
     private AccessibilityNodeInfo find(String label){AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();return root==null?null:find(root,label);}
     private AccessibilityNodeInfo waitNode(String label){long until=SystemClock.uptimeMillis()+10000;AccessibilityNodeInfo node;do{node=find(label);if(node!=null)return node;SystemClock.sleep(150);}while(SystemClock.uptimeMillis()<until);return null;}
-    private boolean waitAbsent(String label){long until=SystemClock.uptimeMillis()+10000;do{if(find(label)==null)return true;SystemClock.sleep(150);}while(SystemClock.uptimeMillis()<until);return false;}
+    private boolean waitAbsent(Activity activity,String label){long until=SystemClock.uptimeMillis()+10000;final boolean[] absent={false};do{checkedMain(()->absent[0]=findNativeText(activity.getWindow().getDecorView(),label)==null);if(absent[0])return true;SystemClock.sleep(150);}while(SystemClock.uptimeMillis()<until);return false;}
     private AccessibilityNodeInfo find(AccessibilityNodeInfo node,String label){if(label.equals(String.valueOf(node.getText())))return node;for(int i=0;i<node.getChildCount();i++){AccessibilityNodeInfo child=node.getChild(i);if(child!=null){AccessibilityNodeInfo match=find(child,label);if(match!=null)return match;}}return null;}
+    private TextView findNativeText(View view,String label){if(view instanceof TextView&&label.contentEquals(((TextView)view).getText()))return (TextView)view;if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){TextView match=findNativeText(((ViewGroup)view).getChildAt(i),label);if(match!=null)return match;}return null;}
     private void fit(View view){if(view instanceof TextView){TextView text=(TextView)view;String label=String.valueOf(text.getContentDescription());if(label.startsWith("Qty:")||label.startsWith("Gain:")||label.startsWith("VPM")||String.valueOf(text.getText()).equals("402,575"))require(text.getLayout()!=null&&text.getLayout().getLineWidth(0)<=text.getWidth()-text.getTotalPaddingLeft()-text.getTotalPaddingRight()+1,"Complete numeric text fits: "+text.getText());}if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++)fit(((ViewGroup)view).getChildAt(i));}
     private String clipboard(Activity activity){ClipboardManager clipboard=(ClipboardManager)activity.getSystemService(Context.CLIPBOARD_SERVICE);return String.valueOf(clipboard.getPrimaryClip().getItemAt(0).getText());}
     private String repeat(String value,int count){StringBuilder text=new StringBuilder();for(int i=0;i<count;i++)text.append(value);return text.toString();}
@@ -54,7 +56,7 @@ public final class FullAppAcceptance extends Instrumentation {
        final Activity visible=activity;Field pageField=MainActivity.class.getDeclaredField("performance");pageField.setAccessible(true);Object page=pageField.get(visible);Field data=PerformancePage.class.getDeclaredField("snapshot");data.setAccessible(true);Method render=PerformancePage.class.getDeclaredMethod("render");render.setAccessible(true);
        checkedMain(()->{try{data.set(page,fixture);render.invoke(page);}catch(Exception e){throw new RuntimeException(e);}});waitForIdleSync();
        require(waitNode("402,575")!=null&&waitNode("+3,628")!=null,"Exact measured quantity and gain displayed");require(waitNode("0")!=null&&waitNode("—")!=null,"Observed zero and unknown remain distinct");
-       require(find(facebookTitle)!=null&&facebookTitle.equals(rows.getJSONObject(0).getString("title")),"Full displayed and underlying caption is retained");
+       checkedMain(()->{TextView caption=findNativeText(visible.getWindow().getDecorView(),facebookTitle);Rect bounds=new Rect();require(caption!=null&&caption.isShown()&&caption.getGlobalVisibleRect(bounds)&&bounds.width()>0&&bounds.height()>0&&("Title: "+facebookTitle).equals(String.valueOf(caption.getContentDescription()))&&facebookTitle.equals(rows.optJSONObject(0).optString("title")),"Visible native title text, full content description and underlying caption are retained");});
        checkedMain(()->fit(visible.getWindow().getDecorView()));
        require(find("Copy").performAction(AccessibilityNodeInfo.ACTION_CLICK),"Actual Copy button clicked");SystemClock.sleep(200);
        String header="Title\tQty\tGain\tGrowth %\tVPM\tVPM Δ%",facebookLine="FIXTURE ONLY · Facebook title\t402,575\t+3,628\t0.9%\t42.68\t↑ +100.0%",combinedLine="FIXTURE ONLY · Combined Meta\t150\t+10\t7.1%\t2.00\t—",instagramLine="FIXTURE ONLY · Instagram\t0\t—\t—\t—\t—",totalLine="TOTAL · 3\t402,575\t+3,628\t0.9%\t42.68\t—";
@@ -66,7 +68,7 @@ public final class FullAppAcceptance extends Instrumentation {
        require(find("Qty").performAction(AccessibilityNodeInfo.ACTION_CLICK)&&find("Qty").performAction(AccessibilityNodeInfo.ACTION_CLICK),"Quantity heading selects ascending order");
        require(find("Copy").performAction(AccessibilityNodeInfo.ACTION_CLICK),"Sorted Copy button clicked");SystemClock.sleep(200);
        checkedMain(()->require((header+"\n"+instagramLine+"\n"+combinedLine+"\n"+facebookLine+"\n"+totalLine).equals(clipboard(visible)),"Copy follows the visible ascending sort order"));
-       require(find("IG").performAction(AccessibilityNodeInfo.ACTION_CLICK),"Platform filter clicked");require(waitAbsent(facebookTitle)&&waitNode("FIXTURE ONLY · Instagram")!=null,"Filter actually changes native rows");
+       require(find("IG").performAction(AccessibilityNodeInfo.ACTION_CLICK),"Platform filter clicked");require(waitAbsent(visible,facebookTitle)&&waitNode("FIXTURE ONLY · Instagram")!=null,"Filter removes the exact native Facebook caption while retaining the Instagram row");
        require(waitNode("150")!=null,"Combined Meta remains visible as individual historical data");
        require(find("Copy").performAction(AccessibilityNodeInfo.ACTION_CLICK),"Filtered Copy button clicked");SystemClock.sleep(200);
        checkedMain(()->require((header+"\n"+instagramLine+"\n"+combinedLine+"\nTOTAL · 2\t0\t—\t—\t—\t—").equals(clipboard(visible)),"Filtered Copy retains visible rows, real zero and excluded-total semantics without a footer"));

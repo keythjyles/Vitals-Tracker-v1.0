@@ -1,7 +1,7 @@
 {
-  "schema": "GS-Native-Compact-Copy-V4-Creator-Checks-2",
-  "createdAtUtc": "2026-12-16T13:33:57.960568+00:00",
-  "status": "CORRECTED_CREATOR_CHECKS_COMPLETE; INDEPENDENT_REVIEW_AND_NEW_ANDROID_RUN_PENDING",
+  "schema": "GS-Native-Compact-Copy-V4-Creator-Checks-3",
+  "createdAtUtc": "2026-12-16T13:45:46.730311+00:00",
+  "status": "INSTRUMENTATION_CORRECTION_CHECKS_COMPLETE; INDEPENDENT_REVIEW_AND_NEW_ANDROID_RUN_PENDING",
   "baselineCommit": "a18d7657a6d3073410766ca03efdf769c0cfbf11",
   "webFormatterReferenceCommit": "a5d298ae9c9cec44eb72839518c45c7b46803af5",
   "worktree": "/workspace/scratch/f63b6c308200/performance-native-copy",
@@ -11,7 +11,7 @@
     "merged": false,
     "deployed": false,
     "parentIsSoleReleaseActor": true,
-    "previousCandidatePublishedByParent": "13f599315729a95bf75f87b79b51b5812ae0eced"
+    "previousCandidatePublishedByParent": "3591678f1025035e16056a7f4b322621522ecc18"
   },
   "application": {
     "package": "com.grillsergeant.performance.live",
@@ -41,11 +41,12 @@
   },
   "checks": [
     {
-      "name": "Fresh pinned ECJ/API36 app+instrumentation compilation and same-production-certificate signed packaging",
-      "result": "PASS"
+      "name": "Fresh pinned ECJ/API36 app+instrumentation compilation; only acceptance APK signed",
+      "result": "PASS",
+      "appReuse": "Production source/binary/sidecar unchanged; fresh production DEX matches existing signed f5f26 APK"
     },
     {
-      "name": "apksigner v2/v3 signatures and same required existing production certificate",
+      "name": "Both APK signatures match required existing production certificate",
       "result": "PASS"
     },
     {
@@ -61,45 +62,56 @@
       "limit": "Schema-constrained host org.json adapters; not an Android runtime/UI result"
     },
     {
-      "name": "Exact corrected source regex strings through local ICU76",
-      "result": "PASS",
-      "cases": 34,
-      "limit": "Local ICU supports engine parity; actual corrected Android runtime is pending"
+      "name": "Production ICU regex parity",
+      "result": "UNCHANGED_FROM_R2_34_CASE_PASS",
+      "evidence": "Production helper source hash remains6e3a93ea; exact ICU76 pattern34-case evidence retained"
     },
     {
-      "name": "Compiled app/test classes.dex byte-identical to signed APK entries",
+      "name": "Fresh compiled app/test DEX equals signed APK entries",
       "result": "PASS",
       "appDexSha256": "73fc9cae5fd19d67edfb9e93f71948c7331e6c5c2a2903368fab498b6e3b8b0f",
-      "testDexSha256": "90606f921c9f3ac8d451bc698ae6dee59897068f35e927ad619f23fba5dc6f37"
+      "testDexSha256": "6c55f2518ac41e8a09d966a42327b35e051a87cd741911d9e3712bb2195e448f"
     },
     {
-      "name": "Installer, v4/latest alias, convenience APK, HEAD, exact historical v3/v2 routes",
+      "name": "Public installer/v4/latest alias and historical v3/v2 byte routes",
       "result": "PASS",
       "command": "node --test tools-home/services/previewlock-api/gs-performance-download.test.mjs"
     },
     {
-      "name": "Original signing guards and compile-only path",
-      "result": "UNCHANGED_FROM_R1_PASS",
-      "evidence": "build.sh/workflow unchanged from reviewed R1 candidate; original fail-closed/compile-only checks retained"
+      "name": "Original13 title cases and exact Copy/Share/filtered clipboard expectations",
+      "result": "UNCHANGED; source verified"
     },
     {
-      "name": "Source/APK receipt hashes, manifest/persistence invariants, original asserts, shell syntax and whitespace",
+      "name": "New native-view retention and meaningful filter absence checks",
+      "result": "COMPILED_NOT_RUN"
+    },
+    {
+      "name": "Original signing guards and compile-only path",
+      "result": "UNCHANGED_FROM_R1_PASS"
+    },
+    {
+      "name": "Source/APK receipt hashes and unchanged product source/binary; diff whitespace",
       "result": "PASS"
     },
     {
-      "name": "Actual Android run49806341471 on original candidate13f599",
-      "result": "FAIL",
-      "failure": "Ninth NEL preservation case; retained actual failure is not resolved by host checks alone"
+      "name": "Actual original Android49806341471 on candidate13f599",
+      "result": "FAIL_RETAINED",
+      "failure": "Original ninth NEL preservation case"
     },
     {
-      "name": "Corrected actual Copy/Share/filter/sort/empty-grid instrumentation",
-      "result": "COMPILED_NOT_RUN"
+      "name": "Actual Android49809293907 on candidate3591678",
+      "result": "FAIL_RETAINED",
+      "failure": "Raw accessibility-caption test after27"
+    },
+    {
+      "name": "Corrected R3 native UI/Copy/Share/filter instrumentation",
+      "result": "PENDING_NEW_COMMIT_RUNTIME"
     }
   ],
   "limits": {
-    "correctedAndroidRuntime": "PENDING: no local adb/emulator/KVM; parent must run the existing hosted workflow on corrected new commit. Prior actual Android failure remains recorded.",
+    "correctedAndroidRuntime": "PENDING: no local adb/emulator/KVM; parent must run hosted workflow with new test APK. Both actual Android failures remain retained.",
     "physicalSamsung": "UNOBSERVED",
-    "independentReview": "R2_PENDING; creator is not independent reviewer"
+    "independentReview": "R3_PENDING; creator is not independent reviewer"
   },
   "reproduction": {
     "signedBuild": "tools-home/tools/gs-performance/android/build.sh (requires existing production signing files)",
@@ -142,8 +154,8 @@
     },
     "tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java",
-      "bytes": 11684,
-      "sha256": "23813cca8e1f38528c21e80bce84000d1c8bcaf7f819e26acd0ffee22b6345e7"
+      "bytes": 12582,
+      "sha256": "78cb03f918af92fac8c31212cdd1d52042213806443307e0c6b8ebe89f32d122"
     },
     "tools-home/tools/gs-performance/android/app/src/main/AndroidManifest.xml": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/main/AndroidManifest.xml",
@@ -172,18 +184,18 @@
     },
     "tools-home/tools/gs-performance/android/dist/build-receipt.json": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/build-receipt.json",
-      "bytes": 5232,
-      "sha256": "280d9d2270e0b320eef4a76e0fac43b3991b7e903fec0f66019490d1ae1842a6"
+      "bytes": 6755,
+      "sha256": "16568e1c039f3b1672d08fb9ecbd682d046cd756ef72b0f3dede8bb73e9b22b1"
     },
     "tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk",
       "bytes": 49555,
-      "sha256": "e316a0e60032ffe93aeeb40128ec1093880a99888cdf4033b01d221da90d2d0b"
+      "sha256": "b03705a6fc861dfd302d8730706b9a142aa77266cab9b24e876e80a6e33a05c6"
     },
     "tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk.idsig": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk.idsig",
       "bytes": 6100,
-      "sha256": "dc6e7b6816f8e9fb84fb7611a87ca130af0cfd7d51e292c64a3261a058c8d427"
+      "sha256": "0b25f90f9f5b2ba24edd2fefb447c07fc6073df9c074894683283c20e0a23039"
     },
     "tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk",
@@ -256,5 +268,44 @@
       "icuParity": "/tmp/gs-native-failure-49806341471/icu-parity-r2.json"
     },
     "nextRequiredAction": "Parent publishes reviewed corrected hashes in a new commit and executes the existing hosted instrumentation workflow. Never rerun the unchanged failed candidate."
+  },
+  "instrumentationCorrectionHistory": {
+    "previousCreatorReceiptSha256": "47e2e95e3f8a9b78cefaba2dda31fe7397978d2600d635f393e404a95c338e07",
+    "failedRunId": 49809293907,
+    "failedJobId": 153461737273,
+    "failedArtifactId": 17006176832,
+    "failedCommit": "3591678f1025035e16056a7f4b322621522ecc18",
+    "failedAppApkSha256": "f5f26f641e857f4adab078b0b841d02eda6af99aa97e93ba72437534ad3608f8",
+    "failedTestApkSha256": "e316a0e60032ffe93aeeb40128ec1093880a99888cdf4033b01d221da90d2d0b",
+    "failedArtifactZipSha256": "d941fe2e43f1deae95a3b927775418f3192bd7667d8ad4d974c98acc77116395",
+    "instrumentationLog": "FAIL after 27: AssertionError: Full displayed and underlying caption is retained\n\n",
+    "instrumentationLogSha256": "a5c1556cc03a183d68bbb053c3d27a3ca6988a08c85aecbbc469496735f6e554",
+    "originalRuntimeReceiptSha256": "41f25575c8bb74fbc2caf955a61253d12990e36a6269d73c3416903b4e627811",
+    "originalRuntimeAccepted": false,
+    "failureScreenshotSha256": "a02881e68afa3cf04fdea1ada91e02a0f13c2d48570ad480367c3bd1ee844d8e",
+    "failurePosition": "All13 compact-title assertions plus initial native screen/control/numeric checks passed; the full-caption assertion then failed after27.",
+    "cause": "The assertion searched AccessibilityNodeInfo.getText() for raw CR/LF caption characters even though the unchanged native cell uses TextView.setSingleLine. Android16 SingleLineTransformationMethod replaces LF with space and CR with U+FEFF for transformed text. The screenshot shows the title cell, but transformed accessibility text cannot establish raw-caption equality. The later raw AX absence check was consequently vacuous.",
+    "diagnosisBasis": "Exact failed log/order, unchanged production render code, actual screenshot, and official Android16 transformation source. Original failure did not print the AX string; the corrected test must establish raw view/data retention positively on Android.",
+    "officialSource": {
+      "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/core/java/android/text/method/SingleLineTransformationMethod.java",
+      "sha256": "f3ed8a945ff530030d9fbcf35ef2fc5a604dc91b9b5b11981e9d14d09fe4b1ed"
+    },
+    "fix": "On the UI thread, locate the exact native TextView.getText(), require it shown with positive global visible bounds, require the full contentDescription and exact original JSON caption. After IG filtering, wait until that same exact native view text is absent while the IG row remains. Exact Copy/Share and filtered clipboard expectations are unchanged.",
+    "acceptancePreservation": "All13 compact-title cases, six-column/payload assertions, row values, exact Copy/Share text, filter totals, zero/missing/exclusion rules, empty-grid and sort checks are unchanged. Retention and filter-removal checks now test the intended native view/data state.",
+    "appCodeChanged": false,
+    "appBinaryChanged": false,
+    "appApkUnchangedSha256": "f5f26f641e857f4adab078b0b841d02eda6af99aa97e93ba72437534ad3608f8",
+    "sourceScope": [
+      "app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java"
+    ],
+    "retainedLocalEvidence": {
+      "zip": "/tmp/gs-native-failure-49809293907/failed.zip",
+      "log": "/tmp/gs-native-failure-49809293907/artifact/full-app-960-acceptance.txt",
+      "runtimeReceipt": "/tmp/gs-native-failure-49809293907/artifact/tools-home/tools/gs-performance/android/dist/runtime-receipt.json",
+      "screenshot": "/tmp/gs-native-failure-49809293907/artifact/tools-home/tools/gs-performance/android/dist/acceptance/full-app-failure.png",
+      "originalCandidate": "/tmp/gs-native-failure-49809293907/candidate-r2",
+      "officialSource": "/tmp/gs-native-failure-49809293907/SingleLineTransformationMethod-android16.java"
+    },
+    "nextRequiredAction": "Parent publishes the reviewed new acceptance APK and exact receipts in a new commit, then runs existing hosted instrumentation against unchanged f5f26 product APK. Prior failures remain recorded; no unchanged rerun."
   }
 }

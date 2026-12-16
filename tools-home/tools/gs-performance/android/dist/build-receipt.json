@@ -24,8 +24,8 @@
       "bytes": 791
     },
     "app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java": {
-      "sha256": "23813cca8e1f38528c21e80bce84000d1c8bcaf7f819e26acd0ffee22b6345e7",
-      "bytes": 11684
+      "sha256": "78cb03f918af92fac8c31212cdd1d52042213806443307e0c6b8ebe89f32d122",
+      "bytes": 12582
     },
     "app/src/androidTest/java/com/grillsergeant/performance/OverlayAcceptance.java": {
       "sha256": "94c2dfd44d68478b530041eb8572b6e725b4f12d6d6bbf011d4670c2a8e55f48",
@@ -90,7 +90,7 @@
       "bytes": 45459
     },
     "gs-performance-acceptance-v4.apk": {
-      "sha256": "e316a0e60032ffe93aeeb40128ec1093880a99888cdf4033b01d221da90d2d0b",
+      "sha256": "b03705a6fc861dfd302d8730706b9a142aa77266cab9b24e876e80a6e33a05c6",
       "bytes": 49555
     },
     "gs-performance-v3.apk": {
@@ -105,5 +105,12 @@
   "signatureVerification": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Grill Sergeant Private Installation, O=GS, C=US\nSigner #1 certificate SHA-256 digest: 9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d\nSigner #1 certificate SHA-1 digest: b54422700fbfa85cc305e8d422d439498dc526dc\nSigner #1 certificate MD5 digest: 5863cddab6d4c5f5b9309224936305db\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: 210bb5d501c6ac1754e894c4e0ab7ac401cd0a4bbb8f77f39940889786cb64e0\nSigner #1 public key SHA-1 digest: a03c8e647b81353070eea0d8ce0fa9cb912ef4aa\nSigner #1 public key MD5 digest: ba5c52029692657339a6e4b95935eac1\n",
   "runtimeAcceptance": "NOT_RUN by build; separate actual emulator/device receipt required",
   "physicalSamsungAcceptance": "NOT_RUN",
-  "signingKey": "Existing production certificate required; private external build cache; never commit signing files or password"
+  "signingKey": "Existing production certificate required; private external build cache; never commit signing files or password",
+  "appArtifactReuse": {
+    "sha256": "f5f26f641e857f4adab078b0b841d02eda6af99aa97e93ba72437534ad3608f8",
+    "sourceSha256": "6e3a93ea655a951d473900793e02507e59f52fcd63b08121d57292fbf0ebda02",
+    "classesDexSha256": "73fc9cae5fd19d67edfb9e93f71948c7331e6c5c2a2903368fab498b6e3b8b0f",
+    "reason": "Production source unchanged from R2. Fresh compiled production DEX matches the existing same-cert signed APK; only instrumentation was rebuilt and signed for the R3 assertion correction."
+  },
+  "acceptanceSignatureVerification": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Grill Sergeant Private Installation, O=GS, C=US\nSigner #1 certificate SHA-256 digest: 9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d\nSigner #1 certificate SHA-1 digest: b54422700fbfa85cc305e8d422d439498dc526dc\nSigner #1 certificate MD5 digest: 5863cddab6d4c5f5b9309224936305db\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: 210bb5d501c6ac1754e894c4e0ab7ac401cd0a4bbb8f77f39940889786cb64e0\nSigner #1 public key SHA-1 digest: a03c8e647b81353070eea0d8ce0fa9cb912ef4aa\nSigner #1 public key MD5 digest: ba5c52029692657339a6e4b95935eac1\n"
 }
