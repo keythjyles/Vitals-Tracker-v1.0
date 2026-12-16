@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 943,
+  "revision": 944,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32248,7 +32248,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T06:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-20261216-062700-recovery",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -32275,7 +32275,51 @@
           "2026-12-16T05:27:00Z"
         ]
       },
-      "scope": "Bounded engineering support, read-only release acceptance verification and receipt recovery; preserve original owners and all holds."
+      "scope": "Bounded engineering support, read-only release acceptance verification and receipt recovery; preserve original owners and all holds.",
+      "completionTimeBasis": "Immutable request readback, no invented wall clock",
+      "result": "Scoped app release verified by independent Render read; actual Meta grant and unattended collection remain open. Bounded engineering support only; no competing implementation. Current Command and all five Calendar domains checked.",
+      "boardRead": {
+        "commit": "07cb61e5079480f2cd305e9f474efd29741e9b5c",
+        "job": 153237912961,
+        "rev": "01662bb202d8cf90000000338214c31",
+        "verified": true
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-20261216-072442",
+        "commit": "84199bc79d7bbeb7800094e480c605b312c45306",
+        "blob": "1fc7e871b2bed5f6ffdc3ae333d732a02165c20c",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "ledgerRevision": 120,
+        "actualUse": "Preserve original repair ownership, verify live deploy independently, distinguish code release from actual data acceptance, preserve no replay. Excessive retrieval output observed; compact projections thereafter.",
+        "measuredSavings": null
+      },
+      "recovery": {
+        "resourceHeldSlotsReported": 38,
+        "resourceRecoverySecondsReported": 2187,
+        "originalJournal": "UNRESOLVED",
+        "coordinator": "Latest no_update, 05:33Z; original unresolved claim reported, no dispatch"
+      },
+      "blockers": [
+        "Actual Meta app/Page authorization, two unattended collection cycles and device test not verified.",
+        "Original durable Resource receipt, guarded private write and coordinator recovery unresolved; no reviewed assigned candidate."
+      ],
+      "nextCondition": "Original owners reconcile exact receipts and Meta app setup; do not replay or compete.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -35511,7 +35555,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T02:50:24Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T02:27:00Z",
+    "engineering": "2026-12-16T06:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T06:45:57Z",
