@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 954,
+  "revision": 955,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35653,6 +35653,72 @@
         "newOwnerInterventionByThisRun": 0
       },
       "nextCondition": "Existing coordinator and Engineering independently reconcile original receipt and coordinator RUNNING claim under original IDs. No replay or competing rollout. Prioritize durable same-ID receipt journal plus revision-triggered targeted reads; measure completed-run benefit, avoid repeating unchanged owner alerts. No independent implementation review obtained.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      }
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T091851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "28a2ae7a-cef4-8321-8b6c-a419941132dd",
+      "observedAt": "2026-12-16T09:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T08:23:26.000Z",
+      "heldLaterSlots": 40,
+      "sourceStateBlob": "3c73cfc22cb725c9bb0a4809d44d5d5dac25aea5",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "catalogSha256PriorCoordinator": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Canonical GitHub policy and methods fallback, current delivery, thumbnail, narration and catalog; applied no replay, role boundaries, no spend and release holds. No live Command attestation attempted this run.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "windowThrough": "2026-12-16T09:18:51Z",
+        "noNextPages": true,
+        "registeredResults": 21,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "ownCursorNotAdvanced": true,
+        "scope": "Five domains from earliest applicable saved cursors, exact current own confirmed private owner-organized instance and semantic contract verified."
+      },
+      "recovery": {
+        "coordinatorLastRun": "5cdcefda-53d8-8321-ae26-f88697f83129",
+        "nativeCompletedAt": "2026-12-16T05:33:49.509235Z",
+        "nativeStatus": "no_update",
+        "staleMinutes": 225,
+        "unresolvedClaims": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RUNNING"
+          }
+        ],
+        "dispatch": "WITHHELD_ACTION_WIDE_RUNNING_BARRIER",
+        "exactCheckpointAcknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2245.527,
+        "originalCheckpointRead": "Native Docs text successfully retrieved 1965 paragraphs. Exact original claim references are recovery notes, not an original effect journal. No private write attempted.",
+        "improvementStateBlob": "c1a26ab85496fc1d73899a079a1d94233bee77c5",
+        "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "activeChangeStage": "ROLLOUT",
+        "activeChangeEvidence": "Existing independent review reported synthetic eight cold requests caused eight catalog reads and +112 MiB RSS. Candidate focused and full-service regressions pass per transaction. Production OOM causal attribution and live acceptance unverified.",
+        "dadX": "Ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged; previously reported 30 live products, 8 funding gaps retained; no fresh checkout.",
+        "commercial": "Ledger 49dcde19a776617ebc2707b821af73201ef89885 M1/M3/M4 critical; M2 prepared, native crop pending.",
+        "efficiency": "24 file retrievals including fresh CAS baseline; 6 repeat reads (state, registry, README, operating policy and improvement state), including necessary CAS refresh. Oversized initial output was truncated; compact select on first fetch reduces repeated retrieval. Full Docs read filtered to relevant paragraphs; billing savings unknown.",
+        "actualBillingSavings": "UNKNOWN",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Original actors reconcile same-ID receipt and coordinator RUNNING claim. Existing active memory rollout retains exclusive change slot; no competing rollout. Prioritize durable effect journal and revision-triggered reads after current rollout; no independent review of this proposed repair obtained.",
       "effects": {
         "dispatches": 0,
         "newCommunications": 0,
