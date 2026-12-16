@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 124,
+  "revision": 125,
   "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1241,7 +1241,7 @@
       "problemRef": "Renderevt-dch4npnf3r2c73be54d0 OOM512Mi08:29:26Z; exactb312synthetic8coldstorage.snapshot requests cause8catalogreads+112MiBRSS; livecausalattributionunproven",
       "observedAt": "2026-12-16T08:38:19.772Z",
       "leaseUntil": "2026-12-16T10:08:19.772Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -1270,6 +1270,27 @@
           "at": "2026-12-16T08:42:43.585Z",
           "evidence": {
             "reviewer": "temporaryauthorizedmemory_review; exactmanifest04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515 submittedforexamination"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-16T08:45:12.142Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/memory_review",
+              "sha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515",
+              "result": "PASS",
+              "reviewRef": "ExactreviewfileGS_MEMORY_SNAPSHOT_5718B1E3_REVIEW.json SHA3f69af8b18087138de77255e4abcf3ee512f182fb25374675f84e51731eaa366, PASS/READY_FOR_CANARY; source-scopeblockingdefectsNONE. Productioncausalattribution/512MiBallworkloadguarantee andliveacceptance remain explicitunverifiedlimitsinreview.",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515",
+              "evidenceRef": "Exactcandidate31storage (independent+creator),3independentadversarial,full534service afterfixinglocaltestbinaryavailability,19Python/syntaxpassed. First531/534ENVfailureffmpegENOENT retained; sourceunchangedsecond534PASS."
+            },
+            "canaryTarget": "IsolatedPR129 exacthead2f9c74dc98c528e735587097cca6a2d3aa4b20e5 tree811df75d8329317017626cea3005f766df663733; required4hostedregressionruns49756297051/49756297016/49756297171/49756297465.",
+            "effectIntentRef": "OnlyisolatedCIcanary now. AfterallrequiredchecksPASS,currenthead/claimreconcile andfreshpredeployintent, mergeexactPR129 with[skiprender] then deliberatelydeployONLYexistingGSsrv-dberk21srm7s73d4kqr0, approved$7planunchanged."
           }
         }
       ],
