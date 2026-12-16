@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1038,
+  "revision": 1039,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39108,6 +39108,77 @@
         "spending": 0
       },
       "rollback": "Remove only this appended note with fresh CAS, preserve all unrelated records and monotonic revision."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T211850Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "1d65a3b5-533c-832d-b043-374421ada0fe",
+      "observedAt": "2026-12-16T21:18:50Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T20:23:26.000Z",
+      "heldLaterSlots": 52,
+      "sourceStateBlob": "81e3c67ed46579d0bd87b56ffafc7e1e8131f0e4",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Current GitHub policy and delivery/thumbnail/narration source versions retrieved and reviewed; applied current no-replay, own-identity, release, source-sharing and no-spend restrictions. Live Command endpoint returned internal access error. Blob SHAs observed; live canonical hash and acknowledgment unverified. No method completion or board writer claimed.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "through": "2026-12-16T21:18:50Z",
+        "perDomainEvents": [
+          5,
+          10,
+          0,
+          2,
+          4
+        ],
+        "returnedEvents": 21,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "privateConfirmed": true,
+        "exactContractMatch": true,
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorNativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "nativeStatus": "completed",
+        "nativeCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "currentCoordinatorClaimBarriers": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          }
+        ],
+        "dispatch": "WITHHELD: previous documented inline-only route, unresolved original effects; no duplicate invocation",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2548.951,
+        "privateDocument": "Fresh connector read: 1965 paragraphs; nine matching recovery references, no original complete effect journal established. No Docs mutation.",
+        "improvementStateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "activeChange": null,
+        "engineering": "Existing engineering's actual completed 20:25:34Z result reports latest cockpit live, 268.3/512 MiB memory, 285 HTTP200 and four HTTP502 awaiting deployment correlation. Not independent live retest by this worker; prior accepted scope preserved.",
+        "commercial": "DadX ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 records 30 active listings and order-free public checkout path at Dec14, eight production-funding gaps; commercial ledger 49dcde19a776617ebc2707b821af73201ef89885 retains native access and monitoring gaps, previous escalation receipts. No fresh provider effects or duplicate requests.",
+        "efficiency": "27 GitHub file retrievals before this write; 15 distinct paths, 12 repeated including fresh CAS and compact rereads. State characters 2046433. Actual billing and credit savings unmeasured.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing coordinator/GS00 reconcile the same original effects; propose durable compact per-claim receipt finalization independent of Docs and revision-indexed retrieval, with existing Engineering and independent Analytics review. No competing rollout or new resource claim.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this appended note with fresh CAS, preserve unrelated records, original claim and monotonic revision."
     }
   ],
   "targetDispatches": {
