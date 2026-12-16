@@ -8,6 +8,9 @@ export const FACEBOOK_REEL_SOURCE='facebook_graph:fb_reels_total_plays:'+FACEBOO
 export const FACEBOOK_SCOPES=Object.freeze(['pages_show_list','pages_read_engagement','read_insights','pages_manage_engagement','pages_read_user_content']);
 const GRAPH='https://graph.facebook.com/'+FACEBOOK_GRAPH_VERSION+'/', SCHEMA='GS-Performance-Facebook-Connection-1';
 const COOKIE='__Host-gs-performance-facebook', PREFIX='gs-performance-facebook.';
+// Modest catalogs can refresh together; the existing wall-clock deadline still
+// bounds each pass. Larger inventories retain the rotating cursor.
+const MAX_VIDEOS_PER_CYCLE=100;
 const numericId=v=>typeof v==='string'&&/^\d{5,40}$/.test(v);
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -218,7 +221,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
     if(paginationLimited&&!after)fail('facebook_paging_invalid');if(!after)break;
    }
    const list=[...targets.values()].sort((a,b)=>a.videoId.localeCompare(b.videoId)),offset=Number.isSafeInteger(cp.videoOffset)?cp.videoOffset:0;
-   const selected=list.length>30?Array.from({length:30},(_,i)=>list[(offset+i)%list.length]):list;
+   const selected=list.length>MAX_VIDEOS_PER_CYCLE?Array.from({length:MAX_VIDEOS_PER_CYCLE},(_,i)=>list[(offset+i)%list.length]):list;
    const collected=[],held=[];
    for(const video of selected){
     try{
