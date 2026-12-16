@@ -1,0 +1,110 @@
+{
+  "schema": "GS-Native-R4-Final-Exact-Runtime-Independent-Review-1",
+  "atUtc": "2026-12-16T14:06:52.359407+00:00",
+  "status": "PASS_EXACT_SIGNED_NATIVE_RELEASE_AND_ACTUAL_EMULATOR_ACCEPTANCE",
+  "candidateCommit": "ef43c835091a4158be21c5d0cdffa5552b822b19",
+  "candidateTree": "c1e2e4c4a68843cc8484af30a7adba554e806a92",
+  "native22CanonicalManifestSha256": "b2bcd09f7367ff51e180747de40cf8ec7cf96ae4ad61c7cf7f6cfae3aaf195d5",
+  "app": {
+    "bytes": 78227,
+    "sha256": "cc08645948bd8b7c8c1e50cbeb0f7cc7072483ad6289b23c51bce9e47d33957e"
+  },
+  "acceptance": {
+    "bytes": 49555,
+    "sha256": "b03705a6fc861dfd302d8730706b9a142aa77266cab9b24e876e80a6e33a05c6"
+  },
+  "applicationId": "com.grillsergeant.performance.live",
+  "versionCode": 4,
+  "versionName": "3.1",
+  "productionCertificateSha256": "9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d",
+  "sourceBinaryReview": {
+    "path": "/workspace/scratch/f63b6c308200/GS_Performance_Native_Compact_Copy_Independent_Review_R4.json",
+    "sha256": "125c86c4dc472251d45317ddb6229b079fe7ed7aee83f4ab9820c94ba1b42056",
+    "freshAppDexSha256": "40371b66aa822e280dc0c55cf46c843b2a54938783ebdb92f2b4d6e6acf1581f",
+    "testDexSha256": "6c55f2518ac41e8a09d966a42327b35e051a87cd741911d9e3712bb2195e448f",
+    "exactReviewAppliesWithoutSourceChange": true
+  },
+  "runtime": {
+    "workflowRun": 49813811749,
+    "job": 153477665713,
+    "receipt": "/workspace/scratch/f63b6c308200/native-r4-runtime/tools-home/tools/gs-performance/android/dist/runtime-receipt.json",
+    "receiptSha256": "4fcf0f722affa8747715c83eb365674a92091d0a2dde9328da26ac0fd2033279",
+    "actualRuntimeAccepted": true,
+    "all39ReceiptArtifactHashesVerified": true,
+    "artifactCount": 39,
+    "zipSha256VerifiedByParent": "acf3e04d1e82186c1832be67b0ca01ecb0ba260d6618b34ab3c00e554883490c",
+    "device": "API36 x86_64 emulator; 1440x3120 at560dpi",
+    "crossAppTarget": {
+      "package": "com.android.chrome",
+      "component": "com.android.chrome/com.google.android.apps.chrome.Main",
+      "settingsProtectedOverlaySuppression": true
+    },
+    "logs": {
+      "full-app-960-acceptance.txt": {
+        "path": "/workspace/scratch/f63b6c308200/native-r4-runtime/full-app-960-acceptance.txt",
+        "sha256": "6b49111d3f4add98c8d44738a54b7f797dc5b5f6fa0a1194eed4b5ff837c3a8a",
+        "result": "OK (60 full-app checks). Fixture only; no provider request or production data change."
+      },
+      "full-app-1080-acceptance.txt": {
+        "path": "/workspace/scratch/f63b6c308200/native-r4-runtime/full-app-1080-acceptance.txt",
+        "sha256": "6b49111d3f4add98c8d44738a54b7f797dc5b5f6fa0a1194eed4b5ff837c3a8a",
+        "result": "OK (60 full-app checks). Fixture only; no provider request or production data change."
+      },
+      "overlay-acceptance.txt": {
+        "path": "/workspace/scratch/f63b6c308200/native-r4-runtime/overlay-acceptance.txt",
+        "sha256": "6582aafcadf6bd39b78a79f831f9ec486a94aeea8b23c8a3b7c61af839cf5767",
+        "result": "OK (65 acceptance checks); all actual named checks read."
+      }
+    }
+  },
+  "independentVisualReview": {
+    "images": {
+      "full-app-960.png": {
+        "path": "/workspace/scratch/f63b6c308200/native-r4-runtime/tools-home/tools/gs-performance/android/dist/acceptance/full-app-960.png",
+        "sha256": "f66ef06b95cc5b0a23afe566640f0f318a22a7aab8fb0345f8113e46da861511"
+      },
+      "full-app-1080.png": {
+        "path": "/workspace/scratch/f63b6c308200/native-r4-runtime/tools-home/tools/gs-performance/android/dist/acceptance/full-app-1080.png",
+        "sha256": "5680ab7122d9de5eea6cec008abd98164b89572d83b5e47052bc15b11b2730af"
+      },
+      "overlay-above-other-app.png": {
+        "path": "/workspace/scratch/f63b6c308200/native-r4-runtime/tools-home/tools/gs-performance/android/dist/acceptance/overlay-above-other-app.png",
+        "sha256": "e09b989acfd23e7be0869f95cb3ab490145887fd18bed5236b87f67352276a18"
+      }
+    },
+    "width320Dp": "PASS: All six headings, numbers, signs and percent marks are visible. Facebook and Instagram colors are distinct. TOTAL, Copy and Share are visible. The Overlay settings label is now fully inside its aligned button.",
+    "width360Dp": "PASS within the observed crop: The six-column table and values are visible, and Overlay settings fits one line. Android clipboard preview transiently covers the lower-left TOTAL and connection controls. This is system UI, not app clipping; no unobscured360 TOTAL screenshot was fabricated. Native fit and payload assertions passed.",
+    "overlay": "PASS: The native overlay is visible above foreground Chrome. Its synthetic fixture is explicitly labelled ACCEPTANCE FIXTURE—NOT LIVE; this image does not prove live Meta data.",
+    "minor320BottomLabelFinding": "FIXED by disabling baseline alignment and independently rechecked in the actual images."
+  },
+  "actualNativeBehaviorVerified": [
+    "60 full-app checks passed at320dp and60 at360dp with overlay permission denied. All13 title cases passed. The original caption remains in the real TextView, content description and data row.",
+    "Native Copy readback exactly matched six columns, short titles, selected sorted rows and TOTAL. It contains no timestamp, preamble or footer. Zero, unknown and excluded combined-count semantics remain correct.",
+    "The actual Share button produced the same text/plain ACTION_SEND payload in an intercepted chooser. No recipient was selected and nothing was sent externally.",
+    "The IG filter removed the native Facebook caption. Filtered Copy followed the visible order. Empty-grid Copy contained only headings and an unknown TOTAL.",
+    "65 overlay checks passed above foreground Chrome, including move, expand, width, text size, cache, missing values, negative corrections, dismiss and restore. Protected Settings suppression remains an Android limit."
+  ],
+  "unresolvedRoutineDefects": [],
+  "readiness": "Ready for the parent to merge exactef43 and release the reviewedcc086 APK through the targeted GS deployment, followed by actual download readback. This review adds no general owner-approval stop.",
+  "historyRetained": [
+    {
+      "run": 49806341471,
+      "classification": "ActualNELtitle assertionfailure after8; supersededsource retained"
+    },
+    {
+      "run": 49809293907,
+      "classification": "ActualrawAXcaption testfailure after27; correctedinstrumentation retained"
+    },
+    {
+      "run": 49811905083,
+      "classification": "INFRAbeforeemulatorboot: SDKZIP/adbrefusal; no appassertion executed"
+    }
+  ],
+  "honestLimits": [
+    "Physical Samsung installation, update, pairing and background operation remain UNOBSERVED. Emulator acceptance does not establish physical-device acceptance.",
+    "Native runtime tests used synthetic fixtures and made no provider request. Real Meta measurements and automatic source acceptance are assessed separately.",
+    "No guarantee is made for overlays above protected screens or newly paid always-on service.",
+    "Production browser clipboard readback remains UNKNOWN due the adapter limitation. Actual native OS clipboard acceptance is PASS."
+  ],
+  "effects": "The reviewer read source, APKs, Git objects, hashes, logs and images and ran local compiler checks. No key or credential read, provider call, signing, merge, deployment, workflow dispatch or external send was performed."
+}
