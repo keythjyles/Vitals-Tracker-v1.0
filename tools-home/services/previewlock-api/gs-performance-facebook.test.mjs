@@ -20,8 +20,8 @@ function fixture(options={}){
   ms+=requestLatency;
   const u=new URL(url),path=u.pathname.replace(/^\/v27\.0\//,''),token=init.headers?.authorization;calls.push({path,method:init.method||'GET',url,token});
   if(path==='oauth/access_token'){assert.equal(init.method,'POST');assert.equal(u.searchParams.has('client_secret'),false);assert.equal(init.body.get('client_secret'),secret);return Response.json({access_token:userToken,expires_in:5184000});}
-  if(path==='me/permissions')return Response.json({data:FACEBOOK_SCOPES.filter(x=>!(mode==='missing_permission'&&x==='read_insights')).map(permission=>({permission,status:'granted'}))});
-  if(path==='me/accounts')return Response.json({data:[{id:pageId,name:'Grill Sergeant',tasks:['ANALYZE'],access_token:pageToken}]});
+  if(path==='me/permissions')return Response.json({data:FACEBOOK_SCOPES.filter(x=>!(mode==='missing_permission'&&x==='read_insights')&&!(mode==='missing_user_content'&&x==='pages_read_user_content')).map(permission=>({permission,status:'granted'}))});
+  if(path==='me/accounts')return Response.json({data:options.pages??[{id:pageId,name:'Grill Sergeant',tasks:['ANALYZE'],access_token:pageToken}]});
   if(path==='me')return Response.json({id:mode==='wrong_page'?'999999':pageId,name:'Grill Sergeant'});
   assert.equal(token,'Bearer '+pageToken);assert.equal(u.hostname,'graph.facebook.com');assert.ok(!u.searchParams.has('access_token'));
   if(mode==='rate_limited')return Response.json({error:{code:4,message:'secret provider text '+pageToken}},{status:429,headers:{'retry-after':'900'}});
@@ -78,7 +78,38 @@ test('OAuth state is cookie-bound, durable, one-use; credentials are encrypted a
  const status=await f.restart().status();assert.equal(status.connected,true);assert.deepEqual(status.page,{id:pageId,name:'Grill Sergeant'});assert.ok(!JSON.stringify(status).includes(pageToken));assert.ok(!(await f.store.read()).connection);
 });
 test('missing permission or wrong selected Page cannot be accepted by OAuth',async()=>{
- for(const [mode,message]of [['missing_permission','facebook_permission_required'],['wrong_page','facebook_wrong_page']]){const f=fixture();f.setMode(mode);await assert.rejects(f.connect(),new RegExp(message));assert.equal((await f.source.status()).connected,false);}
+ for(const [mode,message]of [['missing_permission','facebook_permission_required'],['missing_user_content','facebook_permission_required'],['wrong_page','facebook_wrong_page']]){const f=fixture();f.setMode(mode);await assert.rejects(f.connect(),new RegExp(message));assert.equal((await f.source.status()).connected,false);}
+});
+test('classic and New Pages Experience analytics tasks connect the exact Page and collect real fixture readings',async()=>{
+ for(const task of ['ANALYZE','PROFILE_PLUS_ANALYZE']){
+  const f=fixture({pages:[{id:pageId,name:'Grill Sergeant',tasks:[task],access_token:pageToken}]});await f.connect();
+  const status=await f.source.status();assert.equal(status.connected,true);assert.deepEqual(status.page,{id:pageId,name:'Grill Sergeant'});
+  assert.equal(status.pageDiscovery.acceptedPages,1);assert.equal(status.pageDiscovery.analysisTaskPages,1);
+  assert.equal((await f.source.collect()).status,'success');assert.equal(performanceGrid(await f.store.read(),f.now()).rows[0].qty,100);
+ }
+});
+test('Page discovery failures distinguish empty inventory, missing tasks, unrelated tasks and missing tokens without exposing credentials',async()=>{
+ const page={id:pageId,name:'Grill Sergeant',tasks:['PROFILE_PLUS_ANALYZE'],access_token:pageToken};
+ for(const [pages,error,counter]of [
+  [[], 'facebook_no_pages_returned','returnedPages'],
+  [[{...page,tasks:undefined}], 'facebook_page_tasks_missing','missingTaskPages'],
+  [[{...page,tasks:['ADVERTISE','PROFILE_PLUS_FULL_CONTROL']}], 'facebook_analyze_page_required','unsupportedTaskPages'],
+  [[{...page,access_token:''}], 'facebook_page_token_required','missingTokenPages'],
+  [[{...page,id:'invalid'}], 'facebook_page_inventory_invalid','invalidPageIds']
+ ]){
+  const f=fixture({pages});await assert.rejects(f.connect(),new RegExp(error));const status=await f.source.status();
+  assert.equal(status.connected,false);assert.equal(status.pageDiscovery.acceptedPages,0);assert.equal(status.pageDiscovery[counter],pages.length);
+  const serialized=JSON.stringify(status.pageDiscovery);for(const sensitive of [pageToken,userToken,secret,pageId,page.name,'PROFILE_PLUS_FULL_CONTROL'])assert.ok(!serialized.includes(sensitive));
+  assert.ok(Object.values(status.pageDiscovery).every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10000));
+  assert.ok(!JSON.stringify(f.grant.inspect()).includes(pageToken));
+ }
+});
+test('New Pages Experience support retains Page-token identity checks and callback replay protection',async()=>{
+ const f=fixture({pages:[{id:pageId,name:'Grill Sergeant',tasks:['PROFILE_PLUS_ANALYZE'],access_token:pageToken}]});f.setMode('wrong_page');
+ const b=await f.source.begin();assert.ok(new URL(b.url).searchParams.get('scope').split(',').includes('pages_read_user_content'));
+ await assert.rejects(f.source.finish({state:b.state,cookie:b.state,code:'isolated-code'}),/facebook_wrong_page/);const requests=f.calls.length;
+ await assert.rejects(f.source.finish({state:b.state,cookie:b.state,code:'isolated-code'}),/facebook_oauth_state_invalid/);assert.equal(f.calls.length,requests);
+ assert.equal((await f.source.status()).connected,false);
 });
 test('actual collection persists metrics; second and third consecutive readings produce correct grid and survive a source restart',async()=>{
  const f=fixture();await f.connect();let result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.insertedSnapshots,4);
