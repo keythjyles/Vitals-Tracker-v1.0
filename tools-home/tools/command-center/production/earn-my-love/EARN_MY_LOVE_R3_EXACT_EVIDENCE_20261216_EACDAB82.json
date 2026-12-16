@@ -1,0 +1,683 @@
+{
+  "schema": "GS-Editorial-Cut-Exact-Evidence-1",
+  "sessionId": "GS-A0-20261216T084210000Z-EACDAB82",
+  "productionName": "Earn my love",
+  "artifactKind": "EDITORIAL_CUT_NEW_MASTER",
+  "output": {
+    "name": "3_26765.mp4",
+    "bytes": 30009582,
+    "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+    "relativePath": "3_26765.mp4"
+  },
+  "assemblyPlan": {
+    "schema": "GS-Picture-Recipe-1",
+    "productionName": "Five Things / Earn My Love standalone",
+    "family": "Earn my love",
+    "original": {
+      "name": "26765.mp4",
+      "bytes": 21474832,
+      "sha256": "4322990f94794ef5ea2b7dd969e52c7c8cb3d17704cd1558ff999cbba77258ae"
+    },
+    "scope": "Owner-directed new standalone edit after Five; warm supplied HeyGen take; every A-roll appearance pushes straight toward midpoint of eyes; prison opening, brief A-roll, chronological prison/life montage, brief older-age glimpse, tight Hank ending through musical tail. No list, placeholder or end card.",
+    "authorization": "Keyth in current conversation: use supplied warmer26833 take and constant straight push-in between his eyes for every A-roll scene; prior directions remove card and finish on Hank.",
+    "fps": 25,
+    "width": 1080,
+    "height": 1920,
+    "frames": 424,
+    "durationSeconds": 16.96,
+    "audio": {
+      "source": {
+        "name": "26833.mp4",
+        "bytes": 61817224,
+        "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+      },
+      "sourceIn": 0,
+      "policy": "Uninterrupted supplied soundtrack, original speed and gain; AAC packets stream-copied. Numeric alignment to original26765 source36.93–53.909: +0.023s codec delay, correlation0.99333155. No narration/music generation or internal edits."
+    },
+    "picture": [
+      {
+        "role": "prison opening",
+        "source": "26784.mp4",
+        "sourceIn": 0,
+        "sourceOut": 2.6,
+        "sequenceIn": 0,
+        "sequenceOut": 2.6,
+        "frames": 65
+      },
+      {
+        "role": "brief warm Hank A-roll",
+        "source": "26833.mp4",
+        "sourceIn": 2.6,
+        "sourceOut": 5.4,
+        "sequenceIn": 2.6,
+        "sequenceOut": 5.4,
+        "frames": 70,
+        "zoom": [
+          1.04,
+          1.2
+        ],
+        "eyeAnchorNative": [
+          540,
+          510
+        ],
+        "cue": "Every lesson you learn, every challenge you overcome"
+      },
+      {
+        "role": "clean lifetime montage",
+        "source": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "sourceIn": 4.28,
+        "sourceOut": 9.04,
+        "sequenceIn": 5.4,
+        "sequenceOut": 10.16,
+        "frames": 119,
+        "note": "First fully clean prison frame107; hospital, older church, short park glimpse. Excludes lingering final frail-father scene."
+      },
+      {
+        "role": "tight warm Hank ending",
+        "source": "26833.mp4",
+        "sourceIn": 10.16,
+        "sourceOut": 16.96,
+        "sequenceIn": 10.16,
+        "sequenceOut": 16.96,
+        "frames": 170,
+        "zoom": [
+          1.22,
+          1.62
+        ],
+        "eyeAnchorNative": [
+          540,
+          510
+        ],
+        "cue": "You will always be my son ... strengthen that bond; hold moving picture through music"
+      }
+    ],
+    "sources": [
+      {
+        "name": "26765.mp4",
+        "bytes": 21474832,
+        "sha256": "4322990f94794ef5ea2b7dd969e52c7c8cb3d17704cd1558ff999cbba77258ae"
+      },
+      {
+        "name": "26784.mp4",
+        "bytes": 6028433,
+        "sha256": "feff5af46a9cf5a93ef6de3963a951d4d91a46612e6920358645ef2af515d7ea"
+      },
+      {
+        "name": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "bytes": 12283194,
+        "sha256": "c58003553bf071c77ec85b9c1855fc75e08b1da26fedca0d20d00e29271faa98"
+      },
+      {
+        "name": "26833.mp4",
+        "bytes": 61817224,
+        "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+      }
+    ],
+    "output": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "relativePath": "3_26765.mp4"
+    },
+    "command": [
+      "ffmpeg",
+      "-y",
+      "-v",
+      "warning",
+      "-threads",
+      "4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/upload/26784.mp4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/upload/26833.mp4",
+      "-filter_complex_threads",
+      "2",
+      "-filter_complex",
+      "[0:v]fps=25,trim=start_frame=0:end_frame=65,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[p];[2:v]split=2[t1][t2];[t1]trim=start_frame=65:end_frame=135,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1.040000000+(1.200000000-1.040000000)*on/69':x='1080-1080/zoom':y='1020-1020/zoom':d=1:s=1080x1920:fps=25,setsar=1[a1];[1:v]trim=start_frame=107:end_frame=226,setpts=PTS-STARTPTS,setsar=1[m];[t2]trim=start_frame=254:end_frame=424,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1.220000000+(1.620000000-1.220000000)*on/169':x='1080-1080/zoom':y='1020-1020/zoom':d=1:s=1080x1920:fps=25,setsar=1[a2];[p][a1][m][a2]concat=n=4:v=1:a=0,format=yuv420p[v]",
+      "-map",
+      "[v]",
+      "-map",
+      "2:a:0",
+      "-map_metadata",
+      "-1",
+      "-r",
+      "25",
+      "-fps_mode",
+      "cfr",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "fast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-threads",
+      "4",
+      "-c:a",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/3_26765.mp4"
+    ],
+    "reviewStatus": "PENDING_INDEPENDENT_EXACT_VERSION_REVIEW",
+    "artifactKind": "EDITORIAL_CUT_NEW_MASTER",
+    "immutableMaster": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "relativePath": "3_26765.mp4"
+    },
+    "editorialOrigins": [
+      {
+        "name": "26765.mp4",
+        "bytes": 21474832,
+        "sha256": "4322990f94794ef5ea2b7dd969e52c7c8cb3d17704cd1558ff999cbba77258ae"
+      },
+      {
+        "name": "26784.mp4",
+        "bytes": 6028433,
+        "sha256": "feff5af46a9cf5a93ef6de3963a951d4d91a46612e6920358645ef2af515d7ea"
+      },
+      {
+        "name": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "bytes": 12283194,
+        "sha256": "c58003553bf071c77ec85b9c1855fc75e08b1da26fedca0d20d00e29271faa98"
+      },
+      {
+        "name": "26833.mp4",
+        "bytes": 61817224,
+        "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+      }
+    ],
+    "comparisonReference": {
+      "name": "26765.mp4",
+      "bytes": 21474832,
+      "sha256": "4322990f94794ef5ea2b7dd969e52c7c8cb3d17704cd1558ff999cbba77258ae"
+    },
+    "assemblyNumber": 3,
+    "recipeMeaning": "Picture assembly plan, not protected production Recipe01 or an automated derivative recipe run."
+  },
+  "lineage": {
+    "schema": "GS-Editorial-Master-Lineage-1",
+    "productionName": "Earn my love",
+    "artifactKind": "EDITORIAL_CUT_NEW_MASTER",
+    "immutableMaster": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "relativePath": "3_26765.mp4"
+    },
+    "permanentProviderFamily": {
+      "provider": "Google Drive",
+      "folderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "folderName": "Earn my love",
+      "parentFolderId": "12jeR5dPBuQr_XJet_wTiDqHzIKr3KhFy"
+    },
+    "editorialOrigins": [
+      {
+        "name": "26765.mp4",
+        "bytes": 21474832,
+        "sha256": "4322990f94794ef5ea2b7dd969e52c7c8cb3d17704cd1558ff999cbba77258ae"
+      },
+      {
+        "name": "26784.mp4",
+        "bytes": 6028433,
+        "sha256": "feff5af46a9cf5a93ef6de3963a951d4d91a46612e6920358645ef2af515d7ea"
+      },
+      {
+        "name": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "bytes": 12283194,
+        "sha256": "c58003553bf071c77ec85b9c1855fc75e08b1da26fedca0d20d00e29271faa98"
+      },
+      {
+        "name": "26833.mp4",
+        "bytes": 61817224,
+        "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+      }
+    ],
+    "assemblyPlan": {
+      "name": "3_26765.recipe.json",
+      "bytes": 6315,
+      "sha256": "10a10f7347f12d0cd18198064adefd5565bfefb8aef0e7cb3b962ca1e2125bd2",
+      "relativePath": "recipes/3_26765.recipe.json"
+    },
+    "sourceLibraryRefs": {
+      "26765.mp4": "libfile_fde3_f-1f81fe4c632c8191b0b1eb3df5a71516_9675f61bc11081918e656e6e56c81630",
+      "26784.mp4": "libfile_fde3_f-3da8430a42a8819180aa2284058a5bd9_9675f61bc11081918e656e6e56c81630",
+      "26833.mp4": "libfile_fde3_f-9fba43012ed88191ad4722714a9fba7c_9675f61bc11081918e656e6e56c81630",
+      "Coach_Hank_Father_Son_Montage_No_Graphics.mp4": "libfile_fde3_f-9b09ae1699608191ae20e395f4171fe0_9675f61bc11081918e656e6e56c81630"
+    },
+    "authorization": "Keyth in current conversation: use supplied warmer26833 take and constant straight push-in between his eyes for every A-roll scene; prior directions remove card and finish on Hank.",
+    "historicalRoughVersionsRetained": [
+      "Earn_My_Love_Prison_Preview_R1.mp4",
+      "Earn_My_Love_Prison_Preview_R2.mp4"
+    ],
+    "preservation": "Root source, source assets, output and historical rough previews retained unchanged. This materially restructured cut establishes a new master; future direct derivatives bind its exact9e1ceb21 hash. No active files or containing folder trashed."
+  },
+  "technical": {
+    "output": "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/3_26765.mp4",
+    "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+    "bytes": 30009582,
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuv420p",
+          "level": 40,
+          "color_range": "tv",
+          "color_space": "smpte170m",
+          "color_transfer": "iec61966-2-1",
+          "color_primaries": "bt709",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "refs": 1,
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1",
+          "time_base": "1/12800",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 217088,
+          "duration": "16.960000",
+          "bit_rate": "13958965",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "424",
+          "extradata_size": 51,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "vendor_id": "[0][0][0][0]",
+            "encoder": "Lavc61.19.101 libx264"
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 814176,
+          "duration": "16.962000",
+          "bit_rate": "189485",
+          "nb_frames": "796",
+          "extradata_size": 2,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler",
+            "vendor_id": "[0][0][0][0]"
+          }
+        }
+      ],
+      "format": {
+        "filename": "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/3_26765.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "16.962000",
+        "size": "30009582",
+        "bit_rate": "14153794",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf61.7.103"
+        }
+      }
+    },
+    "audioSourcePCM": {
+      "sha256": "6b5d5702e874d57f197851905c71da2b83eae5a15855931f017a51cf6f2a7a91",
+      "bytes": 3256644
+    },
+    "audioOutputPCM": {
+      "sha256": "6b5d5702e874d57f197851905c71da2b83eae5a15855931f017a51cf6f2a7a91",
+      "bytes": 3256644
+    },
+    "audioDecodedIdentical": true,
+    "fullDecodeReturncode": 0,
+    "decodeErrors": "",
+    "zoomMonotonicBothSegments": true,
+    "physicalAndroid": "UNOBSERVED"
+  },
+  "independentVisualAudioReview": {
+    "schema": "GS-Independent-Exact-Version-Review-1",
+    "reviewedAtUtc": "2026-12-16T19:56:38.597Z",
+    "reviewer": {
+      "task": "/root/review_recovered_montage",
+      "role": "Independent reviewer; separate from creator",
+      "identityScope": "Delegated task only; no permanent session identity adopted and no Command board writes"
+    },
+    "family": "26765_Five_Things",
+    "artifact": {
+      "path": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "pictureDurationSeconds": 16.96,
+      "containerDurationSeconds": 16.962,
+      "width": 1080,
+      "height": 1920,
+      "fps": 25
+    },
+    "recipe": {
+      "path": "recipes/3_26765.recipe.json",
+      "sha256": "ffe1f91c8c5a3909fdcea2cc927474ae42aa756b2d7d3d5bcf8f65cb44126d73"
+    },
+    "suppliedPerformance": {
+      "path": "upload/26833.mp4",
+      "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+    },
+    "scope": "Review existing owner-supplied warmer performance and finished picture edit. Owner accepts expressive hands and requests a constant straight push toward the midpoint of the eyes on every A-roll appearance. No provider or media-generation action taken.",
+    "verdict": "PASS_WITH_STATED_LIMITS",
+    "readiness": "Ready for the requested edit; no blocking or routine correction identified in the inspected exact version. This review does not add an owner-approval requirement or authorize a provider/publication operation.",
+    "sceneChecks": [
+      {
+        "timeSeconds": [
+          2.56,
+          2.6
+        ],
+        "result": "Prison close-up cuts directly to warmer Hank. No card or front list."
+      },
+      {
+        "timeSeconds": [
+          2.6,
+          3.6,
+          4.6,
+          5.36
+        ],
+        "result": "First A-roll becomes progressively tighter; eyes and mouth remain visible, COACH patch and cap match supplied take. Expressive hands retained as authorized."
+      },
+      {
+        "timeSeconds": [
+          5.36,
+          5.4
+        ],
+        "result": "A-roll cuts to fully clean prison handclasp. No graduation ghosting."
+      },
+      {
+        "timeSeconds": [
+          7.12,
+          8.12
+        ],
+        "result": "Hospital then older father/son in church. Father left and son right; age progression remains coherent."
+      },
+      {
+        "timeSeconds": [
+          10.12,
+          10.16
+        ],
+        "result": "Brief older park shot cuts directly to tighter Hank. No lingering frail-father scene."
+      },
+      {
+        "timeSeconds": [
+          10.16,
+          13.493333333,
+          16.826666667,
+          16.92
+        ],
+        "result": "Final A-roll continues tightening toward eyes and ends on Hank. No placeholder, old lesson list or end card."
+      }
+    ],
+    "zoomAndFraming": {
+      "recipeFirstZoom": [
+        1.04,
+        1.2
+      ],
+      "recipeFinalZoom": [
+        1.22,
+        1.62
+      ],
+      "fixedNativeAnchor": [
+        540,
+        510
+      ],
+      "assessment": "Recipe uses linear increasing zoom on every A-roll frame with one fixed anchor. Inspected start/mid/end frames agree with a straight inward push; no reversal or camera reframing was apparent. Natural source head movement remains.",
+      "portrait": "Full 9:16 output inspected. Both eyes, mouth and beard remain readable at the tight ending. Upper cap lettering and outer head edges become cropped as expected from the owner-requested tight push.",
+      "intendedCropIssueSeverity": "Informational; no fix requested."
+    },
+    "audio": {
+      "comparison": "Independently decoded output and supplied26833 to stereo48000Hz float32 PCM.",
+      "decodedBytesEach": 6513288,
+      "decodedSha256Each": "22136e99ead691eb8b7017a6e0310f69467689d630332c353dbeb8453256a16d",
+      "byteForByteIdentical": true,
+      "sourceTimeMapping": "Recipe maps A-roll source65–134 to sequence65–134 and source254–423 to sequence254–423, with no speed or timing change. Visual source/output comparisons at10.16 and16.92 show corresponding mouth/pose moments.",
+      "lipAlignmentConclusion": "No additional audio/video offset introduced by these picture cuts/crops was identified. Intrinsic lip-sync of the supplied HeyGen performance was not independently auditioned.",
+      "auditoryAssessment": "No listening assessment claimed."
+    },
+    "issues": [],
+    "limitations": [
+      "Video Tool timestamped frames were inspected; full-speed motion/animation smoothness was not auditioned.",
+      "Audio identity was verified numerically; subjective delivery, music balance and audible lip-sync were not heard.",
+      "Full 9:16 phone-oriented framing was inspected, but physical phone playback and live platform UI/safe-area overlays were not tested.",
+      "Readiness is grounded in the exact hashes above and owner-accepted performance constraints; export success alone was not treated as artistic-quality evidence."
+    ],
+    "storage": "Saved under the explicitly requested production-family delivery_receipts location; no duplicate Library upload."
+  },
+  "independentMetadataDeliveryAddendum": {
+    "schema": "GS-Independent-Metadata-Delivery-Addendum-1",
+    "reviewedAtUtc": "2026-12-16T20:01:43.560Z",
+    "reviewerTask": "/root/review_recovered_montage",
+    "scope": "Local metadata and delivery-evidence addendum only. No repeated visual/audio review, provider operations, board registration or board writes.",
+    "verdict": "PASS",
+    "master": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "unchangedSinceIndependentMediaReview": true,
+      "classification": "EDITORIAL_CUT_NEW_MASTER",
+      "classificationAssessment": "Assembly plan and lineage consistently establish this materially restructured editorial cut as a new immutable master under the owner classification direction supplied for this task. 26765 remains an editorial origin/comparison reference. Future direct derivatives bind the new master hash."
+    },
+    "reviewedMetadata": {
+      "assemblyPlan": {
+        "path": "recipes/3_26765.recipe.json",
+        "sha256": "10a10f7347f12d0cd18198064adefd5565bfefb8aef0e7cb3b962ca1e2125bd2"
+      },
+      "lineage": {
+        "path": "lineage.json",
+        "sha256": "78bff1e34de987eed991ae3dc8bac36e061153a764c103b85f54de1814a084f9"
+      },
+      "deliveryReceipt": {
+        "path": "delivery_receipts/3_drive_delivery_receipt.json",
+        "sha256": "72d0f9c36d310a9ffa04be6ca392ec93eb52de0ee2d48e913596d6158f6c54ef"
+      },
+      "priorReview": {
+        "path": "delivery_receipts/3_26765_independent_review.json",
+        "sha256": "a569eee375013c14e54d6f4c45cf237f295c5f9abb7123ebd734a51f60073539"
+      },
+      "preservedPriorPlan": {
+        "path": "recipes/3_26765.recipe_before_master_classification.json",
+        "sha256": "ffe1f91c8c5a3909fdcea2cc927474ae42aa756b2d7d3d5bcf8f65cb44126d73"
+      }
+    },
+    "planChecks": {
+      "unchangedFromPriorReviewedPlan": [
+        "fps",
+        "width",
+        "height",
+        "frames",
+        "durationSeconds",
+        "audio",
+        "picture",
+        "sources",
+        "output",
+        "command"
+      ],
+      "timeline": "Contiguous 0–2.60 prison; 2.60–5.40 A-roll; 5.40–10.16 clean montage; 10.16–16.96 final A-roll. Frame sum 424 at 25 fps.",
+      "originalSourcePrisonMontageWarmTake": "All four local source byte counts and SHA256 values independently match current plan and lineage editorialOrigins.",
+      "priorMediaReviewRemainsApplicable": true
+    },
+    "deliveryEvidence": {
+      "familyName": "Earn my love",
+      "familyFolderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "familyNameConsistentAcrossPlanLineageReceipt": true,
+      "folderIdConsistentAcrossLineageReceipt": true,
+      "providerFileId": "1bKg2E14miSEG6EkxdvcFXspMOf1fkD5T",
+      "localApiTestMaterial": "standalone_edit/3_26765_Drive_download_test.mp4",
+      "localApiTestBytes": 30009582,
+      "localApiTestSha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "localApiTestMaterialIndependentlyMatchesMaster": true,
+      "receiptClaimScope": "Receipt records connected-owner can_download permission, private owner-only access, active normal Drive location and Move to trash control. These are recorded observations; this addendum made no live provider/UI query.",
+      "nativeBrowserCompletedSave": "UNOBSERVED; recorded Download wait timed out. No completed native-browser download claimed.",
+      "physicalAndroid": "UNOBSERVED",
+      "libraryRecordedId": "libfile_fde3_f-3accea70c7348191a87a065ebe14d37b_9675f61bc11081918e656e6e56c81630",
+      "libraryRecordedVersion": 2,
+      "libraryScope": "Receipt records replacement of the same Library identity to version 2. No fresh live Library query was made.",
+      "publication": "NOT_SCHEDULED_OR_PUBLISHED per receipt",
+      "assessment": "Local full-download test material matches the exact master. Receipt preserves native-download and physical-device observation limits and makes no public-sharing or publication claim."
+    },
+    "issues": [],
+    "mediaReviewLimits": "Prior timestamped-frame, numerical-audio, physical-phone and live-platform limitations remain unchanged."
+  },
+  "deliveryReceipt": {
+    "schema": "GS-Media-Delivery-Receipt-1",
+    "observedAt": "2026-12-16T20:00:04.359Z",
+    "state": "EDIT_REVIEW_COPY_SAVED",
+    "output": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9"
+    },
+    "productionFamily": {
+      "name": "Earn my love",
+      "provider": "Google Drive",
+      "providerFolderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "providerAncestorFolderIds": [
+        "12jeR5dPBuQr_XJet_wTiDqHzIKr3KhFy"
+      ]
+    },
+    "provider": {
+      "fileId": "1bKg2E14miSEG6EkxdvcFXspMOf1fkD5T",
+      "folderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "url": "https://drive.google.com/file/d/1bKg2E14miSEG6EkxdvcFXspMOf1fkD5T/view?usp=drivesdk",
+      "sha256Readback": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "sizeReadback": "30009582"
+    },
+    "activeFolderVerified": true,
+    "trashed": false,
+    "trashEvidence": "Live native Drive: My Drive > Download > Earn my love; selected exact3_26765.mp4; toolbar offered Move to trash, not Restore. Normal file listing and upload activity observed. Legacy connector filtered searches returned no results even while native and direct-list observations confirmed item; do not use empty search as deletion evidence.",
+    "recipientRole": "CONNECTED_OWNER",
+    "downloadAllowed": true,
+    "downloadPermissionEvidence": "Google Drive list_folder can_download:true; native owner private-to-me viewer shows Download control; no new recipient/public sharing introduced.",
+    "downloadTest": {
+      "surface": "Connected-owner Drive raw download reference for exact same provider file",
+      "result": "COMPLETE_MATCH",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "localTestPath": "standalone_edit/3_26765_Drive_download_test.mp4",
+      "nativeBrowserTest": {
+        "surface": "Google Drive viewer Download button",
+        "result": "UNOBSERVED",
+        "detail": "Native click issued; waitForEvent(download) timed out60s. No browser completed-download path returned. This is not a successful native-browser download claim."
+      }
+    },
+    "physicalAndroid": {
+      "status": "UNOBSERVED"
+    },
+    "library": {
+      "operation": "replace_library_file",
+      "status": "succeeded",
+      "path": "/3_26765.mp4",
+      "file_id": "file_00000000311481f6b1b2309d72f7b473",
+      "library_file_id": "libfile_fde3_f-3accea70c7348191a87a065ebe14d37b_9675f61bc11081918e656e6e56c81630",
+      "file_name": "3_26765.mp4",
+      "current_version_number": 2,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "2"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "video/mp4",
+      "library_artifact_type": "other",
+      "file_size_bytes": 30009582,
+      "external_connectors_accessed": false
+    },
+    "sharing": "Private owner account only. No permission expansion.",
+    "publication": "NOT_SCHEDULED_OR_PUBLISHED",
+    "individualEmail": "Not sent; current request is an edit review copy, not a social release package.",
+    "reviewRef": "delivery_receipts/3_26765_independent_review.json",
+    "preservation": "Source assets, previous previews, newly cut master, recipe, lineage and receipts preserved. No Trash/delete operations."
+  },
+  "actualRendererHistoricalSource": "from pathlib import Path\nimport hashlib\nimport json\nimport shutil\nimport subprocess\n\nROOT = Path('/workspace/scratch/1e8018be610c')\nFAMILY = ROOT / 'productions/26765_Five_Things'\nFAMILY.mkdir(parents=True, exist_ok=True)\n(FAMILY / 'recipes').mkdir(exist_ok=True)\n(FAMILY / 'delivery_receipts').mkdir(exist_ok=True)\n(FAMILY / 'sources').mkdir(exist_ok=True)\n\noriginal = ROOT / 'upload/26765.mp4'\nprison = ROOT / 'upload/26784.mp4'\ntake = ROOT / 'upload/26833.mp4'\nmontage = ROOT / 'montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4'\noutput = FAMILY / '3_26765.mp4'\nassert not output.exists(), 'Immutable output already exists; use a new recipe number.'\n\ndef identity(path):\n    return {'name': path.name, 'bytes': path.stat().st_size,\n            'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}\n\n# Retain the immutable root and every selected source beneath the permanent family.\nfor src, dst in [(original, FAMILY / original.name),\n                 (prison, FAMILY / 'sources' / prison.name),\n                 (take, FAMILY / 'sources' / take.name),\n                 (montage, FAMILY / 'sources' / montage.name)]:\n    if dst.exists():\n        assert identity(src)['sha256'] == identity(dst)['sha256']\n    else:\n        shutil.copyfile(src, dst)\n\nfps = 25\neye_x, eye_y = 540, 510\n\ndef push(label, start_frame, end_frame, zoom_start, zoom_end):\n    count = end_frame - start_frame\n    # Work at double resolution so crop coordinate rounding stays subpixel\n    # at final size. No frame duplication, easing stop, sideways pan or reset.\n    z = f'{zoom_start:.9f}+({zoom_end:.9f}-{zoom_start:.9f})*on/{count-1}'\n    return (f'[{label}]trim=start_frame={start_frame}:end_frame={end_frame},'\n            'setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,'\n            f\"zoompan=z='{z}':x='{eye_x*2}-{eye_x*2}/zoom':\"\n            f\"y='{eye_y*2}-{eye_y*2}/zoom':d=1:s=1080x1920:fps=25,\"\n            'setsar=1')\n\nfilters = (\n    '[0:v]fps=25,trim=start_frame=0:end_frame=65,setpts=PTS-STARTPTS,'\n    'scale=1080:1920:flags=lanczos,setsar=1[p];'\n    '[2:v]split=2[t1][t2];'\n    + push('t1', 65, 135, 1.04, 1.20) + '[a1];'\n    '[1:v]trim=start_frame=107:end_frame=226,setpts=PTS-STARTPTS,setsar=1[m];'\n    + push('t2', 254, 424, 1.22, 1.62) + '[a2];'\n    '[p][a1][m][a2]concat=n=4:v=1:a=0,format=yuv420p[v]'\n)\ncommand = ['ffmpeg', '-y', '-v', 'warning', '-threads', '4',\n           '-i', str(prison), '-i', str(montage), '-i', str(take),\n           '-filter_complex_threads', '2', '-filter_complex', filters,\n           '-map', '[v]', '-map', '2:a:0', '-map_metadata', '-1',\n           '-r', '25', '-fps_mode', 'cfr', '-c:v', 'libx264',\n           '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',\n           '-threads', '4', '-c:a', 'copy', '-movflags', '+faststart',\n           str(output)]\nprint(json.dumps({'render': str(output), 'frames': 424, 'duration': 16.96}), flush=True)\nsubprocess.run(command, check=True)\n\nrecipe = {\n    'schema': 'GS-Picture-Recipe-1', 'recipeNumber': 3,\n    'productionName': 'Five Things / Earn My Love standalone',\n    'family': '26765_Five_Things', 'original': identity(original),\n    'comparisonParent': identity(original),\n    'scope': 'Owner-directed new standalone edit after Five; warm supplied HeyGen take; every A-roll appearance pushes straight toward midpoint of eyes; prison opening, brief A-roll, chronological prison/life montage, brief older-age glimpse, tight Hank ending through musical tail. No list, placeholder or end card.',\n    'authorization': 'Keyth in current conversation: use supplied warmer26833 take and constant straight push-in between his eyes for every A-roll scene; prior directions remove card and finish on Hank.',\n    'fps': fps, 'width': 1080, 'height': 1920, 'frames': 424,\n    'durationSeconds': 16.96,\n    'audio': {'source': identity(take), 'sourceIn': 0, 'policy': 'Uninterrupted supplied soundtrack, original speed and gain; AAC packets stream-copied. Numeric alignment to original26765 source36.93–53.909: +0.023s codec delay, correlation0.99333155. No narration/music generation or internal edits.'},\n    'picture': [\n        {'role': 'prison opening', 'source': prison.name, 'sourceIn': 0, 'sourceOut': 2.6, 'sequenceIn': 0, 'sequenceOut': 2.6, 'frames': 65},\n        {'role': 'brief warm Hank A-roll', 'source': take.name, 'sourceIn': 2.6, 'sourceOut': 5.4, 'sequenceIn': 2.6, 'sequenceOut': 5.4, 'frames': 70, 'zoom': [1.04, 1.20], 'eyeAnchorNative': [eye_x, eye_y], 'cue': 'Every lesson you learn, every challenge you overcome'},\n        {'role': 'clean lifetime montage', 'source': montage.name, 'sourceIn': 4.28, 'sourceOut': 9.04, 'sequenceIn': 5.4, 'sequenceOut': 10.16, 'frames': 119, 'note': 'First fully clean prison frame107; hospital, older church, short park glimpse. Excludes lingering final frail-father scene.'},\n        {'role': 'tight warm Hank ending', 'source': take.name, 'sourceIn': 10.16, 'sourceOut': 16.96, 'sequenceIn': 10.16, 'sequenceOut': 16.96, 'frames': 170, 'zoom': [1.22, 1.62], 'eyeAnchorNative': [eye_x, eye_y], 'cue': 'You will always be my son ... strengthen that bond; hold moving picture through music'}\n    ],\n    'sources': [identity(p) for p in [original, prison, montage, take]],\n    'output': {**identity(output), 'relativePath': output.name},\n    'command': command,\n    'reviewStatus': 'PENDING_INDEPENDENT_EXACT_VERSION_REVIEW'\n}\nrecipe_path = FAMILY / 'recipes/3_26765.recipe.json'\nrecipe_path.write_text(json.dumps(recipe, indent=2) + '\\n')\nlineage = {'schema': 'GS-Production-Lineage-1', 'productionName': recipe['productionName'],\n           'immutableOriginal': identity(original),\n           'derivatives': [{'recipeNumber': 3, 'actualParent': identity(original),\n                            'recipe': {**identity(recipe_path), 'relativePath': 'recipes/' + recipe_path.name},\n                            'output': recipe['output'], 'sourceAssets': recipe['sources'],\n                            'authorization': recipe['authorization']}],\n           'historicalPreviewRefs': ['Earn_My_Love_Prison_Preview_R1.mp4', 'Earn_My_Love_Prison_Preview_R2.mp4'],\n           'preservation': 'Root, source assets and numbered output retained; no Trash, deletion or overwrite of prior immutable output.'}\n(FAMILY / 'lineage.json').write_text(json.dumps(lineage, indent=2) + '\\n')\nprint(json.dumps({'output': str(output), **identity(output), 'recipe': identity(recipe_path)}), flush=True)\n",
+  "rendererMetadataNote": "Actual executed renderer is preserved unmodified; final new-master classification is recorded in current assemblyPlan/lineage and independently reviewed addendum. No frame/audio changes occurred during metadata correction."
+}
