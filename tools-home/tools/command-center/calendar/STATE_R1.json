@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1001,
+  "revision": 1002,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34252,7 +34252,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T15:46:35.995Z",
       "claimTimeBasis": "Current verified board read observation, lower bound; cutoff 15:45:06Z",
       "leaseUntil": "2026-12-16T16:06:35.995Z",
@@ -34274,7 +34274,56 @@
       "coalescedRoutineSlots": [
         "2026-12-16T14:42:00.000Z"
       ],
-      "scope": "Existing role04 bounded production support; preserve original reviewer, no spending or release."
+      "scope": "Existing role04 bounded production support; preserve original reviewer, no spending or release.",
+      "completionTimeBasis": "Actual immutable check-in readback; exact UTC completion unobserved",
+      "result": "Four CORRECTIONS, one Strong Enough BLOCKED, 0/5 independently cleared. No local-byte export bridge established. Original bound reviewer recorded PAUSED. No new media/provider effects.",
+      "boardRead": {
+        "commit": "bcb098c6e0c8b692806a8acbc02e5084a45a8e9c",
+        "runId": 49837024387,
+        "jobId": 153560199625,
+        "rev": "01662c1dfe5f2160000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r150",
+        "commit": "76e9b4b6751e5daaf11389e191f70f411f8fe2f5",
+        "runId": 49822307463,
+        "jobId": 153507834041,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T14:39:44.282Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r151",
+        "commit": "cd52da23fecb511cdfbb92bf97b6f902dec2de36",
+        "blob": "323d3a59f9651003ba4b9ec597ff940ac5827842",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "ledgerState": "RECONCILE",
+        "dispatch": false
+      },
+      "improvement": {
+        "revision": 153,
+        "stateBlob": "1be76a1461a0e328d2458a506b048bb9bfff3675",
+        "activeChange": null,
+        "finding": "Unbounded diagnostics truncated; corrected by bounded projection. Object-valued production.batches map failure corrected with Object.values; verified all five statuses. Existing own check-in carries defect and prevention evidence."
+      },
+      "nextCondition": "Bound independent AV/method review and private local-byte export/recipient download, original coordinator reconciliation; no retry of denied/unknown effect.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
+      }
     }
   },
   "dispatches": {
