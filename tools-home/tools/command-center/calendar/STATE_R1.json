@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 959,
+  "revision": 960,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32763,7 +32763,7 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261216-084700",
         "methodUseEvent": "gs05-calendar-method-use-20261216-084700",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED_JOB_RECEIPTS",
         "checkinCommit": "5088391e83e17bd78cf03242faf1f5ada3a78fa2",
         "methodUseCommit": "15b5d5167a4742d57705506fb48f694a963e540b",
         "receipts": {
@@ -32771,15 +32771,19 @@
             "commit": "5088391e83e17bd78cf03242faf1f5ada3a78fa2",
             "run": 49758216893,
             "job": 153286331544,
-            "status": "in_progress"
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-16T08:56:18.069Z"
           },
           "methodUse": {
             "commit": "15b5d5167a4742d57705506fb48f694a963e540b",
             "run": 49758245986,
             "job": 153286416537,
-            "status": "queued"
+            "persisted": true,
+            "readbackVerified": true
           }
-        }
+        },
+        "reconciledAt": "2026-12-16T09:48:53.080Z"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T08:27:00.000Z": {
@@ -32943,6 +32947,46 @@
         "spend": 0,
         "email": 0,
         "dispatch": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-16T09:47:00.000Z": {
+      "claimId": "gs05-calendar-20261216-094700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-16T09:48:53.080Z",
+      "leaseUntil": "2026-12-16T10:08:53.080Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-16T00:00:00",
+      "slotStartUtc": "2026-12-16T09:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "a03f45232fe79c1307b71b4b675c38eab5022049",
+      "scan": {
+        "from": "2026-12-16T08:51:56Z",
+        "through": "2026-12-16T09:47:27.280Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "4d2c55a94b384637944b3445fc96da22b5158d33",
+        "job": 153318447998,
+        "rev": "01662bd12664aad0000000338214c31"
+      },
+      "scope": "Current FB/IG source collection and bounded recovery. FB full-window transport held after two identical size failures until reviewed correction; no repeated known rejected query, no change to approved source schema. Fresh IG observation only; no advertising, releases or new provider access.",
+      "collectionIntent": {
+        "started": "2026-12-16T09:48:53.080Z",
+        "title": "GS05 private Metricool source 20261216T094853080Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "providerQueries": [
+          "instagram"
+        ],
+        "status": "CLAIMED"
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original coordinator recovery 03:17:58Z remains RUNNING; no replacement dispatch."
       }
     }
   },
@@ -36302,7 +36346,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-16T08:51:56Z",
+    "campaigns": "2026-12-16T09:47:27.280Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T08:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
