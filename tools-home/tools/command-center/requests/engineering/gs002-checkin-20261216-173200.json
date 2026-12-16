@@ -1,0 +1,14 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261216-173200",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "text": "P0 renewed service instability: provider event history confirms eight 512MiB OOM kills 17:01:32–17:25:59Z Dec16 on existing service; latest server_available 17:31:04Z is not sustained recovery. Current live Command read failed 502 board_snapshot_unavailable, board-delivery job 153641721503, NOT_ATTEMPTED, zero post attempts, retryAllowed=false. Existing deployed commit 4518fc8419500cc4989c136aeedbb0ed338233bd. Current repository policy blob 6675dba97c0e961263fa5a80340c99de6b4e298f, catalog 1.1.0 blob d60dc9131ec1399034d3e83d2c6fb410b9467514 observed; live authority/catalog hash not confirmed. Existing own Calendar claim saved badb5e8e0225aa65b1642d5705d00a942d05caf4. Prior recorded independent receipt preserved. No new reviewed assigned candidate; original coordinator/resources claims still RECONCILE. Resource report: 48 held opportunities, 42m01s terminal processing, 17 of 32 retrievals repeated; actual credit use unknown. Oversized projections and one repeated failed-read log retrieval occurred in this execution.",
+    "blockers": "Current Command snapshot unavailable; repeated provider-confirmed OOM failures. Original effect journals unresolved. Exact implementation-level root cause and fresh independent candidate absent.",
+    "nextAction": "GS00/existing engineering implementation owner: prioritize reproduced OOM incident, identify exact allocating path with bounded profiling on pinned deployed source, independently review and test one scoped fix with rollback; confirm sustained live stability and Command delivery before resuming blocked effects. Do not replay original journals or increase spend. This is a recovery checkpoint, not a dispatch.",
+    "supportOnly": true
+  }
+}
