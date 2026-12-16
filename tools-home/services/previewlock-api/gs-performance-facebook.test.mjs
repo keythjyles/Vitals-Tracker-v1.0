@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {setImmediate as nextTurn} from 'node:timers/promises';
 import {createHash} from 'node:crypto';
-import {createFacebookSource,facebookVideoTargets,facebookReelMetrics,FACEBOOK_REEL_SOURCE,FACEBOOK_SCOPES} from './gs-performance-facebook.mjs';
+import {createFacebookSource,facebookVideoTargets,facebookReelTargets,facebookReelMetrics,FACEBOOK_REEL_SOURCE,FACEBOOK_SCOPES} from './gs-performance-facebook.mjs';
 import {PerformanceStore,createMemoryAdapter,emptyState,upsertPublication,appendMetricSnapshot} from './gs-performance-store.mjs';
 import {scopedViewPoints,widgetSummary} from './gs-performance-accounting.mjs';
 import {performanceGrid} from './gs-performance-grid.mjs';
@@ -15,7 +15,7 @@ const pageId='61595288664671',videoId='100001',secret='f'.repeat(32),sessionKey=
 function grantAdapter(){let record=null,rev=0;return {async read(){return {record:record?structuredClone(record):null,rev:rev?String(rev):null};},async save(value,expected){assert.equal(expected,rev?String(rev):null);record=structuredClone(value);return String(++rev);},inspect(){return record;}};}
 function fixture(options={}){
  let ms=Date.parse('2026-12-15T20:00:00Z'),views=100,mode='',requestLatency=0,calls=[],grant=grantAdapter();
- const videoIds=options.videoIds||[videoId],knownVideos=new Set(videoIds);
+ const videoIds=options.videoIds||[videoId],reelVideoIds=options.reelVideoIds||[],knownVideos=new Set([...videoIds,...reelVideoIds]);
  const store=new PerformanceStore(createMemoryAdapter(options.state||emptyState()));
  const request=async(url,init)=>{
   ms+=requestLatency;
@@ -35,6 +35,13 @@ function fixture(options={}){
   if(path===pageId+'/insights'){
    assert.equal(u.searchParams.get('metric'),'page_media_view');assert.equal(u.searchParams.get('period'),'day');assert.equal(Number(u.searchParams.get('until'))-Number(u.searchParams.get('since')),172800);
    return Response.json(options.authorizationInsights??{data:[{id:pageId+'/insights/page_media_view/day',name:'page_media_view',period:'day',values:[{value:0,end_time:'2026-12-15T00:00:00+0000'}]}]});
+  }
+  if(path===pageId+'/video_reels'){
+   if(options.reelError)return Response.json({error:{code:options.reelError,message:'private provider text '+pageToken}},{status:options.reelError===200?403:400});
+   const offset=Number(u.searchParams.get('after')||0);
+   if(options.reelPages)return Response.json(options.reelPages[offset/50]);
+   const ids=reelVideoIds.slice(offset,offset+50),more=offset+ids.length<reelVideoIds.length;
+   return Response.json({data:ids.map(id=>({id,description:'Inventory reel '+id,updated_time:'2026-12-15T10:00:00Z'})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
   }
   if(path===pageId+'/published_posts'){
    const offset=Number(u.searchParams.get('after')||0),ids=videoIds.slice(offset,offset+50),more=offset+ids.length<videoIds.length;
@@ -178,13 +185,13 @@ test('cached owned-video polls retain duration and the real ownership check expi
  assert.equal(f.calls.filter(c=>c.path===videoId).length,1);
  f.advance(2*3600000);await f.source.collect();state=await f.store.read();assert.equal(state.publications[0].durationSeconds,19);assert.notEqual(state.publications[0].facebookOwnershipVerifiedAtUtc,original);assert.equal(f.calls.filter(c=>c.path===videoId).length,2);
 });
-test('actual scheduler saves consecutive five-minute readings despite400ms provider time and variable storage reads',async t=>{
+test('actual scheduler saves consecutive five-minute readings despite500ms provider time and variable storage reads',async t=>{
  const f=fixture();await f.connect();f.setRequestLatency(100);
  const originalRead=f.store.read.bind(f.store);let reads=0;
  t.mock.method(f.store,'read',async()=>{f.advance([900,700,600,12,31,9,1][reads++]??1);return originalRead();});
  const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,env:{},clock:()=>Date.parse(f.now())});t.after(()=>scheduler.stop());
  await scheduler.start();await nextTurn();assert.equal(timers.pending.size,1);const firstRun=(await originalRead()).collectionRuns.find(r=>r.source===FACEBOOK_REEL_SOURCE);
- assert.equal(Date.parse(firstRun.completionTimestampUtc)-Date.parse(firstRun.executionTimestampUtc),1000,'first source read600ms plus four provider responses100ms each');
+ assert.equal(Date.parse(firstRun.completionTimestampUtc)-Date.parse(firstRun.executionTimestampUtc),1100,'first source read600ms plus five provider responses100ms each, including Reel inventory');
  f.setViews(150);await timers.fire();f.setViews(200);await timers.fire();
  const saved=await originalRead(),runs=saved.collectionRuns.filter(r=>r.source===FACEBOOK_REEL_SOURCE),views=saved.metricSnapshots.filter(r=>r.metricName==='views');
  assert.deepEqual(views.map(r=>r.metricValue),[100,150,200]);assert.deepEqual(runs.map(r=>r.resultStatus),['success','success','success']);assert.equal(timers.pending.size,1);
@@ -201,7 +208,7 @@ test('a 51-Reel paginated catalog is refreshed together with matching five-minut
 });
 
 test('a partial 51-Reel pass resumes its saved cursor after restart when the real time budget expires',async t=>{
- const ids=Array.from({length:51},(_,i)=>String(200000+i)),f=fixture({videoIds:ids,cycleBudgetMs:5000});await f.connect();f.setRequestLatency(1000);
+ const ids=Array.from({length:51},(_,i)=>String(200000+i)),f=fixture({videoIds:ids,cycleBudgetMs:6000});await f.connect();f.setRequestLatency(1000);
  t.mock.method(Date,'now',()=>Date.parse(f.now()));
  const first=await f.source.collect();assert.equal(first.status,'partial');assert.equal(first.budgetLimited,true);assert.equal(first.insertedSnapshots,4);assert.equal((await f.store.read()).checkpoints.facebook_graph.videoOffset,1);
  f.advance();f.restart();const second=await f.source.collect();assert.equal(second.status,'partial');assert.equal(second.budgetLimited,true);assert.equal(second.insertedSnapshots,4);
@@ -309,4 +316,38 @@ test('real HTTP app connection endpoints enforce owner and native refresh requir
   const refresh=await paired(true);assert.equal((await post('/api/gs-performance/widget/refresh',{},refresh)).status,200);const snapshot=await(await fetch(base+'/api/gs-performance/widget',{headers:{authorization:'Bearer '+refresh}})).json();assert.equal(snapshot.grid.rows[0].qty,100);
   assert.equal((await post('/api/gs-performance/settings',{autoCollect:false},refresh)).status,403);assert.equal((await fetch(base+'/api/gs-performance/facebook/status',{headers:{authorization:'Bearer '+refresh}})).status,403);
  }finally{await new Promise(r=>server.close(r));}
+});
+
+test('flat Reel inventory validates native IDs without treating edit time as publication time',()=>{
+ const items=facebookReelTargets([{id:'2060364017987114',description:'Before I drop dead, son',updated_time:'2026-12-15T10:00:00Z'},{id:'935514319550964'},{id:'2060364017987114',description:'Updated title'},{id:'https://evil.invalid'},{id:Number.MAX_SAFE_INTEGER+1}]);
+ assert.equal(items.length,2);assert.equal(items[0].title,'Updated title');assert.equal(items[0].publishedAtUtc,null);assert.equal(items[1].publicationUrl,'https://www.facebook.com/reel/935514319550964');assert.throws(()=>facebookReelTargets({}),/facebook_reel_inventory_invalid/);
+});
+
+test('Reels absent from Page posts are discovered and measured from the native Reel inventory',async()=>{
+ const ids=['2060364017987114','935514319550964'],f=fixture({videoIds:[],reelVideoIds:ids});await f.connect();const result=await f.source.collect(),state=await f.store.read();
+ assert.equal(result.status,'success');assert.equal(result.reelInventory.discovered,2);assert.deepEqual(state.publications.map(p=>p.nativePublicationId).sort(),ids.sort());assert.ok(state.publications.every(p=>p.facebookOwnershipVerifiedAtUtc));assert.deepEqual(performanceGrid(state,f.now()).rows.map(r=>r.qty),[100,100],'Only actual mocked provider metrics become quantities, not the native tile labels');assert.equal(result.discoveredPubs,2);
+});
+
+test('the same native Reel in both inventories is measured and counted once',async()=>{
+ const f=fixture({reelVideoIds:[videoId]});await f.connect();const result=await f.source.collect(),state=await f.store.read();assert.equal(state.publications.length,1);assert.equal(result.discoveredPubs,1);assert.equal(f.calls.filter(c=>c.path===videoId+'/video_insights').length,1);assert.equal(performanceGrid(state,f.now()).totals.qty,100);
+});
+
+test('unmeasured Reel IDs survive inventory pagination and the100-video collection boundary',async()=>{
+ const ids=Array.from({length:160},(_,i)=>String(600000+i)),f=fixture({videoIds:[],reelVideoIds:ids});await f.connect();const first=await f.source.collect(),a=await f.store.read();
+ assert.equal(first.reelInventory.pages,3);assert.equal(first.reelInventory.more,true);assert.equal(a.checkpoints.facebook_graph.reelsDiscoveryAfter,'150');assert.equal(a.publications.length,150);assert.equal(a.publications.filter(p=>!p.facebookOwnershipVerifiedAtUtc).length,50);assert.equal(a.metricSnapshots.filter(x=>x.metricName==='views').length,100);
+ for(const p of a.publications.filter(p=>!p.facebookOwnershipVerifiedAtUtc))assert.ok(!a.metricSnapshots.some(s=>s.publicationId===p.publicationId),'Registration must not fabricate zero views');
+ f.advance();const second=await f.source.collect(),b=await f.store.read();assert.equal(second.reelInventory.discovered,10);assert.equal(b.checkpoints.facebook_graph.reelsDiscoveryAfter,null);assert.equal(b.publications.length,160);assert.ok(b.publications.every(p=>p.facebookOwnershipVerifiedAtUtc));assert.equal(new Set(b.metricSnapshots.filter(s=>s.metricName==='views').map(s=>s.publicationId)).size,160);
+});
+
+test('unsupported or ungranted Reel inventory keeps existing native Page-post metrics working',async()=>{
+ for(const error of [100,200]){const f=fixture({reelError:error});await f.connect();const result=await f.source.collect();assert.equal(result.status,'partial');assert.ok(result.reelInventory.errorCategory);assert.equal(result.inventoryLimited,true);assert.equal(performanceGrid(await f.store.read(),f.now()).totals.qty,100);assert.equal((await f.source.status()).connected,true);assert.ok(!JSON.stringify(result).includes(pageToken));}
+});
+
+test('Reel inventory cannot bypass Page ownership verification',async()=>{
+ const f=fixture({videoIds:[],reelVideoIds:[videoId]});await f.connect();f.setMode('foreign_video');const result=await f.source.collect(),state=await f.store.read();assert.equal(result.held[0].error,'facebook_video_not_owned_by_selected_page');assert.equal(state.publications.length,0);assert.equal(state.metricSnapshots.length,0);
+});
+
+test('empty Reel pages continue by safe cursors and malformed cursors preserve working metrics',async()=>{
+ const f=fixture({videoIds:[],reelVideoIds:[videoId],reelPages:[{data:[],paging:{next:'https://evil.invalid/never-follow',cursors:{after:'50'}}},{data:[{id:videoId}]}]});await f.connect();const result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.reelInventory.pages,2);assert.equal(performanceGrid(await f.store.read(),f.now()).totals.qty,100);assert.ok(f.calls.every(c=>new URL(c.url).hostname==='graph.facebook.com'));
+ const g=fixture({reelPages:[{data:[],paging:{next:'https://evil.invalid/no-cursor'}}]});await g.connect();const bad=await g.source.collect();assert.equal(bad.status,'partial');assert.equal(bad.reelInventory.errorCategory,'facebook_reel_paging_invalid');assert.equal(performanceGrid(await g.store.read(),g.now()).totals.qty,100);
 });

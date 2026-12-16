@@ -22,6 +22,18 @@ const fail=(code,status,retry)=>{throw new FacebookError(code,status,retry);};
 const safe=e=>e instanceof FacebookError?e.message:'facebook_source_unavailable';
 const cursor=v=>typeof v==='string'&&v.length<=4096&&/^[A-Za-z0-9_+/=.-]+$/.test(v)?v:null;
 
+// Reel inventory is flat; unlike Page posts, it has no attachment targets.
+// updated_time is an edit time, not proof of when the video was published.
+export function facebookReelTargets(reels){
+ if(!Array.isArray(reels)||reels.length>1000)fail('facebook_reel_inventory_invalid');
+ const found=new Map();
+ for(const reel of reels){
+  if(!numericId(reel?.id))continue;
+  found.set(reel.id,{videoId:reel.id,title:typeof reel.description==='string'&&reel.description.trim()?reel.description.slice(0,1000):'Facebook Reel '+reel.id,publishedAtUtc:null,publicationUrl:'https://www.facebook.com/reel/'+reel.id});
+ }
+ return [...found.values()];
+}
+
 // Follow only same-provider attachment targets, never arbitrary paging URLs.
 export function facebookVideoTargets(posts){
  const found=new Map();
@@ -94,7 +106,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   return data;
  }
  async function graph(path,token,params={},config=null,timeoutMs=15000){
-  if(!/^(?:debug_token|me(?:\/(?:accounts|permissions))?|\d{5,40}(?:\/(?:published_posts|video_insights|insights))?)$/.test(path))fail('facebook_path_invalid',400);
+  if(!/^(?:debug_token|me(?:\/(?:accounts|permissions))?|\d{5,40}(?:\/(?:published_posts|video_reels|video_insights|insights))?)$/.test(path))fail('facebook_path_invalid',400);
   const q=new URLSearchParams(params);if(config?.secret)q.set('appsecret_proof',createHmac('sha256',config.secret).update(token).digest('hex'));
   let response;try{response=await request(GRAPH+path+'?'+q,{headers:{authorization:'Bearer '+token,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(timeoutMs)});}catch{fail('facebook_network_unavailable');}
   return jsonResponse(response);
@@ -200,12 +212,12 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   return value.selected?'connected':'choose_page';
  }
  async function status(){
-  try{const {value}=await load(),s=await store.read();return {configured:Boolean(app(value)),connected:Boolean(value.selected),page:value.selected?{id:value.selected.id,name:value.selected.name}:null,pages:value.pages.map(p=>({id:p.id,name:p.name})),needsPageSelection:value.pages.length>0&&!value.selected,requiredScopes:FACEBOOK_SCOPES,callbackUri:callback,lastRun:s.checkpoints.facebook_graph?.lastResult||null,error:connectionStatus,pageDiscovery:pageDiscovery?{...pageDiscovery}:null,reportingNote:'Reel plays include replays. Meta may delay reporting. Published-post discovery is a limited inventory, not the complete account history.'};}catch(e){return {configured:false,connected:false,error:safe(e),callbackUri:callback,requiredScopes:FACEBOOK_SCOPES};}
+  try{const {value}=await load(),s=await store.read();return {configured:Boolean(app(value)),connected:Boolean(value.selected),page:value.selected?{id:value.selected.id,name:value.selected.name}:null,pages:value.pages.map(p=>({id:p.id,name:p.name})),needsPageSelection:value.pages.length>0&&!value.selected,requiredScopes:FACEBOOK_SCOPES,callbackUri:callback,lastRun:s.checkpoints.facebook_graph?.lastResult||null,error:connectionStatus,pageDiscovery:pageDiscovery?{...pageDiscovery}:null,reportingNote:'Reel plays include replays. Meta may delay reporting. Reel inventory and published posts are combined; historical completeness must be reconciled against the Page.'};}catch(e){return {configured:false,connected:false,error:safe(e),callbackUri:callback,requiredScopes:FACEBOOK_SCOPES};}
  }
  async function runCollect({force=false}={}){
   const started=new Date(clock()).toISOString(),state=await store.read(),cp=state.checkpoints.facebook_graph||{};
   if((force&&clock()-Date.parse(cp.lastRunUtc)<60000)||(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0)))return {source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',nextEligibleUtc:cp.nextEligibleUtc,errorCategory:cp.lastResult?.errorCategory||null};
-  const result={source:FACEBOOK_REEL_SOURCE,forced:force===true,status:'unavailable',requestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Published posts API inventory only; historical account completeness is not established.'};
+  const result={source:FACEBOOK_REEL_SOURCE,forced:force===true,status:'unavailable',requestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Reel inventory plus published posts; historical account completeness is not established.',reelInventory:{pages:0,discovered:0,more:false,errorCategory:null}};
   try{
    const {value}=await load(),config=app(value);if(!config)fail('facebook_app_setup_required',409);if(!value.selected)fail(value.pages.length?'facebook_choose_page':'facebook_authorization_required',401);
    const page=value.selected,deadline=Date.now()+cycleBudgetMs;let budgetLimited=false,processed=0;
@@ -213,6 +225,24 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
    const identity=await call('me',{fields:'id,name'});if(String(identity.id)!==page.id)fail('facebook_wrong_page',403);
    const targets=new Map();
    for(const pub of state.publications)if(pub.platform==='facebook'&&pub.platformAccountId===page.id&&numericId(pub.nativePublicationId))targets.set(pub.nativePublicationId,{videoId:pub.nativePublicationId,title:pub.publicationTitle,publishedAtUtc:pub.publishedAtUtc,publicationUrl:pub.publicationUrl,previous:pub});
+   const reelTargets=new Map();let reelAfter=cursor(cp.reelsDiscoveryAfter),reelPaginationLimited=false;
+   try{
+    for(let i=0;i<3;i++){
+     const data=await call(page.id+'/video_reels',{limit:'50',...(reelAfter?{after:reelAfter}:{})});
+     for(const video of facebookReelTargets(data.data)){reelTargets.set(video.videoId,video);targets.set(video.videoId,{...targets.get(video.videoId),...video});}
+     const more=Boolean(data.paging?.next),next=more?cursor(data.paging?.cursors?.after):null;
+     if(more&&!next)fail('facebook_reel_paging_invalid');
+     reelPaginationLimited=more;reelAfter=next;result.reelInventory.pages++;
+     if(!more)break;
+    }
+   }catch(e){
+    // An unavailable inventory read must not stop already-working metrics.
+    // Authentication expiry/rate limits still retain their normal backoff.
+    if(['facebook_authorization_required','facebook_rate_limited'].includes(e.message))throw e;
+    if(e.message==='facebook_cycle_budget')budgetLimited=true;
+    result.reelInventory.errorCategory=safe(e);reelPaginationLimited=true;
+   }
+   result.reelInventory.discovered=reelTargets.size;result.reelInventory.more=reelPaginationLimited;
    let after=cursor(cp.discoveryAfter),paginationLimited=false;
    for(let i=0;i<3;i++){
     let data;try{data=await call(page.id+'/published_posts',{fields:'id,message,created_time,attachments.limit(100){media_type,type,title,target,subattachments.limit(100){media_type,type,title,target}}',limit:'50',...(after?{after}:{})});}catch(e){if(e.message==='facebook_cycle_budget'){budgetLimited=true;break;}throw e;}
@@ -252,11 +282,22 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
      for(const [metricName,metricValue]of Object.entries(metrics)){const inserted=appendMetricSnapshot(draft,{publicationId:pub.publicationId,observationTimestampUtc:observedAtUtc,providerReportingTimestampUtc:null,source:FACEBOOK_REEL_SOURCE,metricName,metricValue,metricScope:'facebook_specific',qualityStatus:'provider_delayed',sourceReference:'graph:'+FACEBOOK_GRAPH_VERSION+':page:'+page.id+':video:'+video.videoId+':lifetime:fb_reels_total_plays',unit:metricName.includes('seconds')?'seconds':'count'});if(inserted.inserted)insertedSnapshots++;}
      if(!existing)discoveredPubs++;
     }
-    draft.checkpoints.facebook_graph={...(draft.checkpoints.facebook_graph||{}),discoveryAfter:after,videoOffset:list.length?(offset+processed)%list.length:0,inventoryLimited:paginationLimited||budgetLimited,heldObjects:held};return {insertedSnapshots,discoveredPubs};
+    // Keep unmeasured inventory IDs across paging/budget boundaries. These are
+    // registrations only: no zero views, metric provenance or ownership proof.
+    // A later normal cycle must still verify the selected Page owns the video.
+    const attempted=new Set([...collected.map(r=>r.video.videoId),...held.map(r=>r.videoId)]);
+    for(const video of reelTargets.values()){
+     if(attempted.has(video.videoId)||draft.publications.some(p=>p.platform==='facebook'&&p.platformAccountId===page.id&&p.nativePublicationId===video.videoId))continue;
+     const productionId='prod_fb_'+page.id+'_'+video.videoId;
+     if(!draft.productions.some(p=>p.productionId===productionId))upsertProduction(draft,{productionId,title:video.title,assetVersion:'Unmapped'});
+     upsertPublication(draft,{publicationId:'pub_fb_'+page.id+'_'+video.videoId,productionId,accountId,platform:'facebook',platformAccountId:page.id,nativePublicationId:video.videoId,publicationTitle:video.title,publicationUrl:video.publicationUrl,publishedAtUtc:null,dataSource:FACEBOOK_REEL_SOURCE,collectionStatus:'active',versionLabel:'Unmapped',designation:'unclassified'});
+     discoveredPubs++;
+    }
+    draft.checkpoints.facebook_graph={...(draft.checkpoints.facebook_graph||{}),discoveryAfter:after,reelsDiscoveryAfter:reelAfter,videoOffset:list.length?(offset+processed)%list.length:0,inventoryLimited:paginationLimited||reelPaginationLimited||budgetLimited,heldObjects:held};return {insertedSnapshots,discoveredPubs};
    });
    Object.assign(result,written.result);
    if(written.receipt?.persisted!==true)fail('facebook_observation_write_unverified');
-   result.status=collected.length?(held.length||budgetLimited?'partial':'success'):'no_observations';result.observedAtUtc=collected.at(-1)?.observedAtUtc||null;result.held=held;result.inventoryLimited=paginationLimited||budgetLimited;result.budgetLimited=budgetLimited;connectionStatus=null;
+   result.status=collected.length?(held.length||budgetLimited||result.reelInventory.errorCategory?'partial':'success'):'no_observations';result.observedAtUtc=collected.at(-1)?.observedAtUtc||null;result.held=held;result.inventoryLimited=paginationLimited||reelPaginationLimited||budgetLimited;result.budgetLimited=budgetLimited;connectionStatus=null;
   }catch(e){connectionStatus=safe(e);result.status=e.status===429?'rate_limited':e.status===401?'auth_expired':'error';result.errorCategory=safe(e);result.retryAfterSeconds=e.retryAfterSeconds||null;}
   const done=new Date(clock()).toISOString();
   const checkpoint=await store.update(draft=>{
