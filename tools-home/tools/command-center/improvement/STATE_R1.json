@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 164,
+  "revision": 165,
   "activeChange": "GS-APP-CAPACITY-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1650,7 +1650,7 @@
       "problemRef": "Render evt-dchd6pnf3r2c73bost90 at18:07:34.708Z512Mi OOM; sequential30s app polling reloads full31.7MB state",
       "observedAt": "2026-12-16T18:14:35.074Z",
       "leaseUntil": "2026-12-16T20:14:35.074Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -1683,6 +1683,27 @@
           "evidence": {
             "reviewerId": "/root/recovery_review",
             "requestRef": "Actual independent reviewer final43filemanifest91e484ada541 and hostedphone/Android review; no creator self-review"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-16T18:51:52.220Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/recovery_review",
+              "sha256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+              "result": "PASS",
+              "reviewRef": "improvement/review/APP_CAPACITY_CANARY_20261216_D885ED8E.json SHA41b083362b0e19ef339dee71c2800e1fdcd86894691360899fa79413df565f3f",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+              "evidenceRef": "Local608PASS/focused18PASS/independent19PASS; exactheadd3ebe8PRCommand49876261425 Studio49876261467 Clip49876262230 Lyric49876261431 allPASS; unchangedAndroidclosure2e63runtime49875210138 67+67+65PASS/hashesverified"
+            },
+            "canaryTarget": "Only existingGS Render srv-dberk21srm7s73d4kqr0, unchanged512Mi oneinstance; bounded latest-file/bootstrap cutover with originalarchive-finalrev acceptance",
+            "effectIntentRef": "GS-APP-CAPACITY-20261216-D885ED8E/render-one-instance-cutover; mergePR139 [skip render], verifyignoredauto-deploy andexactmainchecks, singlemanualGS-targetdeploy; no otherresource/providerstate rollback"
           }
         }
       ],
