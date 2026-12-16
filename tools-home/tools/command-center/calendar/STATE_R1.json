@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 982,
+  "revision": 983,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36877,6 +36877,68 @@
         "spending": 0
       },
       "rollback": "Checkpoint-only append; remove exact note only with fresh CAS and concurrent-state check if needed; original claims unchanged."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T131852Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "423fac3b-9a28-8331-830f-a1ee91bb0875",
+      "observedAt": "2026-12-16T13:18:52Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T12:23:26.000Z",
+      "heldLaterSlots": 44,
+      "sourceStateBlob": "1ca29a1b9351b722be04ac65ab8ab9a4114d621f",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "catalogSha256PriorCoordinator": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Current GitHub fallback policy, improvement protocol/registry/state, methods catalog/README and delivery/thumbnail/narration procedures, platform focus and milestone records retrieved. Applied uncertainty barrier, no competing rollout, no external effects; public Command read unsuccessful, Git blob IDs not fresh canonical SHA256 board attestation.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "from": "2026-12-14T06:00:00Z",
+        "through": "2026-12-16T13:18:52Z",
+        "returnedEvents": 26,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "ownCursorNotAdvanced": true,
+        "limitation": "Bounded recovery scan only; exact current own instance read and action/runner/cadence verified; no unrelated cursor advancement."
+      },
+      "recovery": {
+        "coordinatorLastRun": "5cdcefda-53d8-8321-ae26-f88697f83129",
+        "nativeCompletedAt": "2026-12-16T05:33:49.509235Z",
+        "nativeStatus": "no_update",
+        "staleMinutes": 465,
+        "unresolvedClaimId": "coord-calendar-recovery-20261216-031758",
+        "dispatch": "WITHHELD_ACTION_WIDE_RUNNING_BARRIER",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2376.059,
+        "privateDocument": "Shared Operations read succeeded: 1965 paragraphs, exact original claim matches recovery notes only; original external-effect journal still unverified. No write to Docs.",
+        "improvementStateBlob": "bbf02605334c6c268aab5811aad3d728002c9b63",
+        "activeChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+        "activeChangeStage": "ROLLOUT",
+        "deployment": "Actual Render list_deploys: PR132 correction 54d271d live 12:19:14Z, now deactivated; PR133 a18d7657a6d3073410766ca03efdf769c0cfbf11 live 12:49:39Z, dep-dch8h92vcj2c73a9rkb0. Source commit reports full549/focused32/all4 hosted pass and independent manifest; fresh cohort completeness and two cycles against newest version not independently verified by this worker. Prior two cycles bind older d333, not newest deployment.",
+        "dadX": "Ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged; prior 30 active public listings and funding gaps, no new checkout or product evidence.",
+        "commercial": "Ledger 49dcde19a776617ebc2707b821af73201ef89885 unchanged: M1/M3/M4 critical, M2 prepared/native crop pending. Prior escalations preserved.",
+        "efficiency": "22 GitHub file reads including fresh CAS read, 15 distinct paths, 7 repeat reads (some necessary CAS; oversized responses prompted selective rereads); actual credits/billing unknown. Prior memory improvement 8->1 controlled catalog reads remains verified; no new direct memory measurement.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing performance rollout retains exclusive transaction until independent exact live acceptance. Existing claim owners reconcile original effect journals under same IDs. Proposed next improvement durable effect receipt journal independent of Docs with revision-triggered bounded retrieval; no competing implementation.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Checkpoint-only append; remove this exact note only with fresh CAS and concurrent-state check if necessary; original claims untouched."
     }
   ],
   "targetDispatches": {
