@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 132,
+  "revision": 133,
   "activeChange": "GS-PERFORMANCE-PAGE-TASKS-20261216-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1336,7 +1336,7 @@
       "problemRef": "Actual ownedPage OAuth callback facebook_analyze_page_required; documented NPE task PROFILE_PLUS_ANALYZE rejected by currentguard. Exact provider branch unproven until corrected diagnostic/reconnect.",
       "observedAt": "2026-12-16T11:01:07.950Z",
       "leaseUntil": "2026-12-16T12:31:07.951Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1387,6 +1387,18 @@
             },
             "canaryTarget": "Isolated exactPR130 PageOAuth/collect fixtures, task-spoof/token/identity/replay/privacy checks. No realprovider/credential use in canary.",
             "effectIntentRef": "GS-PERF-PAGE-TASK-CANARY-20261216-313DA3F8: run exact20fixture tests after this savedcanary; record actualresult and sourcehash. Only after PASS+freshstate/main moveROLLOUT, mergeexpectedcce1 [skip render] and deliberatelydeployONLYsrv-dberk21srm7s73d4kqr0. Existingapproved0.5c-512mb/oneinstance/grants/schedules retained."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-16T11:02:15.844Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "404c104e185c92cb930b86baeadbc72d441d73c4c46a6578b398a0a30f45382e",
+            "readbackRef": "ExactPR130 cce1/treeced2 retains two reviewed source blobs7aa1304c/3798b191; local before9dc2/after404c manifests verified afteroriginalmemoryclosure. No sourcechanges afterindependentreview.",
+            "executionRef": "Freshpost-claim isolatedcanary actual20/20PASS exit0 in0.614s, page-task-canary.log; earlierexact537service and all4requiredhosted checks PASS, no newfailure.",
+            "effectIntentRef": "GS-PERF-PAGE-TASK-ROLLOUT-20261216-313DA3F8: markexactPR130 ready, freshhead/base check, mergeONLYexpectedcce1 using[skip render], verify merge tree/protectedfiles/ignoredautomaticGSdeploy, then triggerONLYexisting srv-dberk21srm7s73d4kqr0 (approvedone0.5c-512mb). Keepenv, grants, encryptedcredentials, histories, otherresources/schedules untouched. AfterLIVE verifyprivateconfiguredstatus/scopes/countdiagnostics and deliberatelyreconnectsameapprovedPage; do notreplayoldcallback."
           }
         }
       ],
