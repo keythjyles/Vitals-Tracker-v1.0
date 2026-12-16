@@ -2,7 +2,7 @@
   "schema": "GS-FiveThings-Standalone-Montage-Recovery-1",
   "sessionId": "GS-A0-20261216T084210000Z-EACDAB82",
   "observedAt": "2026-12-16T17:22:12.667Z",
-  "ownerScope": "Produce a picture-only private preview: existing prison scene at beginning of unchanged original narration just after Five, static A-ROLL PLACEHOLDER, remaining existing clean montage, original outro. No HeyGen shot, no narration rewrite or regeneration.",
+  "ownerScope": "R2 picture timing begins A-roll placeholder on actual Every lesson you learn at2.60s; approx3.08s slot. Prepare fresh Hank pose. Retain unchanged original narration/music. User requested full downloadable audio. HeyGen shot STOP remains preserved; no avatar/video generation was started.",
   "currentRequest": "Explicit owner execution instruction: put that prison scene at beginning of narration right now; static card where A-roll will go; montage after static card; then outro. A-roll may have very little room.",
   "base": {
     "attachment": "26768.mp4",
@@ -52,7 +52,7 @@
     },
     "currentLimit": "Independent direct public read later timed out. Historical NOT_ATTEMPTED correction requests remain unretried; latest owner-authorized check-in explicitly supersedes earlier incorrect interpretation."
   },
-  "noNewProduction": "One requested17.00s picture-only rough preview rendered and saved privately. No new acting, voice, image or paid video generation. No publication, scheduling or email.",
+  "noNewProduction": "R2 picture-only rough preview and one requested still reference pose created; complete original audio packaged for download. No new voice, HeyGen/video generation, scheduling or publication.",
   "independentReview": {
     "reviewer": "/root/review_recovered_montage",
     "status": "READY_TO_REUSE_EXISTING_SILENT_BROLL",
@@ -69,8 +69,8 @@
     }
   ],
   "preview": {
-    "name": "Earn_My_Love_Prison_Preview_R1.mp4",
-    "scope": "Requested picture-only rough assembly with a static A-roll placeholder. No HeyGen generation; no rewritten or regenerated narration.",
+    "name": "Earn_My_Love_Prison_Preview_R2.mp4",
+    "scope": "Owner-directed R2: prison opening shortened to actual Every lesson cue;3-second static A-roll placeholder; existing clean montage resumed from prison; unchanged original narration and outro. New pose prepared separately; no HeyGen shot or voice generation.",
     "fps": 25,
     "width": 1080,
     "height": 1920,
@@ -81,7 +81,7 @@
       "source_start_seconds": 36.93,
       "source_end_seconds": 53.909,
       "first_word": "You",
-      "word_alignment_file": "opening_word_alignment.json",
+      "word_alignment_file": "tail_word_alignment_R2.json",
       "policy": "One continuous original mixed soundtrack after Five; unity gain, original speed, no internal cuts, no new voice or music. AAC re-encode only."
     },
     "picture": [
@@ -89,26 +89,26 @@
         "role": "Prison opening",
         "source": "/workspace/scratch/1e8018be610c/upload/26784.mp4",
         "source_in": 0,
-        "source_out": 4.4,
+        "source_out": 2.6,
         "sequence_in": 0,
-        "sequence_out": 4.4,
+        "sequence_out": 2.6,
         "audio": "muted"
       },
       {
         "role": "Static A-roll placeholder",
         "text": "A-ROLL / PLACEHOLDER",
-        "sequence_in": 4.4,
-        "sequence_out": 6.4,
-        "duration": 2
+        "sequence_in": 2.6,
+        "sequence_out": 5.68,
+        "duration": 3.08
       },
       {
         "role": "Existing clean remaining lifetime montage",
         "source": "/workspace/scratch/1e8018be610c/montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
-        "source_in": 5,
+        "source_in": 4.28,
         "source_out": 12.88,
-        "sequence_in": 6.4,
+        "sequence_in": 5.68,
         "sequence_out": 14.28,
-        "note": "Resume during prison handclasp, then hospital, church, older park and frail-father ending. No numbered list overlays.",
+        "note": "Resume at beginning of prison handclasp, then hospital, church, older park and frail-father ending. No numbered list overlays.",
         "audio": "muted"
       },
       {
@@ -135,8 +135,8 @@
       }
     },
     "output": {
-      "bytes": 11271294,
-      "sha256": "24b3a5d070936f3dca012ac6b8c933af49d74f577d5600da0d146f0cbbbb9719"
+      "bytes": 10662382,
+      "sha256": "74b130e9af73c337fce936fe63ce9a810c5a12dc34bd75e83dd555034dde6533"
     },
     "command": [
       "ffmpeg",
@@ -154,11 +154,11 @@
       "-f",
       "lavfi",
       "-i",
-      "color=c=0x101419:s=1080x1920:r=25:d=2.000000000",
+      "color=c=0x101419:s=1080x1920:r=25:d=3.080000000",
       "-filter_complex_threads",
       "2",
       "-filter_complex",
-      "[0:v]scale=1080:1920:flags=lanczos,setsar=1,fps=25,trim=start_frame=0:end_frame=110,setpts=PTS-STARTPTS[p];[3:v]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=/workspace/scratch/1e8018be610c/standalone_edit/placeholder_label.txt:fontcolor=white:fontsize=76:line_spacing=24:x=(w-tw)/2:y=(h-th)/2,trim=end_frame=50,setpts=PTS-STARTPTS[c];[1:v]trim=start_frame=125:end_frame=322,setpts=PTS-STARTPTS,setsar=1[m];[2:v]trim=start_frame=1280:end_frame=1348,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[o];[p][c][m][o]concat=n=4:v=1:a=0,format=yuv420p[v];[2:a]atrim=start=36.930000000:end=53.909,asetpts=PTS-STARTPTS[a]",
+      "[0:v]scale=1080:1920:flags=lanczos,setsar=1,fps=25,trim=start_frame=0:end_frame=65,setpts=PTS-STARTPTS[p];[3:v]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=/workspace/scratch/1e8018be610c/standalone_edit/placeholder_label.txt:fontcolor=white:fontsize=76:line_spacing=24:x=(w-tw)/2:y=(h-th)/2,trim=end_frame=77,setpts=PTS-STARTPTS[c];[1:v]trim=start_frame=107:end_frame=322,setpts=PTS-STARTPTS,setsar=1[m];[2:v]trim=start_frame=1280:end_frame=1348,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[o];[p][c][m][o]concat=n=4:v=1:a=0,format=yuv420p[v];[2:a]atrim=start=36.930000000:end=53.909,asetpts=PTS-STARTPTS[a]",
       "-map",
       "[v]",
       "-map",
@@ -185,51 +185,266 @@
       "48000",
       "-movflags",
       "+faststart",
-      "/workspace/scratch/1e8018be610c/standalone_edit/Earn_My_Love_Prison_Preview_R1.mp4"
+      "/workspace/scratch/1e8018be610c/standalone_edit/Earn_My_Love_Prison_Preview_R2.mp4"
     ],
     "review_status": "READY_TO_SHOW_REQUESTED_ROUGH_PREVIEW",
-    "review": {
-      "reviewer": "/root/review_recovered_montage",
-      "exactSha256": "24b3a5d070936f3dca012ac6b8c933af49d74f577d5600da0d146f0cbbbb9719",
-      "readiness": "READY_TO_SHOW_REQUESTED_ROUGH_PREVIEW",
-      "observations": "All three joins independently inspected. Prison opening0–4.40, clear centered static card4.40–6.40, clean montage resumes prison6.40 then hospital/church/park/frail father, original outro14.28–17.00. No old list or earlier front material. Father/son roles consistent. Existing outro age reset retained as requested closing card.",
-      "audio": "Independent decoded comparison against original36.93–53.909s: correlation0.999645, zero measured lag; every complete1s segment>0.99921. Original soundtrack continuity supported with AAC export differences.",
-      "limits": "Frame-based visual and numerical audio review. No direct listening, full-speed motion audition, physical Android test or native platform crop test."
-    },
-    "libraryInputs": [
-      {
-        "role": "original narration and outro",
-        "library_file_id": "libfile_fde3_f-1f81fe4c632c8191b0b1eb3df5a71516_9675f61bc11081918e656e6e56c81630"
-      },
-      {
-        "role": "prison opening",
-        "library_file_id": "libfile_fde3_f-3da8430a42a8819180aa2284058a5bd9_9675f61bc11081918e656e6e56c81630"
-      },
-      {
-        "role": "clean lifetime montage",
-        "library_file_id": "libfile_fde3_f-9b09ae1699608191ae20e395f4171fe0_9675f61bc11081918e656e6e56c81630"
-      }
-    ],
     "libraryOutput": {
-      "operation": "create_library_file",
+      "operation": "replace_library_file",
       "status": "succeeded",
-      "path": "/Earn_My_Love_Prison_Preview_R1.mp4",
-      "file_id": "file_000000003a108212ae0c91050ee1160f",
+      "path": "/Earn_My_Love_Prison_Preview_R2.mp4",
+      "file_id": "file_00000000294881f681c1310caf57a535",
       "library_file_id": "libfile_fde3_f-3accea70c7348191a87a065ebe14d37b_9675f61bc11081918e656e6e56c81630",
-      "file_name": "Earn_My_Love_Prison_Preview_R1.mp4",
-      "current_version_number": 0,
+      "file_name": "Earn_My_Love_Prison_Preview_R2.mp4",
+      "current_version_number": 1,
       "restored_from_version_number": null,
       "xattrs": [
         {
           "name": "user.library-file-version",
-          "value": "0"
+          "value": "1"
         }
       ],
       "directory_id": "personal-root:v1",
       "mime_type": "video/mp4",
       "library_artifact_type": "other",
-      "file_size_bytes": 11271294,
+      "file_size_bytes": 10662382,
       "external_connectors_accessed": false
+    },
+    "review": {
+      "reviewer": "/root/review_recovered_montage",
+      "readiness": "READY_TO_SHOW_REQUESTED_ROUGH_PREVIEW",
+      "exactSha256": "74b130e9af73c337fce936fe63ce9a810c5a12dc34bd75e83dd555034dde6533",
+      "timing": "Every lesson source39.52 -> sequence2.60; A-roll placeholder2.60–5.68/3.08s, ending after every challenge you overcome and before every discovery.",
+      "routineFix": "Rejected R2 source4.20 prison reentry still contained graduation dissolve. Final source4.28/frame107 independently inspected at sequence5.68/5.72/5.76: clean prison, no ghosting. Prior rejected render preserved locally.",
+      "audio": "Decoded audio byte-for-byte identical to R1. Original narration/music source36.93–53.909 uninterrupted.",
+      "limits": "Frame-based visual and numeric audio verification; physical phone/full-speed/audible assessment unobserved. A-roll is deliberately a static card."
     }
-  }
+  },
+  "previewHistory": [
+    {
+      "name": "Earn_My_Love_Prison_Preview_R1.mp4",
+      "scope": "Requested picture-only rough assembly with a static A-roll placeholder. No HeyGen generation; no rewritten or regenerated narration.",
+      "fps": 25,
+      "width": 1080,
+      "height": 1920,
+      "frames": 425,
+      "duration_seconds": 17,
+      "audio": {
+        "source": "/workspace/scratch/1e8018be610c/upload/26765.mp4",
+        "source_start_seconds": 36.93,
+        "source_end_seconds": 53.909,
+        "first_word": "You",
+        "word_alignment_file": "opening_word_alignment.json",
+        "policy": "One continuous original mixed soundtrack after Five; unity gain, original speed, no internal cuts, no new voice or music. AAC re-encode only."
+      },
+      "picture": [
+        {
+          "role": "Prison opening",
+          "source": "/workspace/scratch/1e8018be610c/upload/26784.mp4",
+          "source_in": 0,
+          "source_out": 4.4,
+          "sequence_in": 0,
+          "sequence_out": 4.4,
+          "audio": "muted"
+        },
+        {
+          "role": "Static A-roll placeholder",
+          "text": "A-ROLL / PLACEHOLDER",
+          "sequence_in": 4.4,
+          "sequence_out": 6.4,
+          "duration": 2
+        },
+        {
+          "role": "Existing clean remaining lifetime montage",
+          "source": "/workspace/scratch/1e8018be610c/montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+          "source_in": 5,
+          "source_out": 12.88,
+          "sequence_in": 6.4,
+          "sequence_out": 14.28,
+          "note": "Resume during prison handclasp, then hospital, church, older park and frail-father ending. No numbered list overlays.",
+          "audio": "muted"
+        },
+        {
+          "role": "Existing outro",
+          "source": "/workspace/scratch/1e8018be610c/upload/26765.mp4",
+          "source_in": 51.2,
+          "source_out": 53.92,
+          "sequence_in": 14.28,
+          "sequence_out": 17
+        }
+      ],
+      "source_hashes": {
+        "/workspace/scratch/1e8018be610c/upload/26784.mp4": {
+          "bytes": 6028433,
+          "sha256": "feff5af46a9cf5a93ef6de3963a951d4d91a46612e6920358645ef2af515d7ea"
+        },
+        "/workspace/scratch/1e8018be610c/montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4": {
+          "bytes": 12283194,
+          "sha256": "c58003553bf071c77ec85b9c1855fc75e08b1da26fedca0d20d00e29271faa98"
+        },
+        "/workspace/scratch/1e8018be610c/upload/26765.mp4": {
+          "bytes": 21474832,
+          "sha256": "4322990f94794ef5ea2b7dd969e52c7c8cb3d17704cd1558ff999cbba77258ae"
+        }
+      },
+      "output": {
+        "bytes": 11271294,
+        "sha256": "24b3a5d070936f3dca012ac6b8c933af49d74f577d5600da0d146f0cbbbb9719"
+      },
+      "command": [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "warning",
+        "-threads",
+        "4",
+        "-i",
+        "/workspace/scratch/1e8018be610c/upload/26784.mp4",
+        "-i",
+        "/workspace/scratch/1e8018be610c/montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "-i",
+        "/workspace/scratch/1e8018be610c/upload/26765.mp4",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=0x101419:s=1080x1920:r=25:d=2.000000000",
+        "-filter_complex_threads",
+        "2",
+        "-filter_complex",
+        "[0:v]scale=1080:1920:flags=lanczos,setsar=1,fps=25,trim=start_frame=0:end_frame=110,setpts=PTS-STARTPTS[p];[3:v]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=/workspace/scratch/1e8018be610c/standalone_edit/placeholder_label.txt:fontcolor=white:fontsize=76:line_spacing=24:x=(w-tw)/2:y=(h-th)/2,trim=end_frame=50,setpts=PTS-STARTPTS[c];[1:v]trim=start_frame=125:end_frame=322,setpts=PTS-STARTPTS,setsar=1[m];[2:v]trim=start_frame=1280:end_frame=1348,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[o];[p][c][m][o]concat=n=4:v=1:a=0,format=yuv420p[v];[2:a]atrim=start=36.930000000:end=53.909,asetpts=PTS-STARTPTS[a]",
+        "-map",
+        "[v]",
+        "-map",
+        "[a]",
+        "-r",
+        "25",
+        "-fps_mode",
+        "cfr",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-threads",
+        "4",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "256k",
+        "-ar",
+        "48000",
+        "-movflags",
+        "+faststart",
+        "/workspace/scratch/1e8018be610c/standalone_edit/Earn_My_Love_Prison_Preview_R1.mp4"
+      ],
+      "review_status": "READY_TO_SHOW_REQUESTED_ROUGH_PREVIEW",
+      "review": {
+        "reviewer": "/root/review_recovered_montage",
+        "exactSha256": "24b3a5d070936f3dca012ac6b8c933af49d74f577d5600da0d146f0cbbbb9719",
+        "readiness": "READY_TO_SHOW_REQUESTED_ROUGH_PREVIEW",
+        "observations": "All three joins independently inspected. Prison opening0–4.40, clear centered static card4.40–6.40, clean montage resumes prison6.40 then hospital/church/park/frail father, original outro14.28–17.00. No old list or earlier front material. Father/son roles consistent. Existing outro age reset retained as requested closing card.",
+        "audio": "Independent decoded comparison against original36.93–53.909s: correlation0.999645, zero measured lag; every complete1s segment>0.99921. Original soundtrack continuity supported with AAC export differences.",
+        "limits": "Frame-based visual and numerical audio review. No direct listening, full-speed motion audition, physical Android test or native platform crop test."
+      },
+      "libraryInputs": [
+        {
+          "role": "original narration and outro",
+          "library_file_id": "libfile_fde3_f-1f81fe4c632c8191b0b1eb3df5a71516_9675f61bc11081918e656e6e56c81630"
+        },
+        {
+          "role": "prison opening",
+          "library_file_id": "libfile_fde3_f-3da8430a42a8819180aa2284058a5bd9_9675f61bc11081918e656e6e56c81630"
+        },
+        {
+          "role": "clean lifetime montage",
+          "library_file_id": "libfile_fde3_f-9b09ae1699608191ae20e395f4171fe0_9675f61bc11081918e656e6e56c81630"
+        }
+      ],
+      "libraryOutput": {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/Earn_My_Love_Prison_Preview_R1.mp4",
+        "file_id": "file_000000003a108212ae0c91050ee1160f",
+        "library_file_id": "libfile_fde3_f-3accea70c7348191a87a065ebe14d37b_9675f61bc11081918e656e6e56c81630",
+        "file_name": "Earn_My_Love_Prison_Preview_R1.mp4",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "video/mp4",
+        "library_artifact_type": "other",
+        "file_size_bytes": 11271294,
+        "external_connectors_accessed": false
+      }
+    }
+  ],
+  "newPose": {
+    "name": "Hank_Reassuring_Seated_Pose_R1.png",
+    "path": "/workspace/scratch/1e8018be610c/standalone_edit/Hank_Reassuring_Seated_Pose_R1.png",
+    "sha256": "a16afaa404a85c6271cd0c2be50878aea4f6c9b38fd618131c4c114bc466b38f",
+    "bytes": 2702967,
+    "createdWith": "built-in image_gen; original generated file preserved",
+    "sourceReference": "26766.jpg",
+    "description": "Same recognisable fictional Hank/white beard/RiverdaleFootball cap/COACH jacket, new seated pose with both hands resting on thighs, composed serious reassurance; no UI/list graphics.",
+    "review": {
+      "reviewer": "/root/review_recovered_montage",
+      "readiness": "SUITABLE_REFERENCE_FOR_FUTURE_SHOT",
+      "limits": "Still reference only; no motion/lip-sync performance generated."
+    }
+  },
+  "fullAudioDownload": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/Earn_My_Love_Full_Audio_17s.zip",
+    "file_id": "file_00000000314081f68adad02b665225a0",
+    "library_file_id": "libfile_fde3_f-c0e3452a1bec8191854ffafa9f66b1eb_9675f61bc11081918e656e6e56c81630",
+    "file_name": "Earn_My_Love_Full_Audio_17s.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "personal-root:v1",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 3599506,
+    "external_connectors_accessed": false,
+    "sha256": "76262761874380420f0f0a8c979523ee4175be3995e249f1b3f9de5928612407",
+    "duration_seconds": 16.979,
+    "members": [
+      "Earn_My_Love_Full_Audio_17s.wav",
+      "Earn_My_Love_Full_Audio_17s.mp3"
+    ],
+    "ownerRequest": "Full audio as a downloadable file; not a player or Drive link. ZIP link provided directly in this conversation.",
+    "review": {
+      "reviewer": "/root/review_recovered_montage",
+      "zipIntegrity": "PASS",
+      "wavSourceCorrespondence": "814992stereo48kHz16bitPCM frames are BYTE_FOR_BYTE_IDENTICAL to original26765 audio36.93–53.909. PCM SHA256fc46978bec49946eaf0dfa9f0e6784b8e2168afca7fa4e44cbf312a3bc481066.",
+      "physicalAndroid": "UNOBSERVED"
+    }
+  },
+  "ownerProductionOrder": [
+    {
+      "priority": 1,
+      "task": "Finish and push out this short; current deliverable is an intentional preview with static A-roll card and separately prepared new pose."
+    },
+    {
+      "priority": 2,
+      "task": "After this short is pushed out, finish Regrets under its existing owner and current exact script/bedside plan."
+    },
+    {
+      "priority": 3,
+      "task": "Then create a new Confession using the same successful recipe, not the exact same video. Preserve the structure and emotional development associated with owner-reported high retention/low drop and near-end carry; resolve exact winning source before later production. Existing owners, paused states and release approvals remain unchanged."
+    }
+  ]
 }
