@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1049,
+  "revision": 1050,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35474,11 +35474,24 @@
         "checkinCommit": "5d38786af15b802f7e330ee8eb24663cfc2894db",
         "messageEvent": "gs05-source-folder-404-20261216-214700",
         "messageCommit": "82d39eefe0bcfb085534424347087a63bebb5e16",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED_JOB_RECEIPTS",
         "checkinRun": 49914409746,
         "checkinJob": 153836218895,
         "messageRun": 49914420520,
-        "messageJob": 153836199770
+        "messageJob": 153836199770,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-16T21:55:02.891Z",
+          "job": 153836218895,
+          "commit": "5d38786af15b802f7e330ee8eb24663cfc2894db"
+        },
+        "messageReceipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "job": 153836199770,
+          "commit": "82d39eefe0bcfb085534424347087a63bebb5e16"
+        }
       },
       "rollback": "Preserve claim and prior receipt; no external provider write to reverse. Fresh SHA only; no retry of uncertain effects."
     },
@@ -35615,6 +35628,55 @@
         "spend": 0,
         "email": 0,
         "dispatch": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-16T22:47:00.000Z": {
+      "claimId": "gs05-calendar-20261216-224700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-16T22:48:16.741Z",
+      "leaseUntil": "2026-12-16T23:08:16.741Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-16T00:00:00",
+      "slotStartUtc": "2026-12-16T22:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "0d1ae20df688ee77376e94a841b3692b947ab0ce",
+      "scan": {
+        "from": "2026-12-16T21:50:58Z",
+        "through": "2026-12-16T22:47:03Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "dd23fd4ab0da7fb52fa2fc84d85a31def1f11ccf",
+        "job": 153871419899,
+        "rev": "01662c7e56871930000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "state": "CANONICAL_CACHED"
+      },
+      "collectionIntent": {
+        "started": "2026-12-16T22:48:16.741Z",
+        "title": "GS05 private Metricool source 20261216T224816741Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "providerQueries": [
+          "instagram"
+        ],
+        "status": "INTENT_SAVED"
+      },
+      "scope": "FB/IG only; private folder verified accessible again on designated account; no duplicate FB fallback or spend",
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Prior coordinator uncertainty must remain reconciled by existing owner, no new dispatch."
       }
     }
   },
@@ -39931,7 +39993,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-16T21:50:58Z",
+    "campaigns": "2026-12-16T22:47:03Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T22:31:58Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
