@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 974,
+  "revision": 975,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36556,6 +36556,74 @@
         "spending": 0
       },
       "rollback": "Checkpoint-only append; remove this exact note only with fresh CAS and concurrent-state check if needed; original claims unchanged."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T121851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "0b5d3d04-65a8-8331-a680-1d3e98964933",
+      "observedAt": "2026-12-16T12:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T11:23:26.000Z",
+      "heldLaterSlots": 43,
+      "sourceStateBlob": "ec7ee9da9567c52d80420f07c00f273711bb51df",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "catalogSha256PriorCoordinator": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Fresh GitHub fallback policy, registry, protocol, method catalog and method files retrieved. Applied same-ID uncertainty barrier, no competing rollout, no release/spend/provider effects, no board writer. Live Command endpoint inaccessible; prior coordinator SHA256 not freshly attested.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "boundedWindowFrom": "2026-12-14T00:00:00-06:00",
+        "windowThrough": "2026-12-16T12:18:51Z",
+        "noNextPages": true,
+        "returnedEvents": 24,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownCursorNotAdvanced": true,
+        "limitation": "Bounded recovery only; not a complete scan from all unrelated action cursors."
+      },
+      "recovery": {
+        "coordinatorLastRun": "5cdcefda-53d8-8321-ae26-f88697f83129",
+        "nativeCompletedAt": "2026-12-16T05:33:49.509235Z",
+        "nativeStatus": "no_update",
+        "staleMinutes": 405,
+        "unresolvedClaims": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RUNNING"
+          }
+        ],
+        "dispatch": "WITHHELD_ACTION_WIDE_RUNNING_BARRIER",
+        "exactCheckpointAcknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2332.673,
+        "originalCheckpointRead": "Shared Operations 1965 paragraphs; original claim matches recovery notes, original external-effect journal not verified. No private document mutation.",
+        "improvementStateBlob": "382afd7f1ab8e8ff0db2baca4edf4ac4ad6571c2",
+        "activeChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+        "activeChangeStage": "ROLLOUT",
+        "activeChangeEvidence": "Existing original-owner ledger records two independent automatic cycles for d333: 12:00:08.036–12:00:46.651Z and 12:05:10.345–12:05:37.637Z, both successful with 120 snapshots as recorded; no manual refresh after 11:50. Earlier failed fetch retained. Corrective PR132 merged 54d271d174b3206645849f14ec673c45acc25700, all four main CI pass after one failed-job rerun, single deploy intent 12:17:53Z; corrected runtime live acceptance not yet established.",
+        "memoryChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3 VERIFIED remains.",
+        "dadX": "Ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged: historical 30 active public listings, eight funding gaps; no fresh checkout.",
+        "commercial": "Ledger 49dcde19a776617ebc2707b821af73201ef89885 unchanged: M1/M3/M4 critical; M2 prepared native crop pending; retain prior escalation receipts.",
+        "efficiency": "26 GitHub file fetches before write, 16 distinct paths, 10 repeat fetches including CAS and re-reading after oversized tool outputs. Avoidable subset not fully isolated. No fresh provider usage meter. Actual Work credits unknown.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Complete current performance correction rollout with independent actual fresh cycles. Existing coordinator/original receipt owners reconcile original effects, no replay. Proposed next improvement: durable receipt journal independent of Docs and revision-triggered bounded retrieval, with independent review; no competing implementation.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Checkpoint-only append; remove exact note only with fresh CAS and concurrent-state check if needed; original claims unchanged."
     }
   ],
   "targetDispatches": {
