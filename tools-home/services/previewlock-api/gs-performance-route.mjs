@@ -35,6 +35,7 @@ const STATIC_FILES = {
   '/tools/service-health/capacity.mjs':['capacity.mjs','text/javascript; charset=utf-8'],
   '/tools/gs-performance/cockpit/':['cockpit.html','text/html; charset=utf-8'],
   '/tools/gs-performance/cockpit/cockpit.mjs':['cockpit.mjs','text/javascript; charset=utf-8'],
+  '/tools/gs-performance/cockpit/cockpit-grid.mjs':['cockpit-grid.mjs','text/javascript; charset=utf-8'],
   '/tools/gs-performance/ocr/core/tesseract-core-simd-lstm.wasm':['@node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm','application/wasm'],
   '/tools/gs-performance/ocr/core/tesseract-core-lstm.wasm':['@node_modules/tesseract.js-core/tesseract-core-lstm.wasm','application/wasm'],
   '/tools/gs-performance/ocr/core/tesseract-core-simd-lstm.wasm.js':['@node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js','text/javascript; charset=utf-8'],
