@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1010,
+  "revision": 1011,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34456,8 +34456,24 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261216-154700",
         "methodUseEvent": "gs05-calendar-method-use-20261216-154700",
-        "delivery": "PENDING_READBACK",
-        "receipts": {},
+        "delivery": "VERIFIED_JOB_RECEIPTS",
+        "receipts": {
+          "checkin": {
+            "commit": "ad264f1fd6d80d800a590d6b1a3a936c6df57c3a",
+            "run": 49838082087,
+            "job": 153563951711,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-16T15:51:18.051Z"
+          },
+          "methodUse": {
+            "commit": "af021388fe8b0d688cde696e5190d730ae609a65",
+            "run": 49838095464,
+            "job": 153564057720,
+            "persisted": true,
+            "readbackVerified": true
+          }
+        },
         "checkinCommit": "ad264f1fd6d80d800a590d6b1a3a936c6df57c3a",
         "methodUseCommit": "af021388fe8b0d688cde696e5190d730ae609a65",
         "runs": {
@@ -34473,7 +34489,8 @@
             "status": "in_progress",
             "job": null
           }
-        }
+        },
+        "reconciledAt": "2026-12-16T16:46:14Z"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T15:27:00.000Z": {
@@ -37935,6 +37952,56 @@
         "spending": 0
       },
       "rollback": "Append-only checkpoint; remove exact note by fresh CAS preserving intervening edits and all original claims."
+    },
+    {
+      "id": "gs05-health-20261216-164507",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "observedAt": "2026-12-16T16:46:14Z",
+      "status": "BLOCKED_CURRENT_BOARD_READ_NO_DUE_AT_SCAN",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "improvement": {
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "1be76a1461a0e328d2458a506b048bb9bfff3675",
+        "revision": 153,
+        "activeChange": null,
+        "review": "No active exact candidate; no PASS"
+      },
+      "scan": {
+        "from": "2026-12-16T15:47:01Z",
+        "through": "2026-12-16T16:45:07Z",
+        "complete": true,
+        "eventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
+        "eventVersion": "\"3594233525727486\"",
+        "latestElapsed": "2026-12-16T15:47:00.000Z",
+        "existingClaim": "gs05-calendar-20261216-154700",
+        "cursorUnchanged": true
+      },
+      "boardRead": {
+        "commit": "c350f52b3b6b898089c02a43c7ce2dd9af6b4362",
+        "run": 49850257276,
+        "job": 153607344867,
+        "status": 502,
+        "error": "board_snapshot_unavailable",
+        "postAttempts": 0,
+        "outcome": "NOT_ATTEMPTED",
+        "retryAllowed": false
+      },
+      "actualUse": "Current repository policy, method catalog and applicable delivery/grid/thumbnail/narration procedures read; Calendar and existing claim checked; verified two previous exact PUSH receipts. No current live board methodContext attestation or new provider collection. Existing original recovery claim RECONCILE preserved; no replacement dispatch. No repeat of failed read request or oversized provider fallback.",
+      "priorReceiptRef": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-16T15:47:00.000Z",
+      "blockers": "Current Command snapshot 502; fresh board attestation unavailable. Original coordinator recovery unresolved. No new native advertising verification.",
+      "nextCondition": "Fresh eligible run with current Command snapshot; preserve existing direct FB measurement route and FB/IG priority. Reconcile original recovery; no new provider grants or owner work.",
+      "effects": {
+        "analyticsQueries": 0,
+        "dispatches": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Fresh CAS only; remove exact added health note if needed without reverting reconciled actual receipts or intervening edits."
     }
   ],
   "targetDispatches": {
