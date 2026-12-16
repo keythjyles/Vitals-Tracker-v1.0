@@ -1,0 +1,103 @@
+{
+  "schema": "GS-Independent-Code-Review-1",
+  "reviewerId": "/root/recovery_review",
+  "creatorId": "/root",
+  "observedAt": "2026-12-16T17:35:19.105510+00:00",
+  "baselineCommit": "4518fc8419500cc4989c136aeedbb0ed338233bd",
+  "sha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+  "manifestRawSha256": "ee7567c45c869216f6c34adafd2e40d4b74290cb2e3eb1316410bcd6ae116bd8",
+  "files": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-command.mjs",
+      "sha256": "89eb75dc6c142c0dba19bbd1fac9743e737babff8458276f1fa1c31da5549fb4"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/server.js",
+      "sha256": "7b248b799d230558ba57710a7ababd3cbea0b93861e21d399887a2e7ec4754d5"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-store.mjs",
+      "sha256": "2778957fbb4bba7ee80e545805d4e725203a5d9c9e76069f55e758f46f5ed046"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-collectors.mjs",
+      "sha256": "c19fe2e2a18cd7657d5b7749b32b4e4691e303ef8b49382b8df16a4b249a3a6e"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+      "sha256": "ae7f65afe634d53d6cad94c3b32bb6f4fe2157dae3e3229a913727f6481e2654"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "sha256": "1a3288537b0cf84995ee3b8d37e0d836115270a15ca63ff8b3559f1ff585d177"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/memory-recovery.test.mjs",
+      "sha256": "64e255de4580b2f2460ae26bebc9bdfecb05b76e0403f0d8818e7ae46a2b589b"
+    }
+  ],
+  "result": "PASS",
+  "readiness": "READY_FOR_CANARY",
+  "blockingIssues": [],
+  "blockingCapabilityLimits": [],
+  "sourceReview": [
+    "Command readers share only overlapping provider download/parse, with no TTL and a shared process-level store across bridge/import/authenticated routes.",
+    "Command save clears older pending-read binding after success or failure. Reducers retain separate cloned working state, exact revision CAS and independent byte readback.",
+    "Performance readers share only overlapping loads. Updates continue using independent fresh adapter reads; CAS409 retries preserve peers, and writes invalidate earlier pending-read binding.",
+    "The permanent Performance mutex now retains only void completion, rather than the entire last metric-history update result.",
+    "Foreground Facebook collection skips the redundant full-history load. Scheduler, auxiliary and Facebook provider waits retain only necessary small fields.",
+    "Reviewed existing read consumers for accidental shared-snapshot mutation: current route/helper sorts operate on copied/filtered/mapped arrays; no blocking mutation path found.",
+    "The existing latency-fixture expectation changes1100ms to1200ms because removal of a redundant read shifts the deterministic mock sequence from600ms to700ms; consecutive5minute success assertions remain intact.",
+    "No histories, credentials, provider scopes, owners, schedules, enabled states, plans or media bytes are deleted/changed by the candidate."
+  ],
+  "tests": {
+    "independentPermanentTests": {
+      "result": "PASS",
+      "count": 84,
+      "failed": 0,
+      "log": "recovery_review/permanent-tests.log"
+    },
+    "independentBehaviorAssertions": {
+      "result": "PASS",
+      "count": 8,
+      "scope": "read coalescing, fresh later reads, failure recovery, read/write race invalidation, read snapshot isolation, value-free queue and CAS conflict preservation"
+    }
+  },
+  "memoryReproduction": {
+    "scope": "Synthetic fixtures matching observed current private file sizes; controlled allocation comparison, not a universal production capacity guarantee.",
+    "command": {
+      "fixtureBytes": 12742885,
+      "concurrentReaders": 8,
+      "baselineProviderReads": 8,
+      "candidateProviderReads": 1,
+      "baselineRssDeltaMiB": 109.13,
+      "candidateRssDeltaMiB": 4.88,
+      "baselineHeapUsedDeltaMiB": 109.72,
+      "candidateHeapUsedDeltaMiB": 13.97
+    },
+    "performance": {
+      "fixtureBytes": 32576802,
+      "concurrentReaders": 8,
+      "baselineProviderReads": 8,
+      "candidateProviderReads": 1,
+      "baselineRssDeltaMiB": 312.13,
+      "candidateRssDeltaMiB": 21.0,
+      "baselineHeapUsedDeltaMiB": 266.79,
+      "candidateHeapUsedDeltaMiB": 33.63
+    },
+    "schedulerRetention": {
+      "baselineCommit": "4518fc8419500cc4989c136aeedbb0ed338233bd",
+      "baselineFullSnapshotsLoaded": 2,
+      "baselineMetricArraysRetainedAtProviderWait": 2,
+      "candidateFullSnapshotsLoaded": 1,
+      "candidateMetricArraysRetainedAtProviderWait": 0,
+      "method": "Independent WeakRef/explicit GC observation during blocked provider call; baseline collector imports adjusted only to local dependency URLs."
+    }
+  },
+  "limits": [
+    "Actual deployed commit, live board save/readback, representative five-minute polling and fifteen-minute post-deploy memory/restart acceptance remain separate mandatory rollout checks.",
+    "The change removes directly reproduced amplification/retention; it does not guarantee capacity for arbitrarily growing histories or all concurrent workloads.",
+    "Physical Android and creative media review are outside this unchanged-backend source scope."
+  ],
+  "nextAction": "Run required hosted CI, deploy only existing GS service at unchanged plan, verify exact source/deploy and restored board operations, then perform independent live stability monitoring."
+}
