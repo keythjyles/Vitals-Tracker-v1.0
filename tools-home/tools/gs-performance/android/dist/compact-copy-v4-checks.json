@@ -1,0 +1,210 @@
+{
+  "schema": "GS-Native-Compact-Copy-V4-Creator-Checks-1",
+  "createdAtUtc": "2026-12-16T13:09:54.375642+00:00",
+  "status": "CREATOR_CHECKS_COMPLETE; INDEPENDENT_REVIEW_PENDING",
+  "baselineCommit": "a18d7657a6d3073410766ca03efdf769c0cfbf11",
+  "webFormatterReferenceCommit": "a5d298ae9c9cec44eb72839518c45c7b46803af5",
+  "worktree": "/workspace/scratch/f63b6c308200/performance-native-copy",
+  "releaseActions": {
+    "committed": false,
+    "pushed": false,
+    "merged": false,
+    "deployed": false,
+    "parentIsSoleReleaseActor": true
+  },
+  "application": {
+    "package": "com.grillsergeant.performance.live",
+    "versionName": "3.1",
+    "versionCode": 4,
+    "minimumApi": 26,
+    "targetApi": 36,
+    "certificateSha256": "9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d"
+  },
+  "behavior": {
+    "export": "six-column TSV header, current filtered/sorted rows, total; no preamble, timestamp, notes or trailing newline",
+    "titles": "first nonempty caption line; exact ECMAScript whitespace normalization; maximum 64 Unicode code points (63 plus ellipsis)",
+    "sharedExporter": "Copy and Share both call exportText",
+    "captionPreservation": "stored and displayed full caption is unchanged",
+    "accounting": "native selected/formatted/totals code unchanged"
+  },
+  "updateCompatibility": {
+    "manifest": "same package, SDKs, permissions, activity, pairing scheme and service; only versionCode/versionName changed",
+    "byteIdenticalBaselineFiles": {
+      "SecureToken.java": "06ab321002949d0791875304fc56cb608712193ab95b0c371c9b98fb21cd2a99",
+      "MainActivity.java": "7c9c5b2214141168fc4d58a2606ed3777da540fa74f4f0589432e0b528c35537",
+      "OverlayService.java": "45c08864e9576063f81478c922f94e0d4db0bb94d67cefaf2988a83f7c130f60",
+      "MonitorData.java": "26a81b89a3242229e766aa2622037eb63dbe3af1c9b49c02e49b7980ef32a83b"
+    },
+    "historicalV3ApkSha256": "8a01b590013161867e171f59f2b6ab8746a940a86c749163529958fb5615508b",
+    "physicalUpdateResult": "UNOBSERVED; same certificate/package and source persistence are verified, device installation/pairing retention was not exercised"
+  },
+  "checks": [
+    {
+      "name": "Pinned ECJ/API36 compilation and signed app/acceptance packaging",
+      "result": "PASS"
+    },
+    {
+      "name": "apksigner v2/v3 signatures and required existing production certificate",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual compiled native title helper compared with exact reviewed web helper",
+      "result": "PASS",
+      "cases": 32,
+      "sourceSha256": "6014e464cac8823c0161e3233013d923729ba3be64adf6ddf7208443a4004698"
+    },
+    {
+      "name": "Actual compiled native exportText/selected/formatted/totals methods on JVM",
+      "result": "PASS",
+      "checks": 13,
+      "coverage": "exact grid text, six cells, full-caption preservation, selected filter, ascending sort, empty grid, zero/missing, excluded totals, signed correction and misaligned-interval VPM",
+      "limit": "Schema-constrained host org.json adapters; not an Android runtime/UI result"
+    },
+    {
+      "name": "Public installer, v4 binary, latest alias, stored convenience APK, HEAD, exact historical v3/v2 route bytes",
+      "result": "PASS",
+      "command": "node --test tools-home/services/previewlock-api/gs-performance-download.test.mjs"
+    },
+    {
+      "name": "Missing signing files fail closed without creating a key or directory",
+      "result": "PASS"
+    },
+    {
+      "name": "Compile-only CI branch compiles app and instrumentation with absent signing files and leaves signed APK/receipt unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Build receipt exact source/APK hash readback, manifest/persistence invariants, shell syntax and diff whitespace",
+      "result": "PASS"
+    },
+    {
+      "name": "Updated actual Copy/Share/filter/sort/empty-grid instrumentation",
+      "result": "COMPILED_NOT_RUN"
+    }
+  ],
+  "limits": {
+    "androidRuntime": "UNOBSERVED: no existing adb/emulator executable or KVM in this environment; no SDK/emulator/license installation was performed",
+    "physicalSamsung": "UNOBSERVED",
+    "independentReview": "PENDING; creator is not independent reviewer"
+  },
+  "reproduction": {
+    "signedBuild": "tools-home/tools/gs-performance/android/build.sh (requires existing production signing files)",
+    "compileOnly": "GS_ANDROID_COMPILE_ONLY=1 tools-home/tools/gs-performance/android/build.sh",
+    "downloadTest": "node --test tools-home/services/previewlock-api/gs-performance-download.test.mjs",
+    "existingIsolatedRuntimeRunner": "bash tools-home/tools/gs-performance/android/run-acceptance.sh",
+    "hostHarness": "/tmp/gs-native-copy-check/com/grillsergeant/performance/NativeCopyHost.java",
+    "hostJsonAdapters": [
+      "/tmp/gs-native-copy-check/org/json/JSONObject.java",
+      "/tmp/gs-native-copy-check/org/json/JSONArray.java"
+    ],
+    "hostParityCases": "/tmp/gs-native-copy-check/host-check.json"
+  },
+  "changedFiles": {
+    ".github/workflows/gs-android-overlay.yml": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/.github/workflows/gs-android-overlay.yml",
+      "bytes": 4698,
+      "sha256": "1ac301603c638f64c3f4fed87d7513800540fa4ba27bc5a0384fd78bb57f0bca"
+    },
+    "tools-home/services/previewlock-api/gs-performance-download.test.mjs": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/services/previewlock-api/gs-performance-download.test.mjs",
+      "bytes": 3476,
+      "sha256": "d010c3d2b2db8b1339f5fa776461d64d3d4e37ce3071f776cba6e6af3d2f853e"
+    },
+    "tools-home/services/previewlock-api/gs-performance-route.mjs": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/services/previewlock-api/gs-performance-route.mjs",
+      "bytes": 33894,
+      "sha256": "2053e127f4b84aa9fe0027ada792692b829d201b63968aa0ce8cac10aa3222ab"
+    },
+    "tools-home/tools/gs-performance/android/README.md": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/README.md",
+      "bytes": 9632,
+      "sha256": "6e73dbc616a8c147c04ed8e58b314355604daaebb5cc606d6f298bd82d8ad3f3"
+    },
+    "tools-home/tools/gs-performance/android/app/src/androidTest/AndroidManifest.xml": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/androidTest/AndroidManifest.xml",
+      "bytes": 791,
+      "sha256": "5896e1ab2e9d91da8b2803e3ab9e1f8ee06a5e55b51e36517b8bb294951066ab"
+    },
+    "tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java",
+      "bytes": 11591,
+      "sha256": "301bf64339f4b11974ce9c31ca78085785557db4a76ac42ff229fb25ca241733"
+    },
+    "tools-home/tools/gs-performance/android/app/src/main/AndroidManifest.xml": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/main/AndroidManifest.xml",
+      "bytes": 2030,
+      "sha256": "78586476c2f0108f442702e92bc2227101b57dd0e1351ddf3a8ef433a9c4cab3"
+    },
+    "tools-home/tools/gs-performance/android/app/src/main/java/com/grillsergeant/performance/Api.java": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/main/java/com/grillsergeant/performance/Api.java",
+      "bytes": 3192,
+      "sha256": "487e763631e3f03843658439ceb176d8b71b29e676b59f387b3fc5328f799112"
+    },
+    "tools-home/tools/gs-performance/android/app/src/main/java/com/grillsergeant/performance/PerformancePage.java": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/main/java/com/grillsergeant/performance/PerformancePage.java",
+      "bytes": 14675,
+      "sha256": "6014e464cac8823c0161e3233013d923729ba3be64adf6ddf7208443a4004698"
+    },
+    "tools-home/tools/gs-performance/android/build.sh": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/build.sh",
+      "bytes": 6886,
+      "sha256": "530d00a9ddac16b4ac15991ae07ed7ec03b443cef58226f66227b3383f5c227b"
+    },
+    "tools-home/tools/gs-performance/android/ci-workflow-proposal.yml": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/ci-workflow-proposal.yml",
+      "bytes": 4359,
+      "sha256": "f0e779e53d1ebd76cb11bd2377f149949f75ead1f07ea41c840faa84bffdf1e8"
+    },
+    "tools-home/tools/gs-performance/android/dist/build-receipt.json": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/build-receipt.json",
+      "bytes": 5232,
+      "sha256": "2f2d4bba2466e881180ac504cb712e9b98339d1659c370ee128c03b38b53cef5"
+    },
+    "tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk",
+      "bytes": 49555,
+      "sha256": "b41084bdd165c094e91cb7b17590642458435162430d0c20b03f169b4cfaa6c8"
+    },
+    "tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk.idsig": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk.idsig",
+      "bytes": 6100,
+      "sha256": "14822159036ac051e62d7fffe915dbb7a0c100527612cb6deae34c3fa5cad392"
+    },
+    "tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk",
+      "bytes": 78227,
+      "sha256": "99fa0ec248f3c2ddef0fa258d45b0d499ba36d7fd13e975dfe769f888187193d"
+    },
+    "tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk.idsig": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk.idsig",
+      "bytes": 6100,
+      "sha256": "bd499b08929517bfbbc8554ed35a8bd5d8c7662251da29524ee22bc161d7ffa5"
+    },
+    "tools-home/tools/gs-performance/android/install.html": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/install.html",
+      "bytes": 4094,
+      "sha256": "31ffa8e5da7e0bad8134107e7836f1c8d5cda2b68dda16a417ff1ceb49175f72"
+    },
+    "tools-home/tools/gs-performance/android/run-acceptance.sh": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/run-acceptance.sh",
+      "bytes": 3298,
+      "sha256": "4dae6b7a8de156fbb30005a857f2d46522354928a1638acad39ce3c970e7a876"
+    },
+    "tools-home/tools/gs-performance/enhancements.mjs": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/enhancements.mjs",
+      "bytes": 14054,
+      "sha256": "a9c2d767eadb812fb965d3d524efd845c676461930b23d1f7fe775affbc7b387"
+    },
+    "tools-home/tools/gs-performance/gs-performance.apk": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/gs-performance.apk",
+      "bytes": 78227,
+      "sha256": "99fa0ec248f3c2ddef0fa258d45b0d499ba36d7fd13e975dfe769f888187193d"
+    },
+    "tools-home/tools/gs-performance/guide.html": {
+      "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/guide.html",
+      "bytes": 8755,
+      "sha256": "2a120e3d55b8a92bc17543a98e1e7c076171c058d21b4e721bf4bbccd0de0922"
+    }
+  },
+  "receiptSelfHash": "Excluded from changedFiles to avoid self-reference; bind this exact receipt separately in independent review."
+}

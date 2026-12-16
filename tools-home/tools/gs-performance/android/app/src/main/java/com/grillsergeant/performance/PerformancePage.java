@@ -60,7 +60,7 @@ final class PerformancePage {
         activity.setContentView(root);
         root.setOnApplyWindowInsetsListener((view, insets) -> { root.setPadding(dp(8), dp(8)+insets.getSystemWindowInsetTop(), dp(8), dp(8)+insets.getSystemWindowInsetBottom()); return insets; });
         TextView name = text("GS Performance",24); name.setTextColor(Color.rgb(255,220,0)); root.addView(name);
-        root.addView(text("GS-TOOL-PERFORMANCE · R3.0 · Central Time",11));
+        root.addView(text("GS-TOOL-PERFORMANCE · R3.1 · Central Time",11));
         LinearLayout actions = new LinearLayout(activity);
         actions.addView(button("Refresh", () -> load(true)), new LinearLayout.LayoutParams(0,dp(46),1));
         actions.addView(button("Copy", this::copy), new LinearLayout.LayoutParams(0,dp(46),1));
@@ -128,7 +128,21 @@ final class PerformancePage {
             activity.runOnUiThread(()->{busy=false;if(activity.isFinishing()||!active)return;if(clear)snapshot=new JSONObject();if(loaded!=null)snapshot=loaded;render();if(message!=null)status.setText(message+" · "+stamp(snapshot.optString("observedAtUtc")));});
         });
     }
-    private String exportText() { StringBuilder text=new StringBuilder("GS Performance · "+stamp(snapshot.optString("observedAtUtc"))+"\n");for(int i=0;i<6;i++)text.append(i>0?"\t":"").append(labels[i]);text.append('\n');ArrayList<JSONObject> list=selected();for(JSONObject r:list){for(int i=0;i<6;i++)text.append(i>0?"\t":"").append(formatted(r,i));text.append('\n');}String[] sums=totals(list);for(int i=0;i<6;i++)text.append(i>0?"\t":"").append(sums[i]);text.append("\nFacebook API Reel plays include replays; provider reporting may lag.\n");for(JSONObject r:list)if(r.optBoolean("excludedFromTotals",false)){text.append("Combined or unverified counts are excluded from TOTAL.\n");break;}return text.toString(); }
+    private static String copyTitle(String value) {
+        // Match the web grid's ECMAScript whitespace and Unicode-code-point limit.
+        for(String line:(value==null?"":value).split("\\r\\n?|\\n|\\u2028|\\u2029",-1)) {
+            String title=line.replaceAll("[\\s\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]+"," ").replaceAll("^ +| +$","");
+            if(!title.isEmpty())return title.codePointCount(0,title.length())>64?title.substring(0,title.offsetByCodePoints(0,63)).replaceAll(" +$","")+"…":title;
+        }
+        return "—";
+    }
+    private String exportText() {
+        StringBuilder text=new StringBuilder();for(int i=0;i<6;i++)text.append(i>0?"\t":"").append(labels[i]);
+        ArrayList<JSONObject> list=selected();
+        for(JSONObject r:list){text.append('\n');for(int i=0;i<6;i++)text.append(i>0?"\t":"").append(i==0?copyTitle(r.isNull("title")?null:r.optString("title","")):formatted(r,i));}
+        text.append('\n');String[] sums=totals(list);for(int i=0;i<6;i++)text.append(i>0?"\t":"").append(sums[i]);
+        return text.toString();
+    }
     private void copy(){ClipboardManager clipboard=(ClipboardManager)activity.getSystemService(Context.CLIPBOARD_SERVICE);clipboard.setPrimaryClip(ClipData.newPlainText("GS Performance",exportText()));Toast.makeText(activity,"Readings copied",Toast.LENGTH_SHORT).show();}
     private void share(){Intent intent=new Intent(Intent.ACTION_SEND);intent.setType("text/plain");intent.putExtra(Intent.EXTRA_TEXT,exportText());activity.startActivity(Intent.createChooser(intent,"Share performance readings"));}
     private void resizeColumn(int index,LinearLayout headings){SeekBar bar=new SeekBar(activity);bar.setMax(30);bar.setProgress(Math.round(weights[index]-7));new AlertDialog.Builder(activity).setTitle(labels[index]+" width").setView(bar).setPositiveButton("Apply",(dialog,which)->{float requested=bar.getProgress()+7,change=Math.max(7-weights[index],Math.min(weights[index+1]-7,requested-weights[index]));weights[index]+=change;weights[index+1]-=change;JSONArray saved=new JSONArray();for(float w:weights)saved.put((Object)Float.valueOf(w));prefs.edit().putString("fullColumnWidths",saved.toString()).apply();for(int i=0;i<6;i++)headings.getChildAt(i).setLayoutParams(new LinearLayout.LayoutParams(0,dp(32),weights[i]));render();}).setNegativeButton("Cancel",null).show();}

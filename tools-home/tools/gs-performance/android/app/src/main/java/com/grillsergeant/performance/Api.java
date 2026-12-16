@@ -22,7 +22,7 @@ final class Api {
         connection.setConnectTimeout(15000); connection.setReadTimeout(path.endsWith("/refresh")?90000:20000);
         connection.setInstanceFollowRedirects(false); connection.setRequestMethod(method);
         connection.setRequestProperty("Accept", "application/json");
-        connection.setRequestProperty("User-Agent", "GS-Performance/3.0 (Android)");
+        connection.setRequestProperty("User-Agent", "GS-Performance/3.1 (Android)");
         if (token != null) connection.setRequestProperty("Authorization", "Bearer " + token);
         try {
             if (body != null) {

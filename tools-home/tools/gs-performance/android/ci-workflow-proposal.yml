@@ -39,6 +39,7 @@ jobs:
       - name: Recompile in isolated scratch copy; preserve committed APKs
         env:
           GS_ANDROID_BUILD_DIR: ${{ runner.temp }}/gs-android-build
+          GS_ANDROID_COMPILE_ONLY: '1'
         run: |
           cp -a tools-home/tools/gs-performance/android "${{ runner.temp }}/gs-android-compile-copy"
           "${{ runner.temp }}/gs-android-compile-copy/build.sh"

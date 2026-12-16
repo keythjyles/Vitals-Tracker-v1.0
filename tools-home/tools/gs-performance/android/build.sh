@@ -33,15 +33,17 @@ GS_ANDROID_PLATFORM="$GS_ANDROID_CACHE/sdk/platforms/android-36/android.jar"
 GS_ANDROID_KEYSTORE="${GS_ANDROID_KEYSTORE:-$GS_ANDROID_CACHE/private-signing/gs-performance-live.p12}"
 GS_ANDROID_KEY_PASSWORD_FILE="${GS_ANDROID_KEY_PASSWORD_FILE:-$GS_ANDROID_CACHE/private-signing/password.txt}"
 GS_ANDROID_KEY_ALIAS="${GS_ANDROID_KEY_ALIAS:-gs-performance-live}"
-if [[ ! -f "$GS_ANDROID_KEYSTORE" ]]; then
-    mkdir -p "$(dirname -- "$GS_ANDROID_KEYSTORE")" "$(dirname -- "$GS_ANDROID_KEY_PASSWORD_FILE")"
-    chmod 700 "$(dirname -- "$GS_ANDROID_KEYSTORE")"
-    if [[ ! -f "$GS_ANDROID_KEY_PASSWORD_FILE" ]]; then
-        python3 -c 'import secrets; print(secrets.token_urlsafe(36))' > "$GS_ANDROID_KEY_PASSWORD_FILE"
-        chmod 600 "$GS_ANDROID_KEY_PASSWORD_FILE"
+GS_ANDROID_COMPILE_ONLY="${GS_ANDROID_COMPILE_ONLY:-0}"
+if [[ "$GS_ANDROID_COMPILE_ONLY" != 1 ]]; then
+    if [[ ! -f "$GS_ANDROID_KEYSTORE" || ! -f "$GS_ANDROID_KEY_PASSWORD_FILE" ]]; then
+        printf '%s\n' 'Update signing requires the existing production keystore and password file; no replacement key will be created.' >&2
+        exit 1
     fi
-    keytool -genkeypair -alias "$GS_ANDROID_KEY_ALIAS" -keystore "$GS_ANDROID_KEYSTORE" -storetype PKCS12 -storepass:file "$GS_ANDROID_KEY_PASSWORD_FILE" -keypass:file "$GS_ANDROID_KEY_PASSWORD_FILE" -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=Grill Sergeant Private Installation,O=GS,C=US' >/dev/null 2>&1
-    chmod 600 "$GS_ANDROID_KEYSTORE"
+    GS_ANDROID_CERTIFICATE_SHA256="$(keytool -exportcert -alias "$GS_ANDROID_KEY_ALIAS" -keystore "$GS_ANDROID_KEYSTORE" -storepass:file "$GS_ANDROID_KEY_PASSWORD_FILE" 2>/dev/null | sha256sum | cut -d ' ' -f1)"
+    if [[ "$GS_ANDROID_CERTIFICATE_SHA256" != 9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d ]]; then
+        printf '%s\n' 'Signing certificate does not match the installed GS Performance production identity.' >&2
+        exit 1
+    fi
 fi
 build_apk() {
     local variant="$1" manifest="$2" sources="$3" classpath="$4" name="$5"
@@ -65,19 +67,25 @@ with zipfile.ZipFile(p/'resources.apk','a',compression=zipfile.ZIP_STORED) as z:
  for dex in sorted((p/'dex').glob('*.dex')):z.write(dex,dex.name)
 PY
     "$GS_ANDROID_TOOLS/zipalign" -f -p 4 "$stage/resources.apk" "$stage/aligned.apk"
+    if [[ "$GS_ANDROID_COMPILE_ONLY" == 1 ]]; then
+        printf '%s\n' "Compiled and aligned without signing: $variant"
+        return
+    fi
     "$GS_ANDROID_TOOLS/apksigner" sign --ks "$GS_ANDROID_KEYSTORE" --ks-key-alias "$GS_ANDROID_KEY_ALIAS" --ks-pass "file:$GS_ANDROID_KEY_PASSWORD_FILE" --out "$GS_ANDROID_SOURCE/dist/$name" "$stage/aligned.apk"
     "$GS_ANDROID_TOOLS/apksigner" verify --verbose --print-certs "$GS_ANDROID_SOURCE/dist/$name" > "$stage/signature.txt"
     printf '%s\n' "Built and signature-verified: $name"
 }
-build_apk app "$GS_ANDROID_SOURCE/app/src/main/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/main/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM" gs-performance-v3.apk
-build_apk acceptance "$GS_ANDROID_SOURCE/app/src/androidTest/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/androidTest/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM:$GS_ANDROID_CACHE/out/app/classes" gs-performance-acceptance-v3.apk
+build_apk app "$GS_ANDROID_SOURCE/app/src/main/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/main/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM" gs-performance-v4.apk
+build_apk acceptance "$GS_ANDROID_SOURCE/app/src/androidTest/AndroidManifest.xml" "$GS_ANDROID_SOURCE/app/src/androidTest/java/com/grillsergeant/performance" "$GS_ANDROID_PLATFORM:$GS_ANDROID_CACHE/out/app/classes" gs-performance-acceptance-v4.apk
+if [[ "$GS_ANDROID_COMPILE_ONLY" == 1 ]]; then exit 0; fi
+cp "$GS_ANDROID_SOURCE/dist/gs-performance-v4.apk" "$GS_ANDROID_SOURCE/../gs-performance.apk"
 python3 - <<'PY'
 import hashlib,json,os,pathlib,subprocess
 src=pathlib.Path(os.environ['GS_ANDROID_SOURCE']);cache=pathlib.Path(os.environ['GS_ANDROID_CACHE'])
 files={str(p.relative_to(src)):{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in sorted(src.rglob('*')) if p.is_file() and p.suffix not in ['.apk','.idsig'] and 'dist' not in p.parts}
 apks={p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in sorted((src/'dist').glob('*.apk'))}
 signature=(cache/'out/app/signature.txt').read_text()
-record={'schema':'GS-Android-Build-3','targetSdk':36,'minSdk':26,'version':'3.0','builder':'Pinned ECJ + official Android SDK aapt2/D8/apksigner','sources':files,'apks':apks,'signatureVerification':signature,'runtimeAcceptance':'NOT_RUN by build; separate actual emulator/device receipt required','physicalSamsungAcceptance':'NOT_RUN','signingKey':'Private external build cache; never commit signing files or password'}
+record={'schema':'GS-Android-Build-4','targetSdk':36,'minSdk':26,'version':'3.1','versionCode':4,'applicationId':'com.grillsergeant.performance.live','builder':'Pinned ECJ + official Android SDK aapt2/D8/apksigner','sources':files,'apks':apks,'signatureVerification':signature,'runtimeAcceptance':'NOT_RUN by build; separate actual emulator/device receipt required','physicalSamsungAcceptance':'NOT_RUN','signingKey':'Existing production certificate required; private external build cache; never commit signing files or password'}
 (src/'dist/build-receipt.json').write_text(json.dumps(record,indent=2)+'\n')
 print(json.dumps(apks,indent=2))
 PY
