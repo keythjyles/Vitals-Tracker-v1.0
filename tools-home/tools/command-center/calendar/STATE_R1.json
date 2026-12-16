@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1044,
+  "revision": 1045,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39328,6 +39328,56 @@
         "spending": 0
       },
       "rollback": "Remove only this appended note with fresh CAS, preserve unrelated records, original claim and monotonic revision."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T221851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "observedAt": "2026-12-16T22:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "1fcd9e1a682a1448a15f92fa65d7ac3e83f4f982",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T21:23:26.000Z",
+      "heldLaterSlots": 53,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Read current GitHub policy, catalog and delivery/thumbnail/narration procedures; applied original-effect reconciliation, existing identity, FB/IG scope, release and spending holds. Live Command hash unavailable; no board acknowledgment or media completion claimed.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "returnedEvents": 25,
+        "noNextPages": true,
+        "ownContractMatched": true,
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "coordinatorBarrier": "RECONCILE",
+        "dispatch": "WITHHELD: unresolved original effects and previous inline-only route",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2617.664,
+        "privateCheckpoint": "Original effect journal not located. Conditional private write rejected FAILED_PRECONDITION; exact ID absent on fresh readback. Sanitized recovery-only fallback; no private source content included.",
+        "improvementStateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "activeChange": null,
+        "commercial": "Existing milestone source revisions unchanged; no new commercial gate acceptance.",
+        "efficiency": "25 GitHub file reads before this write, 15 distinct paths, 10 repeats including CAS; observed state 2058861 characters. Work credit consumption unknown.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing coordinator reconcile original effects; highest value durable per-claim receipt finalization independent of Docs, then revision-indexed retrieval. Independent review before rollout. No new claim or competing rollout.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact appended note with fresh CAS, retain original claims, unrelated records and monotonic revision."
     }
   ],
   "targetDispatches": {
