@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 117,
+  "revision": 118,
   "activeChange": "GS-PERFORMANCE-APP-RELEASE-20261216-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1137,7 +1137,7 @@
       "problemRef": "Final source/consumer correction to GS-PERF-FB-SOURCE-20261215-313DA3F8. Original metrics/grant and actual live5min remain OPEN.",
       "observedAt": "2026-12-16T07:05:25.978Z",
       "leaseUntil": "2026-12-16T11:05:25.978Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -1168,6 +1168,28 @@
             "reviewerId": "/root/grid_reviewer",
             "sourceCommit": "a37b526a9804404b98f884c503c6d9e2b5893fd4",
             "scope": "Independent finalexact source plus current hosted phonebrowser, inherited unchangednative evidence; no realMetaAPI acceptance implied."
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-16T07:10:50.142Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/grid_reviewer",
+              "sha256": "5899d5dc066ac252576541ece60e60f5e3217f1efcdb569f1f14ef7f9e78134d",
+              "result": "PASS",
+              "reviewRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_APP_R7_INDEPENDENT_REVIEW_313DA3F8.json;8863cc2d8023549f4729ac8876ee2e25f92223567080ae744781abcdf68eae78",
+              "limits": [],
+              "acceptedScope": "Exact code/browser/native/download only. ActualMeta/Page/sustainedlive5min/physicalSamsung/paidhosting remain separatelyOPEN."
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "5899d5dc066ac252576541ece60e60f5e3217f1efcdb569f1f14ef7f9e78134d",
+              "evidenceRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_APP_RELEASE_R7_EVIDENCE_313DA3F8.json;run49740317359 528service/16browser checks, inherited unchanged native49736640816"
+            },
+            "canaryTarget": "Current local isolated source and real HTTP download fixture tests; no production provider grant or new service.",
+            "effectIntentRef": "GS_PERFORMANCE_APP_RELEASE_R7_EVIDENCE_313DA3F8.json#canaryIntent"
           }
         }
       ],
