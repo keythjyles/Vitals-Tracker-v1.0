@@ -1,0 +1,556 @@
+{
+  "recipe": {
+    "schema": "GS-Exact-Parent-Reframe-1",
+    "recipeNumber": 4,
+    "productionName": "Earn my love",
+    "artifactKind": "REFRAME_OF_ACCEPTED_MASTER",
+    "immutableRoot": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9"
+    },
+    "actualParent": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9"
+    },
+    "sourcePerformance": {
+      "name": "26833.mp4",
+      "bytes": 61817224,
+      "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+    },
+    "output": {
+      "name": "4_3_26765.mp4",
+      "bytes": 29685542,
+      "sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4"
+    },
+    "scope": "Owner accepts picture composition and requests only final face lower and to the right. Same uninterrupted push, timing, performance, narration and duration. No card.",
+    "authorization": "Keyth current conversation, accepted3_26765 composition and screenshot26844.jpg red down/right arrow; correct final A-roll crop only.",
+    "screenshotLibraryId": "libfile_fde3_f-db96d95986488191bc5f8dafba9e398d_9675f61bc11081918e656e6e56c81630",
+    "unchangedPicture": {
+      "sequenceIn": 0,
+      "sequenceOut": 10.16,
+      "frames": 254,
+      "method": "Original accepted video packets copied, no re-encode."
+    },
+    "correctedPicture": {
+      "sequenceIn": 10.16,
+      "sequenceOut": 16.96,
+      "sourceIn": 10.16,
+      "sourceOut": 16.96,
+      "frames": 170,
+      "zoom": [
+        1.22,
+        1.62
+      ],
+      "oldCropAnchorNative": [
+        540,
+        510
+      ],
+      "newCropAnchorNative": [
+        440,
+        120
+      ],
+      "sourceEyeFocusApproxNative": [
+        540,
+        510
+      ],
+      "imageShiftAtShotStartRightDown": [
+        22,
+        85.8
+      ],
+      "imageShiftAtShotEndRightDown": [
+        62,
+        241.8
+      ],
+      "note": "Framing repositions the face; continuing zoom grows at the identical linear rate. No speed change, padding or freeze."
+    },
+    "audio": "Entire accepted master audio stream-copied unchanged.",
+    "fps": 25,
+    "width": 1080,
+    "height": 1920,
+    "frames": 424,
+    "durationSeconds": 16.96,
+    "commands": [
+      [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "warning",
+        "-i",
+        "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/3_26765.mp4",
+        "-map",
+        "0:v:0",
+        "-c",
+        "copy",
+        "-frames:v",
+        "254",
+        "-an",
+        "-movflags",
+        "+faststart",
+        "/workspace/scratch/1e8018be610c/standalone_edit/final_crop_R4/accepted_prefix.mp4"
+      ],
+      [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "warning",
+        "-threads",
+        "4",
+        "-i",
+        "/workspace/scratch/1e8018be610c/upload/26833.mp4",
+        "-filter_threads",
+        "2",
+        "-vf",
+        "trim=start_frame=254:end_frame=424,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1.220000000+(1.620000000-1.220000000)*on/169':x='880-880/zoom':y='240-240/zoom':d=1:s=1080x1920:fps=25,setsar=1,format=yuv420p",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-r",
+        "25",
+        "-fps_mode",
+        "cfr",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-threads",
+        "4",
+        "-movflags",
+        "+faststart",
+        "/workspace/scratch/1e8018be610c/standalone_edit/final_crop_R4/reframed_tail.mp4"
+      ],
+      [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "warning",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "/workspace/scratch/1e8018be610c/standalone_edit/final_crop_R4/concat.txt",
+        "-i",
+        "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/3_26765.mp4",
+        "-map",
+        "0:v:0",
+        "-map",
+        "1:a:0",
+        "-c",
+        "copy",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart",
+        "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/4_3_26765.mp4"
+      ]
+    ],
+    "reviewStatus": "PENDING_INDEPENDENT_EXACT_VERSION_REVIEW"
+  },
+  "lineage": {
+    "schema": "GS-Editorial-Master-Lineage-1",
+    "productionName": "Earn my love",
+    "artifactKind": "EDITORIAL_CUT_NEW_MASTER",
+    "immutableMaster": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+      "relativePath": "3_26765.mp4"
+    },
+    "permanentProviderFamily": {
+      "provider": "Google Drive",
+      "folderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "folderName": "Earn my love",
+      "parentFolderId": "12jeR5dPBuQr_XJet_wTiDqHzIKr3KhFy"
+    },
+    "editorialOrigins": [
+      {
+        "name": "26765.mp4",
+        "bytes": 21474832,
+        "sha256": "4322990f94794ef5ea2b7dd969e52c7c8cb3d17704cd1558ff999cbba77258ae"
+      },
+      {
+        "name": "26784.mp4",
+        "bytes": 6028433,
+        "sha256": "feff5af46a9cf5a93ef6de3963a951d4d91a46612e6920358645ef2af515d7ea"
+      },
+      {
+        "name": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "bytes": 12283194,
+        "sha256": "c58003553bf071c77ec85b9c1855fc75e08b1da26fedca0d20d00e29271faa98"
+      },
+      {
+        "name": "26833.mp4",
+        "bytes": 61817224,
+        "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+      }
+    ],
+    "assemblyPlan": {
+      "name": "3_26765.recipe.json",
+      "bytes": 6315,
+      "sha256": "10a10f7347f12d0cd18198064adefd5565bfefb8aef0e7cb3b962ca1e2125bd2",
+      "relativePath": "recipes/3_26765.recipe.json"
+    },
+    "sourceLibraryRefs": {
+      "26765.mp4": "libfile_fde3_f-1f81fe4c632c8191b0b1eb3df5a71516_9675f61bc11081918e656e6e56c81630",
+      "26784.mp4": "libfile_fde3_f-3da8430a42a8819180aa2284058a5bd9_9675f61bc11081918e656e6e56c81630",
+      "26833.mp4": "libfile_fde3_f-9fba43012ed88191ad4722714a9fba7c_9675f61bc11081918e656e6e56c81630",
+      "Coach_Hank_Father_Son_Montage_No_Graphics.mp4": "libfile_fde3_f-9b09ae1699608191ae20e395f4171fe0_9675f61bc11081918e656e6e56c81630"
+    },
+    "authorization": "Keyth in current conversation: use supplied warmer26833 take and constant straight push-in between his eyes for every A-roll scene; prior directions remove card and finish on Hank.",
+    "historicalRoughVersionsRetained": [
+      "Earn_My_Love_Prison_Preview_R1.mp4",
+      "Earn_My_Love_Prison_Preview_R2.mp4"
+    ],
+    "preservation": "Root source, source assets, output and historical rough previews retained unchanged. This materially restructured cut establishes a new master; future direct derivatives bind its exact9e1ceb21 hash. No active files or containing folder trashed.",
+    "derivatives": [
+      {
+        "recipeNumber": 4,
+        "actualParent": {
+          "name": "3_26765.mp4",
+          "bytes": 30009582,
+          "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9"
+        },
+        "sourcePerformance": {
+          "name": "26833.mp4",
+          "bytes": 61817224,
+          "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+        },
+        "output": {
+          "name": "4_3_26765.mp4",
+          "bytes": 29685542,
+          "sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4"
+        },
+        "recipe": {
+          "path": "recipes/4_3_26765.recipe.json",
+          "sha256": "8c67c80738526f3db3c9a201ef50cd862d6714015dcedb55c23662187fdb09ff"
+        },
+        "authorization": "Keyth current conversation, accepted3_26765 composition and screenshot26844.jpg red down/right arrow; correct final A-roll crop only.",
+        "reviewRef": "delivery_receipts/4_3_26765_independent_review.json",
+        "deliveryReceiptRef": "delivery_receipts/4_drive_delivery_receipt.json"
+      }
+    ]
+  },
+  "review": {
+    "schema": "GS-Independent-Targeted-Reframe-Review-1",
+    "reviewedAtUtc": "2026-12-16T20:17:53.874Z",
+    "reviewerTask": "/root/review_recovered_montage",
+    "scope": "Targeted check of the owner's final-shot down/right crop correction only. Earlier accepted edit and its reviews retained; no full montage re-review, provider action, media generation or board write.",
+    "verdict": "PASS_WITH_STATED_LIMITS",
+    "artifact": {
+      "name": "4_3_26765.mp4",
+      "bytes": 29685542,
+      "sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4"
+    },
+    "recipe": {
+      "path": "recipes/4_3_26765.recipe.json",
+      "sha256": "8c67c80738526f3db3c9a201ef50cd862d6714015dcedb55c23662187fdb09ff"
+    },
+    "acceptedParent": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9"
+    },
+    "classification": "Direct reframe derivative of the accepted 3_26765 master, as specified by current recipe actualParent and immutableRoot.",
+    "framing": {
+      "inspectedOutputSeconds": [
+        10.12,
+        10.16,
+        13.52,
+        16.92
+      ],
+      "comparisonParentSeconds": [
+        16.92
+      ],
+      "result": "Final-shot face is visibly lower and farther right than accepted R3. More space above the cap and readable cap lettering improve headroom. Both eyes, mouth and beard remain readable inside the 9:16 frame; outer cap/beard/shoulder edges retain the expected close-up crop.",
+      "push": "Recipe retains positive linear zoom 1.22 to 1.62 at the same source/sequence times. Start/mid/end samples show continued inward enlargement with the requested down/right repositioning; no reversal or extra hold identified.",
+      "join": "10.12s park frame to 10.16s Hank frame is clean, with no card, dissolve contamination or visual blank.",
+      "ending": "Last picture frame at16.92s remains Hank; no end card.",
+      "routineFixes": []
+    },
+    "technicalVerification": {
+      "r4_decoded_video_frame_count": 424,
+      "r3_comparison_prefix_frames": 254,
+      "first254_decoded_frames_identical": true,
+      "first254_full_framemd5_rows_identical": true,
+      "decoded_video_pts_ticks": {
+        "first": 0,
+        "last": 423,
+        "contiguous_424": true
+      },
+      "decoded_audio_bytes_each": 6513288,
+      "decoded_audio_sha256_each": "22136e99ead691eb8b7017a6e0310f69467689d630332c353dbeb8453256a16d",
+      "decoded_audio_byte_for_byte_identical": true,
+      "full_video_decode_error_output": "",
+      "audio_decode_error_output": "",
+      "all_decode_processes_successful": true
+    },
+    "timing": {
+      "decodedVideoFrames": 424,
+      "fps": 25,
+      "pictureDurationSeconds": 16.96,
+      "containerDurationSeconds": 16.962,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "correctedSequence": [
+        10.16,
+        16.96
+      ],
+      "unchangedPrefix": [
+        0,
+        10.16
+      ]
+    },
+    "preservation": {
+      "first254DecodedFrames": "Byte-content identity confirmed through equal per-frame decoded hashes and equal framemd5 rows.",
+      "entireDecodedAudio": "Byte-for-byte identical to accepted R3; 6513288 stereo48kHz float32 bytes; SHA25622136e99ead691eb8b7017a6e0310f69467689d630332c353dbeb8453256a16d.",
+      "previousReview": "delivery_receipts/3_26765_independent_review.json retained unchanged.",
+      "previousMetadataAddendum": "delivery_receipts/3_26765_metadata_delivery_addendum.json retained unchanged."
+    },
+    "readiness": "Corrected R4 is ready for the requested crop revision. No blocking or routine correction identified.",
+    "limitations": [
+      "Targeted timestamped-frame inspection; perceived full-speed motion smoothness was not auditioned.",
+      "Audio identity verified numerically, without a listening assessment.",
+      "Full 9:16 framing inspected; physical phone playback and live platform interface overlays remain unobserved."
+    ]
+  },
+  "technical": {
+    "schema": "GS-Reframe-Technical-1",
+    "parentSha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9",
+    "outputSha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4",
+    "outputBytes": 29685542,
+    "acceptedPrefixFrames": 254,
+    "acceptedPrefixDecodedFrameHashesIdentical": true,
+    "acceptedPrefixFrameHashSha256": "143c6ad4e3ab2b13137bb02ad5454143c45445d27ad8f31460f26409255ff689",
+    "completeDecodedAudioByteIdentical": true,
+    "audioPcmSha256": "6b5d5702e874d57f197851905c71da2b83eae5a15855931f017a51cf6f2a7a91",
+    "audioPcmBytes": 3256644,
+    "fullDecodeReturncode": 0,
+    "decodeErrors": "",
+    "metadata": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuv420p",
+          "level": 40,
+          "color_range": "tv",
+          "color_space": "smpte170m",
+          "color_transfer": "iec61966-2-1",
+          "color_primaries": "bt709",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "refs": 1,
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1",
+          "time_base": "1/12800",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 217088,
+          "duration": "16.960000",
+          "bit_rate": "13806116",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "424",
+          "extradata_size": 51,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "vendor_id": "[0][0][0][0]"
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 814176,
+          "duration": "16.962000",
+          "bit_rate": "189485",
+          "nb_frames": "796",
+          "extradata_size": 2,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler",
+            "vendor_id": "[0][0][0][0]"
+          }
+        }
+      ],
+      "format": {
+        "filename": "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/4_3_26765.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "16.962000",
+        "size": "29685542",
+        "bit_rate": "14000963",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf61.7.103"
+        }
+      }
+    },
+    "physicalAndroid": "UNOBSERVED"
+  },
+  "delivery": {
+    "schema": "GS-Media-Delivery-Receipt-1",
+    "observedAt": "2026-12-16T20:18:54.824Z",
+    "state": "CORRECTED_EDIT_REVIEW_COPY_SAVED",
+    "output": {
+      "name": "4_3_26765.mp4",
+      "bytes": 29685542,
+      "sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4"
+    },
+    "actualParent": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9"
+    },
+    "productionFamily": {
+      "name": "Earn my love",
+      "providerFolderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "providerAncestorFolderIds": [
+        "12jeR5dPBuQr_XJet_wTiDqHzIKr3KhFy"
+      ]
+    },
+    "provider": {
+      "fileId": "1D6XvRRidyYniqOenArilWtz7nJVuRG_-",
+      "folderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "url": "https://drive.google.com/file/d/1D6XvRRidyYniqOenArilWtz7nJVuRG_-/view?usp=drivesdk",
+      "sizeReadback": "29685542",
+      "sha256Readback": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4"
+    },
+    "activeFolderVerified": true,
+    "trashed": false,
+    "trashEvidence": "Live Drive normal MyDrive > Download > Earn my love folder; exact4_3_26765.mp4 selected; toolbar offered Move to trash. No Trash/delete action taken.",
+    "recipientRole": "CONNECTED_OWNER",
+    "downloadAllowed": true,
+    "downloadPermissionEvidence": "Same owner account; get_file_metadata owner permission; list_folder can_download:true. Native viewer Download control available; private-to-only-me sharing.",
+    "downloadTest": {
+      "surface": "Connected-owner exact Drive file raw-download route",
+      "result": "COMPLETE_MATCH",
+      "bytes": 29685542,
+      "sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4",
+      "localTestPath": "standalone_edit/final_crop_R4/4_3_26765_Drive_download_test.mp4"
+    },
+    "nativePlayback": {
+      "observed": "Processing for playback; Download available",
+      "scope": "No native completed-download or playback success claimed."
+    },
+    "physicalAndroid": {
+      "status": "UNOBSERVED"
+    },
+    "library": {
+      "operation": "replace_library_file",
+      "status": "succeeded",
+      "path": "/4_3_26765.mp4",
+      "file_id": "file_000000005b1881f69cd12139c4de95a7",
+      "library_file_id": "libfile_fde3_f-3accea70c7348191a87a065ebe14d37b_9675f61bc11081918e656e6e56c81630",
+      "file_name": "4_3_26765.mp4",
+      "current_version_number": 3,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "3"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "video/mp4",
+      "library_artifact_type": "other",
+      "file_size_bytes": 29685542,
+      "external_connectors_accessed": false
+    },
+    "sharing": "Private owner only; no sharing or permission changes.",
+    "publication": "NOT_SCHEDULED_OR_PUBLISHED",
+    "preservation": "Accepted master, prior provider copy and source performance retained. First254 decoded frames and complete audio identical to parent. Only final crop corrected.",
+    "reviewRef": "delivery_receipts/4_3_26765_independent_review.json"
+  },
+  "rendererSource": "from pathlib import Path\nimport hashlib\nimport json\nimport subprocess\n\nROOT = Path('/workspace/scratch/1e8018be610c')\nFAMILY = ROOT / 'productions/26765_Five_Things'\nWORK = ROOT / 'standalone_edit/final_crop_R4'\nWORK.mkdir(parents=True, exist_ok=True)\nmaster = FAMILY / '3_26765.mp4'\ntake = ROOT / 'upload/26833.mp4'\noutput = FAMILY / '4_3_26765.mp4'\nprefix, tail = WORK / 'accepted_prefix.mp4', WORK / 'reframed_tail.mp4'\nassert not output.exists(), 'Preserve immutable existing output.'\n\ndef run(cmd):\n    subprocess.run(cmd, check=True)\n\ndef identity(p):\n    return {'name': p.name, 'bytes': p.stat().st_size,\n            'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}\n\ndef probe(p):\n    return json.loads(subprocess.run(['ffprobe','-v','error','-show_streams',\n                                    '-show_format','-of','json',str(p)],\n                                   capture_output=True,text=True,check=True).stdout)\n\nassert identity(master)['sha256'] == '9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9'\nassert identity(take)['sha256'] == '4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22'\n\n# Final shot starts on the existing closed-GOP keyframe at frame254.\n# Preserve every accepted prefix video packet and the complete audio track.\nprefix_cmd = ['ffmpeg','-y','-v','warning','-i',str(master),'-map','0:v:0',\n              '-c','copy','-frames:v','254','-an','-movflags','+faststart',str(prefix)]\nrun(prefix_cmd)\nprefix_info = probe(prefix)\nassert int(prefix_info['streams'][0]['nb_frames']) == 254, prefix_info\nassert abs(float(prefix_info['streams'][0]['duration']) - 10.16) < .001\n\n# Same zoom progression and source timing; reduce the crop origin to move\n# the visible face down/right. At1.62x this adds62px right and242px down\n# compared with the accepted ending, without padding or an artificial freeze.\nfilter_text = (\n    'trim=start_frame=254:end_frame=424,setpts=PTS-STARTPTS,'\n    'scale=2160:3840:flags=lanczos,'\n    \"zoompan=z='1.220000000+(1.620000000-1.220000000)*on/169':\"\n    \"x='880-880/zoom':y='240-240/zoom':d=1:s=1080x1920:fps=25,\"\n    'setsar=1,format=yuv420p'\n)\ntail_cmd = ['ffmpeg','-y','-v','warning','-threads','4','-i',str(take),\n            '-filter_threads','2','-vf',filter_text,'-an','-map_metadata','-1',\n            '-r','25','-fps_mode','cfr','-c:v','libx264','-preset','fast',\n            '-crf','18','-pix_fmt','yuv420p','-threads','4',\n            '-movflags','+faststart',str(tail)]\nprint(json.dumps({'render':'final shot only','sourceFrames':[254,424],\n                  'finalImageShiftRightDown':[62,241.8]}),flush=True)\nrun(tail_cmd)\ntail_info = probe(tail)\nassert int(tail_info['streams'][0]['nb_frames']) == 170, tail_info\n\nconcat_file = WORK / 'concat.txt'\nconcat_file.write_text(f\"file '{prefix}'\\nduration 10.160000\\nfile '{tail}'\\n\")\njoin_cmd = ['ffmpeg','-y','-v','warning','-f','concat','-safe','0','-i',str(concat_file),\n            '-i',str(master),'-map','0:v:0','-map','1:a:0','-c','copy',\n            '-map_metadata','-1','-movflags','+faststart',str(output)]\nrun(join_cmd)\ninfo = probe(output)\nassert int(info['streams'][0]['nb_frames']) == 424, info\nassert info['streams'][0]['r_frame_rate'] == '25/1', info\n\nrecipe = {\n    'schema':'GS-Exact-Parent-Reframe-1','recipeNumber':4,\n    'productionName':'Earn my love','artifactKind':'REFRAME_OF_ACCEPTED_MASTER',\n    'immutableRoot':identity(master),'actualParent':identity(master),\n    'sourcePerformance':identity(take),'output':identity(output),\n    'scope':'Owner accepts picture composition and requests only final face lower and to the right. Same uninterrupted push, timing, performance, narration and duration. No card.',\n    'authorization':'Keyth current conversation, accepted3_26765 composition and screenshot26844.jpg red down/right arrow; correct final A-roll crop only.',\n    'screenshotLibraryId':'libfile_fde3_f-db96d95986488191bc5f8dafba9e398d_9675f61bc11081918e656e6e56c81630',\n    'unchangedPicture':{'sequenceIn':0,'sequenceOut':10.16,'frames':254,\n                        'method':'Original accepted video packets copied, no re-encode.'},\n    'correctedPicture':{'sequenceIn':10.16,'sequenceOut':16.96,\n                        'sourceIn':10.16,'sourceOut':16.96,'frames':170,\n                        'zoom':[1.22,1.62],'oldCropAnchorNative':[540,510],\n                        'newCropAnchorNative':[440,120],\n                        'sourceEyeFocusApproxNative':[540,510],\n                        'imageShiftAtShotStartRightDown':[22,85.8],\n                        'imageShiftAtShotEndRightDown':[62,241.8],\n                        'note':'Framing repositions the face; continuing zoom grows at the identical linear rate. No speed change, padding or freeze.'},\n    'audio':'Entire accepted master audio stream-copied unchanged.',\n    'fps':25,'width':1080,'height':1920,'frames':424,'durationSeconds':16.96,\n    'commands':[prefix_cmd,tail_cmd,join_cmd],\n    'reviewStatus':'PENDING_INDEPENDENT_EXACT_VERSION_REVIEW'\n}\nrecipe_path = FAMILY / 'recipes/4_3_26765.recipe.json'\nrecipe_path.write_text(json.dumps(recipe,indent=2)+'\\n')\nprint(json.dumps({'output':str(output),**identity(output),\n                  'recipe':identity(recipe_path)}),flush=True)\n"
+}
