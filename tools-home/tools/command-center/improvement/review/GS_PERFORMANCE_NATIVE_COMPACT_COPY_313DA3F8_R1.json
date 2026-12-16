@@ -1,0 +1,68 @@
+{
+  "schema": "GS-Independent-Native-Compact-Copy-Review-1",
+  "reviewer": "temporary independent reviewer /root/grid_reviewer; no permanent identity adopted",
+  "atUtc": "2026-12-16T13:17:43.144622+00:00",
+  "status": "PASS_EXACT_SOURCE_BINARY_AND_HOST_CHECKS__ANDROID_RUNTIME_OPEN",
+  "baseline": "a18d7657a6d3073410766ca03efdf769c0cfbf11",
+  "worktree": "/workspace/scratch/f63b6c308200/performance-native-copy",
+  "creatorReceipt": {
+    "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/compact-copy-v4-checks.json",
+    "sha256": "2fc1761c3045d91ede9ea2c8d5cb13c65362988f566d964cbccc888044561978",
+    "entriesVerified": 21,
+    "receiptSeparate": true
+  },
+  "apk": {
+    "sha256": "99fa0ec248f3c2ddef0fa258d45b0d499ba36d7fd13e975dfe769f888187193d",
+    "bytes": 78227,
+    "package": "com.grillsergeant.performance.live",
+    "versionCode": 4,
+    "versionName": "3.1",
+    "signatureVerification": "Independent apksigner verify PASS: v2 and v3; one signer",
+    "certificateSha256": "9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d"
+  },
+  "independentChecks": [
+    {
+      "check": "Every changed source/artifact hash plus creator receipt",
+      "result": "PASS",
+      "entries": 22
+    },
+    {
+      "check": "Fresh pinned ECJ compilation and D8 byte-for-byte signed APK classes.dex equality",
+      "result": "PASS",
+      "evidence": "/workspace/scratch/f63b6c308200/native-copy-independent-check/dex-equality.json"
+    },
+    {
+      "check": "32 title boundary/Unicode/whitespace cases against actual exact a5d298 web helper",
+      "result": "PASS",
+      "evidence": "/workspace/scratch/f63b6c308200/native-copy-independent-check/checks.json"
+    },
+    {
+      "check": "13 freshly compiled production export/selected/formatted/totals JVM checks",
+      "result": "PASS",
+      "evidence": "/workspace/scratch/f63b6c308200/native-copy-independent-check/pipeline.log",
+      "limit": "Host org.json schema adapters; no Android UI execution"
+    },
+    {
+      "check": "Actual local HTTP installer/v4 latest alias/HEAD/root APK and immutable v3/v2 downloads",
+      "result": "PASS",
+      "command": "node --test tools-home/services/previewlock-api/gs-performance-download.test.mjs"
+    },
+    {
+      "check": "Connection persistence, overlay/monitor sources unchanged; package and production cert preserved, versionCode increases3to4",
+      "result": "PASS"
+    },
+    {
+      "check": "Build no longer generates a new signing identity; compile-only skips all signing; runtime workflow installs exact committed v4 APK and tracks hashes",
+      "result": "PASS_SOURCE_REVIEW"
+    }
+  ],
+  "behavior": "Copy and Share share one formatter: six headings, selected sorted rows with first nonblank line normalized and capped at64 Unicode code points, then TOTAL; no preamble/timestamp/footer or trailing newline. Full caption display/storage and excluded-total/missing-versus-zero semantics preserved.",
+  "findings": [],
+  "readiness": "Ready for parent-owned exact-commit hosted Android runtime workflow/canary. No routine source or APK blocker found.",
+  "limits": [
+    "Actual v4 Android runtime at320/360dp remains UNOBSERVED; updated instrumentation compiled only by creator.",
+    "No physical Samsung acceptance or update/persistence observation on an installed phone. Same package/cert/version progression and unchanged persistence code support compatibility, not a physical-device receipt.",
+    "Live provider full-current five-minute coverage and complete native-Reel inventory remain separate OPEN goals; this review does not close them."
+  ],
+  "effects": "No source mutation, signing key/credential read, new key, provider request, board write, merge, deployment or workflow dispatch by reviewer."
+}
