@@ -1,0 +1,14 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-health-checkin-20261216-164507",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "text": "Dec16 bounded recovery: both prior exact PUSH receipts verified and reconciled with immutable state readback be2972f82d019079984469389876c5339461626a. Live Calendar confirmed; no new campaign slot due at scan. Current repository policy and catalog 1.1.0 read; current Command snapshot unavailable (HTTP502). No active improvement candidate, no review PASS, no collection, spend, release or dispatch.",
+    "blockers": "Current Command snapshot 502; fresh live policy/catalog attestation unavailable; original coordinator claim RECONCILE.",
+    "nextAction": "Reconcile original effects, read current Command on next eligible execution, retain direct FB route and FB/IG priority; no duplicate failed request or provider fallback.",
+    "supportOnly": true
+  }
+}
