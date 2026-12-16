@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1006,
+  "revision": 1007,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34482,7 +34482,7 @@
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "nativeRunId": "13ffe5ae-2f58-832e-9eb9-172149221077",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T16:24:44.612Z",
       "leaseUntil": "2026-12-16T16:44:44.612Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -34497,6 +34497,33 @@
         "through": "2026-12-16T16:23:27Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "completedAt": "2026-12-16T16:24:44.612Z",
+      "result": "Bounded own recovery completed. Current policy/catalog and prior receipt verified. No new reviewed engineering candidate; original coordinator and Resource effect journals unresolved; current Resource run in progress. No dispatch, provider mutation, expenditure or competing implementation.",
+      "blockers": [
+        "Original effect journals unresolved",
+        "No independently reviewed assigned repair candidate"
+      ],
+      "nextCondition": "Original owners reconcile journals and provide exact reviewed repair candidate. Do not replay original effects.",
+      "boardReceipt": {
+        "eventId": "gs002-checkin-20261216-162327",
+        "commit": "44a0801c402cc29a45ec586a2d86c6d22bf47819",
+        "requestBlob": "14484edc0c9a02ec25c4a293359af9ac9e1b429b",
+        "runId": 49845914653,
+        "jobId": 153591814282,
+        "delivery": "PENDING_READBACK"
+      },
+      "sourceCoverage": {
+        "boardReadJob": 153590469105,
+        "boardRev": "01662c2a020b4710000000338214c31",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "deployment": 0
       }
     }
   },
@@ -38240,7 +38267,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T15:47:01Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T14:29:51Z",
+    "engineering": "2026-12-16T16:23:27Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T15:45:06Z",
