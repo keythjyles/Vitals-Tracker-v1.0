@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261216-235519-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual recovery observation 2026-12-16T23:55:19Z. Current Calendar engineering instance confirmed private and contract matches. Existing 23:27 slot claim gs002-calendar-20261216-232700-recovery was saved 23:29:04Z, before this recorded native execution started 23:55:18Z; its lease elapsed and original effect journal is not established. Preserve original claim; no new claim or replay. Native coordinator enabled, latest terminal run completed 14:22:32Z; original recovery claim remains RECONCILE, no dispatch. Current COMMAND read via PUSH job153913134499; canonical cached policy SHA256 f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c and current methods observed, applicable delivery/thumbnail/narration source procedures reviewed and no-replay/release/source/spend holds applied. Improvement state revision174 activeChange null; no assigned active repair. Prior check-in gs002-checkin-20261216-223158 verified persisted/readback true job153864109813 with saved session. Render filtered server failures/restarts/deploy-ended events 22:55–23:55Z empty, cursor empty. Metric retrieval was partially projected; full aggregate not claimed. Self-review: initial oversized retrieval and redundant state retrieval recurred; use typed projections and one fresh read before CAS; credit savings unmeasured.",
+    "blockers": "Original claim/effect journal missing; prior coordinator recovery unresolved. Full policy section review and current memory aggregate not confirmed.",
+    "nextAction": "Reconcile original claim against exact operation journal and receipts; retain same identity/claim and no replay. Only act on actual reviewed assigned candidate."
+  }
+}
