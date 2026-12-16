@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 928,
+  "revision": 929,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31384,13 +31384,29 @@
       "boardRequests": {
         "methodUseEvent": "gs05-calendar-method-use-20261216-014700",
         "checkinEvent": "gs05-calendar-checkin-20261216-014700",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED_JOB_RECEIPTS",
         "methodUseCommit": "4d001eb39b99871478ac62b94bc220474697fcf9",
         "checkinCommit": "3a431733650545cf15b84009f934539c517f1752",
         "methodUseRun": 49696352886,
         "methodUseJob": 153082506436,
-        "checkinRun": 49696358634
-      }
+        "checkinRun": 49696358634,
+        "checkinJob": 153082580813,
+        "receipts": {
+          "methodUse": {
+            "job": 153082506436,
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01662b68532af5d0000000338214c31"
+          },
+          "checkin": {
+            "job": 153082580813,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-16T01:52:24.552Z"
+          }
+        }
+      },
+      "reconciledAt": "2026-12-16T02:51:54.798Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-16T01:37:00.000Z": {
       "claimId": "distribution-calendar-20261216-013700",
@@ -31778,6 +31794,49 @@
         "dispatch": 0
       },
       "nextCondition": "Original Engineering/coordinator demonstrate authenticated native controls; preserve all holds and exact exclusions; reconcile current board receipt before retry."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-16T02:47:00.000Z": {
+      "claimId": "gs05-calendar-20261216-024700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-16T02:51:54.799Z",
+      "leaseUntil": "2026-12-16T03:11:54.799Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-15T00:00:00",
+      "slotStartUtc": "2026-12-16T02:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "0fd59539d1d81637885a9933c9ae6cbba6155c58",
+      "scan": {
+        "from": "2026-12-16T01:48:09Z",
+        "through": "2026-12-16T02:50:24Z",
+        "complete": true
+      },
+      "scope": "FB/IG private analytics only; no spend or publication",
+      "collectionIntent": {
+        "started": "2026-12-16T02:50:24.000Z",
+        "title": "GS05 private Metricool source 20261216T025024000Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "status": "PREPARED",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ]
+      },
+      "recovery": {
+        "coordinatorSlot": "2026-12-16T02:17:58Z",
+        "state": "BLOCKED",
+        "dispatchAttempted": false,
+        "reason": "Existing coordinator terminal recorded occurrence; no duplicate invocation."
+      },
+      "boardRead": {
+        "commit": "890007f9a9deda651de11c536ca6ec60d0d29eae",
+        "job": 153111501215,
+        "status": "PENDING_READBACK"
+      }
     }
   },
   "dispatches": {
@@ -34842,7 +34901,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-16T01:48:09Z",
+    "campaigns": "2026-12-16T02:50:24Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T02:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
