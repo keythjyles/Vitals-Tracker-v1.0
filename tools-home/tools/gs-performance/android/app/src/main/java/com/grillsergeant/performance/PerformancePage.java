@@ -82,7 +82,7 @@ final class PerformancePage {
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         total = new LinearLayout(activity); total.setBackgroundColor(Color.rgb(16,38,56)); root.addView(total);
         notice = text("",12); root.addView(notice);
-        LinearLayout bottom = new LinearLayout(activity);
+        LinearLayout bottom = new LinearLayout(activity); bottom.setBaselineAligned(false);
         bottom.addView(button("Connect app",pair),new LinearLayout.LayoutParams(0,dp(42),1));
         bottom.addView(button("Facebook",()->activity.startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(Api.DASHBOARD+"?connect=facebook")))),new LinearLayout.LayoutParams(0,dp(42),1));
         bottom.addView(button("Overlay settings",settings),new LinearLayout.LayoutParams(0,dp(42),1));root.addView(bottom);
