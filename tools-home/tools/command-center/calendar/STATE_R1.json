@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 903,
+  "revision": 904,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30882,7 +30882,7 @@
       "actorSessionId": null,
       "actorLabel": "GS Daily Catalog Growth (unmapped board writer)",
       "actionId": "catalog",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T00:38:15Z",
       "leaseUntil": "2026-12-16T00:58:15Z",
       "slotStart": "2026-12-16T00:30:00.000Z",
@@ -30896,7 +30896,46 @@
         "complete": true
       },
       "scope": "FB/IG analytics and source-bound commerce outcomes only",
-      "recovery": "No outstanding own claim; no cross-worker dispatch."
+      "recovery": "No outstanding own claim; no cross-worker dispatch.",
+      "completedAt": "2026-12-16T00:38:15Z",
+      "result": "Actual organic IG and DadX analytics collected. 164 distinct IG reels, 89742 organic views; 162 exact matched prior IDs +4530 from 84525; two new IDs account for 687 views. Hard Truths +2766; Courage +1165; newer Confession +461. FB reel results empty; brand connection lacks organic FB. DadX 30 active product URLs; Dec10–15 24 sessions, 0 orders, USD0 total/net sales, 0% conversion. Existing private Docs append returned HTTP400 FAILED_PRECONDITION; marker absent on both account readbacks. No retry; original document Trash status omitted in metadata, previous coordinator reports incident. Full private inventory not durably saved. Current methods and policy source read, no live board acknowledgment or independent review.",
+      "receipt": {
+        "privateCheckpoint": "GS-DAILY-CATALOG-20261215-1838-R5",
+        "privateWrite": "FAILED_PRECONDITION",
+        "primaryReadback": "MARKER_ABSENT",
+        "secondaryReadback": "MARKER_ABSENT",
+        "igRows": 164,
+        "igQty": 89742,
+        "matchedRows": 162,
+        "matchedGain": 4530,
+        "matchedBase": 84525,
+        "newRows": 2,
+        "newViews": 687,
+        "fbRows": 0,
+        "shopifyActive": 30,
+        "shopifyOnlineUrls": 30,
+        "shopifySessions": 24,
+        "shopifyOrders": 0,
+        "shopifySalesUSD": 0,
+        "review": "PENDING"
+      },
+      "improvementEvidence": {
+        "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "methodsCatalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "2686e56fd2823930fab8cb0c76cc9e44b77a6614",
+        "blockersBlob": "697bbed37f9c2f43574097ac92df3dfe6dc5a4e3",
+        "localDefect": "Docs readable but revision-guarded append refused; both account reads confirm marker absent. FB organic connection absent; provider refresh unknown; repeated data retrieval due oversized tool output and isolated calls. Existing coordinator to reconcile durable log and original repair; no competing repair."
+      },
+      "nextCondition": "Existing coordinator restores and verifies private register writable/non-Trash, reconciles missing marker and recovers private full inventory through authorized source; restore FB organic coverage and exact refresh timestamps. Independent grid/checkpoint review pending. New routine occurrence permitted after original effect reconciliation; readbacks show no saved marker. Do not replay original append blindly.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "privateWriteAttempts": 1,
+        "privateWriteVerified": 0
+      }
     }
   },
   "dispatches": {
@@ -33859,7 +33898,7 @@
     "turkey": "2026-12-15T23:45:32Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-16T00:33:40.681Z",
-    "catalog": "2026-12-15T00:58:02Z",
+    "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
   },
