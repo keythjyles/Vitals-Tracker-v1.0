@@ -1,16 +1,16 @@
 # Grill Sergeant — YouTube & TikTok Release Index
 
-December 15, 2026 · Working edition R1
+December 15, 2026 · Release status revision R2
 
-**First-test recommendation: Five Things — the proven 62.28-second full release copy.** Use the same exact selected video file on YouTube Shorts and TikTok, with individualized platform covers. Keep the other films in the index until the first results guide the next release.
+**First test published: Five Things — the proven 62.28-second full release copy, uploaded once to each existing account.** [YouTube Shorts](https://www.youtube.com/shorts/SNXfgyvup8Q) · [TikTok](https://www.tiktok.com/@the.grill.sergeant/video/7719724843297426702). Native receipts confirm Public / Everyone. Keep other films unreleased until the first results guide the next choice.
 
 | Priority | Film and selected candidate | YouTube cover headline | TikTok cover headline |
 |---|---|---|---|
-| 1 — first test | **Five Things / Before I Drop Dead, Son** — proven December 6 full release copy, 62.28 seconds | BEFORE I DROP DEAD, SON… | 5 THINGS EVERY SON SHOULD HEAR |
-| 2 — provisional | **Confession** — owner-approved released B copy, 61.013 seconds | A FATHER’S CONFESSION | SON, I NEED TO SAY THIS |
-| 3 — provisional | **The Messenger** — approved Text Polish / 26258 version, 19 seconds | TELL YOUR SON YOU’RE PROUD | YOUR DAD IS PROUD OF YOU |
+| 1 — PUBLIC on both | **Five Things / Before I Drop Dead, Son** — proven December 6 full release copy, 62.28 seconds | BEFORE I DROP DEAD, SON… | 5 THINGS EVERY SON SHOULD HEAR |
+| 2 — provisional | **Confession** — owner-approved released B copy, 61.013 seconds | THERE’S SOMETHING I NEED TO CONFESS | THERE’S SOMETHING I NEED TO CONFESS |
+| 3 — provisional | **The Messenger** — approved Text Polish / 26258 version, 19 seconds | SAY IT WHILE YOU CAN | DAD NEEDS YOU TO HEAR THIS |
 
-These are proposed cover headlines, not completed artwork or a publishing queue. Priorities 2–3 may change after the first test. One public version per film family on each platform; retain historical private copies. No alternate-cut batches or lesson derivatives in this initial index.
+All six individual covers are complete and independently reviewed in GS_Relaunch_Covers_R4.zip. The table reflects their actual final headlines, including Keyth’s final Confession wording. Five Things’ TikTok cover was installed and visually checked in the native editor. No custom YouTube thumbnail upload was attempted, preserving the standing exclusion; the Short uses its native automatic frame. Priorities 2–3 remain provisional and are not scheduled. One public version per film family on each platform; historical private copies remain preserved.
 
 ## Why Five Things goes first
 
@@ -26,7 +26,7 @@ Before cleanup, native inventory showed **20 YouTube views and 126 TikTok views*
 2. Select two distinct cinematic platform covers through the existing artwork owner. Review the existing Messenger R3 candidates and reuse suitable approved artwork; route only missing assets or specifically requested changes to that owner. Proposed headlines do not replace approved covers automatically. Use recognizable Coach artwork, natural body proportions, a clear emotional idea and large phone-readable text. Give each film its own composition. Check the actual profile/search crops and keep the face and headline clear of interface overlays.
 3. Adapt to the upload format. YouTube documents a Shorts frame-selection workflow with native text/filter options; confirm the actual account controls rather than assume a separate poster upload. Use the supported native TikTok cover control. These cover concepts do not require adding promotional frames inside the films.
 4. Prepare platform-specific title, description and relevant tags; preserve **Glasco**, required native AI disclosures and the approved DadX reference where supported.
-5. Release only the selected first film, organically, on the existing accounts. The default first-release target remains 6:00 a.m. Central; no date or release is scheduled by this index.
+5. The selected first film is now public on both existing accounts, organically. TikTok’s native receipt is December 15, 2026, 8:35 p.m. Central; YouTube confirmed publication later that evening. This immediate release follows Keyth’s direct execution request. Six a.m. Central remains the default for a future approved release, not an enabled recurring queue.
 
 Read the first results at 24 hours and 48–72 hours, then again at seven days. Compare watch time, completion where available, shares/saves, follower conversion per 1,000 views and traffic sources separately by platform. The 48–72-hour reading informs a decision; it does not automatically trigger another upload. Avoid selecting an audience by assumed platform age.
 
@@ -41,5 +41,9 @@ Read the first results at 24 hours and 48–72 hours, then again at seven days. 
 - Current Instagram analytics: Metricool brand 7457339, December 1–15, 2026; [Five Things publication](https://www.instagram.com/reel/DgnPz8XB7pk/), [Confession publication](https://www.instagram.com/reel/DguUxTFBdpO/), [The Messenger publication](https://www.instagram.com/reel/Dg9TFwjpVL0/).
 - Publication crosswalk: saved `SEVEN_DAY_PUBLICATION_INVENTORY_R1.json`, entries for posts 455996268, 455997724 and 455998374 share the same Five Things media URL. Current retrieval independently matched the earlier signed 62df28f2… / 58,275,786-byte source attribution.
 - [YouTube Shorts thumbnail guidance](https://support.google.com/youtube/answer/10343433?co=GENIE.Platform%3DAndroid&hl=en).
-- Keyth reports the remaining TikTok material has now been hidden or made private. Treat the previous nine-public-post exception as historical owner-reported resolved; verify current native catalogs before publishing.
-- This edition completes the planning index and cover briefs. No artwork, upload, schedule or publication was created in this planning step. Existing Distribution ownership and worker schedules are preserved.
+- Current native Studio observations show the first new Five Things release public on both platforms and the historical rows inspected remain private / Only me. The signed-in owner profile can still show private posts; that view alone does not establish public visibility.
+- Both saved bios now reflect the current father/son film identity and include DadX. YouTube’s saved Shop DadX link is https://0mbvzw-au.myshopify.com/. TikTok’s current desktop editor has no separate editable Website field; its 67-character bio includes the plain address. A clickable TikTok commerce link is not claimed.
+- Publication IDs: YouTube SNXfgyvup8Q; TikTok 7719724843297426702. Exact reviewed package SHA-256 b21092f92cfddfa7011ad96503e563798dd738e103ee883cd292142dd1d0fce1. AI disclosures applied natively on both. Artist credit is exactly Glasco.
+- Initial native readings: YouTube one view / zero comments; TikTok eight views / two likes / zero comments. These were different observation times, not comparable performance samples. The first Metricool queries returned no rows for the new releases; missing watch time, retention, shares, saves and conversion data are unavailable, not zero. VPM requires a later timestamped snapshot.
+- Evaluate at 7 / 14 / 30 days from December 15 publication: December 22, December 29 and January 14, 2027. Existing Distribution and Analytics owners and schedules remain unchanged. The 24-hour / 48–72-hour checks inform the next one-film decision; they do not authorize automatic additional uploads.
+- Planning-only statements above describe the original December 15 index. This revision records actual first publication; the final independent live verification and exact receipts belong in the accompanying publication ledger.
