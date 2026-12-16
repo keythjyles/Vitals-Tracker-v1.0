@@ -177,11 +177,19 @@ export class PerformanceStore {
   constructor(adapter) {
     this.adapter = adapter;
     this._mutex = Promise.resolve();
+    this._readPending = null;
   }
 
   async read() {
-    const {state, rev} = await this.adapter.read();
-    return {...emptyState(), ...state, _rev: rev};
+    // Read consumers inspect a shared in-flight snapshot. Updates always load
+    // their own fresh CAS working copy and never mutate a reader's snapshot.
+    if (!this._readPending) this._readPending = (async () => {
+      const {state, rev} = await this.adapter.read();
+      return {...emptyState(), ...state, _rev: rev};
+    })();
+    const pending = this._readPending;
+    try { return await pending; }
+    finally { if (this._readPending === pending) this._readPending = null; }
   }
 
   async update(mutator) {
@@ -197,10 +205,14 @@ export class PerformanceStore {
         } catch (err) {
           if (err.status === 409 && attempt < 2) continue;
           throw err;
+        } finally {
+          // A read begun before this write must not serve a later reader.
+          this._readPending = null;
         }
       }
     });
-    this._mutex = run.catch(() => {});
+    // Keep only a completion barrier, not the last entire metric-history result.
+    this._mutex = run.then(() => undefined, () => undefined);
     return run;
   }
 }
