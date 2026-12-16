@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 964,
+  "revision": 965,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33070,7 +33070,7 @@
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T10:31:07Z",
       "leaseUntil": "2026-12-16T10:51:07Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -33089,7 +33089,93 @@
       "coalescedRoutineRange": {
         "from": "2026-12-16T09:27:00Z",
         "through": "2026-12-16T09:27:00Z"
-      }
+      },
+      "nativeRunId": "6ec5c4cc-6f00-832e-bb56-7db9ff20a8af",
+      "providerCalendarId": "8dc8b169a27731dca524a1c63048ad8fa00b5beb4f330c3ad1e6fbb14901e622@group.calendar.google.com",
+      "result": "Bounded recovery: observed sustained post-deploy memory sample window and no reported restart/failure event; original owner acceptance remains ROLLOUT. Prior check-in verified, current check-in immutable request verified; PUSH delivery pending. Original coordinator/Resource journals not recovered; current Resource run result unavailable. No competing implementation or dispatch.",
+      "boardRead": {
+        "commit": "dd69a43a0d0dc0345f5aebc03ad50250423ee521",
+        "runId": 49775848082,
+        "job": 153346210536,
+        "rev": "01662bdc1f571800000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-20261216-092530",
+        "job": 153305854413,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T09:27:49.161Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-20261216-103107",
+        "commit": "fa6317c4e749caf544298fec6befd5295f7f0ed0",
+        "blob": "490d977085984e3c5ae4731f3e7e1af188c2ad02",
+        "runId": 49776149262,
+        "jobId": 153347234524,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "ledgerRevision": 126,
+        "actualUse": "Preserved active original repair owner and prior receipt barriers; compact projections after oversized initial combined output. No measured billing savings."
+      },
+      "memory": {
+        "changeId": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "stageObserved": "ROLLOUT",
+        "deployment": "dep-dch50hg473hc7388nb2g",
+        "commit": "36d3d374c4fef6e62a0fe688d7ea1d0da8e5d21f",
+        "windowStart": "2026-12-16T09:45:00Z",
+        "windowEnd": "2026-12-16T10:30:00Z",
+        "sampleBytes": [
+          318316540,
+          328228860,
+          328523780,
+          332083200,
+          324124670,
+          200318980,
+          200282110,
+          206655490,
+          202498050,
+          269901820
+        ],
+        "limitBytes": 536870900,
+        "oneInstance": true,
+        "http200SampleSum": 149,
+        "http409SampleSum": 1,
+        "http502SampleSum": 0,
+        "filteredEventsSinceLive": 0,
+        "eventScanThrough": "2026-12-16T10:31:07Z",
+        "acceptance": "Original owner must finalize; observed sampling window only."
+      },
+      "recovery": {
+        "coordinatorOriginalNativeRun": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "coordinatorOriginalNativeResult": "no_update",
+        "resourceNativeRead": "ERROR_TASK_FOUND_RESULT_UNREADABLE",
+        "resourceHeldSlotsReported": null,
+        "dispatchAttempted": false
+      },
+      "blockers": [
+        "Original receipt journals unresolved",
+        "Current Resource result unreadable",
+        "Original memory repair owner acceptance pending",
+        "No independently reviewed replacement candidate assigned"
+      ],
+      "nextCondition": "Original owners reconcile effect journals and live acceptance. No duplicate dispatch or implementation.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      },
+      "completedAt": "2026-12-16T10:34:06.514Z"
     }
   },
   "dispatches": {
@@ -36516,7 +36602,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T09:47:27.280Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T08:27:00Z",
+    "engineering": "2026-12-16T10:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T09:37:49Z",
