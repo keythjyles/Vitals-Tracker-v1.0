@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 992,
+  "revision": 993,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34008,7 +34008,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-16T09:00:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-self-eval-daily-20261216-b20f6597",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -34022,7 +34022,36 @@
       "inputEventVersion": "\"3594537119387870\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "6046145e61bc235c38cc3848fad8651e258a46c7",
-      "scope": "Daily review; existing unresolved recovery claim retained; no provider sends or competing rollout."
+      "scope": "Daily review; existing unresolved recovery claim retained; no provider sends or competing rollout.",
+      "result": {
+        "summary": "Daily self-evaluation performed: live Calendar occurrence and Command verified, current policy/mail method and catalog retrieved, native worker results and original recovery barrier reconciled, daily activity Sent verified, 25 open autonomy references recorded. No new repair because original performance rollout remains active. Mail audit incomplete and durable source status unresolved. Current checkin request saved; delivery not yet verified.",
+        "sourcePolicyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "mailPolicyBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "boardRead": {
+          "commit": "2c83cee466bda25574ec40a3d341312cc8f984a9",
+          "jobId": 153492738724,
+          "rev": "01662c0e173ca380000000338214c31"
+        },
+        "dailyReport": {
+          "key": "GS-AUTONOMY-REPORT/2026-12-16",
+          "blob": "29c37bdd64809f35810135b0a3dd953237a602cd",
+          "preparedReadbackVerified": true,
+          "delivery": "PENDING_NATIVE_RESULT_READBACK"
+        },
+        "checkin": {
+          "eventId": "coord-daily-checkin-20261216-b20f6597",
+          "sourceCommit": "32619d47a7d80361ec75abaafe4eb27d288b3f87",
+          "state": "PENDING_RECONCILIATION"
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "completedAt": "2026-12-16T14:22:00.821Z"
     }
   },
   "dispatches": {
