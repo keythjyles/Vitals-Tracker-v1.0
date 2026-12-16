@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 136,
+  "revision": 139,
   "activeChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1432,7 +1432,7 @@
       "problemRef": "ActualMetaOAuth permittedselectedPage but /me/accounts returned0. OfficialSep2023 Meta rule hidesbusinesslinkedPages without broaderbusiness_management. DocumentedexactPageGET is narrower candidate underexistingfivepermissions; mustproveactualPageidentity+ownedReelinsights beforebinding.",
       "observedAt": "2026-12-16T11:23:22.196Z",
       "leaseUntil": "2026-12-16T12:53:22.196Z",
-      "stage": "REPRODUCED",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -1441,9 +1441,60 @@
           "evidence": {
             "reproductionRef": "Actualdeployed4db ownerstatus after freshapprovedsettingsOAuth: configuredtrue/connectedfalse/errorfacebook_no_pages_returned, returnedPages0 and allotherdiagnosticcounts0. Meta consent hadoneCURRENTPage1375923085607491/all5scopes. PrimaryGraph2023 accountsrestriction + v27Page access_tokenfield independentlyreviewed; directroute is candidate, successunverified."
           }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-16T11:43:02.025Z",
+          "evidence": {
+            "target": "Existing GS runtime srv-dberk21srm7s73d4kqr0: adopt peer-created PR131 exact two backend files without local competing alternative or environment changes",
+            "beforeSha256": "df781e5075c6ccade0f6c737721bd4b94d4fc9794b10aacac4e2d90da0dcb767",
+            "afterSha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+            "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/131 @ f955ac4d8aacb9f750e860de86d9f35682310997; tree501c45b0705ba12b9c8c7d22cf65719fbf69f389; artifact creator GS-A0-20261215T143313000Z-5718B1E3 preserved",
+            "rollbackRef": "4db6f266536fca1f6e69dcbb1ed0a4c50c4df700 exact baseline; retain encrypted grant/data and all provider receipts; never replay callback or observation",
+            "acceptanceRef": "Code: exact reviewed files, hosted CI, single targeted deploy, config/APK preservation. Live source separately requires existing approved Page1375923085607491 binding through exact granted target/token identity/provider-authorized Page Insights proof, then actual owned Reel fb_reels_total_plays durable observations plus two automatic300s cycles. Page probe is authorization evidence only, no fabricated ANALYZE task and no Reel quantity substitution."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-16T11:43:02.028Z",
+          "evidence": {
+            "reviewRef": "ops improvement/review/GS_PERFORMANCE_GRANTED_PAGE_PROOF_PR131_REVIEW_5718B1E3.json SHA256 b26b7e663bccbe5d806a42afafbc102b39665ac752889aa6c786de3c86b11567; actual independently read exact review + local pinned manifest matched. Source-scope PASS; Meta response/live cycles explicitly unobserved.",
+            "candidateSha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-16T11:43:02.030Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "peer5718 /root/memory_review independent source reviewer",
+              "sha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+              "result": "PASS",
+              "reviewRef": "GS_PERFORMANCE_GRANTED_PAGE_PROOF_PR131_REVIEW_5718B1E3.json @ a9fbfe491b093952b1a5df4ab42aab14a994a2e5 / b26b7e663bccbe5d806a42afafbc102b39665ac752889aa6c786de3c86b11567; no outstanding source defects. Runtime acceptance remains required in plan.",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+              "evidenceRef": "544 creator service tests/27 focused/49 independent adversarial; hosted exact-head checks49785882521,49785882441,49785882545,49785882443 all success; release-owner pinned-manifest readback + focused27 exit0 on exact f955"
+            },
+            "canaryTarget": "Pinned exact PR131 two-file source on existing five-scope grant configuration; backend change only, no new APK/scopes/env/timer/resource",
+            "effectIntentRef": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-PR131-MERGE-ONCE: mark existing draft ready then expected-head squash merge [skip render]; verify resulting exact tree and main checks before one targeted GS deploy; no provider action until deployed readback"
+          }
         }
       ],
-      "uncertainEffect": null
+      "uncertainEffect": null,
+      "plan": {
+        "target": "Existing GS runtime srv-dberk21srm7s73d4kqr0: adopt peer-created PR131 exact two backend files without local competing alternative or environment changes",
+        "beforeSha256": "df781e5075c6ccade0f6c737721bd4b94d4fc9794b10aacac4e2d90da0dcb767",
+        "afterSha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+        "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/131 @ f955ac4d8aacb9f750e860de86d9f35682310997; tree501c45b0705ba12b9c8c7d22cf65719fbf69f389; artifact creator GS-A0-20261215T143313000Z-5718B1E3 preserved",
+        "rollbackRef": "4db6f266536fca1f6e69dcbb1ed0a4c50c4df700 exact baseline; retain encrypted grant/data and all provider receipts; never replay callback or observation",
+        "acceptanceRef": "Code: exact reviewed files, hosted CI, single targeted deploy, config/APK preservation. Live source separately requires existing approved Page1375923085607491 binding through exact granted target/token identity/provider-authorized Page Insights proof, then actual owned Reel fb_reels_total_plays durable observations plus two automatic300s cycles. Page probe is authorization evidence only, no fabricated ANALYZE task and no Reel quantity substitution."
+      }
     }
   },
   "health": [
