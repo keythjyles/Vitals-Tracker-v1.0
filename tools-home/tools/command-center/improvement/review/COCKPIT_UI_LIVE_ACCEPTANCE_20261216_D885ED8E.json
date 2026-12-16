@@ -2,7 +2,7 @@
   "schema": "GS-Cockpit-UI-Live-Acceptance-1",
   "changeId": "GS-COCKPIT-UI-20261216-D885ED8E",
   "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
-  "status": "DEPLOYING_ACCEPTANCE_PENDING",
+  "status": "LIVE_BEHAVIOR_VERIFIED",
   "manifestSha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
   "sourceCommit": "49783d3bf47b5cba2371cf60db2a073035d59662",
   "treeSha": "bff6b467e1c00be6d69e2c7a90a0d8076a91d78c",
@@ -45,7 +45,8 @@
     "id": "dep-dchetg40916s73csko10",
     "trigger": "api",
     "startedAtUtc": "2026-12-16T20:04:16.1505Z",
-    "status": "build_in_progress"
+    "status": "live",
+    "finishedAtUtc": "2026-12-16T20:05:32.428767Z"
   },
   "predeployHealth": {
     "observedAtUtc": "2026-12-16T20:02:25.793Z",
@@ -56,11 +57,99 @@
     "percent": 38.6,
     "deferrals": 0
   },
-  "acceptancePending": [
-    "Exact deploy LIVE at the intended commit",
-    "Served public assets match reviewed source hashes",
-    "Normal signed-in browser manual refresh and Top10/custom/All/card readback",
-    "Bounded current metadata, lightweight memory health and no unexpected deploy/restart event"
+  "acceptancePending": [],
+  "preservation": "No provider plan, source-collection cadence, active history/current model, worker identity/schedule, original mail-send claim or native APK change.",
+  "servedAssets": [
+    {
+      "path": "/tools/gs-performance/cockpit/",
+      "status": 200,
+      "bytes": 9442,
+      "sha256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+      "expectedSha256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+      "match": true
+    },
+    {
+      "path": "/tools/gs-performance/cockpit/cockpit.mjs",
+      "status": 200,
+      "bytes": 12801,
+      "sha256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+      "expectedSha256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+      "match": true
+    },
+    {
+      "path": "/tools/gs-performance/cockpit/cockpit-grid.mjs",
+      "status": 200,
+      "bytes": 5154,
+      "sha256": "39619441545356724ef478fcff8566814947ae7a3faa6f1b3185699f2223b195",
+      "expectedSha256": "39619441545356724ef478fcff8566814947ae7a3faa6f1b3185699f2223b195",
+      "match": true
+    }
   ],
-  "preservation": "No provider plan, source-collection cadence, active history/current model, worker identity/schedule, original mail-send claim or native APK change."
+  "postdeployHealth": {
+    "observedAtUtc": "2026-12-16T20:05:56.910Z",
+    "bootedAtUtc": "2026-12-16T20:05:29.172Z",
+    "memory": {
+      "observedAtUtc": "2026-12-16T20:05:56.910Z",
+      "level": "NORMAL",
+      "accountingAvailable": true,
+      "limitBytes": 536870912,
+      "usedBytes": 163926016,
+      "processRssBytes": 147898368,
+      "cgroupCurrentBytes": 163926016,
+      "percent": 30.5,
+      "peakUsedBytes": 163926016
+    },
+    "protection": {
+      "activeOperation": null,
+      "queued": 0,
+      "deferrals": 0,
+      "lastDeferralAtUtc": null,
+      "recentlyDeferred": false,
+      "gcRecoveryCount": 0,
+      "reserveBytes": 67108864,
+      "archiveBootstrapReserveBytes": 201326592,
+      "safetyBytes": 33554432
+    }
+  },
+  "liveBrowser": {
+    "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/cockpit/",
+    "tabId": "1326908299",
+    "result": "PASS",
+    "normalOpenAndManualRefresh": "SUCCESS; existing owner session; current checkpoint observed2026-12-16T20:04:43Z; no forced provider collection.",
+    "defaultRows": 10,
+    "actualFixedRowHeightPx": 32,
+    "customCountRequested": 37,
+    "customCountObserved": 37,
+    "allRowsObserved": 304,
+    "displayCountsRetainViewsTotal": 592351,
+    "totalsGain": 241,
+    "card": {
+      "defaultCollapsedSections": 3,
+      "rowAge": "2m",
+      "views": 31338,
+      "gain": 122,
+      "growthPercent": 0.4,
+      "vpm": 24.31,
+      "attributedFollows": 131,
+      "watchHours": 63.37,
+      "averageWatchSeconds": 9.24,
+      "unknownLikeCommentShareValues": "Unavailable; not synthesized.",
+      "postLink": "https://facebook.com/reel/1142221735350358/"
+    },
+    "watchToggle": "Watch/Unwatch both observed; restored original Watching0.",
+    "finalView": "Top10, settings collapsed, card closed, marked deliverable."
+  },
+  "events": {
+    "deployStarted": "evt-dchetg6lem0s738f72og",
+    "deploySucceeded": "evt-dcheu32sd4ss73dgm8d0",
+    "unexpectedServerFailures": 0,
+    "unexpectedRestarts": 0
+  },
+  "materialLimits": [],
+  "scopeLimits": [
+    "Grid columns scroll sideways on narrow screens and widths are adjustable; pins/layout persist in the current browser.",
+    "Unavailable card fields remain unavailable; no additional history is loaded.",
+    "This web task leaves signed Android APK bytes and existing original mail/recovery constraints unchanged.",
+    "Prior current-state/capacity repair remains verified; no new25-minute memory trial is claimed for this bounded UI task."
+  ]
 }
