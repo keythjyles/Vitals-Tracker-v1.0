@@ -7,7 +7,7 @@ const eq=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&t
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const send=(res,status,data)=>{res.writeHead(status,headers);res.end(JSON.stringify(data));return true;};
 async function body(req,max=6e6){let raw='';for await(const c of req){raw+=c;if(Buffer.byteLength(raw)>max)throw Object.assign(Error('request_too_large'),{status:413});}try{return JSON.parse(raw||'{}');}catch{throw Object.assign(Error('invalid_json'),{status:400});}}
-export function createPerformanceExtra({store,authenticate,evidence,facebookSource=null,env=process.env,now=()=>new Date().toISOString()}){
+export function createPerformanceExtra({store,authenticate,evidence,facebookSource=null,views=null,cockpit=null,env=process.env,now=()=>new Date().toISOString()}){
   const secret=env.GS_COMMAND_SESSION_KEY||env.PREVIEWLOCK_SETUP_KEY||'';
   const codes=new Map();
   const sign=v=>createHmac('sha256',secret).update('GS performance read only v2:'+v).digest('base64url');
@@ -15,8 +15,10 @@ export function createPerformanceExtra({store,authenticate,evidence,facebookSour
   function readToken(req,needRefresh=false){const token=String(req.headers.authorization||'').replace(/^Bearer /,'');if(token.length>1500||!secret)return false;const [data,mac,extra]=token.split('.');if(extra||!data||!eq(mac,sign(data)))return false;try{const x=JSON.parse(Buffer.from(data,'base64url'));return x.scope==='performance.widget.read'&&(!needRefresh||x.refresh===true)&&x.expiresAt>Date.parse(now());}catch{return false;}}
   async function route(req,res,url){
     const p=url.pathname,actor=await authenticate(req),owner=actor?.kind==='owner';
-    if(p==='/api/gs-performance/widget'&&req.method==='GET'){
+    if(['/api/gs-performance/widget','/api/gs-performance/cockpit'].includes(p)&&req.method==='GET'){
       if(!owner&&!readToken(req))return send(res,401,{error:'unauthorized'});
+      if(cockpit)return send(res,200,await cockpit.read({platform:url.searchParams.get('platform')||'',publicationId:url.searchParams.get('publicationId')||''}));
+      if(views)return send(res,200,await views.read('widget',{platform:url.searchParams.get('platform')||'',publicationId:url.searchParams.get('publicationId')||''}));
       const snapshot=await store.read();return send(res,200,{...widgetSummary(snapshot,now(),{platform:url.searchParams.get('platform')||'',publicationId:url.searchParams.get('publicationId')||''}),grid:performanceGrid(snapshot,now(),url.searchParams.get('platform')||'')});
     }
     if(p==='/api/gs-performance/widget/refresh'&&req.method==='POST'){
@@ -106,6 +108,6 @@ export function createPerformanceExtra({store,authenticate,evidence,facebookSour
     }
     return false;
   }
-  return async(...args)=>{try{return await route(...args);}catch(e){return send(args[1],e.status||502,{error:e.status?e.message:'performance_operation_failed'});}};
+  return async(...args)=>{try{return await route(...args);}catch(e){if(e.status===503)args[1].setHeader?.('retry-after','30');return send(args[1],e.status||502,{error:e.status?e.message:'performance_operation_failed',...(e.status===503?{retryAfterSeconds:30,message:'Saved readings retained. Refresh is waiting for memory.'}:{})});}};
 }
 const present=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v));

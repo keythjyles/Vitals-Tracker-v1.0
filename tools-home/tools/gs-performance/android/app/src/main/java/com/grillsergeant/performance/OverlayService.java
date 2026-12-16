@@ -234,7 +234,7 @@ public final class OverlayService extends Service {
     }
     private void refresh(boolean manual) {
         main.removeCallbacks(automatic);
-        if (!active || (!manual && (!screenOn || "0".equals(prefs.getString("refreshSeconds", "-1"))))) { updateFreshness(); return; }
+        if (!active || (!manual && (!screenOn || "0".equals(prefs.getString("refreshSeconds", "0"))))) { updateFreshness(); return; }
         if (!inFlight.compareAndSet(false, true)) return;
         String token = new SecureToken(this).read();
         if (token == null) { inFlight.set(false); error = "Pair device in GS Floating Monitor"; updateFreshness(); schedule(); return; }
@@ -262,7 +262,7 @@ public final class OverlayService extends Service {
         main.removeCallbacks(automatic);
         if (!active || !screenOn) return;
         int seconds;
-        try { seconds = Integer.parseInt(prefs.getString("refreshSeconds", "-1")); } catch (NumberFormatException ignored) { seconds = -1; }
+        try { seconds = Integer.parseInt(prefs.getString("refreshSeconds", "0")); } catch (NumberFormatException ignored) { seconds = -1; }
         if (seconds == 0) return;
         if (seconds < 0) seconds = data.optBoolean("isBreakout", false) ? 60 : 300;
         seconds = Math.max(30, Math.min(3600, seconds));

@@ -5,6 +5,8 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {createHash} from 'node:crypto';
+import {PERFORMANCE_RESERVE} from './gs-capacity.mjs';
+import {readJsonObjectStream} from './gs-json-stream.mjs';
 
 export const CONTENT_CATEGORIES = [
   'Fatherhood',
@@ -65,7 +67,7 @@ export function chicagoToUtcIso(year, month, day, hour24, minute, second = 0) {
   return new Date(approxUtc.getTime() + diffMin * 60000).toISOString();
 }
 
-export function createDropboxAdapter(getToken, request = fetch, path = DEFAULT_STORE_PATH) {
+export function createDropboxAdapter(getToken, request = fetch, path = DEFAULT_STORE_PATH, capacity = null, minimumReserve = PERFORMANCE_RESERVE) {
   let cachedRev = null;
   return {
     async read() {
@@ -88,7 +90,17 @@ export function createDropboxAdapter(getToken, request = fetch, path = DEFAULT_S
       }
       const meta = JSON.parse(r.headers.get('dropbox-api-result') || '{}');
       cachedRev = meta.rev || null;
-      const state = await r.json();
+      if(capacity){
+        // Check the provider's current byte count before hydrating a growing
+        // history; a stale estimate must not turn the next read into an OOM.
+        capacity.record('largestStateBytes',Number(meta.size)||0);
+        try{await capacity.requireHeadroom(Math.max(minimumReserve,(Number(meta.size)||0)*6));}
+        catch(error){await r.body?.cancel().catch(()=>{});throw error;}
+      }
+      const state = r.body ? await readJsonObjectStream(r.body) : await r.json();
+      capacity?.record('upstreamReads');
+      capacity?.record('upstreamBytes', Number(meta.size)||0);
+      capacity?.record('largestStateBytes', Number(meta.size)||0);
       return {state, rev: cachedRev};
     },
     async write(state, expectedRev = cachedRev) {
@@ -174,8 +186,11 @@ export function accountSnapshotDedupKey({accountId, source, observationTimestamp
 }
 
 export class PerformanceStore {
-  constructor(adapter) {
+  constructor(adapter, {capacity = null, onSnapshot = null} = {}) {
     this.adapter = adapter;
+    this.capacity = capacity;
+    this.generation = 0;
+    this.onSnapshot = onSnapshot;
     this._mutex = Promise.resolve();
     this._readPending = null;
   }
@@ -183,17 +198,32 @@ export class PerformanceStore {
   async read() {
     // Read consumers inspect a shared in-flight snapshot. Updates always load
     // their own fresh CAS working copy and never mutate a reader's snapshot.
-    if (!this._readPending) this._readPending = (async () => {
+    if (!this._readPending) this._readPending = this._heavy('performance_read', async () => {
       const {state, rev} = await this.adapter.read();
+      await this.onSnapshot?.(state);
       return {...emptyState(), ...state, _rev: rev};
-    })();
+    });
     const pending = this._readPending;
     try { return await pending; }
     finally { if (this._readPending === pending) this._readPending = null; }
   }
 
+  _heavy(label, operation) { return this.capacity ? this.capacity.run(label, this.adapter.lightweight?64*1048576:PERFORMANCE_RESERVE, operation) : Promise.resolve().then(operation); }
+
+  inspect(project) {
+    // The capacity lease includes projection/serialization, so no history is
+    // returned to the polling cache or retained while another load starts.
+    return this._heavy('performance_projection', async () => {
+      const {state, rev} = await this.adapter.read();
+      await this.onSnapshot?.(state);
+      return project({...emptyState(), ...state, _rev: rev});
+    });
+  }
+
   async update(mutator) {
-    const run = this._mutex.then(async () => {
+    const run = this._mutex.then(() => this._heavy('performance_update', async () => {
+      this.generation++;
+      try {
       for (let attempt = 0; attempt < 3; attempt++) {
         const {state, rev} = await this.adapter.read();
         const working = {...emptyState(), ...state};
@@ -201,6 +231,7 @@ export class PerformanceStore {
         working.updatedAtUtc = new Date().toISOString();
         try {
           const receipt = await this.adapter.write(working, rev);
+          await this.onSnapshot?.(working);
           return {state: working, result, receipt};
         } catch (err) {
           if (err.status === 409 && attempt < 2) continue;
@@ -210,7 +241,8 @@ export class PerformanceStore {
           this._readPending = null;
         }
       }
-    });
+      } finally { this.generation++; this._readPending = null; }
+    }));
     // Keep only a completion barrier, not the last entire metric-history result.
     this._mutex = run.then(() => undefined, () => undefined);
     return run;

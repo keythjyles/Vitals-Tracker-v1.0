@@ -37,6 +37,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         prefs = getSharedPreferences("monitor", MODE_PRIVATE);
+        if(!prefs.getBoolean("manualCockpitV5",false))prefs.edit().putString("refreshSeconds","0").putBoolean("manualCockpitV5",true).apply();
         buildPage();
         handleIntent(getIntent());
     }
@@ -130,7 +131,7 @@ public final class MainActivity extends Activity {
         text(description, 18);
         Spinner spinner = new Spinner(this); spinner.setContentDescription(description); spinner.setMinimumHeight(dp(52));
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, labels);
-        spinner.setAdapter(adapter); int selected = Math.max(0, keys.indexOf(prefs.getString(key, key.equals("refreshSeconds") ? "-1" : "")));
+        spinner.setAdapter(adapter); int selected = Math.max(0, keys.indexOf(prefs.getString(key, key.equals("refreshSeconds") ? "0" : "")));
         spinner.setSelection(selected, false); body.addView(spinner, new LinearLayout.LayoutParams(-1, -2));
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { prefs.edit().putString(key, keys.get(position)).apply(); }
