@@ -1,0 +1,403 @@
+{
+  "schema": "GS-Memory-Snapshot-Independent-Stability-Review-1",
+  "changeId": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+  "observedAtUtc": "2026-12-16T09:06:12.558Z",
+  "reviewerId": "/root/memory_review",
+  "reviewerRole": "Temporary independent foreground QA agent; no persistent worker, schedule, or provider mutation",
+  "creatorId": "GS-A0-20261215T143313000Z-5718B1E3",
+  "independentOfCreator": true,
+  "result": "PASS_SCOPED_STABILITY",
+  "scope": "Exact reviewed catalog snapshot single-flight change and at least15minutes of observed paid-instance runtime stability. This does not establish universal memory sufficiency, the cause of the earlier OOM, Facebook authorization, or automatic Facebook data flow.",
+  "manifestSha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515",
+  "reviewedSourceFiles": {
+    "tools-home/services/previewlock-api/storage-runtime.mjs": "0956b75be1611cb6f098e9464dfbb9b53dc4ed4ecf24b9473b71915726742adb",
+    "tools-home/services/previewlock-api/storage-runtime.test.mjs": "2516225bc2d72eecb7c98b0a97fc5c5a40ffd3aebdf1e2b5f1fb5c8938fd071d"
+  },
+  "priorArtifactsUnchanged": {
+    "tools-home/tools/command-center/improvement/review/GS_MEMORY_SNAPSHOT_5718B1E3_REVIEW.json": "3f69af8b18087138de77255e4abcf3ee512f182fb25374675f84e51731eaa366",
+    "tools-home/tools/command-center/improvement/review/GS_MEMORY_SNAPSHOT_5718B1E3_LIVE_REVIEW.json": "f191145aa68267e87001c015e2dd57dff7547773cf2c1d5839217907d0ba7ff4"
+  },
+  "deployment": {
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "deployId": "dep-dch50hg473hc7388nb2g",
+    "commit": "36d3d374c4fef6e62a0fe688d7ea1d0da8e5d21f",
+    "tree": "811df75d8329317017626cea3005f766df663733",
+    "status": "live",
+    "finishedAtUtc": "2026-12-16T08:49:19.618815Z",
+    "isLatestListedDeploy": true
+  },
+  "serviceReadback": {
+    "plan": "0.5c-512mb",
+    "numInstances": 1,
+    "suspended": "not_suspended",
+    "updatedAtUtc": "2026-12-16T08:49:19.620021Z"
+  },
+  "requiredWindow": {
+    "deployLiveUtc": "2026-12-16T08:49:19.618815Z",
+    "requiredNotBeforeUtc": "2026-12-16T09:04:20Z",
+    "lastScheduledObservationUtc": "2026-12-16T09:04:20.001Z",
+    "elapsedSecondsAtLastScheduledObservation": 900.383,
+    "finalEventQueryEndUtc": "2026-12-16T09:05:18.441Z",
+    "elapsedSecondsAtFinalEventQuery": 958.823
+  },
+  "memoryObservation": {
+    "instanceId": "srv-dberk21srm7s73d4kqr0-z7fqd",
+    "provider": "Render get_metrics memory_usage/memory_limit,30-second resolution",
+    "successfulMinuteQueries": 12,
+    "failedMinuteQueries": 0,
+    "samples": [
+      {
+        "timestamp": "2026-12-16T08:49:49.619Z",
+        "bytes": 211001340
+      },
+      {
+        "timestamp": "2026-12-16T08:50:19.619Z",
+        "bytes": 211124220
+      },
+      {
+        "timestamp": "2026-12-16T08:50:49.619Z",
+        "bytes": 206450690
+      },
+      {
+        "timestamp": "2026-12-16T08:51:19.619Z",
+        "bytes": 298995700
+      },
+      {
+        "timestamp": "2026-12-16T08:51:49.619Z",
+        "bytes": 318353400
+      },
+      {
+        "timestamp": "2026-12-16T08:52:19.619Z",
+        "bytes": 265900030
+      },
+      {
+        "timestamp": "2026-12-16T08:52:49.619Z",
+        "bytes": 297590800
+      },
+      {
+        "timestamp": "2026-12-16T08:53:19.619Z",
+        "bytes": 297603070
+      },
+      {
+        "timestamp": "2026-12-16T08:53:49.619Z",
+        "bytes": 303759360
+      },
+      {
+        "timestamp": "2026-12-16T08:54:19.619Z",
+        "bytes": 304119800
+      },
+      {
+        "timestamp": "2026-12-16T08:54:49.619Z",
+        "bytes": 303759360
+      },
+      {
+        "timestamp": "2026-12-16T08:55:19.619Z",
+        "bytes": 320385020
+      },
+      {
+        "timestamp": "2026-12-16T08:55:49.619Z",
+        "bytes": 297828350
+      },
+      {
+        "timestamp": "2026-12-16T08:56:19.619Z",
+        "bytes": 321572860
+      },
+      {
+        "timestamp": "2026-12-16T08:56:49.619Z",
+        "bytes": 354533380
+      },
+      {
+        "timestamp": "2026-12-16T08:57:19.619Z",
+        "bytes": 298823680
+      },
+      {
+        "timestamp": "2026-12-16T08:57:49.619Z",
+        "bytes": 298823680
+      },
+      {
+        "timestamp": "2026-12-16T08:58:19.619Z",
+        "bytes": 305311740
+      },
+      {
+        "timestamp": "2026-12-16T08:58:49.619Z",
+        "bytes": 304861200
+      },
+      {
+        "timestamp": "2026-12-16T08:59:19.619Z",
+        "bytes": 305119230
+      },
+      {
+        "timestamp": "2026-12-16T08:59:49.619Z",
+        "bytes": 346767360
+      },
+      {
+        "timestamp": "2026-12-16T09:00:19.619Z",
+        "bytes": 298778620
+      },
+      {
+        "timestamp": "2026-12-16T09:00:49.619Z",
+        "bytes": 298774530
+      },
+      {
+        "timestamp": "2026-12-16T09:01:19.619Z",
+        "bytes": 298774530
+      },
+      {
+        "timestamp": "2026-12-16T09:01:49.619Z",
+        "bytes": 310009860
+      },
+      {
+        "timestamp": "2026-12-16T09:02:19.619Z",
+        "bytes": 306221060
+      },
+      {
+        "timestamp": "2026-12-16T09:02:49.619Z",
+        "bytes": 313020400
+      },
+      {
+        "timestamp": "2026-12-16T09:03:19.619Z",
+        "bytes": 300691460
+      },
+      {
+        "timestamp": "2026-12-16T09:03:49.619Z",
+        "bytes": 307204100
+      },
+      {
+        "timestamp": "2026-12-16T09:04:19.619Z",
+        "bytes": 307204100
+      }
+    ],
+    "firstMetricUtc": "2026-12-16T08:49:49.619Z",
+    "lastMetricUtc": "2026-12-16T09:04:19.619Z",
+    "sampledMinimumBytes": 206450690,
+    "sampledMaximumBytes": 354533380,
+    "latestBytes": 307204100,
+    "providerReportedLimitBytes": 536870900,
+    "maximumSampledFractionOfLimit": 0.6603698952578729,
+    "sampleCadenceGaps": [],
+    "oldInstanceSeriesExcluded": "srv-dberk21srm7s73d4kqr0-blptb",
+    "firstMemorySampleLagSeconds": 30.001
+  },
+  "failureObservation": {
+    "eventTypes": [
+      "server_failed",
+      "server_restarted"
+    ],
+    "queryStartUtc": "2026-12-16T08:49:19.618815Z",
+    "queryEndUtc": "2026-12-16T09:05:18.441Z",
+    "finalQueryCompletedAtUtc": "2026-12-16T09:05:19.148Z",
+    "finalEvents": [],
+    "eventsObservedAcrossMinuteQueries": [],
+    "serverFailuresObserved": 0,
+    "restartsObserved": 0
+  },
+  "minuteObservationReceipts": [
+    {
+      "observedAtUtc": "2026-12-16T08:55:29.515Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 12,
+      "latestMemory": {
+        "timestamp": "2026-12-16T08:55:19.619Z",
+        "bytes": 303759360
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T08:56:20.808Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 14,
+      "latestMemory": {
+        "timestamp": "2026-12-16T08:56:19.619Z",
+        "bytes": 297828350
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T08:57:11.868Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 15,
+      "latestMemory": {
+        "timestamp": "2026-12-16T08:56:49.619Z",
+        "bytes": 321572860
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T08:58:03.005Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 17,
+      "latestMemory": {
+        "timestamp": "2026-12-16T08:57:49.619Z",
+        "bytes": 298823680
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T08:58:54.631Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 19,
+      "latestMemory": {
+        "timestamp": "2026-12-16T08:58:49.619Z",
+        "bytes": 305311740
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T08:59:45.826Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 20,
+      "latestMemory": {
+        "timestamp": "2026-12-16T08:59:19.619Z",
+        "bytes": 304861200
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T09:00:36.856Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 22,
+      "latestMemory": {
+        "timestamp": "2026-12-16T09:00:19.619Z",
+        "bytes": 346767360
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T09:01:28.196Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 24,
+      "latestMemory": {
+        "timestamp": "2026-12-16T09:01:19.619Z",
+        "bytes": 298774530
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T09:02:19.710Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 26,
+      "latestMemory": {
+        "timestamp": "2026-12-16T09:02:19.619Z",
+        "bytes": 310009860
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T09:03:10.932Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 27,
+      "latestMemory": {
+        "timestamp": "2026-12-16T09:02:49.619Z",
+        "bytes": 306221060
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T09:04:01.948Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 29,
+      "latestMemory": {
+        "timestamp": "2026-12-16T09:03:49.619Z",
+        "bytes": 300691460
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    },
+    {
+      "observedAtUtc": "2026-12-16T09:04:20.001Z",
+      "memoryQueryOk": true,
+      "eventQueryOk": true,
+      "samplesSeen": 30,
+      "latestMemory": {
+        "timestamp": "2026-12-16T09:04:19.619Z",
+        "bytes": 307204100
+      },
+      "memoryLimitBytes": 536870900,
+      "serverEvents": []
+    }
+  ],
+  "finalHealthReadback": {
+    "path": "/api/gs-performance/health",
+    "httpStatus": 200,
+    "observedAtUtc": "2026-12-16T09:04:56.164Z",
+    "data": {
+      "service": "gs-performance-monitor",
+      "status": "ok",
+      "publicationsCount": 419,
+      "snapshotsCount": 12873,
+      "updatedAtUtc": "2026-12-16T09:04:29.090Z"
+    }
+  },
+  "acceptanceChecks": [
+    {
+      "name": "At least15minutes elapsed after exact deployment becameLIVE",
+      "result": "PASS"
+    },
+    {
+      "name": "Exact reviewed deployment remains latest andLIVE",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing$7compute plan andoneinstance preserved",
+      "result": "PASS"
+    },
+    {
+      "name": "New instance observed below512MiB provider limit throughout returned metric samples",
+      "result": "PASS"
+    },
+    {
+      "name": "No server_failed or server_restarted events returned sinceLIVE through finalquery",
+      "result": "PASS"
+    },
+    {
+      "name": "One final public performance health200/ok retains419publications12873snapshots",
+      "result": "PASS"
+    },
+    {
+      "name": "Source and two prior review artifact SHA256 values unchanged",
+      "result": "PASS"
+    }
+  ],
+  "reviewerActions": {
+    "boundedForegroundMonitoring": true,
+    "minuteMetricQueries": 12,
+    "minuteEventQueries": 12,
+    "finalEventQueries": 1,
+    "finalHealthReads": 1,
+    "individualWaitMaximumMs": 50000,
+    "providerMutations": false,
+    "deploymentsTriggered": false,
+    "sourceEdits": false,
+    "privateContentAccessed": false,
+    "trafficLoadTest": false,
+    "persistentTimerWorkerOrServiceCreated": false
+  },
+  "limits": [
+    "Render memory values are30-second samples, not a continuous heap trace or a bound on every between-sample allocation. No sample cadence gaps were returned, but the first memory sample is30seconds afterLIVE.",
+    "No production backing-catalog request count or heap attribution was instrumented. The source-bound synthetic fan-out improvement is demonstrated in the prior review; the specific earlierOOMcause remains unproven.",
+    "Other workloads, future data growth, large uploads and existing caches remain outside this narrow change. Observed stability cannot guarantee every workload alwaysfits512MiB.",
+    "The healthy persisted performance history and its updatedAt timestamp do not establish any fresh Facebook API observation. Meta permission/Page authorization and two actual automatic five-minute collection receipts remain separate.",
+    "Physical Android install/pairing remains unobserved."
+  ]
+}
