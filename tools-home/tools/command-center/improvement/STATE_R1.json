@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 127,
-  "activeChange": null,
+  "revision": 132,
+  "activeChange": "GS-PERFORMANCE-PAGE-TASKS-20261216-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -1326,6 +1326,78 @@
         "diffRef": "Isolatedexactb312 branchgs-memory-budget-5718b1e3; twofilemanifest after04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515; source0956b75b/test2516225b.",
         "rollbackRef": "Preserveb312e2bdcc2acd5a5a5212818361dc92ffcf8819; restoreONLYstorage-runtime.mjs baselineb44dcef37d36c45c6b19bbc65448f7fa6fd371da14903776a78507a844463992 afterfreshcandidatehash/concurrentstatecheck; targetedGS-onlydeploy, no history/providerrollback.",
         "acceptanceRef": "Independentexactmanifestreview; local31storage/fullservice+requiredhostedregressions; exactGSdeploy/protectedfilebyte andactualpublicreadback; ordinarytrafficmemory/OOMmonitor15minminimum; no livecausalguarantee orFacebookgrantclaim."
+      }
+    },
+    "GS-PERFORMANCE-PAGE-TASKS-20261216-313DA3F8": {
+      "id": "GS-PERFORMANCE-PAGE-TASKS-20261216-313DA3F8",
+      "claimId": "GS-PERFORMANCE-PAGE-TASKS-20261216-313DA3F8-CLAIM",
+      "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+      "authorityRef": "Owner actual build/live5min instruction + approved Meta five-scope Page grant/private credential setup; GS_NETWORK_MAINTENANCE_R1_1",
+      "problemRef": "Actual ownedPage OAuth callback facebook_analyze_page_required; documented NPE task PROFILE_PLUS_ANALYZE rejected by currentguard. Exact provider branch unproven until corrected diagnostic/reconnect.",
+      "observedAt": "2026-12-16T11:01:07.950Z",
+      "leaseUntil": "2026-12-16T12:31:07.951Z",
+      "stage": "CANARY",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-16T11:01:07.954Z",
+          "evidence": {
+            "reproductionRef": "Exact36d3 baseline NPE connect/collect fixture fails facebook_analyze_page_required; same fixture passes correctedsource. Preserved page-task-baseline-reproduction.log. Meta official v27 Page Assigned Users/SDK enum verifies both task names."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-16T11:01:07.956Z",
+          "evidence": {
+            "target": "ExistingGS backend Page-discovery guard only: accept exactly ANALYZE or PROFILE_PLUS_ANALYZE, explicitly request/verify alreadyapproved fifth scope, expose owner-only countdiagnostics. Two files only; APK/frontend/grants/serviceplan unchanged.",
+            "beforeSha256": "9dc2333beccc122cf1044c7e91e6a6f9ef9cd05c998ef8db565e7b91586c1829",
+            "afterSha256": "404c104e185c92cb930b86baeadbc72d441d73c4c46a6578b398a0a30f45382e",
+            "diffRef": "PR130 cce1c660cd5c5a0bcab61580f603983647d6669d/treeced2b30943cd84c86e6332977015f38fd838cde9; source79e5cb58/testbff1c4de",
+            "rollbackRef": "Restore ONLY these two files to baseline36d3 after concurrent-head/content check; targeted existingGS deploy only. Preserve all grant/credential/history/state and Meta consent; no OAuth replay or token reset.",
+            "acceptanceRef": "Code/guard scope: exact reviewed runtime version and existing private config preserved; NPE/negative/security fixtures pass; owner-only diagnostic actualresponse readable withouttokens. RealMetaPagebinding/metrics/two5m observations remain separate overall task OPEN until observed. Verify liveAPK/grid unchanged and actual targeteddeployment. No synthetic provider-success claim."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-16T11:01:07.959Z",
+          "evidence": {
+            "reviewer": "/root/grid_reviewer",
+            "reviewRef": "Exacttwofilemanifest404c independently matched;20focused+5adversarial PASS, nomaterialdefects; sourceidentity/replay/encryption/diagnosticprivacy preserved."
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-16T11:01:07.959Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/grid_reviewer",
+              "sha256": "404c104e185c92cb930b86baeadbc72d441d73c4c46a6578b398a0a30f45382e",
+              "result": "PASS",
+              "reviewRef": "Exact404c twofile review and5adversarial PASS; no remaining in-scope code blockers. LiveMeta source acceptance remains independently OPEN.",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "404c104e185c92cb930b86baeadbc72d441d73c4c46a6578b398a0a30f45382e",
+              "evidenceRef": "537localservice PASS;20independentfocused+5adversarial; all4exacthead hosted49778304843/49778302311/49778302221/49778302266 PASS, Commandtest153354648487."
+            },
+            "canaryTarget": "Isolated exactPR130 PageOAuth/collect fixtures, task-spoof/token/identity/replay/privacy checks. No realprovider/credential use in canary.",
+            "effectIntentRef": "GS-PERF-PAGE-TASK-CANARY-20261216-313DA3F8: run exact20fixture tests after this savedcanary; record actualresult and sourcehash. Only after PASS+freshstate/main moveROLLOUT, mergeexpectedcce1 [skip render] and deliberatelydeployONLYsrv-dberk21srm7s73d4kqr0. Existingapproved0.5c-512mb/oneinstance/grants/schedules retained."
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "target": "ExistingGS backend Page-discovery guard only: accept exactly ANALYZE or PROFILE_PLUS_ANALYZE, explicitly request/verify alreadyapproved fifth scope, expose owner-only countdiagnostics. Two files only; APK/frontend/grants/serviceplan unchanged.",
+        "beforeSha256": "9dc2333beccc122cf1044c7e91e6a6f9ef9cd05c998ef8db565e7b91586c1829",
+        "afterSha256": "404c104e185c92cb930b86baeadbc72d441d73c4c46a6578b398a0a30f45382e",
+        "diffRef": "PR130 cce1c660cd5c5a0bcab61580f603983647d6669d/treeced2b30943cd84c86e6332977015f38fd838cde9; source79e5cb58/testbff1c4de",
+        "rollbackRef": "Restore ONLY these two files to baseline36d3 after concurrent-head/content check; targeted existingGS deploy only. Preserve all grant/credential/history/state and Meta consent; no OAuth replay or token reset.",
+        "acceptanceRef": "Code/guard scope: exact reviewed runtime version and existing private config preserved; NPE/negative/security fixtures pass; owner-only diagnostic actualresponse readable withouttokens. RealMetaPagebinding/metrics/two5m observations remain separate overall task OPEN until observed. Verify liveAPK/grid unchanged and actual targeteddeployment. No synthetic provider-success claim."
       }
     }
   },
