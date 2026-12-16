@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1015,
+  "revision": 1016,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34678,7 +34678,8 @@
         "recoverySeconds": 2521,
         "retrievalRepeated": 17,
         "retrievalTotal": 32,
-        "ownDefect": "Oversized projections and repeated failed-read log lookup; bound projected fields; savings unmeasured."
+        "ownDefect": "Oversized projections and repeated failed-read log lookup; bound projected fields; savings unmeasured.",
+        "receiptCasConflict": "First receipt-only finalization CAS 409; reread same claim; no provider retry."
       },
       "result": "P0 renewed production memory instability: eight Render OOM kills with 512Mi limit between 17:01:32Z and 17:25:59Z. Last available17:31:04Z not sustained acceptance. Command fallback actual 502 board_snapshot_unavailable NOT_ATTEMPTED zero POST attempts. No live authority/methods acknowledgment or code change claimed. Own bounded recovery only.",
       "blockers": [
@@ -34692,7 +34693,16 @@
         "sourceCommit": "5c3bca14bffad763b3cd6627e6373fa6bf9cebce",
         "requestBlob": "8000febcaa66864c12600cb14fd0b94ea2fa609d",
         "requestReadbackVerified": true,
-        "status": "PENDING_RECONCILIATION"
+        "status": "NOT_ATTEMPTED",
+        "runId": 49860214240,
+        "jobId": 153642748275,
+        "httpStatus": 502,
+        "error": "board_snapshot_unavailable",
+        "postAttempts": 0,
+        "retryAllowed": false,
+        "observedAt": "2026-12-16T17:32:02.4419000Z",
+        "persisted": false,
+        "readbackVerified": false
       },
       "providerEffects": {
         "publication": 0,
