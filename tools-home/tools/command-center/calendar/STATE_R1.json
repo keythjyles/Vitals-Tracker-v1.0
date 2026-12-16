@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 979,
+  "revision": 980,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33596,6 +33596,51 @@
         "spend": 0,
         "email": 0,
         "dispatch": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-16T12:47:00.000Z": {
+      "claimId": "gs05-calendar-20261216-124700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-16T12:47:38.092Z",
+      "leaseUntil": "2026-12-16T13:07:38.092Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-16T00:00:00",
+      "slotStartUtc": "2026-12-16T12:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "47d730873b727d982fe14812c535be23bc01e76b",
+      "scan": {
+        "from": "2026-12-16T10:48:13.002Z",
+        "through": "2026-12-16T12:47:21.807Z",
+        "complete": true
+      },
+      "coalescedRoutineRange": {
+        "from": "2026-12-16T11:47:00.000Z",
+        "through": "2026-12-16T11:47:00.000Z",
+        "reason": "Earlier run checked before due; latest elapsed routine slot coalesces prior unclaimed slot."
+      },
+      "scope": "Current FB/IG analytics; no spending/publication; avoid oversized FB query while original correction rolls out",
+      "boardRead": {
+        "commit": "6b0acd482ba26eb5336fe37555c3f3661fa66e1d",
+        "job": 153429312798,
+        "rev": "01662bfa8c971ce0000000338214c31"
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original coordinator recovery RUNNING claim 03:17:58Z remains unresolved; no duplicate dispatch."
+      },
+      "collectionIntent": {
+        "started": "2026-12-16T12:47:38.092Z",
+        "title": "GS05 private Metricool source 20261216T124738092Z",
+        "status": "CLAIMED",
+        "providerQueries": [
+          "instagram"
+        ],
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3"
       }
     }
   },
