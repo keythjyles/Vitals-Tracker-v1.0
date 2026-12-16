@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1017,
+  "revision": 1018,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35426,6 +35426,40 @@
       },
       "result": "Inline response only; native coordinator run unchanged. No target ownership or native execution claimed.",
       "nextCondition": "No replay of exact slot; actual coordinator claims its own work; native activation repair remains pending."
+    },
+    "GS-MANUAL-RECOVERY-20261216-D885ED8E": {
+      "reservationId": "GS-MANUAL-RECOVERY-20261216-D885ED8E",
+      "state": "COMPLETE_INLINE",
+      "actorSessionId": "GS-A0-20261216T173033635Z-D885ED8E",
+      "actorAutomationId": null,
+      "targetAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "authorizationRef": "Keyth's direct December16 request to diagnose unavailable Command and jump-start the existing network, plus GS_NETWORK_MAINTENANCE_R1_1.",
+      "executionMode": "INLINE_SUPPORT",
+      "invocationSource": "DIRECT_OWNER_REQUEST_CURRENT_CONVERSATION",
+      "scope": "Bounded current network health, live Calendar/board/worker reconciliation and already authorized Command runtime repair. No target identity, numbered ownership or scheduled occurrence taken over.",
+      "nativeInvocation": {
+        "tool": "automations.run_now",
+        "success": true,
+        "message": "Ready to run in this conversation.",
+        "inlineRunReturned": true,
+        "didWakeBackgroundWorker": false
+      },
+      "nativeRunUnchanged": true,
+      "nativeBeforeAndAfterRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+      "completedAt": "2026-12-16T17:51:53.172Z",
+      "observations": {
+        "registryStatus": "ACTIVE",
+        "calendarDomainsRead": 5,
+        "calendarEventsRead": 27,
+        "allReturnedPagesComplete": true,
+        "scanWindows": "Command Dec15 through current run; Storage Dec13; Production Dec14; Distribution Dec16; Commerce Dec15. These are bounded health reads, not successful action cursor advancement.",
+        "publicBoard": "Actual COMMAND and canonical policy; own registration and ACTIVE check-in saved/readback verified; original owners and182sessions retained.",
+        "workers": "Coordinator and mail watches enabled; coordinator last completed14:22:32Z, hourly broad mail watch17:10:47Z. Preserved current8am/8pm coordinator schedule and all paused states.",
+        "recoveryBarrier": "Existing original recovery03:17:58Z claim remains RECONCILE under its original coordinator actor. Daily09:00Z claim BLOCKED remains unchanged; no later slot or lease used to bypass.",
+        "mail": "Actual Time email arrived13:53:15Z and event runner completed14:00:05Z without direct thread reply; original operations source still explicit native Trash. New owner-only health response uses its separately reviewed/verified BLOCKERS health reservation, not a business claim replay."
+      },
+      "outcome": "BOUNDED_INLINE_HEALTH_COMPLETED_BACKGROUND_WAKE_NOT_ESTABLISHED",
+      "nextCondition": "Original owners reconcile their existing uncertain claims/private source and resume on actual eligible executions. Independent runtime monitor must complete before full repair verification."
     }
   },
   "uncertaintyBarriers": {},
