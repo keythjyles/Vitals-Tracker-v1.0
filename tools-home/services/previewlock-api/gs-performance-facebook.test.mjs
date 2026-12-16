@@ -37,11 +37,13 @@ function fixture(options={}){
    return Response.json(options.authorizationInsights??{data:[{id:pageId+'/insights/page_media_view/day',name:'page_media_view',period:'day',values:[{value:0,end_time:'2026-12-15T00:00:00+0000'}]}]});
   }
   if(path===pageId+'/video_reels'){
+   ms+=options.reelLatencyMs||0;
    if(options.reelError)return Response.json({error:{code:options.reelError,message:'private provider text '+pageToken}},{status:options.reelError===200?403:400});
+   if(u.searchParams.get('after')===options.reelExpiredCursor)return Response.json({error:{code:100,message:'cursor unavailable'}},{status:400});
    const offset=Number(u.searchParams.get('after')||0);
    if(options.reelPages)return Response.json(options.reelPages[offset/50]);
    const ids=reelVideoIds.slice(offset,offset+50),more=offset+ids.length<reelVideoIds.length;
-   return Response.json({data:ids.map(id=>({id,description:'Inventory reel '+id,updated_time:'2026-12-15T10:00:00Z'})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
+   return Response.json({data:ids.map(id=>({id,...(options.reelNoDescription?{}:{description:'Inventory reel '+id}),updated_time:'2026-12-15T10:00:00Z'})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
   }
   if(path===pageId+'/published_posts'){
    const offset=Number(u.searchParams.get('after')||0),ids=videoIds.slice(offset,offset+50),more=offset+ids.length<videoIds.length;
@@ -350,4 +352,16 @@ test('Reel inventory cannot bypass Page ownership verification',async()=>{
 test('empty Reel pages continue by safe cursors and malformed cursors preserve working metrics',async()=>{
  const f=fixture({videoIds:[],reelVideoIds:[videoId],reelPages:[{data:[],paging:{next:'https://evil.invalid/never-follow',cursors:{after:'50'}}},{data:[{id:videoId}]}]});await f.connect();const result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.reelInventory.pages,2);assert.equal(performanceGrid(await f.store.read(),f.now()).totals.qty,100);assert.ok(f.calls.every(c=>new URL(c.url).hostname==='graph.facebook.com'));
  const g=fixture({reelPages:[{data:[],paging:{next:'https://evil.invalid/no-cursor'}}]});await g.connect();const bad=await g.source.collect();assert.equal(bad.status,'partial');assert.equal(bad.reelInventory.errorCategory,'facebook_reel_paging_invalid');assert.equal(performanceGrid(await g.store.read(),g.now()).totals.qty,100);
+});
+
+test('inventory polling preserves verified dates and titles while ownership metadata is cached',async()=>{
+ const f=fixture({videoIds:[],reelVideoIds:[videoId],reelNoDescription:true});await f.connect();await f.source.collect();const before=(await f.store.read()).publications[0];assert.ok(before.publishedAtUtc);f.advance();await f.source.collect();const after=(await f.store.read()).publications[0];assert.equal(after.publishedAtUtc,before.publishedAtUtc);assert.equal(after.publicationTitle,before.publicationTitle);assert.equal(after.durationSeconds,before.durationSeconds);assert.equal(f.calls.filter(c=>c.path===videoId).length,1);
+});
+
+test('slow Reel discovery cannot consume the working metrics time budget',async t=>{
+ const ids=Array.from({length:160},(_,i)=>String(700000+i)),f=fixture({reelVideoIds:ids,reelLatencyMs:14800});await f.connect();t.mock.method(Date,'now',()=>Date.parse(f.now()));const result=await f.source.collect(),state=await f.store.read();assert.equal(result.status,'partial');assert.equal(result.reelInventory.errorCategory,'facebook_reel_inventory_budget');assert.equal(f.calls.filter(c=>c.path===pageId+'/video_reels').length,1);assert.ok(f.calls.some(c=>c.path===videoId+'/video_insights'),'Known metrics still get collected after slow new discovery');assert.ok(state.metricSnapshots.some(s=>s.metricName==='views'&&s.publicationId.endsWith('_'+videoId)));
+});
+
+test('an expired saved Reel cursor gets one bounded restart without disturbing post discovery',async()=>{
+ const f=fixture({reelVideoIds:[videoId],reelExpiredCursor:'expired_cursor'});await f.connect();await f.store.update(s=>{s.checkpoints.facebook_graph={reelsDiscoveryAfter:'expired_cursor'};});const result=await f.source.collect(),state=await f.store.read();assert.equal(result.status,'success');assert.equal(result.reelInventory.cursorReset,true);assert.equal(result.reelInventory.cursorErrorCategory,'facebook_metric_or_object_unavailable');assert.deepEqual(f.calls.filter(c=>c.path===pageId+'/video_reels').map(c=>new URL(c.url).searchParams.get('after')),['expired_cursor',null]);assert.equal(state.checkpoints.facebook_graph.reelsDiscoveryAfter,null);assert.equal(performanceGrid(state,f.now()).totals.qty,100);
 });
