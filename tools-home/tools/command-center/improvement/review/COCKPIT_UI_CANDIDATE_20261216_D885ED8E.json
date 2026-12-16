@@ -1,0 +1,103 @@
+{
+  "schema": "GS-Cockpit-UI-Candidate-1",
+  "changeId": "GS-COCKPIT-UI-20261216-D885ED8E",
+  "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "authority": "Keyth's direct web cockpit overhaul and adjustable All/custom count instructions, 2026-12-16",
+  "manifest": {
+    "schema": "GS-Cockpit-UI-Manifest-1",
+    "baselineCommit": "f0e7d1cebd739fcf842e3bf856c5579adb439070",
+    "beforeSha256": "011d0fae161146276329b3da03242271b6ddf851b0024b4f1b1b7fed22e76d9d",
+    "afterSha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit-grid.test.mjs",
+        "beforeSha256": null,
+        "sha256": "1552b8c5bacd1763ce2ac5a0fa5de8e4e2733f6d96a8dbef6a43edf6c4405742",
+        "bytes": 4072
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.browser.mjs",
+        "beforeSha256": "78d38954a418c14ec95c5e0c2aebb0c59f823fa319aefff53ef2e4cfb2829750",
+        "sha256": "3b9be7b2bd7512aabacaa57aa59349dd9a42d7c558495ea35b9a0b21c2a3971d",
+        "bytes": 11311
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.mjs",
+        "beforeSha256": "e8b969c6c6592d66c7c5fda0f2a07f6e5f7ecb62841f3849d5e21513bffc46e7",
+        "sha256": "69fbbc55ef7d466f644d843a7501259a82140e684cce4ed41f114a4f73a8f343",
+        "bytes": 6602
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.test.mjs",
+        "beforeSha256": "37e749d5beff99bc73f52bee1c4c4a2bac33e4493110635ce7543afb8805ea43",
+        "sha256": "c453b4a30e0f9ceff9988df175965f2cd68d3bb8f01bd36bf049d911973253df",
+        "bytes": 9037
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-route.mjs",
+        "beforeSha256": "992176bbd793d7a9ed34fbb87ec89f56116ece2a8d27da2decb82d7b63aff485",
+        "sha256": "a7604098cfede9adf4ecfd060ba4de88178e4d39b870f5bda4b208f38542f216",
+        "bytes": 34700
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit-grid.mjs",
+        "beforeSha256": null,
+        "sha256": "39619441545356724ef478fcff8566814947ae7a3faa6f1b3185699f2223b195",
+        "bytes": 5154
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.html",
+        "beforeSha256": "79669de3ed53c8979be73e5cff952b98226615f6c47c4fc9838902f5575beef7",
+        "sha256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+        "bytes": 9442
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.mjs",
+        "beforeSha256": "7447b7bb5ebc2549ec0156a71b4ac79728bc6d7360ab203ff6820bc23bd57bf1",
+        "sha256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+        "bytes": 12801
+      }
+    ]
+  },
+  "sourceCommit": "396161087e5ef35f1d7b7091f995ebb919efe163",
+  "pullRequest": 140,
+  "reproduction": {
+    "baselineCommit": "f0e7d1cebd739fcf842e3bf856c5579adb439070",
+    "files": [
+      "tools-home/tools/gs-performance/cockpit.html",
+      "tools-home/tools/gs-performance/cockpit.mjs"
+    ],
+    "observed": "The baseline web view exposes25/50/100 gain thresholds, caps selected rows and converts them to large stacked phone cards. It lacks arbitrary row count/All, persistent watches, resizable grid columns and click-to-card detail."
+  },
+  "acceptance": [
+    "Default10 ranked rows without minimum gain; custom positive whole count and All without a hidden row cap.",
+    "Fixed-height single-line clipped grid at320/390/1440px; adjustable column widths and text/row size persist locally.",
+    "Watched releases remain visible alongside ranked rows including0 and unknown movement; independent platform totals; sortable movement/growth/pace.",
+    "Details start collapsed; safe post link, measured same-reading compatible engagement and honest unavailable fields.",
+    "Opening/manual refresh only; display controls make zero requests; one replaceable bounded checkpoint, existing guards/cadence preserved."
+  ],
+  "tests": {
+    "fullService": {
+      "result": "PASS",
+      "count": 619,
+      "note": "Before final equivalent-timestamp test; final full exact CI pending."
+    },
+    "finalFocused": {
+      "result": "PASS",
+      "count": 17
+    },
+    "realDataBudget": {
+      "checkpointBytes": 218452,
+      "responseBytes": 265794,
+      "rows": 304,
+      "detailRowsOmitted": 0
+    },
+    "browser": "CI pending; local isolated Chromium is blocked by host socket restrictions. Existing GitHub Actions real browser route is used."
+  },
+  "rollback": {
+    "sourceCommit": "f0e7d1cebd739fcf842e3bf856c5579adb439070",
+    "target": "Only srv-dberk21srm7s73d4kqr0",
+    "data": "Optional viewVersion2 metadata is additive. The baseline reader tolerates it; no history rewrite or provider setting change."
+  },
+  "releaseIntent": "After independent exact review and passing required CI, merge with [skip render], confirm ignored automatic deploy, then explicitly target only the existing GS Render service and read back exact assets/runtime behavior."
+}
