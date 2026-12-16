@@ -1,3 +1,4 @@
+import {performanceGrid} from './gs-performance-grid.mjs';
 // GS Live Performance Monitor — R1
 // Authenticated HTTP API router and static PWA server for /tools/gs-performance/
 
@@ -38,6 +39,7 @@ const STATIC_FILES = {
   '/tools/gs-performance/ocr/lang/eng.traineddata':['@ocr-data/eng.traineddata','application/octet-stream'],
   '/tools/gs-performance/': ['index.html', 'text/html; charset=utf-8'],
   '/tools/gs-performance/index.html': ['index.html', 'text/html; charset=utf-8'],
+  '/tools/gs-performance/live-grid.mjs':['live-grid.mjs','text/javascript; charset=utf-8'],
   '/tools/gs-performance/app.mjs': ['app.mjs', 'text/javascript; charset=utf-8'],
   '/tools/gs-performance/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/tools/gs-performance/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json; charset=utf-8'],
@@ -46,7 +48,8 @@ const STATIC_FILES = {
   '/tools/gs-performance/pair.html': ['pair.html','text/html; charset=utf-8'],
   '/tools/gs-performance/pair.mjs': ['pair.mjs','text/javascript; charset=utf-8'],
   '/tools/gs-performance/android/install.html': ['android/install.html','text/html; charset=utf-8'],
-  '/tools/gs-performance/android/dist/gs-floating-monitor-v2.apk': ['gs-performance.apk','application/vnd.android.package-archive'],
+  '/tools/gs-performance/android/dist/gs-floating-monitor-v2.apk': ['android/dist/gs-floating-monitor-v2.apk','application/vnd.android.package-archive'],
+  '/tools/gs-performance/android/dist/gs-performance-v3.apk': ['gs-performance.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/guide.html': ['guide.html','text/html; charset=utf-8'],
   '/tools/gs-performance/gs-performance.apk': ['gs-performance.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/icon.svg': ['icon.svg', 'image/svg+xml; charset=utf-8']
@@ -170,6 +173,7 @@ export function createPerformanceRoute({
   store,
   authenticate,
   youtubeAccess = null,
+  facebookSource = null,
   gsMailbox = null,
   env = process.env,
   now = () => new Date().toISOString()
@@ -216,12 +220,14 @@ export function createPerformanceRoute({
     }
 
     // All remaining endpoints require owner or authorized worker authentication
-    const actor = authenticate(req);
+    const actor = await authenticate(req);
     if (!actor) return sendJson(res, 401, {error: 'unauthorized'});
     if(actor.kind!=='owner')return sendJson(res,403,{error:'owner_required'});
     if(!['GET','HEAD'].includes(req.method)&&actor.kind!=='owner')return sendJson(res,403,{error:'owner_required'});
 
     const nowIso = now();
+
+    if(path==='/api/gs-performance/grid'&&req.method==='GET')return sendJson(res,200,performanceGrid(await store.read(),nowIso,url.searchParams.get('platform')||''));
 
     // 3. Accounts & Source Capability Matrix
     if (path === '/api/gs-performance/accounts' && req.method === 'GET') {
@@ -229,6 +235,7 @@ export function createPerformanceRoute({
       return sendJson(res, 200, {
         accounts: state.accounts,
         capabilityMatrix: SOURCE_CAPABILITY_MATRIX,
+        facebook:facebookSource?await facebookSource.status():null,
         checkpoints: state.checkpoints,
         recentRuns: state.collectionRuns.slice(-25).reverse()
       });
@@ -596,7 +603,7 @@ export function createPerformanceRoute({
         return sendJson(res, 429, {error: 'rate_limited', retryAfterSeconds: Math.ceil((60000 - (nowMs - lastManualRefreshMs)) / 1000)});
       }
       lastManualRefreshMs = nowMs;
-      const result = await runCollectionCycle({store, youtubeAccess, gsMailbox, env, force: true, now});
+      const result = await runCollectionCycle({store, youtubeAccess, facebookSource, gsMailbox, env, force: true, now});
       return sendJson(res, 200, result);
     }
 

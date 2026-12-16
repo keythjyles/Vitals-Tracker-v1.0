@@ -21,7 +21,7 @@ import {
 export const SOURCE_CAPABILITY_MATRIX = [
  {platform:'youtube',source:'youtube_data_api_v3',connectionStatus:'checked_at_runtime',availableMetrics:['views','likes','comments','subscribers'],reportingScope:'platform_native',notes:'Existing owner OAuth. No new grant. Cumulative observations; provider reporting time unknown. Retention/watch time need Analytics or screenshots.'},
  {platform:'metricool',source:'metricool_mcp',connectionStatus:'connected_tool_inbox',availableMetrics:['Instagram reel organic views/engagement/watch time','TikTok views/engagement','YouTube analytics where returned'],reportingScope:'provider_defined',notes:'Actual connected MCP results imported via existing analytics/coordinator and durable inbox. No REST token assumed; provider-delayed, not real time.'},
- {platform:'facebook',source:'native_screenshot_ocr',connectionStatus:'manual_only',availableMetrics:['visible labeled metrics'],reportingScope:'explicit_scope_required',notes:'No verified native Meta API credential. Combined FB+IG screenshots excluded from catalog totals unless explicitly disjoint.'},
+ {platform:'facebook',source:'facebook_graph:fb_reels_total_plays:v27.0',connectionStatus:'checked_at_runtime',availableMetrics:['Reel plays including replays','watch time','average watch time','attributed follows'],reportingScope:'facebook_specific',notes:'Direct Meta Graph API after owner connection and verified Page selection. Reporting may lag; published-post inventory does not prove full history.'},
  {platform:'nextdoor',source:'native_screenshot_ocr',connectionStatus:'manual_only',availableMetrics:['visible labeled metrics'],reportingScope:'explicit_scope_required',notes:'Local OCR; no public analytics API assumed.'},
  {platform:'printify',source:'printify_api',connectionStatus:'checked_at_runtime',availableMetrics:['orders','revenue','fulfillment','refunds'],reportingScope:'commerce_storefront',notes:'Only collect if token and exact GSX shop ID configured. Visits/product clicks/Stars stay unavailable without actual evidence. Gmail auto-extraction not implemented.'}
 ];
@@ -376,6 +376,7 @@ export function computeAdaptivePollMinutes(pub, lifecycleState = 'sustained_circ
 export async function runCollectionCycle({
   store,
   youtubeAccess = null,
+  facebookSource = null,
   gsMailbox = null,
   env = process.env,
   request = fetch,
@@ -385,6 +386,7 @@ export async function runCollectionCycle({
   const cycleStart = now();
   const state = await store.read();
   const results = [];
+  if(facebookSource)results.push(await facebookSource.collect({force}));
 
   const shouldPollSource = (sourceKey, minIntervalMin = 5) => {
     if (force) return true;
@@ -415,7 +417,7 @@ export async function runCollectionCycle({
   await store.update(draft => {
     const doneAt = now();
     for (const r of results) {
-      if (r.status === 'skipped_checkpoint') continue;
+      if (r.status === 'skipped_checkpoint'||r.source?.startsWith('facebook_graph:')) continue;
       const prevCp = draft.checkpoints[r.source] || {failures: 0};
       const isFailure = ['error', 'rate_limited', 'auth_expired'].includes(r.status);
       const failures = isFailure ? (prevCp.failures || 0) + 1 : 0;
@@ -455,7 +457,7 @@ export async function runCollectionCycle({
   return {cycleStart, results, newAlerts};
 }
 
-export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, env = process.env, evidence=null, driveSource=null, intervalMs = 5 * 60 * 1000}) {
+export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, facebookSource=null, env = process.env, evidence=null, driveSource=null, intervalMs = 5 * 60 * 1000}) {
   let timer = null;
   let running = false;
 
@@ -465,7 +467,7 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, env
     try {
       const state=await store.read();if(state.settings.autoCollect===false)return;
       if(evidence){for(const item of await evidence.readInbox(state.processedInboxFiles||[])){try{await store.update(s=>{const result=ingestBatch(s,item.batch);s.processedInboxFiles||=[];s.processedInboxFiles.push(item.version);return result;});}catch{ /* retain bad evidence for review; never fabricate success */ }}}
-      await runCollectionCycle({store, youtubeAccess, gsMailbox, env});
+      await runCollectionCycle({store, youtubeAccess, gsMailbox, facebookSource, env});
       // The optional native-Docs transport has its own single-flight guard. It cannot
       // hold up existing Dropbox/native collection, including later scheduler ticks.
       if(driveSource)void driveSource.collect().catch(()=>{});

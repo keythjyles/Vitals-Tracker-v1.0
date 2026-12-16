@@ -19,9 +19,11 @@ export function dailyDelta(points, nowIso, field='metricValue') {
 }
 export function scopedViewPoints(pub,state,atIso=null) {
   const all=state.metricSnapshots.filter(s=>s.publicationId===pub.publicationId&&s.metricName==='views'&&presentNumber(s.metricValue)&&(!atIso||Date.parse(s.observationTimestampUtc)<=Date.parse(atIso)));
-  const scope=['platform_native','cross_post_combined','facebook_specific','instagram_specific'].find(scope=>all.some(s=>s.metricScope===scope))||all[0]?.metricScope;
+  const nativeGraph=all.filter(s=>s.source?.startsWith('facebook_graph:fb_reels_total_plays:'));
+  const candidates=nativeGraph.length?nativeGraph:all;
+  const scope=['platform_native','cross_post_combined','facebook_specific','instagram_specific'].find(scope=>candidates.some(s=>s.metricScope===scope))||candidates[0]?.metricScope;
   // Switching sources is not a comparable interval. Select one consistent source/definition.
-  const scoped=all.filter(s=>s.metricScope===scope);
+  const scoped=candidates.filter(s=>s.metricScope===scope);
   const source=scoped.sort((a,b)=>Date.parse(a.observationTimestampUtc)-Date.parse(b.observationTimestampUtc)||(a.source==='youtube_data_api_v3'?1:0)-(b.source==='youtube_data_api_v3'?1:0)).at(-1)?.source;
   return {scope,points:scoped.filter(s=>s.source===source).sort((a,b)=>Date.parse(a.observationTimestampUtc)-Date.parse(b.observationTimestampUtc))};
 }
@@ -30,6 +32,7 @@ export function countedPublications(state,{platform='',publicationId='',atIso=nu
   const candidates=pubs.map(pub=>({pub,...scopedViewPoints(pub,state,atIso)}));
   const selected=[],excluded=[];
   for(const c of candidates){
+    if(c.pub.platform==='facebook'&&state.facebookGraphPageId&&(!/^\d{5,40}$/.test(c.pub.nativePublicationId||'')||c.pub.platformAccountId!==state.facebookGraphPageId)){excluded.push({publicationId:c.pub.publicationId,reason:'unmapped_historical_facebook_identity'});continue;}
     if(!c.points.length){excluded.push({publicationId:c.pub.publicationId,reason:'no_observation'});continue;}
     if(!['platform_native','facebook_specific','instagram_specific','cross_post_combined'].includes(c.scope)){excluded.push({publicationId:c.pub.publicationId,reason:'unverified_metric_scope'});continue;}
     if(c.scope==='cross_post_combined'){

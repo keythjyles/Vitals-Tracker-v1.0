@@ -1,0 +1,243 @@
+// Facebook Page connection and direct, read-only Reel metrics. Credentials never
+// enter the performance database, browser, board, URLs returned to the client, or logs.
+import {createCipheriv,createDecipheriv,createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
+import {upsertAccount,upsertProduction,upsertPublication,appendMetricSnapshot} from './gs-performance-store.mjs';
+
+export const FACEBOOK_GRAPH_VERSION='v27.0';
+export const FACEBOOK_REEL_SOURCE='facebook_graph:fb_reels_total_plays:'+FACEBOOK_GRAPH_VERSION;
+export const FACEBOOK_SCOPES=Object.freeze(['pages_show_list','pages_read_engagement','read_insights','pages_manage_engagement']);
+const GRAPH='https://graph.facebook.com/'+FACEBOOK_GRAPH_VERSION+'/', SCHEMA='GS-Performance-Facebook-Connection-1';
+const COOKIE='__Host-gs-performance-facebook', PREFIX='gs-performance-facebook.';
+const numericId=v=>typeof v==='string'&&/^\d{5,40}$/.test(v);
+const hash=v=>createHash('sha256').update(v).digest('hex');
+const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
+const count=v=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0?v:typeof v==='string'&&/^\d+$/.test(v)&&Number.isSafeInteger(Number(v))?Number(v):null;
+const iso=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():null;
+class FacebookError extends Error{constructor(code,status=502,retryAfterSeconds=null){super(code);this.status=status;this.retryAfterSeconds=retryAfterSeconds;}}
+const fail=(code,status,retry)=>{throw new FacebookError(code,status,retry);};
+const safe=e=>e instanceof FacebookError?e.message:'facebook_source_unavailable';
+const cursor=v=>typeof v==='string'&&v.length<=4096&&/^[A-Za-z0-9_+/=.-]+$/.test(v)?v:null;
+
+// Follow only same-provider attachment targets, never arbitrary paging URLs.
+export function facebookVideoTargets(posts){
+ const found=new Map();
+ function visit(attachment,post,depth=0){
+  if(!attachment||depth>3)return;
+  const target=attachment.target||{},kind=String(attachment.media_type||attachment.type||'');
+  if(/video|reel/i.test(kind)&&numericId(String(target.id||''))){
+   const id=String(target.id),url=typeof target.url==='string'?target.url:'';
+   let permalink=null;try{const u=new URL(url);if(u.protocol==='https:'&&['facebook.com','www.facebook.com','m.facebook.com'].includes(u.hostname)&&!u.username&&!u.password)permalink=u.origin+u.pathname;}catch{}
+   if(!found.has(id))found.set(id,{videoId:id,postId:post.id,title:String(post.message||attachment.title||'Facebook Reel '+id).slice(0,1000),publishedAtUtc:iso(post.created_time),publicationUrl:permalink||'https://www.facebook.com/reel/'+id});
+  }
+  for(const child of attachment.subattachments?.data||[])visit(child,post,depth+1);
+ }
+ for(const post of posts||[])for(const attachment of post.attachments?.data||[])visit(attachment,post);
+ return [...found.values()];
+}
+export function facebookReelMetrics(payload){
+ const metrics={};
+ for(const row of payload?.data||[]){
+  if(row.period!=='lifetime'||!Array.isArray(row.values)||!row.values.length)continue;
+  const value=count(row.values.at(-1)?.value);if(value===null)continue;
+  if(row.name==='fb_reels_total_plays')metrics.views=value;
+  if(row.name==='post_video_view_time')metrics.watch_time_seconds=value/1000;
+  if(row.name==='post_video_avg_time_watched')metrics.average_watch_seconds=value/1000;
+  if(row.name==='post_video_followers')metrics.attributed_follows=value;
+ }
+ return metrics;
+}
+
+export function createFacebookSource({store,grantStore,authenticate,key,env=process.env,request=fetch,clock=Date.now,cycleBudgetMs=45000,origin='https://gs-previewlock-api.onrender.com'}){
+ const usable=typeof key==='string'&&key.length>=32&&store&&grantStore;
+ const secret=usable?createHash('sha256').update('GS Facebook private connection v1:'+key).digest():null;
+ const aad=Buffer.from(SCHEMA+':'+origin),callback=origin+'/oauth/gs-performance/facebook/callback';
+ let collecting=null,connectionStatus=null;
+ const blank=()=>({app:null,pending:null,pages:[],selected:null});
+ const seal=x=>{const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',secret,iv);c.setAAD(aad);const b=Buffer.concat([c.update(JSON.stringify(x)),c.final()]);return Buffer.concat([iv,c.getAuthTag(),b]).toString('base64url');};
+ const unseal=s=>{try{const b=Buffer.from(s,'base64url'),c=createDecipheriv('aes-256-gcm',secret,b.subarray(0,12));c.setAAD(aad);c.setAuthTag(b.subarray(12,28));return JSON.parse(Buffer.concat([c.update(b.subarray(28)),c.final()]));}catch{fail('facebook_connection_invalid',401);}};
+ async function load(){
+  if(!usable)fail('facebook_private_storage_unavailable',503);
+  const saved=await grantStore.read();
+  if(saved.record&&saved.record.schema!==SCHEMA)fail('facebook_connection_binding_mismatch',409);
+  return {value:saved.record?unseal(saved.record.sealed):blank(),rev:saved.rev};
+ }
+ async function save(value,rev){
+  const record={schema:SCHEMA,sealed:seal(value)};const next=await grantStore.save(record,rev);
+  const readback=await grantStore.read();
+  if(readback.rev!==next||readback.record?.sealed!==record.sealed)fail('facebook_connection_write_unverified');
+  return next;
+ }
+ function app(value){
+  const appId=env.GS_FACEBOOK_APP_ID||env.FACEBOOK_APP_ID||env.META_APP_ID||value.app?.id;
+  const appSecret=env.GS_FACEBOOK_APP_SECRET||env.FACEBOOK_APP_SECRET||env.META_APP_SECRET||value.app?.secret;
+  return numericId(String(appId||''))&&typeof appSecret==='string'&&/^[a-fA-F0-9]{32,128}$/.test(appSecret)?{id:String(appId),secret:appSecret}:null;
+ }
+ async function jsonResponse(response){
+  if(Number(response.headers.get('content-length'))>1048576)fail('facebook_response_too_large');
+  const chunks=[];let bytes=0;
+  if(response.body)for await(const chunk of response.body){bytes+=chunk.byteLength;if(bytes>1048576)fail('facebook_response_too_large');chunks.push(Buffer.from(chunk));}
+  const text=Buffer.concat(chunks).toString('utf8');
+  let data;try{data=JSON.parse(text);}catch{fail('facebook_response_invalid');}
+  if(!response.ok||data.error){
+   const code=Number(data.error?.code),retry=Math.min(21600,Math.max(60,Number(response.headers.get('retry-after'))||300));
+   if(response.status===429||[4,17,32,613,80001].includes(code))fail('facebook_rate_limited',429,retry);
+   if(response.status===401||code===190)fail('facebook_authorization_required',401);
+   if(response.status===403||[10,200,283].includes(code))fail('facebook_permission_required',403);
+   if(code===100)fail('facebook_metric_or_object_unavailable',422);
+   fail('facebook_request_failed',502);
+  }
+  return data;
+ }
+ async function graph(path,token,params={},config=null,timeoutMs=15000){
+  if(!/^(?:me(?:\/(?:accounts|permissions))?|\d{5,40}(?:\/(?:published_posts|video_insights))?)$/.test(path))fail('facebook_path_invalid',400);
+  const q=new URLSearchParams(params);if(config?.secret)q.set('appsecret_proof',createHmac('sha256',config.secret).update(token).digest('hex'));
+  let response;try{response=await request(GRAPH+path+'?'+q,{headers:{authorization:'Bearer '+token,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(timeoutMs)});}catch{fail('facebook_network_unavailable');}
+  return jsonResponse(response);
+ }
+ async function exchange(params,config){
+  let response;try{response=await request(GRAPH+'oauth/access_token',{method:'POST',body:new URLSearchParams({client_id:config.id,client_secret:config.secret,...params}),redirect:'error',signal:AbortSignal.timeout(15000)});}catch{fail('facebook_network_unavailable');}
+  const data=await jsonResponse(response);
+  if(typeof data.access_token!=='string'||data.access_token.length<16||data.access_token.length>20000)fail('facebook_token_exchange_failed');
+  return data;
+ }
+ async function pagesForUser(token,config){
+  const permissions=await graph('me/permissions',token,{},config),granted=new Set((permissions.data||[]).filter(p=>p.status==='granted').map(p=>p.permission));
+  if(FACEBOOK_SCOPES.some(s=>!granted.has(s)))fail('facebook_permission_required',403);
+  const pages=[];let after=null,more=false;
+  for(let n=0;n<10;n++){
+   const result=await graph('me/accounts',token,{fields:'id,name,access_token,tasks',limit:'100',...(after?{after}:{})},config);
+   for(const p of result.data||[])if(numericId(String(p.id))&&Array.isArray(p.tasks)&&p.tasks.includes('ANALYZE')&&typeof p.access_token==='string')pages.push({id:String(p.id),name:String(p.name||p.id).slice(0,250),token:p.access_token,tasks:p.tasks});
+   more=Boolean(result.paging?.next);if(!more)break;after=cursor(result.paging?.cursors?.after);if(!after)fail('facebook_paging_invalid');
+  }
+  if(more)fail('facebook_page_inventory_limited',409);
+  if(!pages.length)fail('facebook_analyze_page_required',403);
+  return [...new Map(pages.map(p=>[p.id,p])).values()];
+ }
+ async function bindPage(value,pageId){
+  const selected=value.pages.find(p=>p.id===pageId);if(!selected)fail('facebook_page_selection_invalid',400);
+  const configured=app(value),actual=await graph('me',selected.token,{fields:'id,name'},configured);
+  if(String(actual.id)!==selected.id)fail('facebook_wrong_page',403);
+  value.selected={...selected,verifiedAtUtc:new Date(clock()).toISOString()};
+  return value.selected;
+ }
+ async function begin(){
+  const {value,rev}=await load(),config=app(value);if(!config)fail('facebook_app_setup_required',409);
+  const state=PREFIX+randomBytes(32).toString('base64url');
+  value.pending={stateHash:hash(state),issued:clock(),appId:config.id};await save(value,rev);
+  const q=new URLSearchParams({client_id:config.id,redirect_uri:callback,state,response_type:'code',scope:FACEBOOK_SCOPES.join(','),auth_type:'rerequest'});
+  return {state,url:'https://www.facebook.com/'+FACEBOOK_GRAPH_VERSION+'/dialog/oauth?'+q};
+ }
+ async function finish({state,cookie,code,error}){
+  const {value,rev}=await load(),pending=value.pending,age=clock()-pending?.issued,config=app(value);
+  if(!config||!equal(state,cookie)||!state?.startsWith(PREFIX)||!pending||pending.appId!==config.id||!equal(pending.stateHash,hash(state))||!Number.isFinite(age)||age<0||age>600000)fail('facebook_oauth_state_invalid',400);
+  value.pending=null;const cleared=await save(value,rev); // consume before provider calls; replay cannot exchange twice
+  if(error||typeof code!=='string'||!code||code.length>4096)fail('facebook_connection_cancelled',400);
+  const short=await exchange({code,redirect_uri:callback},config);
+  const long=await exchange({grant_type:'fb_exchange_token',fb_exchange_token:short.access_token},config);
+  value.pages=await pagesForUser(long.access_token,config);value.selected=null;
+  const expected=env.GS_FACEBOOK_PAGE_ID;
+  if(expected){await bindPage(value,expected);}else if(value.pages.length===1){await bindPage(value,value.pages[0].id);}
+  await save(value,cleared);await store.update(s=>{if(s.checkpoints.facebook_graph)s.checkpoints.facebook_graph.nextEligibleUtc=null;});connectionStatus=null;
+  return value.selected?'connected':'choose_page';
+ }
+ async function status(){
+  try{const {value}=await load(),s=await store.read();return {configured:Boolean(app(value)),connected:Boolean(value.selected),page:value.selected?{id:value.selected.id,name:value.selected.name}:null,pages:value.pages.map(p=>({id:p.id,name:p.name})),needsPageSelection:value.pages.length>0&&!value.selected,requiredScopes:FACEBOOK_SCOPES,callbackUri:callback,lastRun:s.checkpoints.facebook_graph?.lastResult||null,error:connectionStatus,reportingNote:'Reel plays include replays. Meta may delay reporting. Published-post discovery is a limited inventory, not the complete account history.'};}catch(e){return {configured:false,connected:false,error:safe(e),callbackUri:callback,requiredScopes:FACEBOOK_SCOPES};}
+ }
+ async function runCollect({force=false}={}){
+  const started=new Date(clock()).toISOString(),state=await store.read(),cp=state.checkpoints.facebook_graph||{};
+  if(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0||clock()-Date.parse(cp.lastRunUtc)<60000))return {source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',nextEligibleUtc:cp.nextEligibleUtc,errorCategory:cp.lastResult?.errorCategory||null};
+  const result={source:FACEBOOK_REEL_SOURCE,status:'unavailable',requestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Published posts API inventory only; historical account completeness is not established.'};
+  try{
+   const {value}=await load(),config=app(value);if(!config)fail('facebook_app_setup_required',409);if(!value.selected)fail(value.pages.length?'facebook_choose_page':'facebook_authorization_required',401);
+   const page=value.selected,deadline=Date.now()+cycleBudgetMs;let budgetLimited=false,processed=0;
+   const call=async(path,params)=>{const remaining=deadline-Date.now();if(remaining<1)fail('facebook_cycle_budget');result.requestCount++;try{return await graph(path,page.token,params,config,Math.min(15000,remaining));}catch(e){if(Date.now()>=deadline)fail('facebook_cycle_budget');throw e;}};
+   const identity=await call('me',{fields:'id,name'});if(String(identity.id)!==page.id)fail('facebook_wrong_page',403);
+   const targets=new Map();
+   for(const pub of state.publications)if(pub.platform==='facebook'&&pub.platformAccountId===page.id&&numericId(pub.nativePublicationId))targets.set(pub.nativePublicationId,{videoId:pub.nativePublicationId,title:pub.publicationTitle,publishedAtUtc:pub.publishedAtUtc,publicationUrl:pub.publicationUrl,previous:pub});
+   let after=cursor(cp.discoveryAfter),paginationLimited=false;
+   for(let i=0;i<3;i++){
+    let data;try{data=await call(page.id+'/published_posts',{fields:'id,message,created_time,attachments.limit(100){media_type,type,title,target,subattachments.limit(100){media_type,type,title,target}}',limit:'50',...(after?{after}:{})});}catch(e){if(e.message==='facebook_cycle_budget'){budgetLimited=true;break;}throw e;}
+    for(const video of facebookVideoTargets(data.data))targets.set(video.videoId,{...targets.get(video.videoId),...video});
+    paginationLimited=Boolean(data.paging?.next);after=paginationLimited?cursor(data.paging?.cursors?.after):null;
+    if(paginationLimited&&!after)fail('facebook_paging_invalid');if(!after)break;
+   }
+   const list=[...targets.values()].sort((a,b)=>a.videoId.localeCompare(b.videoId)),offset=Number.isSafeInteger(cp.videoOffset)?cp.videoOffset:0;
+   const selected=list.length>30?Array.from({length:30},(_,i)=>list[(offset+i)%list.length]):list;
+   const collected=[],held=[];
+   for(const video of selected){
+    try{
+     // A shared post is not proof the embedded video belongs to this Page.
+     if(!video.previous?.facebookOwnershipVerifiedAtUtc||clock()-Date.parse(video.previous.facebookOwnershipVerifiedAtUtc)>86400000){
+      const meta=await call(video.videoId,{fields:'id,from,title,description,created_time,permalink_url,length'});
+      if(String(meta.id)!==video.videoId||String(meta.from?.id)!==page.id){held.push({videoId:video.videoId,error:'facebook_video_not_owned_by_selected_page'});processed++;continue;}
+      video.title=String(meta.title||meta.description||video.title).slice(0,1000);video.publishedAtUtc=iso(meta.created_time)||video.publishedAtUtc;video.durationSeconds=typeof meta.length==='number'&&meta.length>=0?meta.length:null;video.ownershipVerifiedAtUtc=new Date(clock()).toISOString();
+     }
+     let data;
+     try{data=await call(video.videoId+'/video_insights',{metric:'fb_reels_total_plays,post_video_view_time,post_video_avg_time_watched,post_video_followers',period:'lifetime'});}
+     catch(e){if(e.message!=='facebook_metric_or_object_unavailable')throw e;data=await call(video.videoId+'/video_insights',{metric:'fb_reels_total_plays',period:'lifetime'});}
+     const metrics=facebookReelMetrics(data);if(metrics.views===undefined){held.push({videoId:video.videoId,error:'facebook_views_not_returned'});processed++;continue;}
+     collected.push({video,metrics,observedAtUtc:new Date(clock()).toISOString()});processed++;
+    }catch(e){if(e.message==='facebook_cycle_budget'){budgetLimited=true;break;}if(['facebook_rate_limited','facebook_authorization_required','facebook_permission_required'].includes(e.message))throw e;held.push({videoId:video.videoId,error:safe(e)});processed++;}
+   }
+   // All observations commit atomically through the existing durable CAS store.
+   const written=await store.update(draft=>{let insertedSnapshots=0,discoveredPubs=0;
+    const accountId='acct_fb_'+page.id;upsertAccount(draft,{accountId,platform:'facebook',displayName:page.name,externalAccountId:page.id,connectionStatus:'connected',sourceProvider:FACEBOOK_REEL_SOURCE,lastCheckedAtUtc:started});
+    // Empty/foreign/unavailable responses must not hide the last saved history.
+    if(collected.length)draft.facebookGraphPageId=page.id;
+    for(const {video,metrics,observedAtUtc}of collected){
+     const existing=draft.publications.find(p=>p.platform==='facebook'&&p.platformAccountId===page.id&&p.nativePublicationId===video.videoId);
+     const productionId=existing?.productionId||'prod_fb_'+page.id+'_'+video.videoId;
+     if(!draft.productions.some(p=>p.productionId===productionId))upsertProduction(draft,{productionId,title:video.title,assetVersion:'Unmapped',durationSeconds:video.durationSeconds});
+     const pub=upsertPublication(draft,{publicationId:existing?.publicationId||'pub_fb_'+page.id+'_'+video.videoId,productionId,accountId,platform:'facebook',platformAccountId:page.id,nativePublicationId:video.videoId,publicationTitle:video.title,publicationUrl:video.publicationUrl,publishedAtUtc:video.publishedAtUtc,durationSeconds:video.durationSeconds,dataSource:FACEBOOK_REEL_SOURCE,collectionStatus:'active',versionLabel:'Unmapped',designation:'unclassified'});
+     pub.facebookOwnershipVerifiedAtUtc=video.ownershipVerifiedAtUtc||video.previous?.facebookOwnershipVerifiedAtUtc||observedAtUtc;pub.nativeMetricName='fb_reels_total_plays';
+     for(const [metricName,metricValue]of Object.entries(metrics)){const inserted=appendMetricSnapshot(draft,{publicationId:pub.publicationId,observationTimestampUtc:observedAtUtc,providerReportingTimestampUtc:null,source:FACEBOOK_REEL_SOURCE,metricName,metricValue,metricScope:'facebook_specific',qualityStatus:'provider_delayed',sourceReference:'graph:'+FACEBOOK_GRAPH_VERSION+':page:'+page.id+':video:'+video.videoId+':lifetime:fb_reels_total_plays',unit:metricName.includes('seconds')?'seconds':'count'});if(inserted.inserted)insertedSnapshots++;}
+     if(!existing)discoveredPubs++;
+    }
+    draft.checkpoints.facebook_graph={...(draft.checkpoints.facebook_graph||{}),discoveryAfter:after,videoOffset:list.length?(offset+processed)%list.length:0,inventoryLimited:paginationLimited||budgetLimited,heldObjects:held};return {insertedSnapshots,discoveredPubs};
+   });
+   Object.assign(result,written.result);
+   if(written.receipt?.persisted!==true)fail('facebook_observation_write_unverified');
+   result.status=collected.length?(held.length||budgetLimited?'partial':'success'):'no_observations';result.observedAtUtc=collected.at(-1)?.observedAtUtc||null;result.held=held;result.inventoryLimited=paginationLimited||budgetLimited;result.budgetLimited=budgetLimited;connectionStatus=null;
+  }catch(e){connectionStatus=safe(e);result.status=e.status===429?'rate_limited':e.status===401?'auth_expired':'error';result.errorCategory=safe(e);result.retryAfterSeconds=e.retryAfterSeconds||null;}
+  const done=new Date(clock()).toISOString();
+  await store.update(draft=>{
+   const old=draft.checkpoints.facebook_graph||{},failed=!['success','partial','no_observations'].includes(result.status),failures=failed?(old.failures||0)+1:0;
+   const seconds=failed?Math.min(21600,Math.max(result.retryAfterSeconds||0,300*2**Math.min(failures,5))):300;
+   draft.checkpoints.facebook_graph={...old,failures,lastRunUtc:done,lastResult:result,nextEligibleUtc:new Date(clock()+seconds*1000).toISOString()};
+   draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:result.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
+  });
+  return result;
+ }
+ function collect(options){if(!collecting)collecting=runCollect(options).finally(()=>{collecting=null;});return collecting;}
+ const headers={'cache-control':'private, no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
+ const send=(res,status,data,extra={})=>{res.writeHead(status,{...headers,'content-type':'application/json; charset=utf-8',...extra});res.end(JSON.stringify(data));return true;};
+ const cookie=(value,age)=>COOKIE+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
+ async function body(req){let text='';for await(const part of req){text+=part;if(Buffer.byteLength(text)>24000)fail('request_too_large',413);}try{return JSON.parse(text||'{}');}catch{fail('invalid_json',400);}}
+ async function route(req,res,url){
+  const callbackRequest=url.pathname==='/oauth/gs-performance/facebook/callback';
+  if(!callbackRequest&&!url.pathname.startsWith('/api/gs-performance/facebook/'))return false;
+  try{
+   if(callbackRequest){
+    if(req.method!=='GET')return send(res,405,{error:'method_not_allowed'});
+    const cookies=Object.fromEntries(String(req.headers.cookie||'').split(';').map(s=>s.trim().split(/=(.*)/s)).filter(v=>v.length>1));let outcome;
+    try{outcome=await finish({state:url.searchParams.get('state'),cookie:cookies[COOKIE],code:url.searchParams.get('code'),error:url.searchParams.get('error')});}catch(e){connectionStatus=safe(e);outcome=connectionStatus;}
+    res.writeHead(303,{...headers,location:'/tools/gs-performance/?facebook='+encodeURIComponent(outcome),'set-cookie':cookie('',0)});res.end();return true;
+   }
+   const actor=await authenticate(req);if(actor?.kind!=='owner')return send(res,403,{error:'owner_required'});
+   const path=url.pathname;
+   if(path.endsWith('/status')&&req.method==='GET')return send(res,200,await status());
+   if(path.endsWith('/connect')&&req.method==='POST'){const flow=await begin();return send(res,200,{url:flow.url},{'set-cookie':cookie(flow.state,600)});}
+   if(path.endsWith('/app')&&req.method==='POST'){
+    const b=await body(req);if(!numericId(String(b.appId||''))||!/^\w{32,128}$/.test(b.appSecret||'')||!/^[a-fA-F0-9]+$/.test(b.appSecret))fail('facebook_app_credentials_invalid',400);
+    const {value,rev}=await load();if(value.selected)fail('facebook_existing_connection_must_be_retained',409);
+    value.app={id:String(b.appId),secret:b.appSecret};value.pending=null;await save(value,rev);return send(res,200,{saved:true,callbackUri:callback});
+   }
+   if(path.endsWith('/page')&&req.method==='POST'){
+    const b=await body(req),{value,rev}=await load();await bindPage(value,String(b.pageId||''));await save(value,rev);connectionStatus=null;
+    await store.update(s=>{if(s.checkpoints.facebook_graph)s.checkpoints.facebook_graph.nextEligibleUtc=null;});return send(res,200,{connected:true,page:{id:value.selected.id,name:value.selected.name}});
+   }
+   return send(res,404,{error:'not_found'});
+  }catch(e){return send(res,e.status||502,{error:safe(e)});}
+ }
+ return {route,status,collect,begin,finish};
+}
