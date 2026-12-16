@@ -1,14 +1,16 @@
-# GS Performance — native Android v3
+# GS Performance — native Android 3.1 (version code 4)
 
 The ordinary app opens directly to the six-column performance grid with Refresh, Copy, Share and a Facebook connection link. Overlay permission is optional. The retained floating monitor uses native `TYPE_APPLICATION_OVERLAY` only when separately enabled.
 
-User guide: [install.html](install.html). Install **dist/gs-performance-v3.apk** only. The separate acceptance APK is for an isolated emulator/test device and is not needed on Keyth's phone.
+User guide: [install.html](install.html). Install **dist/gs-performance-v4.apk** only. The separate acceptance APK is for an isolated emulator/test device and is not needed on Keyth's phone.
 
-The v3 install coexists with v2 because the established v2 signing key was unavailable in the verified archive and local cache. Preserve the private v3 installation key for updates. API setup and semantics: [FACEBOOK_API_R3.md](../FACEBOOK_API_R3.md).
+Version 3.1 updates v3 using the same package and production signing certificate (SHA256 `9ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d`). Android's Update action preserves the existing encrypted device connection, preferences and optional overlay setup. The historical v3 APK is retained unchanged. The v3/v4 installation coexists with v2 because the established v2 signing key was unavailable in the verified archive and local cache. API setup and semantics: [FACEBOOK_API_R3.md](../FACEBOOK_API_R3.md).
+
+Copy and Share use one formatter: the six column headings, all currently filtered/sorted rows and TOTAL, separated by tabs and line breaks. Exported titles use their first nonempty line, collapse ECMAScript whitespace to single spaces and stay within 64 Unicode code points (63 plus an ellipsis when shortened). Full captions remain unchanged in stored data and the native display. Numeric, true-zero, unknown and excluded-from-total semantics are unchanged. Observation time and provider notes remain visible in the app.
 
 ## Runtime
 
-- Android install package `com.grillsergeant.performance.live`, version 3.0 / code 3, minimum API26 and target API36.
+- Android install package `com.grillsergeant.performance.live`, version 3.1 / code 4, minimum API26 and target API36.
 - Plain Android Java, no third-party app runtime, ads, telemetry, paid SDK or new scheduled worker.
 - A user-started foreground service with `specialUse` type maintains a draggable, nonfocusable overlay. Ordinary underlying apps remain usable outside its bounded touch surface. Android may hide overlays on protected screens.
 - Optional expanded Facebook Stars rows show only known values (including true0 and signed today counter corrections): Stars received, Stars today, Earned today, Earned total, Paid out. Earned amounts are labelled estimates, payout stays separate, and missing/null fields are hidden. Today deltas may be negative and carry a Correction label; absolute received/totalearned/payout figures require nonnegative values. Revenue fields are integer US cents,100cents=$1.00. Each known total/today/payout group displays its own nested `stars.metricEvidence` as-of date, source and coverage; absent evidence is marked unavailable. The overall view-refresh timestamp never substitutes for Stars evidence. No Stars balance or feed is assumed.
@@ -40,7 +42,7 @@ GS_ANDROID_BUILD_DIR=/absolute/private/build-cache tools-home/tools/gs-performan
 
 Pinned source packages are checked by SHA256: Android platform36 revision2, build-tools36.0.0 and ECJ3.33.0. Compiler/tool versions and APK hashes are recorded in `dist/build-receipt.json`. Repeated signed APK bytes can differ because signing algorithms include nondeterminism; source hashes and certificate fingerprint bind each actual build.
 
-The first build creates a private installation signing key and random password **outside the repository** under the private build cache. Reuse and privately back up both files for in-place updates. Never commit them. Alternative key paths: `GS_ANDROID_KEYSTORE`, `GS_ANDROID_KEY_PASSWORD_FILE`, optional `GS_ANDROID_KEY_ALIAS`. A CI build's disposable certificate must not replace the established phone-install certificate. The public certificate fingerprint in the receipt is safe to share; the key/password are not.
+Signed updates require the existing private installation signing key and password **outside the repository** under the private build cache. The builder fails if either file is missing or the certificate differs; it never creates a replacement key. Reuse and privately back up both files for in-place updates. Never commit them. Alternative key paths: `GS_ANDROID_KEYSTORE`, `GS_ANDROID_KEY_PASSWORD_FILE`, optional `GS_ANDROID_KEY_ALIAS`. CI recompiles with `GS_ANDROID_COMPILE_ONLY=1` in its isolated scratch copy and runtime-tests the exact committed signed APKs. The public certificate fingerprint in the receipt is safe to share; the key/password are not.
 
 ## Actual runtime acceptance
 

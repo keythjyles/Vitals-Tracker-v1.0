@@ -50,8 +50,9 @@ const STATIC_FILES = {
   '/tools/gs-performance/android/install.html': ['android/install.html','text/html; charset=utf-8'],
   '/tools/gs-performance/android/dist/gs-floating-monitor-v2.apk': ['android/dist/gs-floating-monitor-v2.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/android/dist/gs-performance-v3.apk': ['android/dist/gs-performance-v3.apk','application/vnd.android.package-archive'],
+  '/tools/gs-performance/android/dist/gs-performance-v4.apk': ['android/dist/gs-performance-v4.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/guide.html': ['guide.html','text/html; charset=utf-8'],
-  '/tools/gs-performance/gs-performance.apk': ['android/dist/gs-performance-v3.apk','application/vnd.android.package-archive'],
+  '/tools/gs-performance/gs-performance.apk': ['android/dist/gs-performance-v4.apk','application/vnd.android.package-archive'],
   '/tools/gs-performance/icon.svg': ['icon.svg', 'image/svg+xml; charset=utf-8']
 };
 
