@@ -67,7 +67,7 @@
       "tools-home/tools/gs-performance/cockpit.html",
       "tools-home/tools/gs-performance/cockpit.mjs"
     ],
-    "observed": "The baseline web view exposes25/50/100 gain thresholds, caps selected rows and converts them to large stacked phone cards. It lacks arbitrary row count/All, persistent watches, resizable grid columns and click-to-card detail."
+    "observed": "The baseline web view exposes fixed gain thresholds, caps selected rows and converts them to large stacked phone cards. It lacks arbitrary row count/All, persistent watches, resizable grid columns and click-to-card detail."
   },
   "acceptance": [
     "Default10 ranked rows without minimum gain; custom positive whole count and All without a hidden row cap.",
@@ -79,8 +79,9 @@
   "tests": {
     "fullService": {
       "result": "PASS",
-      "count": 619,
-      "note": "Before final equivalent-timestamp test; final full exact CI pending."
+      "count": 620,
+      "exactCandidate": true,
+      "hostedRun": 49890348165
     },
     "finalFocused": {
       "result": "PASS",
@@ -92,7 +93,23 @@
       "rows": 304,
       "detailRowsOmitted": 0
     },
-    "browser": "CI pending; local isolated Chromium is blocked by host socket restrictions. Existing GitHub Actions real browser route is used."
+    "browser": {
+      "result": "PASS",
+      "run": 49890348165,
+      "artifactId": 17043855565,
+      "artifactSha256": "929f1ec7e91838d6799a5bc9312fbcee8a17a59eac05bb611bf2ca09d5323d62",
+      "widths": [
+        320,
+        390,
+        1440
+      ],
+      "rowHeight": 32,
+      "customCount": 37,
+      "allRows": 48,
+      "displayControlsFetch": 0,
+      "pageErrors": 0,
+      "manualOnly": true
+    }
   },
   "rollback": {
     "sourceCommit": "f0e7d1cebd739fcf842e3bf856c5579adb439070",
