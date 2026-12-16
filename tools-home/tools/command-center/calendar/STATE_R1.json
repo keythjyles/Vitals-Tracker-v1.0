@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 966,
+  "revision": 967,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33182,7 +33182,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T10:41:13Z",
       "claimTimeBasis": "Supplied execution cutoff; actual write follows",
       "leaseUntil": "2026-12-16T11:01:13Z",
@@ -33200,7 +33200,58 @@
         "complete": true,
         "ownExactInstanceRead": true
       },
-      "scope": "Bounded existing GS04 production support; exact release gates preserved."
+      "scope": "Bounded existing GS04 production support; exact release gates preserved.",
+      "completionTimeBasis": "After actual current board and immutable check-in request readback; exact completion timestamp not independently observed",
+      "result": "Live queue 0/5 independently cleared, four CORRECTIONS and Strong Enough BLOCKED on original private export/download. No render or provider effects.",
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "nativeRunId": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "nativeResult": "no_update",
+        "ledgerState": "RUNNING",
+        "dispatch": false
+      },
+      "boardRead": {
+        "commit": "62d9aa25ad5e3172793ffb6bb5aab5aa63f7f008",
+        "runId": 49777712672,
+        "jobId": 153352632220,
+        "rev": "01662bdda38a85d0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r145",
+        "commit": "aa02f9e2a422880792196eef5b63000c8cf31d07",
+        "runId": 49766411408,
+        "jobId": 153313969303,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T09:40:54.265Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r146",
+        "commit": "417fc7cf08bc96190935d50daadd709c1f325b91",
+        "blob": "62fcd7d271339622949f488a76c4a5b1cb10dd51",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "improvement": {
+        "revision": 126,
+        "stateBlob": "c1a26ab85496fc1d73899a079a1d94233bee77c5",
+        "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "finding": "Oversized diagnostic output reproduced; bounded projections retrieved exact current board and prior receipt. Existing improvement route via own checkpoint; no competing change or independent review claimed."
+      },
+      "nextCondition": "Original authorized private export binding and verified recipient download for Strong Enough; bound independent reviewer clears remaining four; original coordinator reconciles same claim before redispatch.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
+      }
     }
   },
   "dispatches": {
