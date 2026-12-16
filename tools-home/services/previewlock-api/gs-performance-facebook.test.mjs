@@ -199,6 +199,14 @@ test('a 51-Reel paginated catalog is refreshed together with matching five-minut
  assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids);assert.ok(grid.rows.every(r=>r.qty===150&&r.gain===50&&r.vpm===10&&!r.stale&&Date.parse(r.observedAtUtc)-Date.parse(r.baselineAtUtc)===300000));
  const probes=f.calls.filter(c=>c.path.endsWith('/video_insights'));assert.equal(probes.length,102);assert.equal(new Set(probes.slice(51).map(c=>c.path)).size,51);
 });
+
+test('a partial 51-Reel pass resumes its saved cursor after restart when the real time budget expires',async t=>{
+ const ids=Array.from({length:51},(_,i)=>String(200000+i)),f=fixture({videoIds:ids,cycleBudgetMs:5000});await f.connect();f.setRequestLatency(1000);
+ t.mock.method(Date,'now',()=>Date.parse(f.now()));
+ const first=await f.source.collect();assert.equal(first.status,'partial');assert.equal(first.budgetLimited,true);assert.equal(first.insertedSnapshots,4);assert.equal((await f.store.read()).checkpoints.facebook_graph.videoOffset,1);
+ f.advance();f.restart();const second=await f.source.collect();assert.equal(second.status,'partial');assert.equal(second.budgetLimited,true);assert.equal(second.insertedSnapshots,4);
+ const s=await f.store.read();assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids.slice(0,2));assert.equal(s.checkpoints.facebook_graph.videoOffset,2);
+});
 test('adaptive scheduler retains provider backoff, manual minimum and pause/stop/start single-flight guards',async t=>{
  const f=fixture();await f.connect();f.setRequestLatency(100);
  const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,env:{},clock:()=>Date.parse(f.now())});t.after(()=>scheduler.stop());
@@ -221,8 +229,10 @@ test('stopping during an active scheduler cycle does not rearm its timer',async 
 });
 test('manual and scheduled calls share a single provider collection; successful manual refresh observes minimum1minute and errors retain backoff',async()=>{
  const f=fixture();await f.connect();const a=f.source.collect(),b=f.source.collect({force:true});assert.equal(a,b);await a;
+ assert.equal((await f.store.read()).collectionRuns.at(-1).forced,false);
  const requests=f.calls.length;assert.equal((await f.source.collect({force:true})).status,'skipped_checkpoint');assert.equal(f.calls.length,requests);
  f.advance(61000);f.setViews(120);assert.equal((await f.source.collect({force:true})).status,'success');
+ assert.equal((await f.store.read()).collectionRuns.at(-1).forced,true);
  f.advance();f.setMode('rate_limited');const error=await f.source.collect();assert.equal(error.status,'rate_limited');assert.ok(!JSON.stringify(error).includes(pageToken));const after=f.calls.length;
  f.advance(60000);assert.equal((await f.source.collect({force:true})).status,'skipped_checkpoint');assert.equal(f.calls.length,after);assert.equal(performanceGrid(await f.store.read(),f.now()).rows[0].qty,120);
 });

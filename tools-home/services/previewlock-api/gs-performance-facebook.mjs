@@ -205,7 +205,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
  async function runCollect({force=false}={}){
   const started=new Date(clock()).toISOString(),state=await store.read(),cp=state.checkpoints.facebook_graph||{};
   if((force&&clock()-Date.parse(cp.lastRunUtc)<60000)||(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0)))return {source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',nextEligibleUtc:cp.nextEligibleUtc,errorCategory:cp.lastResult?.errorCategory||null};
-  const result={source:FACEBOOK_REEL_SOURCE,status:'unavailable',requestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Published posts API inventory only; historical account completeness is not established.'};
+  const result={source:FACEBOOK_REEL_SOURCE,forced:force===true,status:'unavailable',requestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Published posts API inventory only; historical account completeness is not established.'};
   try{
    const {value}=await load(),config=app(value);if(!config)fail('facebook_app_setup_required',409);if(!value.selected)fail(value.pages.length?'facebook_choose_page':'facebook_authorization_required',401);
    const page=value.selected,deadline=Date.now()+cycleBudgetMs;let budgetLimited=false,processed=0;
@@ -221,7 +221,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
     if(paginationLimited&&!after)fail('facebook_paging_invalid');if(!after)break;
    }
    const list=[...targets.values()].sort((a,b)=>a.videoId.localeCompare(b.videoId)),offset=Number.isSafeInteger(cp.videoOffset)?cp.videoOffset:0;
-   const selected=list.length>MAX_VIDEOS_PER_CYCLE?Array.from({length:MAX_VIDEOS_PER_CYCLE},(_,i)=>list[(offset+i)%list.length]):list;
+   const selected=Array.from({length:Math.min(list.length,MAX_VIDEOS_PER_CYCLE)},(_,i)=>list[(offset+i)%list.length]);
    const collected=[],held=[];
    for(const video of selected){
     try{
@@ -265,7 +265,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
    // Normal cadence starts with the collection, while provider failures retain
    // their full delay from completion. The scheduler follows this saved due time.
    draft.checkpoints.facebook_graph={...old,failures,lastRunUtc:done,lastResult:result,nextEligibleUtc:new Date(Date.parse(failed?done:started)+seconds*1000).toISOString()};
-   draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:result.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
+   draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,forced:force===true,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:result.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
    return draft.checkpoints.facebook_graph.nextEligibleUtc;
   });
   result.nextEligibleUtc=checkpoint.result;
