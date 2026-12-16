@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 110,
+  "revision": 112,
   "activeChange": "GS-PERFORMANCE-DIRECT-API-20261215-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1074,7 +1074,7 @@
       "problemRef": "GS-PERF-FB-SOURCE-20261215-313DA3F8; user rejects screenshot-only workflow; actual source/manual-refresh failure reproduced in current session.",
       "observedAt": "2026-12-16T02:55:18.069Z",
       "leaseUntil": "2026-12-16T06:55:18.069Z",
-      "stage": "REPRODUCED",
+      "stage": "INDEPENDENT_REVIEW",
       "history": [
         {
           "from": "OBSERVED",
@@ -1083,9 +1083,41 @@
           "evidence": {
             "reproductionRef": "Verified R2.3.2 live Refresh changed the cycle header but left data at Dec10 15:52:36CT/173100; Facebook capability manual_only; actual v2 APK start screen only overlay controls. Current baseline180ff88 reproduced against source and recorded GS_Performance_App_Status_20261215_313DA3F8; direct owner requested API implementation."
           }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-16T07:02:16.120Z",
+          "evidence": {
+            "target": "Existing GS service srv-dberk21srm7s73d4kqr0. Final ordinary app followup to independently observed peer657be835 release. Code acceptance only; actual Meta authorization/live5min remain OPEN.",
+            "beforeSha256": "0eb53d90ad64bac038b0e14689e683948b54e29fedee7c7e1bc008d984ae7cd8",
+            "afterSha256": "8fecb0563f2c78318d9ae949c654b0b4f227f30040373ae411b37c60490ad331",
+            "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/127",
+            "rollbackRef": "Actual prior live deploydep-dch3ajtg1s2s73b6gq90 /657be835. Restore only the five changed followup paths after concurrency check; retain metrics, private grants and signing identity.",
+            "acceptanceRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_DIRECT_API_R6_313DA3F8.json;70performance/fullservice/phonebrowser/unchanged signed native runtime; synthetic provider is not real Meta"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-16T07:02:16.120Z",
+          "evidence": {
+            "reviewerId": "/root/grid_reviewer",
+            "artifactRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_DIRECT_API_R6_313DA3F8.json",
+            "sourceCommit": "0211027e0fbefa817f654f154e2a6e6de7ea8b97",
+            "note": "Current browser/source recheck pending. Peer657 deploy occurred in another actor context before this gate advanced; preserve actual receipt without backdated intent or replay."
+          }
         }
       ],
-      "uncertainEffect": null
+      "uncertainEffect": null,
+      "plan": {
+        "target": "Existing GS service srv-dberk21srm7s73d4kqr0. Final ordinary app followup to independently observed peer657be835 release. Code acceptance only; actual Meta authorization/live5min remain OPEN.",
+        "beforeSha256": "0eb53d90ad64bac038b0e14689e683948b54e29fedee7c7e1bc008d984ae7cd8",
+        "afterSha256": "8fecb0563f2c78318d9ae949c654b0b4f227f30040373ae411b37c60490ad331",
+        "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/127",
+        "rollbackRef": "Actual prior live deploydep-dch3ajtg1s2s73b6gq90 /657be835. Restore only the five changed followup paths after concurrency check; retain metrics, private grants and signing identity.",
+        "acceptanceRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_DIRECT_API_R6_313DA3F8.json;70performance/fullservice/phonebrowser/unchanged signed native runtime; synthetic provider is not real Meta"
+      }
     }
   },
   "health": [
