@@ -1,0 +1,41 @@
+name: Cinematic Layer Engine browser acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['tools-home/tools/cinematic-layer-engine/browser/**', 'tools-home/tools/cinematic-layer-engine/index.html', 'tools-home/tools/cinematic-layer-engine/presets.json', 'tools-home/tools/cinematic-layer-engine/tests/**', '.github/workflows/cinematic-layer-engine.yml']
+  pull_request:
+    paths: ['tools-home/tools/cinematic-layer-engine/browser/**', 'tools-home/tools/cinematic-layer-engine/index.html', 'tools-home/tools/cinematic-layer-engine/presets.json', 'tools-home/tools/cinematic-layer-engine/tests/**', '.github/workflows/cinematic-layer-engine.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tools-home/tools/cinematic-layer-engine
+            tools-home/tools/jokelets/media/GS_PERPLEXED_CLOSEUP_REACTION_ORIGINAL_v01-silent-v02.mp4
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the pinned browser test runner
+        run: npm install --prefix /tmp/gs-cinematic-browser --no-audit --no-fund playwright@1.62.1
+      - name: Use the existing runner Chrome
+        run: |
+          cinematic_chrome="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -n "$cinematic_chrome"
+          echo "GS_CINE_CHROME=$cinematic_chrome" >> "$GITHUB_ENV"
+      - name: Verify actual analysis, preview, native render and reload recovery
+        run: node tools-home/tools/cinematic-layer-engine/tests/browser-hosting.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-cinematic-browser/node_modules/playwright
+          GS_CINE_TEST_SOURCE: tools-home/tools/jokelets/media/GS_PERPLEXED_CLOSEUP_REACTION_ORIGINAL_v01-silent-v02.mp4
+          GS_CINE_EVIDENCE: /tmp/gs-cinematic-browser-evidence
+      - name: Record exact export and test hashes without storing media artifacts
+        run: |
+          cat /tmp/gs-cinematic-browser-evidence/acceptance.json
+          sha256sum /tmp/gs-cinematic-browser-evidence/*.mp4

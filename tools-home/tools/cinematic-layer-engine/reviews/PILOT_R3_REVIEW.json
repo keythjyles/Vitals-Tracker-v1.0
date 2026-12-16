@@ -1,0 +1,66 @@
+{
+  "schema": "GS-Cinematic-Independent-Review-1",
+  "reviewer": "/root/cinematic_review",
+  "creator": "/root",
+  "status": "PASS_FOR_FULL_PERFORMANCE_DEVELOPMENT",
+  "independence": "Reviewer did not create or modify renderer, masks, plates, source or treatments.",
+  "source_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871",
+  "source_window": {"start_frame": 50, "exclusive_out": 175, "fps": 25, "seconds": [2, 7]},
+  "versions": [
+    {"treatment": "A", "file": "301_26206_control_2-7s.mp4", "sha256": "f6eba1ac343dbb4bc17055e31948792953babbdaf1beadba4bd0db19b1701d02"},
+    {"treatment": "B", "file": "302_26206_push_2-7s.mp4", "sha256": "8e5c9e3588c098d351fa0e038715daca98b810ecfcc4b4094b4f11e25161dba5"},
+    {"treatment": "C", "file": "303_26206_conviction_2-7s.mp4", "sha256": "baaedbabb546f97baa0a71498755420d37db115d3f566b87d0807d6c80451046"},
+    {"treatment": "D", "file": "304_26206_combined_2-7s.mp4", "sha256": "f3d632f3ec20f5130367ab8f2389360fb833554f92897d17c67fdb19e7a7527a"},
+    {"treatment": "comparison", "file": "305_26206_comparison_2-7s.mp4", "sha256": "6ebf9bc945236044d1730e9c4b524617578e41174bac879d445f79c53daa9a75"}
+  ],
+  "actual_visual_inspection": {
+    "C_output_seconds": [0, 0.8, 2.48, 3.68, 4.88],
+    "D_output_seconds": [2.48, 4.88],
+    "method": "Actual MP4 frames through Video Tool,720px short side, compared with exact source/control and prior failed versions.",
+    "readiness": "No blocking defect found in sampled corrected pilot. Full performance requires its own exact-version review."
+  },
+  "verified_quality": [
+    "Character facial identity, expressions, body proportions, cap lettering and clothing are preserved at inspected times.",
+    "Beard and fine hair retain their silhouette without an obvious hard cutout.",
+    "Pointing hand, chest-crossing hand and naturally motion-blurred fingers remain complete.",
+    "Right finial duplicate rim and left post fringe reported on R2 are corrected.",
+    "R1 angular background patches and mirrored flag do not recur.",
+    "Porch post and chair finial travel coherently at different rates while Hank remains the focal point.",
+    "D adds a restrained approach, composition shift, selective light and environmental softening without visible actor deformation.",
+    "Portrait framing retains cap and face; no source-edge cut through actor was observed."
+  ],
+  "image_derived_motion_measurement": {
+    "method": "Independent normalized template matching between actual matched A/C output frame124; measurements are from decoded pictures, not configuration trace.",
+    "frame": 124,
+    "near_porch_post": {"template_xyxy": [100, 180, 125, 430], "dx_px": -86, "dy_px": 0, "correlation": 0.9976612329483032},
+    "middle_chair_finial": {"template_xyxy": [920, 645, 966, 735], "dx_px": -41, "dy_px": 0, "correlation": 0.9930470585823059},
+    "actor_cap": {"template_xyxy": [390, 180, 580, 280], "dx_px": 0, "dy_px": 0, "correlation": 0.9972499012947083},
+    "far_lantern": {"template_xyxy": [765, 180, 845, 330], "tested_overscan_scale": 1.04, "center_dx_px": -5.5, "center_dy_px": -16, "correlation": 0.9993641376495361},
+    "conclusion": "Near object moves faster than middle/far environment and actor stays fixed: this demonstrates differential parallax rather than a uniform digital zoom."
+  },
+  "technical_validation": {
+    "files_checked": 5,
+    "all_clean_full_decode": true,
+    "all_resolution": [1080, 1920],
+    "all_frames": 125,
+    "all_fps": 25,
+    "all_video_duration_seconds": 5,
+    "all_audio_start_seconds": 0,
+    "all_audio_duration_seconds": 5,
+    "all_AAC_payload_sha256": "7109cb4c9e426d5448df0dcadded3d8e163518764425b1554dabbd696311494b",
+    "audio_note": "Exact same AAC payload as R1 pilot whose source2-7s cross-correlation gave zero-sample timing offset and0.9999876 correlation."
+  },
+  "bound_C_recipe": {
+    "scene_identity": "8862c581469b051c176c3e7705fc8357319a343ab839266c35368df5e2e01efe",
+    "runtime_sha256": "3a5e8ed337bce129bbd8075892eb042bfd40e1df49108fe35f03e347f00b592a",
+    "scene_asset_hashes_and_runtime_files": "Recorded in exact303 recipe; immutable source and output hashes verified independently."
+  },
+  "limits": [
+    "Visual review is sampled; it is not continuous full-rate human playback or a guarantee against every subpixel temporal artifact.",
+    "Subjective soundtrack performance and physical Android playback were not verified.",
+    "Reconstructed never-observed environment is an estimate, not recovered scene truth.",
+    "Automatic near objects in this shot remain behind actor. True over-actor occluders and moving independent environment props require explicit masks/tracking support.",
+    "This pilot pass does not authorize public release or establish quality of an unseen full render."
+  ],
+  "next_action": "Render complete20.76s performance with validated scene/runtime, inspect source~15s fast-hand stress point and final settle, then bind independent full-output hashes."
+}

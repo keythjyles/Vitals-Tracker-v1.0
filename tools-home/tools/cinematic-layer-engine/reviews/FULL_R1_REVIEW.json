@@ -1,0 +1,75 @@
+{
+  "schema": "GS-Cinematic-Independent-Review-1",
+  "reviewer": "/root/cinematic_review",
+  "creator": "/root",
+  "status": "PASS_FOR_R1_DEMONSTRATION",
+  "scope": "Actual full-performance A-D media and synchronized comparison; final implementation-wrapper review recorded separately.",
+  "independence": "Reviewer did not create or modify rendering, masks, plates, acting or treatments. Routine defects were returned to creator and corrected files rechecked.",
+  "source": {"name": "26206.mp4", "sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871", "frames": 519, "fps": 25, "duration_seconds": 20.76, "resolution": [1080, 1920]},
+  "versions": [
+    {"treatment": "A", "file": "401_26206_A_control.mp4", "sha256": "4219583bcdc1d33ae998fbf6fb6cc1bb001fe3442a7b0ec0f6578fd8f51360ea"},
+    {"treatment": "B", "file": "402_26206_B_push.mp4", "sha256": "fc81deed9d5bd8e449845015d77dbb11ef4f4651c44607ef3075cc07c9c027e0"},
+    {"treatment": "C", "file": "403_26206_C_parallax.mp4", "sha256": "381fe699f8726a79057087e1470c0792c7ae325dec1dff8cfc9332f9c7ffdea9"},
+    {"treatment": "D", "file": "404_26206_D_combined.mp4", "sha256": "4a51192c4762e5a2b709d14bf1aef84fce554a2a184863818c7997d4a4439821"},
+    {"treatment": "comparison", "file": "405_26206_comparison.mp4", "sha256": "90be03e2e7c48e5d2fd19f48d5a66d166bba339e3aa59d72436206c95c16b138"}
+  ],
+  "actual_visual_inspection": {
+    "method": "Actual full MP4s inspected through Video Tool at720px short side; matched source and prior exact pilots compared. All frames decoded independently for technical verification.",
+    "C_seconds": [0, 10, 15, 15.16, 20.64],
+    "D_seconds": [10, 15, 15.16, 20.64],
+    "comparison_seconds": [15, 20.64],
+    "source_matched_stress_seconds": [15, 15.16],
+    "prior_exact_pilot_review": "PILOT_R3_REVIEW.json"
+  },
+  "quality_findings": {
+    "character_identity": "PASS in inspected images; face, clothing, cap lettering, expressions and proportions retain original performance.",
+    "beard_hair_hands": "PASS in sampled fast gestures and natural motion blur; no severed finger or missing beard mass observed.",
+    "reconstruction": "Prior major mirrored-flag, angular-patch and duplicate-finial defects were corrected and independently rechecked. Estimated environment remains a limited2.5D reconstruction.",
+    "perspective_and_motion": "PASS for demonstration: near post and middle finial travel independently and faster than distant environment; actor remains rigid and centered.",
+    "temporal_sampling": "No blocking flicker found in sampled sequence; this is not a claim of full-rate human inspection of every frame.",
+    "emotional_effect": "D's modest approach, selective exposure and softened environment keep attention on Hank; finale composition settles without clipping cap or face.",
+    "comparison": "Four panels are labeled A control, B push-in, C parallax, D combined, in the intended order. Matched gesture and ending frames agree.",
+    "portrait_framing": "PASS on inspected full-height exports; physical Android playback and unobserved native social crops were not tested."
+  },
+  "minor_nonblocking_observations": [
+    {"severity": "minor", "seconds": [0, 10, 15.16], "location": "Cap-adjacent and left-chair/shoulder environment reveals", "finding": "Very faint contour remnants and approximated background texture remain visible on close inspection. They do not prevent a strong-motion R1 demonstration; do not describe reconstruction as flawless or recovered unseen3D geometry."}
+  ],
+  "independent_technical_validation": {
+    "files_checked": 5,
+    "all_full_decode_clean": true,
+    "all_resolution": [1080, 1920],
+    "all_frames": 519,
+    "all_fps": "25/1",
+    "all_video_start_seconds": 0,
+    "all_video_duration_seconds": 20.76,
+    "all_audio_start_seconds": 0,
+    "all_audio_duration_seconds": 20.759,
+    "AAC_payload_sha256_source_and_all_outputs": "002d674280578d248dfed7451206e985e806d507fa352285c0d23317634dcd6e",
+    "audio_packets_each": 974,
+    "every_AAC_packet_pts_dts_duration_and_size_matches_source": true,
+    "audio_conclusion": "Original audio payload AND packet timing preserved exactly. No added audio offset or audio processing detected."
+  },
+  "independent_picture_measurements": {
+    "all_519_frames_C_vs_A_face_ROI_xyxy": [320, 460, 740, 920],
+    "mean_absolute_8bit_RGB_error": 1.9155018443388636,
+    "worst_frame_mean_error": 2.8095065562456867,
+    "worst_frame": 249,
+    "final_frame518_template_matches": [
+      {"landmark": "near_porch_post", "dx_px": -86, "dy_px": 0, "correlation": 0.9985328316688538},
+      {"landmark": "middle_chair_finial", "dx_px": -41, "dy_px": 0, "correlation": 0.9935987591743469},
+      {"landmark": "actor_cap", "dx_px": 0, "dy_px": 0, "correlation": 0.9986143112182617}
+    ],
+    "conclusion": "Actual decoded pictures confirm differential layer displacement and unchanged actor geometry beyond a uniform digital push."
+  },
+  "implementation_binding": {"full_picture_implementation_commit": "0c5af4b401a9b25f99ae7960293cce56dd16da46", "note": "Recipes bind exact scene assets, analysis inventory and runtime hashes. Subsequent non-picture wrapper safeguards need a separate implementation review."},
+  "limits": [
+    "Acceptable quality here means a reviewed R1 development demonstration on this exact single-actor scene, not universal automatic scene completion or an approved social release.",
+    "Visual review uses sampled frames plus all-frame numerical checks; it cannot certify every subpixel temporal defect.",
+    "Subjective soundtrack performance and musical cue effectiveness were not heard or certified. Audio synchronization is established technically.",
+    "Physical Android playback, saving behavior and native social-platform crops remain unobserved.",
+    "Large camera movement, cuts, multiple actors and independently moving environmental props require further scene/tracking work and exact review.",
+    "Never-observed background is estimated; actor surfaces are never generated or redrawn."
+  ],
+  "blocking_media_defects": [],
+  "readiness": "Ready to deliver exact full A-D MP4 demonstrations and comparison with stated R1 limits; preserve original, recipes, caches, earlier failed experiments and independent reviews."
+}
