@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 904,
+  "revision": 905,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30854,7 +30854,7 @@
       "nextCondition": "Original Engineering/coordinator demonstrate actual native controls and guarded write; reconcile this exact board event before retry."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T00:17:58.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-calendar-recovery-20261216-001758",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -30874,7 +30874,36 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded mail health and coordinator recovery; no release or spending."
+      "scope": "Bounded mail health and coordinator recovery; no release or spending.",
+      "result": {
+        "summary": "Bounded recovery executed; current board read and prior delivery receipt verified; five-mailbox scan reported by existing watcher, distinct mailbox and durable cursor still blocked; no duplicate side effect. Six static relaunch covers and Regrets scene handoffs reconciled. No new provider effect.",
+        "healthReceipt": "GS-HEALTH-COORD-20261216-001758",
+        "healthBlob": "75f0126e0c3a12bf7c2e3330ea0b156ac469fa23",
+        "healthReadbackVerified": true,
+        "boardRead": {
+          "jobId": 153043894421,
+          "commit": "f8ea69161128df3a4463ab7b6bc830e53b20b151",
+          "rev": "01662b57474d1900000000338214c31"
+        },
+        "checkin": {
+          "eventId": "coord-calendar-checkin-20261216-001758",
+          "commit": "65d261cbc4a4f2ca49b0c853b6707513393644cd",
+          "runId": 49685509702,
+          "jobId": 153045776009,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-16T00:40:21.660Z",
+          "state": "VERIFIED"
+        },
+        "externalEffects": {
+          "publication": 0,
+          "spending": 0,
+          "newCommunications": 0,
+          "dispatches": 0
+        }
+      },
+      "nextCondition": "Existing owners reconcile durable private writer and original resource receipt; verify separate mailbox connection and exact coverage. If current Command checkin delivery remains uncertain reconcile the same original event; no duplicate.",
+      "completedAt": "2026-12-16T00:40:21.660Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/catalog/2026-12-16T00:30:00.000Z": {
       "claimId": "gs-daily-catalog-20261216-003000-r5",
@@ -33894,7 +33923,7 @@
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T00:31:21Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
-    "recovery": "2026-12-15T23:33:49Z",
+    "recovery": "2026-12-16T00:33:52Z",
     "turkey": "2026-12-15T23:45:32Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-16T00:33:40.681Z",
