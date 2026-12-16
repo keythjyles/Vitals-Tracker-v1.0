@@ -1279,6 +1279,23 @@
         ],
         "rule": "These are current real Facebook-specific provider readings, not rounded tile quantities. Recovery was already present pre-R5; causal actor remains unknown."
       }
+    },
+    {
+      "ref": "GS-BLOCKER-COMMAND-SNAPSHOT-20261216-EACDAB82",
+      "status": "OPEN",
+      "kind": "SERVICE_AVAILABILITY",
+      "recordedAt": "2026-12-16T17:22:14.369Z",
+      "blockedResult": "Save corrected standalone Five Things scope and actual recovery check-in to live Command; fresh snapshot is unavailable.",
+      "evidence": "Direct public reads returnedHTTP502. Original correction commit786369778fc04ffd5cdf7893f4fb2876ce08b428 run49856720069 job153630384710 and fallback-read commit04aa459f9ae6db49bb61985ec2ddd2012c670d8f run49856755717 job153630518976 returned502board_snapshot_unavailable,postAttempts0,outcomeNOT_ATTEMPTED,retryAllowedfalse. Latest recovery-turn direct read remainsHTTP502.",
+      "ownerOrProviderAction": "Existing Engineering/coordinator must restore the existing Command snapshot/service and reconcile these original requests. No additional owner approval or creative decision is missing.",
+      "consequence": "Earlier live session summary may still show the superseded keep-front interpretation. Exact correction and recovered sources are durably retained in GitHub request and production checkpoint.",
+      "workContinuing": "Located and verified existing clean chronological montage and silent source in Library; no new generation or production spending.",
+      "nextCondition": "A verified current snapshot/readback becomes available; original request outcome is reconciled under its existing stable ID before any retry.",
+      "resolutionRequires": "Fresh successful public read plus original corrected event receipt and matching saved session text, or explicit owner cancellation.",
+      "acknowledgedAt": null,
+      "resolvedAt": null,
+      "lastSurfaced": null,
+      "sourceSessionId": "GS-A0-20261216T084210000Z-EACDAB82"
     }
   ],
   "capabilityLimits": [
