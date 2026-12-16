@@ -1018,6 +1018,76 @@
       "reporting": "Include while unresolved in existing DAILY autonomy report; no new timer.",
       "resolvedAt": "2026-12-16T10:59:07.057Z",
       "resolutionEvidence": "Original creator closed actual claim as VERIFIED at STATE127/commit5af01ce32b6face96c9b8e03a395f405316d2305 with independent readback. Exact36d3 GS deployment, source review3f69af8b, initial live reviewf191145a and full15minute stabilityreviewa5644ceaa757d1485ffb4bc87b067e493f679ab58641015d6a691e22f5703587 preserved. Required900.383s window:196.89–338.11MiB, zero failed/restart events. Fresh10:55 extended126samples max411529200B<536870900B, no failures/restarts, same$7oneinstance. Boundedallocationmitigation/stabilityverified; historicalOOMcausalallocation remainsunknown, no universalcapacityguarantee. Later source taskguard issue is separate."
+    },
+    {
+      "ref": "GS-PERF-NATIVE-REEL-INVENTORY-20261216-5718B1E3",
+      "status": "OPEN",
+      "kind": "NATIVE_REEL_INVENTORY_PARTIAL",
+      "recordedAt": "2026-12-16T13:36:29.775Z",
+      "sourceOwner": "GS-A0-20261210T165610000Z-ECD0CD7D",
+      "releaseActor": "GS-A0-20261216T023657000Z-313DA3F8",
+      "recordedBy": "GS-A0-20261215T143313000Z-5718B1E3",
+      "blockedResult": "Complete Facebook native Reel inventory and reconciled catalog total in the existing automatically updating grid.",
+      "evidence": {
+        "ownerReport": "Current owner screenshot6:54AMCT: FBselected/sortedQty, known~85KReelabsent and~220Kreportedtotalunderstatescatalog; owner confirms displayedreadings updatecorrectly.",
+        "nativePage": {
+          "pageId": "1375923085607491",
+          "webProfileId": "61595288664671",
+          "url": "https://www.facebook.com/profile.php?id=61595288664671&sk=reels_tab",
+          "verifiedBy": "Actual signed-in native Page Reel links/visibleDOM labels, matched to the same Page's known imported IDs."
+        },
+        "missingNativeReels": [
+          {
+            "id": "2060364017987114",
+            "roundedNativeLabel": "85K"
+          },
+          {
+            "id": "935514319550964",
+            "roundedNativeLabel": "66K"
+          },
+          {
+            "id": "2615928868832965",
+            "roundedNativeLabel": "2.3K"
+          }
+        ],
+        "comparisonGrid": {
+          "generatedAtUtc": "2026-12-16T13:02:16.597Z",
+          "knownFacebookRows": 104,
+          "qty": 267595,
+          "allThreeIdsAbsent": true,
+          "matchingKnownNativeIds": [
+            "1636121514448568",
+            "1142221735350358"
+          ]
+        },
+        "cause": "Currentmaina18 collector discovers published-post attachments only. The official Reels guide additionally documents GETPage/video_reels; actual current-grant compatibility is still unobserved. Generated edge reference conflicts with the explicit guide."
+      },
+      "consequence": "Current grid quantities remain useful, but TOTAL is the discovered tracked subtotal. Do not claim a complete account total or fabricate quantities from rounded native tiles.",
+      "ownerOrProviderAction": "No further owner approval or screenshot entry is needed. The original release actor must adopt the reviewed source patch within the existing serialized release and verify actual Meta results. Do not infer additional publishing permission from the guide's publishing prerequisites.",
+      "workContinuing": "Existing paid backend keeps its automatic Facebook collections. CopyPR134 has been adopted into maina370; sourcePR135 is ready at corrected immutablehead27350df0918eb6e416f8d7ad8043cec2bdaa37dd. One new urgent operational email was sent/received and triggered the existing reader; worker adoption/wake is not claimed from that transport.",
+      "candidate": {
+        "pr": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/135",
+        "head": "27350df0918eb6e416f8d7ad8043cec2bdaa37dd",
+        "tree": "93deb08b45e6f0a43f1246b3a738569874286fcb",
+        "manifestSha256": "7e0bc0505a9717315b80d50373aa50571b31147cdf117b4b71a832f69fda19d9",
+        "reviewPath": "tools-home/tools/command-center/improvement/review/GS_PERFORMANCE_REEL_INVENTORY_PR135_REVIEW_5718B1E3.json",
+        "reviewSha256": "bd9fdaabd30500274b215790dff68dba8621766821243c9002309fa672fb8a15",
+        "reviewCommit": "916b9184ad5348247c7b147d617a661d8a624c1a",
+        "validation": "Creator63performancechecks/42Facebookfocused, independent6riskgroups and all4exactheadhostedchecksPASS; prior3defects corrected and independently rechecked. No actual Meta probe or missing-ID recovery is yet proved."
+      },
+      "releaseDependency": {
+        "changeId": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+        "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+        "lastObservedStateRevision": 147,
+        "stage": "ROLLOUT",
+        "rule": "Only original actor reconciles/advances its claim; root has made no competingmerge/deploy/providerrefresh/OAuth.",
+        "independentWork": "The separately recorded native4Androidcandidatefailure parks that affected step; it is not a prerequisite for the independent web/APIrepair. Preserve accepted APK/pairings."
+      },
+      "nextCondition": "Actual reviewed target deployment, successful native Reel inventory GET or exact safely reported limitation, real provider snapshots for the3missing IDs, automatic gridreadback and broader native-ID inventory reconciliation.",
+      "resolutionRequires": "Actual live recovered native-ID/metric evidence and inventory reconciliation, or explicit owner cancellation. A source review, email receipt or acknowledgment alone does not resolve this item.",
+      "reporting": "Include in the existing DAILY autonomy result until evidenced resolution or explicit owner cancellation; no new timer.",
+      "acknowledgedAt": null,
+      "resolvedAt": null
     }
   ],
   "capabilityLimits": [
