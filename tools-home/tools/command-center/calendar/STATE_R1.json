@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1042,
+  "revision": 1043,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35403,7 +35403,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T21:53:12.383Z",
       "leaseUntil": "2026-12-16T22:13:12.383Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -35439,8 +35439,37 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT"
-      }
+        "status": "BLOCKED_BEFORE_QUERY",
+        "error": "Primary Drive get_file_metadata HTTP404; exact folder access not established"
+      },
+      "completedAt": "2026-12-16T21:54:01.355Z",
+      "result": "Live Command and Calendar matched; previous 20:47 check-in verified persisted/readback. Before any analytics query, primary Drive metadata read of exact required private source folder returned HTTP404 File not found. No collection or document mutation attempted; no alternate destination/account or provider query retry. Prior data untouched.",
+      "blockers": [
+        "New current-run Drive source-folder metadata HTTP404 on exact authorized primary account; private destination access/ownership cannot be verified. Cause unknown; do not infer deletion.",
+        "IG prior empty responses, ingestion and native ad suspension remain unverified; no fresh FB metrics."
+      ],
+      "nextCondition": "Existing source/storage owner reconcile exact folder visibility and primary Drive binding, restore verified access before collecting; preserve original source folder and prior documents. No owner approval requested.",
+      "providerEffects": {
+        "analyticsQueries": 0,
+        "documentWrites": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "revision": 174,
+        "activeChange": null,
+        "review": "No active candidate in current state; no PASS claimed.",
+        "actualUse": "Verified live Command PUSH, current policy/catalog and relevant methods; confirmed live private Calendar event, CAS claim, previous exact check-in receipt, destination privacy preflight before query. Stopped on actual 404, no data collection that could not be preserved."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-214700",
+        "delivery": "NOT_SUBMITTED"
+      },
+      "rollback": "Preserve claim and prior receipt; no external provider write to reverse. Fresh SHA only; no retry of uncertain effects."
     }
   },
   "dispatches": {
