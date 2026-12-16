@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 994,
+  "revision": 995,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34059,7 +34059,7 @@
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "nativeRunId": "00c46595-69a0-832e-af81-356ff5fa6502",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T14:29:51Z",
       "leaseUntil": "2026-12-16T14:49:51Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -34075,7 +34075,35 @@
         "complete": true,
         "nextPageToken": null
       },
-      "coalescedRoutineRange": null
+      "coalescedRoutineRange": null,
+      "result": "Own bounded recovery executed. Previous board receipt verified. Original owner final performance acceptance verified in improvement rev153; direct Render confirms final commit4518fc8419500cc4989c136aeedbb0ed338233bd live. Two automatic149-row observations independently recorded; no physical device or historical completeness claim. Coordinator native execution resumed; original recovery now RECONCILE. Resource still45 held slots/40m08s. No new reviewed assigned candidate. No provider effects.",
+      "boardReceipt": {
+        "eventId": "gs002-checkin-20261216-142951",
+        "sourceCommit": "677addda353b4bcc8d1f6112c3810a866e894a0f",
+        "requestBlob": "4c12769a97a98647160956a55f49b80b7ca38b6f",
+        "requestReadbackVerified": true,
+        "status": "PENDING_RECONCILIATION",
+        "runId": 49820885826,
+        "jobId": 153502722248
+      },
+      "observations": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "boardReadJob": 153501374665,
+        "previousCheckinJob": 153458082931,
+        "latestDeploy": "dep-dch9pf6c6qcc73c103i0",
+        "latestResourceRun": "f9dd9fea-35c8-8331-ba9c-817fcf8312fa",
+        "latestCoordinatorRun": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "outputDefect": "Object.keys on string produced oversize projection; type-check and cap outputs; savings unknown."
+      },
+      "nextCondition": "Original owners reconcile existing RECONCILE journals and exact reviewed new candidate; no redispatch or competing repair.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "deployment": 0
+      }
     }
   },
   "dispatches": {
@@ -37759,7 +37787,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T13:50:10Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T13:27:46Z",
+    "engineering": "2026-12-16T14:29:51Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T13:44:06Z",
