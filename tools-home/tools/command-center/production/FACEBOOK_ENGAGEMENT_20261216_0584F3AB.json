@@ -69,8 +69,17 @@
     "githubFallbackRunId": 49851745225,
     "githubFallbackJobId": 153612688306,
     "fallbackOutcome": "board_snapshot_unavailable; postAttempts0; NOT_ATTEMPTED",
-    "laterPublicRead": "Recovered; COMMAND authority observed",
-    "registration": "Pending verified own-session registration; no successful check-in claimed yet"
+    "laterPublicRead": "A fresh read recovered COMMAND authority transiently; registration delivery/readback subsequently failed. Preserve original attempt; no retry.",
+    "registration": {
+      "status": "UNVERIFIED",
+      "requestPath": "tools-home/tools/command-center/requests/chat/gs-facebook-register-20261216-0584f3ab.json",
+      "sessionIdCandidate": "GS-20261216T1051Z-0584F3AB",
+      "runId": 49854828657,
+      "jobId": 153623701402,
+      "postAttempts": 1,
+      "result": "HTTP502 board_snapshot_unavailable; outcome UNVERIFIED; retryAllowed false",
+      "nextAction": "Existing coordinator/GS00 must reconcile this exact request/event against authoritative state before any retry. Registration candidate is not a verified permanent board identity. No check-in is claimed."
+    }
   },
   "noUncertainProviderEffects": true,
   "observedAt": "2026-12-16T17:07:30.210272+00:00"
