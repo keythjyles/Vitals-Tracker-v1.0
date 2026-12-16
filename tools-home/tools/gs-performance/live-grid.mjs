@@ -8,7 +8,7 @@ const labels=['Title','Qty','Gain','Growth %','VPM','VPM Δ%'];
 const CACHE='gs-performance-grid-v3';
 
 export function createLiveGrid({api,onSelect=()=>{}}){
- let data=null,target=null,filter='',sort='gain',descending=true,facebook=null,loading=null,refreshing=null,notice='';
+ let data=null,target=null,sizing=null,filter='',sort='gain',descending=true,facebook=null,loading=null,refreshing=null,notice='';
  let widths=[26,18,14,14,13,15];
  try{const stored=JSON.parse(localStorage.getItem('gs-performance-columns-v3'));if(Array.isArray(stored)&&stored.length===6&&stored.every(n=>typeof n==='number'&&n>=7&&n<=45)&&Math.abs(stored.reduce((a,b)=>a+b,0)-100)<.01)widths=stored;}catch{}
  function clear(){data=null;facebook=null;try{localStorage.removeItem(CACHE);}catch{}if(target)render();}
@@ -51,8 +51,9 @@ export function createLiveGrid({api,onSelect=()=>{}}){
  function fitNumbers(){
   if(!target)return;
   for(const cell of target.querySelectorAll('td:not(:first-child),tfoot th,thead th button')){
+   const box=cell.getBoundingClientRect();if(box.width<=0)continue;
    cell.style.fontSize='';
-   const style=getComputedStyle(cell),box=cell.getBoundingClientRect(),available=box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-parseFloat(style.borderLeftWidth)-parseFloat(style.borderRightWidth),range=document.createRange();
+   const style=getComputedStyle(cell),available=box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-parseFloat(style.borderLeftWidth)-parseFloat(style.borderRightWidth),range=document.createRange();
    range.selectNodeContents(cell);let size=parseFloat(style.fontSize);
    // scrollWidth/clientWidth round to whole pixels and can conceal a clipped
    // percent sign. Measure the actual text against the fractional content width.
@@ -79,6 +80,6 @@ export function createLiveGrid({api,onSelect=()=>{}}){
   if(refreshing)return refreshing;
   refreshing=(async()=>{notice='Pulling current Facebook metrics…';render();try{const result=await api('/api/gs-performance/admin/refresh',{method:'POST'});const fb=result.results?.find(r=>r.source?.startsWith('facebook_graph:'));await load();if(fb?.status==='success'||fb?.status==='partial')notice='Facebook readings saved: '+stamp(fb.observedAtUtc)+(fb.status==='partial'?' · Remaining videos will continue next cycle.':'');else notice=fb?.status==='skipped_checkpoint'?'Facebook collection is waiting. Saved readings retained.':'No new Facebook readings returned. Saved readings retained.';if(fb?.errorCategory)notice+=' '+fb.errorCategory;render();return result;}catch(e){notice='Refresh: '+e.message+'. Saved readings retained.';render();throw e;}})().finally(()=>refreshing=null);return refreshing;
  }
- async function attach(element){target=element;render();try{facebook=await api('/api/gs-performance/facebook/status');render();}catch{}}
+ async function attach(element){sizing?.disconnect();target=element;sizing??=new ResizeObserver(fitNumbers);sizing.observe(target);render();try{facebook=await api('/api/gs-performance/facebook/status');render();}catch{}}
  return {attach,load,refresh,restore,clear,copyText,connectionPanel};
 }

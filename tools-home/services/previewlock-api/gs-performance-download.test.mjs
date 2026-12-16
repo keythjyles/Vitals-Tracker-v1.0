@@ -19,6 +19,9 @@ test('public install link downloads the exact reviewed native APK and preserves 
   assert.equal(response.headers.get('content-type'),'application/vnd.android.package-archive');
   const received=Buffer.from(await response.arrayBuffer()),expected=await readFile(new URL('../../tools/gs-performance/android/dist/gs-performance-v3.apk',import.meta.url));
   assert.equal(received.length,expected.length);assert.equal(hash(received),hash(expected),'owner download must be the actual reviewed v3 APK');
+  const alias=await fetch(base+'/tools/gs-performance/gs-performance.apk');assert.equal(alias.status,200);
+  assert.equal(hash(Buffer.from(await alias.arrayBuffer())),hash(expected),'generic download alias must deliver the reviewed v3 APK');
+  assert.equal(hash(await readFile(new URL('../../tools/gs-performance/gs-performance.apk',import.meta.url))),hash(expected),'stored convenience APK must match the reviewed release');
   const head=await fetch(target,{method:'HEAD'});assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
   const legacy=await fetch(base+'/tools/gs-performance/android/dist/gs-floating-monitor-v2.apk');assert.equal(legacy.status,200);
   const oldBytes=Buffer.from(await legacy.arrayBuffer()),oldExpected=await readFile(new URL('../../tools/gs-performance/android/dist/gs-floating-monitor-v2.apk',import.meta.url));
