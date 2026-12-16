@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 924,
+  "revision": 925,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31611,7 +31611,17 @@
         "through": "2026-12-16T02:33:49Z",
         "complete": true
       },
-      "scope": "Bounded recovery, targeted mail and due owner report; no replay."
+      "scope": "Bounded recovery, targeted mail and due owner report; no replay.",
+      "dailyReport": {
+        "reportId": "gs-daily-activity-2026-12-15",
+        "state": "SENDING",
+        "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+        "coverageStart": "2026-12-15T03:01:11Z",
+        "coverageEnd": "2026-12-16T02:33:49Z",
+        "privateClaim": "FAILED_PRECONDITION; prior private record read no matching report; exact Sent search no matching report",
+        "scope": "One owner-only daily activity email, no other recipient or business-action claim; private text/receipt kept in provider",
+        "reconcileBeforeRetry": true
+      }
     }
   },
   "dispatches": {
