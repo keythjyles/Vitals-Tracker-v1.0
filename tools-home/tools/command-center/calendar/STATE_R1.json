@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1022,
+  "revision": 1023,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34784,7 +34784,7 @@
       "claimId": "gs05-calendar-20261216-184700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T18:51:06.650Z",
       "leaseUntil": "2026-12-16T19:11:06.650Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -34825,12 +34825,84 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "documentId": "1FUMhK1n54sU9F4XRCzda8WAZSG_z9rIp-naXnvbNb3E"
       },
       "recovery": {
         "dispatchAttempted": false,
         "reason": "original coordinator claim RECONCILE; no replacement"
-      }
+      },
+      "completedAt": "2026-12-16T18:52:17.539Z",
+      "sourceReceipt": {
+        "documentId": "1FUMhK1n54sU9F4XRCzda8WAZSG_z9rIp-naXnvbNb3E",
+        "title": "GS05 private Metricool source 20261216T185106650Z",
+        "revision": "AIABs59QnER4IiRZIrTiSoYXHI7YRTnzewFKODCBRU_Yw6eIXG7jUbDXwyd9NIm8Xl5W19IO4QsuyBLQpu4-WcXJZkMNbxO5XuB1PP7WuFQ",
+        "started": "2026-12-16T18:51:06.650Z",
+        "observedAt": "2026-12-16T18:51:26.064Z",
+        "bytes": 627,
+        "sha256": "a69f08ae5d77538975114ae44ade29d198de7d045c22dd395d19ad464fb8d592",
+        "hashSelfTest": true,
+        "structureAndTimestampReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0
+        },
+        "limits": "Initial verification script failed at unsupported TextEncoder after write/read; fresh readback confirmed canonical JSON, timestamp, row count, hash and private owner/parent; original in-memory byte comparison was not returned. No repeated provider query or document creation."
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "EXISTING_DIRECT_COLLECTOR_NO_DUPLICATE_FALLBACK",
+          "freshPrivateMeasurements": null
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "stateBlob": "12977f87384873442a84672d2c82983aad7f5714",
+        "revision": 165,
+        "activeChange": "GS-APP-CAPACITY-20261216-D885ED8E",
+        "stage": "CANARY",
+        "candidateSha256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+        "review": "Exact candidate already PASS by /root/recovery_review under existing independent route; no role05 assignment, no duplicate implementation or PASS. Actual live cutover acceptance remains pending.",
+        "actualUse": "Live Command via matching PUSH read, canonical repo policy/catalog and relevant methods, exact Calendar occurrence/claim, original coordinator RECONCILE barrier, single IG query and private source readback, no repeat known FB oversized fallback."
+      },
+      "priorCheckinReconciliation": {
+        "event": "gs05-health-checkin-20261216-174231",
+        "commit": "c1c550a484401de265319be94f0debdf4f7250f8",
+        "run": 49862878385,
+        "job": 153652224727,
+        "status": 502,
+        "error": "board_snapshot_unavailable",
+        "postAttempts": 0,
+        "outcome": "NOT_ATTEMPTED",
+        "retryAllowed": false
+      },
+      "result": "Current Command read succeeded by matching GitHub PUSH. One IG source empty, preserved privately. No current live FB metrics collected. Original repair owner advances capacity canary; no competing review.",
+      "blockers": [
+        "IG returned empty, tracker intake/independent delivery/native ad suspension not verified; source readback byte-comparison output not returned due unsupported TextEncoder, rechecked canonical saved content.",
+        "Original coordinator RECONCILE claim retained; capacity canary awaits live acceptance."
+      ],
+      "nextCondition": "Existing capacity owner completes exact canary and verifies stable live cycles; source owner reconciles Instagram empty feed and original ingestion. No duplicate requests or ads.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-184700",
+        "delivery": "INTENT_SAVED"
+      },
+      "rollback": "Use fresh CAS; preserve receipts and other changes. Do not reverse actual source creation or replay uncertain effects."
     }
   },
   "dispatches": {
