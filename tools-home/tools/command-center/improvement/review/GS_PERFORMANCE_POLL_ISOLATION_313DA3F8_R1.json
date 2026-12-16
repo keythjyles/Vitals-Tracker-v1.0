@@ -1,0 +1,114 @@
+{
+  "schema": "GS-Performance-Poll-Isolation-Independent-Review-1",
+  "createdAtUtc": "2026-12-16T12:08:36.520737+00:00",
+  "reviewer": "/root/grid_reviewer — temporary independent reviewer; no permanent identity adopted",
+  "decision": "PASS_EXACT_THREE_FILE_CANDIDATE_FOR_CANARY__LIVE_AUTOMATIC_ACCEPTANCE_PENDING",
+  "baselineCommit": "d333a3a817fe276418836c04249ff7419644824b",
+  "beforeManifestSha256": "c72750e08da51dcfcb5a1ff945e1d6b3bd41108a7563af62ff2dda9fcb2dfe27",
+  "afterManifestSha256": "0ef8e9236240e41ca7140d681559f5d5340b8514915bb3e8374ee4782fd5dab9",
+  "manifestEncoding": "Compact UTF-8 JSON array of {path,bytes,sha256}, supplied order, no newline",
+  "files": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-collectors.mjs",
+      "bytes": 25530,
+      "sha256": "b5407f97b02bfc2242798a8665aba82009b60c41fcbd85bd606cb41799e6593e"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "bytes": 37663,
+      "sha256": "c578d291dc142f0170b7db0e63ad6afff119230a6c148e2d745c97988aec7a0b"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/content-review.test.mjs",
+      "bytes": 3665,
+      "sha256": "cdba8778a93baed65e5aab819aa1a232c31854ce3f82b08540ccdacafa4e370c"
+    }
+  ],
+  "onlyThreeTrackedFilesChanged": true,
+  "findings": [
+    {
+      "severity": "PASS",
+      "scope": "Foreground scheduling",
+      "finding": "With a Facebook source, runCollectionCycle facebookOnly mode returns before unrelated providers. Existing one recursive timer follows Facebook nextEligibleUtc. No new timer or persistent worker introduced."
+    },
+    {
+      "severity": "PASS",
+      "scope": "Optional work isolation",
+      "finding": "One auxiliary-flight guard contains evidence import and prior providers. Rejected optional evidence is caught; pending optional evidence or legacy provider cannot hold foreground completion or overlap auxiliary flights."
+    },
+    {
+      "severity": "PASS",
+      "scope": "Existing behavior",
+      "finding": "facebookOnly defaults false, preserving existing all-source callers. Existing Facebook checkpoint, minimum manual interval, source single-flight, backoff, stop/pause and exact Page proof tests remain passing. Existing native-Docs collector retains its own single-flight guard."
+    },
+    {
+      "severity": "PASS",
+      "scope": "Content Reviews regression fixture",
+      "finding": "The updated test asserts exactly one canonical Content Reviews path and five history entries while permitting independent performance checkpoint writes to the shared mock Dropbox. Authorization, stale-write rejection and invalid-input checks remain intact."
+    }
+  ],
+  "validation": {
+    "independentFocusedSuite": {
+      "command": "node --test gs-performance-facebook.test.mjs",
+      "pass": 30,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "independentContentReviewScript": {
+      "command": "node content-review.test.mjs",
+      "exitCode": 0,
+      "result": "PASS cloud review persistence, all decisions, history, auth, stale-write rejection, invalid input"
+    },
+    "independentAdditionalAdversarial": {
+      "result": "PASS",
+      "case": "Rejected legacy-provider status plus consecutive timer firings",
+      "evidence": "Three durable Facebook fixture observations [100,200,300], one timer, three auxiliary evidence checks, legacy status attempted once because its original backoff remains active; stop removes timer. No real provider calls."
+    },
+    "reviewerHarnessCorrection": "First extra adversarial harness incorrectly expected legacy provider reattempts every tick; actual existing backoff correctly prevented them. Harness expectation corrected; product source unchanged.",
+    "creatorFullSuiteLog": {
+      "path": "/workspace/scratch/f63b6c308200/poll-isolation-service-tests-final.log",
+      "inspectedSummary": {
+        "tests": 547,
+        "pass": 547,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "provenance": "Creator execution log independently read; full suite not redundantly rerun by reviewer."
+    },
+    "baselineReproduction": {
+      "path": "/workspace/scratch/f63b6c308200/poll-isolation-before-reproduction.log",
+      "provenance": "Creator-provided actual d333 regressions; reviewer read candidate tests and confirmed isolated failure mode, did not rerun old baseline."
+    }
+  },
+  "protocolRecordingAdvice": {
+    "currentChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+    "currentStage": "ROLLOUT",
+    "sameCreatorAndClaimRequired": true,
+    "originalPlanAndAfterHashImmutable": true,
+    "recommendedAppendOnlyMechanism": "Use existing recordHealth helper with a unique repair-iteration/phase key, original changeId/claimId, creator actorId, timestamp, and evidenceRef to immutable exact correction plan/review/canary/effect documents. Save using fresh GitHub blob SHA and revision, then independently read back. Keep activeChange, creator, claim, original plan, prior history and unmet acceptance intact.",
+    "correctionBeforeEffects": [
+      "Exact correction target/before+after manifest/review/test evidence",
+      "Scoped canary target and pre-effect intent saved/read back",
+      "Fresh expected source/deployment and current ownership checks",
+      "No provider grant, secret, timer, plan or APK changes",
+      "Original and corrected version receipts remain distinct"
+    ],
+    "rollbackRule": "No protocol or helper instruction requires rollback before a routine in-scope correction of this known failure. Actual rollback remains mandatory recovery evidence when invoked; never invent it to clear the queue.",
+    "finalVerification": "Only after the two real automatic cycles and cohort intervals are evidenced: retain original artifact hash as historical reference and explicitly bind corrected manifest, actual deployment, runtime receipts and independent review. Never represent corrected-deployment behavior as success on original d333."
+  },
+  "remainingAcceptance": [
+    "Exact-head required hosted CI and targeted release readback",
+    "Two real automatic 300-second cycles on corrected deployment",
+    "Actual same-Reel observation intervals and inventory coverage",
+    "Physical Android/Samsung remains unobserved",
+    "No full-app PASS"
+  ],
+  "effects": {
+    "productSourceEditedByReviewer": false,
+    "providerCalls": false,
+    "credentialsAccessed": false,
+    "remoteWrites": false,
+    "mergesOrDeployments": false
+  }
+}
