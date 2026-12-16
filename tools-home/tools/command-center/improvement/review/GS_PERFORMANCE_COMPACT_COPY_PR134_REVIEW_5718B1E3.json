@@ -1,0 +1,112 @@
+{
+  "schema": "GS-Independent-Compact-Grid-Copy-Review-1",
+  "reviewRef": "GS-PERFORMANCE-COMPACT-COPY-PR134-5718B1E3",
+  "reviewerId": "/root/memory_review",
+  "reviewerRole": "Temporary independent code and function reviewer; no persistent worker or permanent identity adopted",
+  "result": "PASS_SCOPED_CODE_AND_ACTUAL_COPYTEXT",
+  "reviewedAtUtc": "2026-12-16T12:47:09.598Z",
+  "scope": "Compact clipboard/share/fallback text only. Current filtered and sorted grid rows, six-column header and TOTAL retain numeric semantics; copied titles use their first nonempty normalized line, limited to 64 Unicode code points.",
+  "candidate": {
+    "repository": "keythjyles/Vitals-Tracker-v1.0",
+    "baseCommit": "54d271d174b3206645849f14ec673c45acc25700",
+    "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/134",
+    "headCommit": "a5d298ae9c9cec44eb72839518c45c7b46803af5",
+    "headTree": "c41761de88331d317cef82bd4b5053a6eeee9d0f",
+    "commitIdentitySource": "Exact PR/head/tree supplied by the parent creator; this reviewer bound and exercised the actual local bytes below and did not separately query remote PR metadata.",
+    "manifestDefinition": "SHA256 of compact UTF-8 JSON array [{path,bytes,sha256},...] in the displayed order",
+    "manifestSha256": "3bb31b314374b2e95b2b406bca553560e7dcb4744a362eec9566ee8669cfc11c",
+    "files": [
+      {
+        "path": "tools-home/tools/gs-performance/live-grid.mjs",
+        "bytes": 13503,
+        "sha256": "79f6e20fabb86d2907abfb45abc81ef126674534cb80a4c54d673767e5c44fcc"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-api.browser.mjs",
+        "bytes": 12855,
+        "sha256": "2fff8f50955415ea00b10768d1b997bad91de8bacde280074d3c109c27fc7980"
+      }
+    ],
+    "sourceHashesUnchangedBeforeAfterIndependentExercise": true
+  },
+  "codeReview": {
+    "outstandingMaterialDefects": [],
+    "findings": [
+      "Only clipboard text formatting, Copy accessibility/notice/fallback wording, and the existing browser acceptance fixture/assertions changed.",
+      "The real copyText method continues using current rows() filtering/sorting and unchanged numeric cells/totals. The full row/caption data and displayed grid remain intact.",
+      "The copied text has only the six-column header, selected data rows and TOTAL. App measurement stamp, surrounding provider note, and subsequent caption/hashtag lines are omitted.",
+      "Share passes the same copyText output as its text payload; denied clipboard fallback receives that exact compact text. No backend provider, grant, API scope or polling change is part of this diff."
+    ],
+    "readiness": "Ready for the existing source owner to adopt these exact reviewed bytes through its current serialized release. This review does not perform or authorize a competing source claim or deployment."
+  },
+  "independentFunctionExercise": {
+    "method": "Fresh Node process importing the actual candidate createLiveGrid, loading a synthetic API response and invoking its public copyText method; no reimplementation of copyTitle or copyText was used.",
+    "result": "PASS",
+    "adversarialTitleCases": 8,
+    "cases": [
+      "Leading blank/whitespace lines and CRLF: first title line retained, following caption and hashtag lines absent.",
+      "Embedded tab in the first title line: normalized to a single space.",
+      "Unicode U+2028 and U+2029 line separators: first nonempty line selected.",
+      "Whitespace-only title: em dash fallback.",
+      "Exactly 64 emoji code points: all preserved without an added ellipsis.",
+      "65 emoji code points: first 63 plus ellipsis, total 64, with no split UTF-16 surrogate pair.",
+      "ASCII truncation boundary ending in a space: trailing whitespace removed before ellipsis.",
+      "Null title: em dash fallback."
+    ],
+    "formatAndNumbers": {
+      "header": [
+        "Title",
+        "Qty",
+        "Gain",
+        "Growth %",
+        "VPM",
+        "VPM Δ%"
+      ],
+      "dataRows": 8,
+      "linesIncludingHeaderAndTotal": 10,
+      "fieldsPerLine": 6,
+      "actualDefaultGainSortPassed": true,
+      "numericTotalQty": "8,028",
+      "numericTotalGain": "+28",
+      "zeroPreserved": true,
+      "missingValuesRemainEmDash": true,
+      "excludedOverlapRowVisibleButExcludedFromTotals": true,
+      "underlyingFullCaptionAndNumericDataIdenticalBeforeAfter": true,
+      "appStampProviderFooterAndSubsequentCaptionLinesAbsent": true
+    },
+    "nonBrowserLimit": "This independent exercise called the real function without a browser or native OS clipboard. Browser-click evidence below belongs to the creator's separately executed harness."
+  },
+  "nonblockingCaveat": {
+    "subject": "Hashtags on the first title line",
+    "actualObservation": "A title beginning '#DadJokes\\nFull caption text\\n#Footer' copies the title '#DadJokes'.",
+    "meaning": "This is first-line title compaction, not removal of every hashtag anywhere. Describe the change as omitting subsequent caption/hashtag lines; do not claim all first-line hashtags are stripped."
+  },
+  "creatorBrowserEvidence": {
+    "executedByCreator": true,
+    "independentlyRerunByReviewer": false,
+    "receiptIndependentlyReadByReviewer": true,
+    "receiptPath": "/tmp/gs-performance-copy-browser-r1/receipt.json",
+    "receiptSha256": "5fdf68631460168237d51e83d381d16b35092307578f40b9148ba778cf93225a",
+    "receiptSchema": "GS-Performance-API-Browser-Acceptance-3",
+    "atUtc": "2026-12-16T12:43:33.341Z",
+    "passedChecks": 17,
+    "errors": [],
+    "productionDataChanged": false,
+    "coverage": "Creator real headless-browser checks include phone-sized headers/numbers, actual clipboard text, platform filters and totals, Share parity, selected sort, denied clipboard fallback, existing refresh/cache/auth regressions.",
+    "environmentLimits": "The default browser executable was unavailable and full Chrome hit its process-singleton socket restriction. Creator succeeded with an already-present headless-shell executable; no installation or escalation is claimed."
+  },
+  "limits": [
+    "No actual production Copy/Share click, live provider call, Graph refresh, grant or account mutation was performed by this reviewer.",
+    "Physical Android/Samsung clipboard, native share targets and physical phone rendering remain unobserved by this reviewer.",
+    "Full-caption display preservation is source-bound; this clipboard-only review does not repeat unrelated live data, backend or media acceptance.",
+    "Any merge onto newer main must preserve the exact reviewed two-file bytes for this review's binding; concurrent backend work remains with its existing owner."
+  ],
+  "reviewerActions": {
+    "creatorSourceEdits": false,
+    "creatorTestEdits": false,
+    "providerOrSettingsMutation": false,
+    "mergeOrDeployment": false,
+    "newClaimWorkerOrSchedule": false,
+    "writtenArtifactOnly": "tools-home/tools/command-center/improvement/review/GS_PERFORMANCE_COMPACT_COPY_PR134_REVIEW_5718B1E3.json"
+  }
+}
