@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 121,
+  "revision": 124,
   "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1241,9 +1241,47 @@
       "problemRef": "Renderevt-dch4npnf3r2c73be54d0 OOM512Mi08:29:26Z; exactb312synthetic8coldstorage.snapshot requests cause8catalogreads+112MiBRSS; livecausalattributionunproven",
       "observedAt": "2026-12-16T08:38:19.772Z",
       "leaseUntil": "2026-12-16T10:08:19.772Z",
-      "stage": "OBSERVED",
-      "history": [],
-      "uncertainEffect": null
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-16T08:42:43.582Z",
+          "evidence": {
+            "reproductionRef": "Independent memory_review exactb312 storageRuntime.snapshot coldread amplification: eight calls/read8, synthetic5.60MB4000asset fixture +112MiBRSS. Candidate31focusedstorage checks PASS including six new concurrency/race/error assertions. ActualproductionOOM causalpath remainsUNKNOWN; repair fixesdirectlydemonstratedavoidableload."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-16T08:42:43.584Z",
+          "evidence": {
+            "target": "ExistingGS512MB backend storageRuntime.snapshot only: share concurrentcatalogloads, preserve30sTTL/board-specificsummaries/newerverifiedsave/errorrecovery; sixfocusedregressions.",
+            "beforeSha256": "0d7aa8bff6227bad950ab5a749fd34150696ce931a456a7c1653753546a1ffae",
+            "afterSha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515",
+            "diffRef": "Isolatedexactb312 branchgs-memory-budget-5718b1e3; twofilemanifest after04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515; source0956b75b/test2516225b.",
+            "rollbackRef": "Preserveb312e2bdcc2acd5a5a5212818361dc92ffcf8819; restoreONLYstorage-runtime.mjs baselineb44dcef37d36c45c6b19bbc65448f7fa6fd371da14903776a78507a844463992 afterfreshcandidatehash/concurrentstatecheck; targetedGS-onlydeploy, no history/providerrollback.",
+            "acceptanceRef": "Independentexactmanifestreview; local31storage/fullservice+requiredhostedregressions; exactGSdeploy/protectedfilebyte andactualpublicreadback; ordinarytrafficmemory/OOMmonitor15minminimum; no livecausalguarantee orFacebookgrantclaim."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-16T08:42:43.585Z",
+          "evidence": {
+            "reviewer": "temporaryauthorizedmemory_review; exactmanifest04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515 submittedforexamination"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "target": "ExistingGS512MB backend storageRuntime.snapshot only: share concurrentcatalogloads, preserve30sTTL/board-specificsummaries/newerverifiedsave/errorrecovery; sixfocusedregressions.",
+        "beforeSha256": "0d7aa8bff6227bad950ab5a749fd34150696ce931a456a7c1653753546a1ffae",
+        "afterSha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515",
+        "diffRef": "Isolatedexactb312 branchgs-memory-budget-5718b1e3; twofilemanifest after04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515; source0956b75b/test2516225b.",
+        "rollbackRef": "Preserveb312e2bdcc2acd5a5a5212818361dc92ffcf8819; restoreONLYstorage-runtime.mjs baselineb44dcef37d36c45c6b19bbc65448f7fa6fd371da14903776a78507a844463992 afterfreshcandidatehash/concurrentstatecheck; targetedGS-onlydeploy, no history/providerrollback.",
+        "acceptanceRef": "Independentexactmanifestreview; local31storage/fullservice+requiredhostedregressions; exactGSdeploy/protectedfilebyte andactualpublicreadback; ordinarytrafficmemory/OOMmonitor15minminimum; no livecausalguarantee orFacebookgrantclaim."
+      }
     }
   },
   "health": [
