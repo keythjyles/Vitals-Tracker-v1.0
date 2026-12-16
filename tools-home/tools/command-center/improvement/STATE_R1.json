@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 168,
+  "revision": 171,
   "activeChange": "GS-COCKPIT-UI-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1751,9 +1751,50 @@
       "problemRef": "Livewebcockpitwaslimitedtothresholded12rows,largewrappedmobilecards,withoutresizablegrid/detail/watchfeatures; ownerwantsatleastTop10andadjustableALL,currentmovementpercentages,pinnednewrelease,collapsedcompactUI",
       "observedAt": "2026-12-16T19:37:45.602Z",
       "leaseUntil": "2026-12-16T21:37:45.602Z",
-      "stage": "OBSERVED",
-      "history": [],
-      "uncertainEffect": null
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-16T19:55:52.021Z",
+          "evidence": {
+            "reproductionRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#reproduction"
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-16T19:55:52.026Z",
+          "evidence": {
+            "beforeSha256": "011d0fae161146276329b3da03242271b6ddf851b0024b4f1b1b7fed22e76d9d",
+            "afterSha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+            "target": "Existing web light cockpit and additive bounded checkpoint on srv-dberk21srm7s73d4kqr0",
+            "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/140",
+            "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#rollback",
+            "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#acceptance"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-16T19:55:52.031Z",
+          "evidence": {
+            "reviewer": "/root/recovery_review",
+            "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json",
+            "sourceCommit": "396161087e5ef35f1d7b7091f995ebb919efe163",
+            "testsRef": "Existing CI runs for PR140 exact candidate"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "011d0fae161146276329b3da03242271b6ddf851b0024b4f1b1b7fed22e76d9d",
+        "afterSha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+        "target": "Existing web light cockpit and additive bounded checkpoint on srv-dberk21srm7s73d4kqr0",
+        "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/140",
+        "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#rollback",
+        "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json#acceptance"
+      }
     }
   },
   "health": [
