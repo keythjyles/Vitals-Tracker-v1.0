@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1011,
+  "revision": 1012,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38002,6 +38002,66 @@
         "spending": 0
       },
       "rollback": "Fresh CAS only; remove exact added health note if needed without reverting reconciled actual receipts or intervening edits."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T164614Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "eeb92eaa-acf8-8331-870d-c181f53d9619",
+      "observedAt": "2026-12-16T16:46:14Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T16:23:26.000Z",
+      "heldLaterSlots": 48,
+      "sourceStateBlob": "be2972f82d019079984469389876c5339461626a",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Current GitHub fallback, Calendar registry/protocol/state, improvement protocol/registry/state, Methods catalog/README and exact delivery, thumbnail, narration methods and platform scope retrieved; enforced original-effect uncertainty, no replay, no competing rollout, no board identity borrowing, FB/IG and no-spend holds. Live Command endpoint failed; no own canonical live SHA256 attestation. Git blob hashes above actually observed.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "from": "2026-12-16T06:00:00Z",
+        "through": "2026-12-16T16:46:14Z",
+        "returnedEvents": 8,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "ownCursorNotAdvanced": true,
+        "limitation": "Bounded current-day health scan, no historical cursor advancement or work claim."
+      },
+      "recovery": {
+        "coordinatorNativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "nativeStatus": "completed",
+        "nativeCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "priorClaimId": "coord-calendar-recovery-20261216-031758",
+        "priorClaimState": "RECONCILE",
+        "dispatch": "WITHHELD_UNRESOLVED_ORIGINAL_EFFECT",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2461.662,
+        "privateDocument": "Shared Operations read succeeded; 1965 paragraphs, exact original claim references recovery notes only; original effect journal not verified. No Docs write.",
+        "improvementStateBlob": "1be76a1461a0e328d2458a506b048bb9bfff3675",
+        "activeChange": null,
+        "performance": "Existing final independent receipt unchanged: 149 rows, 302.832s refresh interval, zero math errors, physical Samsung and historical completeness unverified. No new native test.",
+        "dadX": "Milestone ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged: 30 public listings and 4 drafts, order-free path to payment methods verified historically; Printify funding and actual fulfillment/payment not verified. No fresh provider mutation or checkout in recovery-only scope.",
+        "commercial": "Milestone49dcde19a776617ebc2707b821af73201ef89885 unchanged, M1/M3/M4 critical, M2 native crop pending, earlier 34 qualified leads; no fresh native result.",
+        "efficiency": "26 GitHub file retrieval attempts through CAS read, 15 distinct paths and 11 repeats; early unbounded batch outputs truncated, required selective rereads. Calendar state ~1.98M characters; 25-run window 2461.662 terminal elapsed seconds is not billable credits. Existing repair priority durable receipt finalization independent of Docs; compact revision-indexed reads, bounded output, preserve original uncertainty and CAS safety. No implementation or independent new review claimed.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Original owner/coordinator reconcile exact original effects; no new resource claim or native dispatch while barriers remain. Route this sanitized checkpoint via existing coordinator-readable ledger; no new rollout.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Append-only note; remove exact note only under fresh CAS preserving intervening changes and original claims."
     }
   ],
   "targetDispatches": {
