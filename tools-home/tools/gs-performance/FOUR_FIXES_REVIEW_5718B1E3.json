@@ -137,5 +137,91 @@
       "Two real automatic Facebook observation cycles and visible grid/history readbacks",
       "Physical Samsung acceptance remains separately unobserved"
     ]
+  },
+  "hostedAcceptance": {
+    "commit": "b017622fef33141226e5f7b50b3193bd9c138f8b",
+    "serviceAndBrowserRun": 49736647236,
+    "serviceTests": {
+      "pass": 527,
+      "fail": 0
+    },
+    "browserArtifact": {
+      "id": 16971090943,
+      "zipSha256": "fe2a674689bc4e5c0dc1f65a621a69decbee2b68def5b278daa4d319e321ee2f"
+    },
+    "browserReview": "Six data columns and exact numbers passed; independent image review identified a320px clipped Growth percent heading, addressed in the following correction.",
+    "nativeRun": 49736640816,
+    "nativeArtifact": {
+      "id": 16970791802,
+      "zipSha256": "387c267bf69e8221ee8f72b74df48f8d6fe0c00d705d0602e126c29a6d081fd4",
+      "runtimeReceiptSha256": "8f6eedd2a75bd3017b3a3c9ae95f7cf3668d4ff0207c21a1db3d0f7b7d99f723"
+    },
+    "nativeReview": {
+      "reviewer": "/root/polling_fix",
+      "result": "PASS",
+      "fullAppChecksPerWidth": 34,
+      "phoneWidthsDp": [
+        320,
+        360
+      ],
+      "overlayChecks": 65,
+      "images": "Full values and headers visible; combined150 preserved but excluded from TOTAL.960footer clear;1080clipboard preview partially covers footer. Overlay above Chrome is explicitly labelled synthetic. All34 artifact hashes match receipt/ZIP.",
+      "deliveryApkSha256": "8a01b590013161867e171f59f2b6ab8746a940a86c749163529958fb5615508b",
+      "physicalSamsung": false,
+      "liveMeta": false
+    }
+  },
+  "finalCorrections": {
+    "observedAtUtc": "2026-12-16T06:47:42.521715+00:00",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-route.mjs",
+        "sha256": "17e9dee98e292f65a1a1d3acbc5fe82e04df3f6f6aea1d8e29b515ff09c2de95",
+        "bytes": 33734
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-download.test.mjs",
+        "sha256": "506af7287d838184a6fbe3e01c87a949cfcf6ef7d45de1582b3a5136c0a0ca34",
+        "bytes": 2295
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-api.browser.mjs",
+        "sha256": "54790bb50cd9808c257bbbe2f0e3b2c2100495c3120971e9942f542e6e8b86cc",
+        "bytes": 9821
+      },
+      {
+        "path": "tools-home/tools/gs-performance/live-grid.mjs",
+        "sha256": "8d92e13e45e36a603153f01ffc5a3f769be5f3049df4c4209dc53b6077910c7a",
+        "bytes": 13221
+      },
+      {
+        "path": "tools-home/tools/gs-performance/style.css",
+        "sha256": "36213d0a3f06158f07cd2bc3288f95cba103b267a5e72d5858e634d29e1f875a",
+        "bytes": 9034
+      }
+    ],
+    "download": {
+      "creator": "/root",
+      "independentReviewer": "/root/polling_fix",
+      "sourceReview": "PASS",
+      "httpTests": {
+        "pass": 1,
+        "fail": 0
+      },
+      "change": "Versionedv3 install URL now serves the exact reviewed canonicalAPK instead of an older root alias; legacyv2 preserved."
+    },
+    "headers": {
+      "creator": "/root/polling_fix",
+      "independentReviewer": "/root",
+      "sourceReview": "PASS",
+      "change": "Use fractional DOMRange bounds to fit full header text, preserving title ellipsis. Add actual full-header text bounds assertions at five viewport widths.",
+      "hostedReview": "PENDING on corrected version"
+    },
+    "localPerformanceTests": {
+      "pass": 70,
+      "fail": 0
+    },
+    "nativeBytesAndSourcesUnchangedSinceHostedAcceptance": true,
+    "completionAccepted": false
   }
 }

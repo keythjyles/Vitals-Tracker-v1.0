@@ -48,7 +48,17 @@ export function createLiveGrid({api,onSelect=()=>{}}){
    handle.onpointerdown=e=>{e.preventDefault();let x=e.clientX;handle.setPointerCapture(e.pointerId);handle.onpointermove=move=>{const next=move.clientX;resize((next-x)/target.clientWidth*100);x=next;};handle.onpointerup=()=>{handle.onpointermove=null;handle.onpointerup=null;};};
   });
  }
- function fitNumbers(){if(!target)return;for(const cell of target.querySelectorAll('td:not(:first-child),tfoot th,thead th button')){cell.style.fontSize='';let size=parseFloat(getComputedStyle(cell).fontSize);while(cell.scrollWidth>cell.clientWidth&&size>6){size-=.25;cell.style.fontSize=size+'px';}}}
+ function fitNumbers(){
+  if(!target)return;
+  for(const cell of target.querySelectorAll('td:not(:first-child),tfoot th,thead th button')){
+   cell.style.fontSize='';
+   const style=getComputedStyle(cell),box=cell.getBoundingClientRect(),available=box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-parseFloat(style.borderLeftWidth)-parseFloat(style.borderRightWidth),range=document.createRange();
+   range.selectNodeContents(cell);let size=parseFloat(style.fontSize);
+   // scrollWidth/clientWidth round to whole pixels and can conceal a clipped
+   // percent sign. Measure the actual text against the fractional content width.
+   while(range.getBoundingClientRect().width>available-.25&&size>6){size=Math.max(6,size-.25);cell.style.fontSize=size+'px';}
+  }
+ }
  addEventListener('resize',fitNumbers);
  async function connectionPanel(){
   try{facebook=await api('/api/gs-performance/facebook/status');}catch(e){notice='Facebook connection check: '+e.message;render();return;}
