@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1028,
+  "revision": 1029,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34979,7 +34979,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T19:51:40.500Z",
       "leaseUntil": "2026-12-16T20:11:40.500Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -35015,12 +35015,70 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "CLAIMED"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "documentId": "1lCHjoW1hrdMN4bgpGGQEH4OV4wGVq4IDAX8lDlUdPDQ"
       },
       "scope": "One fresh IG collection, no repeated oversized FB fallback; existing direct collector; no ads, spend, release or duplicate dispatch.",
       "recovery": {
         "dispatchAttempted": false,
         "reason": "Original coordinator RECONCILE claim retained; no replacement"
+      },
+      "completedAt": "2026-12-16T19:52:33.660Z",
+      "sourceReceipt": {
+        "documentId": "1lCHjoW1hrdMN4bgpGGQEH4OV4wGVq4IDAX8lDlUdPDQ",
+        "title": "GS05 private Metricool source 20261216T195140500Z",
+        "revision": "AIABs5-lnHN_oCeo3Rf9741XWp0m1BDtRGoeqKETru47QzoF3bm8D7QnyiRPjot5NvT3twOn5flpU5gAhwMpIIwyXoWanMkCPlHRpGfCIeE",
+        "started": "2026-12-16T19:51:40.500Z",
+        "observedAt": "2026-12-16T19:52:01.200Z",
+        "bytes": 627,
+        "sha256": "2577709a6c0bc0e9c6a2fc300f3b1f36f77bac9a6e6c272bc424243ef06b9341",
+        "exactReadback": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0
+        }
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "EXISTING_DIRECT_COLLECTOR_NO_DUPLICATE_FALLBACK",
+          "freshPrivateMeasurements": null
+        }
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "2d44cb9d00c904e261e1cf0239442588c74fbbdb",
+        "revision": 168,
+        "activeChange": "GS-COCKPIT-UI-20261216-D885ED8E",
+        "stage": "OBSERVED",
+        "review": "Observed active change; no assigned production review or exact pending candidate reviewed in this run. No PASS.",
+        "actualUse": "Current policy and methods, verified live Command PUSH read, exact Calendar instance, CAS claim, prior receipt readback, one IG query and exact private native source readback. No competing rollout."
+      },
+      "result": "Prior checkin verified. Current IG empty response preserved exactly and privately. No current IG metrics. FB collector not duplicated.",
+      "blockers": [
+        "Repeated empty IG response; current tracker intake and independent delivery review unverified; no fresh private FB measurements. Native advertising suspension unverified.",
+        "Original coordinator recovery RECONCILE remains; no duplicate dispatch."
+      ],
+      "nextCondition": "Existing source owner reconcile empty IG feed and ingestion. Original cockpit implementation owner develops exact review candidate; role05 review only exact eligible candidate. Reconcile original recovery effects before dispatch.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261216-194700",
+        "delivery": "INTENT_SAVED"
       }
     }
   },
