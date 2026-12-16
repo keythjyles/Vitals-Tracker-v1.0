@@ -1,0 +1,124 @@
+{
+  "schema": "GS-Independent-Cockpit-UI-Live-Concurrence-1",
+  "reviewedAtUtc": "2026-12-16T20:09:58.595026+00:00",
+  "result": "PASS_RELEASE_ACCEPTANCE_CONCURRENCE",
+  "changeId": "GS-COCKPIT-UI-20261216-D885ED8E",
+  "manifestSHA256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+  "deployedCommit": "49783d3bf47b5cba2371cf60db2a073035d59662",
+  "deployedAndReviewedTree": "bff6b467e1c00be6d69e2c7a90a0d8076a91d78c",
+  "deployId": "dep-dchetg40916s73csko10",
+  "deployLiveAtUtc": "2026-12-16T20:05:32.428767Z",
+  "independentlyVerified": {
+    "servedAssets": [
+      {
+        "path": "/tools/gs-performance/cockpit/",
+        "status": 200,
+        "bytes": 9442,
+        "atUtc": "2026-12-16T20:09:11.022620+00:00",
+        "sha256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+        "expectedSHA256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+        "match": true
+      },
+      {
+        "path": "/tools/gs-performance/cockpit/cockpit.mjs",
+        "status": 200,
+        "bytes": 12801,
+        "atUtc": "2026-12-16T20:09:11.052040+00:00",
+        "sha256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+        "expectedSHA256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+        "match": true
+      },
+      {
+        "path": "/tools/gs-performance/cockpit/cockpit-grid.mjs",
+        "status": 200,
+        "bytes": 5154,
+        "atUtc": "2026-12-16T20:09:10.818035+00:00",
+        "sha256": "39619441545356724ef478fcff8566814947ae7a3faa6f1b3185699f2223b195",
+        "expectedSHA256": "39619441545356724ef478fcff8566814947ae7a3faa6f1b3185699f2223b195",
+        "match": true
+      }
+    ],
+    "currentHealth": {
+      "observedAtUtc": "2026-12-16T20:09:10.859Z",
+      "bootedAtUtc": "2026-12-16T20:05:29.172Z",
+      "memory": {
+        "observedAtUtc": "2026-12-16T20:09:10.859Z",
+        "level": "NORMAL",
+        "accountingAvailable": true,
+        "limitBytes": 536870912,
+        "usedBytes": 131981312,
+        "processRssBytes": 114462720,
+        "cgroupCurrentBytes": 131981312,
+        "percent": 24.6,
+        "peakUsedBytes": 163926016
+      },
+      "protection": {
+        "activeOperation": null,
+        "queued": 0,
+        "deferrals": 0,
+        "lastDeferralAtUtc": null,
+        "recentlyDeferred": false,
+        "gcRecoveryCount": 0,
+        "reserveBytes": 67108864,
+        "archiveBootstrapReserveBytes": 201326592,
+        "safetyBytes": 33554432
+      },
+      "cockpit": {
+        "ready": true,
+        "sourceUpdatedAtUtc": "2026-12-16T20:05:40.403Z",
+        "rows": 304,
+        "lastError": null,
+        "retainedVersions": 1
+      },
+      "currentModel": {
+        "migrated": true,
+        "path": "/Grill Sergeant/GS Performance Monitor/current-state.json",
+        "archivePreserved": true
+      }
+    },
+    "servicePlan": "0.5c-512mb",
+    "configuredInstances": 1,
+    "unexpectedFailureRestartPlanInstanceEvents": 0,
+    "allFourExactMainChecks": "SUCCESS",
+    "priorIndependentSourceAndCropReviewSHA256": "65ce7e7077e309c7cf2b274a984763e7095f8bcfa70fedff83e21a79644825b9"
+  },
+  "creatorLiveBehaviorReceiptIndependentlyInspected": {
+    "path": "private-recovery/cockpit-ui-live-acceptance-final.json",
+    "result": "PASS",
+    "defaultRows": 10,
+    "rowHeightPx": 32,
+    "customRequestedAndObserved": 37,
+    "allRowsObserved": 304,
+    "viewsTotalUnaffectedByCount": 592351,
+    "gainTotal": 241,
+    "collapsedCardDetails": 3,
+    "currentCompatibleDetailValues": "Real attributed follows131, watch63.37hours and average9.24seconds recorded by the creator browser receipt; unknown counters remained unavailable.",
+    "watchMutationRestoredOriginalState": true,
+    "normalOpenAndManualRefresh": true,
+    "limits": "Reviewer checked the saved actual browser receipt and exact code/crops; reviewer did not independently click the live owner browser in this read-only recheck."
+  },
+  "canonicalLiveRecord": {
+    "commit": "d51c36c7c7befca6efdd283b7fd006a2f859e769",
+    "blob": "fd26df4ae928d8c74e5421e569cbc6c44eb45b5d",
+    "matchesSupportedVersionScopeAndAcceptance": true
+  },
+  "materialGaps": [],
+  "nonblockingPolish": [
+    {
+      "severity": "LOW",
+      "issue": "Combined platform-selector text clips at its default90px width; accessible label and filtering work. Prior exact review retains this separate from material readiness."
+    }
+  ],
+  "scopeLimits": [
+    "This accepts the bounded web UI/additive checkpoint release, not a new long memory endurance trial. Existing current-model/capacity guards are unchanged.",
+    "Narrow grids scroll horizontally; pins and layout are local to this browser. Unavailable detail fields remain unavailable.",
+    "Signed native APK bytes and physical Samsung acceptance are outside this web change.",
+    "No new email, provider configuration, persistent monitor, worker identity/schedule or spending change was performed. Original mail/recovery constraints remain separate."
+  ],
+  "reviewerActions": "Read-only provider, canonical-record and HTTP checks plus private evidence writes only; no source/browser mutations or email.",
+  "evidenceSHA256": {
+    "cockpit-ui-live-independent-provider.json": "35a79c66d1f4f834f7bcdcb6bee2e4336e1f6deeae5119ea6900d2903892cfa8",
+    "cockpit-ui-live-independent-readback.json": "7553cf7a47d84e4d23d89b6f552a0c451231145eacdbcebe4563197344f1ae7c",
+    "cockpit-ui-live-acceptance-final.json": "ab56705d5eb93ebc54a179ac8ec15da502c8ee312aa8b0fcaaea73994b8ce937"
+  }
+}
