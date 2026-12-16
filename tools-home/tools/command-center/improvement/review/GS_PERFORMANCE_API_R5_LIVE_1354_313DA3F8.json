@@ -1,0 +1,153 @@
+{
+  "schema": "GS-R5-Live-Independent-Readback-1354-1",
+  "atUtc": "2026-12-16T13:58:16.124613+00:00",
+  "status": "PASS_LIVE_READ_METRICS_AND_ARITHMETIC__TWO_AUTOMATIC_CYCLES_OPEN",
+  "deployedSource": {
+    "commit": "16c399c36beca909002d0f195bc19f850289c5ce",
+    "tree": "7bb30899f3ffbdd2419fb26f41ab3125c5ce603c",
+    "deploy": "dep-dch9d46tlv9c738ehs60",
+    "liveAtUtc": "2026-12-16T13:49:06.547409Z",
+    "sourceSha256": "471452bd28693cea6b7fa38b110062d0106df6fee6bd27bde7aa2e123b27c795"
+  },
+  "readMechanism": "Independent read-only CUA owner API DOM GETs for facebook/status,accounts,grid?platform=facebook. No Refresh, POST, provider request or clipboard action. Opaque discovery cursors omitted.",
+  "pageBinding": {
+    "configured": true,
+    "connected": true,
+    "pageId": "1375923085607491",
+    "name": "Grill Sergeant",
+    "requiredScopes": [
+      "pages_show_list",
+      "pages_read_engagement",
+      "read_insights",
+      "pages_manage_engagement",
+      "pages_read_user_content"
+    ],
+    "error": null
+  },
+  "rollingWindowRuns": [
+    {
+      "runId": "fb_628cd4dfca0c7be5eee8",
+      "start": "2026-12-16T13:49:33.638Z",
+      "completion": "2026-12-16T13:50:02.119Z",
+      "forced": false,
+      "requestCount": 158,
+      "transportRequestCount": 11,
+      "snapshots": 592,
+      "result": "success",
+      "interpretation": "Recorded R5 batch run; per-ID coverage cannot be inferred from snapshot count alone."
+    },
+    {
+      "runId": "fb_70777269895db53d6461",
+      "start": "2026-12-16T13:49:33.921Z",
+      "completion": "2026-12-16T13:50:09.686Z",
+      "forced": false,
+      "requestCount": 103,
+      "transportRequestCount": null,
+      "snapshots": 400,
+      "result": "success",
+      "interpretation": "Old-style run started0.283s later and completed last. Both persisted. Rolling overlap is plausible; actor/instance attribution not proven by ledger."
+    }
+  ],
+  "currentFullMeasuredPass": {
+    "runId": "fb_b9a1670c89edd3bd14dc",
+    "start": "2026-12-16T13:54:13.900Z",
+    "completion": "2026-12-16T13:54:43.916Z",
+    "forced": true,
+    "origin": "UNKNOWN; reviewer GET-only and parent attests no Refresh. Do not call automatic.",
+    "requestCount": 158,
+    "transportRequestCount": 11,
+    "insertedSnapshots": 592,
+    "status": "partial",
+    "errorCategory": null,
+    "budgetLimited": false,
+    "inventoryLimited": true,
+    "held": [
+      {
+        "videoId": "1703525754679037",
+        "error": "facebook_views_not_returned"
+      }
+    ],
+    "reelInventory": {
+      "pages": 2,
+      "discovered": 100,
+      "more": true,
+      "errorCategory": "facebook_reel_inventory_budget"
+    },
+    "nextEligibleUtc": "2026-12-16T13:59:13.900Z",
+    "failures": 0
+  },
+  "grid": {
+    "generatedAtUtc": "2026-12-16T13:54:52.015Z",
+    "observedAtUtc": "2026-12-16T13:54:39.772Z",
+    "rows": 149,
+    "allSource": "facebook_graph:fb_reels_total_plays:v27.0",
+    "allScope": "facebook_specific",
+    "all149ObservedInCurrentPass": true,
+    "observationGroups": [
+      {
+        "at": "2026-12-16T13:54:31.791Z",
+        "count": 49
+      },
+      {
+        "at": "2026-12-16T13:54:35.655Z",
+        "count": 50
+      },
+      {
+        "at": "2026-12-16T13:54:39.772Z",
+        "count": 50
+      }
+    ],
+    "staleRows": 0,
+    "excludedRows": 0,
+    "qty": 499807,
+    "gain": 218,
+    "growthPercent": 0.0436358686840583,
+    "totalVpm": null,
+    "totalVpmDeltaPercent": null,
+    "independentlyRecalculatedQty": 499807,
+    "independentlyRecalculatedGain": 218,
+    "independentlyRecalculatedGrowthPercent": 0.0436358686840583,
+    "allRowGainGrowthVpmAndDeltaErrors": [],
+    "totalVpmReason": "Different observed/baseline intervals across batches; honest unknown total retained."
+  },
+  "knownThreeIds": [
+    {
+      "publicationId": "pub_fb_1375923085607491_2060364017987114",
+      "qty": 85447,
+      "previousQty": 85441,
+      "gain": 6,
+      "observedAtUtc": "2026-12-16T13:54:35.655Z",
+      "baselineAtUtc": "2026-12-16T13:49:48.358Z"
+    },
+    {
+      "publicationId": "pub_fb_1375923085607491_935514319550964",
+      "qty": 66697,
+      "previousQty": 66697,
+      "gain": 0,
+      "observedAtUtc": "2026-12-16T13:54:39.772Z",
+      "baselineAtUtc": "2026-12-16T13:49:57.353Z"
+    },
+    {
+      "publicationId": "pub_fb_1375923085607491_2615928868832965",
+      "qty": 2391,
+      "previousQty": 2391,
+      "gain": 0,
+      "observedAtUtc": "2026-12-16T13:54:35.655Z",
+      "baselineAtUtc": "2026-12-16T13:49:51.733Z"
+    }
+  ],
+  "attributionLimit": "Parent actual predeploy13:46 read already had146native rows/497766qty and all3knownIDs. Their presence/recovery is not attributed to R5. Current three exact publication IDs are displayed DOM identities; native IDs matched known Page/native ID suffixes, not guessed by caption.",
+  "works": [
+    "Actual same-grant Page/video_reels returned2pages/100IDrows before bounded5second discovery stop.",
+    "Actual fixed GET batching persisted149 measurable native source rows in one pass while optional inventory was limited.",
+    "All149 rows have exact FBsource/scope and valid arithmetic; unknown held object never becomes a fake zero."
+  ],
+  "open": [
+    "Two steady forced:false full-current passes at approximately300seconds with exact per-row previous-baseline continuity remain unproven. Earliest next eligible13:59:13.900 then14:04:13.900 if no intervening forced run.",
+    "Inventory did not reach end in this pass; account-wide historical completeness remains OPEN.",
+    "One held object has no fb_reels_total_plays; no substitution or zero was used.",
+    "Production browser clipboard readback UNKNOWN due CUA adapter gap per parent; code/isolated acceptance separate.",
+    "Nativev4 actual complete runtime/physicalSamsung acceptance separate and OPEN."
+  ],
+  "effects": "Read-only owner DOM GETs and local QA artifact only. No provider/OAuth/credential/settings/write/Refresh, remote messaging or new worker/timer by reviewer."
+}
