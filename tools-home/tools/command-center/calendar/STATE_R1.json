@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 948,
+  "revision": 949,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32462,7 +32462,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T07:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-20261216-072700-recovery",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -32485,7 +32485,66 @@
         "nextPageToken": null,
         "coverageNote": "Prior verified own scan through 07:24:42Z, current live scan from 07:24:42Z through cutoff, no future slot."
       },
-      "scope": "Bounded engineering support and receipt reconciliation; no competing implementation or provider mutation."
+      "scope": "Bounded engineering support and receipt reconciliation; no competing implementation or provider mutation.",
+      "completionTimeBasis": "Immutable request readback",
+      "result": "Bounded engineering recovery executed. Exact original coordinator native no_update independently matched to still-RUNNING claim. Current Command and policy/method read verified. No reviewed repair candidate or competing change. Prior own check-in independently verified. Current request saved/read back, delivery pending. Initial finalization CAS conflict definitively rejected; reconciled same claim against fresh state.",
+      "boardRead": {
+        "commit": "95ef721f41d2379ed79b808280f06a64337200dc",
+        "runId": 49752920963,
+        "job": 153268547901,
+        "rev": "01662bbfc39b7670000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-20261216-072442",
+        "job": 153238668345,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T07:27:37.343Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-20261216-082330",
+        "commit": "3b707d584fc1486bd8e522e49aa887da26f5857d",
+        "blob": "153fe761f916c3e3ed83b317573937916b8bd30e",
+        "runId": 49753219981,
+        "job": 153269553043,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "ledgerRevision": 120,
+        "actualUse": "Exact original receipt reconciliation, no duplicate dispatch, existing release and review holds retained. Excessive retrieval output corrected by bounded projections. Savings unmeasured."
+      },
+      "recovery": {
+        "resourceHeldSlotsReported": 39,
+        "resourceTerminalSecondsReported": 2209,
+        "originalJournal": "UNRESOLVED",
+        "coordinatorOriginalClaim": "coord-calendar-recovery-20261216-031758",
+        "coordinatorOriginalNativeRun": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "coordinatorOriginalNativeResult": "no_update",
+        "coordinatorOriginalNativeCompletedAt": "2026-12-16T04:01:25.382640Z",
+        "coordinatorClaimState": "RUNNING",
+        "dispatchAttempted": false
+      },
+      "blockers": [
+        "Original coordinator effect journal and terminal receipt unresolved.",
+        "Original Resource receipt and guarded private write unresolved; no reviewed assigned candidate.",
+        "Meta data-source acceptance unverified."
+      ],
+      "nextCondition": "Original owners reconcile exact effects before releasing barriers; independent review before repair implementation.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -35780,7 +35839,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T07:47:08Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T06:27:00Z",
+    "engineering": "2026-12-16T07:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T06:45:57Z",
