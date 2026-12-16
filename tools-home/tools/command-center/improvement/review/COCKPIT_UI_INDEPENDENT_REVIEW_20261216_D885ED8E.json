@@ -1,0 +1,40 @@
+{
+  "schema": "GS-Independent-Cockpit-UI-Review-1",
+  "changeId": "GS-COCKPIT-UI-20261216-D885ED8E",
+  "reviewerId": "/root/recovery_review",
+  "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "sourceCommit": "396161087e5ef35f1d7b7091f995ebb919efe163",
+  "sha256": "8f0523dc5949a85bcb1e13723203bce3a1f3821cde4733bf9b1e80c6d077d10e",
+  "result": "PASS",
+  "readiness": "READY",
+  "reviewedAt": "2026-12-16T20:00:45.486Z",
+  "attestationSource": "Independent reviewer messages in this active authorized team: all8 local/remote PR hashes matched,17/17 focused tests independently passed,304-row comparison retained all13 base display fields/full totals, all9 real default/All/card crops at320/390/1440 inspected and artifact digest verified. Final readiness PASS reported with no material visual defect.",
+  "whatWorks": [
+    "Default10; arbitrary37/99 and All304 in real-data model; custom37/All48 in actual browser.",
+    "Watched quiet/unknown releases remain visible; stable publication IDs, platform filtering, independent full totals and copy match displayed order.",
+    "Real browser confirms32px single-line clipped rows, responsive contained horizontal grid, persisted width controls and manual-only requests.",
+    "Card opens with collapsed detail sections; same-row observation age and source-compatible exact-time engagement; unknown values remain unavailable.",
+    "Monotonic checkpoint upgrades pass delayed-load and equivalent-source-time regressions; optional enrichment remains within240KiB budget and preserves all base rows."
+  ],
+  "evidence": {
+    "hostedRun": 49890348165,
+    "artifactId": 17043855565,
+    "artifactSha256": "929f1ec7e91838d6799a5bc9312fbcee8a17a59eac05bb611bf2ca09d5323d62",
+    "fullTests": 620,
+    "independentFocused": 17,
+    "manifestPath": "tools-home/tools/command-center/improvement/review/COCKPIT_UI_CANDIDATE_20261216_D885ED8E.json"
+  },
+  "issues": [
+    {
+      "severity": "LOW",
+      "location": "Platform selector at its default90px width",
+      "issue": "The visible FB + IG label clips its last character in the screenshots.",
+      "disposition": "Nonblocking polish: its accessible label, keyboard operation, filtering and compact row layout pass. No source change in this exact release."
+    }
+  ],
+  "limits": [],
+  "scopeLimits": [
+    "Phone widths are verified in an actual browser with emulated viewport sizes; this release does not change or claim physical Android APK behavior.",
+    "No billing/quota measurement, autonomous mail recovery, worker change or schedule change is in this UI scope."
+  ]
+}
