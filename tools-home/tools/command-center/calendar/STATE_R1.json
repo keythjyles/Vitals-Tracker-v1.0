@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1032,
+  "revision": 1033,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35087,7 +35087,7 @@
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T20:22:47Z",
       "leaseUntil": "2026-12-16T20:42:47Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -35102,6 +35102,38 @@
         "through": "2026-12-16T20:22:47Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "completedAt": "2026-12-16T20:25:00Z",
+      "result": "Existing capacity and cockpit changes VERIFIED in improvement state174; direct Render confirmed cockpit commit49783d3 LIVE at20:05:32Z. Latest new instance268.3MiB/512; 285 HTTP200, four HTTP502 across observed interval; no listed failure/restart on first filtered event page. Prior checkpoint persisted/readback true. Current Command policy and catalog observed and applied. No new assigned candidate or competing effects.",
+      "blockers": [
+        "Original recovery/resource journals RECONCILE",
+        "Four HTTP502 timing/cause unverified",
+        "No new reviewed assigned candidate"
+      ],
+      "nextCondition": "Reconcile original journals with original owners and monitor exact deployed target; no uncertain retry.",
+      "observations": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "boardReadJob": 153770944185,
+        "priorReceiptJob": 153728646821,
+        "deployment": "dep-dchetg40916s73csko10",
+        "selfReview": "Overbroad projections and redundant metrics retrieval; compact first response, no measured credit savings."
+      },
+      "boardReceipt": {
+        "eventId": "gs002-checkin-20261216-202500",
+        "sourceCommit": "158fd57ae8e1963cf993da6575663b6be9bfc73f",
+        "requestBlob": "205370f3ccf3f4e3fe1d682e99979f2d3d8a67d7",
+        "requestReadbackVerified": true,
+        "status": "PENDING",
+        "persisted": null,
+        "readbackVerified": false
+      },
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "deployment": 0
       }
     }
   },
@@ -39299,7 +39331,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T19:49:30Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T19:24:41Z",
+    "engineering": "2026-12-16T20:22:47Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T18:42:45Z",
