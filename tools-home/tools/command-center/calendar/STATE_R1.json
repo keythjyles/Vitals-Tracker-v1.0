@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 898,
+  "revision": 899,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -30677,7 +30677,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T00:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-r129-20261216-002700",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -30698,7 +30698,54 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Bounded engineering recovery; actual primary owner PAUSED, no new assigned repair or provider mutation."
+      "scope": "Bounded engineering recovery; actual primary owner PAUSED, no new assigned repair or provider mutation.",
+      "completedAt": "2026-12-16T00:33:41.370Z",
+      "result": "Bounded recovery executed. R128 delivery verified; fresh Command authority and R129 check-in file readback verified. No candidate assigned, primary owner remains paused. Original Resource receipt and unattended mail coverage unresolved.",
+      "boardRead": {
+        "commit": "c187266ae19e4f06145a21f578574d2b32711995",
+        "run": 49684284435,
+        "job": 153041480313,
+        "rev": "01662b5637c42c70000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-r128-20261215-232634",
+        "job": 153005828497,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-15T23:29:00.665Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-r129-20261216-003121",
+        "commit": "a6bafe91176b629a6bf9c26e8b48982d16fadac8",
+        "blob": "3103ebfdce58fef3e44038297418ddb7e6e643b9",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "stateBlob": "2686e56fd2823930fab8cb0c76cc9e44b77a6614",
+        "activeChange": null,
+        "actualUse": "Read current Command, validate native instance and own claim, CAS and exact readback; preserve uncertainty and scope. Corrected overlarge output projection and reconciled 409 create conflict against absent same request path; same ID reused.",
+        "measuredSavings": null
+      },
+      "blockers": [
+        "Original receipt remains unresolved; Shared Operations guarded writer/lifecycle unverified; unattended canonical GS mailbox coverage requires the already recorded provider connection decision; no newly assigned independent repair and primary owner remains PAUSED."
+      ],
+      "nextCondition": "Original repair owner and independent reviewer establish supported unattended coverage and exact bounded candidate; Resource owner reconciles original receipt without replay. Reconcile R129 exact board delivery; preserve all existing holds.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
