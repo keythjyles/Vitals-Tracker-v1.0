@@ -1,0 +1,57 @@
+{
+  "schema": "GS-Independent-Canary-Hosted-Addendum-1",
+  "reviewedAtUtc": "2026-12-16T18:52:21.859707+00:00",
+  "result": "PASS_READY_FOR_CANARY",
+  "candidateHead": "d3ebe8e2d87882d2acaebfaab351051f4b122f17",
+  "manifestSHA256": "91e484ada541f45c820d7a5b820639e7cb23ac2812d99e9352389d15cdb9c6cd",
+  "primaryReviewSHA256": "41b083362b0e19ef339dee71c2800e1fdcd86894691360899fa79413df565f3f",
+  "requiredHostedSuites": [
+    {
+      "run": 49876261467,
+      "suite": "GS Studio",
+      "result": "success"
+    },
+    {
+      "run": 49876261431,
+      "suite": "LyricLock",
+      "result": "success"
+    },
+    {
+      "run": 49876262230,
+      "suite": "ClipLock",
+      "result": "success"
+    },
+    {
+      "run": 49876261425,
+      "suite": "GS Command",
+      "result": "success"
+    }
+  ],
+  "androidNewHeadRun": {
+    "run": 49876261416,
+    "result": "skipped",
+    "boundSuccessfulRuntime": 49875210138,
+    "boundHead": "2e63d454372f86d2d331cb06116a20edd6778fdc",
+    "independentRemoteCompareProvesOnlyChanges": [
+      "tools-home/services/previewlock-api/gs-capacity.mjs",
+      "tools-home/tools/gs-performance/capacity.mjs"
+    ],
+    "meaning": "Android source/workflow/APK unchanged; existing exact APK runtime proof remains applicable."
+  },
+  "newHeadWebArtifact": {
+    "id": 17036766118,
+    "run": 49876261425,
+    "sha256": "c2f7e964ace79cdebefd378b34cf89a6b672b2d4847d75576ad53e3740772413",
+    "downloadedZipMatchesProviderDigest": true,
+    "actualCropsIndependentlyInspected": {
+      "cockpit-320.png": "67fd9d2a07f90b32a7873bfa5dda86d028af9fb8cf206993c1e59c3df1fb0b31",
+      "capacity-390.png": "aece383840cb9f65bafc59d76d6186d119608cef378e2334505dfc9d5f42c1f6",
+      "capacity-320.png": "548110aed579faa52528aa75bc019ff13f036a7bcedb16c7447f957a5abd6b97",
+      "cockpit-390.png": "7c0d56893786cef1bbbb7eb51a9d4daac429a102974bb330e86ad8338898fd4d"
+    },
+    "result": "PASS",
+    "notes": "All four exact-head320/390px cockpit/usage screenshots inspected. Controls and measured totals remain readable, no horizontal clipping. New state-file/active-reserve wording is rendered. Synthetic health fixture omits optional archive-reserve field; its actual API/source behavior was independently reviewed."
+  },
+  "materialUnresolvedSourceOrCropIssues": [],
+  "remainingScope": "All required pre-canary checks now pass. Production deploy identity, unchanged plan, final archive-revision cutover/reconciliation, advancing observations and bounded live memory/restart acceptance remain future steps. Physical Samsung and external-alert/quota limits from primary review remain unresolved limits, not source/crop defects."
+}
