@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261216-182306",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery only; all five live calendar domains scanned through 18:23:06Z, no unclaimed own elapsed slot; prior 17:27 engineering claim terminal BLOCKED, next 18:27 not yet due at cutoff. Live Command recovered via verified PUSH read e64c050/job153681972943, rev01662c43dca10620000000338214c31, authority COMMAND, own saved lastCheckin 16:26:26Z; prior 17:32 failed submission remains NOT_ATTEMPTED. Current policy blob6675dba97c0e961263fa5a80340c99de6b4e298f, catalog blobd60dc9131ec1399034d3e83d2c6fb410b9467514 and exact three method documents read; applied no-replay/no-spend/no-release controls. Render confirms three additional 512Mi OOM kills 17:31:31,17:42:23,18:07:34Z, latest server available18:07:39Z. Deploy dep-dchcrplbedkc73eb8c50 succeeded17:45:11Z but subsequent OOM proves sustained acceptance not established. 38 one-minute samples 17:46–18:23, peak 427.6MiB, latest230.6MiB. Improvement rev161 active GS-APP-CAPACITY-20261216-D885ED8E OBSERVED with existing GS00 creator; recorded suspect repeated 31.7MB state load, not independently reproduced or reviewed here. No competing implementation or new provider mutation. Original coordinator RECONCILE remains. Self-review: redundant repository reads, oversized string-key projection and extra log fetch after JSON parse error; type-check strings and cap serialized projection before output; costs unknown.",
+    "blockers": "Active capacity repair belongs to existing claim owner; exact reviewed candidate not assigned. Sustained memory stability and original effect-journal reconciliation unverified. Native automation get returned 404; no dispatch. Previous check-in not delivered.",
+    "nextAction": "Existing capacity claim owner reproduce and independently review bounded state-load correction with rollback and actual post-deployment evidence. Preserve original uncertainty barrier, no redispatch or competing change. Verify this exact check-in receipt before claiming delivery."
+  }
+}
