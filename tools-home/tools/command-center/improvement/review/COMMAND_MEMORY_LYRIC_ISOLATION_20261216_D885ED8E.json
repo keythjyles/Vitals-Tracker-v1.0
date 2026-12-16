@@ -1,0 +1,48 @@
+{
+  "schema": "GS-Independent-Regression-Scope-1",
+  "reviewerId": "/root/recovery_review",
+  "observedAt": "2026-12-16T17:39:34.234036+00:00",
+  "targetManifestSha256": "28e67c35724d38a061c06c579439f2e74b88c879cf6e3c01f6114247f15b5e4b",
+  "failedRun": 49861099704,
+  "baselineCommit": "4518fc8419500cc4989c136aeedbb0ed338233bd",
+  "files": [
+    {
+      "path": "tools-home/tools/lyriclock/tests/browser.cjs",
+      "sha256": "0349a6f43d9bebbc3fc8230b813fef305fdba9b52b660aa86d6f09ca697d868f",
+      "baselineMatches": true
+    },
+    {
+      "path": "tools-home/tools/lyriclock/app.mjs",
+      "sha256": "024f1f9c1cfec324011c370d41b427e6c71e81252f2dca454c8db15032e9a956",
+      "baselineMatches": true
+    },
+    {
+      "path": "tools-home/tools/lyriclock/core.mjs",
+      "sha256": "f2e8d8fb6503b3a9672097640cb5bbedd8d85dcf2c4bafe702d4dae7bbb68ea6",
+      "baselineMatches": true
+    },
+    {
+      "path": "tools-home/tools/lyriclock/local.mjs",
+      "sha256": "5284ba92ce2bfea1b7a57cc5bdd06f019ca2fb4559e245e9b82c74b5e8c9f65e",
+      "baselineMatches": true
+    },
+    {
+      "path": "tools-home/tools/lyriclock/recorder.mjs",
+      "sha256": "ad26852d9c67e52b4ce041f902355402fdfb53dd690da8e8bcd16d68e23080d0",
+      "baselineMatches": true
+    },
+    {
+      "path": ".github/workflows/lyriclock.yml",
+      "sha256": "8ca1f7ef04f9806b42e56ece91a95869297cf9a9efa153f15f33cf670391507f",
+      "baselineMatches": true
+    }
+  ],
+  "verifiedFacts": [
+    "Browser harness uses its own static node:http filesystem server and never imports the changed service server.",
+    "All lyric API requests are intercepted by the browser fixture and fulfilled by an isolated in-memory Map.",
+    "LyricLock app imports only its unchanged core/recorder/local static modules; no changed Command or Performance source executes in the failed browser phase.",
+    "All LyricLock/shared tracked static bytes are unchanged against baseline; the new backend source cannot directly cause this isolated browser assertion failure."
+  ],
+  "inference": "The test clicks the song item asynchronously then immediately edits/saves an already-present block. An outstanding openSong fixture GET can race the edit/render. This is a plausible unchanged UI/harness race, not a demonstrated root cause.",
+  "recommendation": "Preserve original failure; rerun only the unchanged failed hosted job once. Do not modify unrelated LyricLock source as part of Command recovery."
+}
