@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1030,
+  "revision": 1031,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38802,6 +38802,65 @@
         "spending": 0
       },
       "rollback": "Remove only this exact appended note with fresh CAS; preserve all other claims, notes and receipts."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T201851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "36c0475a-4090-832d-80a0-160f125550a5",
+      "observedAt": "2026-12-16T20:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T19:23:26.000Z",
+      "heldLaterSlots": 51,
+      "sourceStateBlob": "f832e45b6d1ad0ac8ff7597a19665473cb86994c",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Current GitHub policy and exact delivery, thumbnail and narration method sources retrieved; applied no-replay, own-identity, release and spending holds. Direct Command access failed; no live hash attestation or board writer used.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "from": "2026-12-14T17:18:50Z",
+        "through": "2026-12-16T20:18:51Z",
+        "returnedEvents": 25,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "privateConfirmed": true,
+        "exactContractMatch": true,
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorNativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "nativeStatus": "completed",
+        "nativeCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "dispatch": "WITHHELD: unresolved original coordinator effect and previously documented inline-only outcome; no duplicate invocation",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2517.931,
+        "privateDocument": "1965 paragraphs; eight exact original claim/run mentions are recovery notes; no original complete effect journal found. No Docs mutation.",
+        "improvementStateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "activeChange": null,
+        "capacity": "VERIFIED; independent acceptance blob adf91c3b64d18d3d075c6eb7d1a3c8148268539c: 51/51 HTTP200 samples over 1503.4s, conservative peak 313393152 bytes, final 193794048 bytes, zero deferrals/restarts, five unforced FB cycles, 149 comparisons zero mismatches, active 3096328 bytes, original 38085087-byte archive retained, same 512MiB plan.",
+        "cockpit": "VERIFIED; independent concurrence blob c54772f7e3ca223f364bfa9fc54d2cdb62a89118: live 20:05:32Z; 304 rows, 10 default/37 custom/All verified through saved browser receipt, actual health normal 24.6%, zero deferrals. Physical APK/phone unobserved; narrow web grids scroll and low severity selector clipping retained.",
+        "commercial": "Milestone ledger remains historical critical native gaps; no fresh provider effects under action-wide barrier.",
+        "efficiency": "29 GitHub retrievals before this write, 17 distinct paths, 12 repeated (including fresh CAS); initial oversized output forced compact rereads; full state 2030102 characters. Actual Work billing/credits unknown.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing coordinator/GS00 reconcile original effects and review durable original-intent receipt finalization independent of Docs, then compact revision-indexed reads. No competing rollout or later resource claim.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this appended note with fresh CAS, preserve all unrelated records and monotonic revision."
     }
   ],
   "targetDispatches": {
