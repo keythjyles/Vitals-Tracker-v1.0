@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 973,
+  "revision": 974,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -33382,10 +33382,28 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261216-104700",
         "methodUseEvent": "gs05-calendar-method-use-20261216-104700",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED_JOB_RECEIPTS",
         "methodUseCommit": "69199387a55cce6b171083a9bd9d692e5aca10cd",
-        "checkinCommit": "28148dd20311696c8d5085093f15b822a6954657"
-      }
+        "checkinCommit": "28148dd20311696c8d5085093f15b822a6954657",
+        "receipts": {
+          "checkin": {
+            "commit": "28148dd20311696c8d5085093f15b822a6954657",
+            "run": 49779035955,
+            "job": 153357235643,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-16T10:50:05.663Z"
+          },
+          "methodUse": {
+            "commit": "69199387a55cce6b171083a9bd9d692e5aca10cd",
+            "run": 49779029135,
+            "job": 153357169068,
+            "persisted": true,
+            "readbackVerified": true
+          }
+        }
+      },
+      "reconciledAt": "2026-12-16T11:46:44.376Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-16T10:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261216-104200-r147",
