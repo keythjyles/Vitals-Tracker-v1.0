@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 956,
+  "revision": 957,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32783,7 +32783,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T08:27:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs002-calendar-20261216-082700-recovery",
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
@@ -32803,7 +32803,70 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Existing engineering bounded recovery and read-only observations; preserve active original repair ownership."
+      "scope": "Existing engineering bounded recovery and read-only observations; preserve active original repair ownership.",
+      "nativeRunId": "08259c8f-bf0c-8332-aaa6-3b430669c056",
+      "result": "Bounded recovery executed; memory repair observed LIVE under original owner's ROLLOUT, sustained production acceptance pending. Prior own checkin verified; current request saved and immutable readback verified, delivery pending. Coordinator and Resource original effect journal unresolved. No competing implementation or dispatch.",
+      "boardRead": {
+        "commit": "77bcfe7e5ef8b44080d34154666f028a737e8282",
+        "runId": 49763751254,
+        "job": 153304968019,
+        "rev": "01662bccd11c8530000000338214c31",
+        "verified": true
+      },
+      "priorCheckin": {
+        "eventId": "gs002-checkin-20261216-082330",
+        "job": 153269553043,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T08:26:57.243Z"
+      },
+      "checkin": {
+        "eventId": "gs002-checkin-20261216-092530",
+        "commit": "cd39a38c49f3c1550f663ff10628b6577649f8d7",
+        "blob": "a3f31af546008e9f89113188cb07debc805e692b",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvementEvidence": {
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "policySourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "ledgerRevision": 126,
+        "actualUse": "Preserved original claim ownership and receipt boundaries; no competing rollout; defect reproduced in string index enumeration and oversized combined output. Use type checks and bounded projections. Actual savings unknown."
+      },
+      "recovery": {
+        "resourceHeldSlotsReported": 40,
+        "resourceTerminalSecondsReported": 2246,
+        "coordinatorOriginalClaim": "coord-calendar-recovery-20261216-031758",
+        "coordinatorOriginalNativeRun": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "coordinatorOriginalNativeResult": "no_update",
+        "coordinatorClaimState": "RUNNING",
+        "dispatchAttempted": false
+      },
+      "memory": {
+        "changeId": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "stageObserved": "ROLLOUT",
+        "deployment": "dep-dch50hg473hc7388nb2g",
+        "commit": "36d3d374c4fef6e62a0fe688d7ea1d0da8e5d21f",
+        "liveSince": "2026-12-16T08:49:19.618815Z",
+        "productionAcceptance": "UNVERIFIED_BY_THIS_ACTOR"
+      },
+      "blockers": [
+        "Original coordinator/Resource effect journals unresolved",
+        "Original active memory owner must finish live acceptance",
+        "No independently reviewed replacement repair assigned"
+      ],
+      "nextCondition": "Original owners reconcile effects and live acceptance; independently reviewed receipt-finalization candidate before implementation.",
+      "providerEffects": {
+        "publication": 0,
+        "spending": 0,
+        "deployment": 0,
+        "email": 0,
+        "dispatches": 0
+      }
     }
   },
   "dispatches": {
@@ -36164,7 +36227,7 @@
   "actionCursors": {
     "campaigns": "2026-12-16T08:51:56Z",
     "storage": "2026-12-13T23:23:09Z",
-    "engineering": "2026-12-16T07:27:00Z",
+    "engineering": "2026-12-16T08:27:00Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-16T08:39:34Z",
