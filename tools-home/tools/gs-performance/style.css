@@ -302,14 +302,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem} .graph-legend{fo
 nav.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:8px;padding:6px 0}nav.tabs button{flex:0 0 auto} .chart-wrap{scroll-margin-top:12px}
 
 /* R3: ordinary full-screen monitor, six visible columns, optional details. */
-#live-grid{margin:0 8px;color:#fff;font-variant-numeric:tabular-nums}
+#live-grid{margin:0;color:#fff;font-variant-numeric:tabular-nums}
 .grid-toolbar{display:flex;justify-content:space-between;gap:4px;margin:8px 0}
 .grid-toolbar>div{display:flex;gap:3px}.grid-toolbar button,.grid-connection button{font-size:14px;padding:7px 9px;min-height:36px}
 .grid-toolbar button[aria-pressed=true]{background:#ffd60a;color:#000}.grid-freshness,.grid-footnote,.grid-notice,.grid-connection{font-size:13px;line-height:1.4;margin:6px 0}
 .grid-connection{display:flex;align-items:center;justify-content:space-between;gap:6px}.grid-connection button{white-space:nowrap}
 .performance-table-container{position:relative;max-height:65vh;overflow-y:auto;overflow-x:clip}
 .performance-table{width:100%;table-layout:fixed;border-collapse:collapse;color:white;font-size:clamp(10px,3.25vw,14px);line-height:1.2}
-.performance-table th,.performance-table td{padding:7px 2px;white-space:nowrap;overflow:hidden;text-overflow:clip;border:0;text-align:right;vertical-align:middle}
+.performance-table th,.performance-table td{padding:7px 2px;white-space:nowrap;overflow:hidden;text-overflow:clip;border:0;text-align:left;vertical-align:middle}
 .performance-table td:first-child,.performance-table th:first-child{text-align:left}.performance-table td:first-child{font-size:clamp(12px,3.8vw,16px)}
 .performance-table td:nth-child(2){font-size:clamp(12px,3.8vw,16px)}.performance-table thead{position:sticky;top:0;z-index:2;background:#102638}
 .performance-table th{position:relative;font-size:clamp(8px,2.8vw,12px);height:29px;padding-top:2px;padding-bottom:2px}
@@ -321,4 +321,4 @@ nav.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:8p
 .grid-gains{width:100%;height:auto;max-height:280px;margin-top:8px;display:block}.legacy-overview{margin-top:16px}
 .facebook-connect-dialog,.grid-copy-dialog{max-width:560px;width:calc(100% - 32px);max-height:90vh;overflow:auto;color:var(--text,#fff);background:var(--card,#121212);border:1px solid #7c8da8;border-radius:8px;padding:16px}
 .facebook-connect-dialog label,.grid-copy-dialog label{display:block;margin:10px 0}.facebook-connect-dialog input,.facebook-connect-dialog select{display:block;width:100%;box-sizing:border-box}.facebook-connect-dialog code{overflow-wrap:anywhere;white-space:normal}.grid-copy-dialog textarea{width:100%;height:50vh;box-sizing:border-box}
-@media(max-width:600px){header{padding:8px}header h1{font-size:22px}header .controls-bar{gap:5px}header button{font-size:14px;padding:8px}.grid-connection{align-items:flex-start}.grid-connection span{font-size:12px}main{padding:0}#live-grid{margin-left:8px;margin-right:8px}}
+@media(max-width:600px){header{padding:8px}header h1{font-size:22px}header .controls-bar{gap:5px}header button{font-size:14px;padding:8px}.grid-connection{align-items:flex-start}.grid-connection span{font-size:12px}main{padding:0}#live-grid{margin-left:0;margin-right:0}}

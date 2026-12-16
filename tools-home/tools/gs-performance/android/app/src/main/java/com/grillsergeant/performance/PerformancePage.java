@@ -91,7 +91,7 @@ final class PerformancePage {
     void resume() { if(active)return;active=true;load(false);handler.postDelayed(poll,30000); }
     void pause() { active=false;handler.removeCallbacks(poll); }
     private TextView cell(String value,int i,float size,boolean bold) {
-        TextView v=text(value,size);v.setSingleLine(true);if(i==0&&!bold)v.setEllipsize(TextUtils.TruncateAt.END);else v.setAutoSizeTextTypeUniformWithConfiguration(6,Math.round(size),1,TypedValue.COMPLEX_UNIT_SP);v.setGravity((i==0?Gravity.START:Gravity.END)|Gravity.CENTER_VERTICAL);v.setPadding(dp(2),0,dp(2),0);if(bold)v.setTypeface(null,Typeface.BOLD);return v;
+        TextView v=text(value,size);v.setSingleLine(true);v.setHorizontallyScrolling(false);if(i==0&&!bold)v.setEllipsize(TextUtils.TruncateAt.END);else v.setAutoSizeTextTypeUniformWithConfiguration(6,Math.round(size),1,TypedValue.COMPLEX_UNIT_SP);v.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);v.setPadding(dp(2),0,dp(2),0);if(bold)v.setTypeface(null,Typeface.BOLD);return v;
     }
     private ArrayList<JSONObject> selected() {
         ArrayList<JSONObject> list=new ArrayList<>();JSONArray source=snapshot.optJSONArray("rows");if(source!=null)for(int i=0;i<source.length();i++){JSONObject r=source.optJSONObject(i);if(r!=null&&(platform.isEmpty()||platform.equals(r.optString("platform"))))list.add(r);}

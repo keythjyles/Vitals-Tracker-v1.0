@@ -39,7 +39,7 @@ for GS_PHONE_WIDTH in 960 1080; do
     adb shell wm size "${GS_PHONE_WIDTH}x2400"
     adb shell wm density 480
     timeout --signal=TERM --kill-after=10s 120s adb shell am instrument -w com.grillsergeant.performance.live.test/com.grillsergeant.performance.FullAppAcceptance | tee "full-app-${GS_PHONE_WIDTH}-acceptance.txt"
-    rg -F 'OK (' "full-app-${GS_PHONE_WIDTH}-acceptance.txt"
+    grep -F 'OK (' "full-app-${GS_PHONE_WIDTH}-acceptance.txt"
     checkpoint
 done
 adb shell wm size 1440x3120
