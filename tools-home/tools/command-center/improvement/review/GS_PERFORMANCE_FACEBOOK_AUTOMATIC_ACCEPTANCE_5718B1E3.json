@@ -1,0 +1,273 @@
+{
+  "schema": "GS-Independent-Facebook-Automatic-Data-Acceptance-1",
+  "reviewRef": "GS-PERFORMANCE-FACEBOOK-AUTOMATIC-ACCEPTANCE-5718B1E3",
+  "reviewerId": "/root/memory_review",
+  "reviewerRole": "Temporary independent foreground source and live API reviewer; no persistent worker or permanent identity adopted",
+  "result": "PASS_SCOPED_AUTOMATIC_COLLECTION_AND_GRID_ARITHMETIC_WITH_RECORDED_LIMITS",
+  "reviewCompletedAtUtc": "2026-12-16T12:12:51.452Z",
+  "scope": "Two successive saved native Facebook collection receipts approximately five minutes apart, correct connected Page, and actual owner-authenticated grid data and arithmetic. This is not complete historical inventory, uninterrupted-service or physical-phone acceptance.",
+  "deployment": {
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "deployId": "dep-dch7k6lg1s2s73bjrg0g",
+    "status": "live",
+    "commit": "d333a3a817fe276418836c04249ff7419644824b",
+    "tree": "501c45b0705ba12b9c8c7d22cf65719fbf69f389",
+    "liveAtUtc": "2026-12-16T11:47:49.504166Z",
+    "finalIdentityReadAtUtc": "2026-12-16T12:09:06.998Z"
+  },
+  "priorExactEvidence": {
+    "sourceReviewArtifact": "GS_PERFORMANCE_GRANTED_PAGE_PROOF_PR131_REVIEW_5718B1E3.json",
+    "sourceReviewSha256": "b26b7e663bccbe5d806a42afafbc102b39665ac752889aa6c786de3c86b11567",
+    "liveSourceReviewArtifact": "GS_PERFORMANCE_GRANTED_PAGE_PROOF_PR131_LIVE_REVIEW_5718B1E3.json",
+    "liveSourceReviewSha256": "224c079fe361dd7002bf73c23e0f4e82ab4ca5e217cefa485cbc672d7a3e76cf",
+    "candidateManifestSha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+    "meaning": "Earlier independent reviews bind the exact source/tree, preserved memory repair, unchanged approved one-instance plan and protected frontend/APK bytes. This review adds actual store-backed owner API observations."
+  },
+  "readbackMethod": {
+    "method": "CUA browser visible DOM text from read-only owner-authenticated app GET pages",
+    "accountsUrl": "https://gs-previewlock-api.onrender.com/api/gs-performance/accounts",
+    "gridUrl": "https://gs-previewlock-api.onrender.com/api/gs-performance/grid?platform=facebook",
+    "firstAccountsObservedAtUtc": "2026-12-16T12:05:16.365Z",
+    "finalAccountsObservedAtUtc": "2026-12-16T12:07:06.530Z",
+    "finalGridObservedAtUtc": "2026-12-16T12:07:08.061Z",
+    "ownAccountsTab": "1326900124",
+    "ownGridTab": "1326900125",
+    "gridMarkedDeliverable": true,
+    "ownerSessionReusedWithoutCredentialEntry": true,
+    "note": "The parent's named tab was unavailable to the reviewer. A separate accounts tab reused the existing authorized session successfully. Only the reviewer's own GET pages were opened/reloaded; the parent's GUI, filter and table were untouched."
+  },
+  "connection": {
+    "configured": true,
+    "connected": true,
+    "page": {
+      "id": "1375923085607491",
+      "name": "Grill Sergeant"
+    },
+    "error": null,
+    "source": "facebook_graph:fb_reels_total_plays:v27.0",
+    "directCandidatePages": 1,
+    "directVerifiedPages": 1,
+    "accountsInventoryReturnedPages": 0,
+    "requiredScopes": [
+      "pages_show_list",
+      "pages_read_engagement",
+      "read_insights",
+      "pages_manage_engagement",
+      "pages_read_user_content"
+    ]
+  },
+  "observedNativeRuns": [
+    {
+      "runId": "fb_bc8c689d0e9deb2a26bf",
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "executionTimestampUtc": "2026-12-16T12:00:08.036Z",
+      "completionTimestampUtc": "2026-12-16T12:00:46.651Z",
+      "requestCount": 56,
+      "resultStatus": "success",
+      "errorCategory": null,
+      "insertedSnapshots": 120,
+      "nextEligibleCollectionTimeUtc": "2026-12-16T12:05:08.036Z"
+    },
+    {
+      "runId": "fb_b4ee68c206d217b9de2f",
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "executionTimestampUtc": "2026-12-16T12:05:10.345Z",
+      "completionTimestampUtc": "2026-12-16T12:05:37.637Z",
+      "requestCount": 34,
+      "resultStatus": "success",
+      "errorCategory": null,
+      "insertedSnapshots": 120,
+      "nextEligibleCollectionTimeUtc": "2026-12-16T12:10:10.345Z"
+    }
+  ],
+  "cadence": {
+    "startIntervalSeconds": 302.309,
+    "expectedIntervalSeconds": 300,
+    "startLatenessComparedWithPreviousSavedDueSeconds": 2.309,
+    "consecutiveSuccessfulReceiptsObserved": true,
+    "newSnapshotsAcrossTheseTwoRuns": 240,
+    "nextEligibleUtc": "2026-12-16T12:10:10.345Z",
+    "failures": 0,
+    "automaticAttributionBasis": "The root/operator reports no manual collection POST after the initial 11:50 run, and the existing in-service scheduler remained active. This independent reviewer performed GET reads only and directly observed both saved run receipts. The run records themselves do not contain a trigger field."
+  },
+  "finalCheckpoint": {
+    "lastRunUtc": "2026-12-16T12:05:37.637Z",
+    "lastResult": {
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "status": "success",
+      "requestCount": 34,
+      "insertedSnapshots": 120,
+      "discoveredPubs": 0,
+      "observedAtUtc": "2026-12-16T12:05:34.166Z",
+      "held": [],
+      "inventoryLimited": true,
+      "budgetLimited": false
+    },
+    "nextEligibleUtc": "2026-12-16T12:10:10.345Z",
+    "videoOffset": 30,
+    "heldObjects": []
+  },
+  "grid": {
+    "schema": "GS-Performance-Grid-3",
+    "timezone": "America/Chicago",
+    "columns": [
+      "Title",
+      "Qty",
+      "Gain",
+      "Growth %",
+      "VPM",
+      "VPM \u0394%"
+    ],
+    "initialGeneratedAtUtc": "2026-12-16T12:05:16.573Z",
+    "finalGeneratedAtUtc": "2026-12-16T12:07:06.651Z",
+    "initialSourceObservationAtUtc": "2026-12-16T12:00:43.134Z",
+    "finalSourceObservationAtUtc": "2026-12-16T12:05:34.166Z",
+    "rowCount": 53,
+    "rowsUpdatedDuringLatestRun": 30,
+    "rowsWithMeasurableBaselines": 32,
+    "baselineArithmeticFailures": [],
+    "gainGrowthAndVpmCoherentForAllAvailableBaselines": true,
+    "priorRateDeltaCoherentWherePriorRatePositive": true,
+    "totals": {
+      "count": 53,
+      "observedCount": 53,
+      "excludedCount": 0,
+      "qty": 142838,
+      "gain": 345,
+      "growthPercent": 0.2665430524973925,
+      "vpm": null,
+      "vpmDeltaPercent": null
+    },
+    "initialTotals": {
+      "qty": 142494,
+      "gain": 1
+    },
+    "totalsQtyMatchesSum": true,
+    "totalsGainMatchesAvailableBaselines": true,
+    "excludedHistoricalFacebookRows": 3,
+    "sampleRows": [
+      {
+        "publicationId": "pub_fb_1375923085607491_1142221735350358",
+        "label": "Some fathers struggle to say what's in their hearts. Coach is saying it for them.",
+        "qty": 17540,
+        "previousQty": 17332,
+        "gain": 208,
+        "growthPercent": 1.2000923147934457,
+        "vpm": 13.90437843083296,
+        "baselineAtUtc": "2026-12-16T11:50:29.062Z",
+        "observedAtUtc": "2026-12-16T12:05:26.621Z",
+        "priorVpm": null,
+        "vpmDeltaPercent": null
+      },
+      {
+        "publicationId": "pub_fb_1375923085607491_1127928400300173",
+        "label": "A FATHER'S GUILTY CONFESSION",
+        "qty": 40944,
+        "previousQty": 40811,
+        "gain": 133,
+        "growthPercent": 0.32589252897503124,
+        "vpm": 8.871950406019584,
+        "baselineAtUtc": "2026-12-16T11:50:25.598Z",
+        "observedAtUtc": "2026-12-16T12:05:25.062Z",
+        "priorVpm": null,
+        "vpmDeltaPercent": null
+      },
+      {
+        "publicationId": "pub_fb_1375923085607491_1422795592748701",
+        "label": "Back on Dad Joke Duty.. Stay for the reaction.",
+        "qty": 826,
+        "previousQty": 826,
+        "gain": 0,
+        "growthPercent": 0,
+        "vpm": 0,
+        "priorVpm": 0,
+        "vpmDeltaPercent": 0,
+        "baselineAtUtc": "2026-12-16T12:00:16.178Z",
+        "previousBaselineAtUtc": "2026-12-16T11:50:41.423Z",
+        "observedAtUtc": "2026-12-16T12:05:31.814Z"
+      }
+    ],
+    "interpretation": "Gain, growth and VPM use each row's actual saved observation interval. Some sampled baselines span about 15 minutes because the native collector rotates bounded batches. TOTAL gain 345 sums the latest available per-row gains; it is not a uniform five-minute global gain. Mixed-interval TOTAL VPM correctly remains unavailable.",
+    "allRowsReportedNativeFacebookSpecific": true,
+    "rowCountPrecision": {
+      "capturedResponseGeneratedAtUtc": "2026-12-16T12:07:06.651Z",
+      "displayedRows": 53,
+      "rowsReportingExactGraphSource": 53,
+      "exactGraphSourceRowsWithNonNullQty": 53,
+      "exactGraphSourceRowsWithFiniteNumericQty": 53,
+      "rowsExcludedFromTotals": 0,
+      "rowsWithMissingQty": 0,
+      "uniqueNativeVideoIdentityCountIndependentlyJoined": false,
+      "interpretation": "These are exact captured API row/source/quantity-field counts, not a reconstructed count of unique native video IDs or proof of a complete Page inventory."
+    }
+  },
+  "presentation": {
+    "columnOrder": "PASS_EXACT_ORDER",
+    "protectedJsCssApk": "EXACT_BYTES_RETAINED_IN_PRIOR_LIVE_SOURCE_REVIEW",
+    "visibleClientAutoLoadSource": "Existing app.mjs line868 calls liveGrid.load() every 30,000 ms while the document is visible and authenticated; live-grid.mjs load uses GET.",
+    "clientTimerExecutionDirectlyObserved": false,
+    "literalTitleStability": "DOES_NOT_HOLD_ACROSS_THESE_TWO_GRID_READS",
+    "changedTitleCount": 22,
+    "titleExamples": [
+      {
+        "publicationId": "pub_fb_1375923085607491_1165465593119724",
+        "beforeFirstLine": "Before I drop dead, son\u2026 five things I want you to carry with you.",
+        "after": "Every man needs to hear. Share."
+      },
+      {
+        "publicationId": "pub_fb_1375923085607491_1422795592748701",
+        "before": "Back on Dad Joke Duty. | Dad Joke Duty 2.1 | Grill Sergeant",
+        "afterFirstLine": "Back on Dad Joke Duty.. Stay for the reaction."
+      }
+    ],
+    "titleInterpretation": "Publication IDs and metric arithmetic remain coherent. Actual stored display labels changed from video titles/descriptions to feed captions. This metadata consistency issue is recorded for the existing owner as a follow-up; this review does not claim immutable titles or change code.",
+    "phoneViewportAndPhysicalSamsung": "UNOBSERVED_IN_THIS_REVIEW",
+    "titleMetadataFollowupBlocksCorePollingAcceptance": false,
+    "corroboratingRootObservation": {
+      "source": "Parent root actual browser observation supplied after independent API review",
+      "mainVisibleGridUpdatedWithoutManualRefresh": true,
+      "readingTimeDisplayedLocal": "06:05:34 America/Chicago",
+      "columns": 6,
+      "rows": 53,
+      "qty": 142838,
+      "gain": 345,
+      "independentlyObservedByThisChild": false
+    }
+  },
+  "preservedMissedAttempt": {
+    "timestampUtc": "2026-12-16T11:55:07.145658131Z",
+    "instance": "ptt8h",
+    "reportedLog": "GS Performance scheduler error: fetch failed",
+    "sourceOfLiveFailureEvidence": "Root-provided actual Render log and missing saved55run; reviewer did not repeat private log retrieval.",
+    "exactRuntimeCause": "UNKNOWN",
+    "independentBoundedDiagnosis": "Three synthetic tests reproduced the same generic log from optional evidence inbox list/download failures and from initial durable store failure. Inbox failure can block native collection, but the generic real log does not identify its actual stage.",
+    "recoveryEvidence": "The separately observed12:00 and12:05 successful receipts demonstrate subsequent recovery; they do not erase the missed attempt."
+  },
+  "limits": [
+    "Published-post discovery is a limited inventory;05 run reports inventoryLimited:true. Complete account history is not established.",
+    "The collector processes a bounded rotating batch: 30 rows updated in05 run. A five-minute polling cadence is not a promise that every stored Reel refreshes every five minutes.",
+    "Meta lifetime Reel plays include replays and provider reporting may lag. A saved observation timestamp does not mean Meta recomputed every quantity at that instant.",
+    "Independent API reads confirm persisted run/grid receipts; exact original upstream Graph payloads were not retrieved by this reviewer.",
+    "Two successful approximately five-minute cycles do not establish uninterrupted future execution or a universal memory-capacity guarantee.",
+    "Literal title stability does not hold for 22 rows in this readback; phone layout and native Samsung behavior were not visually exercised.",
+    "Existing visible app GET refresh logic was inspected in source; this reviewer did not leave a frontend page running to demonstrate its 30-second timer.",
+    "No notification/email delivery is used as evidence of Facebook success.",
+    "The captured grid reports 53 source-tagged rows with finite quantities. Unique native-video identity counts were not independently reconstructed from underlying native IDs; this review makes no separate 51-versus-53 unique-video assertion."
+  ],
+  "reviewerActions": {
+    "accountsGetPageLoads": 2,
+    "gridGetPageLoads": 2,
+    "rootGuiOrFilterChanges": false,
+    "credentialEntry": false,
+    "oauthOrMetaInteraction": false,
+    "postRequests": false,
+    "manualRefresh": false,
+    "sourceOrSettingsMutation": false,
+    "mergeOrDeploy": false,
+    "newWorkerOrSchedule": false,
+    "additionalTests": false,
+    "artifactWrittenOnly": true
+  },
+  "readinessScope": "Core automatic native Facebook collection and saved-grid arithmetic pass, with actual consecutive receipts approximately five minutes apart. Metadata-label consistency is a nonblocking follow-up because publication IDs and arithmetic remain coherent. Complete inventory, universal per-row five-minute freshness, literal title stability and physical-phone behavior are not claimed."
+}
