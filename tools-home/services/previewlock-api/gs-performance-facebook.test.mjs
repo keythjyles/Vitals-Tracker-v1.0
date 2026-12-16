@@ -37,11 +37,13 @@ function fixture(options={}){
    return Response.json(options.authorizationInsights??{data:[{id:pageId+'/insights/page_media_view/day',name:'page_media_view',period:'day',values:[{value:0,end_time:'2026-12-15T00:00:00+0000'}]}]});
   }
   if(path===pageId+'/video_reels'){
+   ms+=options.reelLatencyMs||0;
    if(options.reelError)return Response.json({error:{code:options.reelError,message:'private provider text '+pageToken}},{status:options.reelError===200?403:400});
+   if(u.searchParams.get('after')===options.reelExpiredCursor)return Response.json({error:{code:100,message:'cursor unavailable'}},{status:400});
    const offset=Number(u.searchParams.get('after')||0);
    if(options.reelPages)return Response.json(options.reelPages[offset/50]);
    const ids=reelVideoIds.slice(offset,offset+50),more=offset+ids.length<reelVideoIds.length;
-   return Response.json({data:ids.map(id=>({id,description:'Inventory reel '+id,updated_time:'2026-12-15T10:00:00Z'})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
+   return Response.json({data:ids.map(id=>({id,...(options.reelNoDescription?{}:{description:'Inventory reel '+id}),updated_time:'2026-12-15T10:00:00Z'})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
   }
   if(path===pageId+'/published_posts'){
    const offset=Number(u.searchParams.get('after')||0),ids=videoIds.slice(offset,offset+50),more=offset+ids.length<videoIds.length;
@@ -507,9 +509,9 @@ test('inventory-only ID rows retain the known caption, publication date and cach
 
 test('unmeasured Reel IDs survive inventory pagination, a partial batch budget and source restart',async t=>{
  const ids=Array.from({length:160},(_,i)=>String(600000+i)),f=fixture({videoIds:[],reelVideoIds:ids,cycleBudgetMs:7000});await f.connect();f.setRequestLatency(1000);t.mock.method(Date,'now',()=>Date.parse(f.now()));const first=await f.source.collect(),a=await f.store.read();
- assert.equal(first.reelInventory.pages,3);assert.equal(first.reelInventory.more,true);assert.equal(a.checkpoints.facebook_graph.reelsDiscoveryAfter,'150');assert.equal(a.publications.length,150);assert.equal(a.publications.filter(p=>!p.facebookOwnershipVerifiedAtUtc).length,100);assert.equal(a.metricSnapshots.filter(x=>x.metricName==='views').length,50);assert.equal(first.budgetLimited,true);assert.equal(a.checkpoints.facebook_graph.videoOffset,50);
+ assert.equal(first.reelInventory.pages,2);assert.equal(first.reelInventory.more,true);assert.equal(a.checkpoints.facebook_graph.reelsDiscoveryAfter,'100');assert.equal(a.publications.length,100);assert.equal(a.publications.filter(p=>!p.facebookOwnershipVerifiedAtUtc).length,50);assert.equal(a.metricSnapshots.filter(x=>x.metricName==='views').length,50);assert.equal(first.budgetLimited,true);assert.equal(a.checkpoints.facebook_graph.videoOffset,50);
  for(const p of a.publications.filter(p=>!p.facebookOwnershipVerifiedAtUtc))assert.ok(!a.metricSnapshots.some(s=>s.publicationId===p.publicationId),'Registration must not fabricate zero views');
- f.advance();f.setRequestLatency(0);f.restart();const second=await f.source.collect(),b=await f.store.read();assert.equal(second.reelInventory.discovered,10);assert.equal(b.checkpoints.facebook_graph.reelsDiscoveryAfter,null);assert.equal(b.publications.length,160);assert.ok(b.publications.every(p=>p.facebookOwnershipVerifiedAtUtc));assert.equal(new Set(b.metricSnapshots.filter(s=>s.metricName==='views').map(s=>s.publicationId)).size,160);
+ f.advance();f.setRequestLatency(0);f.restart();const second=await f.source.collect(),b=await f.store.read();assert.equal(second.reelInventory.discovered,60);assert.equal(b.checkpoints.facebook_graph.reelsDiscoveryAfter,null);assert.equal(b.publications.length,160);assert.ok(b.publications.every(p=>p.facebookOwnershipVerifiedAtUtc));assert.equal(new Set(b.metricSnapshots.filter(s=>s.metricName==='views').map(s=>s.publicationId)).size,160);
 });
 
 test('unsupported or ungranted Reel inventory keeps existing native Page-post metrics working',async()=>{
@@ -523,4 +525,41 @@ test('Reel inventory cannot bypass Page ownership verification',async()=>{
 test('empty Reel pages continue by safe cursors and malformed cursors preserve working metrics',async()=>{
  const f=fixture({videoIds:[],reelVideoIds:[videoId],reelPages:[{data:[],paging:{next:'https://evil.invalid/never-follow',cursors:{after:'50'}}},{data:[{id:videoId}]}]});await f.connect();const result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.reelInventory.pages,2);assert.equal(performanceGrid(await f.store.read(),f.now()).totals.qty,100);assert.ok(f.calls.every(c=>new URL(c.url).hostname==='graph.facebook.com'));
  const g=fixture({reelPages:[{data:[],paging:{next:'https://evil.invalid/no-cursor'}}]});await g.connect();const bad=await g.source.collect();assert.equal(bad.status,'partial');assert.equal(bad.reelInventory.errorCategory,'facebook_reel_paging_invalid');assert.equal(performanceGrid(await g.store.read(),g.now()).totals.qty,100);
+});
+
+test('inventory polling preserves verified dates and titles while ownership metadata is cached',async()=>{
+ const f=fixture({videoIds:[],reelVideoIds:[videoId],reelNoDescription:true});await f.connect();await f.source.collect();const before=(await f.store.read()).publications[0];assert.ok(before.publishedAtUtc);f.advance();await f.source.collect();const after=(await f.store.read()).publications[0];assert.equal(after.publishedAtUtc,before.publishedAtUtc);assert.equal(after.publicationTitle,before.publicationTitle);assert.equal(after.durationSeconds,before.durationSeconds);assert.equal(f.calls.filter(c=>c.path===videoId).length,1);
+});
+
+test('slow Reel discovery cannot consume the working metrics time budget',async t=>{
+ const ids=Array.from({length:160},(_,i)=>String(700000+i)),f=fixture({reelVideoIds:ids,reelLatencyMs:14800});await f.connect();t.mock.method(Date,'now',()=>Date.parse(f.now()));const result=await f.source.collect(),state=await f.store.read();assert.equal(result.status,'partial');assert.equal(result.reelInventory.errorCategory,'facebook_reel_inventory_budget');assert.equal(f.calls.filter(c=>c.path===pageId+'/video_reels').length,1);assert.ok(f.calls.some(c=>c.path===videoId+'/video_insights'),'Known metrics still get collected after slow new discovery');assert.ok(state.metricSnapshots.some(s=>s.metricName==='views'&&s.publicationId.endsWith('_'+videoId)));
+});
+
+test('an expired saved Reel cursor gets one bounded restart without disturbing post discovery',async()=>{
+ const f=fixture({reelVideoIds:[videoId],reelExpiredCursor:'expired_cursor'});await f.connect();await f.store.update(s=>{s.checkpoints.facebook_graph={reelsDiscoveryAfter:'expired_cursor'};});const result=await f.source.collect(),state=await f.store.read();assert.equal(result.status,'success');assert.equal(result.reelInventory.cursorReset,true);assert.equal(result.reelInventory.cursorErrorCategory,'facebook_metric_or_object_unavailable');assert.deepEqual(f.calls.filter(c=>c.path===pageId+'/video_reels').map(c=>new URL(c.url).searchParams.get('after')),['expired_cursor',null]);assert.equal(state.checkpoints.facebook_graph.reelsDiscoveryAfter,null);assert.equal(performanceGrid(state,f.now()).totals.qty,100);
+});
+
+test('Reel discovery transport abort uses its remaining sub-budget and leaves time for known metrics',async t=>{
+ const timeout=AbortSignal.timeout.bind(AbortSignal),delays=[];t.mock.method(AbortSignal,'timeout',delay=>{delays.push(delay);return timeout(delay);});
+ for(const budget of [45000,1200]){
+  const f=fixture({cycleBudgetMs:budget});await f.connect();t.mock.method(Date,'now',()=>Date.parse(f.now()));delays.length=0;let inventoryAbortMs;
+  f.setDirectTransport(({path,signal})=>{
+   if(path!==pageId+'/video_reels')return;
+   assert.ok(signal instanceof AbortSignal);inventoryAbortMs=delays.at(-1);f.advance(inventoryAbortMs);throw Error('private inventory timeout '+pageToken);
+  });
+  const started=Date.parse(f.now()),result=await f.source.collect(),s=await f.store.read();assert.equal(inventoryAbortMs,Math.min(5000,budget/5));assert.equal(Date.parse(f.now())-started,inventoryAbortMs);assert.equal(result.status,'partial');assert.equal(result.reelInventory.errorCategory,'facebook_reel_inventory_budget');assert.equal(result.budgetLimited,false);assert.equal(f.transports.filter(c=>c.path===pageId+'/video_reels').length,1);assert.equal(performanceGrid(s,f.now()).totals.qty,100);assert.ok(!JSON.stringify({s,result}).includes(pageToken));
+ }
+});
+
+test('repeated expired Reel cursors get only one reset and at most three attempts per cycle or restart',async()=>{
+ const f=fixture({reelVideoIds:['600001'],reelExpiredCursor:'expired_cursor',reelPages:[{data:[{id:'600001'}],paging:{next:'https://evil.invalid/never-follow',cursors:{after:'expired_cursor'}}}]});await f.connect();await f.store.update(s=>{s.checkpoints.facebook_graph={reelsDiscoveryAfter:'expired_cursor'};});
+ for(let run=0;run<2;run++){
+  const before=f.calls.length,result=await f.source.collect(),s=await f.store.read();assert.equal(result.status,'partial');assert.equal(result.reelInventory.cursorReset,true);assert.equal(result.reelInventory.errorCategory,'facebook_metric_or_object_unavailable');assert.deepEqual(f.calls.slice(before).filter(c=>c.path===pageId+'/video_reels').map(c=>new URL(c.url).searchParams.get('after')),['expired_cursor',null,'expired_cursor']);assert.equal(s.publications.length,2);assert.equal(s.metricSnapshots.length,(run+1)*8);assert.ok(f.calls.every(c=>new URL(c.url).hostname==='graph.facebook.com'));f.advance();f.restart();
+ }
+});
+
+test('an explicit optional inventory403 at its5-second deadline retains the true diagnostic and working metrics',async t=>{
+ const f=fixture();await f.connect();t.mock.method(Date,'now',()=>Date.parse(f.now()));
+ f.setDirectTransport(({path})=>{if(path===pageId+'/video_reels'){f.advance(5000);return Response.json({error:{code:200,message:pageToken}},{status:403});}});
+ const result=await f.source.collect(),s=await f.store.read();assert.equal(result.status,'partial');assert.equal(result.reelInventory.errorCategory,'facebook_permission_required');assert.equal(result.budgetLimited,false);assert.equal(s.checkpoints.facebook_graph.failures,0);assert.equal(performanceGrid(s,f.now()).totals.qty,100);assert.equal((await f.source.status()).connected,true);assert.ok(!JSON.stringify({s,result}).includes(pageToken));
 });

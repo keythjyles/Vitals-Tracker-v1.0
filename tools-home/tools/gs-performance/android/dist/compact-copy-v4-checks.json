@@ -1,16 +1,17 @@
 {
-  "schema": "GS-Native-Compact-Copy-V4-Creator-Checks-1",
-  "createdAtUtc": "2026-12-16T13:09:54.375642+00:00",
-  "status": "CREATOR_CHECKS_COMPLETE; INDEPENDENT_REVIEW_PENDING",
+  "schema": "GS-Native-Compact-Copy-V4-Creator-Checks-2",
+  "createdAtUtc": "2026-12-16T13:33:57.960568+00:00",
+  "status": "CORRECTED_CREATOR_CHECKS_COMPLETE; INDEPENDENT_REVIEW_AND_NEW_ANDROID_RUN_PENDING",
   "baselineCommit": "a18d7657a6d3073410766ca03efdf769c0cfbf11",
   "webFormatterReferenceCommit": "a5d298ae9c9cec44eb72839518c45c7b46803af5",
   "worktree": "/workspace/scratch/f63b6c308200/performance-native-copy",
   "releaseActions": {
-    "committed": false,
-    "pushed": false,
+    "correctionCommitted": false,
+    "correctionPushed": false,
     "merged": false,
     "deployed": false,
-    "parentIsSoleReleaseActor": true
+    "parentIsSoleReleaseActor": true,
+    "previousCandidatePublishedByParent": "13f599315729a95bf75f87b79b51b5812ae0eced"
   },
   "application": {
     "package": "com.grillsergeant.performance.live",
@@ -40,52 +41,65 @@
   },
   "checks": [
     {
-      "name": "Pinned ECJ/API36 compilation and signed app/acceptance packaging",
+      "name": "Fresh pinned ECJ/API36 app+instrumentation compilation and same-production-certificate signed packaging",
       "result": "PASS"
     },
     {
-      "name": "apksigner v2/v3 signatures and required existing production certificate",
+      "name": "apksigner v2/v3 signatures and same required existing production certificate",
       "result": "PASS"
     },
     {
-      "name": "Actual compiled native title helper compared with exact reviewed web helper",
+      "name": "Actual compiled native helper compared with exact reviewed web helper",
       "result": "PASS",
-      "cases": 32,
-      "sourceSha256": "6014e464cac8823c0161e3233013d923729ba3be64adf6ddf7208443a4004698"
+      "cases": 34,
+      "sourceSha256": "6e3a93ea655a951d473900793e02507e59f52fcd63b08121d57292fbf0ebda02"
     },
     {
       "name": "Actual compiled native exportText/selected/formatted/totals methods on JVM",
       "result": "PASS",
       "checks": 13,
-      "coverage": "exact grid text, six cells, full-caption preservation, selected filter, ascending sort, empty grid, zero/missing, excluded totals, signed correction and misaligned-interval VPM",
       "limit": "Schema-constrained host org.json adapters; not an Android runtime/UI result"
     },
     {
-      "name": "Public installer, v4 binary, latest alias, stored convenience APK, HEAD, exact historical v3/v2 route bytes",
+      "name": "Exact corrected source regex strings through local ICU76",
+      "result": "PASS",
+      "cases": 34,
+      "limit": "Local ICU supports engine parity; actual corrected Android runtime is pending"
+    },
+    {
+      "name": "Compiled app/test classes.dex byte-identical to signed APK entries",
+      "result": "PASS",
+      "appDexSha256": "73fc9cae5fd19d67edfb9e93f71948c7331e6c5c2a2903368fab498b6e3b8b0f",
+      "testDexSha256": "90606f921c9f3ac8d451bc698ae6dee59897068f35e927ad619f23fba5dc6f37"
+    },
+    {
+      "name": "Installer, v4/latest alias, convenience APK, HEAD, exact historical v3/v2 routes",
       "result": "PASS",
       "command": "node --test tools-home/services/previewlock-api/gs-performance-download.test.mjs"
     },
     {
-      "name": "Missing signing files fail closed without creating a key or directory",
+      "name": "Original signing guards and compile-only path",
+      "result": "UNCHANGED_FROM_R1_PASS",
+      "evidence": "build.sh/workflow unchanged from reviewed R1 candidate; original fail-closed/compile-only checks retained"
+    },
+    {
+      "name": "Source/APK receipt hashes, manifest/persistence invariants, original asserts, shell syntax and whitespace",
       "result": "PASS"
     },
     {
-      "name": "Compile-only CI branch compiles app and instrumentation with absent signing files and leaves signed APK/receipt unchanged",
-      "result": "PASS"
+      "name": "Actual Android run49806341471 on original candidate13f599",
+      "result": "FAIL",
+      "failure": "Ninth NEL preservation case; retained actual failure is not resolved by host checks alone"
     },
     {
-      "name": "Build receipt exact source/APK hash readback, manifest/persistence invariants, shell syntax and diff whitespace",
-      "result": "PASS"
-    },
-    {
-      "name": "Updated actual Copy/Share/filter/sort/empty-grid instrumentation",
+      "name": "Corrected actual Copy/Share/filter/sort/empty-grid instrumentation",
       "result": "COMPILED_NOT_RUN"
     }
   ],
   "limits": {
-    "androidRuntime": "UNOBSERVED: no existing adb/emulator executable or KVM in this environment; no SDK/emulator/license installation was performed",
+    "correctedAndroidRuntime": "PENDING: no local adb/emulator/KVM; parent must run the existing hosted workflow on corrected new commit. Prior actual Android failure remains recorded.",
     "physicalSamsung": "UNOBSERVED",
-    "independentReview": "PENDING; creator is not independent reviewer"
+    "independentReview": "R2_PENDING; creator is not independent reviewer"
   },
   "reproduction": {
     "signedBuild": "tools-home/tools/gs-performance/android/build.sh (requires existing production signing files)",
@@ -97,7 +111,8 @@
       "/tmp/gs-native-copy-check/org/json/JSONObject.java",
       "/tmp/gs-native-copy-check/org/json/JSONArray.java"
     ],
-    "hostParityCases": "/tmp/gs-native-copy-check/host-check.json"
+    "hostParityCases": "/tmp/gs-native-copy-check/host-check-r2.json",
+    "localIcuParity": "/tmp/gs-native-failure-49806341471/icu-parity-r2.json"
   },
   "changedFiles": {
     ".github/workflows/gs-android-overlay.yml": {
@@ -127,8 +142,8 @@
     },
     "tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java",
-      "bytes": 11591,
-      "sha256": "301bf64339f4b11974ce9c31ca78085785557db4a76ac42ff229fb25ca241733"
+      "bytes": 11684,
+      "sha256": "23813cca8e1f38528c21e80bce84000d1c8bcaf7f819e26acd0ffee22b6345e7"
     },
     "tools-home/tools/gs-performance/android/app/src/main/AndroidManifest.xml": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/main/AndroidManifest.xml",
@@ -142,8 +157,8 @@
     },
     "tools-home/tools/gs-performance/android/app/src/main/java/com/grillsergeant/performance/PerformancePage.java": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/app/src/main/java/com/grillsergeant/performance/PerformancePage.java",
-      "bytes": 14675,
-      "sha256": "6014e464cac8823c0161e3233013d923729ba3be64adf6ddf7208443a4004698"
+      "bytes": 14690,
+      "sha256": "6e3a93ea655a951d473900793e02507e59f52fcd63b08121d57292fbf0ebda02"
     },
     "tools-home/tools/gs-performance/android/build.sh": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/build.sh",
@@ -158,27 +173,27 @@
     "tools-home/tools/gs-performance/android/dist/build-receipt.json": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/build-receipt.json",
       "bytes": 5232,
-      "sha256": "2f2d4bba2466e881180ac504cb712e9b98339d1659c370ee128c03b38b53cef5"
+      "sha256": "280d9d2270e0b320eef4a76e0fac43b3991b7e903fec0f66019490d1ae1842a6"
     },
     "tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk",
       "bytes": 49555,
-      "sha256": "b41084bdd165c094e91cb7b17590642458435162430d0c20b03f169b4cfaa6c8"
+      "sha256": "e316a0e60032ffe93aeeb40128ec1093880a99888cdf4033b01d221da90d2d0b"
     },
     "tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk.idsig": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v4.apk.idsig",
       "bytes": 6100,
-      "sha256": "14822159036ac051e62d7fffe915dbb7a0c100527612cb6deae34c3fa5cad392"
+      "sha256": "dc6e7b6816f8e9fb84fb7611a87ca130af0cfd7d51e292c64a3261a058c8d427"
     },
     "tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk",
       "bytes": 78227,
-      "sha256": "99fa0ec248f3c2ddef0fa258d45b0d499ba36d7fd13e975dfe769f888187193d"
+      "sha256": "f5f26f641e857f4adab078b0b841d02eda6af99aa97e93ba72437534ad3608f8"
     },
     "tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk.idsig": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/dist/gs-performance-v4.apk.idsig",
       "bytes": 6100,
-      "sha256": "bd499b08929517bfbbc8554ed35a8bd5d8c7662251da29524ee22bc161d7ffa5"
+      "sha256": "d9de802c2a899d8238bd3eefff8d8083c7e59d3ac1db77f3b3754c3396eacd85"
     },
     "tools-home/tools/gs-performance/android/install.html": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/android/install.html",
@@ -198,7 +213,7 @@
     "tools-home/tools/gs-performance/gs-performance.apk": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/gs-performance.apk",
       "bytes": 78227,
-      "sha256": "99fa0ec248f3c2ddef0fa258d45b0d499ba36d7fd13e975dfe769f888187193d"
+      "sha256": "f5f26f641e857f4adab078b0b841d02eda6af99aa97e93ba72437534ad3608f8"
     },
     "tools-home/tools/gs-performance/guide.html": {
       "path": "/workspace/scratch/f63b6c308200/performance-native-copy/tools-home/tools/gs-performance/guide.html",
@@ -206,5 +221,40 @@
       "sha256": "2a120e3d55b8a92bc17543a98e1e7c076171c058d21b4e721bf4bbccd0de0922"
     }
   },
-  "receiptSelfHash": "Excluded from changedFiles to avoid self-reference; bind this exact receipt separately in independent review."
+  "receiptSelfHash": "Excluded from changedFiles to avoid self-reference; bind this exact receipt separately in independent review.",
+  "correctionHistory": {
+    "previousCreatorReceiptSha256": "2fc1761c3045d91ede9ea2c8d5cb13c65362988f566d964cbccc888044561978",
+    "failedRunId": 49806341471,
+    "failedJobId": 153451326211,
+    "failedArtifactId": 17005570209,
+    "failedCommit": "13f599315729a95bf75f87b79b51b5812ae0eced",
+    "failedAppApkSha256": "99fa0ec248f3c2ddef0fa258d45b0d499ba36d7fd13e975dfe769f888187193d",
+    "failedArtifactZipSha256": "50f7f346f2a868f87dd0a38f043723aa81b1c9c42716990fcb3bf8d0485a0e5d",
+    "instrumentationLog": "FAIL after 8: AssertionError: Compact title matches web whitespace, first line and Unicode limit\n\n",
+    "instrumentationLogSha256": "f528633e2c09cda6f1ca17f1fd5730f23bb2f653aec22ba52d99e9d60b4b62bf",
+    "originalRuntimeReceiptSha256": "99748f7f8b73ebedcd34211911722bada4b5950d632af9962aa20b31cf9b5eb9",
+    "originalRuntimeAccepted": false,
+    "failingCase": {
+      "ordinal": 9,
+      "input": "A\\u0085B",
+      "expected": "A\\u0085B",
+      "actualAndroidValue": "Not printed by original assertion; mismatch is observed through fail-after8 and unchanged first-test order."
+    },
+    "cause": "Android/ICU default regex \\s includes U+0085 NEL, while ECMAScript whitespace excludes it. Local ICU76 reproduces that broader match; OpenJDK default \\s hid it in prior host checks. Follow-up also found ^/$ trimming could remove a space immediately before a final NEL.",
+    "fix": "Replace \\s with explicit U+0009-U+000D and SP plus the existing exact Unicode whitespace list. Use absolute \\A/\\z trim anchors, including the truncation tail.",
+    "acceptancePreservation": "All11 original compact-title cases and their assertion loop are unchanged. Two trailing-NEL/truncation cases are appended. No product expectation was weakened.",
+    "sourceScope": [
+      "app/src/main/java/com/grillsergeant/performance/PerformancePage.java",
+      "app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java"
+    ],
+    "retainedLocalEvidence": {
+      "zip": "/tmp/gs-native-failure-49806341471/failed.zip",
+      "log": "/tmp/gs-native-failure-49806341471/artifact/full-app-960-acceptance.txt",
+      "runtimeReceipt": "/tmp/gs-native-failure-49806341471/artifact/tools-home/tools/gs-performance/android/dist/runtime-receipt.json",
+      "originalCandidate": "/tmp/gs-native-failure-49806341471/candidate-r1",
+      "icuComparison": "/tmp/gs-native-failure-49806341471/icu-comparison.json",
+      "icuParity": "/tmp/gs-native-failure-49806341471/icu-parity-r2.json"
+    },
+    "nextRequiredAction": "Parent publishes reviewed corrected hashes in a new commit and executes the existing hosted instrumentation workflow. Never rerun the unchanged failed candidate."
+  }
 }

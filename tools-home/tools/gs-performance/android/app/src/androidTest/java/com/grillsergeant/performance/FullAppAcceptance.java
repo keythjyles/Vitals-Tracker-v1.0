@@ -35,7 +35,7 @@ public final class FullAppAcceptance extends Instrumentation {
     private String repeat(String value,int count){StringBuilder text=new StringBuilder();for(int i=0;i<count;i++)text.append(value);return text.toString();}
     private void compactTitles() throws Exception {
        Method compact=PerformancePage.class.getDeclaredMethod("copyTitle",String.class);compact.setAccessible(true);
-       String[][] cases={{null,"—"},{"","—"},{" \t\r\n\u00A0\uFEFF\u2028 First\t line \u00A0\n#not-copied","First line"},{"\r\n \t\n\u2029Title\rSubtitle","Title"},{repeat("x",64),repeat("x",64)},{repeat("x",65),repeat("x",63)+"…"},{repeat("😀",65),repeat("😀",63)+"…"},{repeat("x",62)+"  words",repeat("x",62)+"…"},{"A\u0085B","A\u0085B"},{"\u0000Title\u0000","\u0000Title\u0000"},{"\u1680A\u2003\u202FB\u205F\u3000","A B"}};
+       String[][] cases={{null,"—"},{"","—"},{" \t\r\n\u00A0\uFEFF\u2028 First\t line \u00A0\n#not-copied","First line"},{"\r\n \t\n\u2029Title\rSubtitle","Title"},{repeat("x",64),repeat("x",64)},{repeat("x",65),repeat("x",63)+"…"},{repeat("😀",65),repeat("😀",63)+"…"},{repeat("x",62)+"  words",repeat("x",62)+"…"},{"A\u0085B","A\u0085B"},{"\u0000Title\u0000","\u0000Title\u0000"},{"\u1680A\u2003\u202FB\u205F\u3000","A B"},{"Title \u0085","Title \u0085"},{repeat("x",61)+" \u0085abcdef",repeat("x",61)+" \u0085…"}};
        for(String[] row:cases)require(row[1].equals(compact.invoke(null,row[0])),"Compact title matches web whitespace, first line and Unicode limit");
     }
     @Override public void onStart(){Context target=getTargetContext();Bundle result=new Bundle();Activity activity=null;int code=Activity.RESULT_OK;

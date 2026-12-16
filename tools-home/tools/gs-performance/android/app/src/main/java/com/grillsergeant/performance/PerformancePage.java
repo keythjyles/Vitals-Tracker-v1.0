@@ -129,10 +129,10 @@ final class PerformancePage {
         });
     }
     private static String copyTitle(String value) {
-        // Match the web grid's ECMAScript whitespace and Unicode-code-point limit.
+        // Enumerate ECMAScript whitespace: Android/ICU \s also matches U+0085.
         for(String line:(value==null?"":value).split("\\r\\n?|\\n|\\u2028|\\u2029",-1)) {
-            String title=line.replaceAll("[\\s\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]+"," ").replaceAll("^ +| +$","");
-            if(!title.isEmpty())return title.codePointCount(0,title.length())>64?title.substring(0,title.offsetByCodePoints(0,63)).replaceAll(" +$","")+"…":title;
+            String title=line.replaceAll("[\\u0009-\\u000D \\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]+"," ").replaceAll("\\A +| +\\z","");
+            if(!title.isEmpty())return title.codePointCount(0,title.length())>64?title.substring(0,title.offsetByCodePoints(0,63)).replaceAll(" +\\z","")+"…":title;
         }
         return "—";
     }
