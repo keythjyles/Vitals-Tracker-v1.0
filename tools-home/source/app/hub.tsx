@@ -19,6 +19,7 @@ No separate AI API, paid generation service, automatic publishing or changes to 
  function launch(kind:'seeds'|'analysis'|'longform'){const p=prompt(kind);setDisplayPrompt(p);void copy(p).then(ok=>{if(ok)setMessage('Prompt copied. Paste in the ChatGPT tab to run it.');});window.open('https://chatgpt.com/','_blank','noopener,noreferrer');}
  function addLink(){try{const u=new URL(toolURL);if(u.protocol!=='https:')throw Error();const name=toolName.trim();if(!name)throw Error();const next={...custom,[name]:u.href};localStorage.setItem('toolsHub.links.v1',JSON.stringify(next));setCustom(next);setToolURL('');setMessage('Link added on this browser.');}catch{setMessage('Enter a tool name and a complete https:// address.');}}
  const tools=[
+  {name:'Cinematic Layer Engine',version:'R2',desc:'Apply cached cinematic layers to an accepted visual bed; preview and render a native MP4.',href:'./tools/cinematic-layer-engine/',icon:Clapperboard},
   {name:'CamLock',version:'V1.8',desc:'Perform camera moves and continue in the shared media composer.',href:'./tools/camlock/',icon:Clapperboard},
   {name:'AspectLock',version:'R43',desc:'Frame one overlay and continue with image, video and sound on the shared media timeline.',href:'./tools/aspectlock/',icon:Clapperboard},
   {name:'PreviewLock',version:'R35',desc:'Review an exact saved video or open its media composition timeline.',href:'./tools/previewlock/cloud-test.html',icon:Clapperboard},

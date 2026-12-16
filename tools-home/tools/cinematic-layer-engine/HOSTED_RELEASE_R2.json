@@ -2,7 +2,7 @@
   "schema": "GS-Cinematic-Hosted-Release-2",
   "tool_id": "GS-TOOL-CINEMATIC-LAYERS",
   "version": "R2",
-  "status": "CANDIDATE_NOT_DEPLOYED",
+  "status": "REVIEWED_READY_TO_PUBLISH",
   "date": "2026-12-16",
   "session_id": "GS-A0-20261215T010823000Z-DC22DE8C",
   "authorization": "Keyth explicitly requests the functioning tool hosted in existing Vitals Tracker/GitHub website.",
@@ -23,7 +23,7 @@
     "live_readback": null
   },
   "automatic_pilot": {
-    "state": "IN_PROGRESS",
+    "state": "TECHNICAL_PASS_ARTISTIC_EXPERIMENTAL",
     "source": "26206_browser_analysis_test_3to8s.mp4",
     "native_dimensions": [
       1080,
@@ -31,16 +31,32 @@
     ],
     "frames": 125,
     "fps": 25,
-    "parent_original_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871"
+    "parent_original_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871",
+    "filename": "2001_browser_80bb45dc_render.mp4",
+    "sha256": "999a9fe0484a757f489fd7a88c3d05cf7ae2cd80b34e8f9f9eea009abc14f86e",
+    "bytes": 6569421,
+    "acceptance": "reviews/HOSTED_R2_AUTOMATIC_ACCEPTANCE.json",
+    "limits": "Minor late post/flag reconstruction artifacts; use reviewed studio cache for production-quality difficult scenes."
   },
   "corrected_whole_performance": {
-    "state": "PENDING",
-    "expected_source_frames": 519,
-    "expected_seconds": 20.76,
-    "expected_dimensions": [
+    "state": "INDEPENDENT_REVIEW_PASS",
+    "filename": "2001_browser_36d4efdc_render.mp4",
+    "sha256": "9ced09d763db1260821a5dd489cd57ec5ac5e85b9c4787059bb9a104a3717c8a",
+    "bytes": 26995312,
+    "frames": 519,
+    "fps": 25,
+    "dimensions": [
       1080,
       1920
-    ]
+    ],
+    "seconds": 20.76,
+    "runtime_package_sha256": "3e72f9aa42abc4e583c01b333a8a4894f5c0f940a9638145174820c35131b6e0",
+    "source_sha256": "475dc5cb74c3c3d280939a7be965bb86a4b22f566c35ca71511827c6b88ff871",
+    "analysis_data_sha256": "9747e3c539c920d9cb2598decdedc67e57fa224480e74dd518efbc20583e855e",
+    "aac_packets_identical": true,
+    "actual_gui_download": true,
+    "reload_recovery": true,
+    "qa": "reviews/HOSTED_R2_FULL_QA.json"
   },
   "verified_first_candidate_before_integrity_fixes": {
     "state": "HISTORICAL_NOT_CURRENT_RELEASE",
@@ -69,5 +85,19 @@
   "artwork_or_avatar_generation": false,
   "private_media_committed": false,
   "adjacent_tool_or_backend_changes": false,
-  "rollback": "Restore new Tools entry/manifests/catalog from main baseline; retain all source versions, original media, cache, outputs and recipes. R1 private engine remains preserved."
+  "rollback": "Restore new Tools entry/manifests/catalog from main baseline; retain all source versions, original media, cache, outputs and recipes. R1 private engine remains preserved.",
+  "reviewed_code_commit": "a0516c6edec3b0b03e3aeeaae1cc3c3d3aedf7a6",
+  "pull_request": 128,
+  "independent_review_status": "PASS for functioning R2 and full Courage imported-cache treatment; automatic reconstruction explicitly experimental",
+  "independent_review_sha256": "aff192e4e13a7dfcfc3a71e0a01f8c807c54af4380c3c61ee6b05686154e745c",
+  "permanent_media_receipts": "reviews/HOSTED_R2_LIBRARY_RECEIPTS.json",
+  "actual_network_acceptance": "reviews/HOSTED_R2_NETWORK_ACCEPTANCE.json",
+  "entry_sha256": "f080f15788d0ed7cb1ebb6f694464bf8d01b85c939455caeb974a8d15cc77699",
+  "guide_sha256": "89efa5910f30be334028c476e81e8513c732f3bf48b09aba044e6c0e9a4f0ec5",
+  "integration_review": "reviews/HOSTED_R2_INTEGRATION_REVIEW.json",
+  "integration_review_sha256": "43eca9747d5035208d1c65729583634bd48c4987609ba28ace1dd076b41f0d2c",
+  "source_hub_sha256": "f99cdde21f48efefe0c2ee53e8edd67fe7dcda4bb56000aceaa4684f2e6198a0",
+  "ci_scope": "Actual browser analysis/render workflow runs on browser runtime, entry, presets and test-code changes; review/delivery metadata alone does not repeat expensive analysis.",
+  "media_receipt_count": 4,
+  "all_media_download_readbacks_verified": true
 }

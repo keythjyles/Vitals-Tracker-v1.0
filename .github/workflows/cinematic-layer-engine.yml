@@ -2,9 +2,9 @@ name: Cinematic Layer Engine browser acceptance
 on:
   push:
     branches: [main]
-    paths: ['tools-home/tools/cinematic-layer-engine/**', '.github/workflows/cinematic-layer-engine.yml']
+    paths: ['tools-home/tools/cinematic-layer-engine/browser/**', 'tools-home/tools/cinematic-layer-engine/index.html', 'tools-home/tools/cinematic-layer-engine/presets.json', 'tools-home/tools/cinematic-layer-engine/tests/**', '.github/workflows/cinematic-layer-engine.yml']
   pull_request:
-    paths: ['tools-home/tools/cinematic-layer-engine/**', '.github/workflows/cinematic-layer-engine.yml']
+    paths: ['tools-home/tools/cinematic-layer-engine/browser/**', 'tools-home/tools/cinematic-layer-engine/index.html', 'tools-home/tools/cinematic-layer-engine/presets.json', 'tools-home/tools/cinematic-layer-engine/tests/**', '.github/workflows/cinematic-layer-engine.yml']
 permissions:
   contents: read
 jobs:
