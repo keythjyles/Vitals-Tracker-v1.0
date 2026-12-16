@@ -1,0 +1,152 @@
+{
+  "schema": "GS-Memory-Snapshot-Independent-Live-Review-1",
+  "changeId": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+  "observedAtUtc": "2026-12-16T08:53:44.288Z",
+  "reviewerId": "/root/memory_review",
+  "reviewerRole": "Temporary independent review agent; no persistent worker or numbered ownership created",
+  "creatorId": "GS-A0-20261215T143313000Z-5718B1E3",
+  "independentOfCreator": true,
+  "result": "PASS_INITIAL_WINDOW",
+  "readiness": "DEPLOYMENT_AND_INITIAL_LIVE_READBACK_PASS; longer runtime monitoring still pending",
+  "sourceReview": {
+    "path": "tools-home/tools/command-center/improvement/review/GS_MEMORY_SNAPSHOT_5718B1E3_REVIEW.json",
+    "sha256": "3f69af8b18087138de77255e4abcf3ee512f182fb25374675f84e51731eaa366",
+    "manifestSha256": "04878cb43496f3bc187fe4e7713cd701a32043f59f2f09573659ef82ed368515"
+  },
+  "deployment": {
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "deployId": "dep-dch50hg473hc7388nb2g",
+    "commit": "36d3d374c4fef6e62a0fe688d7ea1d0da8e5d21f",
+    "tree": "811df75d8329317017626cea3005f766df663733",
+    "status": "live",
+    "trigger": "api",
+    "createdAtUtc": "2026-12-16T08:48:06.519572Z",
+    "finishedAtUtc": "2026-12-16T08:49:19.618815Z",
+    "independentEvidence": "Connected Render get_deploy returned exact deploy/commit/status. Connected GitHub git-commit endpoint returned exact merge/tree with parents b312e2bdcc2acd5a5a5212818361dc92ffcf8819 and2f9c74dc98c528e735587097cca6a2d3aa4b20e5."
+  },
+  "serviceReadback": {
+    "id": "srv-dberk21srm7s73d4kqr0",
+    "plan": "0.5c-512mb",
+    "numInstances": 1,
+    "suspended": "not_suspended",
+    "updatedAtUtc": "2026-12-16T08:49:19.620021Z",
+    "planChangePerformedByReviewer": false
+  },
+  "sourceIdentity": {
+    "filesSha256": {
+      "tools-home/services/previewlock-api/storage-runtime.mjs": "0956b75be1611cb6f098e9464dfbb9b53dc4ed4ecf24b9473b71915726742adb",
+      "tools-home/services/previewlock-api/storage-runtime.test.mjs": "2516225bc2d72eecb7c98b0a97fc5c5a40ffd3aebdf1e2b5f1fb5c8938fd071d"
+    },
+    "gitBlobsAtDeployedMerge": {
+      "tools-home/services/previewlock-api/storage-runtime.mjs": "c408a765089950b4c9eaef04b9f444b76f50c834",
+      "tools-home/services/previewlock-api/storage-runtime.test.mjs": "0860db47e7f5719f9e50ef3af0ac56801005dae7"
+    },
+    "evidence": "Connected GitHub exact-ref fetch_file blob IDs equal git hash-object of the unchanged independently reviewed local files. Their SHA256 values still match the reviewed two-file manifest. This proves selected deployment source identity through provider receipts, not direct shell inspection of running server files."
+  },
+  "healthReadbacks": [
+    {
+      "path": "/health",
+      "httpStatus": 200,
+      "observedAtUtc": "2026-12-16T08:51:53.521Z",
+      "service": "gs-previewlock-api",
+      "status": "ok"
+    },
+    {
+      "path": "/api/gs-performance/health",
+      "httpStatus": 200,
+      "observedAtUtc": "2026-12-16T08:51:57.951Z",
+      "service": "gs-performance-monitor",
+      "status": "ok",
+      "publicationsCount": 419,
+      "snapshotsCount": 12873,
+      "dataUpdatedAtUtc": "2026-12-16T08:49:24.158Z"
+    }
+  ],
+  "protectedPublicBytes": [
+    {
+      "path": "/tools/gs-performance/live-grid.mjs",
+      "httpStatus": 200,
+      "observedAtUtc": "2026-12-16T08:52:33.717Z",
+      "mimeType": "text/javascript",
+      "bytes": 13271,
+      "sha256": "bc1ef1c374e17cccb9839e1d6eec0df7cd3245bc0b166583a0cb49981ff75e31",
+      "matchesProtectedBaseline": true
+    },
+    {
+      "path": "/tools/gs-performance/style.css",
+      "httpStatus": 200,
+      "observedAtUtc": "2026-12-16T08:52:38.470Z",
+      "mimeType": "text/css",
+      "bytes": 9034,
+      "sha256": "36213d0a3f06158f07cd2bc3288f95cba103b267a5e72d5858e634d29e1f875a",
+      "matchesProtectedBaseline": true
+    },
+    {
+      "path": "/tools/gs-performance/android/dist/gs-performance-v3.apk",
+      "httpStatus": 200,
+      "observedAtUtc": "2026-12-16T08:52:42.161Z",
+      "mimeType": "application/vnd.android.package-archive",
+      "bytes": 78227,
+      "sha256": "8a01b590013161867e171f59f2b6ab8746a940a86c749163529958fb5615508b",
+      "matchesProtectedBaseline": true
+    }
+  ],
+  "initialRuntimeObservation": {
+    "newInstance": "srv-dberk21srm7s73d4kqr0-z7fqd",
+    "metric": "Render memory_usage bytes,30-second resolution",
+    "samples": [
+      {
+        "atUtc": "2026-12-16T08:49:49Z",
+        "bytes": 211001340
+      },
+      {
+        "atUtc": "2026-12-16T08:50:19Z",
+        "bytes": 211124220
+      },
+      {
+        "atUtc": "2026-12-16T08:50:49Z",
+        "bytes": 206450690
+      },
+      {
+        "atUtc": "2026-12-16T08:51:19Z",
+        "bytes": 298995700
+      },
+      {
+        "atUtc": "2026-12-16T08:51:49Z",
+        "bytes": 298995700
+      }
+    ],
+    "sampledMinBytes": 206450690,
+    "sampledMaxBytes": 298995700,
+    "providerReportedLimitBytes": 536870900,
+    "instanceCountSamples": 1,
+    "eventsQueryStartUtc": "2026-12-16T08:49:19Z",
+    "eventsReturned": [
+      {
+        "id": "evt-dch513o8m7os73afghpg",
+        "type": "deploy_ended",
+        "timestampUtc": "2026-12-16T08:49:19.709151Z",
+        "deployStatus": "succeeded"
+      }
+    ],
+    "postdeployFailureObserved": false,
+    "windowLimit": "Only the initial two-minute metric sample window was independently inspected. The separate old-instance blptb metric series was excluded from this candidate-instance assessment."
+  },
+  "remainingAcceptance": [
+    "Creator must supply at least15minutes of actual candidate-instance memory/restart observations and representative live behavior before claiming sustained runtime acceptance.",
+    "No production heap trace or actual backing-store download count was captured, so the specific08:29:26OOMcause remains unproven and live internal single-flight call count is not directly measured.",
+    "Healthy service/history and preserved frontend/APK bytes do not prove Facebook Page authorization or automatic five-minute collection; those remain separate.",
+    "Physical Android install/pairing acceptance remains unobserved."
+  ],
+  "reviewerActions": {
+    "publicHealthReads": 2,
+    "publicProtectedAssetReads": 3,
+    "privateContentAccessed": false,
+    "providerMutations": false,
+    "deploymentsTriggered": false,
+    "sourceEdits": false,
+    "trafficLoopCreated": false,
+    "standingTimerOrWorkerCreated": false
+  },
+  "verificationRouteLimit": "An attempted local lazy git merge lookup failed certificate trust without changing TLS settings. Independent commit/tree and exact-source identity were verified using the connected GitHub API instead."
+}
