@@ -15,6 +15,7 @@ const pageId='61595288664671',videoId='100001',secret='f'.repeat(32),sessionKey=
 function grantAdapter(){let record=null,rev=0;return {async read(){return {record:record?structuredClone(record):null,rev:rev?String(rev):null};},async save(value,expected){assert.equal(expected,rev?String(rev):null);record=structuredClone(value);return String(++rev);},inspect(){return record;}};}
 function fixture(options={}){
  let ms=Date.parse('2026-12-15T20:00:00Z'),views=100,mode='',requestLatency=0,calls=[],grant=grantAdapter();
+ const videoIds=options.videoIds||[videoId],knownVideos=new Set(videoIds);
  const store=new PerformanceStore(createMemoryAdapter(options.state||emptyState()));
  const request=async(url,init)=>{
   ms+=requestLatency;
@@ -35,9 +36,12 @@ function fixture(options={}){
    assert.equal(u.searchParams.get('metric'),'page_media_view');assert.equal(u.searchParams.get('period'),'day');assert.equal(Number(u.searchParams.get('until'))-Number(u.searchParams.get('since')),172800);
    return Response.json(options.authorizationInsights??{data:[{id:pageId+'/insights/page_media_view/day',name:'page_media_view',period:'day',values:[{value:0,end_time:'2026-12-15T00:00:00+0000'}]}]});
   }
-  if(path===pageId+'/published_posts')return Response.json({data:[{id:pageId+'_post',message:'Coach, keep going',created_time:'2026-12-14T18:00:00Z',attachments:{data:[{media_type:'video',target:{id:videoId,url:'https://www.facebook.com/reel/'+videoId}}]}}]});
-  if(path===videoId)return Response.json({id:videoId,from:{id:mode==='foreign_video'?'999999':pageId},description:'Keep going, son',created_time:'2026-12-14T18:00:00Z',length:options.durationSeconds??61});
-  if(path===videoId+'/video_insights'){
+  if(path===pageId+'/published_posts'){
+   const offset=Number(u.searchParams.get('after')||0),ids=videoIds.slice(offset,offset+50),more=offset+ids.length<videoIds.length;
+   return Response.json({data:ids.map(id=>({id:pageId+'_post_'+id,message:'Coach, keep going',created_time:'2026-12-14T18:00:00Z',attachments:{data:[{media_type:'video',target:{id,url:'https://www.facebook.com/reel/'+id}}]}})),...(more?{paging:{next:'https://graph.facebook.com/cursor',cursors:{after:String(offset+ids.length)}}}:{})});
+  }
+  if(knownVideos.has(path))return Response.json({id:path,from:{id:mode==='foreign_video'?'999999':pageId},description:'Keep going, son',created_time:'2026-12-14T18:00:00Z',length:options.durationSeconds??61});
+  if(path.endsWith('/video_insights')&&knownVideos.has(path.split('/')[0])){
    if(mode==='empty')return Response.json({data:[]});
    if(mode==='optional_missing'&&u.searchParams.get('metric').includes(','))return Response.json({error:{code:100}},{status:400});
    return Response.json({data:[{name:'fb_reels_total_plays',period:'lifetime',values:[{value:views}]},{name:'post_video_view_time',period:'lifetime',values:[{value:10000}]},{name:'post_video_avg_time_watched',period:'lifetime',values:[{value:1250}]},{name:'post_video_followers',period:'lifetime',values:[{value:0}]}]});
@@ -186,6 +190,23 @@ test('actual scheduler saves consecutive five-minute readings despite400ms provi
  assert.deepEqual(views.map(r=>r.metricValue),[100,150,200]);assert.deepEqual(runs.map(r=>r.resultStatus),['success','success','success']);assert.equal(timers.pending.size,1);
  for(let i=1;i<runs.length;i++){const interval=Date.parse(runs[i].executionTimestampUtc)-Date.parse(runs[i-1].executionTimestampUtc);assert.ok(interval>=300000&&interval<301000,'consecutive collections stay about5minutes apart, not10: '+interval);}
 });
+
+test('a 51-Reel paginated catalog is refreshed together with matching five-minute baselines',async()=>{
+ const ids=Array.from({length:51},(_,i)=>String(200000+i)),f=fixture({videoIds:ids});await f.connect();
+ const first=await f.source.collect();assert.equal(first.status,'success');assert.equal(first.discoveredPubs,51);assert.equal(first.insertedSnapshots,204);
+ f.advance();f.setViews(150);const second=await f.source.collect();assert.equal(second.status,'success');assert.equal(second.insertedSnapshots,204);
+ const s=await f.store.read(),grid=performanceGrid(s,f.now(),'facebook');assert.equal(grid.rows.length,51);assert.equal(grid.totals.qty,7650);assert.equal(grid.totals.gain,2550);assert.equal(grid.totals.vpm,510);
+ assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids);assert.ok(grid.rows.every(r=>r.qty===150&&r.gain===50&&r.vpm===10&&!r.stale&&Date.parse(r.observedAtUtc)-Date.parse(r.baselineAtUtc)===300000));
+ const probes=f.calls.filter(c=>c.path.endsWith('/video_insights'));assert.equal(probes.length,102);assert.equal(new Set(probes.slice(51).map(c=>c.path)).size,51);
+});
+
+test('a partial 51-Reel pass resumes its saved cursor after restart when the real time budget expires',async t=>{
+ const ids=Array.from({length:51},(_,i)=>String(200000+i)),f=fixture({videoIds:ids,cycleBudgetMs:5000});await f.connect();f.setRequestLatency(1000);
+ t.mock.method(Date,'now',()=>Date.parse(f.now()));
+ const first=await f.source.collect();assert.equal(first.status,'partial');assert.equal(first.budgetLimited,true);assert.equal(first.insertedSnapshots,4);assert.equal((await f.store.read()).checkpoints.facebook_graph.videoOffset,1);
+ f.advance();f.restart();const second=await f.source.collect();assert.equal(second.status,'partial');assert.equal(second.budgetLimited,true);assert.equal(second.insertedSnapshots,4);
+ const s=await f.store.read();assert.deepEqual(s.publications.map(p=>p.nativePublicationId).sort(),ids.slice(0,2));assert.equal(s.checkpoints.facebook_graph.videoOffset,2);
+});
 test('adaptive scheduler retains provider backoff, manual minimum and pause/stop/start single-flight guards',async t=>{
  const f=fixture();await f.connect();f.setRequestLatency(100);
  const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,env:{},clock:()=>Date.parse(f.now())});t.after(()=>scheduler.stop());
@@ -208,8 +229,10 @@ test('stopping during an active scheduler cycle does not rearm its timer',async 
 });
 test('manual and scheduled calls share a single provider collection; successful manual refresh observes minimum1minute and errors retain backoff',async()=>{
  const f=fixture();await f.connect();const a=f.source.collect(),b=f.source.collect({force:true});assert.equal(a,b);await a;
+ assert.equal((await f.store.read()).collectionRuns.at(-1).forced,false);
  const requests=f.calls.length;assert.equal((await f.source.collect({force:true})).status,'skipped_checkpoint');assert.equal(f.calls.length,requests);
  f.advance(61000);f.setViews(120);assert.equal((await f.source.collect({force:true})).status,'success');
+ assert.equal((await f.store.read()).collectionRuns.at(-1).forced,true);
  f.advance();f.setMode('rate_limited');const error=await f.source.collect();assert.equal(error.status,'rate_limited');assert.ok(!JSON.stringify(error).includes(pageToken));const after=f.calls.length;
  f.advance(60000);assert.equal((await f.source.collect({force:true})).status,'skipped_checkpoint');assert.equal(f.calls.length,after);assert.equal(performanceGrid(await f.store.read(),f.now()).rows[0].qty,120);
 });
