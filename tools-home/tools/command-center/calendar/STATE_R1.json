@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1056,
+  "revision": 1057,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -35544,7 +35544,8 @@
         "persisted": true,
         "readbackVerified": true,
         "savedLastCheckin": "2026-12-16T22:35:44.592Z",
-        "reconciledAt": "2026-12-16T23:29:04.590Z"
+        "reconciledAt": "2026-12-16T23:29:04.590Z",
+        "lastCheckin": "2026-12-16T22:35:44.592Z"
       },
       "providerEffects": {
         "publication": 0,
@@ -35763,7 +35764,7 @@
       "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
       "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
       "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
-      "state": "RUNNING",
+      "state": "RECONCILE",
       "claimedAt": "2026-12-16T23:29:04.590Z",
       "leaseUntil": "2026-12-16T23:49:04.590Z",
       "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
@@ -35778,6 +35779,30 @@
         "through": "2026-12-16T23:27:16Z",
         "complete": true,
         "nextPageToken": null
+      },
+      "result": "Bounded recovery observation only. Existing claim recorded 23:29:04Z precedes observed native execution start 23:55:18Z. No original effect journal established; retain original identity and claim, no replay.",
+      "blockers": [
+        "Original effect journal and claim/native-run correlation missing",
+        "Original coordinator claim remains RECONCILE",
+        "No active reviewed engineering repair candidate"
+      ],
+      "nextAction": "Reconcile original operation journal and exact native/provider receipts; preserve claim and no replay. No dispatch while original recovery barrier remains.",
+      "observations": {
+        "nativeRunId": "f934014e-e714-832a-97a0-889012a11359",
+        "nativeStartedAt": "2026-12-16T23:55:18.534687Z",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "boardReadJob": 153913134499,
+        "priorReceiptJob": 153864109813,
+        "improvementStateRevision": 174,
+        "actualUse": "Verified exact prior receipt and current policy/methods; preserved existing no-replay barrier, provider scope and owner holds. Render filtered events empty; no full metric aggregate claimed.",
+        "selfReview": "Oversized initial projection and redundant retrieval; typed narrow projections first. No measured credit savings."
+      },
+      "boardReceipt": {
+        "eventId": "gs002-checkin-20261216-235519-reconcile",
+        "sourceCommit": "add8f25377dc42d052bcf24ddf3f3ba8a5080062",
+        "status": "PENDING_VERIFICATION"
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-16T23:47:00.000Z": {
