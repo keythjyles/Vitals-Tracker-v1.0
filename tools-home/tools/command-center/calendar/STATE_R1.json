@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1013,
+  "revision": 1014,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -34625,6 +34625,35 @@
         "spend": 0,
         "email": 0,
         "dispatch": 0
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T17:27:00.000Z": {
+      "claimId": "gs002-calendar-20261216-172700-recovery",
+      "actorSessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+      "actorAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "requestedRunnerAutomationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+      "nativeRunId": "2fbf16b1-a218-832e-9d2b-6d0b05853234",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-16T17:32:00Z",
+      "leaseUntil": "2026-12-16T17:52:00Z",
+      "providerEventId": "be1be9bdf9ab4db8af9023c549e35fb2_20261216",
+      "providerOccurrenceStart": "2026-12-16T00:00:00",
+      "slotStartUtc": "2026-12-16T17:27:00.000Z",
+      "inputEventVersion": "\"3594233528139198\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "99fa658977cd9c438be1067d680251f1259b3f71",
+      "scope": "Own bounded recovery and incident checkpoint only; live Command read failed; no substantive change or provider effect.",
+      "scan": {
+        "from": "2026-12-16T16:23:27Z",
+        "through": "2026-12-16T17:29:21Z",
+        "complete": true,
+        "nextPageToken": null
+      },
+      "coalescedRoutineRange": "2026-12-16T16:27:00Z; prior real run claimed older 15:27 slot, no replay",
+      "observations": {
+        "commandReadCommit": "15c03648ab3785c197f77a74871a189cf8e1f62b",
+        "commandReadJob": 153641721503,
+        "commandReadStatus": "502 board_snapshot_unavailable; NOT_ATTEMPTED; postAttempts=0; retryAllowed=false"
       }
     }
   },
