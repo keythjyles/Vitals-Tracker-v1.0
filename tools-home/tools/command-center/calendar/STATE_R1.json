@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 958,
+  "revision": 959,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32874,7 +32874,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": null,
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T09:37:49Z",
       "claimTimeBasis": "Supplied run cutoff; write follows",
       "leaseUntil": "2026-12-16T09:57:49Z",
@@ -32898,6 +32898,51 @@
         "state": "RUNNING",
         "nativeLatest": "no_update",
         "dispatch": false
+      },
+      "completionTimeBasis": "After actual board and immutable check-in request readback; exact completion timestamp not independently observed",
+      "result": "Current board: 0/5 postable, four CORRECTIONS and Strong Enough BLOCKED on private export/download binding. No render or external effects. Current policy and methods applied.",
+      "boardRead": {
+        "commit": "4705cef51652cf5ba8bf6464bb83ffd5687b9cf4",
+        "runId": 49766108106,
+        "jobId": 153312917422,
+        "rev": "01662bce38f4e9e0000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "exactSourceMatch": true
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r144",
+        "commit": "6f6947d68df9588c0b479c6db4cdb960095f12f5",
+        "runId": 49755899632,
+        "jobId": 153278568797,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T08:42:17.004Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r145",
+        "commit": "aa02f9e2a422880792196eef5b63000c8cf31d07",
+        "blob": "b64621523f55d01f77157605ee093611fb69673f",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "improvement": {
+        "revision": 126,
+        "stateBlob": "c1a26ab85496fc1d73899a079a1d94233bee77c5",
+        "activeChange": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+        "finding": "Output truncation and object/array diagnostic TypeError reproduced; corrected via bounded projections and Object.values, verified actual queue and policy equality. Reported via own check-in; no competing change."
+      },
+      "nextCondition": "Original authorized private export binding and complete recipient download proof for Strong Enough; four exact independent AV reviews by bound reviewer; original coordinator claim reconciliation before redispatch.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
       }
     }
   },
