@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 940,
+  "revision": 941,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -32173,7 +32173,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T06:45:57Z",
       "claimTimeBasis": "Supplied actual run cutoff; write follows",
       "leaseUntil": "2026-12-16T07:05:57Z",
@@ -32199,6 +32199,52 @@
       "recoveryObservation": {
         "status": "Coordinator native get returned HTTP404; current state retains prior RUNNING recovery claim; no dispatch while uncertain.",
         "dispatch": false
+      },
+      "completionTimeBasis": "After actual current board and immutable check-in request readback; exact completion timestamp not independently observed",
+      "result": "Live batch 0/5 postable; 4 exact independent audiovisual correction reviews and Strong Enough existing private export and complete recipient-download evidence outstanding. Current policy and methods applied; no media or provider effects. Two missed routine slots coalesced.",
+      "boardRead": {
+        "commit": "ef96b566e1716cb8068e73210c0171d95999e83d",
+        "runId": 49737836801,
+        "jobId": 153219164071,
+        "rev": "01662ba9f0aca960000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "exactSourceMatch": true
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r141",
+        "commit": "a9f5f5cce309f27cfaefbca04edb0365c47a2a9f",
+        "runId": 49712972578,
+        "jobId": 153137797299,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T03:48:26.155Z",
+        "independentBoardReceiptJob": 153219164071
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r142",
+        "commit": "10736093f7eefb6e00b23392e5065c4192fb33c4",
+        "blob": "e0ba0c19a10fff65efc03ade295fb7740dcf5eb5",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "improvement": {
+        "revision": 110,
+        "stateBlob": "cbe13e96944b03b6979a869dddd7d34e29c2d5c0",
+        "activeChange": "GS-PERFORMANCE-DIRECT-API-20261215-313DA3F8",
+        "finding": "Two usage-limit missed slots, direct board read unavailable, native coordinator status 404, unbounded diagnostic output corrected by bounded projection; initial log projection syntax corrected. Existing queue informed by check-in; no competing change."
+      },
+      "nextCondition": "Original creator or explicitly scoped existing role04 with demonstrated original private local-byte-to-file_uri capability executes saved 22149 recipe and R127 package and verifies exact output/recipient download. Bound independent reviewer resolves four AV reviews. Existing coordinator triages continuity gaps; retain prior uncertainty and current improvement ownership. Reconcile exact R142 receipt, no new event for uncertain delivery.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "dispatch": 0,
+        "spend": 0,
+        "email": 0
       }
     }
   },
