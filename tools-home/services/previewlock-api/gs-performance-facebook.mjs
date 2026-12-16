@@ -91,7 +91,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   return data;
  }
  async function graph(path,token,params={},config=null,timeoutMs=15000){
-  if(!/^(?:me(?:\/(?:accounts|permissions))?|\d{5,40}(?:\/(?:published_posts|video_insights))?)$/.test(path))fail('facebook_path_invalid',400);
+  if(!/^(?:debug_token|me(?:\/(?:accounts|permissions))?|\d{5,40}(?:\/(?:published_posts|video_insights|insights))?)$/.test(path))fail('facebook_path_invalid',400);
   const q=new URLSearchParams(params);if(config?.secret)q.set('appsecret_proof',createHmac('sha256',config.secret).update(token).digest('hex'));
   let response;try{response=await request(GRAPH+path+'?'+q,{headers:{authorization:'Bearer '+token,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(timeoutMs)});}catch{fail('facebook_network_unavailable');}
   return jsonResponse(response);
@@ -102,12 +102,42 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   if(typeof data.access_token!=='string'||data.access_token.length<16||data.access_token.length>20000)fail('facebook_token_exchange_failed');
   return data;
  }
+ // Business-linked Pages can be absent from /me/accounts without the broader
+ // business_management scope. Use only a single explicitly granted Page target,
+ // and require Meta itself to authorize an actual ANALYZE-protected read. This
+ // is capability evidence, never a fabricated task from the accounts edge.
+ async function grantedPageWithInsights(token,config){
+  const metadata=await graph('debug_token',config.id+'|'+config.secret,{input_token:token},config),data=metadata.data;
+  if(!data||data.is_valid!==true||String(data.app_id)!==config.id||data.type!=='USER'||!numericId(String(data.user_id||''))||!Array.isArray(data.scopes)||FACEBOOK_SCOPES.some(s=>!data.scopes.includes(s)))fail('facebook_granted_page_unverified',403);
+  for(const field of ['expires_at','data_access_expires_at'])if(data[field]!==undefined&&(!Number.isSafeInteger(data[field])||data[field]<0||(data[field]!==0&&data[field]*1000<=clock())))fail('facebook_authorization_required',401);
+  if(!Array.isArray(data.granular_scopes)||data.granular_scopes.length>1000)fail('facebook_granted_page_unverified',403);
+  let targets=null;
+  for(const grant of data.granular_scopes){
+   if(!FACEBOOK_SCOPES.includes(grant?.scope)||grant.target_ids===undefined)continue;
+   if(!Array.isArray(grant.target_ids)||grant.target_ids.length>1000||grant.target_ids.some(id=>!numericId(id)))fail('facebook_granted_page_unverified',403);
+   const allowed=new Set(grant.target_ids);targets=targets===null?allowed:new Set([...targets].filter(id=>allowed.has(id)));
+  }
+  // An absent target list may cover all assets, but does not identify a Page.
+  // Never guess an ID, enumerate additional businesses or query several assets.
+  if(!targets||targets.size!==1)return [];
+  pageDiscovery.directCandidatePages=1;
+  const [pageId]=targets,page=await graph(pageId,token,{fields:'id,name,access_token'},config);
+  if(String(page.id)!==pageId||typeof page.access_token!=='string'||page.access_token.length<16||page.access_token.length>20000)fail('facebook_page_token_required',403);
+  const identity=await graph('me',page.access_token,{fields:'id,name'},config);
+  if(String(identity.id)!==pageId)fail('facebook_wrong_page',403);
+  const day=Math.floor(clock()/86400000)*86400;
+  const insights=await graph(pageId+'/insights',page.access_token,{metric:'page_media_view',period:'day',since:String(day-172800),until:String(day)},config);
+  const row=Array.isArray(insights.data)&&insights.data.length===1?insights.data[0]:null;
+  if(!row||row.name!=='page_media_view'||row.period!=='day'||row.id!==pageId+'/insights/page_media_view/day'||!Array.isArray(row.values)||!row.values.length||row.values.length>100||row.values.some(v=>count(v?.value)===null||!iso(v?.end_time)))fail('facebook_analytics_proof_unverified',403);
+  pageDiscovery.directVerifiedPages=1;
+  return [{id:pageId,name:String(page.name||identity.name||pageId).slice(0,250),token:page.access_token,tasks:[],analysisProof:{kind:'provider_authorized_insights',pageId,metric:'page_media_view',period:'day',graphVersion:FACEBOOK_GRAPH_VERSION,verifiedAtUtc:new Date(clock()).toISOString()}}];
+ }
  async function pagesForUser(token,config){
   pageDiscovery=null;
   const permissions=await graph('me/permissions',token,{},config),granted=new Set((permissions.data||[]).filter(p=>p.status==='granted').map(p=>p.permission));
   if(FACEBOOK_SCOPES.some(s=>!granted.has(s)))fail('facebook_permission_required',403);
   // Counts only: never retain the raw response, User token or rejected Page tokens.
-  const diagnostic={returnedPages:0,invalidPageIds:0,missingTaskPages:0,unsupportedTaskPages:0,analysisTaskPages:0,missingTokenPages:0,acceptedPages:0};
+  const diagnostic={returnedPages:0,invalidPageIds:0,missingTaskPages:0,unsupportedTaskPages:0,analysisTaskPages:0,missingTokenPages:0,acceptedPages:0,directCandidatePages:0,directVerifiedPages:0};
   pageDiscovery=diagnostic;
   const pages=[];let after=null,more=false;
   for(let n=0;n<10;n++){
@@ -126,6 +156,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
    more=Boolean(result.paging?.next);if(!more)break;after=cursor(result.paging?.cursors?.after);if(!after)fail('facebook_paging_invalid');
   }
   if(more)fail('facebook_page_inventory_limited',409);
+  if(!diagnostic.returnedPages)pages.push(...await grantedPageWithInsights(token,config));
   const unique=[...new Map(pages.map(p=>[p.id,p])).values()];diagnostic.acceptedPages=unique.length;
   if(!unique.length){
    if(!diagnostic.returnedPages)fail('facebook_no_pages_returned',403);

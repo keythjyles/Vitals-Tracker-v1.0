@@ -22,10 +22,19 @@ function fixture(options={}){
   if(path==='oauth/access_token'){assert.equal(init.method,'POST');assert.equal(u.searchParams.has('client_secret'),false);assert.equal(init.body.get('client_secret'),secret);return Response.json({access_token:userToken,expires_in:5184000});}
   if(path==='me/permissions')return Response.json({data:FACEBOOK_SCOPES.filter(x=>!(mode==='missing_permission'&&x==='read_insights')&&!(mode==='missing_user_content'&&x==='pages_read_user_content')).map(permission=>({permission,status:'granted'}))});
   if(path==='me/accounts')return Response.json({data:options.pages??[{id:pageId,name:'Grill Sergeant',tasks:['ANALYZE'],access_token:pageToken}]});
+  if(path==='debug_token'){
+   assert.equal(token,'Bearer 123456|'+secret);assert.equal(u.searchParams.get('input_token'),userToken);
+   return Response.json({data:options.tokenDebug??{is_valid:true,app_id:'123456',type:'USER',user_id:'987654',scopes:FACEBOOK_SCOPES,granular_scopes:[]}});
+  }
+  if(path===pageId){assert.equal(token,'Bearer '+userToken);assert.equal(u.searchParams.get('fields'),'id,name,access_token');return Response.json(options.directPage??{id:pageId,name:'Grill Sergeant',access_token:pageToken});}
   if(path==='me')return Response.json({id:mode==='wrong_page'?'999999':pageId,name:'Grill Sergeant'});
   assert.equal(token,'Bearer '+pageToken);assert.equal(u.hostname,'graph.facebook.com');assert.ok(!u.searchParams.has('access_token'));
   if(mode==='rate_limited')return Response.json({error:{code:4,message:'secret provider text '+pageToken}},{status:429,headers:{'retry-after':'900'}});
   if(mode==='permission')return Response.json({error:{code:200,message:pageToken}},{status:403});
+  if(path===pageId+'/insights'){
+   assert.equal(u.searchParams.get('metric'),'page_media_view');assert.equal(u.searchParams.get('period'),'day');assert.equal(Number(u.searchParams.get('until'))-Number(u.searchParams.get('since')),172800);
+   return Response.json(options.authorizationInsights??{data:[{id:pageId+'/insights/page_media_view/day',name:'page_media_view',period:'day',values:[{value:0,end_time:'2026-12-15T00:00:00+0000'}]}]});
+  }
   if(path===pageId+'/published_posts')return Response.json({data:[{id:pageId+'_post',message:'Coach, keep going',created_time:'2026-12-14T18:00:00Z',attachments:{data:[{media_type:'video',target:{id:videoId,url:'https://www.facebook.com/reel/'+videoId}}]}}]});
   if(path===videoId)return Response.json({id:videoId,from:{id:mode==='foreign_video'?'999999':pageId},description:'Keep going, son',created_time:'2026-12-14T18:00:00Z',length:options.durationSeconds??61});
   if(path===videoId+'/video_insights'){
@@ -110,6 +119,43 @@ test('New Pages Experience support retains Page-token identity checks and callba
  await assert.rejects(f.source.finish({state:b.state,cookie:b.state,code:'isolated-code'}),/facebook_wrong_page/);const requests=f.calls.length;
  await assert.rejects(f.source.finish({state:b.state,cookie:b.state,code:'isolated-code'}),/facebook_oauth_state_invalid/);assert.equal(f.calls.length,requests);
  assert.equal((await f.source.status()).connected,false);
+});
+const directGrant=overrides=>({is_valid:true,app_id:'123456',type:'USER',user_id:'987654',scopes:[...FACEBOOK_SCOPES],granular_scopes:FACEBOOK_SCOPES.map(scope=>({scope,target_ids:[pageId]})),...overrides});
+test('business-hidden Page connects only through explicit grant, exact identity and real provider-authorized analytics; proof is private and never becomes a Reel quantity',async()=>{
+ const f=fixture({pages:[],tokenDebug:directGrant()});await f.connect();const status=await f.source.status();
+ assert.equal(status.connected,true);assert.deepEqual(status.page,{id:pageId,name:'Grill Sergeant'});assert.equal(status.pageDiscovery.returnedPages,0);assert.equal(status.pageDiscovery.analysisTaskPages,0);assert.equal(status.pageDiscovery.directCandidatePages,1);assert.equal(status.pageDiscovery.directVerifiedPages,1);assert.equal(status.pageDiscovery.acceptedPages,1);
+ assert.deepEqual((await f.store.read()).metricSnapshots,[],'Page authorization probe is never imported as Reel quantity');
+ const serialized=JSON.stringify({status,grant:f.grant.inspect()});for(const sensitive of [secret,userToken,pageToken])assert.ok(!serialized.includes(sensitive));
+ const result=await f.source.collect();assert.equal(result.status,'success');assert.equal(performanceGrid(await f.store.read(),f.now()).rows[0].qty,100);
+ assert.equal((await f.restart().status()).connected,true,'verified grant persists encrypted');
+ assert.ok(!f.calls.some(c=>/business|assigned_users/.test(c.path)));assert.ok(!new URL((await f.source.begin()).url).searchParams.get('scope').includes('business_management'));
+});
+test('direct Page proof rejects invalid app, token type, scopes and expiry before requesting any Page token',async()=>{
+ for(const metadata of [directGrant({is_valid:false}),directGrant({app_id:'999999'}),directGrant({type:'PAGE'}),directGrant({user_id:'invalid'}),directGrant({scopes:FACEBOOK_SCOPES.filter(s=>s!=='read_insights')}),directGrant({expires_at:1}),directGrant({data_access_expires_at:1})]){
+  const f=fixture({pages:[],tokenDebug:metadata});await assert.rejects(f.connect(),/facebook_(?:granted_page_unverified|authorization_required)/);assert.equal((await f.source.status()).connected,false);assert.ok(!f.calls.some(c=>c.path===pageId));
+ }
+});
+test('absent, conflicting, multiple or malformed granular targets cannot guess a Page or broaden discovery',async()=>{
+ for(const granular_scopes of [[],[{scope:'pages_show_list'}],[{scope:'pages_show_list',target_ids:[pageId,'999999']}],[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights',target_ids:['999999']}],[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights',target_ids:[]}],[{scope:'pages_show_list',target_ids:['https://evil.invalid']}],[{scope:'pages_show_list',target_ids:pageId}]]){
+  const f=fixture({pages:[],tokenDebug:directGrant({granular_scopes})});await assert.rejects(f.connect(),/facebook_(?:no_pages_returned|granted_page_unverified)/);assert.equal((await f.source.status()).connected,false);assert.ok(!f.calls.some(c=>c.path===pageId||c.path==='999999'));
+ }
+ const f=fixture({pages:[],tokenDebug:directGrant({granular_scopes:[{scope:'pages_show_list',target_ids:[pageId]},{scope:'read_insights'}]})});await f.connect();assert.equal((await f.source.status()).connected,true,'an absent list adds no restriction but cannot supply a target itself');
+});
+test('direct Page token substitution and missing tokens fail without an analytics read',async()=>{
+ for(const directPage of [{id:'999999',access_token:pageToken},{id:pageId,access_token:''},{id:pageId,access_token:'short'}]){
+  const f=fixture({pages:[],tokenDebug:directGrant(),directPage});await assert.rejects(f.connect(),/facebook_page_token_required/);assert.ok(!f.calls.some(c=>c.path.endsWith('/insights')));assert.equal((await f.source.status()).connected,false);
+ }
+ const f=fixture({pages:[],tokenDebug:directGrant()});f.setMode('wrong_page');await assert.rejects(f.connect(),/facebook_wrong_page/);assert.ok(!f.calls.some(c=>c.path.endsWith('/insights')));
+});
+test('empty, wrong-Page, malformed or invalid authorization analytics cannot bind; callback stays consumed',async()=>{
+ const row={id:pageId+'/insights/page_media_view/day',name:'page_media_view',period:'day',values:[{value:0,end_time:'2026-12-15T00:00:00Z'}]};
+ for(const authorizationInsights of [{data:[]},{data:[{...row,id:'999999/insights/page_media_view/day'}]},{data:[{...row,name:'page_impressions_unique'}]},{data:[{...row,period:'lifetime'}]},{data:[{...row,values:[]}]},{data:[{...row,values:[{value:null,end_time:'2026-12-15T00:00:00Z'}]}]},{data:[{...row,values:[{value:1,end_time:'invalid'}]}]}]){
+  const f=fixture({pages:[],tokenDebug:directGrant(),authorizationInsights}),b=await f.source.begin();await assert.rejects(f.source.finish({state:b.state,cookie:b.state,code:'isolated-code'}),/facebook_analytics_proof_unverified/);const before=f.calls.length;
+  await assert.rejects(f.source.finish({state:b.state,cookie:b.state,code:'isolated-code'}),/facebook_oauth_state_invalid/);assert.equal(f.calls.length,before);assert.equal((await f.source.status()).connected,false);assert.deepEqual((await f.store.read()).metricSnapshots,[]);
+ }
+});
+test('an explicit rejected Page task cannot trigger the direct-capability fallback',async()=>{
+ const f=fixture({pages:[{id:pageId,name:'Grill Sergeant',tasks:['ADVERTISE'],access_token:pageToken}],tokenDebug:directGrant()});await assert.rejects(f.connect(),/facebook_analyze_page_required/);assert.ok(!f.calls.some(c=>c.path==='debug_token'||c.path===pageId));
 });
 test('actual collection persists metrics; second and third consecutive readings produce correct grid and survive a source restart',async()=>{
  const f=fixture();await f.connect();let result=await f.source.collect();assert.equal(result.status,'success');assert.equal(result.insertedSnapshots,4);
