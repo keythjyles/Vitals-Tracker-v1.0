@@ -1,0 +1,299 @@
+{
+  "schema": "GS-Performance-PR131-Independent-Pageproof-Review-1",
+  "createdAtUtc": "2026-12-16T12:04:27.412920+00:00",
+  "reviewer": "/root/grid_reviewer — temporary independent review; no permanent identity adopted",
+  "decision": "PASS_EXACT_SOURCE_AND_LIVE_PAGE_BINDING_MILESTONE__AUTOMATIC_SOURCE_ACCEPTANCE_OPEN",
+  "claimDisposition": "KEEP GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8 at ROLLOUT; original two automatic-cycle criteria are unmet; no lease clearing or deferAcceptance.",
+  "source": {
+    "head": "f955ac4d8aacb9f750e860de86d9f35682310997",
+    "tree": "501c45b0705ba12b9c8c7d22cf65719fbf69f389",
+    "manifestSha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+    "manifestEncoding": "Compact UTF-8 JSON array of {path,bytes,sha256}, source then test, no newline",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "bytes": 28898,
+        "sha256": "6d3566eee935e07c80a2a9327cace1a3df88ca9e7de9d2c565b3511e06990e15"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "bytes": 34744,
+        "sha256": "9b91c0c496712c215d3b15e025f220903467f37558d268c03b13bb263ffe5a12"
+      }
+    ],
+    "sourceHeadTreeAndFileBytesIndependentlyVerified": true,
+    "priorIndependentReviewSha256": "b26b7e663bccbe5d806a42afafbc102b39665ac752889aa6c786de3c86b11567",
+    "testEvidence": "Parent supplied 544 service / 27 focused / 49 independent adversarial and all four CI passes; not repeated in this scoped readback."
+  },
+  "deployment": {
+    "mergedCommit": "d333a3a817fe276418836c04249ff7419644824b",
+    "deployId": "dep-dch7k6lg1s2s73bjrg0g",
+    "liveAtUtc": "2026-12-16T11:47:49.504Z",
+    "provenance": "Deployment identity and four main CI receipts supplied by release owner; live Page/API responses independently read below. No Render probe performed by this reviewer."
+  },
+  "independentBrowserReads": {
+    "method": "Read-only existing signed-in browser GET navigation and DOM JSON parsing; no Refresh/POST/Meta/OAuth/settings/credentials.",
+    "status": {
+      "url": "https://gs-previewlock-api.onrender.com/api/gs-performance/facebook/status",
+      "readAtUtc": "2026-12-16T11:59:38.536Z",
+      "configured": true,
+      "connected": true,
+      "page": {
+        "id": "1375923085607491",
+        "name": "Grill Sergeant"
+      },
+      "requiredScopes": [
+        "pages_show_list",
+        "pages_read_engagement",
+        "read_insights",
+        "pages_manage_engagement",
+        "pages_read_user_content"
+      ],
+      "error": null,
+      "pageDiscovery": {
+        "returnedPages": 0,
+        "invalidPageIds": 0,
+        "missingTaskPages": 0,
+        "unsupportedTaskPages": 0,
+        "analysisTaskPages": 0,
+        "missingTokenPages": 0,
+        "acceptedPages": 1,
+        "directCandidatePages": 1,
+        "directVerifiedPages": 1
+      }
+    },
+    "accounts": {
+      "url": "https://gs-previewlock-api.onrender.com/api/gs-performance/accounts",
+      "readAtUtc": "2026-12-16T11:59:42.797Z",
+      "connectedAccountId": "acct_fb_1375923085607491",
+      "latestNativeRun": {
+        "runId": "fb_afaaf0c68b9b7e641ef7",
+        "source": "facebook_graph:fb_reels_total_plays:v27.0",
+        "executionTimestampUtc": "2026-12-16T11:50:03.796Z",
+        "completionTimestampUtc": "2026-12-16T11:50:51.854Z",
+        "requestCount": 64,
+        "resultStatus": "success",
+        "insertedSnapshots": 120,
+        "nextEligibleCollectionTimeUtc": "2026-12-16T11:55:03.796Z"
+      },
+      "laterNativeRunPresent": false,
+      "observation": "One successful manual run only; next eligibility was already in the past. No two automatic cycles are evidenced."
+    },
+    "grid": {
+      "url": "https://gs-previewlock-api.onrender.com/api/gs-performance/grid?platform=facebook",
+      "readAtUtc": "2026-12-16T11:59:58.679Z",
+      "compactReinspectionAtUtc": "2026-12-16T12:00:13.348Z",
+      "generatedAtUtc": "2026-12-16T11:59:56.950Z",
+      "observedAtUtc": "2026-12-16T11:50:46.683Z",
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "scope": "facebook_specific",
+      "nativeRowCount": 30,
+      "nativeQtySum": 128915,
+      "allNativeIdsBoundToExactPage": true,
+      "allNativeGainNull": true,
+      "allNativeStaleFalseAtRead": true,
+      "unmeasuredRowsExcluded": 2,
+      "historicalFacebookRowsExcluded": 3,
+      "totals": {
+        "count": 32,
+        "observedCount": 30,
+        "excludedCount": 2,
+        "qty": 128915,
+        "gain": null,
+        "vpm": null
+      },
+      "nativeRows": [
+        {
+          "nativeVideoId": "1165465593119724",
+          "qty": 56007,
+          "observedAtUtc": "2026-12-16T11:50:35.546Z"
+        },
+        {
+          "nativeVideoId": "1127928400300173",
+          "qty": 40811,
+          "observedAtUtc": "2026-12-16T11:50:25.598Z"
+        },
+        {
+          "nativeVideoId": "1142221735350358",
+          "qty": 17332,
+          "observedAtUtc": "2026-12-16T11:50:29.062Z"
+        },
+        {
+          "nativeVideoId": "1441148337786904",
+          "qty": 6614,
+          "observedAtUtc": "2026-12-16T11:50:45.914Z"
+        },
+        {
+          "nativeVideoId": "1072593079211386",
+          "qty": 1357,
+          "observedAtUtc": "2026-12-16T11:50:18.680Z"
+        },
+        {
+          "nativeVideoId": "1422795592748701",
+          "qty": 826,
+          "observedAtUtc": "2026-12-16T11:50:41.423Z"
+        },
+        {
+          "nativeVideoId": "1182287124167669",
+          "qty": 759,
+          "observedAtUtc": "2026-12-16T11:50:36.231Z"
+        },
+        {
+          "nativeVideoId": "1144146671703088",
+          "qty": 404,
+          "observedAtUtc": "2026-12-16T11:50:32.171Z"
+        },
+        {
+          "nativeVideoId": "1436784352842679",
+          "qty": 394,
+          "observedAtUtc": "2026-12-16T11:50:44.191Z"
+        },
+        {
+          "nativeVideoId": "1142551058155259",
+          "qty": 382,
+          "observedAtUtc": "2026-12-16T11:50:31.331Z"
+        },
+        {
+          "nativeVideoId": "1010017822151373",
+          "qty": 368,
+          "observedAtUtc": "2026-12-16T11:50:16.968Z"
+        },
+        {
+          "nativeVideoId": "1066826013068744",
+          "qty": 343,
+          "observedAtUtc": "2026-12-16T11:50:17.783Z"
+        },
+        {
+          "nativeVideoId": "1373090428115285",
+          "qty": 307,
+          "observedAtUtc": "2026-12-16T11:50:39.750Z"
+        },
+        {
+          "nativeVideoId": "1383430043688871",
+          "qty": 274,
+          "observedAtUtc": "2026-12-16T11:50:40.545Z"
+        },
+        {
+          "nativeVideoId": "1158615730030773",
+          "qty": 271,
+          "observedAtUtc": "2026-12-16T11:50:33.539Z"
+        },
+        {
+          "nativeVideoId": "1083606021346525",
+          "qty": 254,
+          "observedAtUtc": "2026-12-16T11:50:21.718Z"
+        },
+        {
+          "nativeVideoId": "1450859790477895",
+          "qty": 248,
+          "observedAtUtc": "2026-12-16T11:50:46.683Z"
+        },
+        {
+          "nativeVideoId": "1137498188853377",
+          "qty": 236,
+          "observedAtUtc": "2026-12-16T11:50:27.348Z"
+        },
+        {
+          "nativeVideoId": "1163005829740793",
+          "qty": 236,
+          "observedAtUtc": "2026-12-16T11:50:34.398Z"
+        },
+        {
+          "nativeVideoId": "1440739145781056",
+          "qty": 222,
+          "observedAtUtc": "2026-12-16T11:50:45.168Z"
+        },
+        {
+          "nativeVideoId": "1316919353844616",
+          "qty": 221,
+          "observedAtUtc": "2026-12-16T11:50:37.254Z"
+        },
+        {
+          "nativeVideoId": "1110058248617787",
+          "qty": 213,
+          "observedAtUtc": "2026-12-16T11:50:22.425Z"
+        },
+        {
+          "nativeVideoId": "1128784686753762",
+          "qty": 210,
+          "observedAtUtc": "2026-12-16T11:50:26.478Z"
+        },
+        {
+          "nativeVideoId": "1141180775301238",
+          "qty": 150,
+          "observedAtUtc": "2026-12-16T11:50:28.234Z"
+        },
+        {
+          "nativeVideoId": "1429644759345671",
+          "qty": 143,
+          "observedAtUtc": "2026-12-16T11:50:43.434Z"
+        },
+        {
+          "nativeVideoId": "1125649973690715",
+          "qty": 106,
+          "observedAtUtc": "2026-12-16T11:50:24.625Z"
+        },
+        {
+          "nativeVideoId": "1429332622000415",
+          "qty": 103,
+          "observedAtUtc": "2026-12-16T11:50:42.564Z"
+        },
+        {
+          "nativeVideoId": "1077478785340982",
+          "qty": 85,
+          "observedAtUtc": "2026-12-16T11:50:21.054Z"
+        },
+        {
+          "nativeVideoId": "1142262978219860",
+          "qty": 33,
+          "observedAtUtc": "2026-12-16T11:50:30.634Z"
+        },
+        {
+          "nativeVideoId": "1073405955749820",
+          "qty": 6,
+          "observedAtUtc": "2026-12-16T11:50:19.507Z"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "severity": "PASS",
+      "scope": "Page authorization and binding",
+      "finding": "Exact granted target / Page token identity / provider-authorized Page Insights proof led to the correct single Page. No ANALYZE task was fabricated; analysisTaskPages remains zero."
+    },
+    {
+      "severity": "PASS",
+      "scope": "Native Reel quantities",
+      "finding": "Thirty owned Reel observations are durably visible under the correct source/scope; Page aggregate proof was not substituted for a Reel quantity. The first-baseline null gains are correct."
+    },
+    {
+      "severity": "HIGH_OPEN",
+      "scope": "Automatic cadence",
+      "finding": "Independent accounts read shows no run after the first manual collection despite the past-due deadline. Required two automatic 300-second cycles remain unfulfilled."
+    },
+    {
+      "severity": "HIGH_OPEN",
+      "scope": "Scheduler dependency isolation",
+      "finding": "Preexisting scheduler awaits optional evidence before entering runCollectionCycle. A rejected or indefinitely pending import can prevent Facebook collection; legacy providers can hold foreground completion. The reported fetch-failed log does not identify the exact failing fetch."
+    }
+  ],
+  "protocol": {
+    "state140Sha256": "57ff4434247fd0a2faa72be31d5c543c4c7cea199028b186d51a97e8d82d7c41",
+    "disposition": "Code/Page-proof milestone passes. Preserve original acceptance and ROLLOUT while routine same-owner correction is reviewed; do not claim whole-transaction VERIFIED."
+  },
+  "remainingLimits": [
+    "Two automatic 300-second cycles not evidenced",
+    "Complete historical inventory not established; inventoryLimited true",
+    "Every-Reel refresh interval not established",
+    "Physical Android/Samsung acceptance unobserved",
+    "No full-app PASS"
+  ],
+  "effects": {
+    "sourceChanged": false,
+    "providerCalls": false,
+    "credentialsAccessed": false,
+    "remoteWrites": false,
+    "browserReadOnly": true
+  }
+}
