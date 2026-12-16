@@ -1,6 +1,6 @@
 # Direct Facebook Page collection · R3
 
-The existing GS service collects Facebook Reel metrics directly. The normal phone app and PWA show saved readings, and Refresh requests a provider collection. Screenshots remain an optional historical import.
+Direct Facebook Reel collection is implemented in the existing GS service. Live collection requires the owner's completed Meta app setup and Page authorization; code and fixture checks alone do not establish that connection. The normal phone app and PWA show saved readings, and Refresh requests a provider collection. Screenshots remain an optional historical import.
 
 ## Connection
 
@@ -18,7 +18,9 @@ Quantity is lifetime `fb_reels_total_plays`, including replays. The collector do
 
 Saved views use source `facebook_graph:fb_reels_total_plays:v27.0` and scope `facebook_specific`. A metric-definition change begins a new series. Native IDs never merge by title with screenshot placeholders. Historical observations are retained; aggregate placeholder exclusion activates only after a real native observation is durably saved.
 
-Existing timer/manual requests share one collection. A cycle allows up to 150 published posts and 30 videos, with a 45-second provider budget, durable discovery/video cursors, five-minute normal cadence, at least one minute between successful manual collections, and exponential/rate-limit backoff. Remaining videos continue in the next cycle. Only validated Graph cursors are followed; provider `paging.next` URLs are never requested. HTTP redirects and oversized responses are rejected.
+Existing timer/manual requests share one collection. A cycle allows up to 150 published posts and 30 videos, with a 45-second provider budget, durable discovery/video cursors, five-minute normal cadence, at least one minute between successful manual collections, and exponential/rate-limit backoff. One adaptive timer follows the saved next collection time, so variable store/provider latency cannot skip alternate five-minute ticks. Remaining videos continue in the next cycle. Only validated Graph cursors are followed; provider `paging.next` URLs are never requested. HTTP redirects and oversized responses are rejected.
+
+Grid rows retain their individual observations. `excludedFromTotals` and `totalsExclusionReason` carry the existing conservative accounting decision into both the PWA and Android app, including filtered totals and Copy/Share. Combined Meta counts, unverified scopes and missing readings do not inflate TOTAL. Valid fractional watch-time milliseconds convert to seconds, while view/follow counts remain nonnegative safe integers. Cached insight polls retain known video duration until an actual metadata refresh provides another value.
 
 Observation time means when this service received the value; provider reporting time remains unknown. Meta reporting delay and inventory limits stay visible. No observation is synthesized from a successful HTTP cycle, empty response, or stale cached value. Free hosting may sleep; this change does not purchase always-on capacity or add a worker/schedule.
 

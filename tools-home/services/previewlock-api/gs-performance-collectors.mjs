@@ -457,17 +457,35 @@ export async function runCollectionCycle({
   return {cycleStart, results, newAlerts};
 }
 
-export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, facebookSource=null, env = process.env, evidence=null, driveSource=null, intervalMs = 5 * 60 * 1000}) {
+export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, facebookSource=null, env = process.env, evidence=null, driveSource=null, intervalMs = 5 * 60 * 1000, clock = Date.now}) {
   let timer = null;
   let running = false;
+  let active = false;
+
+  function schedule(at) {
+    if (!active) return;
+    timer = setTimeout(() => { timer = null; return tick(); }, Math.max(0, at - clock()));
+    if (typeof timer.unref === 'function') timer.unref();
+  }
 
   async function tick() {
     if (running) return;
+    if (timer !== null) { clearTimeout(timer); timer = null; }
     running = true;
+    let nextAt = clock() + intervalMs;
     try {
       const state=await store.read();if(state.settings.autoCollect===false)return;
       if(evidence){for(const item of await evidence.readInbox(state.processedInboxFiles||[])){try{await store.update(s=>{const result=ingestBatch(s,item.batch);s.processedInboxFiles||=[];s.processedInboxFiles.push(item.version);return result;});}catch{ /* retain bad evidence for review; never fabricate success */ }}}
-      await runCollectionCycle({store, youtubeAccess, gsMailbox, facebookSource, env});
+      const cycle = await runCollectionCycle({store, youtubeAccess, gsMailbox, facebookSource, env, now: () => new Date(clock()).toISOString()});
+      const facebook = cycle.results.find(r => r.source?.startsWith('facebook_graph:'));
+      const due = Date.parse(facebook?.nextEligibleUtc);
+      if (Number.isFinite(due) && due > clock()) {
+        // A fixed interval can arrive just before the source checkpoint after
+        // variable store/provider latency, then miss an entire five-minute tick.
+        // Follow Facebook's actual due time after success; during backoff retain
+        // ordinary checks for the other sources, waking sooner if Facebook is due.
+        nextAt = ['success', 'partial', 'no_observations'].includes(facebook.status) ? Math.max(nextAt, due) : Math.min(nextAt, due);
+      }
       // The optional native-Docs transport has its own single-flight guard. It cannot
       // hold up existing Dropbox/native collection, including later scheduler ticks.
       if(driveSource)void driveSource.collect().catch(()=>{});
@@ -475,19 +493,20 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
       console.error('GS Performance scheduler error:', err?.message || err);
     } finally {
       running = false;
+      schedule(nextAt);
     }
   }
 
   return {
     start() {
-      if (timer) return;
-      timer = setInterval(tick, intervalMs);
-      if (typeof timer.unref === 'function') timer.unref();
-      void tick();
+      if (active) return;
+      active = true;
+      return tick();
     },
     stop() {
-      if (timer) {
-        clearInterval(timer);
+      active = false;
+      if (timer !== null) {
+        clearTimeout(timer);
         timer = null;
       }
     },

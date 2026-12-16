@@ -12,6 +12,7 @@ const numericId=v=>typeof v==='string'&&/^\d{5,40}$/.test(v);
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 const count=v=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0?v:typeof v==='string'&&/^\d+$/.test(v)&&Number.isSafeInteger(Number(v))?Number(v):null;
+const nonNegative=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:typeof v==='string'&&/^\d+(?:\.\d+)?$/.test(v)&&Number.isFinite(Number(v))?Number(v):null;
 const iso=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():null;
 class FacebookError extends Error{constructor(code,status=502,retryAfterSeconds=null){super(code);this.status=status;this.retryAfterSeconds=retryAfterSeconds;}}
 const fail=(code,status,retry)=>{throw new FacebookError(code,status,retry);};
@@ -38,7 +39,8 @@ export function facebookReelMetrics(payload){
  const metrics={};
  for(const row of payload?.data||[]){
   if(row.period!=='lifetime'||!Array.isArray(row.values)||!row.values.length)continue;
-  const value=count(row.values.at(-1)?.value);if(value===null)continue;
+  const isTime=['post_video_view_time','post_video_avg_time_watched'].includes(row.name);
+  const value=(isTime?nonNegative:count)(row.values.at(-1)?.value);if(value===null)continue;
   if(row.name==='fb_reels_total_plays')metrics.views=value;
   if(row.name==='post_video_view_time')metrics.watch_time_seconds=value/1000;
   if(row.name==='post_video_avg_time_watched')metrics.average_watch_seconds=value/1000;
@@ -145,7 +147,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
  }
  async function runCollect({force=false}={}){
   const started=new Date(clock()).toISOString(),state=await store.read(),cp=state.checkpoints.facebook_graph||{};
-  if(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0||clock()-Date.parse(cp.lastRunUtc)<60000))return {source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',nextEligibleUtc:cp.nextEligibleUtc,errorCategory:cp.lastResult?.errorCategory||null};
+  if((force&&clock()-Date.parse(cp.lastRunUtc)<60000)||(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0)))return {source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',nextEligibleUtc:cp.nextEligibleUtc,errorCategory:cp.lastResult?.errorCategory||null};
   const result={source:FACEBOOK_REEL_SOURCE,status:'unavailable',requestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Published posts API inventory only; historical account completeness is not established.'};
   try{
    const {value}=await load(),config=app(value);if(!config)fail('facebook_app_setup_required',409);if(!value.selected)fail(value.pages.length?'facebook_choose_page':'facebook_authorization_required',401);
@@ -188,7 +190,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
      const existing=draft.publications.find(p=>p.platform==='facebook'&&p.platformAccountId===page.id&&p.nativePublicationId===video.videoId);
      const productionId=existing?.productionId||'prod_fb_'+page.id+'_'+video.videoId;
      if(!draft.productions.some(p=>p.productionId===productionId))upsertProduction(draft,{productionId,title:video.title,assetVersion:'Unmapped',durationSeconds:video.durationSeconds});
-     const pub=upsertPublication(draft,{publicationId:existing?.publicationId||'pub_fb_'+page.id+'_'+video.videoId,productionId,accountId,platform:'facebook',platformAccountId:page.id,nativePublicationId:video.videoId,publicationTitle:video.title,publicationUrl:video.publicationUrl,publishedAtUtc:video.publishedAtUtc,durationSeconds:video.durationSeconds,dataSource:FACEBOOK_REEL_SOURCE,collectionStatus:'active',versionLabel:'Unmapped',designation:'unclassified'});
+     const pub=upsertPublication(draft,{publicationId:existing?.publicationId||'pub_fb_'+page.id+'_'+video.videoId,productionId,accountId,platform:'facebook',platformAccountId:page.id,nativePublicationId:video.videoId,publicationTitle:video.title,publicationUrl:video.publicationUrl,publishedAtUtc:video.publishedAtUtc,durationSeconds:video.durationSeconds??existing?.durationSeconds??null,dataSource:FACEBOOK_REEL_SOURCE,collectionStatus:'active',versionLabel:'Unmapped',designation:'unclassified'});
      pub.facebookOwnershipVerifiedAtUtc=video.ownershipVerifiedAtUtc||video.previous?.facebookOwnershipVerifiedAtUtc||observedAtUtc;pub.nativeMetricName='fb_reels_total_plays';
      for(const [metricName,metricValue]of Object.entries(metrics)){const inserted=appendMetricSnapshot(draft,{publicationId:pub.publicationId,observationTimestampUtc:observedAtUtc,providerReportingTimestampUtc:null,source:FACEBOOK_REEL_SOURCE,metricName,metricValue,metricScope:'facebook_specific',qualityStatus:'provider_delayed',sourceReference:'graph:'+FACEBOOK_GRAPH_VERSION+':page:'+page.id+':video:'+video.videoId+':lifetime:fb_reels_total_plays',unit:metricName.includes('seconds')?'seconds':'count'});if(inserted.inserted)insertedSnapshots++;}
      if(!existing)discoveredPubs++;
@@ -200,12 +202,16 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
    result.status=collected.length?(held.length||budgetLimited?'partial':'success'):'no_observations';result.observedAtUtc=collected.at(-1)?.observedAtUtc||null;result.held=held;result.inventoryLimited=paginationLimited||budgetLimited;result.budgetLimited=budgetLimited;connectionStatus=null;
   }catch(e){connectionStatus=safe(e);result.status=e.status===429?'rate_limited':e.status===401?'auth_expired':'error';result.errorCategory=safe(e);result.retryAfterSeconds=e.retryAfterSeconds||null;}
   const done=new Date(clock()).toISOString();
-  await store.update(draft=>{
+  const checkpoint=await store.update(draft=>{
    const old=draft.checkpoints.facebook_graph||{},failed=!['success','partial','no_observations'].includes(result.status),failures=failed?(old.failures||0)+1:0;
    const seconds=failed?Math.min(21600,Math.max(result.retryAfterSeconds||0,300*2**Math.min(failures,5))):300;
-   draft.checkpoints.facebook_graph={...old,failures,lastRunUtc:done,lastResult:result,nextEligibleUtc:new Date(clock()+seconds*1000).toISOString()};
+   // Normal cadence starts with the collection, while provider failures retain
+   // their full delay from completion. The scheduler follows this saved due time.
+   draft.checkpoints.facebook_graph={...old,failures,lastRunUtc:done,lastResult:result,nextEligibleUtc:new Date(Date.parse(failed?done:started)+seconds*1000).toISOString()};
    draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:result.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
+   return draft.checkpoints.facebook_graph.nextEligibleUtc;
   });
+  result.nextEligibleUtc=checkpoint.result;
   return result;
  }
  function collect(options){if(!collecting)collecting=runCollect(options).finally(()=>{collecting=null;});return collecting;}

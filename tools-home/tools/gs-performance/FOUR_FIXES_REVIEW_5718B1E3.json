@@ -1,0 +1,141 @@
+{
+  "schema": "GS-Performance-Four-Fixes-Candidate-1",
+  "creator": "/root/polling_fix",
+  "observedAtUtc": "2026-12-16T06:37:11.824228+00:00",
+  "baseCommit": "6128ee610fe755858c418e658f96da0732e473bc",
+  "files": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+      "bytes": 24106,
+      "sha256": "d1a2f9099aa09dfb0289537abece54f2e958828c2243d5c9a3dba4e8891c3562"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-collectors.mjs",
+      "bytes": 24701,
+      "sha256": "c27b21e0598a5eb00382eaf07f86b2c3ea61bb657b03ebcc183de8340de9d74f"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-grid.mjs",
+      "bytes": 4110,
+      "sha256": "3cdbeb8940d06df45e68907cf551c091ab410547c30a2856a77634eba71080b6"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "bytes": 24727,
+      "sha256": "1af9a1f88a60a74a919081c02528af67746b541df411957ddf33325b7a717257"
+    },
+    {
+      "path": "tools-home/tools/gs-performance/live-grid.mjs",
+      "bytes": 12741,
+      "sha256": "051901a65435806c0e60cba347e3ab0205d463effa7bdc276c8a3881ebc8dbf0"
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-api.browser.mjs",
+      "bytes": 9066,
+      "sha256": "d7d0d56e4ba9881611af4ee34e4d63f9a54a3dd6aa49f37aa8621babae74d288"
+    }
+  ],
+  "changes": [
+    "Normal Meta due time is collection start plus300seconds; existing scheduler uses one adaptive timeout following durable Facebook due time after success, retaining ordinary checks during provider backoff. Single-flight, pause, stop/start and manual60second guard preserved.",
+    "Grid and web row contract marks excludedFromTotals and totalsExclusionReason from countedPublications; raw combined/unknown rows remain visible while All/filtered totals and Copy/Share exclude them.",
+    "Watch milliseconds permit finite nonnegative fractions; counts require nonnegative safe integers.",
+    "Known cached publication duration remains while actual24hour ownership verification still expires."
+  ],
+  "validation": {
+    "command": "node --test --test-reporter=dot tools-home/services/previewlock-api/gs-performance*.test.mjs",
+    "exitCode": 0,
+    "tests": 69,
+    "pass": 69,
+    "originalRuntimeRegression": {
+      "base": "6128ee610fe755858c418e658f96da0732e473bc",
+      "tests": 4,
+      "expectedFailures": 4,
+      "tapLog": "/tmp/gs-performance-polling-baseline5718/result.tap",
+      "tapLogSha256": "bdff1e3c523738e236379b78c98d2613e8eb50b28d09168ef0f420fbe19886e6"
+    },
+    "timerFixture": "Actual scheduled callbacks captured for both interval and one-shot implementations; in-memory provider responses and variable store latency; no real waits or credentials.",
+    "gitDiffCheck": "PASS",
+    "browser": "Fixture expanded for visible800000 combined row; All403875 and IG1300 totals; Copy/Share exclusions. Runtime NOT_RUN locally: Chromium wrapper lacks /usr/lib/chromium/chromium. Existing hosted CI required.",
+    "liveFacebook": "UNOBSERVED; no live provider calls or grant."
+  },
+  "independentNativeSourceReview": {
+    "reviewer": "/root/polling_fix",
+    "creator": "/root",
+    "files": [
+      {
+        "path": "tools-home/tools/gs-performance/android/app/src/main/java/com/grillsergeant/performance/PerformancePage.java",
+        "sha256": "4933761021525c1f12beaa307688e9248cc56a563f9f63d44bbddb2e15f9d07d",
+        "bytes": 14285
+      },
+      {
+        "path": "tools-home/tools/gs-performance/android/app/src/androidTest/java/com/grillsergeant/performance/FullAppAcceptance.java",
+        "sha256": "ee35bac55d5254352f1b2d1c80cea71bda8a69594a46bfc293ec6dea7fecc421",
+        "bytes": 8221
+      },
+      {
+        "path": "tools-home/tools/gs-performance/android/dist/build-receipt.json",
+        "sha256": "778dd18b58b563aef44c8a6be263efb63e6299cf604339c2096a983c9c2ab52a",
+        "bytes": 4815
+      },
+      {
+        "path": "tools-home/tools/gs-performance/android/dist/gs-performance-v3.apk",
+        "sha256": "8a01b590013161867e171f59f2b6ab8746a940a86c749163529958fb5615508b",
+        "bytes": 78227
+      },
+      {
+        "path": "tools-home/tools/gs-performance/android/dist/gs-performance-acceptance-v3.apk",
+        "sha256": "664c5d79c78465e861e2e2543dba2194583ed5f4d7f62d5aa3c75b3811e4d845",
+        "bytes": 45459
+      }
+    ],
+    "sourceAssessment": "PASS after corrected native export-note recheck; no unresolved source issue in reviewed scope.",
+    "manifest": "Every source/APK bytes and SHA256 independently matched build-receipt.json.",
+    "apkSignatures": "Both independently verified with apksigner, same certificate SHA2569ef29f36855158884ccd5dbcf69d6ec90920388fdb162593a76a8f8550d2973d.",
+    "baselineImage": "Viewed actual065225 full-app-failure.png. Full402575/+3628 and six columns visibly fit; image is baseline only.",
+    "minorIssue": "RESOLVED: Copy/Share conditionally includes combined/unverified exclusion explanation; IG clipboard fixture checks it.",
+    "limits": "Current APK emulator runtime and physical Samsung remain UNOBSERVED until actual CI/device evidence.",
+    "docReview": {
+      "path": "tools-home/tools/gs-performance/FACEBOOK_API_R3.md",
+      "sha256": "9dd34fdda1a68b68f496ab16126540da633a2470103fd56efd0e9a4ca4989064",
+      "bytes": 6461,
+      "result": "PASS: accurately distinguishes implemented code from actual Meta grant; adaptive timer and row-accounting contract match candidate."
+    }
+  },
+  "sideEffects": "No staging, commit, provider call, deploy, credential change, new worker or native-file edit by this creator.",
+  "revision": 2,
+  "previousReport": {
+    "path": "/workspace/scratch/ec061a97fb30/polling_fix_candidate_report.json",
+    "sha256": "3de0e7987d5e9bcfc0635a24ef49a46e5d26f2085af3a10b2ba70eff3a844d6c"
+  },
+  "coordinatedValidation": {
+    "actor": "/root",
+    "reportedResult": "Independent backend/web review and rerun69 performance plus all527 service tests PASS; child did not duplicate this full-suite run."
+  },
+  "parentIndependentReview": {
+    "reviewer": "GS-A0-20261215T143313000Z-5718B1E3",
+    "creatorOfReviewedBackend": "/root/polling_fix",
+    "result": "SOURCE_PASS_PENDING_HOSTED_ACCEPTANCE",
+    "observedAtUtc": "2026-12-16T06:38:02.946437+00:00",
+    "performanceTests": {
+      "pass": 69,
+      "fail": 0
+    },
+    "fullServiceTests": {
+      "pass": 527,
+      "fail": 0
+    },
+    "finalFacebookTestsAfterTestHarnessChange": {
+      "pass": 17,
+      "fail": 0
+    },
+    "review": "Inspected cadence/checkpoint/manual/backoff logic, row exclusions and frontend totals; actual fixture tests independently executed. Native source and package independently reviewed by polling_fix, which did not create them.",
+    "taskCompletionAccepted": false,
+    "remaining": [
+      "Hosted exact browser and Android runtime acceptance",
+      "Required owner Meta developer registration and terms, app setup and Page analytics authorization",
+      "Always-on hosting authority and actual service readback",
+      "Two real automatic Facebook observation cycles and visible grid/history readbacks",
+      "Physical Samsung acceptance remains separately unobserved"
+    ]
+  }
+}
