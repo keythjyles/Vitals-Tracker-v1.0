@@ -627,8 +627,8 @@
       "sourceOwner": "GS-A0-20261210T165610000Z-ECD0CD7D",
       "lastSurfaced": {
         "channel": "CURRENT_OWNER_CHAT",
-        "at": "2026-12-16T03:41:04.782Z",
-        "evidence": "Explained observed Meta registration/Terms requirement while continuing the release. No general build approval stop."
+        "at": "2026-12-16T09:02:35.074Z",
+        "evidence": "Explained automatic approval review requires explicit authorization for the Meta app secret transfer to the specific existing backend; exact secure-storage question pending."
       },
       "reporting": "Include in existing daily autonomy report until actual resolution or owner cancellation; no new timer.",
       "ref": "GS-PERF-FB-SOURCE-20261215-313DA3F8",
@@ -640,7 +640,7 @@
       "workContinuing": "Delivered ordinary R3 app with directAPI integration, sixcolumns, saveddata, manualRefresh, CopyShare and optionaloverlay; originalsource task parked onlyfor actualMetaowner/provider setup and verified sustainedruntime.",
       "nextCondition": "Actual authorized source fetch/import with exactsource/metric/time and independent durable readback; verify appfreshness/restart.",
       "resolutionRequires": "Actual successful sourcefetch/import and independently verified appfreshness, or explicit owner cancellation. Build, permission or cycle-complete label alone insufficient.",
-      "lastVerifiedAt": "2026-12-16T08:19:56.438Z",
+      "lastVerifiedAt": "2026-12-16T09:02:35.074Z",
       "currentImplementation": {
         "at": "2026-12-16T07:17:56.178Z",
         "actor": "GS-A0-20261216T023657000Z-313DA3F8",
@@ -655,13 +655,13 @@
         "codeOnlyState": "GS-PERFORMANCE-APP-RELEASE-20261216-313DA3F8 VERIFIED120; THISSOURCEBLOCKER remainsOPEN"
       },
       "currentProviderPrerequisite": {
-        "at": "2026-12-16T08:19:56.438Z",
-        "source": "Actual Meta for Developers registration dialog inspected07:15UTC",
-        "result": "OwnercompleteddeveloperregistrationandexplicitlyapprovedCreateappTerms; secureMeta reauthentication submitted; actualapp1473796108171899dashboardand validcallbackobserved. Appsource notconnectedyet.",
-        "action": "ResolveexactMeta broaderpermissiondecisionGS-PERF-META-INSIGHTS-SCOPE-20261216-313DA3F8, thenprivateappcredentialconfigurationandactualPageOAuth. Do not re-askregistration/Terms orrepeatappcreation.",
-        "decisionRef": "GS-PERF-META-DEVELOPER-20261215-313DA3F8",
+        "at": "2026-12-16T09:02:35.074Z",
+        "source": "Actual Meta usecase/settings and secure browserAuth in this chat",
+        "result": "Developerregistration/Terms/appcreation and exact broaderinsights scope approval completed. All five required permission metadata entries Ready for testing. Actual Page grant/metrics still absent.",
+        "action": "Resolve GS-PERF-META-SECRET-TRANSFER-20261216-313DA3F8 exact credential+destination approval, then private credential configuration, actual Page OAuth and first/twoautomatic5m observations. Do not re-ask resolved scope/terms/hosting.",
+        "decisionRef": "GS-PERF-META-SECRET-TRANSFER-20261216-313DA3F8",
         "sourceConfiguration": "Render audit found no Facebook/Meta app environment-variable names.",
-        "continuing": "ExistingR3app/signedAPK remainslive. Independentreviewcheckinggenuineexactmetricread-onlyalternatives; no unsupportedpermissionworkaround. Freehostingdecisionstillseparate/unapproved; no newnotifications/timer.",
+        "continuing": "Ordinary R3app/APK unchanged. Paid existing one-instance0.5c-512mb hosting verified. Current36d3 memory runtime preserved; no competing code rollout.",
         "existingOwnerDecisionRefs": [
           "GS-PERF-META-REGISTER-5718B1E3",
           "GS-PERF-LIVE-OWNER-5718B1E3",
@@ -682,20 +682,32 @@
           "pageGrantCreated": false,
           "appSecretTransferred": false,
           "appDomain": "gs-previewlock-api.onrender.com",
-          "appDomainSaved": true
+          "appDomainSaved": true,
+          "pagesManageEngagementReadyForTesting": true,
+          "pagesReadUserContentReadyForTesting": true
         },
         "permissionReview": {
           "action": "Add pages_manage_engagement inMeta PageAPIapp",
-          "outcome": "AUTO_REVIEW_REJECTED_NO_EFFECT",
+          "outcome": "RESOLVED_AFTER_ACTUAL_OWNER_RESPONSE_NORMAL_META_UI",
           "reason": "Permissionallowscreating/editing/deletingPagecomments beyondrequestedread-onlymetrics.",
           "primaryRequirement": "https://developers.facebook.com/docs/graph-api/reference/video/video_insights/",
           "dependencyReference": "https://developers.facebook.com/documentation/development/permissions",
           "decisionRef": "GS-PERF-META-INSIGHTS-SCOPE-20261216-313DA3F8",
-          "ownerAnswer": "PENDING",
-          "noBypass": true
+          "ownerAnswer": "APPROVED: Yes, all those thought approvals are approved. Please continue",
+          "noBypass": true,
+          "enabled": true
         },
-        "currentCheckpointRef": "improvement/changes/GS_PERFORMANCE_META_SETUP_R1_313DA3F8.json",
-        "checkinDeliveryRef": "GS-PERF-CHECKIN-UNVERIFIED-20261216-313DA3F8"
+        "currentCheckpointRef": "improvement/changes/GS_PERFORMANCE_META_SETUP_R2_313DA3F8.json",
+        "checkinDeliveryRef": "GS-PERF-CHECKIN-UNVERIFIED-20261216-313DA3F8",
+        "credentialTransferReview": {
+          "action": "Read revealed app1473796108171899 secret and save to existing https://gs-previewlock-api.onrender.com private backend encrypted storage",
+          "outcome": "AUTO_REVIEW_REJECTED_BEFORE_EFFECT",
+          "reason": "Exact credential and destination were not explicitly authorized",
+          "ownerAnswer": "PENDING",
+          "decisionRef": "GS-PERF-META-SECRET-TRANSFER-20261216-313DA3F8",
+          "form": "AppID filled/Appsecret blank; no save",
+          "noBypass": true
+        }
       }
     },
     {
