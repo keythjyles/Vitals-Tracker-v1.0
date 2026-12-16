@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 139,
+  "revision": 140,
   "activeChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1432,7 +1432,7 @@
       "problemRef": "ActualMetaOAuth permittedselectedPage but /me/accounts returned0. OfficialSep2023 Meta rule hidesbusinesslinkedPages without broaderbusiness_management. DocumentedexactPageGET is narrower candidate underexistingfivepermissions; mustproveactualPageidentity+ownedReelinsights beforebinding.",
       "observedAt": "2026-12-16T11:23:22.196Z",
       "leaseUntil": "2026-12-16T12:53:22.196Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1483,6 +1483,18 @@
             },
             "canaryTarget": "Pinned exact PR131 two-file source on existing five-scope grant configuration; backend change only, no new APK/scopes/env/timer/resource",
             "effectIntentRef": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-PR131-MERGE-ONCE: mark existing draft ready then expected-head squash merge [skip render]; verify resulting exact tree and main checks before one targeted GS deploy; no provider action until deployed readback"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-16T11:46:08.685Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+            "readbackRef": "Merged d333a3a817fe276418836c04249ff7419644824b exact tree501c45b0705ba12b9c8c7d22cf65719fbf69f389 and local two-file SHA256 manifest matched independent PR131 review b26b7e66; existing correct GS service/main/one0.5c-512mb instance independently re-read",
+            "executionRef": "Pinned f955 local focused27PASS; peer544service/49independent adversarial; all4 exact-head hostedPASS. Existing review is source-scope only; no actual Meta probe/binding claimed.",
+            "effectIntentRef": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8-DEPLOY-D333-ONCE: after all4 mainCI pass and current main/no existing matching deploy readback, trigger exactly one existing GS service. commit_ignored evt-dch7ips9v7es73eptfqg independently confirmed automatic suppressed. No env/scopes/APK/plan/timers/newresources changes. Fresh approved-settings OAuth only after LIVE exact deployed d333 and owner config readback."
           }
         }
       ],
