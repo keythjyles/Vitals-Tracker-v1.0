@@ -188,7 +188,7 @@
       },
       "GS-APP-CAPACITY-20261216-D885ED8E/owner-health": {
         "key": "GS-APP-CAPACITY-20261216-D885ED8E/owner-health",
-        "state": "SENDING",
+        "state": "DELIVERED_TO_OWNER_INBOX",
         "actorSessionId": "GS-A0-20261216T173033635Z-D885ED8E",
         "bodySha256": "437343b65304407eae2c76436ea4fb5ab3b6c427dcd9a40e701a7c72d68275ee",
         "subject": "Light cockpit is live — Android manual-refresh update",
@@ -197,7 +197,16 @@
         "exactReviewRef": "Private capacity-owner-email-review.json SHA52520fd946ffffa08e000d40e2aa9ca3ebf012358a99190f4ffd7fdabec6f013; actual draft/body/envelope readback verified unchanged",
         "scope": "Single owner-only status for NEW app capacity defect/current comparison repair, plus concrete existing-app Update step. Independent51sample1503.422sLIVEacceptance completed; no business feedback/release claim or new audience.",
         "privateEvidenceRef": "Existing AgentMail draft/Sent label gs-app-capacity-d885ed8e; private-recovery/capacity-owner-health-email.txt and private native receipts. Preserve original claim ownership.",
-        "reconcileBeforeRetry": true
+        "reconcileBeforeRetry": true,
+        "resultAt": "2026-12-16T19:27:28.815Z",
+        "recipientDelivered": true,
+        "oneProviderSend": true,
+        "actualProviderReceipt": {
+          "sentBodyPrefixVerified": true,
+          "nativeProviderReceiptSha256": "3c9da598326a558c4da49257970f3b7933a68ab81dcafdc6fbd64379eba0442c",
+          "privateRecipientInboxProofSha256": "78962c390126efe3b231ab8f3e3f6eebec7f2acaa3b172f76d77ca4882302cd0",
+          "privateEvidenceRef": "Existing AgentMail Sent label gs-app-capacity-d885ed8e and private Gmail original-message inbox proof. Raw recipient/body/provider IDs remain private."
+        }
       }
     },
     "commandDeliveryRecovery": {
@@ -1352,17 +1361,20 @@
     },
     {
       "ref": "GS-APP-CAPACITY-20261216-D885ED8E",
-      "status": "OPEN",
+      "status": "RESOLVED",
       "kind": "SERVICE_CAPACITY",
       "verifiedAt": "2026-12-16T18:44:48.202Z",
       "affectedOutcome": "Sustained Command availability and a lightweight current cockpit with meaningful movers; native app polls and growing historical JSON exceeded the512MiB service limit.",
       "evidence": "Render evt-dchd6pnf3r2c73bost90 confirmedanother512Mi OOM18:07:34.708Z after the first repair's bounded15-minute acceptance. Independent source diagnosis21a7d502 shows30s Android polling and full31,656,249B download/parse per sequential read. Owner screenshot12:07CT matches provider event.",
       "currentAction": "PR139 exacthead2e63d454/manifest16ce53dd:manualnative3.2,smallone-checkpointcockpit,boundedlatest-counteractivefile/read-onlyarchive,streamingparse,capacityadmissionandlocalusagepage. Local608PASS,independent13current/capacityPASS,12real-sizeupdates+120cockpitreads withconstant2843metrics and0deferrals. HostedCIandindependentreviewinprogress;notyetdeployed.",
       "ownerActionNow": "No new approval or spending is missing. A correctly signed Android update will require the phone's normal Update step after release; physicalSamsung behavior is not yet observed.",
-      "nextAction": "Completeexactreviewandhostedchecks;targetexistingRenderGSserviceonly,verifycurrent-filemigrationagainstthefinaldrainedarchive revision,showactualmemory/read/writeandtwonormalcollectioncycles;preserveoriginalclaims/unrelatedmailblocks.",
+      "nextAction": "Existingboundedhealthchecksuse/api/service-healthandcurrent-state/cockpitpaths; maintainonecurrentcomparisonandpreservearchive. ApplythephysicalphoneUpdatewhenownerdoesit. RankLOWtelemetrywording/counterprecisionasroutinefuturepolishwithoutreopeningmaterialsourceacceptance.",
       "resolutionRequires": "Exactreviewedruntime,actualsource/currentcheckpointreadbacks,finalarchivecutoverreconciliationandrepresentativelivecapacityacceptance. Configurationoronlyaaliveendpointdoesnotresolve.",
-      "lastObservedAt": "2026-12-16T18:44:48.202Z",
-      "sourceSessionId": "GS-A0-20261216T173033635Z-D885ED8E"
+      "lastObservedAt": "2026-12-16T19:27:28.815Z",
+      "sourceSessionId": "GS-A0-20261216T173033635Z-D885ED8E",
+      "resolvedAt": "2026-12-16T19:27:28.815Z",
+      "resolutionEvidence": "Exactmanifest91e484/mainf0e7d1ce/tree034fcc96deployedonexistingGSdep-dchdta29lscs73c1kjk0; independent25minutereceipt6d715da8saved40660b58andexactreadback.51/51HTTP200,sameboot,noOOM/restart/error/deferral/checkpointfailure; normalunforcedupdatesadvance,active2843metrics/max1pergroup,archivefinalRev matchesmigration. LiveCommandcheckin/handoffactuallysaved+readback. Reviewedownerhealthemailsole-sendnowmatchedinGmailINBOX.",
+      "resolutionScope": "App-drivenfullhistoryreloadandper-cyclehistoricalgrowthrepairedbycurrentcomparisonmodelandcapacityguard; boundedlivewindowverified. Physicalphone3.2Updateandseparateoriginalmail/claimlimitsremainOPEN."
     },
     {
       "ref": "GS-ANDROID-MANUAL-UPDATE-20261216-D885ED8E",
