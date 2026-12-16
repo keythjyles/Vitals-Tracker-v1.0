@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 927,
+  "revision": 928,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31659,7 +31659,7 @@
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "nativeRunId": "a2cc1104-f330-8324-ae55-3c4652e2b37c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T02:41:38.619Z",
       "claimTimeBasis": "Observed live Command read; actual commit time separate",
       "leaseUntil": "2026-12-16T03:01:38.619Z",
@@ -31676,7 +31676,108 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Existing 20:00 community pass and accessible release monitor; preserve all holds, foreground claims and uncertain effects."
+      "scope": "Existing 20:00 community pass and accessible release monitor; preserve all holds, foreground claims and uncertain effects.",
+      "completionTimeBasis": "Post-claim scheduler read and immutable check-in request verified; exact completion time unobserved",
+      "result": "Accessible release monitoring verified 15 disabled drafts /31 pending targets, zero enabled and zero registered approvals. Evening community window blocked by missing native controls; no attempts or new confirmed actions.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 16,
+        "held": 15,
+        "priorPublished": 1,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED"
+      },
+      "community": {
+        "localDate": "2026-12-15",
+        "window": "20:00",
+        "replies": "BLOCKED_NATIVE_CONTROL",
+        "likes": "BLOCKED_NATIVE_CONTROL",
+        "invitations": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "Actual advertised tool namespaces and action names; no supported native FB comment/reply/Like/invite/pin or CUA",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "b8cdbaaf1aa2ac06b9a0f8a006d262892fd9257d",
+          "job": 153106999453,
+          "rev": "01662b733d64f5f0000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "sharedOperations": "Direct Docs text read returned 1965 indexed paragraphs; applicable release sections reviewed; Trash/write/full audit unverified."
+      },
+      "originalActorReceipt": {
+        "ledgerBlob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "recordedGrandTotals": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "minimumInvitations": 5460
+        },
+        "activityCutoff": "2026-12-15T05:20:20.278Z",
+        "email": "OWNER_INBOX_VERIFIED per signed original actor",
+        "pendingUncertainInvitationsExcluded": 5
+      },
+      "recovery": {
+        "coordinatorRunId": "0b508c0d-fba4-8328-8f46-083bf478e8ff",
+        "status": "completed",
+        "ownRecoverySlotState": "BLOCKED",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "86b1dbf359e3719946762711172e76d368a99a24",
+        "activeChange": null,
+        "realUse": "Applied exact release gate, reconciled prior receipt, reproduced native binding gap, used direct Docs indexed text read; no unreviewed or competing change."
+      },
+      "priorReceipt": {
+        "eventId": "distribution-checkin-20261216-013700",
+        "savedEventObserved": true,
+        "lastCheckin": "2026-12-16T02:04:51.053Z",
+        "evidenceJob": 153106999453
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261216-023700",
+        "commit": "0e5761d869f52b9ec10192947cfc512f81e5d34b",
+        "blob": "1c45f5473763dbb7a9af34790c6576e9be569610",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator demonstrate authenticated native controls; preserve all holds and exact exclusions; reconcile current board receipt before retry."
     }
   },
   "dispatches": {
