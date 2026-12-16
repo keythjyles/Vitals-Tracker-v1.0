@@ -213,6 +213,35 @@ test('manual and scheduled calls share a single provider collection; successful 
  f.advance();f.setMode('rate_limited');const error=await f.source.collect();assert.equal(error.status,'rate_limited');assert.ok(!JSON.stringify(error).includes(pageToken));const after=f.calls.length;
  f.advance(60000);assert.equal((await f.source.collect({force:true})).status,'skipped_checkpoint');assert.equal(f.calls.length,after);assert.equal(performanceGrid(await f.store.read(),f.now()).rows[0].qty,120);
 });
+
+test('optional evidence rejection cannot prevent consecutive durable Facebook collections',async t=>{
+ const f=fixture();await f.connect();let imports=0;const errors=[];
+ t.mock.method(console,'error',(...args)=>errors.push(args.join(' ')));
+ const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,evidence:{async readInbox(){imports++;throw Error('isolated import outage');}},env:{},clock:()=>Date.parse(f.now())});t.after(()=>scheduler.stop());
+ await scheduler.start();await nextTurn();f.setViews(150);await timers.fire();f.setViews(200);await timers.fire();
+ const s=await f.store.read();assert.deepEqual(s.metricSnapshots.filter(x=>x.metricName==='views').map(x=>x.metricValue),[100,150,200]);
+ assert.equal(imports,3);assert.equal(timers.pending.size,1);assert.equal(errors.length,3);assert.ok(errors.every(x=>x==='GS Performance optional evidence import unavailable'));
+});
+
+test('a pending optional evidence import has one flight and cannot hold the Facebook timer',async t=>{
+ const f=fixture();await f.connect();let imports=0,release;const gate=new Promise(resolve=>{release=resolve;});
+ const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,evidence:{async readInbox(){imports++;return gate;}},env:{},clock:()=>Date.parse(f.now())});t.after(()=>{release([]);scheduler.stop();});
+ let ready=false;const initial=scheduler.start().then(()=>{ready=true;});await nextTurn();
+ if(!ready){release([]);await initial;assert.fail('optional import held the foreground scheduler');}
+ f.setViews(150);await timers.fire();f.setViews(200);await timers.fire();
+ const s=await f.store.read();assert.deepEqual(s.metricSnapshots.filter(x=>x.metricName==='views').map(x=>x.metricValue),[100,150,200]);assert.equal(imports,1);assert.equal(timers.pending.size,1);
+ release([]);await nextTurn();await nextTurn();
+});
+
+test('a pending legacy provider cannot hold Facebook cadence or start overlapping optional cycles',async t=>{
+ const f=fixture();await f.connect();let checks=0,release;const gate=new Promise(resolve=>{release=resolve;});
+ const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,youtubeAccess:{async status(){checks++;await gate;return {credentialStored:false};}},env:{},clock:()=>Date.parse(f.now())});t.after(()=>{release();scheduler.stop();});
+ let ready=false;const initial=scheduler.start().then(()=>{ready=true;});await nextTurn();
+ if(!ready){release();await initial;assert.fail('legacy provider held the foreground scheduler');}
+ f.setViews(150);await timers.fire();f.setViews(200);await timers.fire();
+ const s=await f.store.read();assert.deepEqual(s.metricSnapshots.filter(x=>x.metricName==='views').map(x=>x.metricValue),[100,150,200]);assert.equal(checks,1);assert.equal(timers.pending.size,1);
+ release();await nextTurn();await nextTurn();
+});
 test('missing metrics and foreign shared video remain unknown and never insert fake zeroes',async()=>{
  for(const mode of ['empty','foreign_video']){const state=emptyState();upsertPublication(state,{publicationId:'saved',platform:'facebook',platformAccountId:'prior',nativePublicationId:'unmapped',publicationTitle:'Last saved video'});appendMetricSnapshot(state,{publicationId:'saved',source:'screenshot_ocr',metricName:'views',metricValue:402575,metricScope:'facebook_specific',observationTimestampUtc:'2026-12-15T19:00:00Z'});const f=fixture({state});await f.connect();f.setMode(mode);const result=await f.source.collect();assert.equal(result.status,'no_observations');assert.equal((await f.store.read()).metricSnapshots.length,1);assert.equal(result.insertedSnapshots,0);assert.equal(performanceGrid(await f.store.read(),f.now()).rows[0].qty,402575);}
  const f=fixture();await f.connect();f.setMode('optional_missing');assert.equal((await f.source.collect()).status,'success');assert.equal(performanceGrid(await f.store.read(),f.now()).rows[0].qty,100);
