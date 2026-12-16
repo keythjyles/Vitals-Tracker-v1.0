@@ -1,0 +1,118 @@
+{
+  "schema": "GS-Owner-Delivery-Draft-Independent-Review-1",
+  "atUtc": "2026-12-16T14:16:01.832218+00:00",
+  "reviewId": "GS-PERF-OWNER-DRAFT-REVIEW-20261216-88C466E8",
+  "status": "PASS_EXACT_DRAFT_CONTENT__SEND_ONLY_AFTER_EXISTING_HOSTED_APK_GATE",
+  "scope": "Read-only independent review of the existing unsent draft. The reviewer did not create or edit the draft and has no send task.",
+  "intentReference": "GS-PERF-LIVE-API-DELIVERY-20261216-313DA3F8",
+  "draft": {
+    "inboxId": "grillsergeant@agentmail.to",
+    "draftId": "88c466e8-1e92-469b-b881-907872502f4f",
+    "to": [
+      "kjiles71@gmail.com"
+    ],
+    "cc": [],
+    "bcc": [],
+    "subject": "GS Performance Monitor — your Facebook API app is live",
+    "createdAt": "2026-12-16T12:50:40.909Z",
+    "updatedAt": "2026-12-16T12:50:40.909Z",
+    "labels": [
+      "draft",
+      "gs-product-delivery",
+      "gs-performance-live-api"
+    ],
+    "sendAt": null,
+    "sendStatus": null,
+    "snapshotPath": "/workspace/scratch/f63b6c308200/GS_Performance_Owner_Delivery_Draft_88c466e8.json",
+    "snapshotSha256": "e2c6f2f96918dd686cac8484e7e3943b77762d5b68c519298baabec161a934a7",
+    "textUtf8Sha256": "7134b17741e21279f0cf4ca05748440978adad6d69c0e60822b0ed2c7cad3e80",
+    "exactReviewEnvelopeSha256": "1440dc2d0f58c81ba3543ea4a1f90ddd93183a77579afe82e05834c1e8e1fa16",
+    "hashEncoding": "UTF-8 compact JSON of inboxId,draftId,to,cc,bcc,subject,text,html,attachments,replyTo,inReplyTo,sendAt in that order; absent optional values normalized as shown; no newline"
+  },
+  "links": [
+    {
+      "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/",
+      "result": "PASS_EXACT_EXPECTED_HTTPS_ROUTE",
+      "liveAvailabilityProbePerformed": false
+    },
+    {
+      "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/android/install.html",
+      "result": "PASS_EXACT_EXPECTED_HTTPS_ROUTE",
+      "liveAvailabilityProbePerformed": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "Recipient and delivery state",
+      "result": "PASS",
+      "basis": "Actual draft has only kjiles71@gmail.com, the parent-verified owner address; no CC/BCC/attachments, sendAt or sendStatus. Draft label is present."
+    },
+    {
+      "check": "API is live; about-five-minute collection",
+      "result": "PASS",
+      "basis": "Independent actual R5 acceptance binds release16c399 and both149-row automatic cohorts. Starts were302.832seconds apart; draft promises no exact300-second or uninterrupted service guarantee."
+    },
+    {
+      "check": "Automatic saved-data loading, FB selector, Refresh, Copy and Share",
+      "result": "PASS",
+      "basis": "Actual native release review verifies the native table/filter/Copy/Share behavior; the draft says Refresh requests a pull, without guaranteeing an immediate new provider observation during a minimum interval or backoff."
+    },
+    {
+      "check": "Existing sign-in and one-time app setup; optional overlay",
+      "result": "PASS",
+      "basis": "Uses the established owner/device connection flow and leaves overlay optional. It does not claim physical Samsung installation or perpetual pairing has been tested."
+    },
+    {
+      "check": "Metric meaning, delay and scope",
+      "result": "PASS",
+      "basis": "Correctly identifies Facebook Reel plays including replays and provider reporting delay. It makes no complete-historical-inventory, invented count, combined-platform or exact aggregate-velocity claim."
+    },
+    {
+      "check": "Signature, authority and privacy",
+      "result": "PASS",
+      "basis": "Signed exactly GS00. No credentials, Page token, setup key, unrelated data, spending request or redundant owner-approval stop appears."
+    }
+  ],
+  "evidenceIndependentlyReadAndHashMatched": [
+    {
+      "path": "/workspace/scratch/f63b6c308200/GS_Performance_R5_Two_Auto_Cohorts_Independent_Acceptance.json",
+      "sha256": "4e997ec6ce6fff67920e2cba7d3ddcaa761e0c5f08321d28e51f3e7506120ea7",
+      "scope": "Actual live API source/cadence and same-cohort math acceptance; historical completeness stays limited."
+    },
+    {
+      "path": "/workspace/scratch/f63b6c308200/GS_Performance_Native_R4_Final_Runtime_Independent_Review.json",
+      "sha256": "65f642eedca66ea46e423b16944de2a838482e9b38dfe7d9fc96d3a44c40a397",
+      "scope": "Exact native3.1/code4 cc086 app and b037 acceptance APK, actual320dp/360dp runtime and overlay checks; physical Samsung remains unobserved."
+    }
+  ],
+  "requiredExistingSendGate": {
+    "source": "Parent task, not a new approval requirement",
+    "status": "NOT_CLEARED_BY_THIS_DRAFT_REVIEW",
+    "beforeSend": [
+      "Required main CI success and targeted GS hosting deployment",
+      "Actual final hosted app download readback matching reviewed production APK SHA256cc08645948bd8b7c8c1e50cbeb0f7cc7072483ad6289b23c51bce9e47d33957e and78227bytes",
+      "Recheck same draft content/recipient fingerprint and reconcile send state before the one authorized send"
+    ],
+    "exactDraftOnly": true,
+    "sendOnce": true,
+    "ownerReapprovalRequiredByReview": false
+  },
+  "unresolvedTextDefects": [],
+  "limits": [
+    "This is a draft-content/envelope review, not a delivery receipt.",
+    "No new live URL, API, Android, physical-phone or hosted-APK verification was performed by this reviewer.",
+    "Recipient ownership was supplied by the parent; the exact recipient list was independently read from AgentMail."
+  ],
+  "effects": {
+    "agentMailCalls": [
+      "get_draft"
+    ],
+    "emailChanges": false,
+    "externalSendPerformed": false,
+    "scheduledSendCreated": false,
+    "localWritesOnly": [
+      "/workspace/scratch/f63b6c308200/GS_Performance_Owner_Delivery_Draft_88c466e8.json",
+      "/workspace/scratch/f63b6c308200/GS_Performance_Owner_Delivery_Draft_Independent_Review_R1.json"
+    ]
+  }
+}
