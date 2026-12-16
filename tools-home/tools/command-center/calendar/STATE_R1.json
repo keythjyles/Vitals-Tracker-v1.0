@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 916,
+  "revision": 917,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31281,7 +31281,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T01:49:54.534Z",
       "leaseUntil": "2026-12-16T02:09:54.534Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261215",
@@ -31314,7 +31314,7 @@
         "started": "2026-12-16T01:49:54.534Z",
         "title": "GS05 private Metricool source 20261216T014954534Z",
         "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
-        "status": "PREPARED",
+        "status": "VERIFIED",
         "providerQueries": [
           "facebook",
           "instagram"
@@ -31324,6 +31324,67 @@
         "coordinatorSlot": "2026-12-16T01:17:58Z",
         "state": "BLOCKED",
         "dispatchAttempted": false
+      },
+      "completedAt": "2026-12-16T01:50:51.544Z",
+      "sourceReceipt": {
+        "documentId": "1s31HioIsVFTc9PYVLBYgmH9D28yY4Cs_CfUdzxqAkso",
+        "title": "GS05 private Metricool source 20261216T014954534Z",
+        "revision": "AIABs5805c6vTZSPPh-C-nWO0-awY9o8MnrSIEFFxnEIeU2DzIePzpmHaHSjUsTO1l02-mNrJ1a1NSPleFv1W1iaZzD7_2gFfM5j-3qMc38",
+        "started": "2026-12-16T01:49:54.534Z",
+        "observedAt": "2026-12-16T01:50:20.180Z",
+        "retrievedAtUtc": {
+          "facebook": "2026-12-16T01:50:19.088Z",
+          "instagram": "2026-12-16T01:50:20.180Z"
+        },
+        "rows": {
+          "facebook": 0,
+          "instagram": 164
+        },
+        "queryCount": 2,
+        "bytes": 55662,
+        "sha256": "b443ed4c210061cf67862c294ec5e81870a87e7406898dc6079ed07edbdd59c9",
+        "hashSelfTest": true,
+        "exactReadback": true,
+        "privateOwnerParentVerified": true
+      },
+      "sourcePreservationStatus": "VERIFIED",
+      "performance": {
+        "platform": "instagram",
+        "metric": "IGRE23",
+        "matched": 164,
+        "currentQty": 89742,
+        "matchedPrior": 89742,
+        "gain": 0,
+        "elapsedObservationMinutes": 61.12531666666667,
+        "vpm": 0,
+        "rawResponsesUnchanged": true,
+        "limit": "Provider freshness unknown; FB no rows is not zero audience."
+      },
+      "improvementAdoption": {
+        "stateBlob": "9a78a0254919d2b7766bccd485381cb21e0273d6",
+        "revision": 107,
+        "activeChange": null,
+        "actualUse": "Current instructions and methods read; prior original method-use/check-in receipts reconciled on actual job logs and board. No assigned production review; improvement revision107 read with no active change. Applied private delivery readback and exact prior publication matching; unchanged provider responses reproduce freshness limitation. Avoidable owner work: provider discrepancy stays with current owners, not owner screenshot transfer. Final state CAS conflict reconciled against fresh blob without repeating provider effects."
+      },
+      "sharedOperations": {
+        "status": "FULL_TEXT_READ_NO_WRITE",
+        "paragraphs": 1965
+      },
+      "result": "Mapped FB/IG source collected once per platform, private native source text/hash and sole owner/direct parent verified; prior original receipts independently verified. No claim of live tracker ingestion.",
+      "blockers": [
+        "Facebook Reel coverage, native freshness, tracker intake, independent delivery review, protected Shared Operations write and native advertising suspension remain unverified."
+      ],
+      "nextCondition": "Existing owners reconcile native coverage/freshness, tracker intake, independent review and native ad hold. No repeat observation or new permission.",
+      "providerEffects": {
+        "analyticsQueries": 2,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "methodUseEvent": "gs05-calendar-method-use-20261216-014700",
+        "checkinEvent": "gs05-calendar-checkin-20261216-014700",
+        "delivery": "PREPARED"
       }
     }
   },
