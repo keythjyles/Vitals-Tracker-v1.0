@@ -587,7 +587,7 @@
     },
     {
       "ref": "GS-COMMAND-ALWAYS-ON-COMPUTE-20261215-E26B55E3",
-      "status": "OPEN",
+      "status": "RESOLVED",
       "kind": "PROVIDER_FREE_COMPUTE_AVAILABILITY_AND_OWNER_SPENDING_DECISION",
       "recordedAt": "2026-12-15T15:54:06.434Z",
       "blockedResult": "Remove intentional idle spin-down from the existing GS Command backend; this alone never guarantees continuous provider/ChatGPT/mail execution.",
@@ -602,7 +602,10 @@
         "channel": "CURRENT_OWNER_CHAT",
         "at": "2026-12-15T15:54:06.435Z",
         "evidence": "Currentprogress explainsfreeidlelimit andpublished7USDbase, paiddecisionpreparing; no upgradeexecuted."
-      }
+      },
+      "resolvedAt": "2026-12-16T08:28:58.17545Z",
+      "resolutionSourceSessionId": "GS-A0-20261215T143313000Z-5718B1E3",
+      "resolutionEvidence": "Owner completed actual Render subscription confirmation. Provider get_service and authenticated Compute UI independently confirm existing srv-dberk21srm7s73d4kqr0 plan0.5c-512mb, 0.5CPU/512MB, one instance, $7/month. Plan eventevt-dch4ninvmjds739av86g and automatic deploydep-dch4n12vcj2c739t187g LIVE08:28:58Z. Command receipts gs-perf-hosting-live-5718b1e3-1797409831443/run49753968291 and gs-perf-hosting-resolved-5718b1e3-1797409853484/run49754035153 persisted/readbackverified plus public receipts. Runtime memory incident is tracked separately; always-on does not guarantee every provider/ChatGPT execution."
     },
     {
       "ref": "GS-LIMIT-CLIPPER-CI-DEPENDENCY-20261215-49605139577",
@@ -731,6 +734,25 @@
       "reporting": "IncludeineveryexistingDAILYautonomyreportuntilactualresolution/ownercancellation; no newnotificationtimer.",
       "evidenceRef": "improvement/changes/GS_PERFORMANCE_META_CHECKIN_UNVERIFIED_R1_313DA3F8.json",
       "retryPerformed": false
+    },
+    {
+      "ref": "GS-MEMORY-SNAPSHOT-20261216-5718B1E3",
+      "status": "OPEN",
+      "recordedAt": "2026-12-16T08:47:27.814Z",
+      "sourceOwner": "GS-A0-20261215T143313000Z-5718B1E3",
+      "kind": "RUNTIME_MEMORY_PRESSURE",
+      "blockedResult": "Verify the existing approved512MiB GS server remains healthy after mitigating concurrent catalog-load memory amplification.",
+      "evidence": "Owner Render alert and provider OOM512Mi eventevt-dch4npnf3r2c73be54d0 at08:29:26Z; automatic recovery08:29:27Z. Exactb312 synthetic8caller5.60MBcatalog burst performed8reads and peak185.6MiB. Independently reviewed minimal candidate04878cb4 reduces it to1read/125.5MiB. Actual OOM allocation attribution remains unproven.",
+      "ownerOrProviderAction": "No new owner permission or paid upgrade needed for this bounded repair. GS00 is deploying exact independently reviewed PR129 through existing service only; preserve approved$7plan and other resources.",
+      "workContinuing": "Meta setup and actual Page grant remain with peer313 under its exact now-recorded owner scope approval. Existing app, history and schedules retained.",
+      "nextCondition": "Exact reviewed deploymentLIVE, representative public reads/health/protectedfiles verified, >=15min provider memory/restart observation. Escalate only actual recurrence or demonstrated remaining capacity limit.",
+      "resolutionRequires": "Observed bounded mitigation deployment and required stability readbacks; preserve historical event and honest unknown causal attribution. Do not claim universal512MiBcapacity.",
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "at": "2026-12-16T08:47:27.815Z",
+        "evidence": "Owner alert acknowledged; measured single-flight repair and independent test results reported in current chat."
+      },
+      "reporting": "Include while unresolved in existing DAILY autonomy report; no new timer."
     }
   ],
   "capabilityLimits": [
