@@ -1,0 +1,116 @@
+{
+  "schema": "GS-Independent-Source-Review-1",
+  "reviewRef": "GS-PERFORMANCE-GRANTED-PAGE-PROOF-PR131-5718B1E3",
+  "reviewer": {
+    "agent": "/root/memory_review",
+    "role": "Temporary foreground independent code reviewer",
+    "independentOfCreator": true,
+    "persistentWorkerCreated": false
+  },
+  "result": "PASS_SOURCE_SCOPE",
+  "readiness": "The corrected exact two-file candidate is ready for the existing source owner to continue the ordinary reviewed release workflow after current ownership and CI checks.",
+  "reviewCompletedAtUtc": "2026-12-16T11:31:30.806Z",
+  "candidate": {
+    "repository": "keythjyles/Vitals-Tracker-v1.0",
+    "pullRequest": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/131",
+    "observedPullRequestState": "open draft",
+    "baseCommit": "4db6f266536fca1f6e69dcbb1ed0a4c50c4df700",
+    "headCommit": "f955ac4d8aacb9f750e860de86d9f35682310997",
+    "headTree": "501c45b0705ba12b9c8c7d22cf65719fbf69f389",
+    "remoteIdentityVerification": "Connected GitHub app independently returned the exact PR head/base, Git commit tree, and both head-ref source blobs. Each remote blob SHA equals git hash-object of the local reviewed bytes.",
+    "localCheckoutHeadAtReview": "08172620e7434bdd82bb526dbc50b035cdf0ec37",
+    "localCheckoutNote": "The numeric-ID correction was present as local working-tree edits. Review is bound to the exact corrected file manifest and independently matched remote PR head blobs, not to the older local checkout HEAD.",
+    "manifestDefinition": "SHA256 of compact JSON array [{path,bytes,sha256},...] in the displayed order, UTF-8",
+    "manifestSha256": "b16266f311eb62e8267bf3abf65b47cc3323fd87158380d3c145c2ec05da9076",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "bytes": 28898,
+        "sha256": "6d3566eee935e07c80a2a9327cace1a3df88ca9e7de9d2c565b3511e06990e15",
+        "gitBlobSha": "5021f9fe029cac7e3f513d26a505aa05dc0625d7"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "bytes": 34744,
+        "sha256": "9b91c0c496712c215d3b15e025f220903467f37558d268c03b13bb263ffe5a12",
+        "gitBlobSha": "b658e30e2e307a73d0cebd88f06c2dbd3385e101"
+      }
+    ]
+  },
+  "resolvedFindings": [
+    {
+      "ref": "PR131-GRANULAR-NUMERIC-TARGETS",
+      "severity": "MEDIUM",
+      "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+      "originalSourceSha256": "dc63740653793c496d66e4295d3f3b284a7d273cc25f4313af508bf6dac41ef2",
+      "defect": "The original new granular target parser accepted string IDs only, whereas Meta documents target_ids as an optional integer array. An otherwise valid losslessly representable numeric Page ID failed before any direct Page request.",
+      "actualReproduction": "An in-memory fixture using Number('61595288664671'), which is a safe integer, returned facebook_granted_page_unverified with zero direct Page requests.",
+      "correction": "Only nonnegative safe integer numbers are normalized to decimal strings, then pass the existing strict numeric-ID validator. Intersections use canonical string IDs. Unsafe, fractional, negative, malformed and ambiguous targets remain rejected.",
+      "recheck": "Independently passed the corrected focused suite and synthetic all-numeric, mixed numeric/string, and duplicate numeric/string target cases; each selected the exact fixture Page and issued one direct Page request. Unsafe/fractional/malformed targets failed closed."
+    }
+  ],
+  "outstandingMaterialFindings": [],
+  "independentValidation": {
+    "focusedTests": {
+      "command": "node --test --test-reporter=dot tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "passed": 27,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "expandedAdversarialHarness": {
+      "execution": "In-memory Node module using the actual test fixture prefix and corrected local module; no source or test file was written and no provider request was made.",
+      "passedCases": 49,
+      "failedCases": 0,
+      "exitCode": 0,
+      "sourceHashesStableBeforeAfter": true,
+      "completedAtUtc": "2026-12-16T11:29:08.671Z",
+      "coverage": [
+        "Provider permission denial and rate-limit responses reject the connection, redact synthetic provider secret text, preserve no probe snapshots, and consume the OAuth callback before any retry.",
+        "Boolean/null/negative/fractional/unsafe/malformed analytics values, duplicate or null rows, oversized value lists, and invalid timestamps cannot establish analytics proof.",
+        "Unsafe integer, fractional, negative, non-ID, foreign, conflicting, empty and ambiguous targets cannot trigger an unapproved Page query.",
+        "Invalid app/type/user/validity/scopes/expiry and excessive granular-scope/target lists reject before requesting a Page token.",
+        "Lossless numeric, mixed numeric/string and duplicate-equivalent IDs normalize and intersect to exactly one Page.",
+        "A successful zero-valued analytics probe imports no Reel quantity, persists an encrypted connection, and survives a source restart.",
+        "Synthetic encrypted private state was independently decrypted with the synthetic fixture key: tasks remains an empty array; analysisProof contains only the exact provider_authorized_insights kind, Page ID, metric, period, Graph version and verification timestamp. Raw probe values are absent and the proof is not exposed by returned status.",
+        "The synthetic request trace contains no business enumeration or assigned_users call."
+      ]
+    },
+    "scopeChecks": {
+      "onlyTwoTrackedFilesDifferFromBase": true,
+      "remotePullRequestChangedFiles": 2,
+      "memoryFixSourceSha256": "0956b75be1611cb6f098e9464dfbb9b53dc4ed4ecf24b9473b71915726742adb",
+      "memoryFixTestsSha256": "2516225bc2d72eecb7c98b0a97fc5c5a40ffd3aebdf1e2b5f1fb5c8938fd071d",
+      "existingMemoryFixPreserved": true,
+      "sourceBehaviorInspection": [
+        "Fallback runs only after an actually empty accounts inventory. An explicit rejected accounts task cannot use the fallback.",
+        "Existing five required scopes, one-use cookie-bound callback, encrypted grant storage, CAS checks, expected-Page binding and collector behavior remain intact.",
+        "Exactly one explicit granular target intersection is required, followed by matching direct Page response, matching Page-token identity, and a nonempty correctly shaped authorized Page Insights response.",
+        "No ANALYZE task is fabricated; private capability evidence uses a separate proof kind. The aggregate Page authorization probe is never written as a Reel metric.",
+        "No source edits were made by the reviewer. Only this requested review JSON was created. No merge, provider mutation, OAuth action, credential retrieval, plan change, schedule or worker creation was performed."
+      ]
+    },
+    "creatorReportedValidationNotIndependentlyRepeated": {
+      "fullServiceTestsPassed": 544,
+      "fullServiceSuiteRerunByReviewer": false,
+      "hostedChecksVerifiedByThisReview": false
+    }
+  },
+  "primarySources": [
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/debug_token/",
+      "verifiedRequirement": "The same-app app token may inspect the input token; metadata includes app/type/validity/scopes/expiry/user and granular targets. target_ids is documented as optional int[]. Targets may be omitted when a permission applies to all."
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/page/insights/",
+      "verifiedRequirement": "Current v27 Page Insights requires a Page token requested by a person able to perform ANALYZE, plus read_insights and pages_read_engagement. page_media_view supports day. Pages must meet the documented Insights availability threshold, and many metrics update daily."
+    }
+  ],
+  "interpretation": "Using a successful exact-Page protected analytics read as provider-authorized capability evidence is an inference from Meta's documented enforced requirements, not a Meta-published fallback recipe or an assertion of an accounts-edge task value.",
+  "limits": [
+    "All runtime requests in this independent code review used synthetic fixtures. No actual Meta debug_token metadata, direct Page token, consent result, Page Insights response, grant persistence or Reel metric collection was retrieved or executed.",
+    "This PASS covers exact corrected source and tests only. It does not establish that Meta will return the necessary explicit granular targets or a usable Page Insights row for the real connection.",
+    "Deployment, real Page binding, live provider freshness and two actual consecutive automatic five-minute collection/grid receipts require separate observed acceptance by the existing release owner.",
+    "No new live resource-stability or universal 512MB-capacity claim is made. The earlier reviewed memory fix is preserved by source hash.",
+    "No UI, phone crop, audio or animation changed in this two-file backend candidate; those platform experiences were not re-tested in this source review."
+  ]
+}
