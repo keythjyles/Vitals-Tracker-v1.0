@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "event": {
+    "id": "command-app-capacity-investigation-20261216-d885ed8e",
+    "type": "checkin",
+    "status": "ACTIVE",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS-A0-20261216T173033635Z-D885ED8E | Resumed at owner's request to examine Android app traffic and implement early capacity protection. Source shows foreground saved-data polling every30s; widget endpoint reloads full approximately32MB append-only state per sequential poll. The first exact repair reduced concurrent amplification but Render now records another512Mi OOM on the same repaired instance at18:07:34.708Z. Prior15-minute acceptance remains historical and does not establish sustained recovery. Investigating lightweight projections, memory admission and accessible warning telemetry under the unchanged service/plan.",
+    "blockers": "No new owner approval needed for this authorized system repair. Existing unrelated private-claim/Drive-Trash limits remain open; no duplicate send, release or worker wake is attempted.",
+    "nextAction": "Claim one reviewed capacity repair, reproduce sequential app load, implement bounded read-only projections plus capacity guard and monitor, independently review exact version, test and deploy only existingGS Render service."
+  }
+}
