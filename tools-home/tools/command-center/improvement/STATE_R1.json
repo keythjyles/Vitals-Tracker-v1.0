@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 118,
+  "revision": 119,
   "activeChange": "GS-PERFORMANCE-APP-RELEASE-20261216-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1137,7 +1137,7 @@
       "problemRef": "Final source/consumer correction to GS-PERF-FB-SOURCE-20261215-313DA3F8. Original metrics/grant and actual live5min remain OPEN.",
       "observedAt": "2026-12-16T07:05:25.978Z",
       "leaseUntil": "2026-12-16T11:05:25.978Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1190,6 +1190,18 @@
             },
             "canaryTarget": "Current local isolated source and real HTTP download fixture tests; no production provider grant or new service.",
             "effectIntentRef": "GS_PERFORMANCE_APP_RELEASE_R7_EVIDENCE_313DA3F8.json#canaryIntent"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-16T07:11:29.088Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "5899d5dc066ac252576541ece60e60f5e3217f1efcdb569f1f14ef7f9e78134d",
+            "readbackRef": "tools-home/tools/command-center/improvement/changes/GS_PERFORMANCE_APP_R7_CANARY_313DA3F8.json; all36current files matched reviewed manifest, realHTTP downloads and70isolated tests pass.",
+            "executionRef": "Actual local execution07:10:53Z final-canary-tests.log SHA99e52b3d8439d0f7995d9798963c896799d151173e60f4d798a4785b1c171512; no realMeta grant or data accepted.",
+            "effectIntentRef": "GS_PERFORMANCE_APP_RELEASE_R7_EVIDENCE_313DA3F8.json#rolloutIntent; mergePR127 exacta37 with [skip render], deliberate deployment existingGSonly after observed skip; no spend/plan/worker/schedule change."
           }
         }
       ],
