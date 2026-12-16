@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1018,
+  "revision": 1019,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38305,6 +38305,66 @@
         "spending": 0
       },
       "rollback": "Remove only exact appended note with fresh CAS, preserving all other changes."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T181851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "83932d48-0508-8331-a358-6c1c124aa224",
+      "observedAt": "2026-12-16T18:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T17:23:26.000Z",
+      "heldLaterSlots": 49,
+      "sourceStateBlob": "db95553d3d2ad5db78f61094206522fb53267551",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "GitHub current policy and methods fallback used; exact delivery, thumbnail, narration sources retrieved; original-effect barrier, private-only identity, no competing rollout, no release/spend enforced. Direct public Command read inaccessible, no live SHA256 attestation.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "from": "2026-12-14T17:18:50Z",
+        "through": "2026-12-16T18:18:51Z",
+        "returnedEvents": 25,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "privateConfirmed": true,
+        "exactContractMatch": true,
+        "ownCursorNotAdvanced": true
+      },
+      "recovery": {
+        "coordinatorNativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "nativeStatus": "completed",
+        "nativeCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "dispatch": "WITHHELD original recovery claim RECONCILE; no new invocation",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2503.686,
+        "privateDocument": "1965 paragraphs; 10 matching recovery mentions, not original effect journal. No Docs mutation.",
+        "improvementStateBlob": "b81b6fd58c177594681a78a92c233ccc38d98b65",
+        "activeChange": "GS-APP-CAPACITY-20261216-D885ED8E",
+        "activeStage": "OBSERVED",
+        "memoryRecoveryStage": "VERIFIED",
+        "dadXMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "efficiency": "27 repository retrievals including final fresh CAS source and improvement read; 15 distinct paths and 12 repeats. Initial emitted response exceeded output cap and required selective rereads; filter structured state BEFORE emitting. Initial execution ledger 2004456 characters; actual Work billing unknown. No new original receipt or competing repair.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Original effects must be reconciled under same claim; existing coordinator/GS00 review compact durable receipt finalization after current change; no later claim or redispatch.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove exact appended note only with fresh CAS; preserve intervening notes, claims, receipts and original owner."
     }
   ],
   "targetDispatches": {
