@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 991,
+  "revision": 992,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -37229,6 +37229,67 @@
         "spending": 0
       },
       "rollback": "Checkpoint-only append; remove this exact note only with fresh CAS and concurrent-state check if necessary; original claims untouched."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261216T141850Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "f9dd9fea-35c8-8331-ba9c-817fcf8312fa",
+      "observedAt": "2026-12-16T14:18:50Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-16T13:23:26.000Z",
+      "heldLaterSlots": 45,
+      "sourceStateBlob": "8c53efda03e84937d359128abca8c1b1801449c4",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogSourceBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "actualUse": "Current GitHub fallback policy, improvement protocol/registry/state, methods catalog and procedures, platform scope and milestone ledgers read; applied existing claim uncertainty barrier, no duplicate dispatch or competing rollout. Public Command endpoint inaccessible; Git blob hashes observed, fresh canonical board SHA256 not verified.",
+      "scan": {
+        "allFiveDomainsQueried": true,
+        "from": "2026-12-14T06:00:00Z",
+        "through": "2026-12-16T14:18:50Z",
+        "returnedEvents": 26,
+        "noNextPages": true,
+        "ownOccurrence": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownEventVersion": "3594233534592702",
+        "ownCursorNotAdvanced": true,
+        "limitation": "Bounded recovery only; no dated or unrelated cursor advanced."
+      },
+      "recovery": {
+        "coordinatorNativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
+        "nativeStatus": "in_progress",
+        "nativeStartedAt": "2026-12-16T14:17:20.399235Z",
+        "priorClaimId": "coord-calendar-recovery-20261216-031758",
+        "priorClaimState": "RECONCILE",
+        "dispatch": "WITHHELD_ACTIVE_NATIVE_RUN_AND_UNCERTAINTY",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeHistoryWindow": 25,
+        "completedRuns": 22,
+        "noUpdateRuns": 2,
+        "inProgressRuns": 1,
+        "terminalElapsedSeconds": 2408.366,
+        "privateDocument": "Shared Operations read succeeded, 1965 paragraphs; matching original claim references are recovery notes; no original effect journal verified. No Docs write.",
+        "improvementStateBlob": "2c3f3970fc7e3cbea530e3938078e1c3c9c77e20",
+        "activeChange": "GS-PERFORMANCE-BOUND-PAGE-20261216-313DA3F8",
+        "activeChangeStage": "ROLLOUT",
+        "performance": "Current improvement ledger records two automatic starts 13:59:37.218Z and 14:04:40.050Z, 302.832s interval, measured 149 cohort, exact baseline continuity and zero math errors; physical Samsung unobserved, optional inventory historical completeness limited. PR136 main 4518fc8419500cc4989c136aeedbb0ed338233bd with all four main CI reported PASS; deployment intent logged 14:13:59Z, actual latest deployment not independently read in this run.",
+        "dadX": "Milestone blob ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged; no fresh native checkout/product verification in recovery-only scope.",
+        "commercial": "Milestone blob 49dcde19a776617ebc2707b821af73201ef89885 unchanged; M1/M3/M4 critical; M2 prepared native crop pending; 34 prospect records previously evidenced, no new native or revenue evidence.",
+        "efficiency": "22 GitHub fetch attempts through CAS read, 15 distinct paths and 7 repeats; first oversized batch output required selective re-fetches. Actual billing unknown. Recommend compact revision-indexed retrieval after current rollout, alongside durable receipt storage independent of Docs.",
+        "newOwnerInterventionByThisRun": 0
+      },
+      "nextCondition": "Existing coordinator now in progress; route via this existing ledger only, no dispatch. Original owner reconciles exact claim/effects before any later resource claim. Current performance rollout retains exclusivity.",
+      "effects": {
+        "dispatches": 0,
+        "newCommunications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Append only; remove exact note on fresh CAS only if necessary, preserve all intervening edits and original claims."
     }
   ],
   "targetDispatches": {
