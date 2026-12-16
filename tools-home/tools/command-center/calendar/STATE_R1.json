@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 914,
+  "revision": 915,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -31189,7 +31189,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-16T01:44:03Z",
       "claimTimeBasis": "Actual supplied execution cutoff; write follows",
       "leaseUntil": "2026-12-16T02:04:03Z",
@@ -31215,6 +31215,50 @@
       "recoveryObservation": {
         "status": "Native coordinator get HTTP404; current recovery occurrence 01:17:58Z recorded BLOCKED; no dispatch while live run unknown.",
         "dispatch": false
+      },
+      "completionTimeBasis": "Actual completion after verified check-in request commit; exact completion timestamp not independently observed",
+      "result": "Four exact independent FIX AV reviews outstanding, Strong Enough blocked by existing private export and recipient download binding. No rerender or provider effect. Current policy and methods applied. R139 check-in immutable request verified; live delivery pending.",
+      "boardRead": {
+        "commit": "655d90095da790a7049603c4acd7d5033d8d4946",
+        "runId": 49695458516,
+        "jobId": 153079512062,
+        "rev": "01662b66c9ee9710000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "instructionPolicyState": "CANONICAL_CACHED"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r138",
+        "commit": "1425a56916f7aa09fb9b336c142151abde00836e",
+        "runId": 49685963869,
+        "jobId": 153047319732,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-16T00:43:14.558Z",
+        "independentBoardReceiptJob": 153079512062
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261216-r139",
+        "commit": "7dbb0a30acf2acd8279eca720fd880cde74f8c39",
+        "blob": "303aeccc694534483431fd31c2a9f940d56e730b",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "improvement": {
+        "revision": 107,
+        "stateBlob": "9a78a0254919d2b7766bccd485381cb21e0273d6",
+        "activeChange": null,
+        "finding": "Direct Command HTTP read inaccessible, native coordinator get HTTP404 and oversized diagnostic output reproduced; verified GitHub fallback, bounded projections; no duplicate dispatch or competing change. Findings submitted in own check-in."
+      },
+      "nextCondition": "Original creator or expressly scoped GS04 with proven original local-byte export binding executes saved 22149 recipe and R127 package, confirms actual bytes and recipient download; bound independent reviewer resolves four FIX reviews. Reconcile R139 exact receipt.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "dispatch": 0,
+        "spend": 0
       }
     }
   },
