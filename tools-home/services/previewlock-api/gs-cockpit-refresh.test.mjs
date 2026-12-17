@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHmac} from 'node:crypto';
+import {createCommandAuth} from './gs-command-auth.mjs';
+import {createPerformanceExtra} from './gs-performance-extra.mjs';
 import {createRefresh,sourceDescription} from '../../tools/gs-performance/cockpit-refresh.mjs';
 const at='2026-12-17T16:00:00.000Z',later='2026-12-17T16:05:00.000Z';
 const snapshot=(observed=at,qty=100,collection={})=>({retrievedAtUtc:later,observedAtUtc:observed,grid:{rows:[{publicationId:'fb',platform:'facebook',source:'facebook_graph:fb_reels_total_plays:v27.0',observedAtUtc:observed,qty},{publicationId:'ig',platform:'instagram',source:'metricool_mcp',observedAtUtc:'2026-12-10T21:52:34.789Z',qty:80}]},collection,checkpoint:{lastError:null},stale:true});
@@ -19,3 +22,18 @@ test('Instagram-only reading status is not replaced by an unrelated Facebook aut
 test('confirmed POST sign-in rejection is never mislabeled as an uncertain collection',async()=>{for(const status of [401,403]){const r=setup(async(url,opts)=>response(opts.method==='POST'?{error:'owner_required'}:snapshot(),opts.method==='POST'?status:200));await r.refresh({collect:true});assert.match(r.messages.at(-1).text,/Sign in again/);assert.ok(!r.messages.at(-1).text.includes('unconfirmed'));assert.equal(r.pending(),null);assert.equal(r.signIn.at(-1),true);}});
 test('partial discovery with every measurement present does not claim films are unavailable',async()=>{const r=setup(async(url,opts)=>response(opts.method==='POST'?{status:'partial',observedAtUtc:at,inventoryLimited:true,held:[],budgetLimited:false}:snapshot()));await r.refresh({collect:true});assert.match(r.messages.at(-1).text,/Catalog scan incomplete/);assert.ok(!r.messages.at(-1).text.includes('films unavailable'));assert.equal(r.messages.at(-1).level,'warning');});
 test('a Facebook Metricool import retains Facebook platform identity in the source label',()=>{const data=snapshot();data.grid.rows[0].source='metricool_mcp';assert.match(sourceDescription(data,'facebook'),/^Facebook via Metricool/);assert.ok(!sourceDescription(data,'facebook').includes('Instagram'));});
+test('real owner-cookie authentication admits cockpit Refresh and still rejects missing header or foreign origin',async()=>{
+ const origin='https://gs-previewlock-api.onrender.com',key='cockpit-owner-fixture-key',clock=()=>Date.parse(later);
+ const data=Buffer.from(JSON.stringify({kind:'owner',email:'kjiles71@gmail.com',expires:clock()+3600000})).toString('base64url'),cookie='__Host-gs-command='+data+'.'+createHmac('sha256',key).update('GS Command v2:'+data).digest('base64url');
+ const auth=createCommandAuth({env:{GS_COMMAND_SESSION_KEY:key},clock,origin});let collected=0;
+ const route=createPerformanceExtra({authenticate:auth.authenticate,store:{read:async()=>{throw Error('checkpoint GET must not read full state');}},cockpit:{read:async()=>snapshot()},facebookSource:{collect:async options=>{assert.deepEqual(options,{force:true});collected++;return {status:'auth_expired',errorCategory:'facebook_authorization_required'};}}});
+ async function invoke(method,headers,url='/api/gs-performance/widget/refresh'){
+  let status,body;const res={writeHead:s=>{status=s;},end:b=>{body=JSON.parse(b);},setHeader:()=>{}};
+  await route({method,headers},res,new URL(url,origin));return {status,ok:status>=200&&status<300,json:async()=>body};
+ }
+ assert.equal((await invoke('GET',{cookie},'/api/gs-performance/cockpit')).status,200);
+ assert.equal((await invoke('POST',{cookie,origin})).status,403);
+ assert.equal((await invoke('POST',{cookie,origin:'https://foreign.example','x-gs-command':'1'})).status,403);assert.equal(collected,0);
+ const messages=[];const controller=createRefresh({clock,onStatus:(text,level)=>messages.push({text,level}),request:(url,options)=>invoke(options.method||'GET',{cookie,...(options.method==='POST'?{origin}:{}),...options.headers},url)});
+ await controller.refresh({collect:true});assert.equal(collected,1);assert.match(messages.at(-1).text,/Facebook access expired/);assert.ok(!messages.at(-1).text.includes('Sign in again'));assert.equal(messages.at(-1).level,'error');
+});
