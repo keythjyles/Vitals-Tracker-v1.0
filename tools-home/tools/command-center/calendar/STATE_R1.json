@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1087,
+  "revision": 1088,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36729,7 +36729,14 @@
         "checkinEvent": "gs05-calendar-checkin-20261217-044700",
         "checkinCommit": "21e801b8aabeeb93190008b119533645930fd1dd",
         "checkinRun": 49979407797,
-        "delivery": "PENDING_RECEIPT"
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-17T04:55:33.681Z",
+          "job": 154056785763,
+          "commit": "21e801b8aabeeb93190008b119533645930fd1dd"
+        }
       },
       "rollback": "Preserve actual source and receipt, no replay; fresh CAS required."
     },
@@ -36851,6 +36858,53 @@
       },
       "nextCondition": "Original Engineering/coordinator verify native binding and reconcile original coordinator claim. No duplicate release, email or checkin. Resume next eligible monitoring.",
       "completionTimeBasis": "Actual scheduler read and immutable request readback; exact completion timestamp not exposed"
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-17T05:47:00.000Z": {
+      "claimId": "gs05-calendar-20261217-054700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "nativeRunId": "66887243-3884-8332-b568-feaa00a71c1c",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-17T05:50:18.489Z",
+      "leaseUntil": "2026-12-17T06:10:18.489Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-16T00:00:00",
+      "slotStartUtc": "2026-12-17T05:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "2937aff560fb517972a8fff3adadf64f7d3be58c",
+      "scan": {
+        "from": "2026-12-17T04:51:36Z",
+        "through": "2026-12-17T05:48:42.117Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "1883913cebcd480eea7eea4f40fa86ba714b9e84",
+        "job": 154080195491,
+        "rev": "01662cdde89c38a0000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "collectionIntent": {
+        "started": "2026-12-17T05:46:52.815Z",
+        "title": "GS05 private Metricool source 20261217T054652815Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "providerQueries": [
+          "instagram"
+        ],
+        "status": "INTENT"
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Coordinator actual evening run completed; current twice-daily cadence retained; earlier inline route no native wake. No new dispatch."
+      }
     }
   },
   "dispatches": {
@@ -41619,7 +41673,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-17T04:51:36Z",
+    "campaigns": "2026-12-17T05:48:42.117Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
