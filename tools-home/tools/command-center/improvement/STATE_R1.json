@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 175,
+  "revision": 178,
   "activeChange": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1864,9 +1864,47 @@
       "problemRef": "Command keythchat-routine-gap-20261216-13C33E33 persisted/readbackVerified; live due10:00/expires20:00 while existing coordinator08:00/20:00; only initial December11 participant dispatch.",
       "observedAt": "2026-12-17T01:32:41.960Z",
       "leaseUntil": "2026-12-17T04:32:41.960Z",
-      "stage": "OBSERVED",
-      "history": [],
-      "uncertainEffect": null
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-17T01:39:40.119Z",
+          "evidence": {
+            "reproductionRef": "Actual private Messages/Initiative Dec16 inspection plus coordinator actual08:00/20:00 schedule and dailyWindowOpen10:00/20:00 guards; focused regression142 and exact full service653 checks. Independent READY-to-REJECTED race reproduced and corrected transactionally."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-17T01:39:40.124Z",
+          "evidence": {
+            "beforeSha256": "4fe5d9276c650bb9200514f187d4447b920f8574062aae0eed4d7f2a4fd2834f",
+            "afterSha256": "96270a5de2d1fe2861fe075b0aaac521f4f3f797eacc29ecf0a4f9d6da429e21",
+            "target": "Existing GS service and existing coordinator/mail-watch prompt Initiative blocks only. No worker, timer, provider, schedule, plan or permission change.",
+            "diffRef": "PR141/head59c3515146543ad2f5ff90de995a9efb844cc2aa/sourceManifest372db5abdf78f4706317c1c90e102b92eaf3c9560a1a388b7c92f8131b125b44; exact private prompt candidates in Library libfile_fde3_f-4c1b752a94808191b18653055fd9f5ea_9675f61bc11081918e656e6e56c81630 version0",
+            "rollbackRef": "Exact main49783 baseline file hashes in repair-plan.json and private original prompt rollback artifact Library libfile_fde3_f-4c1b752a94808191b18653055fd9f5ea_9675f61bc11081918e656e6e56c81630 version0; compare current candidate before restore; no message replay",
+            "acceptanceRef": "All service and existing CI checks pass; independent exact source/configuration review. Same existing service deploy exact candidate; actual private daily task identifies gs-service and provider native receipt; recipient reading remains separate. Repeated existing tick/current-day task readback causes no extra send; all original identities/schedules/consent/provider settings retained. Current private mail-watch/coordinator prompts equal reviewed exact candidates; future participant response is unobserved until received."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-17T01:39:40.126Z",
+          "evidence": {
+            "reviewRequestRef": "Temporary independent keythchat_review exact seven-file source and full bounded prompt candidates; recheck corrected claim race and exact revised manifest/aggregate"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "4fe5d9276c650bb9200514f187d4447b920f8574062aae0eed4d7f2a4fd2834f",
+        "afterSha256": "96270a5de2d1fe2861fe075b0aaac521f4f3f797eacc29ecf0a4f9d6da429e21",
+        "target": "Existing GS service and existing coordinator/mail-watch prompt Initiative blocks only. No worker, timer, provider, schedule, plan or permission change.",
+        "diffRef": "PR141/head59c3515146543ad2f5ff90de995a9efb844cc2aa/sourceManifest372db5abdf78f4706317c1c90e102b92eaf3c9560a1a388b7c92f8131b125b44; exact private prompt candidates in Library libfile_fde3_f-4c1b752a94808191b18653055fd9f5ea_9675f61bc11081918e656e6e56c81630 version0",
+        "rollbackRef": "Exact main49783 baseline file hashes in repair-plan.json and private original prompt rollback artifact Library libfile_fde3_f-4c1b752a94808191b18653055fd9f5ea_9675f61bc11081918e656e6e56c81630 version0; compare current candidate before restore; no message replay",
+        "acceptanceRef": "All service and existing CI checks pass; independent exact source/configuration review. Same existing service deploy exact candidate; actual private daily task identifies gs-service and provider native receipt; recipient reading remains separate. Repeated existing tick/current-day task readback causes no extra send; all original identities/schedules/consent/provider settings retained. Current private mail-watch/coordinator prompts equal reviewed exact candidates; future participant response is unobserved until received."
+      }
     }
   },
   "health": [
