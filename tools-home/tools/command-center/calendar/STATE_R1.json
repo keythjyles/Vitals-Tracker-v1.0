@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1081,
+  "revision": 1082,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36542,7 +36542,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T04:43:03Z",
       "claimTimeBasis": "Run cutoff lower bound",
       "leaseUntil": "2026-12-17T05:03:03Z",
@@ -36563,7 +36563,58 @@
       "coalescedRoutineSlots": [
         "2026-12-17T03:42:00.000Z"
       ],
-      "scope": "Existing role04 bounded production support, preserve all review/release/spending holds."
+      "scope": "Existing role04 bounded production support, preserve all review/release/spending holds.",
+      "completionTimeBasis": "Actual immutable check-in readback; exact completion UTC not separately observed",
+      "result": "Current live board four CORRECTIONS, one BLOCKED, 0/5 independently cleared; bound reviewer PAUSED and no verified private export binding. Shared operations read succeeded; no changed exact output evidence.",
+      "boardRead": {
+        "commit": "bf3b879d19bb3b8affd69026a765ce66b7df7100",
+        "runId": 49978028904,
+        "jobId": 154052152268,
+        "rev": "01662ccffd420580000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r163",
+        "commit": "ca50e563388f30a4b5bf54a747b6d6e270488a57",
+        "runId": 49969472695,
+        "jobId": 154023938337,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T03:40:05.079Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r164",
+        "commit": "3b5e2fdcb8a5a827b508ef95c323f3c12983b29e",
+        "blob": "269d03e0bfe650c3e0ebb91f496d17bfb4972149",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "ledgerState": "RECONCILE",
+        "nativeRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "nativeStatus": "completed, unchanged",
+        "dispatch": false
+      },
+      "improvement": {
+        "revision": 209,
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "finding": "Repeated output truncation; bounded per-file projection successful; documented in own checkpoint; no unreviewed rollout."
+      },
+      "nextCondition": "Original private export and verified recipient download, exact bound independent AV review and original coordinator claim reconciliation.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
+      }
     }
   },
   "dispatches": {
