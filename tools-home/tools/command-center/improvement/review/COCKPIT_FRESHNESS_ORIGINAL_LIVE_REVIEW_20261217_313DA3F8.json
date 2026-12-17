@@ -1,0 +1,171 @@
+{
+  "schema": "GS-Cockpit-Refresh-Live-Independent-Concurrence-1",
+  "signature": {
+    "signedBy": "temporary independent reviewer /root/grid_reviewer",
+    "independentOfCreator": true,
+    "atUtc": "2026-12-17T17:11:02.348269+00:00",
+    "permanentIdentityAdopted": false
+  },
+  "status": "PASS_PUBLIC_CODE_DELIVERY_AND_BOUNDED_HEALTH__AUTHENTICATED_REFRESH_FIX_REQUIRED",
+  "release": {
+    "commit": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+    "tree": "62085f549cf73a7b62d69c77a10899d2d9192529",
+    "manifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+    "mainCommitBinding": "/tmp/cockpit-refresh-live-independent-assets/main-commit-binding.json",
+    "allNineGitHashesMatched": true,
+    "sourceReview": {
+      "path": "/tmp/cockpit-refresh-independent-review.json",
+      "sha256": "48e6af303972a9622cb17cf49a0010310b93ce5f0eb1ceabcf2269c52a91244b",
+      "limitation": "The previous local mocks did not exercise real CommandAuth; authenticated production POST acceptance is not established by that review."
+    }
+  },
+  "publicHTTP": {
+    "atUtc": "2026-12-17T17:06:55.850913+00:00",
+    "directIndependentGETs": 6,
+    "fullReadbackPath": "/tmp/cockpit-refresh-live-independent-assets/http-readback.json",
+    "fullReadbackSha256": "69199d8f2aa7cc57c4090638134618fca0fed5e20480e4d044f3df9a7df27278",
+    "assets": [
+      {
+        "name": "cockpit.html",
+        "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/cockpit/",
+        "status": 200,
+        "bytes": 9952,
+        "sha256": "f8007bcfbb0242fb4cb018c64c8e13271c1ecdf4de680b10eb72742100359cd6",
+        "contentType": "text/html; charset=utf-8",
+        "cacheControl": "no-store",
+        "localFile": "tools-home/tools/gs-performance/cockpit.html",
+        "localSha256": "f8007bcfbb0242fb4cb018c64c8e13271c1ecdf4de680b10eb72742100359cd6",
+        "exactLocalMatch": true
+      },
+      {
+        "name": "cockpit.mjs",
+        "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/cockpit/cockpit.mjs",
+        "status": 200,
+        "bytes": 13070,
+        "sha256": "9ce8f56deaec1e3b20bd976a30ea3c98c2d6172723f2f9e873a123c428c93f1c",
+        "contentType": "text/javascript; charset=utf-8",
+        "cacheControl": "no-store",
+        "localFile": "tools-home/tools/gs-performance/cockpit.mjs",
+        "localSha256": "9ce8f56deaec1e3b20bd976a30ea3c98c2d6172723f2f9e873a123c428c93f1c",
+        "exactLocalMatch": true
+      },
+      {
+        "name": "cockpit-refresh.mjs",
+        "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/cockpit/cockpit-refresh.mjs",
+        "status": 200,
+        "bytes": 8448,
+        "sha256": "c1c366a89dc1451c183f4abaaa6300afd40b8870fbe08684a25b55d37d2e1281",
+        "contentType": "text/javascript; charset=utf-8",
+        "cacheControl": "no-store",
+        "localFile": "tools-home/tools/gs-performance/cockpit-refresh.mjs",
+        "localSha256": "c1c366a89dc1451c183f4abaaa6300afd40b8870fbe08684a25b55d37d2e1281",
+        "exactLocalMatch": true
+      },
+      {
+        "name": "cockpit-grid.mjs",
+        "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/cockpit/cockpit-grid.mjs",
+        "status": 200,
+        "bytes": 5154,
+        "sha256": "39619441545356724ef478fcff8566814947ae7a3faa6f1b3185699f2223b195",
+        "contentType": "text/javascript; charset=utf-8",
+        "cacheControl": "no-store",
+        "localFile": "tools-home/tools/gs-performance/cockpit-grid.mjs",
+        "localSha256": "39619441545356724ef478fcff8566814947ae7a3faa6f1b3185699f2223b195",
+        "exactLocalMatch": true
+      }
+    ],
+    "meaning": "All four public assets returnedHTTP200/no-store and exact reviewed bytes. This proves delivery, not successful authenticated Refresh or source renewal."
+  },
+  "readOnlyRenderVerification": {
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "workspaceConfirmation": "Provided by creator as the existing confirmed request-scoped workspace; no workspace selection was changed.",
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "serviceName": "gs-previewlock-api",
+    "type": "web_service",
+    "url": "https://gs-previewlock-api.onrender.com",
+    "plan": "0.5c-512mb",
+    "numInstances": 1,
+    "deployId": "dep-dci1bmi9lscs73b21t5g",
+    "deployStatus": "live",
+    "deployedCommit": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+    "finishedAtUtc": "2026-12-17T17:04:38.340776Z",
+    "trigger": "api",
+    "newServiceOrResourceMutationByReviewer": false
+  },
+  "serviceHealth": {
+    "status": 200,
+    "bodySha256": "949ad6d061e4c01f3649b8037aa51b3cf0941f78cd57e57aaf795fc51e07dfe3",
+    "observedAtUtc": "2026-12-17T17:06:55.730Z",
+    "bootedAtUtc": "2026-12-17T17:04:36.968Z",
+    "level": "NORMAL",
+    "usedBytes": 132800512,
+    "limitBytes": 536870912,
+    "percent": 24.7,
+    "peakUsedBytes": 162562048,
+    "queue": 0,
+    "deferrals": 0,
+    "activeOperation": null,
+    "cockpit": {
+      "ready": true,
+      "sourceUpdatedAtUtc": "2026-12-17T17:04:47.254Z",
+      "rows": 304,
+      "lastError": null,
+      "retainedVersions": 1
+    },
+    "windowLimit": "One bounded post-deploy observation and its recorded samples, not a universal memory or uptime guarantee.",
+    "quotaLimit": "Local process/container and observed response bodies only. Render account bandwidth quotas and ChatGPT work credits are not exposed here."
+  },
+  "keythchatHealth": {
+    "httpStatus": 200,
+    "bodySha256": "079dc7db4b6eb300a34a6e35ff4ee0ab8b7d3e5f8e992f33cbe3b31d2bfbf0a7",
+    "status": "degraded",
+    "openIncidents": 1,
+    "error": null,
+    "lastCompletedAt": "2026-12-17T17:04:43.148Z",
+    "runners": {
+      "household": {
+        "running": false,
+        "startedAt": "2026-12-17T17:04:36.974Z",
+        "completedAt": "2026-12-17T17:04:38.940Z",
+        "failed": false,
+        "failureSince": null
+      },
+      "communicationsHealth": {
+        "running": false,
+        "startedAt": "2026-12-17T17:04:36.974Z",
+        "completedAt": "2026-12-17T17:04:43.148Z",
+        "failed": false,
+        "failureSince": null
+      }
+    },
+    "voiceAttachments": "not-supported-by-current-sms-adapter",
+    "interpretation": "The endpoint is reachable but reports DEGRADED with one open incident. Both displayed runners completed without failure. No cause, resolution or relationship to this repair is inferred."
+  },
+  "authenticatedRefreshFailure": {
+    "observationSource": "Creator actual authenticated live-button readback; reviewer performed GETs only.",
+    "result": "FIX REQUIRED before overall Refresh acceptance",
+    "cause": "Controller POST omitted the existing x-gs-command:1 requirement. Real createCommandAuth rejects the unsafe owner write before Facebook collection. The security guard failed closed as designed.",
+    "reviewCorrection": "Independent mock-based review missed this real authentication boundary. Public delivery/health PASS is retained, but no overall authenticated Refresh PASS is signed.",
+    "authorizedNextWork": "Creator is preparing a caller-header-only forward repair and a real CommandAuth plus PerformanceExtra owner-cookie integration fixture. Guard, origin and signature verification must remain intact; exact corrected hash requires independent recheck.",
+    "history": "Preserve failed50e live receipt and original89d5 plan. No rollback or source restoration is claimed."
+  },
+  "externalSourceLimits": {
+    "restorationStatus": "OPEN and outside this code-delivery concurrence",
+    "facebook": "Creator reports one existing reconnect attempt using the same Keith J Here identity. Facebook Login is unavailable for the app; developer app1473796108171899 redirects to Account confirmation needed/unusual activity with Confirm Account. No new grant, callback success or new provider readings were observed. No OAuth retry or bypass by reviewer.",
+    "manualStep": "Actual Meta account confirmation remains a user/platform step after code verification; this review neither performs it nor declares it resolved.",
+    "instagram": "154 Metricool rows still carry Dec10 observations according to creator readback; later GS05 data has not been integrated. No fresh Instagram data is claimed."
+  },
+  "readiness": "Exact public release and bounded service configuration/health are independently concurred. Overall authenticated Refresh completion remains withheld pending the forward caller-header correction. Source authentication and fresh Instagram integration remain separate open limits.",
+  "effects": {
+    "publicGETs": 6,
+    "readOnlyRenderCalls": "selected-workspace check, get_service and get_deploy using the confirmed workspace",
+    "authenticatedPOSTs": 0,
+    "providerRefreshes": 0,
+    "OAuthOrAccountActions": 0,
+    "credentialReads": 0,
+    "boardWrites": 0,
+    "emailsOrExternalSends": 0,
+    "deployments": 0,
+    "productionSourceEdits": 0
+  }
+}
