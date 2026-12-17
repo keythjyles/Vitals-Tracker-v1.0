@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1163,
+  "revision": 1164,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39421,7 +39421,7 @@
       "claimId": "gs05-calendar-20261217-164700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T16:51:52.237Z",
       "leaseUntil": "2026-12-17T17:11:52.237Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261217",
@@ -39457,10 +39457,91 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT",
-        "scope": "IG only, existing FB collector separate, no suspended-platform query; reconcile current source gap"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only, existing FB collector separate, no suspended-platform query; reconcile current source gap",
+        "documentId": "131mN_1DwylZKFQODdKyMBL84VIcFhN1UKnbsnieHqwY"
       },
-      "rollback": "Preserve claim, original sources and actual receipts; no replay after uncertain effects."
+      "rollback": "Preserve claim, original sources and actual receipts; no replay after uncertain effects.",
+      "completedAt": "2026-12-17T16:53:59.704Z",
+      "sourceReceipt": {
+        "documentId": "131mN_1DwylZKFQODdKyMBL84VIcFhN1UKnbsnieHqwY",
+        "title": "GS05 private Metricool source 20261217T165152237Z",
+        "revision": "AIABs58p-aYqlW0HASxxfraXIXtqqIc6OFlzUidagQZuWV3a5e_hFi_tXx4ql6G9aE_GPOyDA8smvl1dnmduChvFEin7oOzxmVLOqB39Tn4",
+        "observedAt": "2026-12-17T16:52:35.960Z",
+        "bytes": 14809,
+        "sha256": "ad61c4bea069d64502f44313cb1125553df1aee8d4350cc9ea25145459f75aac",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 36
+        }
+      },
+      "performance": {
+        "instagramReturnedRows": 36,
+        "instagramReturnedViewsSum": 67961,
+        "exactRawResponseSame": true,
+        "actualAudienceVelocity": null
+      },
+      "sourceReconciliation": {
+        "nativeReceiptBlob": "96bf7e4f6954bc721a62d31d99c7975de511c712",
+        "nativeVerifiedAt": "2026-12-17T16:49:40.000Z",
+        "nativePublicReels": 29,
+        "nativeMainFilms": 15,
+        "sourceRows": 36,
+        "confirmedDeletedStillInMetricool": 8,
+        "missingProtectedCollaborator": "Dgn2yj_OFas",
+        "mainFilmMatches": 14,
+        "removedCodes": [
+          "Dgc8ghfhGQ6",
+          "DgTvlLypXi2",
+          "DgSbYMSIm7p",
+          "DfhFZsDDQrO",
+          "DfaqfSQlFvH",
+          "Dfaoz3lgKL6",
+          "DeYnuauRtUH",
+          "DezQYRZxBTh"
+        ],
+        "scope": "Exact native cleanup review separately verified; historical source preserved, no mutations or claims of current full coverage. 36 minus eight deleted = 28; protected collaborator absent. Native IG promotion list reports only completed fatherhood promotion; no new native FB ad stop evidence.",
+        "intakeLog": {
+          "at": "2026-12-17T16:47:48.474854521Z",
+          "id": "1f894099-4c8c-487f-9e48-3a27e9815de5",
+          "message": "GS Performance optional evidence import unavailable",
+          "limit": "No private ingestion receipt or exact failure reason exposed by log; no inference of OAuth cause."
+        }
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "0c7e23141fc1bd41c7635d9c3e7dab92fbddd21b",
+        "revision": 224,
+        "activeChange": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+        "stage": "CANARY",
+        "candidateHash": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+        "actualUse": "Current board and methods observed, Calendar claim and private source exact readback, exact native cleanup evidence reconciled, no false PASS or competing rollout. Cockpit candidate already has independent reviewer in saved state; no GS05 assignment observed."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original coordinator recovery RECONCILE barrier preserved"
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "result": "Eighth identical IG source payload: 36 Reels / 67961 historical organic views. Native final cleanup receipt at16:49:40Z independently confirms 29 public Reels and 15 films; exact 8 removed codes still returned; protected collaborator missing. Metricool source is not live catalog; preserve history and distinguish active visibility. Render app log16:47:48Z optional evidence import unavailable; prior cockpit source gap remains, no ingestion receipt. Shared operations Doc read now succeeded after earlier quota. Prior checkin144700 verified from original job154401986324. Current independent cockpit review already recorded; no competing review. No ads, release, spend or dispatch.",
+      "blockers": [
+        "Exact current private ingestion receipt/failure reason and live IG velocity unavailable; source visibility and scope differ. Facebook native advertising suspension not verified by IG cleanup receipt."
+      ],
+      "nextCondition": "Route changed source reconciliation and intake log to existing GS00/Coordinator; existing source owner verify read-only inbox status and private receipt, preserve historical rows, filter active catalog by verified native visibility; no duplicate queries or new grant.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261217-164700",
+        "sourceGapMessage": "gs05-ig-intake-scope-20261217-164700",
+        "delivery": "NOT_SUBMITTED_YET"
+      }
     }
   },
   "dispatches": {
