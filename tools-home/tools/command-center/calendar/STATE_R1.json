@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1066,
+  "revision": 1067,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36124,7 +36124,7 @@
       "claimId": "gs05-calendar-20261217-014700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T01:50:58.597Z",
       "leaseUntil": "2026-12-17T02:10:58.597Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -36158,8 +36158,9 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "RESERVED",
-        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "documentId": "1_ml_h215fZnwAMx1Q-Gff0lgyPiXDRWgyiyok53G9UI"
       },
       "recovery": {
         "dispatchAttempted": false,
@@ -36170,8 +36171,42 @@
         "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
         "stateBlob": "14c448d8f2ebcffd638102c4a4b0888d0a89dda3",
         "activeChange": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33",
-        "review": "CANARY already independently reviewed by separate reviewer; no new assigned role05 review; do not duplicate or infer deployment."
-      }
+        "review": "CANARY already independently reviewed by separate reviewer; no new assigned role05 review; do not duplicate or infer deployment.",
+        "actualUse": "Current policy and Methods catalog read via matching PUSH and GitHub; live private Calendar instance, actual CAS claim and exact private source readback. Used ASCII-safe byte count and separately reconstructed SHA256 without TextEncoder failure."
+      },
+      "completedAt": "2026-12-17T01:51:54.899Z",
+      "sourceReceipt": {
+        "documentId": "1_ml_h215fZnwAMx1Q-Gff0lgyPiXDRWgyiyok53G9UI",
+        "revision": "AIABs58Iutcz7IUDZaKYkFojae2MucIZgoOwRzvXPHxbmpGNVVZYo-RfyIWPo3Cq8mCTqdzkvSoAuJY2qBbE8qRIhln4Ics3sg3DU_r8kM4",
+        "started": "2026-12-17T01:50:58.597Z",
+        "observedAt": "2026-12-17T01:51:21.690Z",
+        "bytes": 627,
+        "sha256": "bd48a36d203ff65713d828962e01168eb47f922c25dbe0dc0bd18d089722493f",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0
+        }
+      },
+      "result": "One IG collection again empty, private Doc verified without verification-script failure. Prior check-in verified in current live session. Active unrelated CANARY already independently reviewed; no eligible role05 production or improvement review.",
+      "blockers": [
+        "IG metrics unavailable; tracker intake, recipient download/independent method review, fresh FB measures and native ad suspension unverified."
+      ],
+      "nextCondition": "Existing source owner reconcile empty IG feed and ingestion. Preserve direct FB collector; no competing change. Existing coordinator actual run required; no repeat of inline recovery.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261217-014700",
+        "delivery": "INTENT_RECORDED"
+      },
+      "rollback": "Preserve original sources and claims; fresh CAS only; no external effect replay."
     }
   },
   "dispatches": {
