@@ -48,7 +48,7 @@ const path=require('node:path');
   await page.getByRole('textbox',{name:'Nextdoor post URL',exact:true}).fill('https://nextdoor.com/p/fixture_local_post/');
   await page.getByRole('button',{name:'Save post link',exact:true}).click();
   await page.getByText('Post link recorded. The actual publication has not been independently verified.',{exact:true}).waitFor();
-  await page.getByLabel('Show',{exact:true}).selectOption('all');
+  await page.getByRole('combobox',{name:'Show posts',exact:true}).selectOption('all');
   assert.match(await page.locator('.meta').innerText(),/unverified/);
   assert.equal(await page.getByRole('button',{name:'Open in Nextdoor',exact:true}).count(),0);
   await page.setViewportSize({width:1280,height:900});
