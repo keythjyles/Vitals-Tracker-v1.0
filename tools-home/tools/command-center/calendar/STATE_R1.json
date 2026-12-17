@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1123,
+  "revision": 1124,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38112,7 +38112,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T11:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-113700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -38134,7 +38134,97 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-17T10:37:00Z only",
-      "scope": "Existing read-only release monitor; no new community window; no new release, spending, or competing work."
+      "scope": "Existing read-only release monitor; no new community window; no new release, spending, or competing work.",
+      "result": "Accessible release monitor verified; 15 disabled drafts/31 pending destinations, zero enabled, zero exact approvals. Native FB controls unavailable; no new community window; historical reporting and original coordinator recovery unresolved. No provider mutation.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "native": "UNOBSERVED",
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "dcef775bc2d3886e232da173d64105e4b6925963",
+          "job": 154275253198,
+          "rev": "01662d2bfd92ed30000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "1965 paragraphs read; write/Trash unverified"
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "rollupBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "foregroundBaselineConflict": true,
+        "reportDelivery": "UNRECONCILED"
+      },
+      "recovery": {
+        "state": "RECONCILE",
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "coordinatorLastRun": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "observations": [
+          "Diagnostic output truncation; use bounded field projections.",
+          "Nested provider wrapper parse confused post text with JSON. Correct by discriminating post array on providers before unwrapping text."
+        ],
+        "independentReview": "NOT_PERFORMED",
+        "rollout": "NONE"
+      },
+      "previousReceipt": {
+        "eventId": "distribution-checkin-20261217-093700",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T09:44:51.077Z"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-113700",
+        "commit": "b8ef3b70be2db2fa10b3999193c8d8f4c0dfb6c9",
+        "blob": "3d683ea081d2116e048c98d8bb650e7cec386fd9",
+        "workflowRun": 50045109340,
+        "jobId": 154277058464,
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T11:45:05.891Z"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator resolve native binding and prior recovery; foreground owner reconcile original receipts and report. Preserve holds.",
+      "completionTimeBasis": "Actual readback and recorded checkpoint; no exact completion time inferred"
     }
   },
   "dispatches": {
@@ -43263,7 +43353,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-17T10:46:35Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-17T09:40:33Z",
+    "distribution": "2026-12-17T11:40:14Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
