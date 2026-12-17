@@ -2,7 +2,7 @@
   "schema": "GS-Cockpit-Refresh-Live-Acceptance-1",
   "changeId": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
   "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
-  "status": "PREPARED_WAITING_FOR_QUIET_LEGACY_INTERVAL",
+  "status": "DEPLOYING_ACCEPTANCE_PENDING",
   "sourceCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
   "sourceTree": "8aaeac49cc1aef584b20c18d619e679fc1ff1a52",
   "sourceManifestSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
@@ -47,42 +47,28 @@
     "instances": 1
   },
   "quietWindowCheck": {
-    "readAtUtc": "2026-12-17T03:16:42.502Z",
-    "stateUpdatedAtUtc": "2026-12-17T03:13:16.029Z",
-    "lastRunUtc": "2026-12-17T03:13:14.643Z",
-    "nextEligibleUtc": "2026-12-17T03:17:44.427Z",
-    "marginMs": 61925,
-    "readyQuietWindow": false,
-    "sourceStatus": "success",
+    "readAtUtc": "2026-12-17T03:19:20.606Z",
+    "stateUpdatedAtUtc": "2026-12-17T03:18:16.633Z",
+    "lastRunUtc": "2026-12-17T03:18:15.259Z",
+    "nextEligibleUtc": "2026-12-17T03:22:46.023Z",
+    "marginMs": 205417,
+    "sourceStatus": "partial",
     "rows": 304,
-    "latestRuns": [
-      {
-        "runId": "fb_4e7a7618fe351b3fcc62",
-        "source": "facebook_graph:fb_reels_total_plays:v27.0",
-        "forced": false,
-        "executionTimestampUtc": "2026-12-17T03:07:42.433Z",
-        "completionTimestampUtc": "2026-12-17T03:08:11.354Z",
-        "requestCount": 156,
-        "transportRequestCount": 9,
-        "resultStatus": "partial",
-        "errorCategory": null,
-        "insertedSnapshots": 592,
-        "nextEligibleCollectionTimeUtc": "2026-12-17T03:12:42.433Z"
-      },
-      {
-        "runId": "fb_c384b9489b4e3b659bb1",
-        "source": "facebook_graph:fb_reels_total_plays:v27.0",
-        "forced": false,
-        "executionTimestampUtc": "2026-12-17T03:12:44.427Z",
-        "completionTimestampUtc": "2026-12-17T03:13:14.643Z",
-        "requestCount": 155,
-        "transportRequestCount": 9,
-        "resultStatus": "success",
-        "errorCategory": null,
-        "insertedSnapshots": 592,
-        "nextEligibleCollectionTimeUtc": "2026-12-17T03:17:44.427Z"
-      }
-    ]
+    "latestRun": {
+      "runId": "fb_ac6a38a3624b9285fffc",
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "forced": false,
+      "executionTimestampUtc": "2026-12-17T03:17:46.023Z",
+      "completionTimestampUtc": "2026-12-17T03:18:15.259Z",
+      "requestCount": 158,
+      "transportRequestCount": 11,
+      "resultStatus": "partial",
+      "errorCategory": null,
+      "insertedSnapshots": 592,
+      "nextEligibleCollectionTimeUtc": "2026-12-17T03:22:46.023Z"
+    },
+    "triggerMarginMs": 192856,
+    "condition": "PASS; ordinary legacy collection completed03:18:15Z, next eligible03:22:46Z"
   },
   "deploymentIntent": "Wait for the current legacy collection to finish and nextEligibleUtc to leave at least150seconds for the existing build/handover/drain. Verify main head and absence of an automatic deployment, then trigger the one GS service once, without cache clear, plan or schedule changes. Reconcile an uncertain API response before any retry.",
   "acceptancePending": [
@@ -100,5 +86,15 @@
     "sampleIntervalSeconds": 304.647,
     "attribution": "Existing ordinary cycle before R2; not caused by this repair."
   },
-  "preserved": "Manual page refresh, source five-minute cadence,45s provider budget, two durable writes per normal source cycle, latest-only data, original identities/owners/schedules, all original uncertain sends and recent KeythChat/Nextdoor source."
+  "preserved": "Manual page refresh, source five-minute cadence,45s provider budget, two durable writes per normal source cycle, latest-only data, original identities/owners/schedules, all original uncertain sends and recent KeythChat/Nextdoor source.",
+  "deployment": {
+    "id": "dep-dchl9hjl550s73dtier0",
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "sourceCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
+    "trigger": "api",
+    "startedAtUtc": "2026-12-17T03:19:34.564478Z",
+    "status": "build_in_progress",
+    "triggeredOnce": true,
+    "transportOutcome": "ACKNOWLEDGED"
+  }
 }
