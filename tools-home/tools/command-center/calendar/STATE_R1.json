@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1135,
+  "revision": 1136,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43417,6 +43417,87 @@
         "spending": 0
       },
       "rollback": "Remove only this exact note with fresh CAS, monotonically increment revision and preserve concurrent changes, claims, reservations and cursors."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T131903Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "05f00443-0b34-8329-ae77-a0a0947b7493",
+      "observedAt": "2026-12-17T13:19:03Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "e467f2c440a19ed0fb0f541621ef809db1bb9a7e",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T12:23:26.000Z",
+      "heldLaterSlots": 68,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Read current operating policy, Calendar and improvement registry/state/protocol, Methods guide/catalog and four procedure files. Applied bounded recovery, exact claim preservation and release/stop constraints; no fresh cryptographic digest, media use or board attestation.",
+      "calendar": {
+        "domains": 5,
+        "returnedInstances": 28,
+        "queries": 5,
+        "nextPages": 0,
+        "scanThrough": "2026-12-17T13:19:03Z",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "ownVersion": "\"3594233534592702\"",
+        "ownCursorUnchanged": true,
+        "dailyEvaluation": {
+          "dec17ConfirmedDue": "2026-12-17T09:00:00Z",
+          "stateAtFreshRead": "NO_OCCURRENCE_RECEIPT"
+        }
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "coordinatorNativeScheduleObserved": "08:00 and 20:00 Central daily, next 08:00 Dec17; preserve it. Elapsed 11 hours since last completed run is consistent with current wake schedule; do not diagnose an hourly missed native wake. Daily 03:00 Calendar due can only be handled at an actual authorized check-in.",
+        "dispatch": "WITHHELD: original action-wide RECONCILE claims remain, existing terminal inline reservations preserved.",
+        "barriers": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          }
+        ],
+        "directCommand": "Web endpoint inaccessible on actual attempt; verified GitHub fallback; Render public status no incidents Dec17.",
+        "privateRegister": "1965 paragraphs read, 10 claim/journal matching paragraphs, reviewed recovery evidence only; no exact original effect journal identified. No private Doc mutation.",
+        "acknowledgment": "Existing coordinator route is this private recovery note, not a board write. No acknowledgment verified."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 24,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 3866.334,
+        "ledgerCharacters": 2274769,
+        "avoidableOverhead": "Two oversized tool outputs truncated; selective rereads needed. Filter provider responses in tool context before emitting. Necessary fresh CAS/readback distinguished from avoidable context duplication. Actual credits and financial savings unknown.",
+        "independentEngineering": {
+          "nativeRunId": "263cb08f-d6d8-8326-9be2-9f903fdfbb1b",
+          "completedAt": "2026-12-17T12:31:23.732800Z",
+          "checkpoint": "6e6ef239e796f3eb103455a6d36d8ca74899832a",
+          "finding": "Recurring retrieval overhead; four unresolved claims. No active reviewed repair candidate. This corroborates defect, not acceptance of proposed implementation."
+        },
+        "newOwnerInterventions": 0,
+        "commercial": "Current recorded ledgers: 30 previously verified public listings, eight production funding gaps; 34 qualified prospects, native Marketplace and monitoring coverage incomplete. No new acceptance or duplicate escalation.",
+        "improvementStateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null
+      },
+      "nextCondition": "Existing coordinator/Engineering reconcile original effects and propose compact revision-indexed immutable receipts under the existing improvement transaction. Acceptance >=50% fewer full-ledger reads across comparable 25-run window; no lost claims, duplicate effects or extra owner interventions; independent crash/replay/concurrency and rollback checks. No competing implementation.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this exact note with fresh CAS and increment revision; preserve concurrent state, claims, cursors and reservations."
     }
   ],
   "targetDispatches": {
