@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1063,
+  "revision": 1064,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36107,7 +36107,16 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261217-004700",
         "checkinCommit": "43550ecf040042ae24a123e160a7fe92e9a8d09e",
-        "delivery": "PENDING_READBACK"
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "checkinRun": 49945354588,
+        "checkinJob": 153943625207,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-17T00:52:22.698Z",
+          "job": 153943625207,
+          "commit": "43550ecf040042ae24a123e160a7fe92e9a8d09e"
+        }
       },
       "rollback": "Keep source and receipts; fresh SHA only; never replay the provider query or document creation."
     }
