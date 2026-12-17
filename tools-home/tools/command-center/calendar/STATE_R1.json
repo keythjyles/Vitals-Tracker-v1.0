@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1142,
+  "revision": 1143,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38805,7 +38805,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-17T09:00:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-self-eval-daily-20261217-0903ee81",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -38820,7 +38820,28 @@
       "inputEventVersion": "\"3594537119387870\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "52a35a928408a2579f29d9098c9cf1f3650f28d0",
-      "scope": "Daily self-evaluation; bounded read-only health and report; no original uncertain recovery replay."
+      "scope": "Daily self-evaluation; bounded read-only health and report; no original uncertain recovery replay.",
+      "completedAt": "2026-12-17T14:05:52.677Z",
+      "result": {
+        "summary": "Daily self-evaluation performed and 32-open-reference report prepared, immutable readback verified. Original recovery claim remains RECONCILE. Current policy and methods retrieved from verified Command fallback; direct Docs 429 and incomplete lifecycle metadata; independent full mailbox audit unavailable. Actual prior daily report and later approved communication Sent verified; no duplicate. No new tested repair; original source owner's cadence recommendation corroborated by provider guidance and worker outcome; independent connector-specific review pending.",
+        "reportRef": "GS-AUTONOMY-REPORT/2026-12-17",
+        "reportCommit": "75defc9b6afa270cca6557bdaadc911cde46f472",
+        "commandRead": {
+          "runId": 50070198762,
+          "jobId": 154363543020
+        },
+        "commandCheckin": {
+          "eventId": "coord-daily-checkin-20261217-0903ee81",
+          "runId": 50071223283,
+          "jobId": 154367021206,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "observedPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "observedMailBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "observedCatalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "nextCondition": "Original receipts recovered and durable writer verified; independently reviewed bounded improvement candidate."
+      }
     }
   },
   "dispatches": {
