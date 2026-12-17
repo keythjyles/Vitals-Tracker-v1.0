@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1125,
+  "revision": 1126,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38230,7 +38230,7 @@
       "claimId": "gs05-calendar-20261217-104700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T11:47:31.086Z",
       "leaseUntil": "2026-12-17T12:07:31.086Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261217",
@@ -38265,9 +38265,72 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "IG only, separate Facebook collector; suspended routine platforms held."
-      }
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only, separate Facebook collector; suspended routine platforms held.",
+        "documentId": "1i6Uo-sOx8_ozUDT4HAUCKhv8-CX_HnF8uHyGEK5J-qA"
+      },
+      "completedAt": "2026-12-17T11:49:28.599Z",
+      "sourceReceipt": {
+        "documentId": "1i6Uo-sOx8_ozUDT4HAUCKhv8-CX_HnF8uHyGEK5J-qA",
+        "title": "GS05 private Metricool source 20261217T114731086Z",
+        "revision": "AIABs5_iBO3p7xTn0S_6WXlWWiBuP0KB9tb2GycO8Z2pbyrfQJB8IZt3qdlqnzyfWHE5zCJs279J37TMCHd8ugz4f4c02LUJq9CD8OIpdds",
+        "observedAt": "2026-12-17T11:48:49.338Z",
+        "bytes": 14809,
+        "sha256": "3553b6ba1790a831c538140f1eb9e35fcab703c84aa97cd6f65169e5819331f3",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 36
+        }
+      },
+      "performance": {
+        "instagramReturnedRows": 36,
+        "instagramReturnedViewsSum": 67961,
+        "priorObservedAt": "2026-12-17T10:45:10.995Z",
+        "minutes": 63.63905,
+        "exactRawResponseSame": true,
+        "reportedGain": 0,
+        "reportedVpm": 0,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "activeChange": null,
+        "actualUse": "Verified live Command via PUSH read, matched live Calendar occurrence, CAS claim, one source query, SHA256 known-vector preflight, exact private native text readback and privacy; no candidate to review."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original coordinator recovery claim remains RECONCILE; no competing dispatch."
+      },
+      "result": "Fourth consecutive identical raw Instagram response; 36 rows, 67961 reported organic views. Exact prior document hash independently recalculated, fresh source envelope readback and privacy verified. Prior cadence improvement message persisted and readback verified (job154242416356). No repeated message, no competing FB collection or suspended-platform query. Public Metricool help additionally documents potential Instagram views update delay up to 48 hours (https://help.metricool.com/instagram-views-metric-formerly-impressions-f6n8j); actual connector freshness not proven. First CAS invocation rejected unsupported ref parameter before effects; fresh read and same claim ID corrected. SHA256 preflight avoided prior TextEncoder failure. Board projection emitted excess keys for instructions string; bounded re-read corrected; avoid Object.keys on string. No resource billing measured.",
+      "blockers": [
+        "Tracker ingestion, live source freshness, independent delivery review and native ad suspension not verified."
+      ],
+      "nextCondition": "Existing coordinator/source owner review already delivered cadence recommendation; prioritize native monitoring for actual velocity and independently verify connector refresh and intake. No schedule change or duplicate message.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261217-104700",
+        "delivery": "NOT_YET_SUBMITTED",
+        "priorCadenceMessage": {
+          "eventId": "gs05-metricool-cadence-evidence-20261217",
+          "commit": "4a0ab4831bf2bd3127d061718de88ad7b0c57c6e",
+          "job": 154242416356,
+          "persisted": true,
+          "readbackVerified": true
+        }
+      },
+      "rollback": "Preserve source and claim; correct only exact metadata by fresh CAS, no replay."
     }
   },
   "dispatches": {
