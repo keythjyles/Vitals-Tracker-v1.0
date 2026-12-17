@@ -1,0 +1,181 @@
+{
+  "schema": "GS-Cockpit-Freshness-Independent-Exact-Review-1",
+  "status": "PASS_EXACT_CORRECTED_SOURCE_AND_LOCAL_ACCEPTANCE_READY_FOR_HOSTED_CANARY",
+  "signature": {
+    "signedBy": "temporary independent reviewer /root/grid_reviewer",
+    "creatorReviewed": "/root",
+    "independentOfCreator": true,
+    "signedAtUtc": "2026-12-17T16:38:48.473093+00:00",
+    "permanentIdentityAdopted": false,
+    "reviewedManifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae"
+  },
+  "reviewedVersion": {
+    "baseCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "manifestPath": "/tmp/cockpit-refresh-final-manifest.json",
+    "manifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+    "manifestEncoding": "SHA256 of compact sorted-key JSON object containing baseCommit and complete files entries",
+    "beforeManifestSha256Recorded": "89b0e14ef84d883f54b8bb32526855eead53f9e3fe5c4ac78d829cb83307c5de",
+    "allNineCurrentFileHashesIndependentlyVerified": true,
+    "allExistingBeforeFileHashesMatchBase": true,
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit-refresh.test.mjs",
+        "beforeSha256": null,
+        "sha256": "59ebae3fdb6c944702de261f5b1bc40b674de037b00fba6531e9ed633ba21464"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.browser.mjs",
+        "beforeSha256": "3b9be7b2bd7512aabacaa57aa59349dd9a42d7c558495ea35b9a0b21c2a3971d",
+        "sha256": "3de9be20f1fa300f6a777dcce67819f8efda0f4b9f2d063ee1664b123071b121"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.mjs",
+        "beforeSha256": "69fbbc55ef7d466f644d843a7501259a82140e684cce4ed41f114a4f73a8f343",
+        "sha256": "2bb3fc56948489fa6fae9783d0a5335d5927e551fa0d126732560b78a483e1ce"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.test.mjs",
+        "beforeSha256": "c453b4a30e0f9ceff9988df175965f2cd68d3bb8f01bd36bf049d911973253df",
+        "sha256": "06937160a9be3702a21386bf44dd6b613be5267080249f5cd7cb017771aac82d"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-route.mjs",
+        "beforeSha256": "a7604098cfede9adf4ecfd060ba4de88178e4d39b870f5bda4b208f38542f216",
+        "sha256": "d71cf43ef25d8c0bde4b80b557774a39e2c5fb749ff9dbda531d377e72462c18"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/CAPACITY_AND_COCKPIT_R1.md",
+        "beforeSha256": "e23a974b186b0492e61bc325d4275e3c14b1c805a5d0b7754d2ebe0758b73886",
+        "sha256": "3ac440f05308b414c8e2171259a5f994cccf6e9c6b149bf4b1cb8d4718183203"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit-refresh.mjs",
+        "beforeSha256": null,
+        "sha256": "c1c366a89dc1451c183f4abaaa6300afd40b8870fbe08684a25b55d37d2e1281"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.html",
+        "beforeSha256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+        "sha256": "f8007bcfbb0242fb4cb018c64c8e13271c1ecdf4de680b10eb72742100359cd6"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.mjs",
+        "beforeSha256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+        "sha256": "9ce8f56deaec1e3b20bd976a30ea3c98c2d6172723f2f9e873a123c428c93f1c"
+      }
+    ],
+    "finalCommitBinding": "No final commit hash is asserted here; any hosted candidate must preserve this exact nine-file manifest."
+  },
+  "readiness": "No remaining routine defect found in this exact correction. Ready for the parent to bind the exact hosted candidate, perform normal canary checks and destination readback. This is not a live deployment or provider-authentication acceptance.",
+  "independentTesting": {
+    "focusedAndAdversarialTests": 29,
+    "result": "PASS",
+    "focusedCommand": "node --test tools-home/services/previewlock-api/gs-cockpit-refresh.test.mjs tools-home/services/previewlock-api/gs-cockpit.test.mjs /tmp/cockpit-refresh-independent-adversarial.mjs",
+    "additionalAdversarialFixture": {
+      "path": "/tmp/cockpit-refresh-independent-adversarial.mjs",
+      "sha256": "71a4a75585005c1431a50a7ee824e682d68663ad85cabe18f09d510a0612d723",
+      "tests": 4,
+      "cases": [
+        "Malformed JSON, unknown result status and HTTP502 retain uncertain POST state; recreation performs GET only rather than repeating collection.",
+        "A reconciled completion plus an active source lease still prevents another collection.",
+        "A confirmed collection followed by a failed checkpoint GET retains prior data and reports an error without claiming fresh readings.",
+        "Credential/raw-response/lease-ID fields are omitted, while a failed-source timestamp cannot make old metric observations fresh."
+      ]
+    },
+    "creatorFullServiceLog": "Read and verified actual700/700 PASS with0 failures/skips. Not claimed as a second independent full-suite execution.",
+    "creatorBrowserExecution": "Read actual same-version headless browser acceptance at320/390/1440, no page errors, actual clipboard and busy/error checks,31second no-poll assertion.",
+    "logs": {
+      "/tmp/gs-cockpit-refresh-full-tests-final.log": {
+        "path": "/tmp/gs-cockpit-refresh-full-tests-final.log",
+        "sha256": "4bef869034630091bc89d3c35bed2f416f920f3d377f9849dc9fc0516b79bb4d"
+      },
+      "/tmp/gs-cockpit-refresh-browser-final.log": {
+        "path": "/tmp/gs-cockpit-refresh-browser-final.log",
+        "sha256": "40ccae0b49dd63be4a0da9bef0557c5e1c71658b1260a13158913eb935e3f3ee"
+      },
+      "/tmp/gs-performance-cockpit-browser/acceptance.json": {
+        "path": "/tmp/gs-performance-cockpit-browser/acceptance.json",
+        "sha256": "c39cbeeb5a0421bce011ac56d24660d9eac2e7f41c566017770a2a4eccae0521"
+      }
+    },
+    "gitDiffWhitespace": "PASS"
+  },
+  "independentPhoneVisualReview": {
+    "images": {
+      "cockpit-refresh-error-320.png": {
+        "path": "/tmp/gs-performance-cockpit-browser/cockpit-refresh-error-320.png",
+        "sha256": "ad9a8c8474733daa10d4a3242302f37c29f1982a2bbeb2a8930347c04cde9a97"
+      },
+      "cockpit-default-390.png": {
+        "path": "/tmp/gs-performance-cockpit-browser/cockpit-default-390.png",
+        "sha256": "4932eae6baecb1a4de20a731573f7cae5a34dcf540ae5240d5f12663045e9086"
+      },
+      "cockpit-default-1440.png": {
+        "path": "/tmp/gs-performance-cockpit-browser/cockpit-default-1440.png",
+        "sha256": "cca3d325b1520dca110347b0f84dd434798bb932cc9d1467632431c502cbb9e9"
+      }
+    },
+    "320pxErrorAndCopy": "Readable authentication failure, Reconnect Facebook link and separate Copy feedback remain visible together. Copy does not overwrite the source failure. Grid horizontal scrolling remains inside its intended region.",
+    "390pxDefault": "Saved-checkpoint message, per-platform sources/times, totals and controls are readable; no document-width overflow.",
+    "1440pxDefault": "Columns, totals, source times and compact controls remain readable. No unrelated layout or feature changes requested."
+  },
+  "resolvedReviewHistory": [
+    {
+      "candidateManifestSha256": "5dd3e4a65bfcb5d86e54447db67e202ddfc9e1edad9b68f388fd854ac01cfede",
+      "candidateHead": "181fc18fb30b9dc63ec5fbd52a82d25401caa19a",
+      "result": "FIX",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "finding": "Confirmed POST401/403 was mislabeled uncertain even after clearing its pending marker.",
+          "correction": "Clear posted before reporting the known sign-in rejection; focused fixtures cover both statuses."
+        },
+        {
+          "severity": "LOW",
+          "finding": "Inventory-only partial collection incorrectly claimed some films were unavailable.",
+          "correction": "Distinguish held films, incomplete catalog scans and generic partial collection."
+        }
+      ],
+      "releaseEffect": "Creator reports never merged or deployed; no effect is claimed by reviewer."
+    },
+    {
+      "candidateManifestSha256": "f0fe46e7750e0c3d892de9b1e90d396c15f89a544138299782963d51a3dea4ad",
+      "candidateHead": "7767fede4b18cce1ed3eacfcbfc40ad37cd4eccb",
+      "result": "FIX",
+      "findings": [
+        {
+          "severity": "LOW",
+          "finding": "A Facebook row from metricool_mcp was labelled Instagram via Metricool.",
+          "correction": "Use the actual platform in the provider label; valid Facebook/Metricool fixture passes."
+        }
+      ],
+      "releaseEffect": "Superseded before canary; prior findings remain retained."
+    }
+  ],
+  "verifiedBehavior": [
+    "Initial load and Instagram-only Refresh are checkpoint GETs. Explicit combined/Facebook Refresh issues one existing bounded Facebook collection POST, then reads its checkpoint result.",
+    "Busy state persists through the POST and subsequent read, disables Refresh and Copy, and duplicate clicks cannot create another same-page POST.",
+    "New observations, unchanged view counts, unchanged checkpoints, deferred/backoff/running source states, absent observations, sign-in failures and source failures have distinct honest messages.",
+    "Unknown collection responses remain pending in the same-tab session storage. A later checkpoint completion is checked before another collection; an active lease still blocks it. No automatic retry is introduced.",
+    "Each platform retains its own source and measured observation time. Retrieval/source-update times do not replace measurement times. Old Metricool rows remain old.",
+    "Only the bounded safe diagnostic projection is added to the small checkpoint. Raw provider objects, credentials and lease identifiers are not copied. No credential store or provider read is added to cockpit GET.",
+    "Existing CAS checkpoint recovery, source-time ordering, one-current-checkpoint behavior and comparison fields remain intact. Tests cover uncertain writes, delayed initial reads and same-version enrichment.",
+    "No background client polling, collector cadence, provider scope, production resource setting, archive recovery rule or unrelated owner/artifact is changed. The route adds only the controller static module."
+  ],
+  "remainingLimits": [
+    "Production Facebook auth_expired/facebook_authorization_required and the old Facebook observation supplied by the creator remain an external connection state; this correction exposes the failure and does not itself renew access.",
+    "Current Instagram rows retain their Metricool observation dates. The later GS05 payload has not been integrated by this repair. No new Instagram collection is claimed.",
+    "Five-platform support, Facebook-default preferences and a Settings tab are explicitly deferred; no work or ownership is claimed for them.",
+    "Acceptance used local synthetic fixtures. No live provider refresh, OAuth, remote board write or production deployment was performed by this reviewer.",
+    "Pending-response persistence is scoped to the same browser tab session; global exactly-once behavior across cleared storage or independent clients is not claimed. Existing server CAS/lease safeguards remain authoritative."
+  ],
+  "effects": {
+    "productSourceEditsByReviewer": 0,
+    "liveProviderRequests": 0,
+    "credentialAccesses": 0,
+    "boardWrites": 0,
+    "emailsOrExternalSends": 0,
+    "newPersistentWorkersOrSchedules": 0,
+    "reviewArtifactAndLocalFixtureOnly": true
+  }
+}
