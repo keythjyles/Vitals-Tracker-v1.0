@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1092,
+  "revision": 1093,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36979,7 +36979,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T06:39:15.813Z",
       "claimTimeBasis": "Live board observation timestamp; execution cutoff 06:37:31Z",
       "leaseUntil": "2026-12-17T06:59:15.813Z",
@@ -36997,7 +36997,55 @@
         "nextPageToken": null
       },
       "coalescedRoutineSlots": [],
-      "scope": "GS04 existing production readiness and authorized exact-version support only; preserve all holds."
+      "scope": "GS04 existing production readiness and authorized exact-version support only; preserve all holds.",
+      "completionTimeBasis": "Actual current run, after immutable claim readback; no precise independent completion clock claimed.",
+      "result": "Fresh live Command confirms four CORRECTIONS, one BLOCKED, zero independently cleared. Exact bound reviewer is PAUSED; original Strong Enough private export capability and complete recipient download remain unverified. Existing shared operations source retrieved; no changed exact artifact evidence. No creative render or provider submission.",
+      "boardRead": {
+        "commit": "c7203206aed6de32abd1b42dec5ec807ac10a677",
+        "run": 49993759120,
+        "job": 154103461764,
+        "revision": "01662ce7a65cbd70000000338214c31",
+        "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "exactPolicyMatch": true,
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r165",
+        "commit": "4a27d512d14c56f7eb9244b721863ccb133c2597",
+        "job": 154077845170,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T05:43:19.679Z"
+      },
+      "recoveryObservation": {
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "recordedStatus": "completed",
+        "completedAt": "2026-12-17T02:13:38.383454Z",
+        "originalReconcileClaim": "coord-calendar-recovery-20261216-031758",
+        "dispatch": "WITHHELD: original action-wide reconciliation barrier remains."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "activeChange": null,
+        "defect": "Combined tool output truncated (reported 51405 tokens); bounded projection recovered exact mapping, state, and receipts. Existing repeated defect; no competing change.",
+        "actualUse": "Canonical policy matched current live Command, current catalog and delivery/thumbnail/narration read and readiness gates applied, prior receipt reconciled, exact own slot claimed/read back. No independent review or media delivery claimed."
+      },
+      "nextCondition": "Existing bound independent reviewer and original private export/delivery route establish exact new evidence; original coordinator reconciles protected claim. Do not reopen paused worker, retry denied export, or duplicate dispatch.",
+      "effects": {
+        "publication": 0,
+        "spending": 0,
+        "generation": 0,
+        "dispatches": 0,
+        "emails": 0
+      }
     }
   },
   "dispatches": {
