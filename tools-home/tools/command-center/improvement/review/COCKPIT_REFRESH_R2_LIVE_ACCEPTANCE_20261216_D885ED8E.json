@@ -2,7 +2,7 @@
   "schema": "GS-Cockpit-Refresh-Live-Acceptance-1",
   "changeId": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
   "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
-  "status": "LIVE_BEHAVIOR_VERIFIED_PENDING_INDEPENDENT_CONCURRENCE",
+  "status": "VERIFIED",
   "sourceCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
   "sourceTree": "8aaeac49cc1aef584b20c18d619e679fc1ff1a52",
   "sourceManifestSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
@@ -71,9 +71,7 @@
     "condition": "PASS; ordinary legacy collection completed03:18:15Z, next eligible03:22:46Z"
   },
   "deploymentIntent": "Wait for the current legacy collection to finish and nextEligibleUtc to leave at least150seconds for the existing build/handover/drain. Verify main head and absence of an automatic deployment, then trigger the one GS service once, without cache clear, plan or schedule changes. Reconcile an uncertain API response before any retry.",
-  "acceptancePending": [
-    "Independent final live proof concurrence"
-  ],
+  "acceptancePending": [],
   "baselineNaturalRecovery": {
     "atUtc": "2026-12-17T03:03:15.227Z",
     "facebookNonzeroRows": 8,
@@ -246,5 +244,15 @@
   "claimObservation": {
     "midFlightLeaseCaptured": false,
     "evidence": "No direct mid-flight capture is asserted. Exact R2 code admits provider work only after a persisted/read-back valid claim, and the actual post-drain unforced run completed successfully with the owned claim absent afterward. The simultaneous/expired/malformed/retry behaviors are independently tested."
+  },
+  "independentLiveConcurrence": {
+    "result": "PASS",
+    "ref": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_LIVE_INDEPENDENT_CONCURRENCE_20261216_D885ED8E.json",
+    "sha256": "d127954747932f5fd6a96e09794f18485c3e3bb62174c4c55faff131dbf919e4",
+    "freshHealthAtUtc": "2026-12-17T03:29:53Z",
+    "freshMemoryLevel": "NORMAL",
+    "freshMemoryPercent": 46.9,
+    "deferrals": 0,
+    "checkpointError": null
   }
 }
