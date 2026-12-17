@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1088,
+  "revision": 1089,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36864,7 +36864,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "66887243-3884-8332-b568-feaa00a71c1c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T05:50:18.489Z",
       "leaseUntil": "2026-12-17T06:10:18.489Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -36899,12 +36899,70 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "documentId": "1GkVtnapFKHoNiw0FJ55USL7ZghTkN9ixucH85F5gy60"
       },
       "recovery": {
         "dispatchAttempted": false,
         "reason": "Coordinator actual evening run completed; current twice-daily cadence retained; earlier inline route no native wake. No new dispatch."
-      }
+      },
+      "completedAt": "2026-12-17T05:51:30.880Z",
+      "sourceReceipt": {
+        "documentId": "1GkVtnapFKHoNiw0FJ55USL7ZghTkN9ixucH85F5gy60",
+        "title": "GS05 private Metricool source 20261217T054652815Z",
+        "revision": "AIABs5-vizPhCq_188Q0iHPArJ3Oq4GtQ1XjBwSdoelfHmcKi-3OiBSLjrne9UudXRH9CbcNoXFqpwa8gMPoke0ficMsUSRoZDxws-dNhj0",
+        "started": "2026-12-17T05:46:52.815Z",
+        "observedAt": "2026-12-17T05:50:45.765Z",
+        "bytes": 627,
+        "sha256": "b5b3453d952d79d4298072ecf899a90fad44738af47ec3785d13a8f5901f90d4",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0
+        }
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "EXISTING_DIRECT_COLLECTOR_NO_DUPLICATE_FALLBACK"
+        }
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "activeChange": null,
+        "review": "No assigned candidate or production review; no PASS.",
+        "actualUse": "Fresh actual Command PUSH read, canonical policy and method content, live Calendar scan, protected claim and exact private source readback; retained original check-in receipt and no duplicate effects."
+      },
+      "result": "One IG query empty; actual native catalogue independently documented 15 main-profile films after original owner cleanup, not proof of Metricool feed recovery. Preserved raw response privately. No competing native cleanup or ad mutation.",
+      "blockers": [
+        "IG Reel source returns zero rows despite native film catalog; tracker intake and independent delivery review, fresh FB metrics, native ad suspension unverified."
+      ],
+      "nextCondition": "Original source owner reconcile empty feed/intake. Existing root owns IG cleanup and exact seven-ad historical-data decision; do not duplicate decision or delete ads. Preserve no-ad/no-spend and direct FB collector.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261217-054700",
+        "delivery": "INTENT"
+      },
+      "rollback": "Preserve actual source and all receipts, no repeat; fresh CAS required."
     }
   },
   "dispatches": {
