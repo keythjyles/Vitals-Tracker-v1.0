@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1084,
+  "revision": 1085,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41025,6 +41025,67 @@
         "spending": 0
       },
       "rollback": "Remove only exact note ID using fresh CAS and monotonic revision; preserve all claims, cursors, reservations and unrelated entries."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T051851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "7bf2eb55-7b0c-832d-8101-481a0659d064",
+      "observedAt": "2026-12-17T05:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "e0242cc74f6d5e98a854c38d6a9c43db9970f8df",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T04:23:26.000Z",
+      "heldLaterSlots": 60,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Current GitHub policy, methods README, catalog and three required method guides retrieved. Applied no replay, truthful outcome and scope guards to bounded recovery only; no media deliverable or live method acknowledgment.",
+      "calendar": {
+        "domains": 5,
+        "instances": 28,
+        "pages": 5,
+        "nextPages": 0,
+        "exactOwnEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownVersion": "\"3594233534592702\"",
+        "ownContractMatched": true,
+        "ownCursorUnchanged": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "dispatch": "WITHHELD: both action-wide claims RECONCILE; original effect journals not recovered. No replacement.",
+        "directCommand": "Direct web open inaccessible; verified GitHub source fallback.",
+        "privateRegister": "Read 1965 paragraphs; matching exact original claim references were later reconciliation notes, not original full effect journal. Prior failed revision-protected writes not repeated.",
+        "acknowledgment": "Earlier resource findings cited in coordinator evening report; current note not acknowledged."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 23,
+        "noUpdate": 1,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 3161.856,
+        "ledgerCharacters": 2146195,
+        "githubRetrievalsThroughFreshCAS": 27,
+        "repeatedPaths": 12,
+        "avoidableOverhead": "Oversized initial and second aggregate output truncated, requiring repeated retrievals; no actual billing counter exposed.",
+        "newOwnerInterventions": 0,
+        "commercial": "Dated DadX independent 30 public listings, 34 total/4 draft; eight manufacturing funding gaps. Commercial 34 qualified prospects, native coverage unverified, prior critical escalations retained.",
+        "improvementStateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "materialChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33 now VERIFIED per independent recorded live acceptance; owner alert SMS delivered, owner email verified inbox, ordinary tick and duplicate-effect preservation observed. Original participant carrier failure remains unresolved. No new rollout by resource worker."
+      },
+      "nextCondition": "Existing coordinator/engineering prioritize durable compact original-claim receipts and revision index; require independently verified crash/CAS/idempotency tests, recover original receipts without replay. Propose next in existing queue now that recorded activeChange is null; no competing implementation or board identity.",
+      "effects": {
+        "dispatches": 0,
+        "communications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact note ID using fresh CAS, increment revision monotonically; preserve claims/cursors/reservations and unrelated entries."
     }
   ],
   "targetDispatches": {
