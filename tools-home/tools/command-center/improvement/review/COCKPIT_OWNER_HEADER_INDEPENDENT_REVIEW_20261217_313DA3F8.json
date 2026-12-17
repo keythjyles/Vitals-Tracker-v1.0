@@ -1,0 +1,243 @@
+{
+  "schema": "GS-Independent-Exact-Version-Review-1",
+  "signature": {
+    "signedBy": "temporary independent reviewer /root/grid_reviewer",
+    "creatorReviewed": "/root",
+    "independentOfCreator": true,
+    "signedAtUtc": "2026-12-17T17:16:28.577089+00:00",
+    "permanentIdentityAdopted": false,
+    "reviewedCorrectionManifestSha256": "3af6252922373b513f477e551031ac2615557e678f05ff3f9d9226ae91e71224",
+    "reviewedEffectiveManifestSha256": "f507865c38ba6bec58ea19e42999631f8105e466aa49eb461fef1451efea2bd8"
+  },
+  "verdict": "PASS_CODE_CORRECTION__LIVE_AUTHENTICATED_REFRESH_ACCEPTANCE_PENDING",
+  "readiness": "The exact header correction is ready for the existing reviewed release pipeline. No remaining routine defect found. This does not establish live deployment, live authenticated POST acceptance, restored Meta access or fresh Instagram readings.",
+  "candidate": {
+    "head": "0374bfd2f2ba862fb7eaf26899adea065d2f4887",
+    "tree": "300e7a9d610422590e4e1e2b8b3d4257f2364c89",
+    "baseCommit": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+    "worktree": "/workspace/scratch/f63b6c308200/performance-refresh-header",
+    "correctionManifestSha256": "3af6252922373b513f477e551031ac2615557e678f05ff3f9d9226ae91e71224",
+    "effectiveNineFileManifestSha256": "f507865c38ba6bec58ea19e42999631f8105e466aa49eb461fef1451efea2bd8",
+    "canonicalManifestRule": "SHA256 of compact UTF8 JSON with sorted keys of {baseCommit,files}; excludes manifestSha256"
+  },
+  "exactness": {
+    "correctionFileCount": 3,
+    "effectiveFileCount": 9,
+    "allCurrentFileHashesMatch": true,
+    "allBeforeFileHashesMatch": true,
+    "allCandidateCommitFilesMatch": true,
+    "binding": {
+      "candidate": "0374bfd2f2ba862fb7eaf26899adea065d2f4887",
+      "tree": "300e7a9d610422590e4e1e2b8b3d4257f2364c89",
+      "files": [
+        {
+          "path": "tools-home/services/previewlock-api/gs-cockpit-refresh.test.mjs",
+          "sha256": "76fc8da05e13805193c7eed9e76f7d09a438021a82cdeb4d91664d6930260158",
+          "matches": true
+        },
+        {
+          "path": "tools-home/services/previewlock-api/gs-cockpit.browser.mjs",
+          "sha256": "37b461b1bc507132d4189ae92ffef9630bff8df32364aa7b2f3cba60ec0c3827",
+          "matches": true
+        },
+        {
+          "path": "tools-home/services/previewlock-api/gs-cockpit.mjs",
+          "sha256": "2bb3fc56948489fa6fae9783d0a5335d5927e551fa0d126732560b78a483e1ce",
+          "matches": true
+        },
+        {
+          "path": "tools-home/services/previewlock-api/gs-cockpit.test.mjs",
+          "sha256": "06937160a9be3702a21386bf44dd6b613be5267080249f5cd7cb017771aac82d",
+          "matches": true
+        },
+        {
+          "path": "tools-home/services/previewlock-api/gs-performance-route.mjs",
+          "sha256": "d71cf43ef25d8c0bde4b80b557774a39e2c5fb749ff9dbda531d377e72462c18",
+          "matches": true
+        },
+        {
+          "path": "tools-home/tools/gs-performance/CAPACITY_AND_COCKPIT_R1.md",
+          "sha256": "3ac440f05308b414c8e2171259a5f994cccf6e9c6b149bf4b1cb8d4718183203",
+          "matches": true
+        },
+        {
+          "path": "tools-home/tools/gs-performance/cockpit-refresh.mjs",
+          "sha256": "17892c36bb8d60246a242d77e325aedc1d3588133597bbe3ab28b02b4f1d665d",
+          "matches": true
+        },
+        {
+          "path": "tools-home/tools/gs-performance/cockpit.html",
+          "sha256": "f8007bcfbb0242fb4cb018c64c8e13271c1ecdf4de680b10eb72742100359cd6",
+          "matches": true
+        },
+        {
+          "path": "tools-home/tools/gs-performance/cockpit.mjs",
+          "sha256": "9ce8f56deaec1e3b20bd976a30ea3c98c2d6172723f2f9e873a123c428c93f1c",
+          "matches": true
+        }
+      ],
+      "unchangedGuards": [
+        {
+          "path": "tools-home/services/previewlock-api/gs-command-auth.mjs",
+          "sha256": "5cab8e3de91985213f085753534b77d4b894c5e4e3b38cebcd81717dab11306c",
+          "identicalToOriginalBase": true
+        },
+        {
+          "path": "tools-home/services/previewlock-api/gs-performance-extra.mjs",
+          "sha256": "3f62bf9c1c397d97590e57593a8d3718b08e05a66bff59e2c92c6d208b26691c",
+          "identicalToOriginalBase": true
+        }
+      ]
+    }
+  },
+  "sourceFinding": {
+    "severity": "none_remaining",
+    "productDelta": "Only headers:{'x-gs-command':'1'} added to the existing bounded same-origin widget/refresh POST.",
+    "security": "Actual CommandAuth and PerformanceExtra sources unchanged. Owner cookie signature, owner identity, session expiry, strict matching Origin and required x-gs-command remain enforced. No credential or token added to client or checkpoint.",
+    "semantics": "A confirmed provider authorization error now reaches the controller and reports expired Facebook access/reconnect, rather than falsely reporting browser sign-in failure. Source observation dates remain unchanged.",
+    "unchanged": "No new polling, provider scope, scheduler cadence, resource configuration, session identity, collector retry or CAS recovery changes."
+  },
+  "independentExecution": {
+    "focusedControllerAndCheckpointTests": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "command": "node --test tools-home/services/previewlock-api/gs-cockpit-refresh.test.mjs tools-home/services/previewlock-api/gs-cockpit.test.mjs"
+    },
+    "actualLoopbackHttpAuthRegression": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "negativeCases": [
+        "missing cookie",
+        "foreign signed owner email",
+        "expired signed owner cookie",
+        "tampered HMAC",
+        "foreign Origin",
+        "missing Origin",
+        "missing x-gs-command"
+      ],
+      "allNegativePosts403SourceCalls": 0,
+      "baseline50eController": "Reproduced false Sign in again with zero source invocations through actual auth middleware.",
+      "correctedController": "Exactly one mocked force:true source invocation; auth_expired is shown as Facebook access expired, reconnect true and sign-in false.",
+      "initialAndInstagramOnly": "No collection invocation."
+    },
+    "retainedAdversarialCases": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "checks": [
+        "uncertain/invalid POST reconciles without repeat after recreation",
+        "completed attempt with active lease does not recollect",
+        "confirmed POST then failed GET preserves data without success claim",
+        "raw private credentials/lease ID excluded and failure time never freshens metric rows"
+      ]
+    },
+    "totalTestsExecutedByReviewer": 33,
+    "upstreamProviderCalls": 0,
+    "liveAuthenticatedPostCalls": 0
+  },
+  "creatorEvidenceReadback": {
+    "fullServiceSuite": {
+      "tests": 701,
+      "pass": 701,
+      "fail": 0,
+      "independentlyRerun": false
+    },
+    "browser": {
+      "result": "PASS",
+      "widths": [
+        320,
+        390,
+        1440
+      ],
+      "headerAndSameOriginEnforcedByFixture": true,
+      "pageErrors": [],
+      "manualOnly": true,
+      "independentlyRerun": false
+    },
+    "imageReview": "Actual regenerated 320px error screenshot inspected: expired-source error, reconnect link, separate Copy confirmation, source stamps and grid remain readable. Table scroll is deliberate; no document overflow. No product layout delta."
+  },
+  "priorFailurePreserved": {
+    "deployedMain": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+    "effectiveManifest": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+    "finding": "Live owner POST lacked required x-gs-command header and was rejected before collection. Earlier unit/browser mocks and independent review missed this integration boundary. Prior live delivery/health receipt remains bounded; not Refresh acceptance.",
+    "previousLiveReceipt": {
+      "path": "/tmp/cockpit-refresh-live-independent.json",
+      "bytes": 8900,
+      "sha256": "346574e626f379d3b174bb9e73aa1510045c0a03e49cf321270aa3518dfa2243"
+    }
+  },
+  "limits": [
+    "Corrected production header must be deployed and actual owner Refresh read back separately; reviewer performed no live POST.",
+    "Root-reported Meta Account confirmation needed / unusual activity and Facebook Login unavailable remain OPEN; no account action, grant, callback success or new provider readings observed by reviewer.",
+    "Instagram Metricool rows remain December 10; no fresh integration or collection claim.",
+    "Earlier keythchat health read was degraded with one open incident; this code review does not resolve it.",
+    "Physical Samsung acceptance is unobserved."
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/cockpit-owner-header-manifest.json",
+      "bytes": 952,
+      "sha256": "8db59b9b8ae4003fe2ae332f5901f30dbf6276a82e83a589fc8e08c5f2d6fa1e"
+    },
+    {
+      "path": "/tmp/cockpit-owner-header-effective-manifest.json",
+      "bytes": 2362,
+      "sha256": "99d20dd0a56db7b7b1464fbf61ef54686e8893d71ca0bfc0938388a88f14867a"
+    },
+    {
+      "path": "/tmp/cockpit-owner-header-independent-binding.json",
+      "bytes": 2296,
+      "sha256": "8fc9bc1776fbb1b830eb6159e9e2a0af593c0862346193531209db53149aa56d"
+    },
+    {
+      "path": "/tmp/cockpit-owner-header-independent-auth.test.mjs",
+      "bytes": 4572,
+      "sha256": "11bebb1645cff32b1b03ff2934180aed368b64f24922b85d6d10844a31c494f8"
+    },
+    {
+      "path": "/tmp/cockpit-owner-header-independent-auth.log",
+      "bytes": 488,
+      "sha256": "20a61ec94c5df77a9e79ce3ba0887e08c2f80d647111b4fb0428920ab5afc915"
+    },
+    {
+      "path": "/tmp/cockpit-owner-header-independent-adversarial.mjs",
+      "bytes": 4985,
+      "sha256": "42a8de9ef6aa11be58fc6aefc1a97d2d019a6fb4c4b99474ede5f277dbb684fb"
+    },
+    {
+      "path": "/tmp/cockpit-owner-header-independent-adversarial.log",
+      "bytes": 618,
+      "sha256": "89fcfb6737c88f2c8344caead9ffebf041c8f7362fc0ddb65c996577bda63004"
+    },
+    {
+      "path": "/tmp/gs-cockpit-owner-header-full.log",
+      "bytes": 73345,
+      "sha256": "c3d87472d13483772cb76cda8c8cfc20d3ff28835298845baacb2c0acb5abf6f"
+    },
+    {
+      "path": "/tmp/gs-cockpit-owner-header-browser.log",
+      "bytes": 134,
+      "sha256": "40ccae0b49dd63be4a0da9bef0557c5e1c71658b1260a13158913eb935e3f3ee"
+    },
+    {
+      "path": "/tmp/gs-performance-cockpit-browser/acceptance.json",
+      "bytes": 1362,
+      "sha256": "c39cbeeb5a0421bce011ac56d24660d9eac2e7f41c566017770a2a4eccae0521"
+    },
+    {
+      "path": "/tmp/gs-performance-cockpit-browser/cockpit-refresh-error-320.png",
+      "bytes": 99367,
+      "sha256": "654f80f0bde3fc5dd56a1578ad8e94236b5ac8e0cbec541e6a478f30cfd882c0"
+    }
+  ],
+  "reviewerEffects": {
+    "sourceEdits": 0,
+    "boardWrites": 0,
+    "externalMessages": 0,
+    "providerOrCredentialActions": 0,
+    "deploymentOrConfigurationActions": 0,
+    "localReviewAndFixtureArtifactsOnly": true
+  }
+}
