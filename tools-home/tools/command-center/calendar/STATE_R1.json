@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1129,
+  "revision": 1130,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38343,7 +38343,7 @@
       "rollback": "Preserve source and claim; correct only exact metadata by fresh CAS, no replay."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T12:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-123700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -38363,7 +38363,88 @@
         "through": "2026-12-17T12:37:45Z",
         "complete": true
       },
-      "scope": "Accessible distribution monitor; preserve existing native holds, no concurrent Instagram cleanup."
+      "scope": "Accessible distribution monitor; preserve existing native holds, no concurrent Instagram cleanup.",
+      "result": "Accessible scheduler monitoring completed: 15 disabled drafts, 31 pending destinations, zero enabled pending or registered exact approvals. All held UUIDs match; four published rows preserved. No new community window. Native binding and original foreground report reconciliation unresolved.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "enabledPending": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "approvalCount": 0
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "baselineBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "foregroundBaselineConflict": "UNRECONCILED",
+        "reportDelivery": "UNRECONCILED"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "39fcd344a97a94c069792bedc42033d4689160e0",
+          "job": 154309247466,
+          "rev": "01662d3925b54180000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "2652 text elements retrieved with tab-only selector; write and Trash unobserved."
+      },
+      "recovery": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "dispatched": false,
+        "latestNativeRun": "87c39df9-e18c-8321-bba7-6e4127b6ff92"
+      },
+      "improvement": {
+        "observations": [
+          "Mixed legacy body and tab fields rejected HTTP400; tabs-only selector succeeds.",
+          "Automation get action returned404, peek exact existing ID succeeded.",
+          "Diagnostic truncation; emit typed compact fields."
+        ],
+        "activeChange": null,
+        "independentReview": "NOT_PERFORMED",
+        "rollout": "NONE"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-123700",
+        "commit": "0ef91b1cadfc8adff4981a4e671a6591bfcec12d",
+        "blob": "6834f301e2f77a1e7a1e9cc771608bd26259c24c",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+        "workflowRun": 50055094462,
+        "jobId": 154311215605
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Engineering/coordinator native control and recovery reconciliation; foreground owner receipt and email reconciliation. No change to Instagram cleanup ownership."
     }
   },
   "dispatches": {
