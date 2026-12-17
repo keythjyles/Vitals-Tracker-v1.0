@@ -1,0 +1,106 @@
+{
+  "schema": "GS-Cockpit-Refresh-Candidate-1",
+  "changeId": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
+  "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "authority": "Keyth's cockpit Refresh incident report20:43CT December16 and standing GS network maintenance authorization",
+  "manifest": {
+    "schema": "GS-Cockpit-Refresh-Manifest-1",
+    "baselineCommit": "e6ece04043844d18ceb542ad881a1c1425dcd0ac",
+    "baselineTree": "11f6bc5a602e149295f081f5904ea736d231fdb1",
+    "beforeSha256": "189e7022fe5d583c6180e5a41eb1176b275bca0e3c2db99e5a22c4e26d232501",
+    "afterSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-current-performance.mjs",
+        "beforeSha256": "16ce5a21defa86581e127f5cd88e839347088ca77258ad9d040f430137e92ec3",
+        "sha256": "a8cfe8dd64a68b9292e0247c7b1507be727995f5ccef787f3c9e251dcb2f6a0a",
+        "bytes": 5436
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-current-performance.test.mjs",
+        "beforeSha256": "d95bc2f5aad38fccdd57810fae04960a896e14369ba4e904ff0b89a3245c8f4a",
+        "sha256": "935f788a05a842ca8a2cd6c9edb6f737b6c15c934e06fa1b94ac9373ba90b97d",
+        "bytes": 6354
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+        "beforeSha256": "be2f5c0d49cb51f42c71b076633b48949e638ffded9769d2c7cee498827fe579",
+        "sha256": "8178158b3cf96ed9a58671d8e5ae587715c8f33a4419d61680f8d4b1a3640d02",
+        "bytes": 41755
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+        "beforeSha256": "1a3288537b0cf84995ee3b8d37e0d836115270a15ca63ff8b3559f1ff585d177",
+        "sha256": "e3a19f7c3255d8f7d44e11caa891da7e5b99c019437abe8e06438bd84c14cec5",
+        "bytes": 81052
+      }
+    ]
+  },
+  "sourceCommit": "e249d05af1a847c61ebf51c4184e7dcba96df9fe",
+  "pr": 143,
+  "reproduction": {
+    "service": "No server_failed,OOM or unexpected restart; planned e6ece040 deploymentLIVE02:42:16Z.",
+    "actualRuns": [
+      {
+        "started": "2026-12-17T02:42:34.029Z",
+        "finished": "2026-12-17T02:42:59.940Z",
+        "insertedSnapshots": 592,
+        "forced": false
+      },
+      {
+        "started": "2026-12-17T02:42:34.788Z",
+        "finished": "2026-12-17T02:43:04.562Z",
+        "insertedSnapshots": 592,
+        "forced": false
+      }
+    ],
+    "affected": "149 Facebook rows rebaselined across29–95ms and became0. Older154 comparable Instagram zeros are separate stale readings, not attributed to this duplicate-Facebook bug.",
+    "checkpointRevision": "01662cb5a74136a0000000338214c31",
+    "currentStateRevision": "01662cb5a5ad9e60000000338214c31",
+    "independentAggregateEvidenceSha256": "596b79d3e3795dce8e4f35d39d725f442a963df1a36bcd6797ea6d5bfa4abbc9",
+    "independentProductionReproductionSha256": "9a4393525da529caf2d845ee27d3cf716de1459f7c6863cb27d6100e097358e0",
+    "productionReproduction": "Two independent real production FacebookSource/PerformanceStore objects on one actual CAS-style adapter both reached the provider and saved2 runs. A50ms equal-qty point reset a useful five-minute gain50/VPM10 to0."
+  },
+  "fix": {
+    "distributedAdmission": "Shared checkpoint claim saved via existing CAS, persisted receipt and readback before provider calls. Minimum5min expiry covers provider/storage latency. No forced call bypasses active claim.",
+    "completion": "Observations, successful siblings, cursor, final result/backoff and owned claim removal commit atomically while the exact unexpired claim still owns admission. Completion retries use attempt-local counts. Original two durable writes per normal cycle are retained.",
+    "comparison": "Sub-minute direct-Facebook observations fold into the existing meaningful window using its priorQty/baselineAt/priorVPM. New qty/time are accepted. First baselines remainunknown; REV and genuine later zero movement remain distinct.",
+    "preserved": "Current-only/raw latest retention, no new history, five-minute cadence,45s provider budget, source/scope identity, manual-only display, signedAPK, provider plan, owners/schedules and original sends.",
+    "claimValidation": "Malformed existing claims fail closed. ID shape and string finite increasing timestamps are required. Readback and completion match the exact intended claim ID/start/expiry; no NaN comparison can admit provider work or observation writes.",
+    "foldedCorrections": "A REV correction remains marked through the same folded window; only a genuine new window may reset that flag."
+  },
+  "acceptance": [
+    "668service and77focused checks PASS at the exact candidate; all required hosted workflows and independent exact source review must PASS.",
+    "Simultaneous independent stores admit only one provider collector; one normal cycle still has exactly2durable writes.",
+    "Expired/overwritten/unverified claims perform no unguarded observation/checkpoint write or newer-claim release; actual provider counts remain honest.",
+    "Retry recomputes discovery count; partial sibling/cursor/backoff cases remain passing.",
+    "Duplicate equal/small-increase/corrected counts preserve useful baseline and prior pace; first-ever duplicate remainsunknown; next real five-minute unchanged reading becomes0.",
+    "One exact targeted deployment only after reviewed skipped-render merge and exact-main CI. After old instance drains, at least one ordinary collection must yield meaningful intervals and truthful counts with healthy current-only memory.",
+    "The lost earlier comparison is not synthesized or restored from invented data; normal source collection establishes the next genuine reading."
+  ],
+  "tests": {
+    "full": 668,
+    "focused": 77,
+    "result": "PASS_LOCAL",
+    "hosted": "PENDING_EXACT_R2"
+  },
+  "rollback": {
+    "sourceCommit": "e6ece04043844d18ceb542ad881a1c1425dcd0ac",
+    "targetService": "srv-dberk21srm7s73d4kqr0",
+    "data": "Preserve all current/archived counters, provider credentials and other recent releases. An expiring ephemeral collectionLease is additive; no old reader rejects it. No provider send/publish is invoked."
+  },
+  "effectIntent": "After review and required CI, target only srv-dberk21srm7s73d4kqr0. Save exact deploy receipt; reconcile any uncertain result before retry. Keep512Mi/singleinstance and all recent KeythChat/Nextdoor code. Verify ordinary post-drain collection, refreshed cockpit, health and no restart/OOM.",
+  "coordinationRecovery": "The original Nextdoor actor recovered its own truncated transport state and reached verified revision190/activeNull. This actor then claimed its own repair at191 from full parseable JSON and fresh blob CAS; no original claim ownership was assumed.",
+  "preCanaryReviewCorrections": {
+    "supersededChangeId": "GS-COCKPIT-REFRESH-20261216-D885ED8E",
+    "neverDeployedSource": "230534e78c9c019a406b76c96393f623ea0f995e",
+    "reason": "Independent review reproduced a corrected-counter flag disappearing after a small subsequent increase and malformed-expiry NaN comparisons admitting provider work. Both are now covered by behavioral regressions."
+  },
+  "normalSourceRecoveryBeforeR2": {
+    "atUtc": "2026-12-17T03:03:15.227Z",
+    "facebookNonzeroRows": 8,
+    "sampleGain": 18,
+    "sampleIntervalSeconds": 304.647,
+    "attribution": "Ordinary existing source recovery before deployment; not an effect of this candidate."
+  }
+}
