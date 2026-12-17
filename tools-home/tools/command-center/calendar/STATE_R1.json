@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1112,
+  "revision": 1113,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -37729,7 +37729,7 @@
       "rollback": "Preserve original claim, exact source and receipts; never replay. Reconcile original check-in ID."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T09:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-093700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -37750,7 +37750,98 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Existing release monitoring, no competing native cleanup or new release."
+      "scope": "Existing release monitoring, no competing native cleanup or new release.",
+      "result": "Accessible release monitor complete: 15 disabled drafts/31 pending destinations, zero enabled pending, zero registered approvals. Native Facebook control and foreground reconciliation remain blocked; no new community window, no provider mutation.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "enabledPending": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "native": "UNOBSERVED"
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "rollupBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "foregroundBaselineConflict": true,
+        "reportDelivery": "UNRECONCILED",
+        "noDuplicateEmail": true
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "57969c8f6fada7b10776fa9935dfac87d9548e7b",
+          "job": 154201752388,
+          "rev": "01662d10650adfd0000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "Direct text read verified 1965 paragraphs; write/Trash unverified.",
+        "instagramCleanup": "Original actor's main profile cleanup verified in saved receipt 8ccdf0455c14508086e922a4fda5c9f0e019a133; historical ad decision already routed; no competing work."
+      },
+      "recovery": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "coordinatorPeek": "Succeeded, completed run 87c39df9-e18c-8321-bba7-6e4127b6ff92 at02:13:38Z; not evidence original uncertain effect reconciled.",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "observations": [
+          "Project relevant typed fields before emitting large connector responses to avoid truncation.",
+          "Direct get_document_text succeeds without field selector.",
+          "Private exact jawbone ID peek succeeds; use actual run record, not previous unsupported lookup.",
+          "Public web reader inaccessible for exact Time YT/TT links; distinguish from provider publication status."
+        ],
+        "independentReview": "NOT_PERFORMED",
+        "rollout": "NONE"
+      },
+      "previousReceipt": {
+        "eventId": "distribution-checkin-20261217-083700",
+        "savedAt": "2026-12-17T08:43:59.189Z",
+        "persisted": true,
+        "readbackVerified": true
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-093700",
+        "commit": "e7f092f3e82e2969a0da7cb3ab1cbbe0a27ca69b",
+        "blob": "86ff156974517471e458a5a87b65d4511f4da693",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original coordinator reconcile recovery and daily obligations; Engineering native binding, foreground actor community receipt/report reconciliation. Preserve held releases and active cleanup decision."
     }
   },
   "dispatches": {
