@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1118,
+  "revision": 1119,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38017,7 +38017,25 @@
       "nextCondition": "Existing coordinator/source owner review source cadence evidence and tracker ingestion; native/Graph source for live metrics. No schedule or policy change before review. Preserve actual source and all original receipts.",
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261217-094700",
-        "delivery": "NOT_YET_SUBMITTED"
+        "checkinCommit": "0d241603667ba45101b08137889b38d2c43d917f",
+        "checkinRun": 50034955098,
+        "checkinJob": 154242138652,
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-17T10:47:17.876Z",
+          "job": 154242138652,
+          "commit": "0d241603667ba45101b08137889b38d2c43d917f"
+        },
+        "cadenceEvidenceMessage": {
+          "eventId": "gs05-metricool-cadence-evidence-20261217",
+          "commit": "4a0ab4831bf2bd3127d061718de88ad7b0c57c6e",
+          "run": 50035049043,
+          "job": 154242416356,
+          "delivery": "PENDING_READBACK",
+          "lastObserved": "Log not yet available; preserve original request, do not repeat."
+        }
       },
       "rollback": "Preserve original source and receipts; fresh CAS only; no replay."
     }
