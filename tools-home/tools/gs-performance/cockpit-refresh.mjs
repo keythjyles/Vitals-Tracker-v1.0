@@ -16,7 +16,8 @@ function sourceFailure(result){
 export function sourceDescription(data,platform=''){
  return [...new Set(rows(data).filter(r=>!platform||r.platform===platform).map(r=>r.platform))].map(p=>{
   const selected=rows(data).filter(r=>r.platform===p),sources=[...new Set(selected.map(r=>r.source).filter(Boolean))];
-  const source=sources.length&&sources.every(s=>s.startsWith('facebook_graph:'))?'Facebook API':sources.length&&sources.every(s=>s==='metricool_mcp')?'Instagram via Metricool':p+' · '+(sources.join(', ')||'source unavailable');
+  const label=({facebook:'Facebook',instagram:'Instagram'})[p]||p;
+  const source=sources.length&&sources.every(s=>s.startsWith('facebook_graph:'))?'Facebook API':sources.length&&sources.every(s=>s==='metricool_mcp')?label+' via Metricool':p+' · '+(sources.join(', ')||'source unavailable');
   return source+' · latest saved reading '+stamp(latest(data,p))+(selected.some(r=>r.stale===true)?' · Older readings':'');
  }).join(' | ');
 }
