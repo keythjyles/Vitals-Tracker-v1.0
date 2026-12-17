@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1126,
+  "revision": 1127,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38321,13 +38321,23 @@
       "nextCondition": "Existing coordinator/source owner review already delivered cadence recommendation; prioritize native monitoring for actual velocity and independently verify connector refresh and intake. No schedule change or duplicate message.",
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261217-104700",
-        "delivery": "NOT_YET_SUBMITTED",
+        "delivery": "VERIFIED_JOB_RECEIPT",
         "priorCadenceMessage": {
           "eventId": "gs05-metricool-cadence-evidence-20261217",
           "commit": "4a0ab4831bf2bd3127d061718de88ad7b0c57c6e",
           "job": 154242416356,
           "persisted": true,
           "readbackVerified": true
+        },
+        "checkinCommit": "5f99713c82f480d10718d52339f41287b42d4ab2",
+        "checkinRun": 50046001886,
+        "checkinJob": 154280157978,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-17T11:50:13.378Z",
+          "job": 154280157978,
+          "commit": "5f99713c82f480d10718d52339f41287b42d4ab2"
         }
       },
       "rollback": "Preserve source and claim; correct only exact metadata by fresh CAS, no replay."
