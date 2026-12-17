@@ -1,0 +1,90 @@
+{
+  "schema": "GS-Cockpit-Live-Owner-Acceptance-1",
+  "actorId": "GS-A0-20261216T023657000Z-313DA3F8",
+  "method": "Actual connected CUA browser1 existing owner session; real Refresh clicked once, normal rendered source-status page read; no credential extraction/network evaluation",
+  "target": {
+    "commit": "2290b346d64ee25d8165c1171c22eccf6b3270d5",
+    "tree": "300e7a9d610422590e4e1e2b8b3d4257f2364c89",
+    "deployId": "dep-dci1rlkipgvc73cdmd6g",
+    "liveAt": "2026-12-17T17:38:47.732264Z",
+    "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/cockpit/",
+    "controllerSha256": "17892c36bb8d60246a242d77e325aedc1d3588133597bbe3ab28b02b4f1d665d",
+    "currentEffectiveManifestSha256": "f507865c38ba6bec58ea19e42999631f8105e466aa49eb461fef1451efea2bd8"
+  },
+  "sequence": [
+    {
+      "at": "2026-12-17T17:39:39.135Z",
+      "action": "reload",
+      "status": "Loading saved readings…",
+      "button": "Refreshing…",
+      "disabled": true,
+      "ariaBusy": true
+    },
+    {
+      "at": "2026-12-17T17:39:48.368Z",
+      "status": "Facebook access expired or was revoked. Reconnect Facebook; last good readings kept.",
+      "button": "Refresh",
+      "disabled": false,
+      "ariaBusy": false,
+      "signinVisible": false,
+      "reconnectVisible": true,
+      "views": "625,042",
+      "films": 304
+    },
+    {
+      "at": "2026-12-17T17:39:55.674Z",
+      "action": "one explicit Refresh",
+      "status": "Refreshing… Requesting Facebook API readings",
+      "button": "Refreshing…",
+      "disabled": true,
+      "ariaBusy": true,
+      "copyDisabled": true,
+      "views": "625,042"
+    },
+    {
+      "at": "2026-12-17T17:40:02.108Z",
+      "status": "Facebook access expired or was revoked. Reconnect Facebook; last good readings kept.",
+      "level": "error",
+      "button": "Refresh",
+      "disabled": false,
+      "ariaBusy": false,
+      "copyDisabled": false,
+      "signinVisible": false,
+      "reconnectVisible": true,
+      "views": "625,042",
+      "films": 304,
+      "sources": "Facebook API · latest saved reading 12/17/2026, 8:47:35 AM CT · Older readings | Instagram via Metricool · latest saved reading 12/10/2026, 3:52:34 PM CT · Older readings"
+    }
+  ],
+  "nativeStatusRead": {
+    "at": "2026-12-17T17:40:24.378Z",
+    "path": "/api/gs-performance/facebook/status",
+    "connected": true,
+    "pageId": "1375923085607491",
+    "pageName": "Grill Sergeant",
+    "lastRun": {
+      "status": "auth_expired",
+      "errorCategory": "facebook_authorization_required",
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "requestCount": 1,
+      "transportRequestCount": 1,
+      "insertedSnapshots": 0,
+      "observedAtUtc": null
+    },
+    "meaning": "Connected is saved Page binding, not proof of current usable source access."
+  },
+  "result": "PASS_BOUNDED_UI_TRANSPORT_AND_HONEST_SOURCE_FAILURE",
+  "notClaimed": [
+    "New Facebook observations",
+    "Completed Meta identity confirmation or OAuth renewal",
+    "Fresh Instagram observations/intake",
+    "Physical Samsung verification",
+    "Five platform/settings delivery"
+  ],
+  "priorFailure": {
+    "commit": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+    "manifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+    "result": "FIX_REQUIRED_missing_existing_x-gs-command_header_caused_owner403; retained original evidence7f315bfd/748642eb"
+  },
+  "next": "Manual owner completes current native Meta identity-code step; then reconcile rejected expired original OAuth and renew exact existing app/Page/five scopes before actual fresh source acceptance. IG intake remains separately OPEN."
+}
