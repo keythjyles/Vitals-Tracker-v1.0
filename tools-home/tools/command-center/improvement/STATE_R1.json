@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 218,
-  "activeChange": "GS-COCKPIT-FRESHNESS-R2-20261217-313DA3F8",
+  "revision": 223,
+  "activeChange": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -2420,7 +2420,7 @@
       "problemRef": "Original reproduced stale08:47CT Facebook/auth_expired, Dec10 Metricool rows; R1 exact pre-canary FIX findings corrected in R2 candidate",
       "observedAt": "2026-12-17T16:33:10.339Z",
       "leaseUntil": "2026-12-17T18:33:10.339Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CLOSED_NO_CHANGE",
       "history": [
         {
           "from": "OBSERVED",
@@ -2453,6 +2453,16 @@
             "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#manifest",
             "scope": "Corrected exact9-file candidate, focused regressions and actual phone crops; original FIX evidence retained."
           }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CLOSED_NO_CHANGE",
+          "at": "2026-12-17T16:38:21.827Z",
+          "evidence": {
+            "reason": "Independent review found valid Facebook Metricool import was mislabeled Instagram; corrected actual platform label and fixture before canary, preserve exact original R2 plan.",
+            "noEffectRef": "R2 head7767fede remains draftPR145, never merged/deployed; runtime/main remain23ccbed0. No source Refresh/OAuth/provider or runtime operation under R2.",
+            "currentStateReadbackRef": "Saved original draftPR145/main/Render receipts and final candidate supersededCandidates; corrected exact89d5/700service/phone3203901440 PASS."
+          }
         }
       ],
       "uncertainEffect": null,
@@ -2463,6 +2473,59 @@
         "diffRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#manifest",
         "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#rollback",
         "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#acceptance"
+      }
+    },
+    "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8": {
+      "id": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+      "claimId": "GS-COCKPIT-FRESHNESS-R3-CLAIM-20261217-313DA3F8",
+      "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+      "authorityRef": "Owner Dec17 fix cockpit refreshing first; existing GS maintenance authority; preserve numbered task ownership",
+      "problemRef": "Same actual stale08:47CT Facebook auth failure and December10 Metricool observations; final corrected exact9-file candidate and independent findings retained",
+      "observedAt": "2026-12-17T16:38:21.827Z",
+      "leaseUntil": "2026-12-17T18:38:21.827Z",
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-17T16:38:21.827Z",
+          "evidence": {
+            "reproductionRef": "Original and R2 histories, actual owner UI/status source readings; final source tests retain all failure expectations and source provenance."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-17T16:38:21.827Z",
+          "evidence": {
+            "beforeSha256": "89b0e14ef84d883f54b8bb32526855eead53f9e3fe5c4ac78d829cb83307c5de",
+            "afterSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+            "target": "Exact nine-file web cockpit freshness/refresh repair on existing GS runtime; original owners/state/archive/resources/native app retained",
+            "diffRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#manifest",
+            "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#rollback",
+            "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#acceptance"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-17T16:38:21.827Z",
+          "evidence": {
+            "reviewerId": "/root/grid_reviewer",
+            "manifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+            "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#manifest",
+            "scope": "Final89d5 independently reconstructed;25focused+4adversarial PASS, full700 and samephone3203901440 PASS; signed review receipt pending before canary."
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "89b0e14ef84d883f54b8bb32526855eead53f9e3fe5c4ac78d829cb83307c5de",
+        "afterSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+        "target": "Exact nine-file web cockpit freshness/refresh repair on existing GS runtime; original owners/state/archive/resources/native app retained",
+        "diffRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#manifest",
+        "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#rollback",
+        "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#acceptance"
       }
     }
   },
