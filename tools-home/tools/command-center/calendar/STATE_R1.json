@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1072,
+  "revision": 1073,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36216,7 +36216,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T02:43:28Z",
       "claimTimeBasis": "Provided run cutoff, lower bound",
       "leaseUntil": "2026-12-17T03:03:28Z",
@@ -36237,7 +36237,58 @@
       "coalescedRoutineSlots": [
         "2026-12-17T01:42:00.000Z"
       ],
-      "scope": "Existing role04 bounded support; preserve release, review and spending holds."
+      "scope": "Existing role04 bounded support; preserve release, review and spending holds.",
+      "completionTimeBasis": "Actual verified immutable check-in; exact completion time not separately observed",
+      "result": "Verified current board: four CORRECTIONS, one BLOCKED, zero independent clearance. Bound reviewer PAUSED; original Strong Enough private export and verified recipient download still not established. No rerender. Shared operations read succeeded.",
+      "boardRead": {
+        "commit": "7df284627d290806bd922621c5a9438637b8ff0b",
+        "runId": 49961777859,
+        "jobId": 153998633781,
+        "rev": "01662cb56158b880000000338214c31",
+        "verified": true,
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "instructionPolicySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r161",
+        "commit": "e840a3364f41648660b43d02a78b103f9a762925",
+        "runId": 49952877333,
+        "jobId": 153968888625,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T01:42:17.480Z"
+      },
+      "boardCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r162",
+        "commit": "d8509a702f00b0e93a93685b4d6e7f346a43ef2e",
+        "blob": "731ad3d24eb87c7746bdd59601018360eabe0d5d",
+        "requestReadbackVerified": true,
+        "liveDelivery": "PENDING_VERIFICATION"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "ledgerState": "RECONCILE",
+        "nativeStatus": "Completed 2026-12-17T02:13:38.383454Z",
+        "nativeRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "dispatch": false
+      },
+      "improvement": {
+        "revision": 187,
+        "stateBlob": "1f2d86490fb8bbec36beae01301890f97be373bd",
+        "activeChange": "GS-NEXTDOOR-SETUP-20261216-09665999",
+        "finding": "Oversized combined diagnostic output and state JSON truncation reproduced; bounded header projection verified. Reported via existing own check-in, no competing change."
+      },
+      "nextCondition": "Exact original export binding, tested recipient download, bound independent AV review and original coordinator claim reconciliation.",
+      "effects": {
+        "render": 0,
+        "publication": 0,
+        "spend": 0,
+        "email": 0,
+        "dispatch": 0
+      }
     }
   },
   "dispatches": {
