@@ -13,11 +13,12 @@ import {runCollectionCycle,createPerformanceScheduler} from './gs-performance-co
 
 const pageId='61595288664671',videoId='100001',secret='f'.repeat(32),sessionKey='isolated_facebook_connection_key_32_bytes',userToken='isolated-user-token-'+ 'u'.repeat(30),pageToken='isolated-page-token-'+ 'p'.repeat(30);
 function grantAdapter(){let record=null,rev=0;return {async read(){return {record:record?structuredClone(record):null,rev:rev?String(rev):null};},async save(value,expected){assert.equal(expected,rev?String(rev):null);record=structuredClone(value);return String(++rev);},inspect(){return record;}};}
+function casAdapter(){let stored=emptyState(),rev=null,writes=0;return {async read(){return {state:structuredClone(stored),rev};},async write(state,expected){if(expected!==rev)throw Object.assign(Error('CAS conflict'),{status:409});stored=structuredClone(state);rev=String(++writes);return {rev,persisted:true};},writes:()=>writes};}
 function fixture(options={}){
  let ms=Date.parse('2026-12-15T20:00:00Z'),views=100,mode='',requestLatency=0,calls=[],grant=grantAdapter(),batchItem=null,batchTransport=null,directTransport=null;
  const transports=[],batches=[];
  const videoIds=options.videoIds||[videoId],reelVideoIds=options.reelVideoIds||[],knownVideos=new Set([...videoIds,...reelVideoIds]);
- const store=new PerformanceStore(createMemoryAdapter(options.state||emptyState()));
+ const adapter=options.adapter||createMemoryAdapter(options.state||emptyState()),store=new PerformanceStore(adapter);
  const respond=async(url,init)=>{
   const u=new URL(url),path=u.pathname.replace(/^\/v27\.0\//,''),token=init.headers?.authorization;calls.push({path,method:init.method||'GET',url,token});
   if(path==='oauth/access_token'){assert.equal(init.method,'POST');assert.equal(u.searchParams.has('client_secret'),false);assert.equal(init.body.get('client_secret'),secret);return Response.json({access_token:userToken,expires_in:5184000});}
@@ -78,9 +79,9 @@ function fixture(options={}){
   }
   return Response.json(replies);
  };
- const make=()=>createFacebookSource({store,grantStore:grant,authenticate:req=>req.headers.authorization==='Bearer owner'?{kind:'owner'}:null,key:sessionKey,env:{GS_FACEBOOK_APP_ID:'123456',GS_FACEBOOK_APP_SECRET:secret},request,clock:()=>ms,cycleBudgetMs:options.cycleBudgetMs??45000});
+ const make=(targetStore=store)=>createFacebookSource({store:targetStore,grantStore:grant,authenticate:req=>req.headers.authorization==='Bearer owner'?{kind:'owner'}:null,key:sessionKey,env:{GS_FACEBOOK_APP_ID:'123456',GS_FACEBOOK_APP_SECRET:secret},request,clock:()=>ms,cycleBudgetMs:options.cycleBudgetMs??45000});
  let source=make();
- return {source,store,grant,calls,transports,batches,setBatchItem:v=>batchItem=v,setBatchTransport:v=>batchTransport=v,setDirectTransport:v=>directTransport=v,setMode:v=>mode=v,setViews:v=>views=v,setRequestLatency:v=>requestLatency=v,setNow:v=>ms=v,advance:(n=300000)=>ms+=n,now:()=>new Date(ms).toISOString(),restart:()=>source=make(),connect:async()=>{const b=await source.begin();assert.ok(b.url.startsWith('https://www.facebook.com/v27.0/dialog/oauth?'));await source.finish({state:b.state,cookie:b.state,code:'isolated-code'});}};
+ return {source,store,grant,calls,transports,batches,peer:()=>make(new PerformanceStore(adapter)),setBatchItem:v=>batchItem=v,setBatchTransport:v=>batchTransport=v,setDirectTransport:v=>directTransport=v,setMode:v=>mode=v,setViews:v=>views=v,setRequestLatency:v=>requestLatency=v,setNow:v=>ms=v,advance:(n=300000)=>ms+=n,now:()=>new Date(ms).toISOString(),restart:()=>source=make(),connect:async()=>{const b=await source.begin();assert.ok(b.url.startsWith('https://www.facebook.com/v27.0/dialog/oauth?'));await source.finish({state:b.state,cookie:b.state,code:'isolated-code'});}};
 }
 
 // Drive actual scheduled callbacks, whether repeating or one-shot, without a
@@ -201,6 +202,35 @@ test('actual collection persists metrics; second and third consecutive readings 
  const s=await f.store.read(),grid=performanceGrid(s,f.now());assert.equal(grid.rows.length,1);const row=grid.rows[0];assert.equal(row.qty,250);assert.equal(row.gain,100);assert.equal(row.vpm,20);assert.equal(row.priorVpm,10);assert.equal(row.vpmDeltaPercent,100);assert.equal(row.direction,'up');assert.equal(s.metricSnapshots.filter(x=>x.metricName==='watch_time_seconds')[0].metricValue,10);assert.equal(s.metricSnapshots[0].providerReportingTimestampUtc,null);
  f.restart();assert.equal((await f.source.status()).connected,true);assert.equal((await f.store.read()).metricSnapshots.length,12);assert.equal(s.publications[0].nativePublicationId,videoId);assert.equal(s.publications[0].platformAccountId,pageId);
 });
+test('two independent service stores share a durable source claim before any provider work',async()=>{
+ const adapter=casAdapter(),f=fixture({adapter});await f.connect();const writes=adapter.writes();let release,entered;const gate=new Promise(r=>release=r),begun=new Promise(r=>entered=r);let identities=0;
+ f.setDirectTransport(async({path})=>{if(path==='me'){identities++;entered();await gate;}});
+ const a=f.source.collect(),b=f.peer().collect();await begun;const loser=await Promise.race([a,b]);assert.equal(loser.status,'skipped_checkpoint');assert.equal(loser.errorCategory,'facebook_collection_in_progress');assert.equal(loser.requestCount,0);assert.equal(identities,1);
+ const claimed=await f.store.read();assert.ok(claimed.checkpoints.facebook_graph.collectionLease.id);release();const results=await Promise.all([a,b]);assert.equal(results.filter(r=>r.status==='success').length,1);const saved=await f.store.read();assert.equal(saved.collectionRuns.length,1);assert.equal(saved.metricSnapshots.length,4);assert.ok(!saved.checkpoints.facebook_graph.collectionLease);assert.equal(adapter.writes()-writes,2,'claim plus atomic completion retains the existing two durable writes');
+});
+test('an expired collector cannot write observations or clear a newer completed claim',async()=>{
+ const f=fixture({adapter:casAdapter()});await f.connect();let release,entered,block=true;const gate=new Promise(r=>release=r),begun=new Promise(r=>entered=r);
+ f.setDirectTransport(async({path})=>{if(path==='me'&&block){block=false;entered();await gate;}});const old=f.source.collect();await begun;f.advance(300001);f.setViews(250);const current=await f.peer().collect();assert.equal(current.status,'success');const before=await f.store.read();release();const lost=await old;assert.equal(lost.errorCategory,'facebook_collection_superseded');assert.equal(lost.insertedSnapshots,0);assert.ok(lost.requestCount>0);assert.deepEqual(await f.store.read(),before);
+});
+test('an unverified persisted claim performs no provider call and is not retried while live',async()=>{
+ const base=casAdapter(),adapter={read:()=>base.read(),write:async(s,r)=>{const receipt=await base.write(s,r);return s.checkpoints.facebook_graph?.collectionLease?{...receipt,persisted:false}:receipt;}};
+ const f=fixture({adapter});await f.connect();const before=f.transports.length;await assert.rejects(f.source.collect(),/facebook_collection_claim_unverified/);assert.equal(f.transports.length,before);const retry=await f.peer().collect();assert.equal(retry.errorCategory,'facebook_collection_in_progress');assert.equal(f.transports.length,before);
+});
+test('a completion CAS retry recomputes discoveries and publishes one actual result with observations',async()=>{
+ const base=casAdapter();let interfere=true;const adapter={read:()=>base.read(),write:async(s,r)=>{if(interfere&&s.metricSnapshots.length){interfere=false;const current=await base.read();upsertPublication(current.state,{publicationId:'other_metadata_writer',platform:'facebook',platformAccountId:pageId,nativePublicationId:videoId,publicationTitle:'Other metadata'});await base.write(current.state,current.rev);}return base.write(s,r);}};
+ const f=fixture({adapter});await f.connect();const result=await f.source.collect(),saved=await f.store.read();assert.equal(result.status,'success');assert.equal(result.discoveredPubs,0);assert.equal(result.insertedSnapshots,4);assert.equal(saved.publications.length,1);assert.equal(saved.metricSnapshots.length,4);assert.equal(saved.checkpoints.facebook_graph.lastResult.discoveredPubs,0);assert.equal(saved.collectionRuns.length,1);assert.equal(saved.collectionRuns[0].insertedSnapshots,4);
+});
+test('malformed or changed claim readback never admits provider requests',async()=>{
+ for(const corrupt of [l=>{l.expiresAtUtc='not-a-date';},l=>{delete l.expiresAtUtc;},l=>{l.startedAtUtc='2026-12-15T19:59:00Z';},l=>{l.id='a'.repeat(32);}]){
+  const base=casAdapter(),adapter={read:()=>base.read(),write:async(s,r)=>{const changed=structuredClone(s);if(changed.checkpoints.facebook_graph?.collectionLease)corrupt(changed.checkpoints.facebook_graph.collectionLease);return base.write(changed,r);}},f=fixture({adapter});await f.connect();const before=f.transports.length;await assert.rejects(f.source.collect(),/facebook_collection_claim_unverified/);assert.equal(f.transports.length,before);assert.equal((await f.store.read()).metricSnapshots.length,0);
+ }
+});
+test('an existing malformed lease is held instead of treated as expired',async()=>{
+ const state=emptyState();state.checkpoints.facebook_graph={collectionLease:{id:'b'.repeat(32),startedAtUtc:'2026-12-15T19:59:00Z',expiresAtUtc:'not-a-date'}};const f=fixture({state});await f.connect();const before=f.transports.length;await assert.rejects(f.source.collect(),/facebook_collection_claim_invalid/);assert.equal(f.transports.length,before);assert.equal((await f.store.read()).checkpoints.facebook_graph.collectionLease.expiresAtUtc,'not-a-date');
+});
+test('malformed expiry during collection fences all completion fields without clearing the hold',async()=>{
+ const f=fixture({adapter:casAdapter()});await f.connect();let changed=false;f.setDirectTransport(async({path})=>{if(path==='me'&&!changed){changed=true;await f.store.update(s=>{s.checkpoints.facebook_graph.collectionLease.expiresAtUtc='not-a-date';});}});const r=await f.source.collect(),saved=await f.store.read();assert.equal(r.errorCategory,'facebook_collection_superseded');assert.equal(saved.metricSnapshots.length,0);assert.equal(saved.collectionRuns.length,0);assert.equal(saved.checkpoints.facebook_graph.lastResult,undefined);assert.equal(saved.checkpoints.facebook_graph.collectionLease.expiresAtUtc,'not-a-date');assert.ok(Number.isFinite(Date.parse(r.nextEligibleUtc)));
+});
 test('cached owned-video polls retain duration and the real ownership check expires after24hours',async()=>{
  const f=fixture({durationSeconds:19});await f.connect();await f.source.collect();
  let state=await f.store.read();const original=state.publications[0].facebookOwnershipVerifiedAtUtc;
@@ -214,7 +244,7 @@ test('actual scheduler saves consecutive five-minute readings despite500ms provi
  t.mock.method(f.store,'read',async()=>{f.advance([900,700,600,12,31,9,1][reads++]??1);return originalRead();});
  const timers=timerFixture(t,f),scheduler=createPerformanceScheduler({store:f.store,facebookSource:f.source,env:{},clock:()=>Date.parse(f.now())});t.after(()=>scheduler.stop());
  await scheduler.start();await nextTurn();assert.equal(timers.pending.size,1);const firstRun=(await originalRead()).collectionRuns.find(r=>r.source===FACEBOOK_REEL_SOURCE);
- assert.equal(Date.parse(firstRun.completionTimestampUtc)-Date.parse(firstRun.executionTimestampUtc),1200,'first source read700ms plus five provider responses100ms each; the redundant foreground history read is removed');
+ assert.equal(Date.parse(firstRun.completionTimestampUtc)-Date.parse(firstRun.executionTimestampUtc),1800,'source read700ms, durable claim readback600ms and five provider responses100ms each; cadence still starts with collection');
  f.setViews(150);await timers.fire();f.setViews(200);await timers.fire();
  const saved=await originalRead(),runs=saved.collectionRuns.filter(r=>r.source===FACEBOOK_REEL_SOURCE),views=saved.metricSnapshots.filter(r=>r.metricName==='views');
  assert.deepEqual(views.map(r=>r.metricValue),[100,150,200]);assert.deepEqual(runs.map(r=>r.resultStatus),['success','success','success']);assert.equal(timers.pending.size,1);
