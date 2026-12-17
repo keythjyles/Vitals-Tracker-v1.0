@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Cockpit-CI-Recovery-1",
+  "actorId": "GS-A0-20261216T023657000Z-313DA3F8",
+  "at": "2026-12-17T17:33:55Z",
+  "claim": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+  "commit": "2290b346d64ee25d8165c1171c22eccf6b3270d5",
+  "workflowRun": 50112013525,
+  "job": 154511211160,
+  "actualOutcome": "CANCELLED_AT_15MIN_JOB_LIMIT_DURING_FFMPEG_PACKAGE_DOWNLOAD",
+  "evidence": "Completed real job logs17:18–17:33:42Z show Ubuntu ffmpeg dependencies downloading, latest libavfilter11, operation cancelled; subsequent application/browser tests never started. Other three main checks success; all4 exactPR checks success. No app failure finding inferred.",
+  "intent": {
+    "operation": "rerun_one_existing_job_once",
+    "jobId": 154511211160,
+    "scope": "same exact existing workflow/main2290, no source/timeout/guard/resource change",
+    "after": "Reconcile actual rerun job and final result before deploy. If still blocked preserve checkpoint; no retry loop."
+  }
+}
