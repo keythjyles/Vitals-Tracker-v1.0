@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261217-132749-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery actual run: Command canonical cached policy SHA256 f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c; current catalog 1.1.0 read via exact PUSH read job 154341955551. Applied no-replay, exact prior delivery reconciliation, scope/holds and honest blocked outcome; full policy-section review not established. Prior checkin job 154305352821 persisted=true/readbackVerified=true. Calendar five domains returned 16 instances in bounded cursor window through 2026-12-17T13:27:49Z, no next pages. Current registered engineering container confirmed; latest elapsed slot 13:27Z. State revision 1136 shows four unresolved original claims, including engineering 2026-12-16T23:27Z RECONCILE. Native status recovered: actual engineering run in_progress and coordinator last run completed; do not dispatch either across unresolved original effects. Improvement activeChange null. Render GS service event query 12:27:49Z to 13:27:49Z empty; public status operational. No new substantive claim, provider write, deployment, publication, spend or schedule mutation. Self-review: oversized initial projection recurred; narrowed subsequent outputs but one combined projection again truncated. Prevention: select exact fields before serialization, cap each response and avoid re-fetching unneeded content. Credit savings and memory utilization unmeasured.",
+    "blockers": "Original engineering and coordinator execution/effect journals remain uncorrelated; no reviewed active candidate; shared operations Doc read HTTP429 quota (transient). Complete policy-section coverage and full method document coverage not established.",
+    "nextAction": "Reconcile exact original journals/provider effects with existing coordinator before clearing action-wide barrier; preserve original IDs and all holds. Resume only reviewed assigned candidate or verified eligible due action. No owner decision required."
+  }
+}
