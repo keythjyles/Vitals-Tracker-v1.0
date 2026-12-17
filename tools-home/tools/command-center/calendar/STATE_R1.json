@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1133,
+  "revision": 1134,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38526,7 +38526,7 @@
       "claimId": "gs05-calendar-20261217-114700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T12:45:53.574Z",
       "leaseUntil": "2026-12-17T13:05:53.574Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261217",
@@ -38561,9 +38561,65 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "PREPARED",
-        "scope": "IG only under latest verified separate Facebook collector and platform focus; no competing collection"
-      }
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only under latest verified separate Facebook collector and platform focus; no competing collection",
+        "documentId": "12cz48zKQ6foMs_M8rgdj_MPP9aAf4JngUBOopxl8zAM"
+      },
+      "completedAt": "2026-12-17T12:47:32.067Z",
+      "sourceReceipt": {
+        "documentId": "12cz48zKQ6foMs_M8rgdj_MPP9aAf4JngUBOopxl8zAM",
+        "title": "GS05 private Metricool source 20261217T124553574Z",
+        "revision": "AIABs5_bUqZRzZO4y0tME5P5LtViVCv1Bvx6_SHCG8lAJ9vR2TE8npmGlpDXlOMmbMYi293v1WK1nzAQOS09Ww6sAf4qaYwpfjRUHjQt7TA",
+        "observedAt": "2026-12-17T12:46:54.004Z",
+        "bytes": 14809,
+        "sha256": "35acc691be606810422ae592dfdb1732d6152b4b118404ba273f3f78de9ac684",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 36
+        }
+      },
+      "performance": {
+        "instagramReturnedRows": 36,
+        "instagramReturnedViewsSum": 67961,
+        "priorObservedAt": "2026-12-17T11:48:49.338Z",
+        "minutes": 58.0777666667,
+        "exactRawResponseSame": true,
+        "reportedGain": 0,
+        "reportedVpm": 0,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "activeChange": null,
+        "actualUse": "Live Command via matching PUSH read; current Calendar registry and complete live own instance scan; fresh CAS claim and readback; one IG query, tested SHA256 and original source readback; exact private source readback and sole-owner destination. No independent candidate."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery reconciliation retained; coordinator peek last completed 02:13:38.383454Z, no supported safe new dispatch."
+      },
+      "result": "Fifth consecutive identical IG payload, 36 rows/67961 reported organic views. Prior raw source and digest reproduced. Metricool public historical-data documentation https://help.metricool.com/historical-data-available-5zavf confirms daily early-morning synchronization, complementing earlier cadence recommendation; connector exact freshness still unobserved. No duplicate message or configuration change. Diagnostic output overflow reproduced when whole session map emitted rather than exact identity. Corrected via bounded field selection; prevention select known actor and scalar fields before emitting, limit each result. No resource billing measurement.",
+      "blockers": [
+        "Tracker ingestion, actual velocity, independent delivery review and native advertising stop unverified."
+      ],
+      "nextCondition": "Existing coordinator/source owner review prior delivered cadence evidence and reconcile actual source refresh/intake. Preserve current schedule and holds; no same-slot query or document retry.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261217-114700",
+        "delivery": "NOT_YET_SUBMITTED"
+      },
+      "rollback": "Preserve original claim, private source and receipts; no replay. Metadata corrections only via fresh CAS."
     }
   },
   "dispatches": {
