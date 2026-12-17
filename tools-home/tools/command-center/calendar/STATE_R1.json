@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1168,
+  "revision": 1169,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39561,7 +39561,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-17T16:42:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "turkey-calendar-claim-20261217-164200-r177",
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
@@ -39583,7 +39583,54 @@
         "nextPageToken": null,
         "ownExactInstanceRead": true
       },
-      "scope": "Existing GS04 production readiness and authorized finishing support only; all stops retained."
+      "scope": "Existing GS04 production readiness and authorized finishing support only; all stops retained.",
+      "completionTimeBasis": "After verified immutable claim and bounded current Command assessment; precise completion timestamp not measured",
+      "result": "Live Command shows four CORRECTIONS and one BLOCKED, zero independently cleared. Original independent reviewer PAUSED. Strong Enough requires existing authorized local-byte-to-file_uri export, native parent and exact tested recipient download; no new execution binding demonstrated. Existing B evidence in shared operations read; no duplicate render or submission.",
+      "boardRead": {
+        "commit": "460b80e76b03404db0bb60a1dcd1f061eccdccf8",
+        "run": 50116877152,
+        "job": 154528467716,
+        "rev": "01662d7c1e5aa7d0000000338214c31",
+        "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "exactPolicyMatch": true,
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r176",
+        "commit": "7710f041f3440fd4f062c88041789fdec7e2e4cc",
+        "job": 154482467100,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T16:40:39.282Z"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "nativeRead": "HTTP404 Action not found",
+        "dispatch": false,
+        "reason": "Original reconciliation barrier remains; no supported native run result observed."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "a45d0c97861550ab7ad97e86fe212f8be3dd8f35",
+        "revision": 227,
+        "activeChange": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+        "defect": "Combined diagnostic exceeded output cap (38052 tokens before truncation). Bounded per-field projections recovered exact claim, receipt, methods and policy; Calendar list omits all-day start/end so exact fetch supplied date, ETag and contract. Coordinator get 404, no retry or dispatch. Existing improvement transaction preserved; no reviewed rollout by this worker.",
+        "actualUse": "Current delivery, portrait and narration criteria applied to exact readiness, no invented independent review."
+      },
+      "nextCondition": "Original authorized export and verified full recipient download; bound independent exact AV/crop review; original coordinator reconciles uncertain effects.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T17:37:00.000Z": {
       "state": "RUNNING",
