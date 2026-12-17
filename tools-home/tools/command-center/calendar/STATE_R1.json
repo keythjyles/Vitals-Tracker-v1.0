@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1170,
+  "revision": 1171,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39644,7 +39644,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T17:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-173700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -39664,7 +39664,94 @@
         "through": "2026-12-17T17:40:52Z",
         "complete": true
       },
-      "scope": "Accessible release queue monitor, no new community window; preserve exact approvals and native holds."
+      "scope": "Accessible release queue monitor, no new community window; preserve exact approvals and native holds.",
+      "result": "Accessible release monitor completed: 15 disabled drafts,31 pending destinations, zero enabled or registered approvals; held UUIDs all match. Native binding absent and subsequent foreground community receipts unresolved; no new community window.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "approvalCount": 0,
+        "heldUuidMatch": true,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "laterForeground": "UNRECONCILED",
+        "email": "NO_DUPLICATE"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "bb898bfe9aa75936ee77147bf89510ed5b4544fc",
+          "job": 154528608989,
+          "rev": "01662d7c1e5aa7d0000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "2543 text elements retrieved; write/Trash not verified",
+        "recovery": {
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "latestNativeRun": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "stateBlob": "b0c212bb704c4ff2047ca74d08f6806eb490e1e2",
+          "activeChange": null,
+          "originalOwnerCockpitR3": "VERIFIED in improvement ledger; no independent live test by Distribution",
+          "observations": [
+            "Docs selector whitespace HTTP400; corrected whitespace-free selector succeeded.",
+            "Guessed release ledger path 404; resolved authoritative linked path and verified held UUIDs.",
+            "Object.keys on instructions string caused truncation; type-check and bound projections.",
+            "Final state update rejected invalid extra ref argument; schema-corrected same claim after fresh read."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-173700",
+        "commit": "263889a262e5f9713eb5a32166c7fc6908a2ae5f",
+        "blob": "ab157205bb77d9e9e00d668c1318948a43a27f63",
+        "workflowRun": 50117353930,
+        "jobId": 154530147398,
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T17:44:38.826Z",
+        "rev": "01662d7f233735c0000000338214c31"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator reconcile binding/recovery; original foreground reconcile later community receipts. All holds and ownership preserved.",
+      "completedAt": "2026-12-17T17:44:45.161Z",
+      "completionTimeBasis": "Actual board delivery receipt timestamp"
     }
   },
   "dispatches": {
