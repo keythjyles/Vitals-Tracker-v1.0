@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1139,
+  "revision": 1140,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38706,7 +38706,7 @@
       "claimId": "gs05-calendar-20261217-124700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T13:48:54.893Z",
       "leaseUntil": "2026-12-17T14:08:54.893Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261217",
@@ -38741,10 +38741,61 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "RESERVED",
-        "scope": "IG only; separate Facebook collector, no competing cleanup or suspended-platform queries."
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only; separate Facebook collector, no competing cleanup or suspended-platform queries.",
+        "documentId": "1E_c3boXT5QPKHGDYpbKTjUESdKsRXq1VXLskQhUgZ-w"
       },
-      "rollback": "Retain original claim and any source/receipts; no replay after uncertain effects."
+      "rollback": "Retain original claim and any source/receipts; no replay after uncertain effects.",
+      "completedAt": "2026-12-17T13:50:08.795Z",
+      "sourceReceipt": {
+        "documentId": "1E_c3boXT5QPKHGDYpbKTjUESdKsRXq1VXLskQhUgZ-w",
+        "title": "GS05 private Metricool source 20261217T134854893Z",
+        "revision": "AIABs58Og-ncvreKxjRjfdZ5egHpQ32rLBxLShBVUq56p0eSOK-nDmruyQTvmYTEbEaF2oc7c5tyNuUB-XC7bk60k6JsViEYqMxjjc77vbo",
+        "observedAt": "2026-12-17T13:49:35.566Z",
+        "bytes": 14809,
+        "sha256": "f19d1d567a3dd54a353ca9441aa37c2bd852aba275cfc61d762f218167c21ef9",
+        "privateOwnerParentVerified": true,
+        "readbackVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 36
+        }
+      },
+      "performance": {
+        "instagramReturnedRows": 36,
+        "instagramReturnedViewsSum": 67961,
+        "priorObservedAt": "2026-12-17T12:46:54.004Z",
+        "minutes": 62.6927,
+        "exactRawResponseSame": true,
+        "reportedGain": 0,
+        "reportedVpm": 0,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "activeChange": null,
+        "actualUse": "Live Command via own exact PUSH read, current canonical policy/catalog, Calendar scan and CAS claim, one IG query, prior source hash and current exact private native source verification. No active candidate; no PASS."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "No new native dispatch attempted; preserve original recovery receipts and avoid uncertain/duplicate invocation."
+      },
+      "result": "Sixth consecutive identical IG source, 36 Reels, 67961 reported organic views, 62.69 minutes since previous observed source. Prior raw equality and exact hash verified. Public Metricool documentation https://help.metricool.com/instagram-metrics-ght51 still confirms through-yesterday accumulated listing, not actual connector cutoff. Already delivered cadence recommendation; no redundant message or configuration change. Initial board log read returned unavailable blob; subsequent read same job succeeded, no repeat request.",
+      "blockers": [
+        "Tracker ingestion, actual source freshness/velocity, independent delivery review and native advertising suspension unverified."
+      ],
+      "nextCondition": "Existing coordinator/source owner review delivered cadence recommendation and reconcile native live measurements/intake. Keep current schedule and holds; no replay."
     }
   },
   "dispatches": {
