@@ -24,6 +24,7 @@ import {handleGsGmailOwner} from './gs-gmail-owner-route.mjs';
 import {createGsGmail} from './gs-gmail.mjs';
 import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
 import {createCommunications} from './gs-comms.mjs';
+import {createNextdoor} from './gs-nextdoor.mjs';
 import {createYouTubeAccess, createYouTubeStore, createYouTubeRoute} from './gs-youtube.mjs';
 import {handleJokeProject} from './joke-project.mjs';
 import {listAssets} from './asset-catalog.mjs';
@@ -55,6 +56,7 @@ const githubBoardBridge=createGithubBoardBridge(token,{storageRuntime,store:comm
 const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials());
 const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
 const communications=createCommunications({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
+const nextdoor=createNextdoor({getToken:token,authenticate:commandAuth.authenticate});
 const youtubeAccess=createYouTubeAccess({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,
  clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
  expectedChannelId:process.env.GS_YOUTUBE_CHANNEL_ID||'UCxAxAQfCu8gnDzeRb1gPNcQ',store:createYouTubeStore(token),
@@ -74,7 +76,10 @@ const performanceDriveSource=createPerformanceDriveSource({key:process.env.GS_CO
  store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-connection.json'),
  archiveStore:sha=>createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-'+sha+'.json',{maxBytes:1048576}),
  authenticate:commandAuth.authenticate});
-const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,facebookSource,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource,onTick:communications.runDueInitiative});
+const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,facebookSource,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource,onTick:async()=>{
+ const results=await Promise.allSettled([communications.runDueInitiative(),nextdoor.runDue()]);
+ for(let i=0;i<results.length;i++)if(results[i].status==='rejected')console.error(i===0?'GS household due check unavailable':'GS Nextdoor preparation unavailable');
+}});
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
@@ -107,6 +112,7 @@ const server=http.createServer(async(req,res)=>{
  if(u.pathname==='/api/service-health'&&req.method==='GET')return send(res,200,{...await capacity.status(),readCache:performanceViews.stats(),cockpit:cockpit.status(),currentModel:currentPerformance.status()});
  if(u.pathname.startsWith('/tools/service-health/')){if(await performanceRoute(req,res,u))return;return send(res,404,{error:'not_found'});}
  if(await commandAuth.route(req,res,u))return;
+ if(await nextdoor.route(req,res,u))return;
  if(await derivativeRoute(req,res,u))return;
  if(await gsMailboxAuth.route(req,res,u))return;
  if(await handleGsGmailOwner(req,res,u,{authenticate:commandAuth.authenticate,gmail:gsMailbox}))return;

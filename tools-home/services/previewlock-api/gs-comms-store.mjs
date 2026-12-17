@@ -8,7 +8,7 @@ export const emptyCommunications = () => ({schema: 1, contacts: {
  timmy: {name: 'Timmy', email: '', phone: '', smsConsent: false}
 }, sms: {provider: 'clicksend', username: '', apiKey: '', from: '', enabled: false, emailGateway: false}, messages: []});
 
-export function createCommunicationsStore(getToken, {env = process.env, request = fetch} = {}) {
+export function createCommunicationsStore(getToken, {env = process.env, request = fetch, path = COMMS_PATH} = {}) {
  const secret = env.GS_COMMAND_SESSION_KEY || env.PREVIEWLOCK_SETUP_KEY;
  const key = secret ? createHash('sha256').update('GS communications encryption:' + secret).digest() : null;
  async function call(url, init) {
@@ -29,7 +29,7 @@ export function createCommunicationsStore(getToken, {env = process.env, request 
   } catch { fail(502, 'communications_storage_invalid'); }
  }
  async function read() {
-  const response = await call('https://content.dropboxapi.com/2/files/download', {method: 'POST', headers: {'dropbox-api-arg': JSON.stringify({path: COMMS_PATH})}});
+  const response = await call('https://content.dropboxapi.com/2/files/download', {method: 'POST', headers: {'dropbox-api-arg': JSON.stringify({path})}});
   if (!response.ok) {
    const data = await response.json().catch(() => null);
    if (response.status === 409 && data?.error?.['.tag'] === 'path' && data.error.path?.['.tag'] === 'not_found') return {data: emptyCommunications(), rev: null};
@@ -46,11 +46,11 @@ export function createCommunicationsStore(getToken, {env = process.env, request 
   const encrypted = Buffer.concat([cipher.update(JSON.stringify(data)), cipher.final()]);
   const body = JSON.stringify({schema: 'GS-Communications-Encrypted-1', sealed: Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString('base64url')});
   const response = await call('https://content.dropboxapi.com/2/files/upload', {method: 'POST', headers: {
-   'content-type': 'application/octet-stream', 'dropbox-api-arg': JSON.stringify({path: COMMS_PATH,
+   'content-type': 'application/octet-stream', 'dropbox-api-arg': JSON.stringify({path,
     mode: rev ? {'.tag': 'update', update: rev} : {'.tag': 'add'}, autorename: false, strict_conflict: true, mute: true})}, body});
   if (!response.ok) fail(response.status === 409 ? 409 : 502, response.status === 409 ? 'communications_reload_required' : 'communications_save_failed');
   const meta = await response.json().catch(() => null);
-  if (!meta?.rev || meta.path_lower !== COMMS_PATH.toLowerCase() || meta.size !== Buffer.byteLength(body)) fail(502, 'communications_receipt_invalid');
+  if (!meta?.rev || meta.path_lower !== path.toLowerCase() || meta.size !== Buffer.byteLength(body)) fail(502, 'communications_receipt_invalid');
   const check = await call('https://content.dropboxapi.com/2/files/download', {method: 'POST', headers: {'dropbox-api-arg': JSON.stringify({path: 'rev:' + meta.rev})}});
   if (!check.ok || await check.text() !== body) fail(502, 'communications_readback_failed');
   return meta.rev;

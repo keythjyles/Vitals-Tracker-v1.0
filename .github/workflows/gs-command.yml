@@ -63,6 +63,18 @@ jobs:
       - run: node tools-home/tools/command-center/tests/browser.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+      - name: Nextdoor private queue and phone controls
+        run: node tools-home/tools/command-center/tests/nextdoor-browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+          GS_NEXTDOOR_PROOF_DIR: /tmp/gs-nextdoor-browser
+      - name: Preserve synthetic Nextdoor phone proofs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gs-nextdoor-browser-acceptance
+          path: /tmp/gs-nextdoor-browser/
+          if-no-files-found: ignore
       - run: node tools-home/tools/command-center/tests/production-browser.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
