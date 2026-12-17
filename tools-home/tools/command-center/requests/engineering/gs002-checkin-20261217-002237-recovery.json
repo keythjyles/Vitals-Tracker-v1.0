@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261217-002237-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery at 2026-12-17T00:22:37Z: live engineering Calendar instance confirmed, :27 cadence, next slot 00:27Z not yet due at observation; original 23:27 claim remains RECONCILE. Own native prior run completed 23:59:47Z, current run started 00:22:36Z. Exact prior check-in gs002-checkin-20261216-235519-reconcile persisted/readback verified via PUSH job153914337108 and current COMMAND read job153928093394 (rev01662c90f6e66400000000338214c31). Prior receipt reconciled via CAS commit947003223b65d2795af1e80dd610f5c664fc52fd, immutable blob readback verified, original claim unchanged. Current policy SHA256 f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c and library1.1.0 observed; reviewed relevant instructions and three method procedures, applied exact receipt reconciliation and no-replay/no-spend/no-release holds. Improvement activeChange null. Existing coordinator enabled but no new native run since prior terminal observation; original recovery unresolved, no dispatch. Render service filtered failure/restart/hardware/deploy-ended history 23:22:37–00:22:37Z empty with empty cursor. No new substantive action or deployment, no provider mutation, no spend. Self-review: first multi-file retrieval emitted oversized projections, corrected by targeted fields; avoid duplicate broad retrieval, actual savings unknown.",
+    "blockers": "Original effect journal and claim correlation unresolved; no active reviewed repair; complete policy content review and memory aggregate not verified.",
+    "nextAction": "Preserve original claim/no-replay barrier; reconcile original journals on exact evidence and accept only a reviewed assigned repair when eligible."
+  }
+}
