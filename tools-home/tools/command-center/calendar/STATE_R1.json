@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1114,
+  "revision": 1115,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -37848,7 +37848,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T09:47:50.261Z",
       "claimTimeBasis": "Observed current Command timestamp lower bound",
       "leaseUntil": "2026-12-17T10:07:50.261Z",
@@ -37869,7 +37869,57 @@
       "coalescedRoutineSlots": [
         "2026-12-17T08:42:00.000Z"
       ],
-      "scope": "Existing role04 exact production readiness/support; no publication or spending."
+      "scope": "Existing role04 exact production readiness/support; no publication or spending.",
+      "completionTimeBasis": "Actual execution following verified immutable claim; no separate precise clock observation.",
+      "result": "Live Command confirms four CORRECTIONS and one BLOCKED; zero independently cleared. Bound reviewer PAUSED. Strong Enough original private local-byte-to-file_uri export and complete recipient download remain missing per live queue. No changed exact artifact evidence; no render, independent PASS or provider submission.",
+      "boardRead": {
+        "commit": "ba45e22c5054aa9c9f8038bbdfd474688c553513",
+        "run": 50024231509,
+        "job": 154205311599,
+        "rev": "01662d13e4a46760000000338214c31",
+        "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "exactPolicyMatch": true,
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r168",
+        "commit": "81b0719511530d099a3af7bcdbde55dd87ab4492",
+        "job": 154166911407,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T08:43:50.498Z"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "nativeOriginalRun": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "nativeOriginalStatus": "no_update",
+        "latestNativeRun": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "latestNativeStatus": "completed",
+        "dispatch": false,
+        "reason": "Original RECONCILE remains; no original effect receipt or authority to close another actor's claim."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "activeChange": null,
+        "defect": "Combined diagnostic response truncated at 12299 tokens. Bounded per-field extraction recovered exact board/receipt/state. Direct HTTP reader unavailable, exact GitHub fallback successful. Existing repeated defect.",
+        "actualUse": "Read actual delivery/thumbnail/narration criteria; applied to readiness and withheld completion where independent review/recipient delivery missing. No independently reviewed improvement rollout."
+      },
+      "nextCondition": "Original private export capability, recipient download evidence, bound independent AV review, and original coordinator reconciliation; preserve existing stops.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
