@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1098,
+  "revision": 1099,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41680,6 +41680,65 @@
         "spending": 0
       },
       "rollback": "Remove only exact note ID using fresh CAS and increment revision monotonically; preserve claims/cursors/reservations and unrelated entries."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T071851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "78453395-9028-832d-a159-b54705ec29c5",
+      "observedAt": "2026-12-17T07:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "f73a588aa2217801b76ec279fdbbbb0f1745d894",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T06:23:26.000Z",
+      "heldLaterSlots": 62,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Current canonical GitHub sources and three method guides retrieved; apply no replay, honest outcome, exact authority and source boundaries to bounded recovery. No live attestation or media use.",
+      "calendar": {
+        "domains": 5,
+        "returnedInstancesIncludingOverlap": 39,
+        "queries": 7,
+        "nextPages": 0,
+        "exactOwnEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "ownVersion": "\"3594233534592702\"",
+        "ownCursorUnchanged": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "dispatch": "WITHHELD: original own and coordinator RECONCILE action-wide barriers remain",
+        "directCommand": "Public endpoint inaccessible in web read; canonical GitHub fallback. Render status operational Dec17, not app proof.",
+        "privateRegister": "Read 1965 paragraphs; matching late recovery entries do not establish original full journal. No retry of previous failed write.",
+        "acknowledgment": "Prior evening report acknowledges earlier findings; current acknowledgment not evidenced."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 24,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 3409.457,
+        "ledgerCharacters": 2179396,
+        "githubRetrievalsThroughFreshCAS": 27,
+        "repeatedPaths": 12,
+        "avoidableOverhead": "First combined repository output truncated, repeated retrievals for compact filtering and necessary CAS; no billing counter. Current reads alone demonstrate avoidable response/context overhead, not cash saved.",
+        "newOwnerInterventions": 0,
+        "commercial": "DadX and commercial ledgers unchanged by blob. Prior commercial ledger 34 qualified prospects, live Marketplace access gap; DadX prior 30 public listings and funding gap remain dated evidence, not fresh native acceptance. Original escalations preserved.",
+        "improvementStateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "materialChange": "No newly verified implementation; coordinator last terminal result unchanged."
+      },
+      "nextCondition": "Coordinator and existing engineering owner: recover original effect receipts under exact claims; propose a compact active-claims/revision index and immutable per-claim receipts, tested against crash after provider effect, concurrent CAS, duplicate prevention, rollback, and original journal preservation. Acceptance measure: at least 50% fewer full-ledger fetches in a 25-run comparable window, no lost claims, no increased owner interventions; target not demonstrated. No competing implementation.",
+      "effects": {
+        "dispatches": 0,
+        "communications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact note ID via fresh CAS, increment revision monotonically; preserve all claims/cursors/reservations and unrelated entries."
     }
   ],
   "targetDispatches": {
