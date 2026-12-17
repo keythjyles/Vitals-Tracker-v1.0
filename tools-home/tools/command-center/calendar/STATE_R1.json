@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1143,
+  "revision": 1144,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43711,6 +43711,73 @@
         "spending": 0
       },
       "rollback": "Remove only this exact note with fresh CAS and increment revision; preserve concurrent state, claims, cursors and reservations."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261217T141850Z",
+      "at": "2026-12-17T14:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "7bf92c81-8654-8329-91d5-d4b49936cb18",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "a64ba5c84c42e6db127c70c141fa0b322219714f",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "evidence": "Current catalog and four procedure files retrieved; SHA256 from current coordinator corroboration, not freshly computed by this worker; applied original-effect reconciliation and no unsupported completion."
+      },
+      "calendar": {
+        "domains": 5,
+        "instances": 28,
+        "paginationComplete": true,
+        "latestElapsedSlot": "2026-12-17T13:23:26Z",
+        "nextSlot": "2026-12-17T14:23:26Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "etag": "3594233534592702",
+        "contractMatched": true,
+        "blockedLaterSlots": 69,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "scope": "Cursor-based bounded health read only; no cursor advancement."
+      },
+      "coordinator": {
+        "nativeRunId": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+        "completedAt": "2026-12-17T14:07:22.904726Z",
+        "dailyReportCommit": "75defc9b6afa270cca6557bdaadc911cde46f472",
+        "dailyClaimStatus": "BLOCKED",
+        "dailyReportPrepared": true,
+        "previousResourceMetricsAcknowledged": true,
+        "detail": "Morning report cites previous resource metrics; daily report prepared and verified but original recovery claim remains RECONCILE. No duplicate invocation."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 24,
+        "elapsedSeconds": 3961.891,
+        "ledgerCharacters": 2292240,
+        "independentEngineering": {
+          "nativeRunId": "60cc3349-ab68-8326-b6e7-ec769bd015e2",
+          "completedAt": "2026-12-17T13:30:21.589597Z",
+          "checkpoint": "b91ab14750142bf35da69982b3fa490d3d8c21d3",
+          "result": "Four original unresolved claims and recurring oversized output; no active reviewed repair."
+        },
+        "directCommand": "Actual web attempt inaccessible; current connected GitHub fallback; Render public status all operational Dec17.",
+        "privateRegister": "1965 paragraphs read and filtered; 17 matching paragraphs, no original receipt identified in inspected recovery evidence.",
+        "resourceCost": "Oversized combined retrieval produced truncation and required selective rereads; actual billed credits unknown.",
+        "newOwnerInterventions": 0,
+        "commercial": "Current milestone and opportunity ledgers retrieved; no new acceptance or duplicate escalation.",
+        "improvementStateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null
+      },
+      "nextCondition": "Existing coordinator and Engineering recover original effect evidence and propose durable compact revision-indexed receipts; >=50% fewer full-ledger reads in comparable 25-run window, no lost claims/duplicate effects/new owner work, independently tested crash/replay/concurrency/rollback. Coordinator additionally proposes Metricool historical analytics cadence correction; no competing rollout.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this exact private note using fresh CAS and increment revision, preserving concurrent state."
     }
   ],
   "targetDispatches": {
