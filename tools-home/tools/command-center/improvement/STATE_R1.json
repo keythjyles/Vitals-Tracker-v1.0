@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 209,
-  "activeChange": null,
+  "revision": 211,
+  "activeChange": "GS-COCKPIT-FRESHNESS-20261217-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -2348,6 +2348,27 @@
         "rollbackRef": "Manifest.rollback and exact before source/prompts/settings; reconcile every original native effect before retry; no un-send.",
         "acceptanceRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_MANIFEST_20261216_13C33E33.json#acceptance; hosted CI/phone review required before canary; actual readback/notifications/watch and tick dedup before rollout"
       }
+    },
+    "GS-COCKPIT-FRESHNESS-20261217-313DA3F8": {
+      "id": "GS-COCKPIT-FRESHNESS-20261217-313DA3F8",
+      "claimId": "GS-COCKPIT-FRESHNESS-CLAIM-20261217-313DA3F8",
+      "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+      "authorityRef": "Keyth direct Dec17 stale cockpit/refresh failure report; GS_NETWORK_MAINTENANCE_R1_1",
+      "problemRef": "Owner browser reproduced 08:47CT stale FB observations, live Facebook/status auth_expired/facebook_authorization_required; Refresh only GETs checkpoint and silently repeats label; IG metricool_mcp rows Dec10. Preserve five-platform/FB-default/settings future requirement; first fix refresh.",
+      "observedAt": "2026-12-17T16:17:13.309Z",
+      "leaseUntil": "2026-12-17T18:17:13.309Z",
+      "stage": "REPRODUCED",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-17T16:17:13.309Z",
+          "evidence": {
+            "reproductionRef": "main23ccbed0dffd343bcee01414c88c49c2e63b09e7 gs-cockpit/cockpit.mjs + actual owner browser /cockpit and /facebook/status Dec17 ~16:15Z: savedFB149 latest14:47:35.824Z, Instagram154 latestDec10 21:52:34.789Z, lastRun auth_expired/requestCount1/no observations; service NORMAL44.8%,0deferrals/checkpoint error null. GET refresh is snapshot-only, button label unchanged, provider error omitted."
+          }
+        }
+      ],
+      "uncertainEffect": null
     }
   },
   "health": [
