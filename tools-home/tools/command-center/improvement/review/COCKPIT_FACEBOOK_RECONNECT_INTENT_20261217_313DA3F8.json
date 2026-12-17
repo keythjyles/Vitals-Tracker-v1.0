@@ -1,0 +1,37 @@
+{
+  "schema": "GS-Performance-Reconnect-Intent-1",
+  "actor": "GS-A0-20261216T023657000Z-313DA3F8",
+  "ref": "GS-PERF-FB-REAUTH-20261217-313DA3F8",
+  "existingApp": {
+    "id": "1473796108171899",
+    "pageId": "1375923085607491",
+    "pageName": "Grill Sergeant",
+    "scope": [
+      "pages_show_list",
+      "pages_read_engagement",
+      "read_insights",
+      "pages_manage_engagement",
+      "pages_read_user_content"
+    ]
+  },
+  "authority": "Existing owner-approved Meta setup and exact five-scope closure; owner says 'I log in manually' and repeatedly directs continuation. Routine renewal only; no new app/scopes/portfolio/future Page access/spending.",
+  "before": {
+    "runtimeCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "lastSourceStatus": "auth_expired",
+    "errorCategory": "facebook_authorization_required",
+    "lastKnownNativeObservation": "2026-12-17T14:47:35.824Z",
+    "preparedTab": "1326961548",
+    "preparedUi": "Existing Facebook connection dialog, connected Page metadata retained; ReconnectFacebook button"
+  },
+  "code": {
+    "head": "e0913e8ccb6d1180d61c51cb5b7bb72bc096c635",
+    "claim": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+    "stage": "CANARY",
+    "independent": "PASS89d5,700services/29independent/phonePASS",
+    "published": false,
+    "ci": "3PASS; sharedStudio confirmed15minute package-download timeout, original cancelled154481100577; one accepted retry actual job154493194958 running. No acceptance waived."
+  },
+  "chronologyAdjustment": "Restore the independent already-authorized provider connection during the shared CI retry, so fresh saved data can resume on the existing stable runtime. This changes execution order only, not the reviewed source, code release conditions or original owners. Do not claim code deployed.",
+  "nextEffect": "Click existing ReconnectFacebook ONCE in prepared owner UI; inspect actual Meta state. Retain prior current-Page-only settings and same app/permissions. Owner performs manual sign-in if required. Save actual callback and native collection outcome; a closed popup or connected flag alone is not proof. Reconcile original pending flow before any retry.",
+  "recovery": "Retain old encrypted connection and last good data until provider callback verifies replacement; no token/secret reading or logging, deletion or fabricated observations. Park only real manual authentication if necessary; keep code checkpoint/CI receipt intact."
+}
