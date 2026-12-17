@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1068,
+  "revision": 1069,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40283,6 +40283,21 @@
         "spending": 0
       },
       "rollback": "Remove only exact note ID via fresh CAS and monotonic revision; preserve all claims, dispatches, cursors and unrelated records."
+    },
+    {
+      "id": "gs-daily-activity-2026-12-16",
+      "reportId": "gs-daily-activity-2026-12-16",
+      "kind": "OWNER_DAILY_ACTIVITY_INDEPENDENT_REPORT",
+      "state": "SENDING",
+      "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+      "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
+      "nativeRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+      "coverageStart": "2026-12-16T02:33:49Z",
+      "coverageEnd": "2026-12-17T02:04:58Z",
+      "privateClaim": "FAILED_PRECONDITION; fresh private read no matching report; exact Sent search no matching report",
+      "scope": "Separately authorized daily owner-only activity report; existing Calendar ledger fallback, no recovery claim/dispatch change; body and native IDs retained only in private provider",
+      "reconcileBeforeRetry": true,
+      "independentReview": "UNAVAILABLE"
     }
   ],
   "targetDispatches": {
