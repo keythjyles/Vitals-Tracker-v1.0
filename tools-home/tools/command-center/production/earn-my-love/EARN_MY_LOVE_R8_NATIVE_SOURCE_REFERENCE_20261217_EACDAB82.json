@@ -1,0 +1,602 @@
+{
+  "schema": "GS-Native-Source-Reassembly-Evidence-1",
+  "sessionId": "GS-A0-20261216T084210000Z-EACDAB82",
+  "recordedAtUtc": "2026-12-17T03:18:04.613837+00:00",
+  "status": "NATIVE_SPEED_SOURCE_REFERENCE_NOT_NEW_MISTAKES_FILM",
+  "recipe": {
+    "schema": "GS-Native-Source-Reassembly-1",
+    "assemblyNumber": 8,
+    "recipeNumber": 8,
+    "productionName": "Earn my love",
+    "status": "NATIVE_SPEED_COMPARISON_FOR_OWNER_REVIEW",
+    "artifactKind": "EDITORIAL_SOURCE_REASSEMBLY_NEW_MASTER",
+    "authorization": "Keyth current turn: start with source material and put it all back together; do not readjust or retime the finished cut. Email each render.",
+    "reviewCorrection": {
+      "comparison": {
+        "name": "7_26765.mp4",
+        "relativePath": "productions/26765_Five_Things/7_26765.mp4",
+        "bytes": 28158202,
+        "sha256": "6ec89fbd71e59751cc1c5a340acf03de8254555fd7473721204c1a4ff4b311ac"
+      },
+      "issue": "Source9.40 last montage frame dissolved into unwanted frail-father scene.",
+      "fix": "Ten native prison continuation frames then clean montage4.28–9.04; unchanged total timing and narration."
+    },
+    "supersededPlan": "Uniform retiming of existing R6 was proposed, explicitly rejected and never rendered or performed.",
+    "immutableMaster": {
+      "name": "8_26765.mp4",
+      "relativePath": "productions/26765_Five_Things/8_26765.mp4",
+      "bytes": 28024395,
+      "sha256": "cfabb855fe2a354bf6768602a47faad01112add3d4b1a3e0ca0b16fecbb30f23"
+    },
+    "output": {
+      "name": "8_26765.mp4",
+      "relativePath": "productions/26765_Five_Things/8_26765.mp4",
+      "bytes": 28024395,
+      "sha256": "cfabb855fe2a354bf6768602a47faad01112add3d4b1a3e0ca0b16fecbb30f23"
+    },
+    "actualProcessingParent": null,
+    "comparisonReference": {
+      "name": "6_4_3_26765.mp4",
+      "relativePath": "productions/26765_Five_Things/branches/6_4_3_26765.mp4",
+      "bytes": 29770847,
+      "sha256": "0366614ea52c67ecaca28bae9e5fb1d3454b35cd56523523084fa2e1ba407c31"
+    },
+    "sourceSpeed": 1,
+    "narrationTempoProcessing": false,
+    "priorRenderedCutUsedAsInput": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "frames": 460,
+    "durationSeconds": 18.4,
+    "sources": [
+      {
+        "name": "26784.mp4",
+        "relativePath": "upload/26784.mp4",
+        "bytes": 6028433,
+        "sha256": "feff5af46a9cf5a93ef6de3963a951d4d91a46612e6920358645ef2af515d7ea"
+      },
+      {
+        "name": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "relativePath": "montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "bytes": 12283194,
+        "sha256": "c58003553bf071c77ec85b9c1855fc75e08b1da26fedca0d20d00e29271faa98"
+      },
+      {
+        "name": "26942.mp4",
+        "relativePath": "upload/26942.mp4",
+        "bytes": 85127829,
+        "sha256": "30f505014dbad60ba3fa532e4e08ee8460176a297c9fd42a093cb0ac9f4c6aae"
+      },
+      {
+        "name": "26833.mp4",
+        "relativePath": "upload/26833.mp4",
+        "bytes": 61817224,
+        "sha256": "4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22"
+      }
+    ],
+    "audio": {
+      "source": {
+        "name": "26942.mp4",
+        "relativePath": "upload/26942.mp4",
+        "bytes": 85127829,
+        "sha256": "30f505014dbad60ba3fa532e4e08ee8460176a297c9fd42a093cb0ac9f4c6aae"
+      },
+      "sourceIn": 40.32,
+      "sourceOut": 56.96,
+      "sourcePlaybackSpeed": 1,
+      "gain": 1,
+      "wordsRewritten": false,
+      "newVoiceGenerated": false,
+      "musicAdded": false,
+      "fxAdded": false,
+      "stem": {
+        "name": "8_26765_Native_Narration.wav",
+        "relativePath": "productions/26765_Five_Things/branches/8_26765_Native_Narration.wav",
+        "bytes": 7065692,
+        "sha256": "b3d0bdabc074cb6c4cd6afaac937b9c8353e326ba9b3e1603b3db83686f8600c"
+      },
+      "method": "Continuous unscored source audio trim, native timing,48kHz resample, silence padding only.",
+      "filter": "atrim=start=40.32:end=56.96,asetpts=PTS-STARTPTS,aresample=48000,apad=whole_dur=18.40,atrim=duration=18.40"
+    },
+    "picture": [
+      {
+        "role": "prison opening",
+        "source": "26784.mp4",
+        "sourceIn": 0,
+        "sourceOut": 2.8,
+        "sequenceIn": 0,
+        "sequenceOut": 2.8,
+        "frames": 70,
+        "speed": 1
+      },
+      {
+        "role": "native synchronized Hank",
+        "source": "26942.mp4",
+        "sourceIn": 43.12,
+        "sourceOut": 46.32,
+        "sequenceIn": 2.8,
+        "sequenceOut": 6,
+        "frames": 80,
+        "speed": 1,
+        "zoom": [
+          1.04,
+          1.2
+        ],
+        "anchor": [
+          540,
+          510
+        ]
+      },
+      {
+        "role": "prison closeup continuation",
+        "source": "26784.mp4",
+        "sourceIn": 2.8,
+        "sourceOut": 3.2,
+        "sequenceIn": 6,
+        "sequenceOut": 6.4,
+        "frames": 10,
+        "speed": 1
+      },
+      {
+        "role": "prison to hospital,church,clean park glimpse",
+        "source": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+        "sourceIn": 4.28,
+        "sourceOut": 9.04,
+        "sequenceIn": 6.4,
+        "sequenceOut": 11.16,
+        "frames": 119,
+        "speed": 1,
+        "firstFrame": 107
+      },
+      {
+        "role": "native synchronized Hank final promise",
+        "source": "26942.mp4",
+        "sourceIn": 51.48,
+        "sourceOut": 56.96,
+        "sequenceIn": 11.16,
+        "sequenceOut": 16.64,
+        "frames": 137,
+        "speed": 1,
+        "zoom": [
+          1.24,
+          1.65
+        ],
+        "anchor": [
+          440,
+          120
+        ]
+      },
+      {
+        "role": "silent native Hank reaction",
+        "source": "26833.mp4",
+        "sourceIn": 15.2,
+        "sourceOut": 16.96,
+        "sequenceIn": 16.64,
+        "sequenceOut": 18.4,
+        "frames": 44,
+        "speed": 1,
+        "zoom": [
+          1.65,
+          1.75
+        ],
+        "anchor": [
+          440,
+          120
+        ],
+        "sourceAudioUsed": false
+      }
+    ],
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "applied": [
+        "GS-METHOD-DELIVERY1.1.0",
+        "GS-METHOD-DERIVATIVE1.1.0"
+      ]
+    },
+    "audioCommand": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/1e8018be610c/upload/26942.mp4",
+      "-map",
+      "0:a:0",
+      "-af",
+      "atrim=start=40.32:end=56.96,asetpts=PTS-STARTPTS,aresample=48000,apad=whole_dur=18.40,atrim=duration=18.40",
+      "-ac",
+      "2",
+      "-c:a",
+      "pcm_f32le",
+      "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/branches/8_26765_Native_Narration.wav"
+    ],
+    "renderCommand": [
+      "ffmpeg",
+      "-v",
+      "warning",
+      "-threads",
+      "4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/upload/26784.mp4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/upload/26942.mp4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/upload/26833.mp4",
+      "-i",
+      "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/branches/8_26765_Native_Narration.wav",
+      "-filter_complex_threads",
+      "2",
+      "-filter_complex",
+      "[0:v]fps=25,split=2[p1][p2];[p1]trim=start_frame=0:end_frame=70,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[p];[p2]trim=start_frame=70:end_frame=80,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[pb];[2:v]split=2[n1][n2];[n1]trim=start_frame=1078:end_frame=1158,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1.04+(1.2-1.04)*on/79':x='1080-1080/zoom':y='1020-1020/zoom':d=1:s=1080x1920:fps=25,setsar=1[a1];[1:v]trim=start_frame=107:end_frame=226,setpts=PTS-STARTPTS,setsar=1[m];[n2]trim=start_frame=1287:end_frame=1424,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1.24+(1.65-1.24)*on/136':x='880-880/zoom':y='240-240/zoom':d=1:s=1080x1920:fps=25,setsar=1[a2];[3:v]trim=start_frame=380:end_frame=424,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1.65+(1.75-1.65)*on/43':x='880-880/zoom':y='240-240/zoom':d=1:s=1080x1920:fps=25,setsar=1[tail];[p][a1][pb][m][a2][tail]concat=n=6:v=1:a=0,format=yuv420p[v]",
+      "-map",
+      "[v]",
+      "-map",
+      "4:a:0",
+      "-map_metadata",
+      "-1",
+      "-metadata:s:v:0",
+      "rotate=0",
+      "-r",
+      "25",
+      "-fps_mode",
+      "cfr",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "fast",
+      "-crf",
+      "17",
+      "-pix_fmt",
+      "yuv420p",
+      "-threads",
+      "4",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256k",
+      "-ar",
+      "48000",
+      "-movflags",
+      "+faststart",
+      "/workspace/scratch/1e8018be610c/productions/26765_Five_Things/8_26765.mp4"
+    ],
+    "claimLimits": "Comparison assembly; independent exact-file artistic and technical review required before delivery. Subjective hearing and physical Android saving unobserved."
+  },
+  "independentReview": {
+    "schema": "GS-Independent-Corrected-Native-Source-Review-1",
+    "reviewedAtUtc": "2026-12-17T03:15:56.968Z",
+    "reviewerTask": "/root/review_recovered_montage",
+    "scope": "Targeted R8 correction and native-audio continuity recheck. No repeated unrelated source/creative analyses, rendering, provider action or board writes.",
+    "verdict": "PASS_FOR_NATIVE_SPEED_SOURCE_REFERENCE",
+    "artifact": {
+      "name": "8_26765.mp4",
+      "bytes": 28024395,
+      "sha256": "cfabb855fe2a354bf6768602a47faad01112add3d4b1a3e0ca0b16fecbb30f23"
+    },
+    "recipe": {
+      "path": "recipes/8_26765.recipe.json",
+      "sha256": "0ce744a7a94e20ed732702904b7fc85e4a5f264200c1a47e115e6d038916eca9"
+    },
+    "priorReview": {
+      "path": "delivery_receipts/7_26765_independent_review.json",
+      "sha256": "017f4b3e80463cc48bd953909dbe6d92d344463245f8d626b2e824d149321880"
+    },
+    "correctedDefect": {
+      "priorIssue": "R7 last montage frame at11.12s used recovered source9.40s and entered the unwanted frail-father dissolve.",
+      "newSourceWindows": "Original26784 source2.80–3.20 supplies10 native frames at sequence6.00–6.40; recovered montage4.28–9.04 supplies119 native frames at6.40–11.16.",
+      "inspectedOutputSeconds": [
+        5.96,
+        6,
+        6.36,
+        6.4,
+        11.12,
+        11.16
+      ],
+      "result": "A-roll cuts to existing prison close-up, then clean father/son handclasp. Final park frame at11.12s is clean, with no frail-father ghosting;11.16s final Hank entry remains clean.",
+      "resolved": true
+    },
+    "technicalEvidence": {
+      "native_narration_stem_byte_identical_R7": true,
+      "stem_sha256": "b3d0bdabc074cb6c4cd6afaac937b9c8353e326ba9b3e1603b3db83686f8600c",
+      "AAC_audio_byte_identical_R7": true,
+      "AAC_adts_sha256_each": "916bb2564acfae55f636d49ea3187a19a1940d823a6bfbd8eb9abc9b2e97cf94",
+      "audio_plan_unchanged_except_same_hash_stem_name": true,
+      "unchanged_source_identity_declarations": true,
+      "unchanged_Aroll_and_reaction_source_timing_zoom_crop_fields": true,
+      "bridge_frames": 10,
+      "clean_montage_frames": 119,
+      "all_source_playback_speeds": 1,
+      "decoded_video_frames": 460,
+      "duration_seconds": 18.4,
+      "full_av_decode_error_output": ""
+    },
+    "carriedForwardChecks": {
+      "basis": "Unchanged exact narration-stem hash, identical AAC stream, same source identities and unchanged A-roll/reaction source times/zoom/crops.",
+      "audio": "R7 independently reconstructed the raw26942 crop40.32–56.96 at1.0 speed/unity gain with resampling and silence padding only. That same exact audio remains in R8.",
+      "words": "Same verified46 source words through bond retained; no new voice or words and no added score/FX.",
+      "sync": "Both spoken A-roll source times remain equal to sequence time plus40.32. No audio stretch or prior-cut retime.",
+      "finalReaction": "R7 actual tight crop excludes the raised-hand reset; source facial-pose change is minor. Underlying source reaction is very held and has44 distinct decoded frames; genuine bodily breathing was not certified.",
+      "noPriorRenderedInput": "R8 recipe uses original native source assets and the new source-derived narration stem, preserving the rejected-retime cancellation."
+    },
+    "routineFixes": [],
+    "readiness": "Ready for owner delivery as the native-speed source pacing reference. R7 visual defect is independently resolved. This is not the new Mistakes film, a new script recording, or a publish-ready creative approval.",
+    "holds": "NO_SCORE remains active; R5 scored audition remains parked/unselected.",
+    "limits": [
+      "No subjective listening or hearing-based naturalness/lip-sync certification.",
+      "Timestamped frame checks; full-speed perceived motion and physical-phone playback remain unobserved.",
+      "Prior R7 source and reaction limitations remain; exact R7 review is preserved."
+    ]
+  },
+  "priorDefectReview": {
+    "schema": "GS-Independent-Native-Source-Review-1",
+    "reviewedAtUtc": "2026-12-17T03:13:51.266Z",
+    "reviewerTask": "/root/review_recovered_montage",
+    "scope": "Native-speed source-reference QA, not the proposed new Mistakes film or publication approval. No generation, provider action or board write.",
+    "verdict": "AUDIO_AND_SOURCE_PASS_ROUTINE_VISUAL_FIX_REQUIRED",
+    "artifact": {
+      "name": "7_26765.mp4",
+      "bytes": 28158202,
+      "sha256": "6ec89fbd71e59751cc1c5a340acf03de8254555fd7473721204c1a4ff4b311ac"
+    },
+    "recipe": {
+      "path": "recipes/7_26765.recipe.json",
+      "sha256": "e23a83de770cef60eb7a7b2c1bbdb96a6abcccc716633d9af7e93f9176a73782"
+    },
+    "narrationStem": {
+      "path": "branches/7_26765_Native_Narration.wav",
+      "sha256": "b3d0bdabc074cb6c4cd6afaac937b9c8353e326ba9b3e1603b3db83686f8600c"
+    },
+    "technicalEvidence": {
+      "all_source_hashes_match": [
+        {
+          "name": "26784.mp4",
+          "bytes_and_sha256_match": true
+        },
+        {
+          "name": "Coach_Hank_Father_Son_Montage_No_Graphics.mp4",
+          "bytes_and_sha256_match": true
+        },
+        {
+          "name": "26942.mp4",
+          "bytes_and_sha256_match": true
+        },
+        {
+          "name": "26833.mp4",
+          "bytes_and_sha256_match": true
+        }
+      ],
+      "no_prior_rendered_cut_input": true,
+      "all_selected_source_durations_preserved": true,
+      "Aroll_source_times_match_audio_source_times": true,
+      "picture_frames_decoded": 460,
+      "duration_seconds": 18.4,
+      "source_audio_reconstruction_byte_identical_to_stem": true,
+      "raw_audio_reconstruction_pcm_sha256": "d41c36a9191e5c6f906ec6607b6f13bfc87969c8ab7b927ef7bf175c2af70b74",
+      "native_voice_pcm_sample_frames": 883200,
+      "audio_rate": 48000,
+      "gain": 1,
+      "native_tempo": 1,
+      "source_only_aac_encode_byte_identical": true,
+      "aac_adts_sha256_each": "916bb2564acfae55f636d49ea3187a19a1940d823a6bfbd8eb9abc9b2e97cf94",
+      "decoded_aac_frames": 883712,
+      "decoded_audio_peak": 0.5725499391555786,
+      "clipped_sample_values": 0,
+      "source_stem_last_before_padding": [
+        -0.000003892241238645511,
+        -0.000003892241238645511
+      ],
+      "source_stem_first_padding": [
+        0,
+        0
+      ],
+      "source_stem_padding_peak": 0,
+      "encoded_padding_rms": 1.7860572106261175e-7,
+      "encoded_final50ms_rms": 0,
+      "source_word_count": 46,
+      "source_word_range_seconds": [
+        40.54,
+        56.86
+      ],
+      "relative_word_range_seconds": [
+        0.21999999999999886,
+        16.54
+      ],
+      "full_av_decode_error_output": ""
+    },
+    "sourceAssessment": {
+      "assembly": "Built from original prison, recovered montage, owner raw26942 and silent reaction26833. No encoded previous-cut input and no playback-speed/tempo transform found.",
+      "pacing": "Owner raw26942 audio is retained at 1.0 speed and unity gain. This replaces the earlier atempo1.092 clean-stem approach rather than retiming the finished cut.",
+      "audio": "Independent trim/resample/pad of26942 source40.32–56.96 matches the narration stem byte-for-byte. Independent AAC256k encode of that stem matches the delivered AAC bitstream byte-for-byte. No added score/FX input.",
+      "wordAndSync": "46 source-aligned words from You to bond retained. Source ASR places first You at sequence0.22, Every at2.86, final You at11.18 and bond end at16.54. Both spoken A-roll source times equal sequence time plus40.32, preserving source synchronization without stretching.",
+      "audioEnd": "Source ends to zero padding with last pre-padding sample about−3.89e-6; padded PCM is digital silence and encoded final50ms is zero. No clipping or decode error.",
+      "noScore": "Owner NO_SCORE hold remains active. No added score is present in the reconstruction inputs; subjective absence of any preexisting source background sound was not heard."
+    },
+    "visualChecks": {
+      "inspectedOutputSeconds": [
+        2.8,
+        5.96,
+        6,
+        7.72,
+        8.72,
+        11.12,
+        11.16,
+        14,
+        16.6,
+        16.64,
+        16.68,
+        18.36
+      ],
+      "works": "Warm Hank appearance, Riverdale cap and COACH coat remain consistent. Sampled A-roll crops tighten with eyes and mouth visible. Clean prison entry at6.0, then hospital and older father/son church remain coherent.",
+      "closingJoin": "Actual tight crop excludes the outgoing raised hands, so the source hand reset is not visible. A small facial-pose/position change remains at16.64; not judged a material hand-pop defect at this crop.",
+      "reaction": "26833 native15.20–16.96 has44 distinct decoded frame hashes. No literal repeated-frame freeze was established. The expression is very held; added crop push is visible. Genuine bodily breathing/movement was not certified from the samples.",
+      "issues": [
+        {
+          "severity": "Routine visual correction",
+          "timeSeconds": 11.12,
+          "sourceTimeSeconds": 9.4,
+          "description": "Last park frame visibly enters the unwanted frail-father dissolve. Montage sourceOut9.44 reaches beyond the clean park section.",
+          "fix": "Use original26784 source2.80–3.20 for10 frames at sequence6.00–6.40, then clean recovered montage4.28–9.04 for119 frames at6.40–11.16. Total129 native frames; no stretch/freeze or audio change."
+        }
+      ]
+    },
+    "state": "R7 retained as internal superseded candidate. Creator has accepted the source-only correction for immutable R8; corrected exact version requires targeted recheck before owner delivery.",
+    "limits": [
+      "No subjective listening or hearing-based lip-sync certification.",
+      "Timestamped visual samples; full-speed perceived smoothness not auditioned.",
+      "Physical-phone playback and live platform overlays unobserved.",
+      "Not a new Mistakes film or creative release approval."
+    ]
+  },
+  "delivery": {
+    "schema": "GS-Native-Source-Download-Delivery-1",
+    "status": "VERIFIED_PACING_REFERENCE",
+    "media": {
+      "name": "8_26765.mp4",
+      "bytes": 28024395,
+      "sha256": "cfabb855fe2a354bf6768602a47faad01112add3d4b1a3e0ca0b16fecbb30f23",
+      "durationSeconds": 18.4,
+      "frames": 460,
+      "fps": 25,
+      "width": 1080,
+      "height": 1920
+    },
+    "provider": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "112boY4dJe-qmBUXgFp03ypMAb5_CAPtW",
+      "title": "8_26765.mp4",
+      "file_name": "8_26765.mp4",
+      "mime_type": "video/mp4",
+      "url": "https://drive.google.com/file/d/112boY4dJe-qmBUXgFp03ypMAb5_CAPtW/view?usp=drivesdk",
+      "parent_id": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "112boY4dJe-qmBUXgFp03ypMAb5_CAPtW",
+        "title": "8_26765.mp4",
+        "file_name": "8_26765.mp4",
+        "mime_type": "video/mp4",
+        "url": "https://drive.google.com/file/d/112boY4dJe-qmBUXgFp03ypMAb5_CAPtW/view?usp=drivesdk",
+        "parent_id": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm"
+      }
+    },
+    "library": {
+      "operation": "replace_library_file",
+      "status": "succeeded",
+      "path": "/8_26765.mp4",
+      "file_id": "file_00000000a76081f581d76bfd6b622afe",
+      "library_file_id": "libfile_fde3_f-3accea70c7348191a87a065ebe14d37b_9675f61bc11081918e656e6e56c81630",
+      "file_name": "8_26765.mp4",
+      "current_version_number": 6,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "6"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "video/mp4",
+      "library_artifact_type": "other",
+      "file_size_bytes": 28024395,
+      "external_connectors_accessed": false
+    },
+    "family": {
+      "rootName": "Earn my love",
+      "rootFolderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "ancestorFolderIds": [
+        "12jeR5dPBuQr_XJet_wTiDqHzIKr3KhFy"
+      ],
+      "activeFolderVerified": true
+    },
+    "nativeState": {
+      "trashed": false,
+      "evidence": "Native My Drive > Download > Earn my love listing; exact8_26765.mp4 selected; Download and Move to trash controls exposed. No Trash action performed. Direct private video viewer also exposed Download for connected owner.",
+      "browserTabId": "1326920578"
+    },
+    "recipient": {
+      "role": "CONNECTED_OWNER",
+      "canDownload": true,
+      "permissionEvidence": "Drive metadata owner role; direct family list can_download:true; native owner account."
+    },
+    "downloadTest": {
+      "complete": true,
+      "route": "connected-owner streamed raw-file route",
+      "bytes": 28024395,
+      "sha256": "cfabb855fe2a354bf6768602a47faad01112add3d4b1a3e0ca0b16fecbb30f23"
+    },
+    "physicalAndroid": "UNOBSERVED",
+    "subjectiveListening": "UNOBSERVED",
+    "reviewPath": "delivery_receipts/8_26765_independent_review.json",
+    "scoreHold": true,
+    "notNewMistakesScript": true,
+    "supersededCandidate": {
+      "name": "7_26765.mp4",
+      "driveId": "1QfJoOCDszSw6_InIiBzfk1Kxtl9IgUZ8",
+      "status": "PRESERVED_INTERNAL_DRAFT_NOT_DELIVERED",
+      "defectResolvedByR8": "Final montage dissolved toward frail-father shot; replaced with native prison continuation and clean montage endpoint."
+    }
+  },
+  "pacingFinding": {
+    "priorR6NarrationFilter": "atempo=1.092 before source-aligned trim",
+    "relativeToCleanNaturalSourceSpeedupPercent": 9.2,
+    "sourceSpanSeconds": 16.18344,
+    "fastReferenceSpanSeconds": 14.82,
+    "newSource": "26942.mp4 paired picture and unscored audio at native1x",
+    "notClaimed": "26942 is not proven the identical waveform uniformly scaled from R6; no uniform retiming was used."
+  },
+  "sourceLibraryIds": {
+    "26942.mp4": "libfile_fde3_f-f0bee37deff48191a8b091618ac08956_9675f61bc11081918e656e6e56c81630",
+    "26784.mp4": "libfile_fde3_f-3da8430a42a8819180aa2284058a5bd9_9675f61bc11081918e656e6e56c81630",
+    "26833.mp4": "libfile_fde3_f-9fba43012ed88191ad4722714a9fba7c_9675f61bc11081918e656e6e56c81630",
+    "Coach_Hank_Father_Son_Montage_No_Graphics.mp4": "libfile_fde3_f-9b09ae1699608191ae20e395f4171fe0_9675f61bc11081918e656e6e56c81630"
+  },
+  "renderer": {
+    "identity": {
+      "name": "rebuild_native_sources_R8.py",
+      "bytes": 6107,
+      "sha256": "f19da41bd4e738d5be6ba5f9feee705e15b87ed15ed70ecc741c814cc49cde57"
+    },
+    "source": "from pathlib import Path\nimport subprocess,json,hashlib\n\nROOT=Path('/workspace/scratch/1e8018be610c')\nFAMILY=ROOT/'productions/26765_Five_Things'\nOUT=FAMILY/'8_26765.mp4'\nSTEM=FAMILY/'branches/8_26765_Native_Narration.wav'\nassert not OUT.exists() and not STEM.exists(), 'Preserve immutable outputs.'\n\ndef ident(p):\n    return {'name':p.name,'relativePath':str(p.relative_to(ROOT)),\n            'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n\nprison=ROOT/'upload/26784.mp4'\nmontage=ROOT/'montage_recovery/Coach_Hank_Father_Son_Montage_No_Graphics.mp4'\nnative=ROOT/'upload/26942.mp4'\nreaction=ROOT/'upload/26833.mp4'\nexpected={prison:'feff5af46a9cf5a93ef6de3963a951d4d91a46612e6920358645ef2af515d7ea',\n          montage:'c58003553bf071c77ec85b9c1855fc75e08b1da26fedca0d20d00e29271faa98',\n          native:'30f505014dbad60ba3fa532e4e08ee8460176a297c9fd42a093cb0ac9f4c6aae',\n          reaction:'4d02ab21052e52f066f1d7a5ee157a3fe68e2995ca2191d09952c16be92c7c22'}\nfor p,h in expected.items(): assert ident(p)['sha256']==h,str(p)\n\naudio_filter='atrim=start=40.32:end=56.96,asetpts=PTS-STARTPTS,aresample=48000,apad=whole_dur=18.40,atrim=duration=18.40'\naudio_command=['ffmpeg','-v','error','-i',str(native),'-map','0:a:0','-af',audio_filter,\n               '-ac','2','-c:a','pcm_f32le',str(STEM)]\nsubprocess.run(audio_command,check=True)\n\ndef push(label,first,last,frames,z0,z1,ax,ay,out):\n    return (f'[{label}]trim=start_frame={first}:end_frame={last},setpts=PTS-STARTPTS,'\n            'scale=2160:3840:flags=lanczos,'\n            f\"zoompan=z='{z0}+({z1}-{z0})*on/{frames-1}':\"\n            f\"x='{2*ax}-{2*ax}/zoom':y='{2*ay}-{2*ay}/zoom':\"\n            f'd=1:s=1080x1920:fps=25,setsar=1[{out}]')\n\nfilters=[\n '[0:v]fps=25,split=2[p1][p2]',\n '[p1]trim=start_frame=0:end_frame=70,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[p]',\n '[p2]trim=start_frame=70:end_frame=80,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[pb]',\n '[2:v]split=2[n1][n2]',\n push('n1',1078,1158,80,1.04,1.20,540,510,'a1'),\n '[1:v]trim=start_frame=107:end_frame=226,setpts=PTS-STARTPTS,setsar=1[m]',\n push('n2',1287,1424,137,1.24,1.65,440,120,'a2'),\n push('3:v',380,424,44,1.65,1.75,440,120,'tail'),\n '[p][a1][pb][m][a2][tail]concat=n=6:v=1:a=0,format=yuv420p[v]'\n]\ncommand=['ffmpeg','-v','warning','-threads','4','-i',str(prison),'-i',str(montage),\n         '-i',str(native),'-i',str(reaction),'-i',str(STEM),'-filter_complex_threads','2',\n         '-filter_complex',';'.join(filters),'-map','[v]','-map','4:a:0',\n         '-map_metadata','-1','-metadata:s:v:0','rotate=0','-r','25','-fps_mode','cfr',\n         '-c:v','libx264','-preset','fast','-crf','17','-pix_fmt','yuv420p','-threads','4',\n         '-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',str(OUT)]\nsubprocess.run(command,check=True)\n\nrecord={'schema':'GS-Native-Source-Reassembly-1','assemblyNumber':8,'recipeNumber':8,\n 'productionName':'Earn my love','status':'NATIVE_SPEED_COMPARISON_FOR_OWNER_REVIEW',\n 'artifactKind':'EDITORIAL_SOURCE_REASSEMBLY_NEW_MASTER',\n 'authorization':'Keyth current turn: start with source material and put it all back together; do not readjust or retime the finished cut. Email each render.',\n 'reviewCorrection':{'comparison':ident(FAMILY/'7_26765.mp4'),'issue':'Source9.40 last montage frame dissolved into unwanted frail-father scene.','fix':'Ten native prison continuation frames then clean montage4.28–9.04; unchanged total timing and narration.'},\n 'supersededPlan':'Uniform retiming of existing R6 was proposed, explicitly rejected and never rendered or performed.',\n 'immutableMaster':ident(OUT),'output':ident(OUT),'actualProcessingParent':None,\n 'comparisonReference':ident(FAMILY/'branches/6_4_3_26765.mp4'),\n 'sourceSpeed':1.0,'narrationTempoProcessing':False,'priorRenderedCutUsedAsInput':False,\n 'width':1080,'height':1920,'fps':25,'frames':460,'durationSeconds':18.40,\n 'sources':[ident(p) for p in [prison,montage,native,reaction]],\n 'audio':{'source':ident(native),'sourceIn':40.32,'sourceOut':56.96,\n          'sourcePlaybackSpeed':1.0,'gain':1.0,'wordsRewritten':False,\n          'newVoiceGenerated':False,'musicAdded':False,'fxAdded':False,\n          'stem':ident(STEM),'method':'Continuous unscored source audio trim, native timing,48kHz resample, silence padding only.',\n          'filter':audio_filter},\n 'picture':[\n  {'role':'prison opening','source':prison.name,'sourceIn':0,'sourceOut':2.8,'sequenceIn':0,'sequenceOut':2.8,'frames':70,'speed':1.0},\n  {'role':'native synchronized Hank','source':native.name,'sourceIn':43.12,'sourceOut':46.32,'sequenceIn':2.8,'sequenceOut':6.0,'frames':80,'speed':1.0,'zoom':[1.04,1.20],'anchor':[540,510]},\n  {'role':'prison closeup continuation','source':prison.name,'sourceIn':2.80,'sourceOut':3.20,'sequenceIn':6.0,'sequenceOut':6.40,'frames':10,'speed':1.0},\n  {'role':'prison to hospital,church,clean park glimpse','source':montage.name,'sourceIn':4.28,'sourceOut':9.04,'sequenceIn':6.40,'sequenceOut':11.16,'frames':119,'speed':1.0,'firstFrame':107},\n  {'role':'native synchronized Hank final promise','source':native.name,'sourceIn':51.48,'sourceOut':56.96,'sequenceIn':11.16,'sequenceOut':16.64,'frames':137,'speed':1.0,'zoom':[1.24,1.65],'anchor':[440,120]},\n  {'role':'silent native Hank reaction','source':reaction.name,'sourceIn':15.20,'sourceOut':16.96,'sequenceIn':16.64,'sequenceOut':18.40,'frames':44,'speed':1.0,'zoom':[1.65,1.75],'anchor':[440,120],'sourceAudioUsed':False}],\n 'methodContext':{'libraryVersion':'1.1.0','catalogSha256':'b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd','applied':['GS-METHOD-DELIVERY1.1.0','GS-METHOD-DERIVATIVE1.1.0']},\n 'audioCommand':audio_command,'renderCommand':command,\n 'claimLimits':'Comparison assembly; independent exact-file artistic and technical review required before delivery. Subjective hearing and physical Android saving unobserved.'}\nrecipe=FAMILY/'recipes/8_26765.recipe.json';recipe.write_text(json.dumps(record,indent=2)+'\\n')\nprint(json.dumps({'output':ident(OUT),'stem':ident(STEM),'recipe':ident(recipe)}),flush=True)\n"
+  },
+  "latestCreativeDirection": {
+    "titleWorking": "Mistakes",
+    "status": "DEVELOPING_SCRIPT_ONLY_NO_RECORDING_OR_NEW_RENDER",
+    "purpose": "A fathers lesson: stand by sons when they make mistakes, recognize effort to get back up and keep trying, offer help and unconditional love. Mistakes can differ between father and son.",
+    "ownerHookDraft": "Before I drop dead, son, I need to talk about mistakes.",
+    "ownerCoreLines": [
+      "We all make mistakes.",
+      "I am proud of you for getting back up.",
+      "I am proud of you for keeping on trying.",
+      "I am gonna be right here to help.",
+      "You will never have to earn my love."
+    ],
+    "existingClosingLine": "You will always be my son.",
+    "picture": "Mistakes line over prison; father appears with son in jail; Hank reassures him; selected chronological life montage; close Hank ending, no card.",
+    "secretStatus": "Owner still mentions secret/confession; exact admission and payoff are not finalized. Do not treat a generic or withheld secret as selected.",
+    "supersededUnselectedIdeas": [
+      "Next Sunday prison-only premise",
+      "I need you too secret",
+      "Casket ending"
+    ]
+  },
+  "holds": {
+    "scoreHold": true,
+    "newVoiceGenerated": false,
+    "newHeyGenShotGenerated": false,
+    "publicationPerformed": false
+  },
+  "futureQueue": "After owner-selected release finish Regrets then new Confession recipe; existing owners/holds unchanged.",
+  "ownerEmail": {
+    "provider": "AgentMail",
+    "messageId": "<010001a282010d9d-77c0392e-3949-4111-b0c0-87663b86af32-000000@email.amazonses.com>",
+    "threadId": "6751b2b3-7744-4af5-b457-c6ea83f30dd0",
+    "subject": "Earn My Love — normal-speed source rebuild (R8 reference)",
+    "status": "VERIFIED_IN_OWNER_GMAIL_INBOX",
+    "nativeMessageId": "1a282010efef1a07",
+    "expectedBodyMatched": true
+  }
+}
