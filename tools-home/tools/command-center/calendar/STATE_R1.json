@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1079,
+  "revision": 1080,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40768,6 +40768,67 @@
         "spending": 0
       },
       "rollback": "Remove only this exact note ID using fresh CAS with monotonic revision; preserve claims, cursors and all unrelated entries."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T041851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ea273a10-d3c8-832d-978c-a4a64c8cf469",
+      "observedAt": "2026-12-17T04:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "8206c8b28f50d130a893cdc1ff8ef8178017d22a",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T03:23:26.000Z",
+      "heldLaterSlots": 59,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Retrieved canonical policy and catalog, read applicable method guides; applied exact receipt, no-replay and scope rules. No live methods attestation or new media completion.",
+      "calendar": {
+        "domains": 5,
+        "instances": 28,
+        "nextPages": 0,
+        "exactOwnEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownVersion": "\"3594233534592702\"",
+        "ownContractMatched": true,
+        "ownCursorUnchanged": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "acknowledgment": "Previous findings cited in evening report; current note not acknowledged.",
+        "dispatch": "WITHHELD: unresolved own and coordinator action-wide claims, no new dispatch.",
+        "directCommand": "Web read inaccessible; canonical GitHub fallback.",
+        "privateRegister": "1965 paragraphs; exact original claim/run references are recovery notes; original complete effect journal not found. Prior uncertain/failed write not repeated."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 22,
+        "noUpdate": 2,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 2995.314,
+        "ledgerCharacters": 2133030,
+        "githubRetrievalsThroughFreshCAS": 32,
+        "repeatedPaths": 16,
+        "avoidableOverhead": "Oversized initial combined response truncated, caused repeated reads; unnecessary same-day scan before cursor-based scan. Actual billed credits unknown.",
+        "newOwnerInterventions": 0,
+        "commercial": "Dated DadX 30 public listings verified; eight funding gaps remain per coordinator. Commercial 34 prospects; native access incomplete; prior escalations retained.",
+        "improvementStateBlob": "91fa52b8d9a64a15123445aa6d53a4468d56bcda",
+        "activeChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
+        "stage": "INDEPENDENT_REVIEW",
+        "materialChange": "Cockpit R2 independently VERIFIED 03:34:21Z; exact live acceptance blob 822cdb4fae22d92c8e4550b0e8fe3e8ad83999f3: ordinary post-drain cycle success, 304 rows, 149 FB comparisons, two manual refreshes preserved 614675/+259, no forced provider collection, independent fresh memory 46.9%, plan unchanged. KeythChat source/design review passed; hosted/live acceptance pending."
+      },
+      "nextCondition": "Existing original owners reconcile exact missing effect journals. Recommend compact durable per-claim receipt/index with crash/CAS tests once current active change closes; no competing rollout. Existing coordinator reads sanitized checkpoint.",
+      "effects": {
+        "dispatches": 0,
+        "communications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact note ID using fresh CAS and monotonic revision; preserve all claims, cursors, reservations and unrelated entries."
     }
   ],
   "targetDispatches": {
