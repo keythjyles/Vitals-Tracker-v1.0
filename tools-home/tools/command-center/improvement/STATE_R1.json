@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 205,
+  "revision": 206,
   "activeChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2257,7 +2257,7 @@
       "problemRef": "GS-KEYTHCHAT-CARRIER-FAILURE-20261216-13C33E33 plus independently reproduced email-channel mismatch, manual-only health checks and stalled shared dependency risk.",
       "observedAt": "2026-12-17T03:39:27.533Z",
       "leaseUntil": "2026-12-17T04:39:27.534Z",
-      "stage": "PROPOSED",
+      "stage": "INDEPENDENT_REVIEW",
       "history": [
         {
           "from": "OBSERVED",
@@ -2278,6 +2278,18 @@
             "diffRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_MANIFEST_20261216_13C33E33.json plus source/prompt before-after diffs retained in private original KeythChat repair records",
             "rollbackRef": "Manifest.rollback and exact before source/prompts/settings; reconcile every original native effect before retry; no un-send.",
             "acceptanceRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_MANIFEST_20261216_13C33E33.json#acceptance; hosted CI/phone review required before canary; actual readback/notifications/watch and tick dedup before rollout"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-17T04:14:40.119Z",
+          "evidence": {
+            "reviewRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_REVIEW_20261216_13C33E33.json",
+            "reviewer": "/root/keythchat_review",
+            "result": "PASS_SOURCE_AND_CONFIGURATION_DESIGN",
+            "reviewFileSha256": "36ad3e3e83c407318311e44e0451af52447b1e9a606995d1e1a5b3e21d475f8c",
+            "pending": "Hosted PR144 exact UI/phone proof before CANARY, then actual prompt/service/alert/watch readback and execution; no configuration or runtime mutation claimed."
           }
         }
       ],
