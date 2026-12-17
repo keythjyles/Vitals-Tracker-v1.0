@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1158,
+  "revision": 1159,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44309,6 +44309,77 @@
         "spending": 0
       },
       "rollback": "Remove only this exact note with fresh CAS, increment revision, preserve concurrent state and original claims/cursors/reservations."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261217T161851Z",
+      "at": "2026-12-17T16:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "bb6ae81b-4958-8329-9b30-a7780c418caf",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "c08ecae24dded0aa030df6461e7789e9c15d75d2",
+      "rollbackBaselineBlob": "c08ecae24dded0aa030df6461e7789e9c15d75d2",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "evidence": "Read current instructions, methods catalog/guide and four procedures, Calendar and improvement records; same-blob previously recorded SHA256, not freshly recomputed; actual use: no replay, bounded recovery, no unsupported completion."
+      },
+      "calendar": {
+        "domains": 5,
+        "instances": 28,
+        "paginationComplete": true,
+        "latestElapsedSlot": "2026-12-17T15:23:26Z",
+        "nextSlot": "2026-12-17T16:23:26Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "etag": "\"3594233534592702\"",
+        "contractMatched": true,
+        "blockedLaterSlots": 71,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "scope": "Cursor-based bounded scan, exact own live private occurrence read; no cursor advancement."
+      },
+      "coordinator": {
+        "nativeRunId": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+        "completedAt": "2026-12-17T14:07:22.904726Z",
+        "status": "completed",
+        "dispatch": "Not invoked: unresolved original recovery claim and prior inline route; no replacement effect. Existing coordinator may read sanitized checkpoint."
+      },
+      "improvement": {
+        "revision": 211,
+        "activeChange": "GS-COCKPIT-FRESHNESS-20261217-313DA3F8",
+        "stage": "REPRODUCED",
+        "evidence": "Existing owner repair reproduced stale cockpit/refresh and auth_expired; no competing rollout. Engineering actual completed 15:34Z independently confirms four original unresolved claims and excessive retrieval output. Recommend durable original effect receipts, revision-indexed compact reads after active repair; 50% fewer full-ledger reads target, not measured."
+      },
+      "measurement": {
+        "recentNativeRuns": 25,
+        "completed": 24,
+        "inProgress": 1,
+        "completedSeconds": 4114.215,
+        "ledgerCharacters": 2324142,
+        "calendarComparedPreviousInstances": 51,
+        "calendarCurrentInstances": 28,
+        "calendarReductionPercent": 45.1,
+        "creditConsumption": "UNKNOWN",
+        "newOwnerInterventionsInitiated": 0,
+        "additionalCash": 0,
+        "substantiveNewOutputsVerified": 0,
+        "overhead": "Oversized initial repository output twice truncated; bounded projections subsequently used. Calendar scope narrowed; no causal credit claim."
+      },
+      "blockers": {
+        "docs": "Actual Google Docs HTTP 429 RESOURCE_EXHAUSTED, project-level per-minute read quota. No retry or alternate account workaround. Original effect journal not recovered. Private doc update unavailable; own existing GitHub recovery checkpoint used.",
+        "command": "Public Command endpoint inaccessible through current web tool; GitHub fallback used.",
+        "browser": "No authenticated Gemini browser connector discovered in this run; no dispatch or login attempt.",
+        "commercial": "Current milestone ledgers read; native access/checkout evidence not newly verified. No new milestone acceptance."
+      },
+      "render": {
+        "source": "https://status.render.com/",
+        "observed": "All systems operational; no December 17 incidents reported."
+      },
+      "next": "Existing coordinator and original repair owners reconcile original effect journals and current cockpit change. Consider reducing repetitive private Docs retrieval under observed quota, not bypassing it. No owner action initiated. No board acknowledgment claimed."
     }
   ],
   "targetDispatches": {
