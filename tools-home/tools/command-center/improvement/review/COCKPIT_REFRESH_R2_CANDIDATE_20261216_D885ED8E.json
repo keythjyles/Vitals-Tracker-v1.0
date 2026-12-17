@@ -59,7 +59,8 @@
     "currentStateRevision": "01662cb5a5ad9e60000000338214c31",
     "independentAggregateEvidenceSha256": "596b79d3e3795dce8e4f35d39d725f442a963df1a36bcd6797ea6d5bfa4abbc9",
     "independentProductionReproductionSha256": "9a4393525da529caf2d845ee27d3cf716de1459f7c6863cb27d6100e097358e0",
-    "productionReproduction": "Two independent real production FacebookSource/PerformanceStore objects on one actual CAS-style adapter both reached the provider and saved2 runs. A50ms equal-qty point reset a useful five-minute gain50/VPM10 to0."
+    "productionReproduction": "Two independent real production FacebookSource/PerformanceStore objects on one actual CAS-style adapter both reached the provider and saved2 runs. A50ms equal-qty point reset a useful five-minute gain50/VPM10 to0.",
+    "inspectedPrivateSnapshotSha256": "ed2d11db1830b5f1061d30d04415b9568e2d8efcc13aadc755188bc709e5250d"
   },
   "fix": {
     "distributedAdmission": "Shared checkpoint claim saved via existing CAS, persisted receipt and readback before provider calls. Minimum5min expiry covers provider/storage latency. No forced call bypasses active claim.",
@@ -82,14 +83,39 @@
     "full": 668,
     "focused": 77,
     "result": "PASS_LOCAL",
-    "hosted": "PENDING_EXACT_R2"
+    "hosted": {
+      "result": "PASS",
+      "runs": [
+        {
+          "id": 49964660119,
+          "name": "GS Studio checks",
+          "conclusion": "success"
+        },
+        {
+          "id": 49964660139,
+          "name": "LyricLock independent acceptance",
+          "conclusion": "success"
+        },
+        {
+          "id": 49964660202,
+          "name": "ClipLock cutter checks",
+          "conclusion": "success"
+        },
+        {
+          "id": 49964660137,
+          "name": "GS Command regression",
+          "conclusion": "success"
+        }
+      ]
+    }
   },
   "rollback": {
     "sourceCommit": "e6ece04043844d18ceb542ad881a1c1425dcd0ac",
     "targetService": "srv-dberk21srm7s73d4kqr0",
-    "data": "Preserve all current/archived counters, provider credentials and other recent releases. An expiring ephemeral collectionLease is additive; no old reader rejects it. No provider send/publish is invoked."
+    "data": "Preserve all current/archived counters, provider credentials and other recent releases. An expiring ephemeral collectionLease is additive; no old reader rejects it. No provider send/publish is invoked.",
+    "coordination": "The baseline reader can parse the additive lease but does not honor it. Drain/fence any active R2 collector and reconcile its original lease/completion before a rollback; never clear another live claim or assume field compatibility guarantees legacy coordination."
   },
-  "effectIntent": "After review and required CI, target only srv-dberk21srm7s73d4kqr0. Save exact deploy receipt; reconcile any uncertain result before retry. Keep512Mi/singleinstance and all recent KeythChat/Nextdoor code. Verify ordinary post-drain collection, refreshed cockpit, health and no restart/OOM.",
+  "effectIntent": "After review and required CI, target only srv-dberk21srm7s73d4kqr0. Save exact deploy receipt; reconcile any uncertain result before retry. Keep512Mi/singleinstance and all recent KeythChat/Nextdoor code. Verify ordinary post-drain collection, refreshed cockpit, health and no restart/OOM. Prefer the quiet interval after an ordinary legacy collection has finished, with enough time before the next due collection for build/handover/drain. Acceptance still requires an ordinary post-drain collection.",
   "coordinationRecovery": "The original Nextdoor actor recovered its own truncated transport state and reached verified revision190/activeNull. This actor then claimed its own repair at191 from full parseable JSON and fresh blob CAS; no original claim ownership was assumed.",
   "preCanaryReviewCorrections": {
     "supersededChangeId": "GS-COCKPIT-REFRESH-20261216-D885ED8E",
