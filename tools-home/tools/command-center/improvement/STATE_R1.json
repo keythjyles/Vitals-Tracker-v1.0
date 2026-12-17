@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 183,
+  "revision": 186,
   "activeChange": "GS-NEXTDOOR-SETUP-20261216-09665999",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1962,9 +1962,49 @@
       "problemRef": "No reusable local publishing queue; signed-out native session; official API promotion eligibility unavailable.",
       "observedAt": "2026-12-17T02:18:20.629Z",
       "leaseUntil": "2026-12-17T06:18:20.629Z",
-      "stage": "OBSERVED",
-      "history": [],
-      "uncertainEffect": null
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-17T02:28:47.449Z",
+          "evidence": {
+            "reproductionRef": "Initial signed-out Nextdoor native page and official API eligibility read; no queue route in baseline add2d44d44058a70504e7c51048cbb0a83759171."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-17T02:28:47.449Z",
+          "evidence": {
+            "beforeSha256": "a149df02666af1f271e52a6689eebd8fe5a72d5bd976b01bfacf1e56ccf10ee0",
+            "afterSha256": "d4dd9257846bce43969e766d7ccfa0c4b288592348c54de26db38af1c96f6947",
+            "target": "srv-dberk21srm7s73d4kqr0 /command/nextdoor/ and dedicated encrypted nextdoor-private.json",
+            "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/142",
+            "rollbackRef": "Restore added source/nav/hook to baseline add2d44d44058a70504e7c51048cbb0a83759171 without deleting private queue or any existing comms data.",
+            "acceptanceRef": "Source/privacy/restart tests, independent exact source and 360px/1280px visual review, exact deployment, owner-authenticated queue readback and observed automatic bootstrap; native posting separately unverified."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-17T02:28:47.449Z",
+          "evidence": {
+            "reviewer": "/root/nextdoor_review",
+            "candidateCommit": "84dc61f51c902c734233973b7258e7b577d1357d",
+            "testEvidenceRef": "31 focused checks passed; full earlier658 pass; existing PR CI includes updated full suite and synthetic screenshot artifacts."
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "a149df02666af1f271e52a6689eebd8fe5a72d5bd976b01bfacf1e56ccf10ee0",
+        "afterSha256": "d4dd9257846bce43969e766d7ccfa0c4b288592348c54de26db38af1c96f6947",
+        "target": "srv-dberk21srm7s73d4kqr0 /command/nextdoor/ and dedicated encrypted nextdoor-private.json",
+        "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/142",
+        "rollbackRef": "Restore added source/nav/hook to baseline add2d44d44058a70504e7c51048cbb0a83759171 without deleting private queue or any existing comms data.",
+        "acceptanceRef": "Source/privacy/restart tests, independent exact source and 360px/1280px visual review, exact deployment, owner-authenticated queue readback and observed automatic bootstrap; native posting separately unverified."
+      }
     }
   },
   "health": [
