@@ -1,0 +1,117 @@
+{
+  "schema": "GS-Independent-Cockpit-Refresh-R2-Review-1",
+  "reviewedAtUtc": "2026-12-17T03:13:22.546874+00:00",
+  "result": "PASS_READY_FOR_MERGE_AND_CANARY",
+  "reviewerId": "/root/recovery_review",
+  "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "changeId": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
+  "candidateCommit": "e249d05af1a847c61ebf51c4184e7dcba96df9fe",
+  "candidateTree": "8aaeac49cc1aef584b20c18d619e679fc1ff1a52",
+  "baselineCommit": "e6ece04043844d18ceb542ad881a1c1425dcd0ac",
+  "manifestSHA256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+  "beforeSHA256": "189e7022fe5d583c6180e5a41eb1176b275bca0e3c2db99e5a22c4e26d232501",
+  "pullRequest": 143,
+  "exactFiles": [
+    {
+      "path": "tools-home/services/previewlock-api/gs-current-performance.mjs",
+      "beforeSha256": "16ce5a21defa86581e127f5cd88e839347088ca77258ad9d040f430137e92ec3",
+      "sha256": "a8cfe8dd64a68b9292e0247c7b1507be727995f5ccef787f3c9e251dcb2f6a0a",
+      "bytes": 5436
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-current-performance.test.mjs",
+      "beforeSha256": "d95bc2f5aad38fccdd57810fae04960a896e14369ba4e904ff0b89a3245c8f4a",
+      "sha256": "935f788a05a842ca8a2cd6c9edb6f737b6c15c934e06fa1b94ac9373ba90b97d",
+      "bytes": 6354
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.mjs",
+      "beforeSha256": "be2f5c0d49cb51f42c71b076633b48949e638ffded9769d2c7cee498827fe579",
+      "sha256": "8178158b3cf96ed9a58671d8e5ae587715c8f33a4419d61680f8d4b1a3640d02",
+      "bytes": 41755
+    },
+    {
+      "path": "tools-home/services/previewlock-api/gs-performance-facebook.test.mjs",
+      "beforeSha256": "1a3288537b0cf84995ee3b8d37e0d836115270a15ca63ff8b3559f1ff585d177",
+      "sha256": "e3a19f7c3255d8f7d44e11caa891da7e5b99c019437abe8e06438bd84c14cec5",
+      "bytes": 81052
+    }
+  ],
+  "verification": {
+    "localFileSHA256Mismatches": 0,
+    "remotePRGitBlobMismatches": 0,
+    "independentFocusedTests": {
+      "pass": 77,
+      "fail": 0,
+      "log": "recovery_review/cockpit-refresh-r2-focused.log"
+    },
+    "actualHostedFullServiceLog": {
+      "tests": 668,
+      "pass": 668,
+      "fail": 0,
+      "run": 49964660137,
+      "job": 154008080673,
+      "independentlyRead": true,
+      "logAtUtc": "2026-12-17T03:06:07.891Z"
+    },
+    "allFourExactHostedChecks": [
+      {
+        "run": 49964660119,
+        "suite": "Studio",
+        "result": "SUCCESS"
+      },
+      {
+        "run": 49964660139,
+        "suite": "LyricLock",
+        "result": "SUCCESS"
+      },
+      {
+        "run": 49964660202,
+        "suite": "ClipLock",
+        "result": "SUCCESS"
+      },
+      {
+        "run": 49964660137,
+        "suite": "GS Command",
+        "result": "SUCCESS"
+      }
+    ],
+    "existingBrowserRegression": "PASS at exact candidate; UI bytes unchanged, so no repeated artistic/crop review required."
+  },
+  "whatWorks": [
+    "A durable CAS source claim and exact valid ID/start/expiry readback precede provider requests; independent stores admit one collector.",
+    "Atomic completion fences observations, cursor, result, backoff and lease release against the owned unexpired claim. Malformed/changed/expired claims fail closed.",
+    "Completion CAS retries recompute attempt-local counts, preserve successful siblings and existing provider backoff, and retain two normal-cycle state writes. No full claim-state result is retained during provider waits.",
+    "Direct Facebook sub-minute observations retain the same baseline/previous quantity/prior pace while accepting newest quantity/time. REV persists within that folded window.",
+    "First-ever duplicate comparisons remain unknown; a genuine later five-minute unchanged reading becomes zero. Current-only retention, normal cadence and manual display refresh remain."
+  ],
+  "materialIssues": [],
+  "resolvedReviewFindings": [
+    "R1 could lose REV after a second folded increment; R2 carries the correction until a new comparison window.",
+    "R1 expiry comparisons failed open for NaN; R2 validates lease shape, finite increasing timestamps and exact owned intent at readback/completion."
+  ],
+  "governance": {
+    "originalRecoveryBlob": "46cfaf93146da4462ae1632df6410979ee3a1ba9",
+    "originalRecoveryVerified": "Full JSON valid at190/activeNull; original Nextdoor actor retained VERIFIED ownership; all preexisting changes preserved.",
+    "r2StateBlob": "a0dbb95437e3f604f88b69fe00354e16fb5a8afc",
+    "r2StateRevision": 199,
+    "r1Disposition": "CLOSED_NO_CHANGE; original3501425b plan preserved, never deployed.",
+    "r2Disposition": "Own565dccc4 transaction at INDEPENDENT_REVIEW; no uncertainEffect.",
+    "canonicalCandidateCommit": "4ce2a91d78059acab64236c9198211620249fa07",
+    "canonicalCandidateBlob": "a1fffbe9f41d29f6825f7d111d59991d2ba53327"
+  },
+  "runtimeAcceptancePending": [
+    "Merge with skip-render and verify exact-main checks before the single targeted deployment.",
+    "Use the reviewed quiet-window rollout; allow the legacy instance to drain, then verify an ordinary collection with truthful meaningful comparison intervals, no duplicate source run and healthy current-only memory.",
+    "Verify actual deployed commit/tree and source-claim lifecycle; no forced collection or additional worker/timer is required."
+  ],
+  "honestLimits": [
+    "This is source/test readiness, not evidence that R2 has run in production.",
+    "The baseline natural03:03 collection already regained eight nonzero Facebook movements with about304.6-second intervals; R2 did not cause that predeployment recovery.",
+    "The already-lost prior comparison is not synthesized. A normal source reading establishes the next genuine window; true unchanged counters may correctly show zero.",
+    "The screenshot\u2019s149 Facebook comparisons were29\u201395ms apart;154 older Instagram zeros are a separate Dec10 observation scope.",
+    "Baselinee6ece040 parses but does not honor the additive lease. Rollback must drain/fence an active R2 collector and reconcile its lease/completion; never clear another live claim.",
+    "No UI/native APK, credentials, source cadence, provider plan, permanent identity, worker schedule, original send barrier or other recent KeythChat/Nextdoor release is changed."
+  ],
+  "reviewerActions": "Read-only source/provider inspection and private synthetic tests/evidence only; no repository/provider/board/runtime mutation or send."
+}
