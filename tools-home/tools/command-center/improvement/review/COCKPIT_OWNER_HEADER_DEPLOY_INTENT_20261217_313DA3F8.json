@@ -1,0 +1,130 @@
+{
+  "schema": "GS-Cockpit-Forward-Deploy-1",
+  "actorId": "GS-A0-20261216T023657000Z-313DA3F8",
+  "claimId": "GS-COCKPIT-FRESHNESS-R3-CLAIM-20261217-313DA3F8",
+  "stage": "ROLLOUT",
+  "targetCommit": "2290b346d64ee25d8165c1171c22eccf6b3270d5",
+  "targetTree": "300e7a9d610422590e4e1e2b8b3d4257f2364c89",
+  "priorLive": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+  "priorDeployment": "dep-dci1bmi9lscs73b21t5g",
+  "originalHistoricalManifest": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+  "correctionManifest": {
+    "baseCommit": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit-refresh.test.mjs",
+        "beforeSha256": "59ebae3fdb6c944702de261f5b1bc40b674de037b00fba6531e9ed633ba21464",
+        "sha256": "76fc8da05e13805193c7eed9e76f7d09a438021a82cdeb4d91664d6930260158"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.browser.mjs",
+        "beforeSha256": "3de9be20f1fa300f6a777dcce67819f8efda0f4b9f2d063ee1664b123071b121",
+        "sha256": "37b461b1bc507132d4189ae92ffef9630bff8df32364aa7b2f3cba60ec0c3827"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit-refresh.mjs",
+        "beforeSha256": "c1c366a89dc1451c183f4abaaa6300afd40b8870fbe08684a25b55d37d2e1281",
+        "sha256": "17892c36bb8d60246a242d77e325aedc1d3588133597bbe3ab28b02b4f1d665d"
+      }
+    ],
+    "manifestSha256": "3af6252922373b513f477e551031ac2615557e678f05ff3f9d9226ae91e71224"
+  },
+  "currentEffectiveManifest": {
+    "baseCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit-refresh.test.mjs",
+        "beforeSha256": null,
+        "sha256": "76fc8da05e13805193c7eed9e76f7d09a438021a82cdeb4d91664d6930260158"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.browser.mjs",
+        "beforeSha256": "3b9be7b2bd7512aabacaa57aa59349dd9a42d7c558495ea35b9a0b21c2a3971d",
+        "sha256": "37b461b1bc507132d4189ae92ffef9630bff8df32364aa7b2f3cba60ec0c3827"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.mjs",
+        "beforeSha256": "69fbbc55ef7d466f644d843a7501259a82140e684cce4ed41f114a4f73a8f343",
+        "sha256": "2bb3fc56948489fa6fae9783d0a5335d5927e551fa0d126732560b78a483e1ce"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.test.mjs",
+        "beforeSha256": "c453b4a30e0f9ceff9988df175965f2cd68d3bb8f01bd36bf049d911973253df",
+        "sha256": "06937160a9be3702a21386bf44dd6b613be5267080249f5cd7cb017771aac82d"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-route.mjs",
+        "beforeSha256": "a7604098cfede9adf4ecfd060ba4de88178e4d39b870f5bda4b208f38542f216",
+        "sha256": "d71cf43ef25d8c0bde4b80b557774a39e2c5fb749ff9dbda531d377e72462c18"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/CAPACITY_AND_COCKPIT_R1.md",
+        "beforeSha256": "e23a974b186b0492e61bc325d4275e3c14b1c805a5d0b7754d2ebe0758b73886",
+        "sha256": "3ac440f05308b414c8e2171259a5f994cccf6e9c6b149bf4b1cb8d4718183203"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit-refresh.mjs",
+        "beforeSha256": null,
+        "sha256": "17892c36bb8d60246a242d77e325aedc1d3588133597bbe3ab28b02b4f1d665d"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.html",
+        "beforeSha256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+        "sha256": "f8007bcfbb0242fb4cb018c64c8e13271c1ecdf4de680b10eb72742100359cd6"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.mjs",
+        "beforeSha256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+        "sha256": "9ce8f56deaec1e3b20bd976a30ea3c98c2d6172723f2f9e873a123c428c93f1c"
+      }
+    ],
+    "manifestSha256": "f507865c38ba6bec58ea19e42999631f8105e466aa49eb461fef1451efea2bd8"
+  },
+  "independentReview": "COCKPIT_OWNER_HEADER_INDEPENDENT_REVIEW_20261217_313DA3F8.json@b084e82eec5c63afe39b894fe149c9749e1f9960",
+  "localVerification": "701service/33independent/auth-boundary/browser3203901440PASS",
+  "mainChecks": [
+    {
+      "id": 50112013446,
+      "name": "LyricLock independent acceptance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50112013470,
+      "name": "GS Studio checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50112013691,
+      "name": "GS Command regression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50112013525,
+      "name": "ClipLock cutter checks",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "recovery": {
+    "originalCancelledJob": 154511211160,
+    "rerunJob": 154522910282,
+    "result": "success",
+    "intentCommit": "bd56d34b134e83c9b93fd0945dd97147dd840397"
+  },
+  "automaticDeployment": {
+    "state": "ACTUALLY_IGNORED",
+    "eventId": "evt-dci1io8u01pc73bojn00",
+    "at": "2026-12-17T17:18:25.533855Z",
+    "noMatchingDeployInFreshRead": true
+  },
+  "effectIntent": {
+    "operation": "ONE existing GS service API deployment clearCache:false",
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "keep": "1instance512MiB/$7/allconfiguration/credential/scopes/owners/nativeapp/cadence/CAS/archive/pausedstates",
+    "acceptance": "Actual exact2290 LIVE then owner-cookie Refresh busy and real source outcome; original50eowner403 NOT accepted. Independent live recheck. Meta identity and IG intake remain OPEN until actual provider proof."
+  }
+}
