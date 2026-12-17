@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1164,
+  "revision": 1165,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39113,9 +39113,16 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261217-144700",
         "checkinCommit": "36c183f513e9478fefe98eb971b1b4112b587765",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED_JOB_RECEIPT",
         "checkinRun": 50081139994,
-        "checkinJob": 154401986324
+        "checkinJob": 154401986324,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-17T14:53:40.478Z",
+          "job": 154401986324,
+          "commit": "36c183f513e9478fefe98eb971b1b4112b587765"
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T15:37:00.000Z": {
@@ -39539,8 +39546,18 @@
       "nextCondition": "Route changed source reconciliation and intake log to existing GS00/Coordinator; existing source owner verify read-only inbox status and private receipt, preserve historical rows, filter active catalog by verified native visibility; no duplicate queries or new grant.",
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261217-164700",
-        "sourceGapMessage": "gs05-ig-intake-scope-20261217-164700",
-        "delivery": "NOT_SUBMITTED_YET"
+        "checkinCommit": "fdef54a0635d5e5a17e51a5a29423f2be101dc8e",
+        "checkinRun": 50106878009,
+        "checkinJob": 154493256502,
+        "delivery": "PENDING_READBACK",
+        "sourceGapMessage": {
+          "eventId": "gs05-ig-intake-scope-20261217-164700",
+          "commit": "cd780dd552e9b36d53173abe1c08158c3edb840c",
+          "run": 50106869618,
+          "job": 154493168209,
+          "delivery": "PENDING_READBACK"
+        },
+        "lastObserved": "Both matching PUSH jobs in progress; logs temporarily 404, no new submission. Reconcile exact IDs."
       }
     }
   },
