@@ -2,7 +2,7 @@
   "schema": "GS-Cockpit-Refresh-Live-Acceptance-1",
   "changeId": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
   "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
-  "status": "DEPLOYING_ACCEPTANCE_PENDING",
+  "status": "LIVE_BEHAVIOR_VERIFIED_PENDING_INDEPENDENT_CONCURRENCE",
   "sourceCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
   "sourceTree": "8aaeac49cc1aef584b20c18d619e679fc1ff1a52",
   "sourceManifestSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
@@ -72,12 +72,7 @@
   },
   "deploymentIntent": "Wait for the current legacy collection to finish and nextEligibleUtc to leave at least150seconds for the existing build/handover/drain. Verify main head and absence of an automatic deployment, then trigger the one GS service once, without cache clear, plan or schedule changes. Reconcile an uncertain API response before any retry.",
   "acceptancePending": [
-    "Exact targeted deployLIVE at reviewed source tree/commit",
-    "Old legacy instance drained; an ordinary source cycle runs with the claim-aware code",
-    "Durable claim readback/owned completion when observable; one normal run, no duplicate overlap, a meaningful last-reading interval",
-    "Current-only storage remains bounded and raw archive stays untouched",
-    "Signed-in live cockpit manual Refresh shows genuine movement/zero/unknown semantics with10/custom/All controls intact",
-    "Healthy lightweight memory and no OOM/unexpected restart"
+    "Independent final live proof concurrence"
   ],
   "baselineNaturalRecovery": {
     "atUtc": "2026-12-17T03:03:15.227Z",
@@ -93,8 +88,163 @@
     "sourceCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
     "trigger": "api",
     "startedAtUtc": "2026-12-17T03:19:34.564478Z",
-    "status": "build_in_progress",
+    "status": "live",
     "triggeredOnce": true,
-    "transportOutcome": "ACKNOWLEDGED"
+    "transportOutcome": "ACKNOWLEDGED",
+    "finishedAtUtc": "2026-12-17T03:20:53.548262Z"
+  },
+  "postDrainCycle": {
+    "readAtUtc": "2026-12-17T03:23:32.615Z",
+    "sourceUpdatedAtUtc": "2026-12-17T03:23:18.609Z",
+    "rows": 304,
+    "latestMetricCount": 2843,
+    "currentModel": {
+      "schema": "GS-Current-Comparison-1",
+      "retainedReadingsPerMetric": 1,
+      "archivePath": "/Grill Sergeant/GS Performance Monitor/state.json",
+      "archiveRev": "01662c4cfb617a30000000338214c31",
+      "migratedAtUtc": "2026-12-16T18:57:16.366Z"
+    },
+    "postdeployRuns": [
+      {
+        "runId": "fb_2c312b56753cef9a7607",
+        "source": "facebook_graph:fb_reels_total_plays:v27.0",
+        "forced": false,
+        "executionTimestampUtc": "2026-12-17T03:22:47.676Z",
+        "completionTimestampUtc": "2026-12-17T03:23:16.954Z",
+        "requestCount": 155,
+        "transportRequestCount": 9,
+        "resultStatus": "success",
+        "errorCategory": null,
+        "insertedSnapshots": 592,
+        "nextEligibleCollectionTimeUtc": "2026-12-17T03:27:47.676Z"
+      }
+    ],
+    "completedClaimAbsent": true,
+    "nextEligibleUtc": "2026-12-17T03:27:47.676Z",
+    "facebook": {
+      "rows": 149,
+      "comparable": 149,
+      "nonzero": 10,
+      "positive": 10,
+      "zero": 139,
+      "minIntervalSeconds": 302.983,
+      "maxIntervalSeconds": 315.419
+    },
+    "totals": {
+      "qty": 614675,
+      "gain": 259,
+      "growthPercent": 0.04215385016015208,
+      "vpm": null
+    },
+    "example": [
+      {
+        "publicationId": "pub_fb_1375923085607491_1142221735350358",
+        "title": "Some fathers struggle to say what's in their hearts. Coach is saying it for them",
+        "qty": 43127,
+        "gain": 110,
+        "previousQty": 43017,
+        "baselineAtUtc": "2026-12-17T03:18:01.535Z",
+        "observedAtUtc": "2026-12-17T03:23:08.474Z",
+        "vpm": 21.50264384780038
+      },
+      {
+        "publicationId": "pub_fb_1375923085607491_1127928400300173",
+        "title": "A FATHER'S GUILTY CONFESSION",
+        "qty": 56391,
+        "gain": 84,
+        "previousQty": 56307,
+        "baselineAtUtc": "2026-12-17T03:18:01.535Z",
+        "observedAtUtc": "2026-12-17T03:23:08.474Z",
+        "vpm": 16.42020075650211
+      }
+    ]
+  },
+  "liveBrowser": {
+    "url": "https://gs-previewlock-api.onrender.com/tools/gs-performance/cockpit/",
+    "tabId": "1326920582",
+    "result": "PASS",
+    "observedAtLabel": "12/16/2026,9:23:16PM CT",
+    "firstManualRefresh": {
+      "views": 614675,
+      "gain": 259,
+      "rows": 10,
+      "firstGain": 110,
+      "firstVpm": 21.5,
+      "firstDirection": "↓ -20.2%",
+      "filmNamesPresent": true,
+      "settingsCollapsed": true
+    },
+    "secondManualRefresh": {
+      "views": 614675,
+      "gain": 259,
+      "noComparisonReset": true
+    },
+    "all": {
+      "rows": 304,
+      "gain": 259
+    },
+    "finalView": "Top10, all toggle restoredOFF, collapsed settings, names visible at left edge, deliverable marked",
+    "scope": "Normal owner session; UI controls read only the light checkpoint. No forced source/provider collection."
+  },
+  "postCycleHealth": {
+    "observedAtUtc": "2026-12-17T03:24:45.387Z",
+    "bootedAtUtc": "2026-12-17T03:20:48.905Z",
+    "memory": {
+      "observedAtUtc": "2026-12-17T03:24:45.387Z",
+      "level": "NORMAL",
+      "accountingAvailable": true,
+      "limitBytes": 536870912,
+      "usedBytes": 217124864,
+      "processRssBytes": 217124864,
+      "cgroupCurrentBytes": 177811456,
+      "percent": 40.4,
+      "peakUsedBytes": 251330560
+    },
+    "protection": {
+      "activeOperation": null,
+      "queued": 0,
+      "deferrals": 0,
+      "lastDeferralAtUtc": null,
+      "recentlyDeferred": false,
+      "gcRecoveryCount": 0,
+      "reserveBytes": 67108864,
+      "archiveBootstrapReserveBytes": 201326592,
+      "safetyBytes": 33554432
+    },
+    "cockpit": {
+      "ready": true,
+      "sourceUpdatedAtUtc": "2026-12-17T03:23:18.609Z",
+      "rows": 304,
+      "lastError": null,
+      "retainedVersions": 1
+    },
+    "currentModel": {
+      "migrated": true,
+      "path": "/Grill Sergeant/GS Performance Monitor/current-state.json",
+      "archivePreserved": true
+    }
+  },
+  "checkpoint": {
+    "id": "id:lnTiunUsDy8AAAAAAAAt5w",
+    "rev": "01662cbe9e212700000000338214c31",
+    "bytes": 218682,
+    "maxBytes": 262144
+  },
+  "archive": {
+    "id": "id:lnTiunUsDy8AAAAAAAAbDQ",
+    "rev": "01662c4cfb617a30000000338214c31",
+    "bytes": 38085087,
+    "unchanged": true
+  },
+  "events": {
+    "deployStarted": "evt-dchl9hioh7ds73b9fs0g",
+    "deploySucceeded": "evt-dchla5d6aaqs739030jg",
+    "serverFailed": 0,
+    "unexpectedRestarts": 0
+  },
+  "claimObservation": {
+    "midFlightLeaseCaptured": false,
+    "evidence": "No direct mid-flight capture is asserted. Exact R2 code admits provider work only after a persisted/read-back valid claim, and the actual post-drain unforced run completed successfully with the owned claim absent afterward. The simultaneous/expired/malformed/retry behaviors are independently tested."
   }
 }
