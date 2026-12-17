@@ -83,6 +83,30 @@ test('an active manual lease is respected; an expired unsent lease is recovered 
  const task = (await f.store.read()).data.initiative.deliveryTasks[0]; assert.equal(task.createdBy, 'work'); assert.equal(task.lease.runtime, INITIATIVE_SERVICE_RUNTIME); assert.equal(task.handovers[0].from, 'gemini');
 });
 
+test('a READY-to-REJECTED race cannot make the automatic claim retry a concurrent failed send', async () => {
+ const f = fixture(), prepared = await call(f, 'profile', {action: 'prepare-daily', profileId: 'levi', runtime: 'work'}), id = prepared.body.task.id;
+ const update = f.store.update.bind(f.store); let intervened = false;
+ f.store.update = async change => {
+  if (!intervened) {
+   intervened = true;
+   // The service has already observed READY. A concurrent manual attempt now
+   // commits a definite rejection before the automatic claim reads its CAS base.
+   await update(data => {
+    const task = data.initiative.deliveryTasks.find(row => row.id === id);
+    data.messages.push({id: task.messageId, direction: 'outgoing', subject: task.subject, receipts: [{recipient: 'levi', channel: 'sms', provider: 'textbelt', status: 'REJECTED'}]});
+    return data;
+   });
+  }
+  return update(change);
+ };
+ const result = await f.app.runDueInitiative();
+ assert.equal(result.reason, 'task-changed'); assert.equal(f.sends.length, 0);
+ assert.equal((await f.store.read()).data.initiative.deliveryTasks[0].attempt, 1);
+ // The original explicit manual review/retry path remains available.
+ assert.equal((await call(f, 'tasks', {action: 'claim', id, runtime: 'work'})).status, 200);
+ assert.equal((await f.store.read()).data.initiative.deliveryTasks[0].attempt, 2);
+});
+
 test('simultaneous automatic and manual runtimes cannot duplicate a participant send', async () => {
  const f = fixture();
  const manual = async () => { const prepared = await call(f, 'profile', {action: 'prepare-daily', profileId: 'levi', runtime: 'work'}); if (prepared.status !== 200) return; const id = prepared.body.task.id; const claim = await call(f, 'tasks', {action: 'claim', id, runtime: 'work'}); if (claim.status === 200) await call(f, 'tasks', {action: 'deliver', id, runtime: 'work', claimId: claim.body.task.lease.id}); };

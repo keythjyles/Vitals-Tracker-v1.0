@@ -104,6 +104,9 @@ export function createInitiativeDelivery({store, dispatch, reconcile, clock = Da
     return null;
    }
    if (status === 'FAILED') {
+    // Recheck inside the CAS transaction: a concurrent manual attempt may have
+    // failed after the service's earlier READY/MISSED observation.
+    if (input.runtime === INITIATIVE_SERVICE_RUNTIME) fail(409, 'delivery_failure_needs_review');
     const receipts = currentMessage(data, existing)?.receipts || [];
     if (existing.attempt >= 3 || !receipts.length || !receipts.every(r => r.status === 'REJECTED' && !r.id && !r.receiptConflict))
      fail(409, 'delivery_failure_needs_review');
