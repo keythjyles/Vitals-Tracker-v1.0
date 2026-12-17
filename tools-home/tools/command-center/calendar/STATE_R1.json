@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1094,
+  "revision": 1095,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -37052,7 +37052,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T06:41:04.073Z",
       "claimTimeBasis": "Live Command observation during current execution",
       "leaseUntil": "2026-12-17T07:01:04.073Z",
@@ -37070,7 +37070,97 @@
         "nextPageToken": null
       },
       "scope": "Existing distribution release monitoring; no new community window, no publication/spending.",
-      "coalescedRoutineRange": "2026-12-17T05:37:00Z through 2026-12-17T05:37:00Z"
+      "coalescedRoutineRange": "2026-12-17T05:37:00Z through 2026-12-17T05:37:00Z",
+      "completionTimeBasis": "Current execution; exact board delivery time pending",
+      "result": "Fresh accessible release monitor: 15 disabled drafts, 31 pending destinations, zero enabled and zero registered approvals. Same four published rows. New Dec16 foreground community receipts retrieved; grand-total baseline mismatch remains for original-owner reconciliation; no native FB controls, no new community window, no new sends.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "native": "UNOBSERVED",
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "foreground": {
+          "morningBlob": "eebf78d48ed869e460f3af7d534ebc02c87f6546",
+          "eveningBlob": "bb8ada2d6326867ad756f7d63c0ec74b67304fa4",
+          "dayTotals": {
+            "replies": 38,
+            "likes": 58,
+            "invitations": 1028
+          },
+          "cutoff": "2026-12-16 21:17 Central",
+          "rollupBaselineConflict": true,
+          "reportDelivery": "Not sent in foreground evening pass; later delivery unverified",
+          "noDuplicateEmail": true
+        }
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "7e731a04035737fc0459103e309b1cd044421d3d",
+          "job": 154104303523,
+          "rev": "01662ce7a65cbd70000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "Title/revision retrieved; full text/Trash/write unverified"
+      },
+      "capability": {
+        "nativeBrowser": "UNAVAILABLE",
+        "coordinatorGet": "404 Action not found"
+      },
+      "recovery": {
+        "state": "RECONCILE",
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "dispatched": false
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "observations": [
+          "Type guard instructions string before projecting sections; avoid Object.entries on string.",
+          "Contain individual read errors rather than discarding successful parallel responses."
+        ],
+        "competingChange": false
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-063700",
+        "commit": "22b50da75159d910366ca45c155394e19a410f80",
+        "blob": "38a0ef21c3a99768a85d380d54f0e4ea82e8aac6",
+        "workflowRun": 49994503068,
+        "jobId": 154105846737,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "engagement": 0,
+        "email": 0,
+        "spending": 0
+      },
+      "nextCondition": "Original Engineering/coordinator native binding and recovery reconciliation; original foreground source/report reconciliation before new email; continue independent monitoring."
     }
   },
   "dispatches": {
@@ -41906,7 +41996,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-17T06:37:31Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-17T05:35:20Z",
+    "distribution": "2026-12-17T06:39:40Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
