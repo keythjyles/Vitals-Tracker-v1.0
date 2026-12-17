@@ -1,0 +1,51 @@
+{
+  "schema": "GS-Cockpit-Targeted-Runtime-Intent-1",
+  "actor": "GS-A0-20261216T023657000Z-313DA3F8",
+  "changeId": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+  "commit": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+  "tree": "62085f549cf73a7b62d69c77a10899d2d9192529",
+  "manifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+  "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+  "serviceId": "srv-dberk21srm7s73d4kqr0",
+  "observedService": {
+    "name": "gs-previewlock-api",
+    "branch": "main",
+    "startCommand": "cd tools-home/services/previewlock-api && npm start",
+    "instances": 1,
+    "plan": "0.5c-512mb",
+    "healthCheckPath": "/health/keythchat",
+    "liveDeployId": "dep-dchmbggn74is73a9mo20",
+    "liveCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7"
+  },
+  "mainChecks": [
+    {
+      "id": 50107683083,
+      "name": "GS Studio checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 50107683067,
+      "name": "LyricLock independent acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 50107683166,
+      "name": "GS Command regression",
+      "conclusion": "success"
+    },
+    {
+      "id": 50107683220,
+      "name": "ClipLock cutter checks",
+      "conclusion": "success"
+    }
+  ],
+  "automaticDeployment": {
+    "result": "SKIPPED",
+    "eventId": "evt-dci19c8ae00c73a980h0",
+    "commit": "50e01dd",
+    "noMatchingPendingOrLiveDeployment": true
+  },
+  "effect": "TRIGGER exactly one API deploy of existing GS service, no cache clear or configuration mutation. Reconcile returned original deploy ID to LIVE before any retry. No legacy VA service/deploy-hook/new resource operation.",
+  "acceptance": "Exact deployed commit/tree/publicfiles, actual authenticated cockpit Refresh busy and real error/outcome, checkpoint source/provenance and service health; independent public/live concurrence. No fresh-provider data assumed while Meta login is unavailable.",
+  "sourceState": "Actual Meta same-scope renewal failed before callback with Feature Unavailable/Facebook Login is currently unavailable for this app; preserved source blocker remains OPEN. Old saved rows retained. No new permissions or credentials required by owner are established yet."
+}
