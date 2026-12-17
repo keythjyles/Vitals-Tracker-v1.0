@@ -58,7 +58,7 @@ export function createRefresh({request=fetch,clock=Date.now,onBusy=()=>{},onData
    onStatus('Refreshing… Requesting Facebook API readings','busy');
    remember(validDate(data.retrievedAtUtc)?data.retrievedAtUtc:new Date(clock()).toISOString());posted=true;
    const response=await request('/api/gs-performance/widget/refresh',{method:'POST',cache:'no-store',signal:AbortSignal.timeout(90000)});
-   if(response.status===401||response.status===403){remember(null);onSignIn(true);throw Error('Sign in again to refresh Facebook; last good readings kept.');}
+   if(response.status===401||response.status===403){remember(null);posted=false;onSignIn(true);throw Error('Sign in again to refresh Facebook; last good readings kept.');}
    if(!response.ok)throw Error('Facebook refresh could not be confirmed (HTTP '+response.status+').');
    const result=await response.json();
    if(!['success','partial','no_observations','auth_expired','rate_limited','error','skipped_checkpoint','unavailable'].includes(result?.status))throw Error('Facebook returned an unrecognized refresh result.');
@@ -72,7 +72,8 @@ export function createRefresh({request=fetch,clock=Date.now,onBusy=()=>{},onData
    if(result.status==='no_observations'||result.status==='unavailable')return report('Facebook returned no new readings; last good readings kept.','warning',result);
    if(!validDate(result.observedAtUtc)||!latest(data,'facebook')||Date.parse(latest(data,'facebook'))<Date.parse(result.observedAtUtc))return report('Facebook responded, but its new readings are not yet confirmed in the cockpit. Last verified readings shown.','warning',result);
    const advanced=!latest(comparison,'facebook')||Date.parse(latest(data,'facebook'))>Date.parse(latest(comparison,'facebook')),old=new Map(rows(comparison).map(r=>[r.publicationId,r.qty])),changed=rows(data).some(r=>r.platform==='facebook'&&old.get(r.publicationId)!==r.qty);
-   report((advanced?'New Facebook readings loaded': 'Facebook readings unchanged')+(advanced&&!changed?' · View counts unchanged':'')+(result.status==='partial'?' · Some films unavailable':'')+' · Checked '+stamp(data.retrievedAtUtc||new Date(clock()).toISOString()),result.status==='partial'?'warning':'ok',result);
+   const partial=result.status==='partial'?(result.held?.length?' · Some films unavailable':result.inventoryLimited?' · Catalog scan incomplete':' · Partial collection'):'';
+   report((advanced?'New Facebook readings loaded': 'Facebook readings unchanged')+(advanced&&!changed?' · View counts unchanged':'')+partial+' · Checked '+stamp(data.retrievedAtUtc||new Date(clock()).toISOString()),result.status==='partial'?'warning':'ok',result);
   }catch(error){report(posted?'Facebook refresh result could not be confirmed. Last good readings kept; the next refresh will check its status before another collection.':error.message,'error');}
   finally{busy=false;onBusy(false);}
  }
