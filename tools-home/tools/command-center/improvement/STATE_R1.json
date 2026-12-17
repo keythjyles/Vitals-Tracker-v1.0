@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 199,
+  "revision": 201,
   "activeChange": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2154,7 +2154,7 @@
       "problemRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#reproduction",
       "observedAt": "2026-12-17T03:06:32.769Z",
       "leaseUntil": "2026-12-17T05:06:32.769Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -2186,6 +2186,41 @@
             "sourceCommit": "e249d05af1a847c61ebf51c4184e7dcba96df9fe",
             "manifestSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
             "reviewCorrectionsRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#preCanaryReviewCorrections"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-17T03:14:25.687Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/recovery_review",
+              "sha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+              "result": "PASS",
+              "reviewRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_INDEPENDENT_REVIEW_20261216_D885ED8E.json",
+              "limits": [],
+              "scopeLimitsRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_INDEPENDENT_REVIEW_20261216_D885ED8E.json#limits"
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+              "evidenceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#tests"
+            },
+            "canaryTarget": "Existing hosted exact source/current-model/actual-CAS fixture and normal phone-grid browser; no live provider mutation",
+            "effectIntentRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#acceptance"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-17T03:14:25.691Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+            "readbackRef": "ExactR2 sourcee249d05af1a847c61ebf51c4184e7dcba96df9fe/tree8aaeac49cc1aef584b20c18d619e679fc1ff1a52; all4 exactPR checksSUCCESS; independent original receiptSHA98452491a5e2e300ca7af592588446b76fd57b61f7aa8da70d990b1489623992",
+            "executionRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/49964660137",
+            "effectIntentRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#effectIntent",
+            "releaseCondition": "Wait for all4 exact-main f1bbd6efa089e4e5c67736c44ab1a6b719d32810 checks, commit_ignored and no automatic deploy; choose the quiet period after an ordinary legacy cycle, then trigger only the existingGS service and verify one real post-drain collection."
           }
         }
       ],
