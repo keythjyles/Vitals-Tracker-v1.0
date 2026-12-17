@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {fail, stable} from './gs-command.mjs';
 import {hasInitiativeSmsConsent} from './gs-initiative.mjs';
-import {deliveryState, deliveryView} from './gs-initiative-delivery.mjs';
+import {deliveryState, deliveryView, INITIATIVE_SERVICE_RUNTIME} from './gs-initiative-delivery.mjs';
 
 const idPattern = /^[A-Za-z0-9_-]{16,80}$/;
 const sources = new Set(['participant-in-owner-browser', 'owner-reported-participant', 'owner-seed']);
@@ -39,20 +39,22 @@ export function coachingView(data, id, now) {
 export function createInitiativeCoaching({store, deliveries, clock = Date.now}) {
  async function prepare(input) {
   const id = profileId(input.profileId), current = await store.read(), p = profile(current.data, id), now = clock(), today = local(now);
-  if (!['work', 'gemini'].includes(input.runtime)) fail(400, 'delivery_runtime_required');
+  if (!['work', 'gemini', INITIATIVE_SERVICE_RUNTIME].includes(input.runtime)) fail(400, 'delivery_runtime_required');
   if (id !== 'levi' || !p.routine.enabled || !hasInitiativeSmsConsent(current.data)) return {prepared: false, reason: 'paused-or-not-authorized'};
   if (today.day < p.routine.startsOn || today.time < p.routine.time || today.time >= '20:00') return {prepared: false, reason: 'not-due'};
   const taskId = 'initiative-daily-' + id + '-' + today.day;
   const existing = current.data.initiative?.deliveryTasks?.find(t => t.id === taskId);
   if (existing) return {prepared: true, idempotent: true, task: {...existing, status: deliveryState(current.data, existing, now)}};
   const prompts = [
-   'Hey Levi, KeythChat here. What is one small thing you would like to move forward today? Your pace is fine.',
-   'A small step counts, Levi. Want to work on driving, school or training, or something you choose today? - KeythChat',
-   'Hey Levi. How are you doing today? We can talk things through or make one next step easier. - KeythChat',
-   'No race, Levi. What would make today feel useful or a little easier? I can help you break it down. - KeythChat',
-   'Checking in, Levi. Follow your plan and log what you choose to track. Want help with one small goal today? - KeythChat',
-   'Hey Levi, what went a little better lately? We can build on that, or make the next step smaller. - KeythChat',
-   'KeythChat here, Levi. You can message anytime. Replies may take time. What would you like help getting unstuck with?'
+   'Hey Levi, KeythChat here. How is your day going? We can talk about whatever is on your mind.',
+   'Hey Levi. Anything you are looking forward to, or would like a hand with? - KeythChat',
+   'Hey Levi, want to talk about school, getting your Florida ID, or something else entirely? Your call. - KeythChat',
+   'Hey Levi. Is there something you would enjoy getting out to do this week? We can think of ideas together. - KeythChat',
+   'Checking in, Levi. How have you been feeling lately? I am here to talk things through at your pace. - KeythChat',
+   'Hey Levi, anything good lately, big or small? I would be glad to hear about it. - KeythChat',
+   'KeythChat here, Levi. What would you like to talk about today? Replies may take time.',
+   'Hey Levi. Any hobby, activity or place you would like to try? It can be a simple way to meet people who enjoy the same things. - KeythChat',
+   'Hey Levi, how is your week shaping up? We can chat, explore an idea or make a plan if you want. - KeythChat'
   ];
   const introduction = !current.data.messages.some(message => message.direction === 'outgoing' && message.subject === 'Initiative introduction' &&
    message.receipts?.some(receipt => receipt.recipient === 'levi' && receipt.channel === 'sms' && (receipt.id || !['REJECTED', 'FAILED'].includes(receipt.status))));

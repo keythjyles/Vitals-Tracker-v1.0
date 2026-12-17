@@ -3,7 +3,8 @@ import {fail, stable} from './gs-command.mjs';
 import {smsSegments} from './gs-comms-clicksend.mjs';
 
 const taskId = /^[A-Za-z0-9_-]{16,60}$/;
-const runtimes = new Set(['work', 'gemini']);
+export const INITIATIVE_SERVICE_RUNTIME = 'gs-service';
+const runtimes = new Set(['work', 'gemini', INITIATIVE_SERVICE_RUNTIME]);
 const fingerprint = value => createHash('sha256').update(stable(value)).digest('hex');
 const rows = data => data.initiative?.deliveryTasks || [];
 const currentMessage = (data, task) => data.messages.find(message => message.id === task.messageId);
