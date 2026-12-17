@@ -1,0 +1,101 @@
+{
+  "schema": "GS-KeythChat-Routine-Repair-1",
+  "id": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33",
+  "creatorId": "GS-A0-20261217T003812000Z-13C33E33",
+  "baseCommit": "49783d3bf47b5cba2371cf60db2a073035d59662",
+  "beforeSha256": "4fe5d9276c650bb9200514f187d4447b920f8574062aae0eed4d7f2a4fd2834f",
+  "afterSha256": "96270a5de2d1fe2861fe075b0aaac521f4f3f797eacc29ecf0a4f9d6da429e21",
+  "sourceManifest": {
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms.mjs",
+        "bytes": 34625,
+        "sha256": "20f68b147c3d8ca2c1d7d334e9f2688a1b1ebac5b0afa4b2fd4fa651554b8350"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-coaching.mjs",
+        "bytes": 15897,
+        "sha256": "2ddec0598b9643cc7f2622af5cd04a61f155affa9cfa64fb4e9ab2fd122247a6"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-delivery.mjs",
+        "bytes": 9009,
+        "sha256": "08c00afbe7d200eb8b32e11021f745c5e540f52ebf56c1e4dbe1b704da51850c"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-routine.mjs",
+        "bytes": 1219,
+        "sha256": "b76fa703895cbaff64c4b9f584690fd78614d9176fcc3512c1c91f6e989095e6"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-routine.test.mjs",
+        "bytes": 12207,
+        "sha256": "2e9b2070ae56c584251492eb6d66bd557daa8baa32eb4f603b5539a8ea799190"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-collectors.mjs",
+        "bytes": 26017,
+        "sha256": "1d44ffbfe58dc8cb4de280304e47d46a35e7675282496f46b687e43a0d683972"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/server.js",
+        "bytes": 28889,
+        "sha256": "6f3f1b3a7b5359e9e8205bf67bc05097e5508a02ab1039ed3e42b362ad02772a"
+      }
+    ],
+    "sha256": "372db5abdf78f4706317c1c90e102b92eaf3c9560a1a388b7c92f8131b125b44"
+  },
+  "promptHashes": {
+    "sourceManifest": "372db5abdf78f4706317c1c90e102b92eaf3c9560a1a388b7c92f8131b125b44",
+    "coordinatorPrompt": "1d8826037c272711a1bbc9e60f607494bf6450543bcca78c91c011afbd8052cf",
+    "mailPrompt": "6777e48e10b3a5fb34fa231236f3d67dd6e87fda896596ce7061a85ed2e451c2"
+  },
+  "before": {
+    "sourceFiles": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms.mjs",
+        "sha256": "22c0438b605316b94d4b8119ab25ae1771182e7ce4d9380798795180122e1839"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-coaching.mjs",
+        "sha256": "1d2efc35b0fee54dfc097780c2499b9df7374660bb019cd7fb0340cb26409d84"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-delivery.mjs",
+        "sha256": "1963e61c1369e429111fd9b0dc34b502011a668382714fcc104ae4e0fbe15435"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-routine.mjs",
+        "sha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-initiative-routine.test.mjs",
+        "sha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-collectors.mjs",
+        "sha256": "c19fe2e2a18cd7657d5b7749b32b4e4691e303ef8b49382b8df16a4b249a3a6e"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/server.js",
+        "sha256": "24cdd686faa860a974614da209351f12ae0c0f1121542a3a8e610a235b10a701"
+      }
+    ],
+    "coordinatorPrompt": "f1d33541149eba6aa410fb8543f145a9dab4e7b9e3c519c70d1bc739943692a3",
+    "mailPrompt": "161dbadde45eb34da33c50c907c293e5f6785bdd3f0c5f1e1719b6d9a800aada"
+  },
+  "target": "Existing GS service and existing coordinator/mail-watch prompt Initiative blocks only. No worker, timer, provider, schedule, plan or permission change.",
+  "diff": "Extend the existing scheduler tick with independent single-flight due work; retain stable task/claim/reservation/consent/time/receipt guards; explicit gs-service runtime. Participant-led optional conversation and encouragement; preserve all unrelated instructions.",
+  "rollback": "Restore exact baseline code file hashes only if current candidate still matches; restore each private saved before prompt only after current candidate comparison. Provider-accepted or uncertain messages are never undone or replayed.",
+  "acceptance": [
+    "All service and existing CI checks pass; independent exact source/configuration review.",
+    "Same existing service deploy exact candidate; actual private daily task identifies gs-service and provider native receipt; recipient reading remains separate.",
+    "Repeated existing tick/current-day task readback causes no extra send; all original identities/schedules/consent/provider settings retained.",
+    "Current private mail-watch/coordinator prompts equal reviewed exact candidates; future participant response is unobserved until received."
+  ],
+  "reviewCorrection": "Independent reviewer reproduced READY-to-REJECTED concurrent-claim retry. gs-service now refuses FAILED inside the durable claim transaction; exact interleaving regression retains manual retry path.",
+  "privateRollbackRef": "Library libfile_fde3_f-4c1b752a94808191b18653055fd9f5ea_9675f61bc11081918e656e6e56c81630 version0; contains exact original/candidate prompts privately",
+  "sourceHead": "59c3515146543ad2f5ff90de995a9efb844cc2aa",
+  "pr": 141,
+  "testEvidence": "All653 current service checks pass; exact reviewed READY-to-REJECTED race correction retains manual retry behavior; production effects not yet performed."
+}
