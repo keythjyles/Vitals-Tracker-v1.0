@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1115,
+  "revision": 1116,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42508,6 +42508,65 @@
         "spending": 0
       },
       "rollback": "Remove only this exact note ID with fresh CAS and monotonic revision; preserve all claims, cursors, reservations and unrelated notes."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T101851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "53aa2065-3d44-8329-9cff-65449335f2e9",
+      "observedAt": "2026-12-17T10:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "30ac123a8ccc00be0d85567237f2d707fa15ff3c",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T09:23:26.000Z",
+      "heldLaterSlots": 65,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Retrieved canonical policy and current methods guide/catalog plus delivery, thumbnail and narration method documents. Applied current no-replay, existing ownership, and receipt discipline to bounded recovery; no live board attestation or media completion. No fresh independent SHA256 computation; prior digest references bound to unchanged Git blobs.",
+      "calendar": {
+        "domains": 5,
+        "returnedInstances": 51,
+        "queries": 5,
+        "nextPages": 0,
+        "scanFrom": "2026-12-13T00:00:00Z",
+        "scanThrough": "2026-12-17T10:18:51Z",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "ownVersion": "\"3594233534592702\"",
+        "ownCursorUnchanged": true,
+        "dailyEvaluation": "Dec17 09:00Z confirmed private event; no matching claim. Prior Dec15/16 BLOCKED; preserve separate obligation."
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "dispatch": "WITHHELD: original resource and coordinator RECONCILE barriers remain. No new reservation or invocation.",
+        "directCommand": "Public endpoint inaccessible via web; Render official status reports all systems operational Dec17.",
+        "privateRegister": "1965 paragraphs retrieved successfully; original claim references are recovery notes, not an effect journal. No uncertain document-write retry.",
+        "acknowledgment": "Existing coordinator can read this note; latest checkpoint acknowledgment unverified."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 24,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 3669.441,
+        "ledgerCharacters": 2224528,
+        "avoidableOverhead": "First combined retrieval response truncated, forcing re-read; 25 repository requests through pre-checkpoint plus this fresh CAS read, with 11 repeated paths including mandatory freshness. Independent Engineering 09:29:01Z reports redundant metrics read and four unresolved original claims; actual Work credits unmeasured.",
+        "newOwnerInterventions": 0,
+        "commercial": "Milestones unchanged at blobs ad63f00ecceccd9fe479c310060dde1b9ed5fb14 and 49dcde19a776617ebc2707b821af73201ef89885; no new verified commercial outcome; no escalation replay.",
+        "improvementStateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null
+      },
+      "nextCondition": "Existing coordinator/Engineering recover exact original receipts; independently review compact active-claim index and immutable per-claim receipt storage. Acceptance >=50% fewer full-ledger fetches over comparable 25-run window; no lost claims, duplicate effects or increased owner interventions. Test crash after effect, concurrency and rollback. No competing rollout.",
+      "effects": {
+        "dispatches": 0,
+        "communications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact note ID with fresh CAS and monotonically increment revision, preserve all claims, cursors, reservations and unrelated notes."
     }
   ],
   "targetDispatches": {
