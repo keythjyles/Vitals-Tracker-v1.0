@@ -1,0 +1,150 @@
+{
+  "schema": "GS-Independent-Cockpit-Refresh-R2-Live-Concurrence-1",
+  "reviewedAtUtc": "2026-12-17T03:31:27.315190+00:00",
+  "result": "PASS_RELEASE_ACCEPTANCE_CONCURRENCE",
+  "changeId": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
+  "sourceManifestSHA256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+  "reviewedCandidate": "e249d05af1a847c61ebf51c4184e7dcba96df9fe",
+  "deployedCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
+  "identicalReviewedAndDeployedTree": "8aaeac49cc1aef584b20c18d619e679fc1ff1a52",
+  "deployId": "dep-dchl9hjl550s73dtier0",
+  "liveAtUtc": "2026-12-17T03:20:53.548262Z",
+  "independentProviderBindings": {
+    "exactDeploy": "LIVE",
+    "allFourExactMainChecks": "SUCCESS",
+    "plan": "0.5c-512mb",
+    "instances": 1,
+    "unexpectedFailureRestartPlanInstanceEvents": 0,
+    "freshHealth": {
+      "httpStatus": 200,
+      "observedAtUtc": "2026-12-17T03:29:53.654Z",
+      "bootedAtUtc": "2026-12-17T03:20:48.905Z",
+      "memory": {
+        "observedAtUtc": "2026-12-17T03:29:53.654Z",
+        "level": "NORMAL",
+        "accountingAvailable": true,
+        "limitBytes": 536870912,
+        "usedBytes": 251826176,
+        "processRssBytes": 251826176,
+        "cgroupCurrentBytes": 212475904,
+        "percent": 46.9,
+        "peakUsedBytes": 256327680
+      },
+      "protection": {
+        "activeOperation": null,
+        "queued": 0,
+        "deferrals": 0,
+        "lastDeferralAtUtc": null,
+        "recentlyDeferred": false,
+        "gcRecoveryCount": 0,
+        "reserveBytes": 67108864,
+        "archiveBootstrapReserveBytes": 201326592,
+        "safetyBytes": 33554432
+      },
+      "cockpit": {
+        "ready": true,
+        "sourceUpdatedAtUtc": "2026-12-17T03:28:24.786Z",
+        "rows": 304,
+        "lastError": null,
+        "retainedVersions": 1
+      },
+      "currentModel": {
+        "migrated": true,
+        "path": "/Grill Sergeant/GS Performance Monitor/current-state.json",
+        "archivePreserved": true
+      }
+    },
+    "archive": {
+      "id": "id:lnTiunUsDy8AAAAAAAAbDQ",
+      "rev": "01662c4cfb617a30000000338214c31",
+      "bytes": 38085087,
+      "modified": "2026-12-16T18:54:58Z"
+    },
+    "freshCheckpointMetadata": {
+      "id": "id:lnTiunUsDy8AAAAAAAAt5w",
+      "rev": "01662cbfc1d46840000000338214c31",
+      "bytes": 218730,
+      "modified": "2026-12-17T03:28:27Z"
+    }
+  },
+  "actualSavedProofsReviewed": {
+    "ordinaryUnforcedRun": {
+      "runId": "fb_2c312b56753cef9a7607",
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "forced": false,
+      "executionTimestampUtc": "2026-12-17T03:22:47.676Z",
+      "completionTimestampUtc": "2026-12-17T03:23:16.954Z",
+      "requestCount": 155,
+      "transportRequestCount": 9,
+      "resultStatus": "success",
+      "errorCategory": null,
+      "insertedSnapshots": 592,
+      "nextEligibleCollectionTimeUtc": "2026-12-17T03:27:47.676Z"
+    },
+    "onlyOnePostdeployRunInCapturedCycle": true,
+    "completedClaimAbsent": true,
+    "facebookComparableRows": 149,
+    "intervalSeconds": [
+      302.983,
+      315.419
+    ],
+    "positiveRows": 10,
+    "legitimateZeroRows": 139,
+    "totalRows": 304,
+    "latestMetricCount": 2843,
+    "totals": {
+      "qty": 614675,
+      "gain": 259,
+      "growthPercent": 0.04215385016015208,
+      "vpm": null
+    },
+    "twoExampleGainAndVpmCalculationsIndependentlyChecked": true,
+    "manualBrowser": {
+      "creatorActualReceiptInspected": true,
+      "result": "PASS",
+      "first": {
+        "views": 614675,
+        "gain": 259,
+        "rows": 10,
+        "firstGain": 110,
+        "firstVpm": 21.5,
+        "firstDirection": "\u2193 -20.2%",
+        "filmNamesPresent": true,
+        "settingsCollapsed": true
+      },
+      "second": {
+        "views": 614675,
+        "gain": 259,
+        "noComparisonReset": true
+      },
+      "allRows": 304,
+      "reviewerDidNotMutateLiveBrowser": true
+    },
+    "meaning": "Actual ordinary source work produced meaningful roughly-five-minute comparisons; repeated manual display refresh retained the same verified comparison instead of resetting it."
+  },
+  "claimEvidenceLimit": {
+    "midFlightLeaseDirectlyCaptured": false,
+    "supportedInference": "The exact reviewed code permits provider work only after persisted/read-back owned claim verification and returns a successful recorded run only after fenced completion. The actual successful run and absent completed claim support that path;77 focused CAS/expiry/malformed/retry tests independently passed. No direct live competing-instance claim capture is asserted."
+  },
+  "canonicalLiveRecord": {
+    "commit": "b8e23b2fecb5d2ad68a68e2bc3ba3c1aa98bb05d",
+    "blob": "0dba3582e630cf855d7b39d3d1ae6fbf67d6000c",
+    "matchesSupportedScope": true
+  },
+  "materialGaps": [],
+  "honestLimits": [
+    "The baseline03:03 natural nonzero recovery predates R2 and is not attributed to this repair. True unchanged provider counters may correctly remain zero.",
+    "This is targeted source/cycle/browser acceptance, not a new long memory trial or permanent availability guarantee.",
+    "The newer checkpoint metadata at03:28 reflects a later ordinary replacement; the captured accepted cycle is03:22\u201303:23. No additional forced collection was requested.",
+    "No new UI/native APK, identity, worker/timer, schedule, provider plan/spend or original mail/send barrier change is asserted. Earlier unresolved scope limits remain separate.",
+    "Rollback to the legacy collector must first drain/fence current work and reconcile the original lease; parsing the additive lease does not make legacy code honor it."
+  ],
+  "reviewerActions": "Read-only saved/canonical/provider/HTTP checks and private evidence writes only; no source/browser/provider mutation or email.",
+  "evidenceSHA256": {
+    "cockpit-refresh-r2-live-independent-provider.json": "3b145d9f1b83ecd976e9f29a2cb0690e34da012d0159aa4f4a541d34b0b919bf",
+    "cockpit-refresh-r2-live-independent-health.json": "b8da785837af39080856a43bf4c8b682b92345332e77b48d83f039cc86c4dc89",
+    "cockpit-refresh-r2-live-cycle-proof.json": "432b397561f106917766f009202621dcdca066367579904edfbd866869ef6f0e",
+    "cockpit-refresh-r2-live-browser-proof.json": "662c2accd63acbf9b4123d7c6f638e5923b455f50669598c2e43bc053d07c8a2",
+    "cockpit-refresh-r2-live-acceptance-final.json": "d18c8ee782c3ecab07ad9d361d5ac7c814733f054639989b5fcc587123075f65"
+  }
+}
