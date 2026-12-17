@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1152,
+  "revision": 1153,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44053,6 +44053,73 @@
         "spending": 0
       },
       "rollback": "Remove only this exact private note using fresh CAS and increment revision, preserving concurrent state."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261217T151854Z",
+      "at": "2026-12-17T15:18:54Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "e6bff9f0-f0d0-8329-a40f-17289c7ec6d3",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "8a82d1d2b4f42ddfe87954f090b5ce0018299072",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "evidence": "Current catalog, guide and four procedure files retrieved; previous same-blob hash, not freshly recomputed. Applied no-replay and no unsupported completion; no board acknowledgment."
+      },
+      "calendar": {
+        "domains": 5,
+        "instances": 51,
+        "paginationComplete": true,
+        "scanScope": "Baseline through 15:19Z, wider than required due to incorrect cursor property; no cursor advancement",
+        "latestElapsedSlot": "2026-12-17T14:23:26Z",
+        "nextSlot": "2026-12-17T15:23:26Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "etag": "\"3594233534592702\"",
+        "contractMatched": true,
+        "blockedLaterSlots": 70,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z"
+      },
+      "coordinator": {
+        "nativeRunId": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+        "completedAt": "2026-12-17T14:07:22.904726Z",
+        "dispatch": "WITHHELD: original recovery and resource barriers remain; previous morning review incorporated earlier metrics; no duplicate dispatch",
+        "acknowledgmentOfCurrentNote": "PENDING"
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 24,
+        "elapsedSeconds": 4031.367,
+        "ledgerCharacters": 2310083,
+        "improvementStateBlobObservedEarlier": "revision209",
+        "activeChange": null,
+        "engineering": {
+          "nativeRunId": "4e2a1e53-6f18-8326-b544-2693e5c1261c",
+          "completedAt": "2026-12-17T14:27:55.511965Z",
+          "checkpoint": "ed2ac814951f031c2b861615057b8aedb1e8523f",
+          "finding": "Engineering independently reproduced instruction string expansion into individual character records; bounded projection correction passed synthetic regression; no independent candidate review or live deployment."
+        },
+        "privateRegister": "1965 paragraphs, 17 matching paragraphs; original claim matches are later recovery notes, not original effect journal. No private content copied to external providers.",
+        "resourceCost": "Oversized combined tool outputs truncated twice; repeated full state retrieval and baseline scan instead of cursor-based scan reproduced avoidable context/transfer overhead. Credit consumption unknown. Avoid further unchanged retrievals within run.",
+        "commercial": "DadX and commercial milestone ledgers reviewed, no newly verified acceptance. Opportunity ledger contains 34 entries. No duplicate escalation or native commerce action while original uncertainty barrier persists.",
+        "publicStatus": "Render all systems operational Dec17; direct Command endpoint inaccessible via attempted web route.",
+        "newOwnerInterventions": 0,
+        "originalReceiptsRecovered": 0
+      },
+      "nextCondition": "Existing coordinator/Engineering reconcile original effects, implement compact durable receipts and bounded revision-indexed projection only after independent review; >=50% fewer full-ledger retrievals in comparable 25-run window, no lost claims or duplicate effects. Preserve existing proposed Metricool correction as separate candidate; no competing rollout.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this exact note with fresh CAS, increment revision, preserve concurrent state and original claims/cursors/reservations."
     }
   ],
   "targetDispatches": {
