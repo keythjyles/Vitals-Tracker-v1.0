@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1103,
+  "revision": 1104,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41911,6 +41911,62 @@
         "spending": 0
       },
       "rollback": "Remove only exact note ID via fresh CAS, increment revision monotonically; preserve all claims/cursors/reservations and unrelated entries."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T081905Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "c1856e00-952c-832d-b5b2-e03e6ae90eff",
+      "observedAt": "2026-12-17T08:19:05Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "36723ecb6f977e8987559463ed49afe3d662ed7d",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T07:23:26.000Z",
+      "heldLaterSlots": 63,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Read canonical operating instructions, method guide and four exact method sources via GitHub; apply no replay, original ownership and honest outcome to bounded recovery only. Direct live attestation not established.",
+      "calendar": {
+        "domains": 5,
+        "returnedInstances": 30,
+        "queries": 5,
+        "nextPages": 0,
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "ownVersion": "\"3594233534592702\"",
+        "ownCursorUnchanged": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "dispatch": "WITHHELD: original own and coordinator RECONCILE barriers remain",
+        "directCommand": "Public endpoint unavailable via web read; Render platform reports operational Dec17; not application proof.",
+        "privateRegister": "1965 paragraphs read; recovery mentions but no original effect journal established. No retry of earlier failed document write.",
+        "acknowledgment": "Prior evening coordinator acknowledgment only; current delivery/acknowledgment unverified."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 24,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 3525.617,
+        "ledgerCharacters": 2191879,
+        "avoidableOverhead": "Combined source projection truncated; repeated reads of large state. Independent Engineering latest completed report corroborates excessive retrieval output and unresolved execution journals. No credit counter.",
+        "newOwnerInterventions": 0,
+        "commercial": "Milestone ledgers same blobs ad63f00ecceccd9fe479c310060dde1b9ed5fb14 and 49dcde19a776617ebc2707b821af73201ef89885. Original escalations unchanged; no new native acceptance.",
+        "improvementStateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null
+      },
+      "nextCondition": "Existing coordinator/engineering owner recover exact original receipts, then independently review compact active-claim/revision index and immutable per-claim receipt storage. Test crash after external effect, concurrency, dedup, rollback and historical preservation; target >=50% fewer full-ledger fetches over comparable 25-run window without lost claims or additional owner interventions. No competing rollout.",
+      "effects": {
+        "dispatches": 0,
+        "communications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this exact note ID using fresh CAS, increment revision monotonically; preserve claims, cursors, reservations and unrelated entries."
     }
   ],
   "targetDispatches": {
