@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1161,
+  "revision": 1162,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39397,7 +39397,12 @@
         "commit": "53f17788fcdedd7bfff4fe8563d58fa0cbc0ad4f",
         "blob": "458612977c01f218fea46bd37d696b76f468bb2f",
         "workflowRun": 50103968150,
-        "status": "PENDING_READBACK"
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "jobId": 154482802889,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T16:41:06.279Z",
+        "rev": "01662d70eee62560000000338214c31"
       },
       "providerEffects": {
         "publication": 0,
@@ -39408,7 +39413,9 @@
         "spending": 0,
         "dispatch": 0
       },
-      "nextCondition": "Original Engineering/coordinator reconcile native control and prior recovery; original foreground reconcile later community receipts; verify original checkin delivery without resending."
+      "nextCondition": "Original Engineering/coordinator reconcile native control and prior recovery; original foreground reconcile later community receipts. Existing holds and active cockpit repair preserved.",
+      "completedAt": "2026-12-17T16:41:13.159Z",
+      "completionTimeBasis": "Verified board receipt timestamp"
     }
   },
   "dispatches": {
