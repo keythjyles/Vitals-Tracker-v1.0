@@ -1,0 +1,518 @@
+{
+  "recipe": {
+    "schema": "GS-Unscored-Workprint-1",
+    "recipeNumber": 6,
+    "status": "UNSCORED_WORKPRINT",
+    "productionName": "Earn my love development",
+    "immutableRoot": {
+      "name": "3_26765.mp4",
+      "bytes": 30009582,
+      "sha256": "9e1ceb21ecb3c794f6e05282e7fd214f2b84d1105758cb73d1003bd8a053fcb9"
+    },
+    "actualParent": {
+      "name": "4_3_26765.mp4",
+      "bytes": 29685542,
+      "sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4"
+    },
+    "voiceStem": {
+      "name": "Hank_Existing_Narration_Aligned_R5.wav",
+      "bytes": 6512732,
+      "sha256": "b75961d7479334d1e3e12173f07a239fa212111e02809f2908172cd693afa3bf"
+    },
+    "output": {
+      "name": "6_4_3_26765.mp4",
+      "bytes": 29770847,
+      "sha256": "0366614ea52c67ecaca28bae9e5fb1d3454b35cd56523523084fa2e1ba407c31"
+    },
+    "audioOnly": {
+      "name": "6_4_3_26765_Narration_Only.wav",
+      "bytes": 3256398,
+      "sha256": "33bdfa28a2216c00c99815f3b41a8c89d3dc647ad7e04fcccf7ffc996371041b"
+    },
+    "musicInputs": [],
+    "musicAdded": false,
+    "newVoiceGenerated": false,
+    "newWordsAdded": false,
+    "pictureMethod": "All accepted R4 H264 packets copied unchanged.",
+    "audioMethod": "Existing independently verified aligned clean narration stem only; no score/FX mix input. AAC256k MP4; separate stereo48kHz16bitWAV.",
+    "ownerDirection": "No score yet. Get video and narration down, consider distinct new premise/opening/ending/new scenes, craft score collaboratively afterward.",
+    "priorR5ScoredExperiment": "PARKED and not selected; preserved in history.",
+    "optionalRawSource": {
+      "name": "26942.mp4",
+      "libraryId": "libfile_fde3_f-f0bee37deff48191a8b091618ac08956_9675f61bc11081918e656e6e56c81630",
+      "used": false
+    },
+    "reviewStatus": "PENDING_TARGETED_INDEPENDENT_VERIFICATION"
+  },
+  "review": {
+    "schema": "GS-Independent-Unscored-Workprint-Review-1",
+    "reviewedAtUtc": "2026-12-17T02:06:37.316Z",
+    "reviewerTask": "/root/review_recovered_montage",
+    "scope": "Targeted source-only workprint verification. No repeated visual/lip-sync/source-word review, creative drafting, score work, provider action or board write.",
+    "verdict": "PASS_FOR_UNSCORED_WORKPRINT",
+    "artifact": {
+      "path": "branches/6_4_3_26765.mp4",
+      "bytes": 29770847,
+      "sha256": "0366614ea52c67ecaca28bae9e5fb1d3454b35cd56523523084fa2e1ba407c31"
+    },
+    "separateNarration": {
+      "path": "branches/6_4_3_26765_Narration_Only.wav",
+      "bytes": 3256398,
+      "sha256": "33bdfa28a2216c00c99815f3b41a8c89d3dc647ad7e04fcccf7ffc996371041b"
+    },
+    "recipe": {
+      "path": "recipes/6_4_3_26765.recipe.json",
+      "sha256": "72543fabea086f616c0c521ba23d3e15ea45becd311cda628fbd90fd3f038a8c"
+    },
+    "actualParent": {
+      "name": "4_3_26765.mp4",
+      "sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4"
+    },
+    "voiceStem": {
+      "name": "Hank_Existing_Narration_Aligned_R5.wav",
+      "sha256": "b75961d7479334d1e3e12173f07a239fa212111e02809f2908172cd693afa3bf"
+    },
+    "checks": {
+      "picture": "All 424 video packet payload hashes, PTS, DTS, durations, sizes and flags match R4. Full 16.96-second picture and crop retained.",
+      "audio": "R6 AAC stream is byte-for-byte identical to an independent AAC256k encode of the existing verified voice stem alone. This confirms source-only narration without an added music/FX input.",
+      "separateWav": "Stereo 48 kHz 16-bit PCM matches independent conversion of that same voice stem byte-for-byte.",
+      "words": "Verified voice stem hash is unchanged, so the prior 46-word source verification through bond remains applicable; no new word review or ASR run was repeated.",
+      "silence": "Source stem and WAV are exactly zero throughout the final 2.14 seconds. AAC tail has only near-zero codec residue (RMS 1.21e-8, peak 5.89e-7) and ends at zero.",
+      "decode": "Full audio/video decode succeeded without errors."
+    },
+    "technicalEvidence": {
+      "recipe_sha256": "72543fabea086f616c0c521ba23d3e15ea45becd311cda628fbd90fd3f038a8c",
+      "parent_sha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4",
+      "picture": {
+        "all_packet_payload_hashes_pts_dts_durations_sizes_flags_identical": true,
+        "packet_count_each": 424
+      },
+      "wav": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "bits_per_sample": 16,
+        "sample_frames": 814080,
+        "duration_seconds": 16.96,
+        "pcm_source_conversion_byte_for_byte_identical": true,
+        "pcm_sha256": "2c30f6aa2c630a81f87e93a1737750f4813c078c09d73360f28ced645e1accc6",
+        "last2p14s_peak_pcm_integer": 0
+      },
+      "audio_source_only": {
+        "reencoded_verified_stem_aac_adts_sha256": "b824a9a5fe13bbd6ae43eb9a7a3fee179b66aef5bdfcf8a9dbf5e7c89e48cdec",
+        "actual_mp4_aac_adts_sha256": "b824a9a5fe13bbd6ae43eb9a7a3fee179b66aef5bdfcf8a9dbf5e7c89e48cdec",
+        "aac_bytes_each": 493013,
+        "byte_for_byte_identical_to_independent_voice_only_encode": true,
+        "decoded_stem_to_mp4_correlation": 0.9999363901043314,
+        "decoded_mp4_sample_frames": 814080,
+        "stem_peak_after14p82": 0,
+        "mp4_tail_after14p82_peak": 5.888446708013362e-7,
+        "mp4_tail_after14p82_rms": 1.2075649008723039e-8,
+        "last_encoded_sample": [
+          0,
+          0
+        ]
+      },
+      "full_av_decode_pass": true,
+      "full_av_decode_errors": ""
+    },
+    "state": {
+      "ownerHold": "NO_SCORE remains in force.",
+      "R5": "Scored audition remains parked/unselected and preserved.",
+      "optional26942": "Retained optional source; unused.",
+      "purpose": "Picture-plus-narration reference workprint for further story development.",
+      "releaseOrNewFilmApproval": false
+    },
+    "routineFixes": [],
+    "limitations": "Numeric source/picture/decode verification only. No listening or physical-phone assessment; previous creative and playback limits remain.",
+    "readiness": "Ready as the requested dry reference workprint. This is not a release or distinct-new-film approval."
+  },
+  "technical": {
+    "schema": "GS-Dry-Workprint-Technical-1",
+    "outputSha256": "0366614ea52c67ecaca28bae9e5fb1d3454b35cd56523523084fa2e1ba407c31",
+    "allPicturePacketsAndTimingsIdenticalToR4": true,
+    "frames": 424,
+    "decodeReturncode": 0,
+    "decodeErrors": "",
+    "voiceSourceSha256": "b75961d7479334d1e3e12173f07a239fa212111e02809f2908172cd693afa3bf",
+    "scoreAdded": false,
+    "musicInputs": [],
+    "status": "UNSCORED_DEVELOPMENT_REFERENCE"
+  },
+  "delivery": {
+    "schema": "GS-Unscored-Workprint-Delivery-1",
+    "observedAt": "2026-12-17T02:09:37.911Z",
+    "status": "UNSCORED_REFERENCE_FOR_STORY_DEVELOPMENT",
+    "scoreHold": {
+      "active": true,
+      "source": "Owner explicit latest instructions: no score yet; craft score together after picture+narration.",
+      "priorR5": "PARKED_NOT_SELECTED"
+    },
+    "video": {
+      "name": "6_4_3_26765.mp4",
+      "bytes": 29770847,
+      "sha256": "0366614ea52c67ecaca28bae9e5fb1d3454b35cd56523523084fa2e1ba407c31",
+      "provider": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1MBI6e8d78e--49Ka-picyE5Uamt9hNUr",
+        "title": "6_4_3_26765.mp4",
+        "file_name": "6_4_3_26765.mp4",
+        "mime_type": "video/mp4",
+        "url": "https://drive.google.com/file/d/1MBI6e8d78e--49Ka-picyE5Uamt9hNUr/view?usp=drivesdk",
+        "parent_id": "1nno1mOvebqYErL0OD1skrNskz4NWkMkO",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1MBI6e8d78e--49Ka-picyE5Uamt9hNUr",
+          "title": "6_4_3_26765.mp4",
+          "file_name": "6_4_3_26765.mp4",
+          "mime_type": "video/mp4",
+          "url": "https://drive.google.com/file/d/1MBI6e8d78e--49Ka-picyE5Uamt9hNUr/view?usp=drivesdk",
+          "parent_id": "1nno1mOvebqYErL0OD1skrNskz4NWkMkO"
+        }
+      },
+      "library": {
+        "operation": "replace_library_file",
+        "status": "succeeded",
+        "path": "/6_4_3_26765.mp4",
+        "file_id": "file_00000000e64481f797c7a780f4254f29",
+        "library_file_id": "libfile_fde3_f-3accea70c7348191a87a065ebe14d37b_9675f61bc11081918e656e6e56c81630",
+        "file_name": "6_4_3_26765.mp4",
+        "current_version_number": 5,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "5"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "video/mp4",
+        "library_artifact_type": "other",
+        "file_size_bytes": 29770847,
+        "external_connectors_accessed": false
+      }
+    },
+    "narrationOnly": {
+      "name": "6_4_3_26765_Narration_Only.wav",
+      "bytes": 3256398,
+      "sha256": "33bdfa28a2216c00c99815f3b41a8c89d3dc647ad7e04fcccf7ffc996371041b",
+      "provider": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1-vmm_nhDFVA9kV5YgvZ9gaGf83HaAAoR",
+        "title": "6_4_3_26765_Narration_Only.wav",
+        "file_name": "6_4_3_26765_Narration_Only.wav",
+        "mime_type": "audio/wav",
+        "url": "https://drive.google.com/file/d/1-vmm_nhDFVA9kV5YgvZ9gaGf83HaAAoR/view?usp=drivesdk",
+        "parent_id": "1nno1mOvebqYErL0OD1skrNskz4NWkMkO",
+        "structuredContent": {
+          "accepted_input": "file_uri",
+          "success": true,
+          "id": "1-vmm_nhDFVA9kV5YgvZ9gaGf83HaAAoR",
+          "title": "6_4_3_26765_Narration_Only.wav",
+          "file_name": "6_4_3_26765_Narration_Only.wav",
+          "mime_type": "audio/wav",
+          "url": "https://drive.google.com/file/d/1-vmm_nhDFVA9kV5YgvZ9gaGf83HaAAoR/view?usp=drivesdk",
+          "parent_id": "1nno1mOvebqYErL0OD1skrNskz4NWkMkO"
+        }
+      },
+      "library": {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/6_4_3_26765_Narration_Only.wav",
+        "file_id": "file_000000004df081f7bc63d48579c76f1c",
+        "library_file_id": "libfile_fde3_f-1bad14c1a5e081919c145ac6f23ac315_9675f61bc11081918e656e6e56c81630",
+        "file_name": "6_4_3_26765_Narration_Only.wav",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "audio/vnd.wave",
+        "library_artifact_type": "other",
+        "file_size_bytes": 3256398,
+        "external_connectors_accessed": false
+      }
+    },
+    "family": {
+      "rootName": "Earn my love",
+      "rootFolderId": "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+      "providerFolderId": "1nno1mOvebqYErL0OD1skrNskz4NWkMkO",
+      "relativeFolder": "branches",
+      "providerAncestorFolderIds": [
+        "1rYUqYYH28n_2rfdtACQQby3M-F0axSXm",
+        "12jeR5dPBuQr_XJet_wTiDqHzIKr3KhFy"
+      ]
+    },
+    "activeFolderVerified": true,
+    "trashed": false,
+    "trashEvidence": "Native Earn my love > branches listing; exact MP4 and WAV each selected, Move to trash and Download exposed. No Trash action.",
+    "recipientRole": "CONNECTED_OWNER",
+    "downloadAllowed": true,
+    "permissionEvidence": "Both can_download:true direct folder list; metadata owner role; native private-to-only-me video viewer and Download control.",
+    "downloadTests": [
+      {
+        "name": "6_4_3_26765.mp4",
+        "surface": "Connected-owner fullrawfile route",
+        "complete": true,
+        "bytes": 29770847,
+        "sha256": "0366614ea52c67ecaca28bae9e5fb1d3454b35cd56523523084fa2e1ba407c31"
+      },
+      {
+        "name": "6_4_3_26765_Narration_Only.wav",
+        "surface": "Connected-owner fullrawfile route",
+        "complete": true,
+        "bytes": 3256398,
+        "sha256": "33bdfa28a2216c00c99815f3b41a8c89d3dc647ad7e04fcccf7ffc996371041b"
+      }
+    ],
+    "physicalAndroid": {
+      "status": "UNOBSERVED"
+    },
+    "reviewRef": "delivery_receipts/6_4_3_26765_independent_review.json",
+    "scope": "Pure narration source and accepted picture only. No new scene, narration generation, score, publication or external coach send."
+  },
+  "optionalRawSourceInspection": {
+    "source": "26942.mp4",
+    "libraryId": "libfile_fde3_f-f0bee37deff48191a8b091618ac08956_9675f61bc11081918e656e6e56c81630",
+    "sha256": "30f505014dbad60ba3fa532e4e08ee8460176a297c9fd42a093cb0ac9f4c6aae",
+    "bytes": 85127829,
+    "comparisonParentSha256": "aad4e8c751ed3c22d1ab19be886252c3cf5faf5ca37cd858841c008619430ae4",
+    "topEnvelopeFits": [
+      {
+        "speed": 1.1175,
+        "correlation": 0.46429947595507104,
+        "processedOffset": 36.02,
+        "nativeOffset": 40.25234999999946
+      },
+      {
+        "speed": 1.11725,
+        "correlation": 0.464201819166008,
+        "processedOffset": 36.03,
+        "nativeOffset": 40.25451749999945
+      },
+      {
+        "speed": 1.11775,
+        "correlation": 0.464171150372889,
+        "processedOffset": 36.01,
+        "nativeOffset": 40.25017749999946
+      },
+      {
+        "speed": 1.118,
+        "correlation": 0.46388725215424165,
+        "processedOffset": 36,
+        "nativeOffset": 40.24799999999945
+      },
+      {
+        "speed": 1.117,
+        "correlation": 0.46373975714799115,
+        "processedOffset": 36.04,
+        "nativeOffset": 40.25667999999946
+      },
+      {
+        "speed": 1.11825,
+        "correlation": 0.46343182479446116,
+        "processedOffset": 35.99,
+        "nativeOffset": 40.24581749999945
+      },
+      {
+        "speed": 1.11675,
+        "correlation": 0.46330827750364495,
+        "processedOffset": 36.05,
+        "nativeOffset": 40.258837499999466
+      },
+      {
+        "speed": 1.1185,
+        "correlation": 0.4630078262919716,
+        "processedOffset": 35.98,
+        "nativeOffset": 40.243629999999456
+      },
+      {
+        "speed": 1.1165,
+        "correlation": 0.46299900670834526,
+        "processedOffset": 36.06,
+        "nativeOffset": 40.26098999999946
+      },
+      {
+        "speed": 1.11875,
+        "correlation": 0.46264375025214094,
+        "processedOffset": 35.98,
+        "nativeOffset": 40.252624999999455
+      },
+      {
+        "speed": 1.11625,
+        "correlation": 0.4625559504579862,
+        "processedOffset": 36.07,
+        "nativeOffset": 40.26313749999945
+      },
+      {
+        "speed": 1.119,
+        "correlation": 0.46214287226385276,
+        "processedOffset": 35.97,
+        "nativeOffset": 40.250429999999454
+      },
+      {
+        "speed": 1.116,
+        "correlation": 0.46189940601361573,
+        "processedOffset": 36.08,
+        "nativeOffset": 40.265279999999464
+      },
+      {
+        "speed": 1.11925,
+        "correlation": 0.4614530775330397,
+        "processedOffset": 35.96,
+        "nativeOffset": 40.248229999999445
+      },
+      {
+        "speed": 1.11575,
+        "correlation": 0.46101480593562816,
+        "processedOffset": 36.09,
+        "nativeOffset": 40.26741749999947
+      },
+      {
+        "speed": 1.1195,
+        "correlation": 0.4605280314649472,
+        "processedOffset": 35.95,
+        "nativeOffset": 40.24602499999945
+      },
+      {
+        "speed": 1.1155,
+        "correlation": 0.46007490225712155,
+        "processedOffset": 36.1,
+        "nativeOffset": 40.26954999999946
+      },
+      {
+        "speed": 1.11975,
+        "correlation": 0.45971536825333437,
+        "processedOffset": 35.94,
+        "nativeOffset": 40.24381499999946
+      },
+      {
+        "speed": 1.11525,
+        "correlation": 0.45923537497911043,
+        "processedOffset": 36.11,
+        "nativeOffset": 40.271677499999456
+      },
+      {
+        "speed": 1.12,
+        "correlation": 0.4589536436280931,
+        "processedOffset": 35.93,
+        "nativeOffset": 40.241599999999444
+      }
+    ]
+  },
+  "optionalRawSourceUsed": false,
+  "scoreHold": {
+    "active": true,
+    "authority": "Latest Keyth messages in this conversation",
+    "direction": "If you get the audio, don't put any score on it yet. We will craft the score for it.",
+    "releaseImplication": "R5 scored experiment parked/unselected. R6 is a reference workprint. No new scored version or release authorized by this development brief.",
+    "resumeCondition": "Owner and production team craft/choose musical direction after picture+narration development."
+  },
+  "creativeReview": {
+    "status": "PROPOSAL_ONLY_NOT_OWNER_SELECTED",
+    "independentReviewer": "/root/review_recovered_montage",
+    "assessment": "Current17s excerpt is coherent but carries familiar narration/lifetime montage and limited new-story identity. A new dramatic opening situation creates more distinction than a tacked ending.",
+    "preferredConcept": {
+      "workingTitle": "Next Sunday",
+      "setup": "Son behind bars expects his father to stop visiting.",
+      "turn": "Prison handclasp and warm Hank reassurance give unconditional love an immediate dramatic purpose.",
+      "payoff": "Concrete promise to return next Sunday.",
+      "scope": "Needs fresh setup/payoff dialogue and possibly new shots. Use selected lifetime imagery as shared memories; do not automatically carry every old line/shot.",
+      "state": "CONCEPT_ONLY"
+    },
+    "alternativeConcept": {
+      "workingTitle": "Call Me Anyway",
+      "setup": "A son is afraid to call his father after a mistake.",
+      "payoff": "Father gives a concrete invitation to call regardless.",
+      "state": "CONCEPT_ONLY_SECONDARY"
+    },
+    "evidenceLimits": "Owner-reported late-survivor applause supports resonance among retained viewers. It proves neither standalone opening strength nor audience fatigue; new premise is a creative hypothesis."
+  },
+  "advisorInputs": {
+    "metricool": {
+      "brandId": "7457339",
+      "network": "facebook",
+      "connector": "reels",
+      "periodLocal": [
+        "2026-12-02",
+        "2026-12-16"
+      ],
+      "returnedRows": 25,
+      "fields": [
+        "date",
+        "nativeId",
+        "caption",
+        "nativeUrl",
+        "likes",
+        "views",
+        "reach",
+        "totalWatchTime",
+        "averageWatchTime"
+      ],
+      "limits": "Returned reel fields don't separate cold/returning or invested viewers; no retention curves or fatigue proof. Reach returnedzero across rows and is not treated as actual zero reach. Snapshot counts are not reconciled with live native counts.",
+      "relatedEarlierTheme": {
+        "reelId": "1711647583666243",
+        "url": "https://www.facebook.com/reel/1711647583666243/",
+        "captionTheme": "Son,you never have to earn my love",
+        "identityLimit": "Caption establishes related prior theme; exact media bytes/cut not verified."
+      }
+    },
+    "vidiq": {
+      "action": "Free script/critique context preparation only",
+      "channelId": "UCxAxAQfCu8gnDzeRb1gPNcQ",
+      "requestId": "8f328eef-15e2-4c66-a3d4-6275d7585b6a",
+      "credits": 0,
+      "limit": "Writing guidance/context, not an independent creative verdict. No human-coach message sent."
+    },
+    "independentCreativeReview": "Proposed Next Sunday and distinguished hypotheses from audience evidence."
+  },
+  "sourceStemLocation": {
+    "kitLibraryId": "libfile_fde3_f-11a036a9a2948191b83b3c46f5fe7139_9675f61bc11081918e656e6e56c81630",
+    "member": "stems/Hank_Existing_Narration_Aligned_R5.wav",
+    "sha256": "b75961d7479334d1e3e12173f07a239fa212111e02809f2908172cd693afa3bf"
+  },
+  "actualRenderCommands": [
+    [
+      "ffmpeg",
+      "-i",
+      "4_3_26765.mp4",
+      "-i",
+      "Hank_Existing_Narration_Aligned_R5.wav",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-c:v",
+      "copy",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256k",
+      "-ar",
+      "48000",
+      "-map_metadata",
+      "-1",
+      "-metadata",
+      "comment=Unscored picture and narration workprint. Score deliberately absent.",
+      "-movflags",
+      "+faststart",
+      "6_4_3_26765.mp4"
+    ],
+    [
+      "ffmpeg",
+      "-i",
+      "Hank_Existing_Narration_Aligned_R5.wav",
+      "-c:a",
+      "pcm_s16le",
+      "-ar",
+      "48000",
+      "6_4_3_26765_Narration_Only.wav"
+    ]
+  ]
+}
