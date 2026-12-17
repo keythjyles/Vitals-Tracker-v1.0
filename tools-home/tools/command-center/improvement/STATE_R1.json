@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 194,
-  "activeChange": "GS-COCKPIT-REFRESH-20261216-D885ED8E",
+  "revision": 199,
+  "activeChange": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -2091,7 +2091,7 @@
       "problemRef": "Actual149Facebook comparisons reset0 across29–95ms after duplicate old/new-instance unforced collections02:42:34.029/.788Z; private checkpoint/current-state and independent production reproduction.",
       "observedAt": "2026-12-17T02:55:55.663Z",
       "leaseUntil": "2026-12-17T04:55:55.663Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CLOSED_NO_CHANGE",
       "history": [
         {
           "from": "OBSERVED",
@@ -2124,6 +2124,16 @@
             "manifestSha256": "3501425b2b29af75f0904d5724e48a9f87239cdaf557d24da34334592d099743",
             "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_CANDIDATE_20261216_D885ED8E.json"
           }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CLOSED_NO_CHANGE",
+          "at": "2026-12-17T03:06:32.767Z",
+          "evidence": {
+            "reason": "Never-deployed pre-canary candidate superseded after independent exact source review found two routine FIX cases; corrected exact R2 is separately reserved.",
+            "noEffectRef": "PR143 old230534e78c9c019a406b76c96393f623ea0f995e was never merged/deployed; live Render dep-dchknhgn74is73a3v800 remains exacte6ece04043844d18ceb542ad881a1c1425dcd0ac; current-only source naturally recovered03:03 before R2.",
+            "currentStateReadbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#preCanaryReviewCorrections"
+          }
         }
       ],
       "uncertainEffect": null,
@@ -2134,6 +2144,59 @@
         "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/143",
         "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_CANDIDATE_20261216_D885ED8E.json#rollback",
         "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_CANDIDATE_20261216_D885ED8E.json#acceptance"
+      }
+    },
+    "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E": {
+      "id": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
+      "claimId": "GS-COCKPIT-REFRESH-R2-CLAIM-20261216-D885ED8E",
+      "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
+      "authorityRef": "Same Keyth20:43CT incident and standing GS network maintenance; routine creator/reviewer correction.",
+      "problemRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#reproduction",
+      "observedAt": "2026-12-17T03:06:32.769Z",
+      "leaseUntil": "2026-12-17T05:06:32.769Z",
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-17T03:06:32.770Z",
+          "evidence": {
+            "reproductionRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#reproduction"
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-17T03:06:32.771Z",
+          "evidence": {
+            "beforeSha256": "189e7022fe5d583c6180e5a41eb1176b275bca0e3c2db99e5a22c4e26d232501",
+            "afterSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+            "target": "Existing direct Facebook collector and latest-only comparison on srv-dberk21srm7s73d4kqr0",
+            "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/143",
+            "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#rollback",
+            "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#acceptance"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-17T03:06:32.772Z",
+          "evidence": {
+            "reviewerId": "/root/recovery_review",
+            "sourceCommit": "e249d05af1a847c61ebf51c4184e7dcba96df9fe",
+            "manifestSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+            "reviewCorrectionsRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#preCanaryReviewCorrections"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "189e7022fe5d583c6180e5a41eb1176b275bca0e3c2db99e5a22c4e26d232501",
+        "afterSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+        "target": "Existing direct Facebook collector and latest-only comparison on srv-dberk21srm7s73d4kqr0",
+        "diffRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/pull/143",
+        "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#rollback",
+        "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#acceptance"
       }
     }
   },
