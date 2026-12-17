@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const {pathToFileURL} = require('node:url');
 const {resolve} = require('node:path');
+const {mkdirSync} = require('node:fs');
 (async () => {
  const root = resolve(__dirname, '../../../..');
  const load = name => import(pathToFileURL(resolve(root, 'tools-home/services/previewlock-api/' + name)));
@@ -122,11 +123,41 @@ const {resolve} = require('node:path');
   await page.getByText('Messages refreshed.', {exact: true}).waitFor();
   await page.locator('#connections').filter({hasText: 'Email: verified'}).waitFor();
   assert.match(await page.locator('#connections').innerText(), /Replies: email/);
-  const readyHelp = 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.';
+  const readyHelp = 'New SMS replies are saved here and forwarded for a response. Ordinary replies follow the incoming channel unless you choose otherwise. SMS accepts text; send voice attachments by email.';
   assert.equal(await page.locator('#reply-routing-help').innerText(), readyHelp);
   await page.getByRole('button', {name: 'Check replies', exact: true}).click();
   await page.getByText('Replies and delivery receipts checked. See the forwarding status above. A saved reply is not an assistant response.', {exact: true}).waitFor();
   assert.equal(sends, 0);
+  // Recording a real external reply must not send another message. The source
+  // and native receipt remain explicit, and the operator form fits a phone.
+  data.messages.push({id: 'current-receipt-source', direction: 'incoming', source: 'sms', recipient: 'keyth',
+   subject: 'Current reply receipt fixture', text: 'Please email this detail.', at: new Date(testNow - 1000).toISOString(), receipts: []});
+  await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
+  await page.getByText('Record a reply already sent', {exact: true}).click();
+  const replyForm = page.locator('#reply-receipt');
+  await replyForm.locator('[name=inboundId]').selectOption('current-receipt-source');
+  await replyForm.locator('[name=provider]').selectOption('agentmail');
+  assert.equal(await replyForm.locator('[name=channel]').inputValue(), 'email');
+  await replyForm.locator('[name=messageId]').fill('<synthetic-external-native@example.invalid>');
+  await replyForm.locator('[name=sentAt]').fill(new Date(testNow).toISOString());
+  await replyForm.locator('[name=reason]').selectOption('participant-preference');
+  for (const width of [390, 360, 320]) {
+   await page.setViewportSize({width, height: 844});
+   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+   assert.equal(await replyForm.getByRole('button', {name: 'Save response receipt'}).isEnabled(), true);
+   if (process.env.GS_COMMS_PROOF_DIR) {
+    mkdirSync(process.env.GS_COMMS_PROOF_DIR, {recursive: true});
+    await replyForm.scrollIntoViewIfNeeded();
+    await page.screenshot({path: resolve(process.env.GS_COMMS_PROOF_DIR, 'reply-receipt-' + width + '.png')});
+   }
+  }
+  await replyForm.getByRole('button', {name: 'Save response receipt'}).click();
+  await page.getByText('Actual response receipt recorded. No message was sent.', {exact: true}).waitFor();
+  assert.equal(sends, 0);
+  const recorded = data.messages.find(m => m.id === 'current-receipt-source').assistantResponses;
+  assert.equal(recorded.length, 1); assert.equal(recorded[0].status, 'RECORDED_SENT'); assert.equal(recorded[0].channel, 'email');
+  assert.equal(recorded[0].source, 'operator-recorded-external-native-sent');
+  await page.getByText('Record a reply already sent', {exact: true}).click();
   // A saved grant with a failed refresh must never advertise working email/replies.
   mailVerified = false;
   data.messages.push({id: 'failed-owner-relay-fixture', direction: 'incoming', source: 'sms', subject: 'Saved reply', text: 'Still waiting',

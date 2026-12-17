@@ -33,9 +33,18 @@
 <h3>Text sending</h3><label class="check"><input name="smsEnabled" type="checkbox">Enable text sending with the saved provider.</label>
 <label id="smtp-setting-field" class="check"><input name="smtpEnabled" type="checkbox">Email to text is enabled in ClickSend, with grill.sergeant.collection@gmail.com allowed to send.</label>
 <button>Save connections</button></form>
-<p>Email replies can be sent to grill.sergeant.collection+gs00@gmail.com.</p><p id="sms-reply-help">Use ClickSend’s inbound URL rule to notify this app at <span id="webhook"></span>.</p>
+<p id="email-reply-help">The current reply inbox is shown after the connection loads. SMS accepts text; voice attachments need email.</p><p id="sms-reply-help">Use ClickSend’s inbound URL rule to notify this app at <span id="webhook"></span>.</p>
 </details>
 <section id="inbox-panel" aria-labelledby="inbox-title"><div class="inbox-toolbar"><h2 id="inbox-title">Messages and receipts</h2><div class="actions"><button id="refresh" type="button">Refresh</button><button id="sync" type="button">Check replies</button></div></div><p id="reply-routing-help" class="muted">Refresh loads saved messages. Check replies checks delivery and email replies.</p><div id="messages"></div><button id="older" type="button" hidden>Older saved messages</button></section>
+<details><summary>Record a reply already sent</summary>
+<p>This records the actual response receipt for monitoring. Saving does not send a message. Carrier delivery and a human reading it remain separate.</p>
+<form id="reply-receipt"><label>Incoming message<select name="inboundId" required></select></label>
+<label>Response provider<select name="provider"><option value="gs-comms">GS Messages</option><option value="agentmail">Monitored email inbox</option><option value="no-reply-needed">No reply needed</option></select></label>
+<label>Response channel<select name="channel"><option value="sms">SMS</option><option value="email">Email</option></select></label>
+<label>Actual response message ID<input name="messageId" maxlength="500"></label>
+<label>Actual email Sent time, including timezone<input name="sentAt" placeholder="2026-12-17T03:20:52.622Z"></label>
+<label>Reason if using email or closing an acknowledgment<select name="reason"><option value="">Choose when applicable</option><option value="participant-preference">Participant chose email</option><option value="protected-detail">Protected or detailed delivery requires email</option><option value="sms-unavailable">SMS unavailable; email fallback</option><option value="acknowledgment-only">Acknowledgment only; no reply needed</option><option value="participant-optout">Participant opted out</option></select></label><button>Save response receipt</button></form>
+</details>
 <details id="mail-reader"><summary>All GS email · Spam, Trash and Drafts</summary>
 <p>Read the connected Grill Sergeant mailbox. Opening a message does not change its read status; drafts stay unsent.</p>
 <form id="mail-read-form"><label>Mailbox view<select id="mail-view"><option value="ALL">All email, including Spam and Trash</option><option value="INBOX">Inbox</option><option value="SPAM">Spam</option><option value="TRASH">Trash</option><option value="DRAFTS">Drafts</option><option value="SENT">Sent</option></select></label><button type="submit">Load email</button></form>
