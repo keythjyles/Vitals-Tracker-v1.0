@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 204,
+  "revision": 205,
   "activeChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2257,7 +2257,7 @@
       "problemRef": "GS-KEYTHCHAT-CARRIER-FAILURE-20261216-13C33E33 plus independently reproduced email-channel mismatch, manual-only health checks and stalled shared dependency risk.",
       "observedAt": "2026-12-17T03:39:27.533Z",
       "leaseUntil": "2026-12-17T04:39:27.534Z",
-      "stage": "REPRODUCED",
+      "stage": "PROPOSED",
       "history": [
         {
           "from": "OBSERVED",
@@ -2266,9 +2266,30 @@
           "evidence": {
             "reproductionRef": "Independent actual owner-diagnostic-independent-review.json SHA035e9f68c5c0be50ab753280cc76b5e67aabaae148fe73ebeb5bfe27a23deaf8; current-mainf1bbd6e source comparison and native owner roundtrip/actual email reply. No participant test or SMS retry."
           }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-17T04:12:57.444Z",
+          "evidence": {
+            "beforeSha256": "69a582f8e9de29a85048fcb53e2433f7058ebfe62b071ad33c9c6febb494a9ee",
+            "afterSha256": "f5704a96fa60cef960ac2aef8698b510d8145a8df5c149ea0dee5f9b65d82057",
+            "target": "Exact13-file GS runtime/UI/CI plus same existing AgentMailWatch/coordinator prompts and same Render health path/notify overrides; no plan, owner, schedule, identity, credential or new service.",
+            "diffRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_MANIFEST_20261216_13C33E33.json plus source/prompt before-after diffs retained in private original KeythChat repair records",
+            "rollbackRef": "Manifest.rollback and exact before source/prompts/settings; reconcile every original native effect before retry; no un-send.",
+            "acceptanceRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_MANIFEST_20261216_13C33E33.json#acceptance; hosted CI/phone review required before canary; actual readback/notifications/watch and tick dedup before rollout"
+          }
         }
       ],
-      "uncertainEffect": null
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "69a582f8e9de29a85048fcb53e2433f7058ebfe62b071ad33c9c6febb494a9ee",
+        "afterSha256": "f5704a96fa60cef960ac2aef8698b510d8145a8df5c149ea0dee5f9b65d82057",
+        "target": "Exact13-file GS runtime/UI/CI plus same existing AgentMailWatch/coordinator prompts and same Render health path/notify overrides; no plan, owner, schedule, identity, credential or new service.",
+        "diffRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_MANIFEST_20261216_13C33E33.json plus source/prompt before-after diffs retained in private original KeythChat repair records",
+        "rollbackRef": "Manifest.rollback and exact before source/prompts/settings; reconcile every original native effect before retry; no un-send.",
+        "acceptanceRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_MANIFEST_20261216_13C33E33.json#acceptance; hosted CI/phone review required before canary; actual readback/notifications/watch and tick dedup before rollout"
+      }
     }
   },
   "health": [
