@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 179,
+  "revision": 180,
   "activeChange": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -4011,6 +4011,24 @@
           "NativeR1/R2actualassertionfailures/R3SDKINFRAFAIL retained; finalR4passedwithoutweakeningoriginalpayloadchecks."
         ]
       }
+    },
+    {
+      "key": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33/DEPLOY_ONCE_INTENT",
+      "actorId": "GS-A0-20261217T003812000Z-13C33E33",
+      "at": "2026-12-17T01:47:53.262Z",
+      "evidenceRef": "Actual mainadd2d44d44058a70504e7c51048cbb0a83759171/tree26b749 matches reviewed7file372db; all4 exact-main49953223180/23076/22941/23046SUCCESS. Both prompt-only saved targets match reviewed1d88/6777, original schedules/enabled/conversations preserved. Actual Render commit_ignored evt-dchjssp42hec73eqsmf0; last deploydep-dchetg40916s73csko10 LIVE49783, no matching current/pending add2 deploy.",
+      "changeId": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33",
+      "phase": "EXACT_REVIEWED_MAIN_READY_FOR_ONE_GS_DEPLOY",
+      "effectIntentRef": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33-GS-DEPLOY-ONCE",
+      "target": {
+        "serviceId": "srv-dberk21srm7s73d4kqr0",
+        "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+        "commit": "add2d44d44058a70504e7c51048cbb0a83759171",
+        "clearCache": false,
+        "plan": "existing0.5c512mb-oneinstance",
+        "noOtherService": true
+      },
+      "preserve": "Latest normal covered daily task only; original contact/consent/window/claim/reservation/receipt guards and no replay. Other services/settings/schedules/identities unchanged. Reconcile actual deploy outcome before any retry."
     }
   ]
 }
