@@ -11,7 +11,7 @@
     "source": "Owner direct instruction in this chat: 'We should do the same thing with our Facebook profile. Clean it up, just exactly the same. But we don't need to retain anything except these Hank coach videos'",
     "scope": "Clean public Page catalog, keep all Hank Coach/father–son film editions and original source media. Recoverable archive preferred; do not purge Trash or reuse Instagram ad-data action approval."
   },
-  "status": "CANARY_ARCHIVE_PREPARED_NOT_EXECUTED",
+  "status": "CANARY_ARCHIVE_VERIFIED",
   "publicReelsCensus": {
     "observedCount": 149,
     "source": "Native public Page Reels gallery; independent reviewer sequential full thumbnail census through final149 and Photos/Followers/Check-ins endpoint",
@@ -304,7 +304,9 @@
   "review": {
     "reviewer": "/root/fb_hank_review",
     "setIntegrity": "PASS25unique +124unique=149, intersection0, missing0, extras0, order exact",
-    "visualScope": "122 unrelated covers/frames;2 dark-sky previews held for native title/playback.25keep includes22Hank and3protected father–son montages. No full audio/animation/physical-phone QA claim."
+    "visualScope": "122 unrelated covers/frames;2 dark-sky previews held for native title/playback.25keep includes22Hank and3protected father–son montages. No full audio/animation/physical-phone QA claim.",
+    "fileSha256": "b86694e3019250f8e1e918fcbfa99428af51df30d982c37de1283e5879dbc4b4",
+    "exactCanaryPlanReview": "PASS by independent reviewer for commit e31c4fbf9b3ecbe008e2e63b49d0227ec1e86333; review did not approve permanent operations."
   },
   "canary": {
     "reelId": "916969164776205",
@@ -313,16 +315,46 @@
     "providerUrl": "https://www.facebook.com/reel/916969164776205/",
     "nativeControls": "Direct Reel Delete dialog says only 'Are you sure you want to remove your reel from Facebook?' Cancelled; no deletion. Page Activity log→Posts→Your posts, photos and videos has Archive and Trash controls; single exact Bent Nails row selected, Archive enabled.",
     "intendedAction": "Native recoverable Archive of ONLY this selected music Reel; read actual next dialog and verify Archive/result/public absence before repeating for others.",
-    "state": "SELECTED_ONLY"
+    "state": "ARCHIVED_VERIFIED",
+    "verification": "Native Posts archive contains exact Reel916969164776205 with Archived December17,2026, 'Items in your archive are only visible to you' and Restore control. Fresh Page Reels first40 include all25protected; nextstarts3227652650766357, canary916969164776205 absent."
   },
-  "receipts": [],
+  "receipts": [
+    {
+      "operation": "native_archive",
+      "reelId": "916969164776205",
+      "postId": "122122012605509622",
+      "result": "verified archived/private/recoverable",
+      "confirmation": "These posts won't appear on your profile anymore; groups separate",
+      "nativeArchiveReadback": true,
+      "freshCatalogReadback": {
+        "first40Observed": true,
+        "all25ProtectedPresent": true,
+        "canaryAbsent": true
+      },
+      "repeated": false
+    }
+  ],
   "counts": {
-    "facebookReelsArchived": 0,
+    "facebookReelsArchived": 1,
     "facebookReelsDeleted": 0
   },
   "limits": [
     "Non-Reel Page content, group shares and active identity/header assets require separate inventory; public149Reels is not complete Page post inventory.",
     "Native CSV metadata report completed but supported download returned no usable file; no backup/export bytes claimed.",
     "Shared signed-in session used by existing Performance Monitor worker313DA3F8; direct coordination commit918bb4665216f202f30f613a9cdb71f448ccc5c5. Root restored saved account then Page actor; restore Keith actor on actual handback."
+  ],
+  "holdIdentificationReadback": [
+    {
+      "reelId": "2263689940868211",
+      "postId": "122115049617509622",
+      "nativeCaption": "The Blue Angels came right over my head at Homecoming in Pensacola. Turn up the sound for the pass. Welcome home, Blue Angels, and thank you to our se…",
+      "state": "ROOT_IDENTIFIED_BLUE_ANGELS_PENDING_INDEPENDENT_RECHECK"
+    },
+    {
+      "reelId": "1010017822151373",
+      "postId": "122114923521509622",
+      "nativeCaption": "The Blue Angels came right over my head at Homecoming in Pensacola. Turn up the sound for the pass. Welcome home, Blue Angels, and thank you to our se…",
+      "state": "ROOT_IDENTIFIED_BLUE_ANGELS_PENDING_INDEPENDENT_RECHECK"
+    }
   ]
 }
