@@ -20,7 +20,7 @@ export function compactCurrentState(state,nowIso=new Date().toISOString()){
   const sameWindow=r.source?.startsWith('facebook_graph:')&&elapsed<1;
   const previousQty=sameWindow?before.previousQty:before.qty,baselineAtUtc=sameWindow?before.baselineAtUtc:before.observedAtUtc,minutes=(Date.parse(r.observedAtUtc)-Date.parse(baselineAtUtc))/60000;
   if(previousQty===null||!Number.isFinite(previousQty)||!(minutes>0))return {...r,gain:null,growthPercent:null,vpm:null,priorVpm:null,vpmDeltaPercent:null,direction:'neutral',deltaLabel:'—',revision:false,previousQty:null,baselineAtUtc:null};
-  const gain=r.qty-previousQty,vpm=gain/minutes,priorVpm=sameWindow?before.priorVpm??null:before.vpm,revision=gain<0||r.qty<before.qty;let direction='neutral',delta=null,deltaLabel=revision?'REV':'—';
+  const gain=r.qty-previousQty,vpm=gain/minutes,priorVpm=sameWindow?before.priorVpm??null:before.vpm,revision=Boolean(sameWindow&&before.revision)||gain<0||r.qty<before.qty;let direction='neutral',delta=null,deltaLabel=revision?'REV':'—';
   if(!revision&&priorVpm!==null&&priorVpm>=0){if(priorVpm===0&&vpm>0){direction='up';deltaLabel='↑ NEW';}else if(priorVpm===0){delta=0;deltaLabel='0.0%';}else{delta=(vpm/priorVpm-1)*100;direction=delta>0?'up':delta<0?'down':'neutral';deltaLabel=(delta>0?'↑ +':delta<0?'↓ ':'')+delta.toFixed(1)+'%';}}
   return {...r,gain,growthPercent:previousQty>0?100*gain/previousQty:null,vpm,priorVpm,vpmDeltaPercent:delta,direction,deltaLabel,revision,previousQty,baselineAtUtc,previousBaselineAtUtc:undefined};
  });

@@ -220,6 +220,17 @@ test('a completion CAS retry recomputes discoveries and publishes one actual res
  const base=casAdapter();let interfere=true;const adapter={read:()=>base.read(),write:async(s,r)=>{if(interfere&&s.metricSnapshots.length){interfere=false;const current=await base.read();upsertPublication(current.state,{publicationId:'other_metadata_writer',platform:'facebook',platformAccountId:pageId,nativePublicationId:videoId,publicationTitle:'Other metadata'});await base.write(current.state,current.rev);}return base.write(s,r);}};
  const f=fixture({adapter});await f.connect();const result=await f.source.collect(),saved=await f.store.read();assert.equal(result.status,'success');assert.equal(result.discoveredPubs,0);assert.equal(result.insertedSnapshots,4);assert.equal(saved.publications.length,1);assert.equal(saved.metricSnapshots.length,4);assert.equal(saved.checkpoints.facebook_graph.lastResult.discoveredPubs,0);assert.equal(saved.collectionRuns.length,1);assert.equal(saved.collectionRuns[0].insertedSnapshots,4);
 });
+test('malformed or changed claim readback never admits provider requests',async()=>{
+ for(const corrupt of [l=>{l.expiresAtUtc='not-a-date';},l=>{delete l.expiresAtUtc;},l=>{l.startedAtUtc='2026-12-15T19:59:00Z';},l=>{l.id='a'.repeat(32);}]){
+  const base=casAdapter(),adapter={read:()=>base.read(),write:async(s,r)=>{const changed=structuredClone(s);if(changed.checkpoints.facebook_graph?.collectionLease)corrupt(changed.checkpoints.facebook_graph.collectionLease);return base.write(changed,r);}},f=fixture({adapter});await f.connect();const before=f.transports.length;await assert.rejects(f.source.collect(),/facebook_collection_claim_unverified/);assert.equal(f.transports.length,before);assert.equal((await f.store.read()).metricSnapshots.length,0);
+ }
+});
+test('an existing malformed lease is held instead of treated as expired',async()=>{
+ const state=emptyState();state.checkpoints.facebook_graph={collectionLease:{id:'b'.repeat(32),startedAtUtc:'2026-12-15T19:59:00Z',expiresAtUtc:'not-a-date'}};const f=fixture({state});await f.connect();const before=f.transports.length;await assert.rejects(f.source.collect(),/facebook_collection_claim_invalid/);assert.equal(f.transports.length,before);assert.equal((await f.store.read()).checkpoints.facebook_graph.collectionLease.expiresAtUtc,'not-a-date');
+});
+test('malformed expiry during collection fences all completion fields without clearing the hold',async()=>{
+ const f=fixture({adapter:casAdapter()});await f.connect();let changed=false;f.setDirectTransport(async({path})=>{if(path==='me'&&!changed){changed=true;await f.store.update(s=>{s.checkpoints.facebook_graph.collectionLease.expiresAtUtc='not-a-date';});}});const r=await f.source.collect(),saved=await f.store.read();assert.equal(r.errorCategory,'facebook_collection_superseded');assert.equal(saved.metricSnapshots.length,0);assert.equal(saved.collectionRuns.length,0);assert.equal(saved.checkpoints.facebook_graph.lastResult,undefined);assert.equal(saved.checkpoints.facebook_graph.collectionLease.expiresAtUtc,'not-a-date');assert.ok(Number.isFinite(Date.parse(r.nextEligibleUtc)));
+});
 test('cached owned-video polls retain duration and the real ownership check expires after24hours',async()=>{
  const f=fixture({durationSeconds:19});await f.connect();await f.source.collect();
  let state=await f.store.read();const original=state.publications[0].facebookOwnershipVerifiedAtUtc;

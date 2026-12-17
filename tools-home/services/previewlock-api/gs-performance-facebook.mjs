@@ -262,17 +262,19 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   const notDue=cp=>(force&&clock()-Date.parse(cp.lastRunUtc)<60000)||(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0));
   const skipped=(cp,errorCategory=cp.lastResult?.errorCategory||null,nextEligibleUtc=cp.nextEligibleUtc)=>({source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',requestCount:0,transportRequestCount:0,nextEligibleUtc,errorCategory});
   let cp=checkpoints.facebook_graph||{};if(notDue(cp))return skipped(cp);
+  const validLease=l=>l&&typeof l.id==='string'&&/^[a-f0-9]{32}$/.test(l.id)&&typeof l.startedAtUtc==='string'&&typeof l.expiresAtUtc==='string'&&Number.isFinite(Date.parse(l.startedAtUtc))&&Number.isFinite(Date.parse(l.expiresAtUtc))&&Date.parse(l.expiresAtUtc)>Date.parse(l.startedAtUtc);
   const claimId=randomBytes(16).toString('hex'),expiresAtUtc=new Date(clock()+Math.max(300000,cycleBudgetMs+180000)).toISOString();
   try{
    const {receipt}=await store.update(draft=>{
     const current=draft.checkpoints.facebook_graph||{},lease=current.collectionLease;
+    if(lease&&!validLease(lease))fail('facebook_collection_claim_invalid',503);
     if(lease&&Date.parse(lease.expiresAtUtc)>clock())throw Object.assign(new FacebookError('facebook_collection_in_progress',409),{nextEligibleUtc:lease.expiresAtUtc});
     if(notDue(current))throw Object.assign(new FacebookError('facebook_collection_not_due',409),{nextEligibleUtc:current.nextEligibleUtc});
     draft.checkpoints.facebook_graph={...current,collectionLease:{id:claimId,startedAtUtc:started,expiresAtUtc}};return current;
    });
    if(receipt?.persisted!==true)fail('facebook_collection_claim_unverified',503);
    const {checkpoints:verified}=await store.read();cp=verified.facebook_graph||{};
-   if(cp.collectionLease?.id!==claimId||Date.parse(cp.collectionLease.expiresAtUtc)<=clock())fail('facebook_collection_claim_unverified',503);
+   if(!validLease(cp.collectionLease)||cp.collectionLease.id!==claimId||cp.collectionLease.startedAtUtc!==started||cp.collectionLease.expiresAtUtc!==expiresAtUtc||Date.parse(cp.collectionLease.expiresAtUtc)<=clock())fail('facebook_collection_claim_unverified',503);
   }catch(e){if(['facebook_collection_in_progress','facebook_collection_not_due'].includes(e.message))return skipped(cp,e.message,e.nextEligibleUtc);throw e;}
   let commitObservations=null;
   const result={source:FACEBOOK_REEL_SOURCE,forced:force===true,status:'unavailable',requestCount:0,transportRequestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Reel inventory plus published posts; historical account completeness is not established.',reelInventory:{pages:0,discovered:0,more:false,errorCategory:null}};
@@ -397,7 +399,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
   let checkpoint;
   try{checkpoint=await store.update(draft=>{
    const lease=draft.checkpoints.facebook_graph?.collectionLease;
-   if(lease?.id!==claimId||Date.parse(lease.expiresAtUtc)<=clock())throw Object.assign(new FacebookError('facebook_collection_superseded',409),{nextEligibleUtc:draft.checkpoints.facebook_graph?.nextEligibleUtc||lease?.expiresAtUtc});
+   if(!validLease(lease)||lease.id!==claimId||lease.startedAtUtc!==started||lease.expiresAtUtc!==expiresAtUtc||Date.parse(lease.expiresAtUtc)<=clock())throw Object.assign(new FacebookError('facebook_collection_superseded',409),{nextEligibleUtc:new Date(clock()+300000).toISOString()});
    const counts=commitObservations?commitObservations(draft):{insertedSnapshots:0,discoveredPubs:0},attemptResult={...result,...counts};
    const old=draft.checkpoints.facebook_graph||{},failed=!['success','partial','no_observations'].includes(result.status),failures=failed?(old.failures||0)+1:0;
    const seconds=failed?Math.min(21600,Math.max(result.retryAfterSeconds||0,300*2**Math.min(failures,5))):300;
