@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1157,
+  "revision": 1158,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39237,7 +39237,7 @@
       "completionTimeBasis": "Actual board receipt observed"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-17T15:42:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "turkey-calendar-claim-20261217-154200-r175",
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
@@ -39259,7 +39259,53 @@
         "nextPageToken": null,
         "ownExactInstanceRead": true
       },
-      "scope": "Existing GS04 production readiness and exact authorized finishing support; preserve stops and all release/spending holds."
+      "scope": "Existing GS04 production readiness and exact authorized finishing support; preserve stops and all release/spending holds.",
+      "completionTimeBasis": "Actual bounded assessment after immutable claim readback; precise finish time not measured.",
+      "result": "Fresh exact Command queue: four CORRECTIONS, one BLOCKED, no independently cleared units. Bound reviewer remains PAUSED; full playback/audio listening not established. Strong Enough remains blocked by original authorized private local-byte export and tested recipient download; no changed delivery evidence or authorization. B source/technical evidence read from shared operations; no duplicate render or provider action.",
+      "boardRead": {
+        "commit": "33ef2c28001214f03a0b32727e8b2081d4c542b3",
+        "run": 50092959197,
+        "job": 154443917430,
+        "rev": "01662d64d346bcd0000000338214c31",
+        "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "exactPolicyMatch": true,
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r174",
+        "commit": "6eccad0b9688e8c6d699e4ec130271834a1113bd",
+        "job": 154397644946,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T14:47:52.676Z"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "nativeRead": "HTTP404 Action not found",
+        "dispatch": false,
+        "reason": "Existing RECONCILE barrier remains; no supported native result retrieval."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "defect": "Object.keys called on string instructions enumerated every character index and truncated diagnostic output. Type guard and explicit field projection recover required data. Measured serialized erroneous key array 701539 characters versus length-only record 27 characters; no measured credit savings. Also concurrent Promise.all rejected on coordinator 404 while GitHub read request persisted; exact path reconciliation and Promise.allSettled recovered outcomes without another write. Existing improvement queue via check-in; no independently reviewed rollout.",
+        "actualUse": "Current delivery/portrait/narration criteria read, applied to exact readiness; withheld completion for missing independent AV and recipient route evidence."
+      },
+      "nextCondition": "Original authorized private export and tested download; bound independent full AV/crop review, original coordinator effect reconciliation.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
