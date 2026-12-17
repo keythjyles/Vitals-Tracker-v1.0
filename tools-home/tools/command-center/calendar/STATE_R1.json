@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1075,
+  "revision": 1076,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36296,7 +36296,7 @@
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "nativeRunId": "7ffc7234-eeac-8330-8c60-4533994abe41",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T03:38:46.415Z",
       "claimTimeBasis": "Current live Command read observation; commit time separate",
       "leaseUntil": "2026-12-17T03:58:46.415Z",
@@ -36317,7 +36317,120 @@
         "from": "2026-12-16T04:37:00Z",
         "through": "2026-12-17T02:37:00Z"
       },
-      "scope": "Accessible release monitor and one coalesced community catch-up; preserve original foreground claims, exact approval, and no-spend holds."
+      "scope": "Accessible release monitor and one coalesced community catch-up; preserve original foreground claims, exact approval, and no-spend holds.",
+      "completionTimeBasis": "Actual post-claim Metricool read and immutable check-in request readback; exact completion timestamp not independently observed",
+      "result": "Accessible scheduler monitor verified 15 disabled drafts and 31 pending targets, zero enabled pending or registered approvals. Three new Time publication receipts observed; live posts preserved. Coalesced community catch-up blocked by missing native controls. No provider mutations.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "published": 4,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED"
+      },
+      "community": {
+        "localDate": "2026-12-16",
+        "window": "20:00 coalesced catch-up after usage-limit interruptions",
+        "replies": "BLOCKED_NATIVE_CONTROL",
+        "likes": "BLOCKED_NATIVE_CONTROL",
+        "invitations": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "coverage": "Missed 08/12/16/20; actual foreground activity not determined."
+      },
+      "newPublicationReceipts": [
+        {
+          "network": "instagram",
+          "row": 471199794,
+          "id": "DhAw2HyOtLT",
+          "url": "https://www.instagram.com/reel/DhAw2HyOtLT/",
+          "providerStatus": "PUBLISHED"
+        },
+        {
+          "network": "youtube",
+          "row": 471482097,
+          "id": "zVellKaoa8E",
+          "url": "https://www.youtube.com/shorts/zVellKaoa8E",
+          "providerStatus": "PUBLISHED"
+        },
+        {
+          "network": "tiktok",
+          "row": 471482481,
+          "id": "7719946019311488286",
+          "url": "https://www.tiktok.com/@the.grill.sergeant/video/7719946019311488286",
+          "providerStatus": "PUBLISHED"
+        }
+      ],
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "aa599ea5cd48f384732431a8755167dcb7cbcf6f",
+          "job": 154023677921,
+          "rev": "01662cc0f4250e80000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "sharedOperations": "Direct text read 1965 indexed paragraphs; write/Trash unverified."
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "checked": "All advertised namespaces and relevant action names; no CUA/native FB community controls",
+        "authChallengeObserved": false,
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "recovery": {
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "status": "completed",
+        "dispatch": "NONE",
+        "priorRecoveryState": "RECONCILE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "505e841da8ba38182e1685ba1b440654d33c45b0",
+        "activeChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
+        "realUse": "Verified provider queue and approval register, preserved already published rows, recorded missing execution binding and usage-limit interruptions, reused direct Docs text query; no competing repair."
+      },
+      "priorReceipt": {
+        "eventId": "distribution-checkin-20261216-033700",
+        "lastCheckin": "2026-12-16T03:40:57.755Z",
+        "exactReceiptInRecentList": false
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-033700",
+        "commit": "87d5fbd90844279b6d9ade087e5ee844ad86d023",
+        "blob": "8b020631fbcb9f2a82636c2fdcd9be48361d3bd4",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "coverEdits": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator demonstrate actual authenticated community binding. Reconcile same check-in delivery and exact publication source/approval evidence, no duplicate releases."
     }
   },
   "dispatches": {
