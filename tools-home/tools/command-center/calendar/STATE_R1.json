@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1160,
+  "revision": 1161,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39308,7 +39308,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T16:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-163700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -39328,7 +39328,87 @@
         "through": "2026-12-17T16:38:24.153Z",
         "complete": true
       },
-      "scope": "Accessible release monitor only; no new community window; preserve exact approvals and all holds."
+      "scope": "Accessible release monitor only; no new community window; preserve exact approvals and all holds.",
+      "result": "Accessible release monitor completed: 15 disabled drafts, 31 pending targets, zero enabled or exact-package approvals; all held UUIDs match. Native control absent; no new community window.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "approvalCount": 0,
+        "heldUuidMatch": true,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "laterForeground": "UNRECONCILED",
+        "email": "NO_DUPLICATE"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "719840c73df765d7c279b974b6e962507e16fd4f",
+          "job": 154480818755,
+          "rev": "01662d6fcca45180000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "1965 native text paragraphs; write/Trash not observed"
+      },
+      "recovery": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "latestNativeRun": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "bf7f3e563595bcc0019e4934bb6a399670a887d5",
+        "activeChange": "GS-COCKPIT-FRESHNESS-R2-20261217-313DA3F8",
+        "observations": [
+          "Bound combined source projections to avoid truncation.",
+          "Job logs fetched while in_progress returned 404 BlobNotFound; same job succeeded after completed status.",
+          "fetch_blob requires blob_sha; use current path read for approval ledger."
+        ],
+        "independentReview": "NOT_PERFORMED",
+        "rollout": "NONE"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-163700",
+        "commit": "53f17788fcdedd7bfff4fe8563d58fa0cbc0ad4f",
+        "blob": "458612977c01f218fea46bd37d696b76f468bb2f",
+        "workflowRun": 50103968150,
+        "status": "PENDING_READBACK"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator reconcile native control and prior recovery; original foreground reconcile later community receipts; verify original checkin delivery without resending."
     }
   },
   "dispatches": {
@@ -44824,7 +44904,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-17T15:47:09Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-17T15:38:47Z",
+    "distribution": "2026-12-17T16:38:24.153Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
