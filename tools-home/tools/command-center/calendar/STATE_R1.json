@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1086,
+  "revision": 1087,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36734,7 +36734,7 @@
       "rollback": "Preserve actual source and receipt, no replay; fresh CAS required."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T04:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-043700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -36755,7 +36755,102 @@
         "complete": true,
         "nextPageToken": null
       },
-      "scope": "Accessible release monitor only; community 20:00 previous catch-up blocked; no new community window; native access gap and foreground ownership preserved."
+      "scope": "Accessible release monitor only; community 20:00 previous catch-up blocked; no new community window; native access gap and foreground ownership preserved.",
+      "result": "Fresh accessible release monitor: 15 disabled drafts / 31 pending targets, zero enabled, no registered exact approvals, same four published rows. No new release or engagement effect; native FB blocked.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "native": "UNOBSERVED",
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "community": {
+        "localDate": "2026-12-16",
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "latestOriginalLedgerBlob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "priorRollupBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "recordedGrandTotals": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "minimumInvitations": 5460
+        },
+        "activityCutoff": "2026-12-15T05:20:20.278Z",
+        "priorEmail": "OWNER_INBOX_VERIFIED"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "evidence": "No advertised native FB community, planner or CUA/browser tool; no actual sign-in challenge.",
+        "existingIssue": "distribution-community-binding-20261213-r278"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "95ac8c403acee64c31ac2af72f700d40a0bdcb4f",
+          "job": 154075036314,
+          "rev": "01662cdaec6391e0000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "Direct text read 1965 paragraphs; Trash/write unverified."
+      },
+      "recovery": {
+        "originalCoordinatorClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "lookup": "404 Action not found",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "realUse": "Current policy no replay, actual provider receipt and native scope guards. Compact projections avoid truncated aggregate output; parse Metricool nested text JSON before emission to avoid repeat reads. No competing rollout."
+      },
+      "previousReceipt": {
+        "eventId": "distribution-checkin-20261217-033700",
+        "job": 154024695482,
+        "persisted": true,
+        "readbackVerified": true
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-043700",
+        "commit": "5de8e612b1c22e2ff002791f7c8293c4902fcd2e",
+        "blob": "8daee11c145f2e12cfa6b2bd11c5ba9c97482423",
+        "workflowRun": 49985343453,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator verify native binding and reconcile original coordinator claim. No duplicate release, email or checkin. Resume next eligible monitoring.",
+      "completionTimeBasis": "Actual scheduler read and immutable request readback; exact completion timestamp not exposed"
     }
   },
   "dispatches": {
@@ -41531,7 +41626,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-17T04:43:03Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-17T03:38:07Z",
+    "distribution": "2026-12-17T05:35:20Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
