@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1171,
+  "revision": 1172,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44899,6 +44899,82 @@
         "spending": 0
       },
       "rollback": "Remove this exact note by fresh CAS and increment revision; retain other actors' updates and original claims/cursors/reservations."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261217T181851Z",
+      "at": "2026-12-17T18:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "654f3514-16fc-8329-ad1e-814cf5179c2f",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "74950707cb8a40cc18e68c8f8416853b9ee18a1e",
+      "rollbackBaselineBlob": "74950707cb8a40cc18e68c8f8416853b9ee18a1e",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "evidence": "Retrieved current repository policy, catalog, guide and four method files; reused prior same-blob SHA256 values, not recomputed; applied bounded recovery and no uncertain-effect replay. No method completion claim."
+      },
+      "calendar": {
+        "domains": 5,
+        "rawInstances": 34,
+        "chunkOverlapDuplicatesPresent": true,
+        "paginationComplete": true,
+        "latestElapsedSlot": "2026-12-17T17:23:26Z",
+        "nextSlot": "2026-12-17T18:23:26Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "etag": "\"3594233534592702\"",
+        "contractMatched": true,
+        "blockedLaterSlots": 73,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "noCursorAdvance": true
+      },
+      "coordinator": {
+        "nativeRunId": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+        "completedAt": "2026-12-17T14:07:22.904726Z",
+        "enabled": true,
+        "dispatch": "NONE; existing unresolved recovery claim and no new reservation authorized; preserve original effects; no identity borrowing",
+        "acknowledgment": "Prior findings in morning report; current checkpoint not acknowledged"
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "paragraphs": 1965,
+        "characters": 1533293,
+        "originalEffectJournal": "NOT_RECOVERED; prior recovery references only",
+        "privateBodiesNotCopied": true
+      },
+      "improvement": {
+        "stateBlob": "b0c212bb704c4ff2047ca74d08f6806eb490e1e2",
+        "activeChange": null,
+        "changedResult": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8 VERIFIED 17:42:20Z: actual owner Refresh busy then genuine Facebook auth_expired, last-good values preserved. Live source freshness FB/IG remains OPEN; no new observations. Existing live commit 2290b346d64ee25d8165c1171c22eccf6b3270d5. Independent exact correction acceptance recorded by implementation owner; this worker did not reproduce browser test.",
+        "proposedNext": "Existing Engineering and GS00: recover original journals first, compact revision-indexed receipt storage and bounded deduplicated reads; target >=50% fewer full-ledger retrievals without weakened safeguards; no competing rollout."
+      },
+      "resourceMeasurements": {
+        "historyCoverage": 25,
+        "completed": 24,
+        "completedElapsedSeconds": 4185.963,
+        "stateCharacters": 2355282,
+        "workCredits": null,
+        "additionalCash": 0,
+        "newOwnerInterventionsInitiated": 0,
+        "newExternalEffects": 0,
+        "originalReceiptsRecovered": 0,
+        "avoidableCost": "Initial batch emitted truncated oversized results, causing repeat ledger reads. Automations get returned action-not-found for three lookups; supported peek succeeded. Chunked Calendar responses include overlapping all-day instances. Exact billable cost unknown."
+      },
+      "commercial": {
+        "dadx": "Four milestones CRITICAL per current ledger; no fresh product count or native checkout; no new escalation ID.",
+        "creatorMarketplace": "34 qualified leads recorded; native portfolio/discovery/payout/monitoring gaps remain; Pro006 ledger says collected. No new dispatch or duplicate outreach."
+      },
+      "publicRender": {
+        "source": "https://status.render.com/",
+        "observed": "No incidents reported December 17; all systems operational"
+      },
+      "commandDirect": "Web read inaccessible; repository fallback used; no board writer",
+      "next": "Existing coordinator route via this same notes ledger; acknowledgment pending. No dispatch or change to original claims, cursors, reservations, provider permissions or schedules."
     }
   ],
   "targetDispatches": {
