@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1145,
+  "revision": 1146,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38844,7 +38844,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T14:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-143700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -38865,7 +38865,66 @@
         "complete": true
       },
       "coalescedRoutineRange": "2026-12-17T13:37:00Z only",
-      "scope": "08 Central community pass and release monitor; preserve all holds and ownership."
+      "scope": "08 Central community pass and release monitor; preserve all holds and ownership.",
+      "result": "Release monitor verified; 08 Central community pass blocked by unavailable native controls. No provider mutations.",
+      "queueRead": {
+        "rows": 19,
+        "held": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "approvalCount": 0,
+        "heldUuidMatch": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "community": {
+        "window": "2026-12-17/08",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "lastReconciledBaseline": {
+          "replies": 207,
+          "likes": 413,
+          "invitations": 5460,
+          "cutoff": "2026-12-15T05:20:20.278Z",
+          "blob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff"
+        },
+        "laterForeground": "UNRECONCILED",
+        "email": "NO_DUPLICATE"
+      },
+      "recovery": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "latestRun": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "observations": [
+          "Use bounded connector projections to prevent truncation",
+          "Board sessions keyed object, not array; corrected lookup on same log"
+        ],
+        "activeChange": null,
+        "independentReview": "NOT_PERFORMED",
+        "rollout": "NONE"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-143700",
+        "commit": "b906129528b3afafb0b3e067ee16b742b856976e",
+        "blob": "b02c81198630aecfd6c8b98d7760de343d7c98fc",
+        "workflowRun": 50078976170,
+        "jobId": 154394266325,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator repair native access and reconcile recovery; original foreground reconcile later community receipts and delivery."
     }
   },
   "dispatches": {
