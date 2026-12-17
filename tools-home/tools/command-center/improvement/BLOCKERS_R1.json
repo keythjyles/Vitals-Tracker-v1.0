@@ -73,7 +73,7 @@
       "GS-AUTONOMY-REPORT/2026-12-16": {
         "key": "GS-AUTONOMY-REPORT/2026-12-16",
         "localDate": "2026-12-16",
-        "state": "PREPARED_OWNER_FACING_RESULT",
+        "state": "NATIVE_RESULT_READBACK_VERIFIED",
         "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
         "nativeRunId": "b20f6597-d8b0-8329-86b7-22d4527b91fb",
         "preparedAfter": "2026-12-16T14:19:27.825Z",
@@ -108,7 +108,9 @@
         "sourceBlob": "e4ce5164f848d0d41f237687e10f209a0b919975",
         "originalPriorReportRetained": true,
         "scope": "Daily review; latest watcher confirms incomplete audit; prior unresolved claims preserved; live board read and current exact calendar occurrence checked. No duplicate email; prior daily activity Sent readback matched. No new rollout while existing original owner rollout is active.",
-        "deliveryStatus": "PENDING_NATIVE_RESULT_READBACK"
+        "deliveryStatus": "RESULT_EXISTS_DELIVERY_OR_READ_UNCONFIRMED",
+        "resultReadbackRef": "Existing coordinator native task peek actual latest completed morning result; same run ID, contains all 25 reported limits consolidated by responsibility.",
+        "readbackObservedAt": "2026-12-17T02:04:58Z"
       }
     },
     "lastPreparedOwnerFacingDate": "2026-12-16",
@@ -413,7 +415,17 @@
         "at": "2026-12-15T16:54:32.424940+00:00",
         "state": "PLAN_ONLY_NO_PROVIDER_EFFECT",
         "evidence": "Exact full native original/backup cached body including54links match; corruption and size-alone cause remain unproven. Current real native source inspected in Trash. Private same-ID plan SHA2562d246fa691c3930946065e7f8409f675abf97a0da19e391792ecd4ea21d604bd under independent review; one same-ID restore then current primary revision-guarded neutral append proposed. No claim/cursor transfer, migration or source rewrite."
-      }
+      },
+      "observationHistory": [
+        {
+          "key": "GS-PRIVATE-CAS-COORD-20261216-EVENING",
+          "observedAt": "2026-12-17T02:11:09.733Z",
+          "state": "PROTECTED_DAILY_REPORT_CLAIM_REJECTED",
+          "evidence": "Current coordinator fresh private read, no matching daily report, revision-protected claim rejected explicit FAILED_PRECONDITION. Metadata fields requested but current Trash status omitted. No blind restore/retry. Separately authorized owner-only daily report was reserved in existing Calendar notes via CAS and terminal Sent readback independently verified; business-action CAS remains blocked.",
+          "receiptRef": "bcb57fe5395073004deeb35672d6371b35904265",
+          "nextCondition": "Original private writer/lifecycle owner resolves stable guarded source, never replay original business effects."
+        }
+      ]
     },
     {
       "ref": "GS-BLOCKER-FB-REEL-PIN-20261215-FF14890D",
