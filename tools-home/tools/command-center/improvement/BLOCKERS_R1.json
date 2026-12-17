@@ -1588,6 +1588,75 @@
         "state": "ACTUAL_NATIVE_GEMINI_PUBLIC_READ_PASS_SESSION_ACTION_NONRETRYABLE_POLICY_DENY",
         "evidence": "Actual new GeminiTask https://gemini.google.com/u/1/app/b1202d7239b289bf public /health/keythchat read succeededHTTP200 at04:30:40Z and returned exact current status/timestamp/count/cadence/unsupportedmedia. Separate single public boolean-only /api/gs-command/session remote-browser probe returned permission_denied: policy check failed with POLICY_DECISION_DENY beforeopeningURL; no HTTP or connected boolean obtained. Task stopped once without retry, sign-in, cookie/token/credential access, alternative privateURL/tool or new schedule. This is actual current provider-policy limit, not a missing general owner authorization or proof of private operation."
       }
+    },
+    {
+      "ref": "GS-PERF-FB-REAUTH-20261217-313DA3F8",
+      "status": "OPEN",
+      "kind": "PROVIDER_AUTHORIZATION_EXPIRED_OR_REVOKED",
+      "recordedAt": "2026-12-17T16:29:32.061Z",
+      "recordedBy": "GS-A0-20261216T023657000Z-313DA3F8",
+      "sourceOwner": "GS-A0-20261210T165610000Z-ECD0CD7D",
+      "blockedResult": "Fresh Facebook readings after Dec17 08:47:35CT; existing source connection had previously worked and is historically resolved under the older reference.",
+      "evidence": {
+        "liveCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+        "pageId": "1375923085607491",
+        "statusEndpoint": "/api/gs-performance/facebook/status",
+        "lastRun": {
+          "status": "auth_expired",
+          "errorCategory": "facebook_authorization_required",
+          "requestCount": 1,
+          "insertedSnapshots": 0
+        },
+        "cockpit": {
+          "facebookRows": 149,
+          "observedAtUtc": "2026-12-17T14:47:35.824Z"
+        },
+        "capacity": {
+          "level": "NORMAL",
+          "deferrals": 0,
+          "checkpointError": null
+        },
+        "note": "No expiration/revocation root cause or new Page grant inferred from error category alone."
+      },
+      "ownerOrProviderAction": "Continue the existing reconnect flow for the SAME existing Meta app/Page/five already-approved scopes; owner performs manual sign-in if Meta requires it. No repeated general approval, new scopes, app or spending request.",
+      "workContinuing": "Own exact nine-file freshness/feedback repair PR145 independent review and CI; preserve last good readings, old resolved source history and existing guards/cadence/resources.",
+      "nextCondition": "After saved interaction intent, inspect existing Facebook reconnect; reconcile actual OAuth outcome. Then verify a real successful collection and newer cockpit observations before resolving.",
+      "resolutionRequires": "Actual accepted existing-connection reauthorization followed by saved native readings newer than14:47:35.824Z, with owner-visible refresh and independent readback; a connected flag or successful deploy alone is insufficient.",
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "at": "2026-12-17T16:29:32.061Z",
+        "evidence": "Explained actual Facebook authorization failure and snapshot-only Refresh while proceeding with code fix."
+      },
+      "reporting": "Repeat unresolved actual limit in existing DAILY autonomy report; no new worker/timer.",
+      "resolvedAt": null
+    },
+    {
+      "ref": "GS-PERF-IG-CHECKPOINT-STALE-20261217-313DA3F8",
+      "status": "OPEN",
+      "kind": "SOURCE_PIPELINE_STALE_CHECKPOINT",
+      "recordedAt": "2026-12-17T16:29:32.061Z",
+      "recordedBy": "GS-A0-20261216T023657000Z-313DA3F8",
+      "sourceOwner": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "blockedResult": "Current Instagram values in the cockpit; displayed saved Instagram imports are from Dec10.",
+      "evidence": {
+        "cockpitEndpoint": "/api/gs-performance/cockpit",
+        "source": "metricool_mcp",
+        "measuredRows": 154,
+        "latestObservedAtUtc": "2026-12-10T21:52:34.789Z",
+        "unmeasuredRows": 1,
+        "boardSourceObservation": "GS05 reports recovered36Reel payload/67961 organic views unchanged06:54/08:52/10:45Z Dec17; that payload is not represented by current cockpit observation dates. Do not equate connector collection time with real-time provider reporting or historical completeness."
+      },
+      "ownerOrProviderAction": "No new approval required. Existing Analytics/source owner reconciles native IDs and current observation intake before claiming fresh Instagram data; do not fabricate zero views or re-label saved dates.",
+      "workContinuing": "Per owner priority first repair Facebook refresh feedback/working connection. Preserve Metricool provenance and visible old dates; five-platform/settings expansion recorded as later scope.",
+      "nextCondition": "Existing source-owner reconciliation and a verified ingested batch/checkpoint with correctly identified Instagram releases; then actual perplatform readback.",
+      "resolutionRequires": "Correctly sourced later Instagram observations are actually saved and visible with honest dates; a worker payload or general app success is insufficient.",
+      "lastSurfaced": {
+        "channel": "CURRENT_OWNER_CHAT",
+        "at": "2026-12-17T16:29:32.061Z",
+        "evidence": "Explained current Instagram numbers come from Metricool and are datedDecember10."
+      },
+      "reporting": "Repeat unresolved actual limit in existing DAILY autonomy report; no new worker/timer.",
+      "resolvedAt": null
     }
   ],
   "capabilityLimits": [
