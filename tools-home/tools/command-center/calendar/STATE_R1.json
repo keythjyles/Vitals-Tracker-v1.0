@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1062,
+  "revision": 1063,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -36006,7 +36006,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T00:50:44.708Z",
       "leaseUntil": "2026-12-17T01:10:44.708Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261216",
@@ -36032,7 +36032,8 @@
       },
       "instructionPolicy": {
         "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
-        "state": "CANONICAL_CACHED"
+        "state": "CANONICAL_CACHED",
+        "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
       },
       "collectionIntent": {
         "started": "2026-12-17T00:50:44.708Z",
@@ -36040,13 +36041,75 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "documentId": "1NLhP9INfYxvmL00EFtcNp3hVGdwWCK6eLESEkSgkmwg"
       },
       "recovery": {
         "dispatchAttempted": false,
         "reason": "Existing original coordinator outcome remains unreconciled; no replay."
-      }
+      },
+      "completedAt": "2026-12-17T00:52:31.666Z",
+      "result": "One current Instagram source returned zero Reel records; original private folder access and sole-owner direct-child Doc readback verified. No material change in available metrics. Reconciled previous check-in receipt. Current Command live via GitHub fallback; no eligible role05 production or improvement review.",
+      "sourceReceipt": {
+        "documentId": "1NLhP9INfYxvmL00EFtcNp3hVGdwWCK6eLESEkSgkmwg",
+        "title": "GS05 private Metricool source 20261217T005044708Z",
+        "revision": "AIABs5_xRAoVmtxDZHpPV36F5OP8bytGFzkKBlA9bD-Vm6PKmxBjv3xPnKQcuDqWmXpBl_wa8t8S2Q49tKbM5r4laYsZQkL2zKfvs47j7FQ",
+        "started": "2026-12-17T00:50:44.708Z",
+        "observedAt": "2026-12-17T00:51:15.552Z",
+        "bytes": 627,
+        "sha256": "ce8054bce5bb7503f1ef493ce019597ed94689247d4ea8f6a0cfb66ae1cd93e5",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 0
+        },
+        "verificationLimit": "Original post-write script output failed on unavailable TextEncoder. Read-only native document and metadata recovery; ASCII byte count and SHA256 independently calculated from matching reconstructed readback; no query/write replay. Independent method review and server ingestion not observed."
+      },
+      "performance": {
+        "currentQty": null,
+        "gain": null,
+        "vpm": null
+      },
+      "providerAttempts": {
+        "instagram": {
+          "status": "RESPONSE_RECEIVED_EMPTY",
+          "rows": 0
+        },
+        "facebook": {
+          "status": "EXISTING_DIRECT_COLLECTOR_NO_DUPLICATE_FALLBACK",
+          "freshPrivateMeasurements": null
+        }
+      },
+      "blockers": [
+        "IG empty source; tracker ingestion, independent delivery review, fresh FB metrics and native ad suspension unverified.",
+        "No fresh independent evidence of resolved coordinator activation; no replay."
+      ],
+      "nextCondition": "Existing source owner reconcile IG feed and intake; preserve direct FB collector and private original. Do not create competing repair or repeat uncertain effects.",
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "revision": 174,
+        "activeChange": null,
+        "review": "No active candidate at preflight; no PASS recorded.",
+        "actualUse": "Read current Command, catalog and exact delivery/thumbnail/narration method files, Calendar registry/state and live instance, prior receipt; actual source preflight and native readback. Verification helper failed on TextEncoder; corrected by read-only ASCII validation and SHA256 calculation, preserve provider write."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261217-004700",
+        "checkinCommit": "43550ecf040042ae24a123e160a7fe92e9a8d09e",
+        "delivery": "PENDING_READBACK"
+      },
+      "rollback": "Keep source and receipts; fresh SHA only; never replay the provider query or document creation."
     }
   },
   "dispatches": {
