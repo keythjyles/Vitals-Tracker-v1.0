@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1134,
+  "revision": 1135,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38617,7 +38617,16 @@
       "nextCondition": "Existing coordinator/source owner review prior delivered cadence evidence and reconcile actual source refresh/intake. Preserve current schedule and holds; no same-slot query or document retry.",
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261217-114700",
-        "delivery": "NOT_YET_SUBMITTED"
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "checkinCommit": "7434f1cef773b4ee66994c0e2064c22af23ad14a",
+        "checkinRun": 50056439150,
+        "checkinJob": 154315901531,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-17T12:48:25.193Z",
+          "job": 154315901531
+        }
       },
       "rollback": "Preserve original claim, private source and receipts; no replay. Metadata corrections only via fresh CAS."
     }
