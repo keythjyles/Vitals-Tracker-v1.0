@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1073,
+  "revision": 1074,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40452,6 +40452,75 @@
         "spending": 0
       },
       "rollback": "Remove only exact note ID via fresh CAS and monotonic revision; preserve claims, cursors and unrelated entries."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T031856Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a9b1f254-9854-832d-a1c1-ba9fc19484c0",
+      "observedAt": "2026-12-17T03:18:56Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "0f26e06c359cd3c7a85169e2fd0356a66bde3a1d",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T02:23:26.000Z",
+      "heldLaterSlots": 58,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Current source policy, library catalog and three applicable method guides read; applied no replay, no new claim, exact scope and truthful outcome rules to bounded recovery. No live methods attestation or media completion.",
+      "calendar": {
+        "domains": 5,
+        "instances": 29,
+        "pages": 5,
+        "nextPages": 0,
+        "exactOwnEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownVersion": "\"3594233534592702\"",
+        "ownContractMatched": true,
+        "scanFromByDomain": [
+          "2026-12-12T21:45:31.734Z",
+          "2026-12-14T06:57:43Z",
+          "2026-12-16T00:38:15Z",
+          "2026-12-16T03:38:06Z",
+          "2026-12-13T23:23:09Z"
+        ],
+        "ownCursorUnchanged": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "acknowledgment": "Prior findings referenced in evening result; current note not acknowledged.",
+        "dispatch": "WITHHELD: original claims remain RECONCILE and coordinator native completed recently.",
+        "directCommand": "Web direct read inaccessible; connected GitHub fallback used.",
+        "privateRegister": "1965 paragraphs read, original run/claim references are reconciliation notes, not original complete effect journal. Prior failed conditional write not repeated."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 22,
+        "noUpdate": 2,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 2940.461,
+        "ledgerCharacters": 2117441,
+        "githubRetrievalsThroughFreshCAS": 29,
+        "repeatedPaths": 13,
+        "avoidableOverhead": "Initial combined output truncated, followed by redundant compact reads; unnecessary initial same-day Calendar scans before correct cursor-based scan. Credits unknown.",
+        "newOwnerInterventions": 0,
+        "commercial": "Dated DadX ledger 34 total/30 active/4 draft, independent public 30 listings verified Dec14; funding gap remains in prior coordinator report. Commercial ledger 34 prospects, native access/coverage incomplete; no new acceptance.",
+        "improvementStateBlob": "dc8f919c4856ceac3afbe6ebc72668308f60fdd8",
+        "activeChange": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
+        "stage": "ROLLOUT",
+        "materialChange": "Nextdoor transaction independently recorded VERIFIED at 02:49:06Z, first READY draft observed; native publication/Android excluded. Cockpit R2 canary passed, exact-main checks and targeted live post-drain cycle pending. No competing rollout."
+      },
+      "nextCondition": "Existing owners reconcile original effect receipts; propose compact per-claim durable receipt and revision index after current active rollout, with independent crash/CAS and duplicate-effect tests. Coordinator reads sanitized fallback; no board writer.",
+      "effects": {
+        "dispatches": 0,
+        "communications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this exact note ID using fresh CAS with monotonic revision; preserve claims, cursors and all unrelated entries."
     }
   ],
   "targetDispatches": {
