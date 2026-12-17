@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1107,
+  "revision": 1108,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -37444,7 +37444,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T08:41:12.009Z",
       "leaseUntil": "2026-12-17T09:01:12.009Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261217",
@@ -37459,7 +37459,97 @@
         "through": "2026-12-17T08:39:48Z",
         "complete": true
       },
-      "scope": "Existing distribution monitoring; preserve all holds and native boundaries."
+      "scope": "Existing distribution monitoring; preserve all holds and native boundaries.",
+      "result": "Accessible release monitor completed: 15 disabled drafts,31 pending destinations, zero enabled, zero exact register approvals; no new community window; native binding and foreground reporting reconciliation remain blocked.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "enabled": 0,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "native": "UNOBSERVED"
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "attempted": 0,
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "priorRollupBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "foregroundBaselineConflict": true,
+        "reportDelivery": "UNRECONCILED",
+        "noDuplicateEmail": true
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "8206e2a7c33d735b025c86df5f13d3ef009f29e7",
+          "job": 154165456077,
+          "rev": "01662d0366e34b40000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "2543 content elements retrieved; write/Trash unverified"
+      },
+      "capability": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "evidence": "No advertised native Facebook planner/comment/invite or CUA/browser binding; no sign-in challenge observed."
+      },
+      "recovery": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "observations": [
+          "Docs selector whitespace produced HTTP400; whitespace-free tab-aware read succeeded.",
+          "Workflow log requested before job completion produced HTTP404; same job completed and log recovered. Check job status first.",
+          "Compact typed output and isolate connector read errors."
+        ],
+        "independentReview": "NOT_PERFORMED",
+        "rollout": "NONE"
+      },
+      "previousReceipt": {
+        "eventId": "distribution-checkin-20261217-073700",
+        "savedAt": "2026-12-17T07:41:44.179Z"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-083700",
+        "commit": "24af95686fcdd02c5d6d3fc072d1a1ea6fe6f995",
+        "blob": "4782abdf5f2b39febb9d674a1ce8ec83c2c4b167",
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing Engineering/coordinator resolve native binding and original recovery; foreground actor reconcile receipts and email before retry.",
+      "completionTimeBasis": "Actual queue and request readback; exact finish timestamp not yet exposed"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-17T07:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261217-074200-r168",
