@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 180,
+  "revision": 181,
   "activeChange": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -1864,7 +1864,7 @@
       "problemRef": "Command keythchat-routine-gap-20261216-13C33E33 persisted/readbackVerified; live due10:00/expires20:00 while existing coordinator08:00/20:00; only initial December11 participant dispatch.",
       "observedAt": "2026-12-17T01:32:41.960Z",
       "leaseUntil": "2026-12-17T04:32:41.960Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -1914,6 +1914,18 @@
             },
             "canaryTarget": "ONLY existing GS service srv-dberk21srm7s73d4kqr0 unchanged0.5c512mb oneinstance, existing covered participant profile/due task and bounded same coordinator/mail-watch prompt blocks. Latest useful normal daily contact only within saved window; not a participant test probe.",
             "effectIntentRef": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33-PROMPTS-ONCE-AND-ONE-EXACT-GS-DEPLOY; original baseline main49783/deploydep-dchetg40916s73csko10; uncertain effects must reconcile before retry; private original prompts savedLibraryversion0."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-17T01:51:01.824Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "96270a5de2d1fe2861fe075b0aaac521f4f3f797eacc29ecf0a4f9d6da429e21",
+            "readbackRef": "Exact same-service deploydep-dchjuj0n74is73a1d3c0/mainadd2d44/tree26b749 LIVE01:49:03.091141Z. Original512Mi/singleinstance/schedules retained. Both actual saved prompts independently verified, config reviewaaeb0e3a0af5ef53aa743f21536a89654fd037bd17b7047ac1bc8ca32c52fd82;14 exposed stablefields unchanged on each.",
+            "executionRef": "Authenticated live Initiative actual daily task for currentDec16 now saved bygs-service, attempt1, provider-ACCEPTED with native receipt preserved PRIVATELY in live-delivery-evidence.json and existing app journal. Operator only refreshed/reconciled; no manual prepare/claim/deliver or extra participant probe. Full old4tasks retained, now5 including one currentday. Carrier delivery/read and next-tick monitor remain separate.",
+            "effectIntentRef": "GS-KEYTHCHAT-ROUTINE-20261216-13C33E33-ROLLOUT-MONITOR-EXISTING-NEXT-TICK; no new provider mutation or resend; inspect same task/receipt after next unchanged service tick."
           }
         }
       ],
