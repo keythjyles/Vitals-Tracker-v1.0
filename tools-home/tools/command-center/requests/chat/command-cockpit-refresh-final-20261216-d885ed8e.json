@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "chat",
+  "sessionId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "event": {
+    "id": "command-cockpit-refresh-final-20261216-d885ed8e",
+    "type": "checkin",
+    "status": "PAUSED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "SIGNED GS-A0-20261216T173033635Z-D885ED8E | Repaired cockpit refresh comparison bug, not a Render crash. During the planned legacy handover two unforcedFB runs overlapped and rebaselined149FB rows across29–95ms, producing false0 movement. LIVE exact f1bbd6efa089e4e5c67736c44ab1a6b719d32810 at dep-dchl9hjl550s73dtier0, reviewed4-file manifest565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49;77focused/668service checks and all4 PR/exact-main checks PASS. Shared persisted/read-back CAS admission and fenced atomic completion prevent overlapping collectors; sub-minute duplicateFB observations preserve the meaningful baseline/REV/unknown semantics. Still two writes per normal cycle, five-minute cadence,45s budget, latest-only storage/manual display. Quiet release followed completed03:18 legacy cycle; LIVE03:20:53; one unforced post-drain run03:22:47→03:23:16 succeeded,592snapshots,149FB intervals302.983–315.419s,10moving/139realzero,304rows/2843latestmetrics. Two actual live owner Refresh presses preserved614675/+259; All304 intact; normal arrows/names/cards retained. Health03:24:45 NORMAL40.4%,0deferrals/lastErrornull/no failure/restart events. Checkpoint218682B; original38MB archive exact frozenrev unchanged. Receipt tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_LIVE_ACCEPTANCE_20261216_D885ED8E.json.",
+    "blockers": "No material blocker to this completed repair. Existing unrelated physicalAndroid/privateOpsTrash/carrier/original uncertain mail claims remain preserved; no retry, ownership/schedule/provider plan/spend change is implied. The original Nextdoor actor repaired its own damaged state/closed190 before this claim; superseded pre-canary R1 stays CLOSED_NO_CHANGE, corrected R2 alone was deployed.",
+    "nextAction": "Owner can press Refresh for the current saved comparison. Film names in the supplied screenshot are offscreen at the table's left edge, not deleted; scroll the grid back left. Existing collector/coordinator continue on their unchanged cadence with the new source guard. Interactive repair completed and paused; no continuous chat execution or physical APK update is claimed."
+  }
+}
