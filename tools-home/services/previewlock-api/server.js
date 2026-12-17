@@ -24,6 +24,9 @@ import {handleGsGmailOwner} from './gs-gmail-owner-route.mjs';
 import {createGsGmail} from './gs-gmail.mjs';
 import {createGsMailboxAuth} from './gs-gmail-auth.mjs';
 import {createCommunications} from './gs-comms.mjs';
+import {createAuxiliaryRunners} from './gs-auxiliary-runners.mjs';
+import {createDropboxToken} from './gs-dropbox-token.mjs';
+import {publicCommunicationsHealth} from './gs-comms-health.mjs';
 import {createNextdoor} from './gs-nextdoor.mjs';
 import {createYouTubeAccess, createYouTubeStore, createYouTubeRoute} from './gs-youtube.mjs';
 import {handleJokeProject} from './joke-project.mjs';
@@ -55,7 +58,7 @@ const storageRuntime=createStorageRuntime(token);
 const githubBoardBridge=createGithubBoardBridge(token,{storageRuntime,store:commandStore});
 const gsMailbox=createGsGmail(process.env,fetch,()=>gsMailboxAuth.credentials());
 const gsMailboxAuth=createGsMailboxAuth({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
-const communications=createCommunications({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox});
+const communications=createCommunications({getToken:token,authenticate:commandAuth.authenticate,gmail:gsMailbox,requiredRunnerStatus:()=>auxiliary.status().household});
 const nextdoor=createNextdoor({getToken:token,authenticate:commandAuth.authenticate});
 const youtubeAccess=createYouTubeAccess({key:process.env.GS_COMMAND_SESSION_KEY||ADMIN,
  clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET,
@@ -76,10 +79,9 @@ const performanceDriveSource=createPerformanceDriveSource({key:process.env.GS_CO
  store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-connection.json'),
  archiveStore:sha=>createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-'+sha+'.json',{maxBytes:1048576}),
  authenticate:commandAuth.authenticate});
-const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,facebookSource,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource,onTick:async()=>{
- const results=await Promise.allSettled([communications.runDueInitiative(),nextdoor.runDue()]);
- for(let i=0;i<results.length;i++)if(results[i].status==='rejected')console.error(i===0?'GS household due check unavailable':'GS Nextdoor preparation unavailable');
-}});
+const auxiliary=createAuxiliaryRunners({household:communications.runDueInitiative,communicationsHealth:communications.runHealthCheck,nextdoor:nextdoor.runDue},
+ {onError:name=>console.error('GS auxiliary check unavailable: '+name)});
+const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,facebookSource,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource,onTick:auxiliary.tick});
 const states=new Map();
 const scribe=scribeAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
 const audioDrive=audioDriveAuth({key:ADMIN,clientId:process.env.GOOGLE_OAUTH_CLIENT_ID,clientSecret:process.env.GOOGLE_OAUTH_CLIENT_SECRET});
@@ -98,16 +100,15 @@ const derivativeRoute=createDerivativeRoute({authenticate:commandAuth.authentica
 const lyricLock=createLyricLock({authenticate:commandAuth.authenticate,getToken:token,driveManager});
 const send=(r,s,o)=>{r.writeHead(s,{'content-type':'application/json','cache-control':'no-store','access-control-allow-origin':'*'});r.end(JSON.stringify(o));};
 const eq=(a,b)=>{if(!a||!b)return false;let x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
-let tokenValue='',tokenExpiry=0,tokenPending=null;
-async function token(){
- if(tokenValue&&tokenExpiry>Date.now()+30000)return tokenValue;
- if(tokenPending)return tokenPending;
- tokenPending=(async()=>{const body=new URLSearchParams({grant_type:'refresh_token',refresh_token:REFRESH,client_id:KEY,client_secret:SECRET});const r=await fetch('https://api.dropbox.com/oauth2/token',{method:'POST',body});if(!r.ok)throw Error('Dropbox authorization failed');const d=await r.json();tokenValue=d.access_token;tokenExpiry=Date.now()+Math.max(60,Number(d.expires_in)||3600)*1000;return tokenValue})();
- try{return await tokenPending}finally{tokenPending=null}
-}
+const tokenCache=createDropboxToken({key:KEY,secret:SECRET,refresh:REFRESH});
+function token(){return tokenCache();}
 async function metadata(path,t){const r=await fetch('https://api.dropboxapi.com/2/files/get_metadata',{method:'POST',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({path})});if(!r.ok)throw Error('Dropbox metadata failed');return r.json()}
 const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url||'/',BASE);
+ if(u.pathname==='/health/keythchat'&&req.method==='GET'){
+  const result=publicCommunicationsHealth(communications.healthStatus(),auxiliary.status());
+  return send(res,result.httpStatus,result.body);
+ }
  capacity.track(req,res);
  if(u.pathname==='/api/service-health'&&req.method==='GET')return send(res,200,{...await capacity.status(),readCache:performanceViews.stats(),cockpit:cockpit.status(),currentModel:currentPerformance.status()});
  if(u.pathname.startsWith('/tools/service-health/')){if(await performanceRoute(req,res,u))return;return send(res,404,{error:'not_found'});}

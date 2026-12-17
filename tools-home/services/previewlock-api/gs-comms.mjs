@@ -9,6 +9,7 @@ import {createTextbeltInbound, replyInbox} from './gs-comms-inbound.mjs';
 import {createInitiativeDelivery, deliveryView} from './gs-initiative-delivery.mjs';
 import {createInitiativeCoaching, coachingView, dailyWindowOpen} from './gs-initiative-coaching.mjs';
 import {createInitiativeRoutine} from './gs-initiative-routine.mjs';
+import {createCommunicationsHealth, recordResponseReceipt} from './gs-comms-health.mjs';
 import {creditBinding, observeCredits, creditsView, recordCreditPurchase} from './gs-sms-credits.mjs';
 import {initiativeView, authorizeInitiative, pauseInitiative, hasInitiativeSmsConsent} from './gs-initiative.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
@@ -72,24 +73,27 @@ function mergeSendReceipts(current, outcomes) {
 
 export function createCommunications({authenticate, getToken, gmail, env = process.env, request = fetch, clock = Date.now,
  store = createCommunicationsStore(getToken, {env, request}),
- smsProvider = settings => providerName(settings) === 'textbelt' ? createTextbelt(settings, request) : createClickSend(settings, request)} = {}) {
+ smsProvider = settings => providerName(settings) === 'textbelt' ? createTextbelt(settings, request) : createClickSend(settings, request), requiredRunnerStatus = () => null} = {}) {
  let syncing = null, lastWebhook = 0;
  const deliveries = createInitiativeDelivery({store, dispatch: dispatchMessage, reconcile: syncSms, clock});
  const coaching = createInitiativeCoaching({store, deliveries, clock});
  const routine = createInitiativeRoutine({coaching, deliveries});
  const inbound = createTextbeltInbound({store, gmail, env, clock});
- async function syncTextbelt(current) {
+ const health = createCommunicationsHealth({store, gmail, env, clock, syncSms, requiredRunnerStatus,
+  drainRelays: () => inbound.drainRelays({limit: 3}), dispatch: dispatchMessage});
+ async function syncTextbelt(current, options = {}) {
   const sms = current.data.sms;
   if (!sms.apiKey) return {imported: 0, connected: false, provider: 'textbelt', repliesConnected: false};
   const provider = smsProvider(sms);
   let quota = null, quotaObservedAt = null;
-  if (provider.quota) { try { quota = await provider.quota(); quotaObservedAt = new Date(clock()).toISOString(); } catch { /* Preserve the last observed balance as stale evidence. */ } }
+  if (provider.quota && !options.skipQuota) { try { quota = await provider.quota(); quotaObservedAt = new Date(clock()).toISOString(); } catch { /* Preserve the last observed balance as stale evidence. */ } }
   const pending = [...new Set(current.data.messages.flatMap(message => message.receipts || [])
    .filter(receipt => receipt.channel === 'sms' && receipt.provider === 'textbelt' && receipt.id &&
     ['SENDING', 'UNKNOWN', 'ACCEPTED'].includes(receipt.status)).map(receipt => receipt.id))].sort();
   const cursor = current.data.textbeltReceiptCursor || '';
   const ordered = [...pending.filter(id => id > cursor), ...pending.filter(id => id <= cursor)], updates = [];
-  for (const id of ordered.slice(0, 20)) {
+  const limit = Number.isInteger(options.maxReceipts) ? Math.max(1, Math.min(20, options.maxReceipts)) : 20;
+  for (const id of ordered.slice(0, limit)) {
    try { updates.push(await provider.receipt(id)); } catch { /* Retain the last known evidence; never resend. */ }
   }
   await store.update(data => {
@@ -103,16 +107,16 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
      Object.assign(receipt, {status: row.status, providerStatusCode: row.providerStatusCode, verifiedAt: at()}); changed = true;
     }
    }
-   if (ordered.length > 20) { data.textbeltReceiptCursor = ordered[19]; changed = true; }
+   if (ordered.length > limit) { data.textbeltReceiptCursor = ordered[limit - 1]; changed = true; }
    return changed ? data : null;
   });
   return {imported: 0, connected: true, provider: 'textbelt', repliesConnected: true,
-   receiptsChecked: updates.length, receiptsUnconfirmed: Math.min(20, ordered.length) - updates.length};
+   receiptsChecked: updates.length, receiptsUnconfirmed: Math.min(limit, ordered.length) - updates.length};
  }
- async function syncSms(requiredProvider = null) {
+ async function syncSms(requiredProvider = null, options = {}) {
   const current = await store.read(), sms = current.data.sms;
   if (requiredProvider && providerName(sms) !== requiredProvider) return {imported: 0, connected: false};
-  if (providerName(sms) === 'textbelt') return syncTextbelt(current);
+  if (providerName(sms) === 'textbelt') return syncTextbelt(current, options);
   if (!sms.username || !sms.apiKey || !sms.from) return {imported: 0, connected: false};
   const account = digest({username: sms.username, from: sms.from});
   const previous = current.data.smsSync?.account === account ? current.data.smsSync : null;
@@ -342,10 +346,16 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     if (!Number.isSafeInteger(before) || before < 0 || before > current.data.messages.length) fail(400, 'invalid_message_page');
     return json(res, 200, {...safeView(current.data, before), rev: current.rev, mailbox: GS_MAILBOX,
      emailConnected: await gmail.isConfigured(), cloudEvents: 'owner-authenticated', version: 1.7,
-     replyRouting: {mode: 'email-preferred', relayConfigured: Boolean(replyInbox(env)), monitorExecution: 'external-event-watch'}});
+     health: current.data.health || null,
+     replyRouting: {mode: 'match-incoming-channel', inbox: replyInbox(env), relayConfigured: Boolean(replyInbox(env)), monitorExecution: 'external-event-watch',
+      smsAttachments: 'unsupported', replyCompletion: 'native-or-operator-recorded-provider-receipt'}});
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
+   if (url.pathname === '/api/gs-comms/reply-receipt') {
+    const result = await store.update(data => recordResponseReceipt(data, input, clock()) ? data : null);
+    return json(res, 200, {saved: true, rev: result.rev});
+   }
    if (url.pathname === '/api/gs-comms/credits/purchase') {
     const saved = await store.update(data => recordCreditPurchase(data, input, new Date(clock()).toISOString()) ? data : null);
     return json(res, 200, {credits: creditsView(saved.data), rev: saved.rev, saved: true});
@@ -443,5 +453,5 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     {error: error instanceof CommandError || error instanceof SmsError ? error.message : 'communications_unavailable'});
   }
  }
- return {route, syncSms, runDueInitiative: routine.tick};
+ return {route, syncSms, runDueInitiative: routine.tick, runHealthCheck: health.tick, healthStatus: health.status};
 }

@@ -58,8 +58,21 @@ function renderMessages() {
      .filter(Boolean).join(' · ');
    line.textContent = [receipt.recipient, receipt.channel === 'smtp' ? 'email to text' : receipt.channel, status, detail].filter(Boolean).join(' · '); card.append(line);
   }
+  for (const response of message.assistantResponses || []) {
+   const line = document.createElement('p'); line.className = 'receipt';
+   line.textContent = response.status === 'NO_REPLY_REQUIRED' ? 'Recorded: no reply required · ' + response.reason :
+    'Response sent via ' + response.channel + ' · ' + new Date(response.sentAt).toLocaleString() + ' · ' +
+     (response.source === 'native-communications-receipt' ? 'native receipt checked' : 'provider receipt recorded by operator');
+   card.append(line);
+  }
   root.append(card);
  }
+ const select = $('#reply-receipt').elements.inboundId, chosen = select.value; select.replaceChildren();
+ for (const message of state.messages.filter(m => m.direction === 'incoming' && m.source === 'sms')) {
+  const option = document.createElement('option'); option.value = message.id;
+  option.textContent = message.subject + ' · ' + new Date(message.at).toLocaleString(); select.append(option);
+ }
+ if ([...select.options].some(o => o.value === chosen)) select.value = chosen;
  $('#older').hidden = state.nextBefore === null;
 }
 function renderSettings() {
@@ -109,7 +122,7 @@ async function checkMailConnection(epoch) {
 function replyExplanation() {
  const initiative = state.contacts.levi ? ' Authorized Initiative replies use the same forwarding route. Agent response time is separate from delivery.' : '';
  if (state.sms.provider !== 'textbelt') return 'Check replies retrieves messages and delivery receipts from your connected providers.' + initiative;
- if (emailRepliesReady()) return 'New SMS replies are saved here and forwarded for a response. Email is preferred; SMS stays available. Replies work on messages sent after this update.' + initiative;
+ if (emailRepliesReady()) return 'New SMS replies are saved here and forwarded for a response. Ordinary replies follow the incoming channel unless you choose otherwise. SMS accepts text; send voice attachments by email.' + initiative;
  if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding ' +
   (mailConnection === null ? 'is being checked' : 'needs a verified connection') + '. Replies work on messages sent after this update.' + initiative;
  return 'SMS reply setup is needed. Check replies can still check delivery receipts and email replies.' + initiative;
@@ -125,6 +138,7 @@ async function load({settings = true} = {}) {
  const textbelt = state.sms.provider === 'textbelt', compose = $('#compose').elements;
  compose.smtp.disabled = textbelt; if (textbelt) compose.smtp.checked = false;
  $('#sms-reply-help').hidden = textbelt;
+ $('#email-reply-help').textContent = state.replyRouting?.inbox ? 'Email replies and voice attachments can be sent to ' + state.replyRouting.inbox + '. SMS accepts text only.' : 'A monitored reply inbox is not configured. SMS accepts text only.';
  $('#sync').textContent = 'Check replies';
  keyEditor.update(state); if (settings) renderSettings(); renderMessages(); targets();
  // A provider outage must not disable the independent SMS/app composer.
@@ -200,5 +214,13 @@ $('#new-message').addEventListener('click', () => {
  if (busy) return;
  pending = null; $('#compose').elements.text.value = ''; targets();
  notice('New message. Earlier sends and their receipts remain in your inbox.');
+});
+$('#reply-receipt').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+ const fields = event.target.elements;
+ await api('/reply-receipt', Object.fromEntries(['inboundId', 'provider', 'channel', 'messageId', 'sentAt', 'reason'].map(key => [key, fields[key].value])));
+ await load({settings: false}); notice('Actual response receipt recorded. No message was sent.');
+}); });
+$('#reply-receipt').elements.provider.addEventListener('change', event => {
+ if (event.target.value === 'agentmail') $('#reply-receipt').elements.channel.value = 'email';
 });
 run(async () => { await load(); notice('Saved messages loaded.'); });

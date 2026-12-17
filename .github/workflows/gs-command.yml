@@ -81,6 +81,7 @@ jobs:
       - run: node tools-home/tools/command-center/tests/communications.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
+          GS_COMMS_PROOF_DIR: /tmp/gs-comms-browser
       - run: node tools-home/tools/command-center/tests/owner-mail.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
@@ -124,6 +125,7 @@ jobs:
             /tmp/gs-performance-browser/
             /tmp/gs-performance-api-browser/
             /tmp/gs-performance-cockpit-browser/
+            /tmp/gs-comms-browser/
           retention-days: 30
   board-delivery:
     needs: [changes, test]
