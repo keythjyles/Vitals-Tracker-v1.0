@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1154,
+  "revision": 1155,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39119,7 +39119,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-17T15:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261217-153700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -39139,7 +39139,95 @@
         "through": "2026-12-17T15:38:47Z",
         "complete": true
       },
-      "scope": "Existing accessible release monitor; no new community window; preserve all holds and existing owners."
+      "scope": "Existing accessible release monitor; no new community window; preserve all holds and existing owners.",
+      "result": "Accessible release monitor completed; 15 disabled drafts / 31 pending destinations; zero enabled pending and zero registered approvals. No new community window. Native binding and later foreground reconciliation remain unresolved.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-12T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "approvalCount": 0,
+        "heldUuidMatch": true,
+        "allIgAutoPublishFalse": true,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "lastReconciledBaseline": {
+          "replies": 207,
+          "likes": 413,
+          "invitations": 5460,
+          "cutoff": "2026-12-15T05:20:20.278Z",
+          "blob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff"
+        },
+        "laterForeground": "UNRECONCILED",
+        "email": "NO_DUPLICATE"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "94bc305d0186d402f5424a91d2ffe177e1424d12",
+          "job": 154437412455,
+          "rev": "01662d6231e61e50000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "sourceBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "sharedOperations": "2652 text elements read; write/Trash unobserved"
+      },
+      "recovery": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "latestNativeRun": "0903ee81-86a0-832f-a451-a33bbf775e7a",
+        "dispatch": "NONE"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null,
+        "observations": [
+          "Unbounded registry/state projection caused truncation; use bounded typed projections.",
+          "Docs selector with trailing whitespace returned HTTP400; exact tabs(tabProperties,documentTab(body(content))) returned 2652 text elements; isolate source read errors."
+        ],
+        "independentReview": "NOT_PERFORMED",
+        "rollout": "NONE"
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261217-153700",
+        "commit": "50b72da8a271d359c5b17d45fd5de1e0e6f81116",
+        "blob": "82567d5aa1d2b32f654f266037d8b07558219310",
+        "workflowRun": 50091740876,
+        "status": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator resolve native control and prior recovery; original foreground reconcile later community receipts and delivery. Preserve existing holds and ownership."
     }
   },
   "dispatches": {
