@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 223,
+  "revision": 224,
   "activeChange": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2483,7 +2483,7 @@
       "problemRef": "Same actual stale08:47CT Facebook auth failure and December10 Metricool observations; final corrected exact9-file candidate and independent findings retained",
       "observedAt": "2026-12-17T16:38:21.827Z",
       "leaseUntil": "2026-12-17T18:38:21.827Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -2515,6 +2515,28 @@
             "manifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
             "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#manifest",
             "scope": "Final89d5 independently reconstructed;25focused+4adversarial PASS, full700 and samephone3203901440 PASS; signed review receipt pending before canary."
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-17T16:40:38.652Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/grid_reviewer",
+              "sha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+              "result": "PASS",
+              "reviewRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_INDEPENDENT_REVIEW_20261217_313DA3F8.json@5dedf4bfab69da1937f2872ae8ceedaa2941aa9c",
+              "limits": [],
+              "outsideScopeLimitsRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_INDEPENDENT_REVIEW_20261217_313DA3F8.json#remainingLimits"
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+              "evidenceRef": "Exact final700service+25focused+4independent, same-version320/390/1440browser PASS; root independently read back all9 immutable e091 files equal reviewed local bytes."
+            },
+            "canaryTarget": "Exact PR145 e0913e8ccb6d1180d61c51cb5b7bb72bc096c635 isolated fixture tests and existing hosted workflows; no actual Meta calls",
+            "effectIntentRef": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8-CANARY-E091: verify final exact-head CI/local representative source-failure cases; mark PR ready; merge only after all4 checks then separately saved targeted runtime intent. No provider/OAuth/config mutation."
           }
         }
       ],
