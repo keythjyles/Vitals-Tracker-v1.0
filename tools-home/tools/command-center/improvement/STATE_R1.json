@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 224,
+  "revision": 225,
   "activeChange": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2483,7 +2483,7 @@
       "problemRef": "Same actual stale08:47CT Facebook auth failure and December10 Metricool observations; final corrected exact9-file candidate and independent findings retained",
       "observedAt": "2026-12-17T16:38:21.827Z",
       "leaseUntil": "2026-12-17T18:38:21.827Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -2537,6 +2537,18 @@
             },
             "canaryTarget": "Exact PR145 e0913e8ccb6d1180d61c51cb5b7bb72bc096c635 isolated fixture tests and existing hosted workflows; no actual Meta calls",
             "effectIntentRef": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8-CANARY-E091: verify final exact-head CI/local representative source-failure cases; mark PR ready; merge only after all4 checks then separately saved targeted runtime intent. No provider/OAuth/config mutation."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-17T16:58:18.774Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+            "readbackRef": "ExactPR145 e091/tree62085 all9 remote file contents equal reviewed89d5; signed exact review5dedf4bf + independent commitbinding eb3ad81c; currentmainbase23cc unchanged and clean/mergeable.",
+            "executionRef": "Exact-head all4 SUCCESS: Command50103505087,Studio50103505125 latest retriedjob154493194958,Lyric50103505122,Clip50103505167; originalStudio15min dependency cancellation154481100577 preserved in CI recovery af7b37f1. Local700/29independent and actual3203901440phone PASS; post-intent source canary cases PASS.",
+            "effectIntentRef": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8-MERGE-E091-ONCE: merge ONLY PR145 expected e091 [skip render], verify exactmain tree62085 and allmainCI; verify GS automatic commit_ignored and no matching pending/live deploy, then exactlyONE targeted existing srv-dberk21srm7s73d4kqr0. Preserve1instance512MiB/$7/allconfigs/credentials/nativebytes. Actual same-scope Meta renewal separately saved c8f4c644; no new permission or fresh-data assumption."
           }
         }
       ],
