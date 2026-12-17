@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 207,
+  "revision": 208,
   "activeChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2257,7 +2257,7 @@
       "problemRef": "GS-KEYTHCHAT-CARRIER-FAILURE-20261216-13C33E33 plus independently reproduced email-channel mismatch, manual-only health checks and stalled shared dependency risk.",
       "observedAt": "2026-12-17T03:39:27.533Z",
       "leaseUntil": "2026-12-17T04:39:27.534Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -2312,6 +2312,18 @@
             },
             "canaryTarget": "Same existing GS service srv-dberk21srm7s73d4kqr0 and PersonalAgentMailWatch6aeb6c867c488191be4f69c8225abd43. Exact main CI before deliberate same-service deployment; current-day original failure alerts and signed existing-watch recovery only. No participant contact today, failed SMSretry, new worker/schedule/plan/keys.",
             "effectIntentRef": "Exact manifest.acceptance+rollback and private KeythChat_Routine_Repair_R1.json reliabilityRepair.canaryIntent, existing continuity journal dailySENT barrier. Merge PR144 with [skip render]; reread unchanged watch baseline, change prompt only, verify14stablefields, deliberately deploy only exact tested GS main. Verify native deploy/alerts/repair relay/watch run, response receipt bookkeeping and dedup nexttick before remaining coordinator/health/notify settings."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-17T04:31:38.047Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "f5704a96fa60cef960ac2aef8698b510d8145a8df5c149ea0dee5f9b65d82057",
+            "readbackRef": "Same exact23ccbed0dffd343bcee01414c88c49c2e63b09e7 LIVE dep-dchm8240916s73dppgtg04:26:06Z; actual HTTPhealth200 with honest carrierdegraded and household/healthsuccessful; exact storedwatch prompt871b9e.../14stable independently verified canary-config-readback-review.json SHA6a1bf14d339d4b597404a37f4d28bc5ff061a2a3d50dbab15063697aa89264e8; actual matching Voila/corrective native response receipt saved via new UI without new send.",
+            "executionRef": "Actual original SMS_FAILED incident detected04:26:11Z, ONE owner alertSMS DELIVERED native12991797481583011, ONE owneremail nativeGmail1a282403e6a33e95 receivedprimary1a28240479ea5f9a (authenticated nativeSPAM; exactmessage moved to INBOX/UNREAD and readback verified without filter/resend). ONE signed repair relay native1a282406680b4198 actuallyreceived04:26:29Z in existing monitoredwatch; actual eventwatch515972d8-6af8-832b-8710-edadd10472ac started04:26:35 and completed04:30:37. Latest native result source-bound existingfailure/actualemailSent/supportSent/no duplicate; original providerfailure staysOPEN. Private reliability-native-canary.json and watch-health-canary-native-result.json.",
+            "effectIntentRef": "Roll out remaining exact reviewed coordinator promptb531535c97b38775db4a018fc67af5fdc634b289f31e1e90d2adfefbb443187f after fresh currentbaselinecheck, verify14stablefields. On same GS Render service only set HTTPhealthCheckPath /health/keythchat and notifyOnFail notify (Only failure notifications) using actual UI; current workspace Email destination verified. Preserve plan0.5c-512mb/1instance/env/keys/owners/schedules. Verify native settingsreadback, later ordinary tick/dedup and independent exact livecheck before VERIFIED. No deliberate outage, participantcontact or carrier SMSretry."
           }
         }
       ],
