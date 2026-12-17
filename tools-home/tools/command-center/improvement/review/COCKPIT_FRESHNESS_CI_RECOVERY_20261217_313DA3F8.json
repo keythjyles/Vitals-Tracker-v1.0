@@ -1,0 +1,11 @@
+{
+  "schema": "GS-Cockpit-Hosted-Canary-Recovery-1",
+  "actor": "GS-A0-20261216T023657000Z-313DA3F8",
+  "commit": "e0913e8ccb6d1180d61c51cb5b7bb72bc096c635",
+  "originalRunId": 50103505125,
+  "originalJobId": 154481100577,
+  "result": "CANCELLED_AT_15_MINUTE_LIMIT_DURING_APT_PACKAGE_DOWNLOAD",
+  "evidence": "Actual final job log downloads Ubuntu ffmpeg dependencies from16:38:48 to16:53:49 at slow transfer rate; cancellation at dependency63 before npm/browser/app tests. Other3 exact-head required workflows SUCCESS. Latest jobs query confirms only original completed cancelled job, no pending/rerun attempt.",
+  "intentRef": "COCKPIT_FRESHNESS_HOSTED_CANARY_20261217_313DA3F8.json@3f0fad862db24708a8a0e0e127d1091657d4a856",
+  "nextEffect": "RERUN_ONLY_JOB_154481100577_ONCE; same unchanged exact head. Inspect actual new attempt/job and final outcome; no automatic retry on uncertain tool result, no test/source weakening, no runtime/provider effect."
+}
