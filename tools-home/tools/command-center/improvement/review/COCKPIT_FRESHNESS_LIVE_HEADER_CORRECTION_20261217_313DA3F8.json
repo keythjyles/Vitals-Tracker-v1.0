@@ -1,0 +1,17 @@
+{
+  "schema": "GS-Cockpit-Live-Correction-1",
+  "actor": "GS-A0-20261216T023657000Z-313DA3F8",
+  "changeId": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+  "originalReviewedManifest": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+  "liveCommit": "50e01dd64c55f58c5776aba48d7ec65fbcae72cd",
+  "liveDeploy": "dep-dci1bmi9lscs73b21t5g",
+  "observed": {
+    "initialLoad": "Facebook auth error/old perplatform dates correctly displayed;304rows retained.",
+    "manualBusy": "Explicit Refresh showed Refreshing… Checking source status, disabledtrue/ariaBusytrue.",
+    "manualResult": "Sign in again to refresh Facebook, despite a valid owner checkpoint GET."
+  },
+  "reproduction": "gs-command-auth.mjs authenticate requires same Origin and x-gs-command1 for cookie-authenticated writes. New refresh controller omitted that existing header; route rejected before invoking Facebook source. Mock provider/unit/browser tests had missed this production auth boundary.",
+  "effect": "No authorized Facebook collection was performed by that denied POST. Existing CSRF/auth guard remains effective; last good data/grants preserved.",
+  "correctionIntent": "In the original actor's current ROLLOUT, forward-fix caller to send existing x-gs-command1 header. Add actual CommandAuth+PerformanceExtra cookie/origin integration regression and browser fixture guard, independently review exact correction/hash and current effective source manifest, all applicable CI and exact targeted deployment. Preserve original89d5/50e failure and immutable plan as history, not a claim of live authenticated success. No security weakening/new scopes/schedules/resources/native changes.",
+  "outsideLimits": "Meta developer account actual ConfirmAccount gate and oldIGMetricool rows remain OPEN; source restoration not claimed."
+}
