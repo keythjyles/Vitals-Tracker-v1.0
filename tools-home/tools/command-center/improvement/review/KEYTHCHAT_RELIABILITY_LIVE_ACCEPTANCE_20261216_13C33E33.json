@@ -1,0 +1,296 @@
+{
+  "schema": "GS-KeythChat-Reliability-Actual-Rollout-Independent-Review-1",
+  "reviewer": "/root/keythchat_review",
+  "reviewedAtUtc": "2026-12-17T04:41:51.602Z",
+  "verdict": "PASS_BOUNDED_LIVE_RELIABILITY_ACCEPTANCE",
+  "scope": "Exact reviewed source/configuration, same-service deployment, one genuine failed-SMS health incident, native owner alerts, real recovery relay/watch handling, actual no-send reply recording and deduplication through one ordinary post-config-restart tick. This is not final carrier resolution or universal end-to-end availability.",
+  "candidate": {
+    "sourceSha256": "c09221b6821e7a6cab37ab9ee9a5f58328d10a710b67988be354fdf611813e19",
+    "aggregateSha256": "f5704a96fa60cef960ac2aef8698b510d8145a8df5c149ea0dee5f9b65d82057",
+    "reviewedPrCommit": "98da787f9ab27e4c28f062f69cbac84ce1b7e91f",
+    "deployedMainCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "tree": "d989fba8eaf53f8f8c0f59404cd588553d0dad9c",
+    "exactReviewedTree": true,
+    "hashRule": "SHA256 of UTF-8 Python json.dumps(object, sort_keys=True, separators=(',', ':')); source object manifest.after.source; aggregate object manifest.after."
+  },
+  "deployment": {
+    "result": "PASS",
+    "method": "Independent connected Render.get_service/get_deploy and GitHub exact main Git commit/workflow reads.",
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "workspaceSelection": "Request-scoped original GS workspace from existing authorized project context; session compatibility fallback was unset and no workspace selection mutation occurred.",
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "deployId": "dep-dchmbggn74is73a9mo20",
+    "status": "live",
+    "finishedAt": "2026-12-17T04:32:42.004018Z",
+    "trigger": "service_updated",
+    "commit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "healthCheckPath": "/health/keythchat",
+    "notifyOnFail": "notify",
+    "plan": "0.5c-512mb",
+    "numInstances": 1,
+    "serviceNotSuspended": true,
+    "mainWorkflows": [
+      {
+        "id": 49975002255,
+        "name": "LyricLock independent acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49975002905,
+        "name": "GS Studio checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49975002942,
+        "name": "ClipLock cutter checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49975002311,
+        "name": "GS Command regression",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "settingBoundary": "Native service getter confirms health path/failure notify flag and unchanged existing one-instance 0.5c-512mb plan. Workspace Email destination/Only failure UI was observed by creator; reviewer did not independently reopen that settings page or cause an outage notification."
+  },
+  "promptReadback": {
+    "result": "PASS",
+    "evidence": "actual-rollout-prompt-readback-review.json",
+    "targets": [
+      {
+        "id": "6aeb6c867c488191be4f69c8225abd43",
+        "actualSha256": "871b9efb08ab19f65c078c70722b4b1d2f31de016b634250b001328d7efef193",
+        "providerUpdatedAt": "2026-12-17T04:30:39.104999+00:00",
+        "stableFieldsUnchanged": 14
+      },
+      {
+        "id": "6b0d936a65a48191bdf9d232a41e426e",
+        "actualSha256": "b531535c97b38775db4a018fc67af5fdc634b289f31e1e90d2adfefbb443187f",
+        "providerUpdatedAt": "2026-12-17T04:32:07.657999+00:00",
+        "stableFieldsUnchanged": 14
+      }
+    ],
+    "method": "Independent automations.peek; exact strings and14 exposed stable fields per target compared to reviewed candidate before/after, original baseline and creator actual snapshots.",
+    "notExposed": [
+      "model",
+      "reasoning_effort",
+      "subscription_triggers",
+      "team_trigger_sha256"
+    ],
+    "noHiddenTriggerStateClaim": true
+  },
+  "browserReadback": {
+    "method": "Own CUA tabs, visible DOM text from source-observed safe authenticated GETs; no raw key/settings secrets, sends, Prepare/Claim/Deliver, reconciliation or mutation.",
+    "firstJournal": {
+      "observedAtUtc": "2026-12-17T04:36:43.717Z",
+      "rev": "01662cce3e2db280000000338214c31",
+      "savedMessages": 65,
+      "nextBefore": null,
+      "monitorEpoch": "2026-12-17T04:26:04.931Z",
+      "lastCheckAt": "2026-12-17T04:33:14.940Z"
+    },
+    "ordinaryPostRestartTick": {
+      "result": "PASS",
+      "observedAtUtc": "2026-12-17T04:39:29.306Z",
+      "processCreatedAt": "2026-12-17T04:32:36.684Z",
+      "sameProcessAsEarlierPublicHealth": true,
+      "lastStartedAt": "2026-12-17T04:38:11.776Z",
+      "lastCompletedAt": "2026-12-17T04:38:16.483Z",
+      "householdCompletedAt": "2026-12-17T04:38:12.494Z",
+      "householdFailed": false,
+      "communicationsHealthFailed": false,
+      "error": null,
+      "status": "degraded",
+      "openIncidents": 1,
+      "rev": "01662ccf5a96af30000000338214c31",
+      "lastCheckAt": "2026-12-17T04:38:13.908Z",
+      "monitorEpoch": "2026-12-17T04:26:04.931Z",
+      "savedMessages": 65,
+      "nextBefore": null,
+      "messageIdsAdded": [],
+      "sameIncidentCount": 1,
+      "sameOriginalOwnerAlerts": 2,
+      "sameOriginalRepairRelays": 1
+    },
+    "sourceUrls": [
+      "https://gs-previewlock-api.onrender.com/api/gs-comms",
+      "https://gs-previewlock-api.onrender.com/api/gs-comms/initiative/tasks",
+      "https://gs-previewlock-api.onrender.com/health/keythchat"
+    ],
+    "httpBoundary": "Reviewer observed actual rendered JSON and native live health-check deploy state; public endpoint HTTP status was not independently extracted from browser network metadata. Creator's passive public GET observed200. No secret-bearing fetch/evaluate or hidden browser state was used."
+  },
+  "incident": {
+    "id": "comms-health-23b3adad01eeb042b78a3a3b9ac7e21e",
+    "kind": "SMS_FAILED",
+    "observedAt": "2026-12-17T04:26:11.389Z",
+    "status": "OPEN",
+    "sourceMessageId": "initiative-send-1e6b093c145942f42935d2f6bef6cc3add4fecfb",
+    "originalNativeSmsId": "47101797472151751",
+    "originalStatus": "FAILED",
+    "originalTask": "initiative-daily-levi-2026-12-16",
+    "originalTaskAttempt": 1,
+    "totalSavedTasks": 5,
+    "originalDailySmsCount": 1,
+    "additionalParticipantSms": 0,
+    "recoveryLabelBoundary": "QUEUED_EXISTING_WATCH remains an internal queued label; actual matching relay and completed native watch run independently establish this canary handling. Carrier cause remains open."
+  },
+  "ownerAlerts": {
+    "result": "PASS_NATIVE_OUTCOMES",
+    "sms": {
+      "appMessageId": "comms-health-23b3adad01eeb042b78a3a3b9ac7e21e-sms",
+      "createdAt": "2026-12-17T04:26:21.180Z",
+      "nativeId": "12991797481583011",
+      "appStatus": "DELIVERED",
+      "verifiedAt": "2026-12-17T04:28:08.767Z",
+      "independentDirectProviderStatus": {
+        "source": "https://textbelt.com/status/12991797481583011",
+        "observedAtUtc": "2026-12-17T04:37:08.751Z",
+        "success": true,
+        "status": "DELIVERED"
+      }
+    },
+    "email": {
+      "appMessageId": "comms-health-23b3adad01eeb042b78a3a3b9ac7e21e-email",
+      "createdAt": "2026-12-17T04:26:15.604Z",
+      "senderGmailNativeId": "1a282403e6a33e95",
+      "recipientGmailId": "1a28240479ea5f9a",
+      "recipientRfcMessageId": "<CAKNRmXLQo0Xq2ZDwVM4K4yTA9Z4N8W_dc5qnoN3GuQwtAFajqw@mail.gmail.com>",
+      "currentLabels": [
+        "UNREAD",
+        "CATEGORY_PERSONAL",
+        "INBOX"
+      ],
+      "isRead": false,
+      "authentication": {
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass"
+      },
+      "readMethod": "Independent primary-owner Gmail.read_email full; sender, subject/incident reference and authentication checked.",
+      "spamBoundary": "Creator's before snapshot shows SPAM; actual independent current read is INBOX+UNREAD. Only this message was recovered by creator; no filter/resend performed by reviewer. Future inbox placement is not guaranteed."
+    }
+  },
+  "repairWatch": {
+    "result": {
+      "run_id": "515972d8-6af8-832b-8710-edadd10472ac",
+      "created_at": "2026-12-17T04:30:37.218636Z",
+      "scheduled_for": "2026-12-17T04:26:33.554663Z",
+      "completed_at": "2026-12-17T04:30:37.378862Z",
+      "content_text": "The alert matched Levi\u2019s previously reported failed text. I verified that his email and the carrier support request were already sent. Your alert text was delivered, and the alert email is now in your Inbox. The carrier investigation remains open. No duplicate messages were sent.",
+      "content_truncated": false,
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6b1dc3ec-1b6c-83ea-bd4f-05b68e0de257"
+      },
+      "is_unread": true,
+      "requires_user_action": false,
+      "is_failure_message": false
+    },
+    "relaySenderAppGmailId": "1a282406680b4198",
+    "relayOperationId": "comms-health-23b3adad01eeb042b78a3a3b9ac7e21e-repair",
+    "relayAppStatus": "ACCEPTED",
+    "receivedThreadId": "23c8fe6d-3ba8-467e-a892-5e60117154c5",
+    "receivedNativeMessageId": "<CAKNRmXLtHCEHnWvpiF-FNqPu5Tv3rYVBryRF3Gzm-Qg5Paw5hg@mail.gmail.com>",
+    "messageCount": 1,
+    "sourceMarker": "GS-COMMS-HEALTH-1",
+    "sourceBinding": "Independent AgentMail full thread matches original GS sender, exact incident/source-message IDs and native private incident. AgentMail exposes no authentication headers here; source-auth pass in private reconciliation is the actor's recorded check, not a new reviewer header-verification claim.",
+    "run": {
+      "id": "515972d8-6af8-832b-8710-edadd10472ac",
+      "recorded_status": "completed",
+      "scheduled_for": "2026-12-17T04:26:33.554663Z",
+      "started_at": "2026-12-17T04:26:35.025025Z",
+      "completed_at": "2026-12-17T04:30:37.378862Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6b1dc3ec-1b6c-83ea-bd4f-05b68e0de257"
+      }
+    },
+    "interpretation": "The genuine existing watch started and completed handling this health incident, verified prior participant email/support trace and did not send another message. This proves this actual recovery case, not every future worker action or new SMS conversation."
+  },
+  "replyReceipt": {
+    "result": "PASS_ACTUAL_RECORDED_BINDING",
+    "inboundId": "textbelt-reply-ac7e337c29d82dba34e12b8dbeb3811af289b5da8ce8b09c334f2a48c7408a81",
+    "recordId": "102690f961d127649d079ce7a9448cab",
+    "provider": "gs-comms",
+    "channel": "sms",
+    "status": "RECORDED_SENT",
+    "messageId": "gs-comms-1d516f06-fd5a-4dbf-ba45-6ecf38bee521",
+    "nativeId": "33751797477840072",
+    "nativeSmsStatus": "DELIVERED",
+    "sentAt": "2026-12-17T03:23:57.541Z",
+    "recordedAt": "2026-12-17T04:27:58.496Z",
+    "source": "native-communications-receipt",
+    "recordedBy": "authenticated-operator",
+    "noNewSendEvidence": "Actual app record binds the previously existing corrective send/native delivery; source-reviewed bookkeeping route calls no provider. Current complete journal and post-restart comparison contain no replacement message/native ID. Reviewer did not click the UI save."
+  },
+  "participantEmailBarrier": {
+    "result": "PASS_OBSERVED_NO_DUPLICATE",
+    "inboxId": "keythjyles2@agentmail.to",
+    "threadId": "0a99af6c-edc5-47dc-a1b5-2a50df5dc688",
+    "messageCount": 1,
+    "oneOriginalSentNativeId": "<010001a281ef3efb-459cccf7-3955-414b-b389-cc6ca55e61f9-000000@email.amazonses.com>",
+    "sentAt": "2026-12-17T02:57:49.564Z",
+    "labels": [
+      "sent",
+      "keythchat-levi",
+      "keythchat-email-continuity-20261216-13c33e33"
+    ],
+    "readMethod": "Independent AgentMail full original thread; exactly one original Sent message, no participant reply/new send in that thread. Native watch result reports prior-email guard observed. Local continuity journal retains same canonical Dec16 SENT daily key and matching original receipt.",
+    "journalProviderBoundary": "Creator-materialized current journalv6 was inspected locally; this reviewer did not refetch a separate live Library version or write/merge it.",
+    "causalityBoundary": "Canary occurred outside routine contact window and with existing SENT barrier. No duplicate was observed; this does not isolate every gate causally or establish a future eligible unattended fallback send."
+  },
+  "acceptanceAssessment": {
+    "result": "PASS_FOR_ORIGINAL_BOUNDED_CORE_RELIABILITY_SCOPE",
+    "criteria": [
+      {
+        "item": "Exact source/config plus meaningful tests/PR/main CI",
+        "result": "PASS"
+      },
+      {
+        "item": "Same existing exact deployed service, real heartbeat/incident/owner alerts/one relay and no participant retry/duplicate",
+        "result": "PASS"
+      },
+      {
+        "item": "Actual existing eventwatch health case handling with preserved no-send guards",
+        "result": "PASS_FOR_THIS_CANARY"
+      },
+      {
+        "item": "Actual authenticated response receipt binding with no new send",
+        "result": "PASS"
+      },
+      {
+        "item": "Exact two prompts/stable settings and same-service health/failure notify readback without plan/instance increase",
+        "result": "PASS_WITH_DESTINATION_READBACK_BOUNDARY"
+      },
+      {
+        "item": "Unresolved carrier/media/private Gemini and later execution limits preserved",
+        "result": "OPEN_LIMITS_RETAINED"
+      }
+    ],
+    "overallUserGoal": "NOT DECLARED FULLY COMPLETE. Current carrier investigation and separately listed capability/future-execution limits remain open; no weakening of original criteria or deferred owner-delivery helper used."
+  },
+  "remainingLimits": [
+    "Original participant SMS delivery failed and provider cause/support response remains unresolved; no retry or new native ID authorized by this review.",
+    "Ordinary future incoming-SMS channel response adoption and scheduled eligible email fallback execution are not yet observed. The old owner corrective SMS was sent by GS00 and then recorded; it is not proof of an automatic new-SMS reply.",
+    "Physical Android display/reading, owner alert human reading, participant email delivery/reading/reply and future uptime/latency remain unobserved.",
+    "Actual Render outage-triggered restart and outage Email delivery remain untested; service config and documented contract are not a fault-injection result.",
+    "SMS MMS/MP3 intake remains unsupported and no missing audio was fabricated.",
+    "Gemini private Tasks/session operability remains unestablished. Creator observed a one-off public health task HTTP200; that proves only the stated public read, not private operation, recurring schedule, durable worker or bypass of prior POLICY_DECISION_DENY.",
+    "Daily coordinator future adoption and all future provider behavior remain separate actual-run evidence; existing unresolved limits must remain in the DAILY autonomy report."
+  ],
+  "evidenceFiles": [
+    "actual-rollout-native-independent-evidence.json",
+    "actual-rollout-prompt-readback-review.json",
+    "actual-rollout-watch-independent.json",
+    "actual-rollout-coordinator-independent.json",
+    "reliability-independent-review.json",
+    "reliability-canary-review.json"
+  ],
+  "reviewerActions": "Read-only connected Render/GitHub/Automations/AgentMail/Gmail retrieval, own-tab safe GET/DOM reads and private review artifact writes. Root browser tabs preserved. No sends, label changes, source/config edits, deployment, extra reconciliation, new worker/schedule/spend or competing global claim.",
+  "attestation": "I independently verified the exact deployed source tree, actual stored two-prompt configuration and28 exposed stable-field comparisons, current service settings, genuine native alert/relay/watch evidence, previous actual response binding, and unchanged effects through one ordinary tick after the configuration-triggered restart. Bounded core rollout acceptance PASS. I do not attest any unobserved provider resolution, outage notification, future message adoption, private Gemini operation, physical handset display or universal end-to-end completion.",
+  "reviewPayloadSha256": "dd6f41279512b9956d9722d7da75e53afc8378546c4df4c5156b1d1fd638ba7e"
+}
