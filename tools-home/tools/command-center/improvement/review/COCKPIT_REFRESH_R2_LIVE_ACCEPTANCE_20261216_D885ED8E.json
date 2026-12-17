@@ -1,0 +1,104 @@
+{
+  "schema": "GS-Cockpit-Refresh-Live-Acceptance-1",
+  "changeId": "GS-COCKPIT-REFRESH-R2-20261216-D885ED8E",
+  "creatorId": "GS-A0-20261216T173033635Z-D885ED8E",
+  "status": "PREPARED_WAITING_FOR_QUIET_LEGACY_INTERVAL",
+  "sourceCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
+  "sourceTree": "8aaeac49cc1aef584b20c18d619e679fc1ff1a52",
+  "sourceManifestSha256": "565dccc4a4017bfef1ca1fe0227b951556d263288785f16d4c6c784c43de5e49",
+  "independentReviewRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_INDEPENDENT_REVIEW_20261216_D885ED8E.json",
+  "independentReviewSha256": "98452491a5e2e300ca7af592588446b76fd57b61f7aa8da70d990b1489623992",
+  "mainChecks": [
+    {
+      "id": 49965804943,
+      "name": "GS Studio checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49965804879,
+      "name": "LyricLock independent acceptance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49965804949,
+      "name": "ClipLock cutter checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49965804921,
+      "name": "GS Command regression",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "skipRender": {
+    "eventId": "evt-dchl6mss728c73dsu6b0",
+    "atUtc": "2026-12-17T03:13:31.967976Z",
+    "commit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
+    "outcome": "commit_ignored"
+  },
+  "service": {
+    "id": "srv-dberk21srm7s73d4kqr0",
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "plan": "0.5c-512mb",
+    "instances": 1
+  },
+  "quietWindowCheck": {
+    "readAtUtc": "2026-12-17T03:16:42.502Z",
+    "stateUpdatedAtUtc": "2026-12-17T03:13:16.029Z",
+    "lastRunUtc": "2026-12-17T03:13:14.643Z",
+    "nextEligibleUtc": "2026-12-17T03:17:44.427Z",
+    "marginMs": 61925,
+    "readyQuietWindow": false,
+    "sourceStatus": "success",
+    "rows": 304,
+    "latestRuns": [
+      {
+        "runId": "fb_4e7a7618fe351b3fcc62",
+        "source": "facebook_graph:fb_reels_total_plays:v27.0",
+        "forced": false,
+        "executionTimestampUtc": "2026-12-17T03:07:42.433Z",
+        "completionTimestampUtc": "2026-12-17T03:08:11.354Z",
+        "requestCount": 156,
+        "transportRequestCount": 9,
+        "resultStatus": "partial",
+        "errorCategory": null,
+        "insertedSnapshots": 592,
+        "nextEligibleCollectionTimeUtc": "2026-12-17T03:12:42.433Z"
+      },
+      {
+        "runId": "fb_c384b9489b4e3b659bb1",
+        "source": "facebook_graph:fb_reels_total_plays:v27.0",
+        "forced": false,
+        "executionTimestampUtc": "2026-12-17T03:12:44.427Z",
+        "completionTimestampUtc": "2026-12-17T03:13:14.643Z",
+        "requestCount": 155,
+        "transportRequestCount": 9,
+        "resultStatus": "success",
+        "errorCategory": null,
+        "insertedSnapshots": 592,
+        "nextEligibleCollectionTimeUtc": "2026-12-17T03:17:44.427Z"
+      }
+    ]
+  },
+  "deploymentIntent": "Wait for the current legacy collection to finish and nextEligibleUtc to leave at least150seconds for the existing build/handover/drain. Verify main head and absence of an automatic deployment, then trigger the one GS service once, without cache clear, plan or schedule changes. Reconcile an uncertain API response before any retry.",
+  "acceptancePending": [
+    "Exact targeted deployLIVE at reviewed source tree/commit",
+    "Old legacy instance drained; an ordinary source cycle runs with the claim-aware code",
+    "Durable claim readback/owned completion when observable; one normal run, no duplicate overlap, a meaningful last-reading interval",
+    "Current-only storage remains bounded and raw archive stays untouched",
+    "Signed-in live cockpit manual Refresh shows genuine movement/zero/unknown semantics with10/custom/All controls intact",
+    "Healthy lightweight memory and no OOM/unexpected restart"
+  ],
+  "baselineNaturalRecovery": {
+    "atUtc": "2026-12-17T03:03:15.227Z",
+    "facebookNonzeroRows": 8,
+    "sampleGain": 18,
+    "sampleIntervalSeconds": 304.647,
+    "attribution": "Existing ordinary cycle before R2; not caused by this repair."
+  },
+  "preserved": "Manual page refresh, source five-minute cadence,45s provider budget, two durable writes per normal source cycle, latest-only data, original identities/owners/schedules, all original uncertain sends and recent KeythChat/Nextdoor source."
+}
