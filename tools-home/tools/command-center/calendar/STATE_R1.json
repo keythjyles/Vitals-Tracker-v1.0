@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1121,
+  "revision": 1122,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42757,6 +42757,66 @@
         "spending": 0
       },
       "rollback": "Remove only exact note ID with fresh CAS and monotonically increment revision, preserve all claims, cursors, reservations and unrelated notes."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T111853Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "779f5dee-1f6c-8329-96f4-4ab53d8123a7",
+      "observedAt": "2026-12-17T11:18:53Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "89c6912ec86532f519445efbd34084f7c0dc2fe1",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T10:23:26.000Z",
+      "heldLaterSlots": 66,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Retrieved current canonical policy, Methods guide/catalog and four applicable method files. Applied original-claim protection, bounded recovery and no media delivery claim; SHA256 values carried from same-blob evidence, not independently recomputed.",
+      "calendar": {
+        "domains": 5,
+        "returnedInstances": 35,
+        "queries": 5,
+        "nextPages": 0,
+        "scanFrom": "2026-12-14T06:00:00Z",
+        "scanThrough": "2026-12-17T11:18:53Z",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261217",
+        "ownVersion": "\"3594233534592702\"",
+        "ownCursorUnchanged": true,
+        "dailyEvaluation": "Dec17 09:00Z confirmed due without receipt; Dec15/16 remain BLOCKED; coordinator ownership preserved."
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-17T02:13:38.383454Z",
+        "coordinatorRunId": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "dispatch": "WITHHELD: original action-wide RECONCILE barriers; no replacement ID, no invocation.",
+        "directCommand": "Public application endpoint inaccessible via web; verified GitHub fallback; Render status normal Dec17.",
+        "privateRegister": "Shared Operations read 2542 paragraphs; original effect journal not identified in matching recovery excerpts; one invalid Docs field mask corrected; no write attempted to known defective document.",
+        "acknowledgment": "Latest coordinator result acknowledges earlier findings only; new checkpoint acknowledgment unverified."
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 24,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 3740.95,
+        "ledgerCharacters": 2239800,
+        "avoidableOverhead": "Oversized combined projection, repeated retrieval and one invalid Docs field selector reproduced. Engineering native completed 10:34:56Z independently corroborates retrieval output overhead. Do not equate repeated reads with avoidable reads; retain CAS and readback. Actual Work credits unknown.",
+        "newOwnerInterventions": 0,
+        "commercial": "DadX milestone blob ad63f00ecceccd9fe479c310060dde1b9ed5fb14 and commercial milestone 49dcde19a776617ebc2707b821af73201ef89885 unchanged; opportunity ledger 34; no new native acceptance.",
+        "improvementStateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "activeChange": null
+      },
+      "nextCondition": "Existing coordinator/engineering recover original effects and missed daily evaluation; propose compact per-claim immutable receipts and revision index, independent crash/replay/concurrency review; target >=50% fewer full-ledger reads over comparable 25-run window, no added owner interventions. No competing rollout.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Pre-write blob 89c6912ec86532f519445efbd34084f7c0dc2fe1; if reversal necessary remove only this note by fresh CAS while preserving concurrent changes."
     }
   ],
   "targetDispatches": {
