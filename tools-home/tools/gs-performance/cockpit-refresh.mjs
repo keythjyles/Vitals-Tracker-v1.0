@@ -58,7 +58,7 @@ export function createRefresh({request=fetch,clock=Date.now,onBusy=()=>{},onData
    const comparison=before||data;
    onStatus('Refreshing… Requesting Facebook API readings','busy');
    remember(validDate(data.retrievedAtUtc)?data.retrievedAtUtc:new Date(clock()).toISOString());posted=true;
-   const response=await request('/api/gs-performance/widget/refresh',{method:'POST',cache:'no-store',signal:AbortSignal.timeout(90000)});
+   const response=await request('/api/gs-performance/widget/refresh',{method:'POST',headers:{'x-gs-command':'1'},cache:'no-store',signal:AbortSignal.timeout(90000)});
    if(response.status===401||response.status===403){remember(null);posted=false;onSignIn(true);throw Error('Sign in again to refresh Facebook; last good readings kept.');}
    if(!response.ok)throw Error('Facebook refresh could not be confirmed (HTTP '+response.status+').');
    const result=await response.json();
