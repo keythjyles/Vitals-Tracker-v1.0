@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 213,
-  "activeChange": "GS-COCKPIT-FRESHNESS-20261217-313DA3F8",
+  "revision": 218,
+  "activeChange": "GS-COCKPIT-FRESHNESS-R2-20261217-313DA3F8",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -2357,7 +2357,7 @@
       "problemRef": "Owner browser reproduced 08:47CT stale FB observations, live Facebook/status auth_expired/facebook_authorization_required; Refresh only GETs checkpoint and silently repeats label; IG metricool_mcp rows Dec10. Preserve five-platform/FB-default/settings future requirement; first fix refresh.",
       "observedAt": "2026-12-17T16:17:13.309Z",
       "leaseUntil": "2026-12-17T18:17:13.309Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CLOSED_NO_CHANGE",
       "history": [
         {
           "from": "OBSERVED",
@@ -2390,6 +2390,16 @@
             "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_CANDIDATE_20261217_313DA3F8.json#manifest",
             "scope": "Exact source, adversarial tests and phone320/390/1440 UI.696then697 full service PASS; no live provider restoration claimed."
           }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CLOSED_NO_CHANGE",
+          "at": "2026-12-17T16:33:10.339Z",
+          "evidence": {
+            "reason": "Independent exact review found two routine truthful-status fixes before canary; preserve original plan/hash and reserve corrected R2.",
+            "noEffectRef": "DraftPR145 oldhead181fc18 never merged; actual main23ccbed0 unchanged and GS live dep-dchmbggn74is73a9mo20 same baseline. No provider refresh/OAuth/deploy made under this original candidate.",
+            "currentStateReadbackRef": "Actual GitHub PR145 open/draft/mergedfalse and main23ccbed0, native Render current LIVE23cc; corrected R2 candidate records exact findings/fixes."
+          }
         }
       ],
       "uncertainEffect": null,
@@ -2400,6 +2410,59 @@
         "diffRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_CANDIDATE_20261217_313DA3F8.json#manifest",
         "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_CANDIDATE_20261217_313DA3F8.json#rollback",
         "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_CANDIDATE_20261217_313DA3F8.json#acceptance"
+      }
+    },
+    "GS-COCKPIT-FRESHNESS-R2-20261217-313DA3F8": {
+      "id": "GS-COCKPIT-FRESHNESS-R2-20261217-313DA3F8",
+      "claimId": "GS-COCKPIT-FRESHNESS-R2-CLAIM-20261217-313DA3F8",
+      "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+      "authorityRef": "Same owner Dec17 refresh-failure report and GS maintenance authority; existing task ownership retained",
+      "problemRef": "Original reproduced stale08:47CT Facebook/auth_expired, Dec10 Metricool rows; R1 exact pre-canary FIX findings corrected in R2 candidate",
+      "observedAt": "2026-12-17T16:33:10.339Z",
+      "leaseUntil": "2026-12-17T18:33:10.339Z",
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-17T16:33:10.339Z",
+          "evidence": {
+            "reproductionRef": "Original GS-COCKPIT-FRESHNESS-20261217-313DA3F8 history + exact R2 candidate superseded findings;24focused and correctedphone checks retain actual failure expectations."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-17T16:33:10.339Z",
+          "evidence": {
+            "beforeSha256": "89b0e14ef84d883f54b8bb32526855eead53f9e3fe5c4ac78d829cb83307c5de",
+            "afterSha256": "f0fe46e7750e0c3d892de9b1e90d396c15f89a544138299782963d51a3dea4ad",
+            "target": "Nine source/test/document paths only; existing GS runtime; preserve all original owners/current state/archive/scopes/resources/schedules",
+            "diffRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#manifest",
+            "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#rollback",
+            "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#acceptance"
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-17T16:33:10.339Z",
+          "evidence": {
+            "reviewerId": "/root/grid_reviewer",
+            "manifestSha256": "f0fe46e7750e0c3d892de9b1e90d396c15f89a544138299782963d51a3dea4ad",
+            "candidateRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#manifest",
+            "scope": "Corrected exact9-file candidate, focused regressions and actual phone crops; original FIX evidence retained."
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "89b0e14ef84d883f54b8bb32526855eead53f9e3fe5c4ac78d829cb83307c5de",
+        "afterSha256": "f0fe46e7750e0c3d892de9b1e90d396c15f89a544138299782963d51a3dea4ad",
+        "target": "Nine source/test/document paths only; existing GS runtime; preserve all original owners/current state/archive/scopes/resources/schedules",
+        "diffRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#manifest",
+        "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#rollback",
+        "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_R2_CANDIDATE_20261217_313DA3F8.json#acceptance"
       }
     }
   },
