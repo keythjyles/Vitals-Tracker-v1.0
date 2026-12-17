@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 202,
-  "activeChange": null,
+  "revision": 204,
+  "activeChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -2248,6 +2248,27 @@
         "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#rollback",
         "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_REFRESH_R2_CANDIDATE_20261216_D885ED8E.json#acceptance"
       }
+    },
+    "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33": {
+      "id": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
+      "claimId": "GS-KEYTHCHAT-RELIABILITY-CLAIM-13C33E33",
+      "creatorId": "GS-A0-20261217T003812000Z-13C33E33",
+      "authorityRef": "Actual current owner instructions: test Keyth/alternatives; imperative continuous operation, prompt failure alerts and recovery; Gemini Tasks operability. GS_NETWORK_MAINTENANCE_R1_1.",
+      "problemRef": "GS-KEYTHCHAT-CARRIER-FAILURE-20261216-13C33E33 plus independently reproduced email-channel mismatch, manual-only health checks and stalled shared dependency risk.",
+      "observedAt": "2026-12-17T03:39:27.533Z",
+      "leaseUntil": "2026-12-17T04:39:27.534Z",
+      "stage": "REPRODUCED",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-17T03:39:27.533Z",
+          "evidence": {
+            "reproductionRef": "Independent actual owner-diagnostic-independent-review.json SHA035e9f68c5c0be50ab753280cc76b5e67aabaae148fe73ebeb5bfe27a23deaf8; current-mainf1bbd6e source comparison and native owner roundtrip/actual email reply. No participant test or SMS retry."
+          }
+        }
+      ],
+      "uncertainEffect": null
     }
   },
   "health": [
