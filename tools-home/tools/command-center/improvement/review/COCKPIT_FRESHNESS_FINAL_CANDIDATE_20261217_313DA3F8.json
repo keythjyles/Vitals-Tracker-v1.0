@@ -1,0 +1,157 @@
+{
+  "schema": "GS-Cockpit-Freshness-Candidate-3",
+  "creatorId": "GS-A0-20261216T023657000Z-313DA3F8",
+  "changeId": "GS-COCKPIT-FRESHNESS-R3-20261217-313DA3F8",
+  "manifest": {
+    "baseCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit-refresh.test.mjs",
+        "beforeSha256": null,
+        "sha256": "59ebae3fdb6c944702de261f5b1bc40b674de037b00fba6531e9ed633ba21464"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.browser.mjs",
+        "beforeSha256": "3b9be7b2bd7512aabacaa57aa59349dd9a42d7c558495ea35b9a0b21c2a3971d",
+        "sha256": "3de9be20f1fa300f6a777dcce67819f8efda0f4b9f2d063ee1664b123071b121"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.mjs",
+        "beforeSha256": "69fbbc55ef7d466f644d843a7501259a82140e684cce4ed41f114a4f73a8f343",
+        "sha256": "2bb3fc56948489fa6fae9783d0a5335d5927e551fa0d126732560b78a483e1ce"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-cockpit.test.mjs",
+        "beforeSha256": "c453b4a30e0f9ceff9988df175965f2cd68d3bb8f01bd36bf049d911973253df",
+        "sha256": "06937160a9be3702a21386bf44dd6b613be5267080249f5cd7cb017771aac82d"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-performance-route.mjs",
+        "beforeSha256": "a7604098cfede9adf4ecfd060ba4de88178e4d39b870f5bda4b208f38542f216",
+        "sha256": "d71cf43ef25d8c0bde4b80b557774a39e2c5fb749ff9dbda531d377e72462c18"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/CAPACITY_AND_COCKPIT_R1.md",
+        "beforeSha256": "e23a974b186b0492e61bc325d4275e3c14b1c805a5d0b7754d2ebe0758b73886",
+        "sha256": "3ac440f05308b414c8e2171259a5f994cccf6e9c6b149bf4b1cb8d4718183203"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit-refresh.mjs",
+        "beforeSha256": null,
+        "sha256": "c1c366a89dc1451c183f4abaaa6300afd40b8870fbe08684a25b55d37d2e1281"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.html",
+        "beforeSha256": "9f6439ff589e43cb0d17dca4056d5f333a0f1c084389d91c77c76b279de2ccc1",
+        "sha256": "f8007bcfbb0242fb4cb018c64c8e13271c1ecdf4de680b10eb72742100359cd6"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/cockpit.mjs",
+        "beforeSha256": "578eed78f555970073059ab12e41710465206173f84e8408d7e2fcba834b364a",
+        "sha256": "9ce8f56deaec1e3b20bd976a30ea3c98c2d6172723f2f9e873a123c428c93f1c"
+      }
+    ],
+    "manifestSha256": "89d5decdd66f3dd1e8450eb98334eea427d690af50f67235dee8dd1198fdedae",
+    "beforeManifestSha256": "89b0e14ef84d883f54b8bb32526855eead53f9e3fe5c4ac78d829cb83307c5de"
+  },
+  "authority": "Owner requests fixing cockpit refresh first, existing maintenance authority; preserve later five-platform/settings/FB-default requirement without expanding this release.",
+  "reproduction": {
+    "sourceCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "facebook": {
+      "source": "facebook_graph:fb_reels_total_plays:v27.0",
+      "rows": 149,
+      "observedAtUtc": "2026-12-17T14:47:35.824Z",
+      "lastResultStatus": "auth_expired",
+      "errorCategory": "facebook_authorization_required",
+      "insertedSnapshots": 0
+    },
+    "instagram": {
+      "source": "metricool_mcp",
+      "rowsWithReadings": 154,
+      "observedAtUtc": "2026-12-10T21:52:34.789Z",
+      "unobservedRows": 1,
+      "note": "Later recovered GS05 payload is not represented in cockpit; do not claim it integrated."
+    },
+    "service": {
+      "liveDeployId": "dep-dchmbggn74is73a9mo20",
+      "serviceId": "srv-dberk21srm7s73d4kqr0",
+      "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+      "plan": "0.5c-512mb",
+      "instances": 1,
+      "memoryLevel": "NORMAL",
+      "deferrals": 0,
+      "checkpointError": null
+    },
+    "ui": "Refresh GETs only checkpoint, button label unchanged, saved observation displayed again without provider error."
+  },
+  "scope": [
+    "Whitelist safe collector result/times/lease expiry in replaceable small checkpoint; dynamically retain observation staleness, real retrieval time distinct.",
+    "Open is cheap checkpoint GET; explicit Facebook/Both Refresh uses existing authenticated bounded POST once then checkpoint GET; IG-only reads saved Metricool data honestly.",
+    "Busy button/disabled state, source age/provenance, new/unchanged/partial/auth/rate-limit/failed-checkpoint/in-progress/unconfirmed outcomes; Copy cannot erase failure.",
+    "Track an unconfirmed POST in session storage and require observed completion before any new POST; preserve CAS/backoff/cadence/grants/archive/owners/native app."
+  ],
+  "acceptance": [
+    "Focused delayed in-flight/new/unchanged/auth/error/checkpoint/backoff/uncertain-recovery/IG-only tests pass.",
+    "Full service suite and all existing required PR/main CI pass; phone320/390/desktop1440 existing cockpit regressions plus busy/error/Copy preservation pass.",
+    "Independent exact9-file review and canary binds same manifest.",
+    "Exact deployed public files/hash; cheap GET perplatform statuses/timestamps correct; actual owner explicit Refresh visibly starts/completes with real error or real new readings. Authentication can require manual owner sign-in; do not fabricate restoration.",
+    "No new service/worker/schedule/grants/plan/resource or private token exposure; preserve current only state/archive/native bytes."
+  ],
+  "rollback": {
+    "baselineCommit": "23ccbed0dffd343bcee01414c88c49c2e63b09e7",
+    "action": "If actual destination still matches candidate, restore only these nine source files to recorded baseline via reviewed [skip render] commit and targeted same-GS deploy. Preserve current-state/cockpit/current observations/archive/credentials and any unrelated main changes. Original v2 source reads GS-Cockpit-1 v3 records; no storage migration or external effect reversal.",
+    "doNot": "Do not delete provider files or rewind live metrics. Do not repeat an unconfirmed source request."
+  },
+  "releaseIntent": "After independent review and isolated/hosted canary pass, merge exact reviewed head [skip render]; verify all exact-main checks, automatic commit_ignored and no matching pending/live deployment; trigger only existing srv-dberk21srm7s73d4kqr0 ONCE and reconcile original ID to LIVE. Existing $7 one512MiB service, no config/env/health-path changes. Reconnect same existing Meta app/Page/scope only after saved interaction checkpoint; owner logs in manually when needed.",
+  "validation": {
+    "fullServiceTests": {
+      "result": "PASS",
+      "count": 700,
+      "evidence": "/tmp/gs-cockpit-refresh-full-tests-final.log"
+    },
+    "focused": {
+      "result": "PASS",
+      "count": 25
+    },
+    "phoneBrowser": {
+      "result": "PASS",
+      "widths": [
+        320,
+        390,
+        1440
+      ],
+      "evidence": "/tmp/gs-cockpit-refresh-browser-final.log and independent screenshot inspection"
+    },
+    "hosted": "Pending final exact PR/main checks; no runtime effect yet."
+  },
+  "supersededCandidates": [
+    {
+      "changeId": "GS-COCKPIT-FRESHNESS-20261217-313DA3F8",
+      "manifestSha256": "5dd3e4a65bfcb5d86e54447db67e202ddfc9e1edad9b68f388fd854ac01cfede",
+      "head": "181fc18fb30b9dc63ec5fbd52a82d25401caa19a",
+      "effect": "Never merged or deployed; draftPR145 still open/main and live23ccbed0 remain baseline.",
+      "independentReviewer": "/root/grid_reviewer",
+      "findings": [
+        {
+          "severity": "FIX",
+          "finding": "Confirmed POST401/403 incorrectly retained posted=true after clearing pending, producing false unconfirmed status.",
+          "correction": "Set posted=false for confirmed authentication rejection; assert actual sign-in message and pending null."
+        },
+        {
+          "severity": "FIX",
+          "finding": "Partial inventory discovery alone falsely said some films were unavailable.",
+          "correction": "Distinguish held films, incomplete catalog scan and generic partial collection; keep actual quantities/unknown values intact."
+        }
+      ]
+    },
+    {
+      "changeId": "GS-COCKPIT-FRESHNESS-R2-20261217-313DA3F8",
+      "manifestSha256": "f0fe46e7750e0c3d892de9b1e90d396c15f89a544138299782963d51a3dea4ad",
+      "head": "7767fede4b18cce1ed3eacfcbfc40ad37cd4eccb",
+      "effect": "Still draft/unmerged/not deployed; final one-line platform-aware Metricool source label fixes valid Facebook legacy import. No broader integration.",
+      "independentReviewer": "/root/grid_reviewer",
+      "finding": "metricool_mcp platform label was hardcoded Instagram even for a Facebook row.",
+      "correction": "Use actual row platform in Metricool label; added native Facebook/Metricool fixture."
+    }
+  ]
+}
