@@ -1,0 +1,198 @@
+{
+  "schema": "GS-KeythChat-Reliability-Independent-Review-1",
+  "reviewedAtUtc": "2026-12-17T04:07:28.789118+00:00",
+  "reviewer": "/root/keythchat_review",
+  "role": "temporary independent reviewer, separate from creator; no permanent identity adopted",
+  "verdict": "PASS_SOURCE_AND_CONFIGURATION_DESIGN",
+  "scope": "Exact local source/configuration design review only. No provider/configuration mutation, send, deployment, global claim, service start or scheduled-task creation performed by reviewer.",
+  "candidate": {
+    "baseCommit": "f1bbd6efa089e4e5c67736c44ab1a6b719d32810",
+    "localHead": "e6ece04043844d18ceb542ad881a1c1425dcd0ac",
+    "sourceSha256": "c09221b6821e7a6cab37ab9ee9a5f58328d10a710b67988be354fdf611813e19",
+    "aggregateSha256": "f5704a96fa60cef960ac2aef8698b510d8145a8df5c149ea0dee5f9b65d82057",
+    "files": [
+      {
+        "path": "tools-home/services/previewlock-api/gs-auxiliary-runners.mjs",
+        "bytes": 1203,
+        "sha256": "f9f6921a07e7a97bc86537c1e156b04dc41975d604e9c61ba42de7d510ff8c91",
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-auxiliary-runners.test.mjs",
+        "bytes": 1420,
+        "sha256": "2619a6195b608d8583303bbe5e0fa420967850a4566596bc75714de4cd33c67a",
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-dropbox-token.mjs",
+        "bytes": 1556,
+        "sha256": "fb816d95fc26af2e83ab76c50249cb6031eb5fcb7caf3a50c5f0cb4fad601c88",
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-dropbox-token.test.mjs",
+        "bytes": 1547,
+        "sha256": "7e93e5d2df6f032877ac28e8fb05e2c5026470116e7411778ea5ddfb6abac384",
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms-health.mjs",
+        "bytes": 15968,
+        "sha256": "f7746a1c8b389a110dc2c21fbc98845867fe7cc2a1bd334db68c089e0b648195",
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms-health.test.mjs",
+        "bytes": 16486,
+        "sha256": "e7122c0050ed89505baaa32420eb2d3e77afd6dd9b66cc31a984a4d26347a881",
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms.mjs",
+        "bytes": 35577,
+        "sha256": "2aae278b885fa552b9bf6511bce4d8908266a3ccb8617ff8241c9de298dc87e8",
+        "beforeSha256": "20f68b147c3d8ca2c1d7d334e9f2688a1b1ebac5b0afa4b2fd4fa651554b8350"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms-inbound.mjs",
+        "bytes": 10935,
+        "sha256": "daa337d1c85712611f14c3e65ae76d301e9ea0e56d0ac8c8b4f5738dee97ba6b",
+        "beforeSha256": "248e5d0dde65b1e066d5b2dee53019bf22778f3d325cf7d7523c408c467f1baf"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/server.js",
+        "bytes": 29201,
+        "sha256": "a9fc998ef7b4c9d775103de72589d2b1896b4a88913fc03b1b84d2e2c4830dd6",
+        "beforeSha256": "6aaa55953993161c41a724e64c4e21dbe6059c97decf7dccde4d0fdaca5fac19"
+      },
+      {
+        "path": "tools-home/tools/command-center/communications.html",
+        "bytes": 7779,
+        "sha256": "f05a3bbb101775f9de3e5c52aa17a3a562f34b58201b01ac65a1740a2e808625",
+        "beforeSha256": "16c6125159bfe5f3f73f5b472384d7db109cb05abad9a01bd57d1f38030d6c5f"
+      },
+      {
+        "path": "tools-home/tools/command-center/communications.mjs",
+        "bytes": 16298,
+        "sha256": "86f38696babf66e00653225014999cac5c4631d02b938bcf11e5d0e87d9d40e4",
+        "beforeSha256": "1223c873db7a055bf0f77f9ce83a20f94e422902a5e1e655e98e912c2a557f66"
+      },
+      {
+        "path": "tools-home/tools/command-center/tests/communications.cjs",
+        "beforeSha256": "55a85c822f19405b0ab3787ffc5888ac74ad3d0fcc8f28bed8db67929bdf8233",
+        "bytes": 37637,
+        "sha256": "494381a4130ab0f84315beffd3b151fb4fd6c5982b3428c68ada00586b9f20de"
+      },
+      {
+        "path": ".github/workflows/gs-command.yml",
+        "beforeSha256": "84b4ec92fb60f6b19c9bcce5eb3bbd7994e7480f99bf4706bd4626ea86313e07",
+        "bytes": 7408,
+        "sha256": "c4539b3a868c6f146a3b5fbecd318d28db7b5a3871403982fb70d48c49c7ce15"
+      }
+    ],
+    "promptHashes": {
+      "6aeb6c867c488191be4f69c8225abd43": "871b9efb08ab19f65c078c70722b4b1d2f31de016b634250b001328d7efef193",
+      "6b0d936a65a48191bdf9d232a41e426e": "b531535c97b38775db4a018fc67af5fdc634b289f31e1e90d2adfefbb443187f"
+    },
+    "proposedService": {
+      "id": "srv-dberk21srm7s73d4kqr0",
+      "healthCheckPath": "/health/keythchat",
+      "notifyOnFail": "notify"
+    },
+    "hashRule": "SHA256 of UTF-8 Python json.dumps(object, sort_keys=True, separators=(comma,colon)); source object is manifest.after.source; aggregate object is manifest.after. File hashes are SHA256 of exact bytes. Canonical aggregate is not raw manifest-file SHA."
+  },
+  "openFindings": [],
+  "resolvedFindings": [
+    {
+      "id": "RELIABILITY-QA-1",
+      "issue": "Native ID discovery could create duplicate logical incidents and owner notices.",
+      "recheck": "PASS: incident key now kind/source/recipient/channel; independent UNKNOWN no-ID to native-ID evolution keeps key; two no-ID recipients remain distinct; source retains evolving native evidence."
+    },
+    {
+      "id": "RELIABILITY-QA-2",
+      "issue": "Incoming SMS during first provider-check wait could fall before enabledAt and escape response monitoring.",
+      "recheck": "PASS: initial durable enabledAt uses captured runtime.createdAt; independently reproduced startup interleaving now creates reply-completion incident after ten minutes; existing durable epoch is retained."
+    },
+    {
+      "id": "RELIABILITY-QA-3",
+      "issue": "Required household runner failures do not affect top-level health or trigger recovery/notice.",
+      "recheck": "PASS: independently tested actual runner failure; durable incident sends owner email/SMS/repair once, retains same logical episode through runner/health restart; immediate degraded/error, HTTP503 after more than ten minutes of continuous failure; actual later successful run resolves only its own incident; next failure creates a distinct episode. Error-reporting callback failure cannot break runner."
+    },
+    {
+      "id": "RELIABILITY-QA-4",
+      "issue": "Required communications UI fixture still expected deliberately replaced email-preferred channel guidance.",
+      "recheck": "PASS by exact fixture/workflow inspection: expectation now matches owner channel correction, new form tests record one actual synthetic Sent/no additional send, automatic Email selection and 390/360/320px fit. Workflow adds only proof directory env/path for existing fixture and existing artifact upload. Revised browser execution could not start due local socket policy; required hosted UI CI and screenshot inspection remain rollout gates."
+    }
+  ],
+  "verification": [
+    {
+      "result": "PASS",
+      "check": "All685 service tests independently run with node --test --test-reporter=spec; zero failed/cancelled/skipped. All17 new focused tests independently pass. Final service/product bytes are byte-identical to tested b75ddd43 source subset; final additional files only UI fixture/workflow.",
+      "log": "reviewer-reliability-all-tests.log",
+      "focusedLog": "reviewer-reliability-focused-tests.log"
+    },
+    {
+      "result": "PASS",
+      "check": "All13 source/CI file hashes and byte lengths match final manifest; canonical before/after/source hashes independently recomputed. Seven tracked before hashes verified against common base. All other tracked diffs are four exact upstream overlays."
+    },
+    {
+      "result": "PASS",
+      "check": "All four upstream cockpit blob SHAs independently fetched from GitHub f1bbd6e match local git hash-object."
+    },
+    {
+      "result": "PASS",
+      "check": "Independent startup interleaving, native-ID stability, distinct no-ID recipient, public privacy whitelist, stale-startup503 and required-runner episode/restart/dedup/recovery probes. No live provider calls."
+    },
+    {
+      "result": "PASS",
+      "check": "Coordinator matches prior exact reviewed fallback. Mailwatch outside reliability block and exactly three owner-channel correction lines matches prior continuity candidate; reliability block includes honest runner source/timestamp binding."
+    },
+    {
+      "result": "PASS",
+      "check": "Syntax checks for server.js, communications.mjs and updated UI fixture; edited existing workflow YAML parses."
+    },
+    {
+      "result": "UNOBSERVED_ENVIRONMENT_LIMIT",
+      "check": "Exact revised isolated repository UI fixture attempted using existing Playwright and downloaded Chrome; Chrome aborts before page load: socket() Operation not permitted. No actual phone screenshot or form result observed. No elevated retry or bypass.",
+      "log": "reviewer-reliability-ui-tests.log"
+    }
+  ],
+  "assessedBehavior": {
+    "safety": "Original failed/uncertain participant/native operations are not retried. Existing dispatcher reservation, durable compare-and-swap and stable alert/relay operation IDs guard concurrent/restarted execution. External reply receipts are explicitly authenticated-operator assertions of native Sent, not independently verified external backend delivery or participant reports.",
+    "responseSemantics": "A relay is not an answer. New post-enable SMS requires recorded Sent or explicit no-reply disposition; ordinary acknowledgments may require truthful operator disposition. SMS ACCEPTED is provider acceptance, not handset delivery/read.",
+    "publicHealth": "Fixed output fields, two whitelisted runner names, sanitized error enums and timestamps; no contacts, message body, phone, key or native receipt ID. Recipient failure is degraded but not restartable HTTP failure. Required household runner failures now degrade immediately, create one durable operational incident, and become HTTP503 after ten minutes of continuous failure.",
+    "configuration": "Existing schedules, identities, event watch and coordinator ownership remain proposed unchanged; coordinator remains 08:00/20:00 Chicago. Actual supported mutations/readback are still required.",
+    "ui": "Wrapped labels, native form controls, textContent rendering and existing responsive CSS reviewed. Choosing Monitored email now selects Email. Existing required fixture now exercises actual receipt save without sending and390/360/320px fit; existing artifact upload retains synthetic screenshots. Actual mobile rendering remains unobserved because Chrome cannot launch here."
+  },
+  "limits": [
+    "Candidate is a local uncommitted working snapshot with actual intended base f1bbd6efa089e4e5c67736c44ab1a6b719d32810, pinned by exact13-file source/configuration hashes; hosted CI and actual deployment readback remain separate.",
+    "Actual candidate phone visual inspection and UI form execution unobserved due local Chrome singleton socket restriction. Source-responsive structure and test design only are reviewed.",
+    "Existing watch adoption of SMS channel correction, health case handling, actual native notification/repair receipts and subsequent live tick deduplication remain canary evidence.",
+    "Render healthCheckPath/notification destination settings are proposed, not read back or outage-tested by this reviewer. Process-local monitoring cannot send while its process/event loop is down; provider health path is the independent recovery design.",
+    "Health receipt/relay work is bounded; cadence depends on the existing scheduler/process/providers. No guarantee of continuous uptime or future response latency. A missing completion can alert after ten minutes only if its incoming SMS is in the enabled monitoring epoch.",
+    "External AgentMail reply recording is explicitly an authenticated operator assertion of the original native Sent receipt and truthful reason; this backend cannot independently query AgentMail. GS Messages recording checks saved native acceptance/delivery evidence. Neither proves handset display or reading.",
+    "Original participant carrier failure remains unresolved. A healthy owner SMS does not establish delivery to the participant, provider root cause, future participant replies or fallback execution.",
+    "MMS/MP3 remains unsupported by current SMS adapter; no received/heard audio fabricated. Gemini private Tasks binding and prior POLICY_DECISION_DENY remain unresolved; no bypass or actual Gemini execution claimed."
+  ],
+  "providerContractReferences": [
+    {
+      "url": "https://render.com/docs/health-checks",
+      "observed": "Official docs: failed HTTP health checks make active instances restart after sustained failure; notification according to settings. Actual settings and future execution not observed."
+    },
+    {
+      "url": "https://render.com/docs/notifications",
+      "observed": "Official docs list unhealthy running-service failure notifications and per-service overrides; actual destination not read back."
+    }
+  ],
+  "attestation": "I independently inspected the stated final exact source bytes, prompt diffs, upstream base overlays and local test outcomes. I did not create or modify the candidate, mutate providers or send messages. All four routine review findings are resolved at source/design scope. I attest this exact source/configuration design PASS only; hosted UI/visual checks, deployment, live canary, future scheduled execution and carrier/handset delivery are not established by this report.",
+  "readiness": "Exact source/configuration design is ready for required hosted CI and the bounded same-service canary. This is not a live runtime, provider delivery or phone visual PASS.",
+  "rolloutGates": [
+    "Required exact PR/main hosted CI, including communications UI fixture, must succeed. Inspect resulting synthetic phone screenshots when available.",
+    "Pin deployed actual commit/tree to reviewed source bytes; verify existing heartbeat advances and actual current failed-SMS incident creates no more than one owner notice per channel and one repair relay across another existing tick.",
+    "Read back actual watch/coordinator prompt hashes and every exposed stable schedule/enabled/conversation/environment/identity setting.",
+    "Verify actual native alert/repair relay receipts and authentic existing watch handling. Configuration, accepted relay and queued recovery labels are not completed repair.",
+    "Read back same Render service healthCheckPath, failure notification destination/level and unchanged plan/instance settings; distinguish provider documented behavior from observed outage recovery.",
+    "Use actual owner-authenticated no-send receipt record and readback; preserve original FAILED/UNKNOWN operations, today participant email Sent barrier, STOP/pause and no extra test contacts."
+  ],
+  "reviewPayloadSha256": "8fe459626decdf2d093a7806d6e1b79a64dad2c34f0800a91dcdc7735730cf88"
+}
