@@ -3,7 +3,8 @@ import {fail, stable} from './gs-command.mjs';
 import {smsSegments} from './gs-comms-clicksend.mjs';
 
 const taskId = /^[A-Za-z0-9_-]{16,60}$/;
-const runtimes = new Set(['work', 'gemini']);
+export const INITIATIVE_SERVICE_RUNTIME = 'gs-service';
+const runtimes = new Set(['work', 'gemini', INITIATIVE_SERVICE_RUNTIME]);
 const fingerprint = value => createHash('sha256').update(stable(value)).digest('hex');
 const rows = data => data.initiative?.deliveryTasks || [];
 const currentMessage = (data, task) => data.messages.find(message => message.id === task.messageId);
@@ -103,6 +104,9 @@ export function createInitiativeDelivery({store, dispatch, reconcile, clock = Da
     return null;
    }
    if (status === 'FAILED') {
+    // Recheck inside the CAS transaction: a concurrent manual attempt may have
+    // failed after the service's earlier READY/MISSED observation.
+    if (input.runtime === INITIATIVE_SERVICE_RUNTIME) fail(409, 'delivery_failure_needs_review');
     const receipts = currentMessage(data, existing)?.receipts || [];
     if (existing.attempt >= 3 || !receipts.length || !receipts.every(r => r.status === 'REJECTED' && !r.id && !r.receiptConflict))
      fail(409, 'delivery_failure_needs_review');

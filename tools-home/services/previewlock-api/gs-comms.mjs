@@ -8,6 +8,7 @@ import {createTextbelt} from './gs-comms-textbelt.mjs';
 import {createTextbeltInbound, replyInbox} from './gs-comms-inbound.mjs';
 import {createInitiativeDelivery, deliveryView} from './gs-initiative-delivery.mjs';
 import {createInitiativeCoaching, coachingView, dailyWindowOpen} from './gs-initiative-coaching.mjs';
+import {createInitiativeRoutine} from './gs-initiative-routine.mjs';
 import {creditBinding, observeCredits, creditsView, recordCreditPurchase} from './gs-sms-credits.mjs';
 import {initiativeView, authorizeInitiative, pauseInitiative, hasInitiativeSmsConsent} from './gs-initiative.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
@@ -75,6 +76,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
  let syncing = null, lastWebhook = 0;
  const deliveries = createInitiativeDelivery({store, dispatch: dispatchMessage, reconcile: syncSms, clock});
  const coaching = createInitiativeCoaching({store, deliveries, clock});
+ const routine = createInitiativeRoutine({coaching, deliveries});
  const inbound = createTextbeltInbound({store, gmail, env, clock});
  async function syncTextbelt(current) {
   const sms = current.data.sms;
@@ -441,5 +443,5 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     {error: error instanceof CommandError || error instanceof SmsError ? error.message : 'communications_unavailable'});
   }
  }
- return {route, syncSms};
+ return {route, syncSms, runDueInitiative: routine.tick};
 }

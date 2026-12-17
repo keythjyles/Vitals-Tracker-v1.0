@@ -461,11 +461,12 @@ export async function runCollectionCycle({
   return {cycleStart, results, newAlerts};
 }
 
-export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, facebookSource=null, env = process.env, evidence=null, driveSource=null, intervalMs = 5 * 60 * 1000, clock = Date.now}) {
+export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, facebookSource=null, env = process.env, evidence=null, driveSource=null, onTick=null, intervalMs = 5 * 60 * 1000, clock = Date.now}) {
   let timer = null;
   let running = false;
   let active = false;
   let auxiliaryRunning = false;
+  let dueCheckRunning = false;
 
   async function auxiliary(processedInboxFiles) {
     if (!active || auxiliaryRunning) return;
@@ -494,6 +495,14 @@ export function createPerformanceScheduler({store, youtubeAccess, gsMailbox, fac
     if (timer !== null) { clearTimeout(timer); timer = null; }
     running = true;
     let nextAt = clock() + intervalMs;
+    // The existing clock also serves covered household due work, independently
+    // of analytics settings, store failures, providers and optional imports.
+    if (onTick && !dueCheckRunning) {
+      dueCheckRunning = true;
+      void Promise.resolve().then(onTick).catch(() => {
+        console.error('GS household due check unavailable');
+      }).finally(() => { dueCheckRunning = false; });
+    }
     try {
       const {settings,processedInboxFiles}=await store.read();if(settings.autoCollect===false)return;
       const cycle = await runCollectionCycle({store, youtubeAccess, gsMailbox, facebookSource, facebookOnly:Boolean(facebookSource), env, now: () => new Date(clock()).toISOString()});
