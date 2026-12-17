@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1064,
+  "revision": 1065,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40133,6 +40133,65 @@
         "spending": 0
       },
       "rollback": "Remove only this exact note via fresh CAS; preserve claims, other records and monotonic revision."
+    },
+    {
+      "id": "GS-RESOURCE-RECOVERY-20261217T011851Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "302c5dd8-b5bc-832d-a4e9-e809d3c2d056",
+      "observedAt": "2026-12-17T01:18:51Z",
+      "status": "RECONCILE_PRIOR_CLAIM",
+      "sourceStateBlob": "8dd2a9241b4a3ce9664ba298cd54af0deedcb0a5",
+      "originalClaimId": "resources-calendar-20261214-c63a6321",
+      "latestElapsed": "2026-12-17T00:23:26.000Z",
+      "heldLaterSlots": 56,
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+      "libraryVersion": "1.1.0",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "catalogCanonicalSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+      "actualUse": "Observed current GitHub policy/catalog blob hashes and read current delivery, thumbnail, narration and derivative procedures; applied original-effect reconciliation and no-replay boundaries. No new media/use/DONE or live board attestation. Public Command endpoint unavailable through web; Render official status shows no Dec16 incident.",
+      "calendar": {
+        "domains": 5,
+        "instances": 26,
+        "nextPages": 0,
+        "ownConfirmedEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261216",
+        "ownVersion": "\"3594233534592702\"",
+        "ownContractMatched": true,
+        "ownCursorUnchanged": true
+      },
+      "recovery": {
+        "coordinatorLastCompletedAt": "2026-12-16T14:22:32.474317Z",
+        "barrier": "RECONCILE",
+        "dispatch": "WITHHELD: both original effects unresolved; prior inline-only dispatch route",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "observations": {
+        "nativeWindow": 25,
+        "completed": 22,
+        "noUpdate": 2,
+        "inProgress": 1,
+        "terminalElapsedSeconds": 2818.032,
+        "privateRegister": "Readable, 1965 paragraphs; eight exact original-reference hits were subsequent recovery notes, not original journal. Prior failed conditional write not repeated; sanitized fallback checkpoint.",
+        "improvementStateBlob": "31f4c99b0fddde25e9d4859272c314610463e2bb",
+        "activeChange": null,
+        "commercial": "DadX/marketplace milestone blobs unchanged: existing independent 30-public-listing checkout path evidence retained, funding/fulfillment unverified; 34 prospects, native marketplace and mailbox coverage gaps, prior M4 escalations retained.",
+        "ledgerCharacters": 2099558,
+        "githubRetrievalsThroughFreshCAS": 32,
+        "distinctPaths": 17,
+        "repeatedPaths": 15,
+        "avoidableOverhead": "Two oversized emitted batches truncated; repeated full state and milestone retrievals. Actual credits unknown.",
+        "newOwnerInterventions": 0
+      },
+      "nextCondition": "Original owners/coordinator reconcile same exact effects, then engineering-owned compact per-claim durable receipt storage with independent crash and CAS regression checks; revision-indexed bounded retrieval. No competing implementation.",
+      "effects": {
+        "dispatches": 0,
+        "communications": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only exact note ID via fresh CAS and monotonic revision; preserve all claims, dispatches, cursors and unrelated records."
     }
   ],
   "targetDispatches": {
