@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1131,
+  "revision": 1132,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -38451,7 +38451,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-17T12:42:06.649Z",
       "claimTimeBasis": "Observed server timestamp lower bound; cutoff 12:40:35Z",
       "leaseUntil": "2026-12-17T13:02:06.649Z",
@@ -38470,7 +38470,57 @@
         "ownExactInstanceRead": true
       },
       "coalescedRoutineSlots": [],
-      "scope": "Existing role04 production readiness and exact authorized finishing support; preserve stops, no release/spend."
+      "scope": "Existing role04 production readiness and exact authorized finishing support; preserve stops, no release/spend.",
+      "completionTimeBasis": "Actual execution following immutable claim verification; precise completion time not separately measured.",
+      "result": "Live Command confirms 4 CORRECTIONS, 1 BLOCKED, 0/5 independently cleared. Bound reviewer GS-A5-20261206T173759329Z-8KAPKS2H remains PAUSED. Strong Enough requires original private local-byte-to-file_uri capability, native parent, exact output and completed recipient download; no rerender before verified route. Shared operations read; no new exact artifact evidence. No provider action.",
+      "boardRead": {
+        "commit": "7d2e59d78222ab8391e4c1f42d2db2413b24e3cb",
+        "run": 50055293058,
+        "job": 154311904498,
+        "rev": "01662d3b3e50cbe0000000338214c31",
+        "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+        "policySha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "exactPolicyMatch": true,
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        }
+      },
+      "priorCheckin": {
+        "eventId": "gs04-calendar-checkin-20261217-r171",
+        "commit": "73a6c2904f0e3bc1d485886e7f4ae03621291626",
+        "job": 154276092925,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-17T11:43:20.476Z"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "originalRun": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "originalStatus": "no_update",
+        "latestRun": "87c39df9-e18c-8321-bba7-6e4127b6ff92",
+        "latestStatus": "completed",
+        "dispatch": false,
+        "reason": "Original RECONCILE claim remains open; later run completion is not original effect receipt."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "6b6250ad6d0685b42527bffe232e9ca86be804ce",
+        "revision": 209,
+        "activeChange": null,
+        "defect": "Diagnostic truncation reproduced on combined state projection. Bounded field extraction recovered exact current mapping, policy and evidence. Live HTTP read unavailable; verified push fallback succeeded; job logs initially returned BlobNotFound before completion and succeeded after job completion, no repeated effect.",
+        "actualUse": "Current delivery, thumbnail and narration criteria read and applied to readiness; withheld DONE for missing independent AV and tested recipient delivery. No independent improvement review/rollout."
+      },
+      "nextCondition": "Original authorized export capability and full exact independent AV/crop review; original coordinator reconciles its own claim. Preserve paused reviewer and no-spend/release holds.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -43678,7 +43728,7 @@
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
-    "turkey": "2026-12-17T10:46:35Z",
+    "turkey": "2026-12-17T12:40:35Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-17T12:37:45Z",
     "catalog": "2026-12-16T00:38:15Z",
