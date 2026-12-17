@@ -1433,11 +1433,11 @@
       "kind": "OWNER_AUTHENTICATION",
       "recordedAt": "2026-12-17T02:42:33.137Z",
       "blockedResult": "Verify the existing Wendell Grill Sergeant personal Nextdoor profile, actual composer and post activity for the new local posting method.",
-      "evidence": "Current shared native Nextdoor tab1326920573 is on create-account?provider=google, asks for a street address and location permission, and does not show the existing owner profile. This actor has supplied no address/location permission and created no account.",
-      "ownerOrProviderAction": "Use existing-account sign-in in the current shared browser rather than completing a new profile. No general posting approval, business page, paid scheduler, account reset or credentials in email/chat are requested.",
+      "evidence": "Owner supplied actual existing account-settings screenshot and corrected Google method to email/password with Email2FA preference. Secure BrowserAuth email/password submitted; native Nextdoor now shows Account confirmation and six empty email-login-code fields. Expected Nextdoor verification email found in the owner-identified existing AgentMail inbox, received2026-12-17T03:05:12Z with no attachments. No code/secret was printed or saved to public records. Google chooser was closed; no account/address/security reset.",
+      "ownerOrProviderAction": "The secure credential control accepts OTP through owner entry. One current owner question asks exact permission to forward that existing verification email to the already established owner primary Gmail so the owner can use the secure verification form. That forwarding is NOT authorized until actual reply; no code email has been forwarded.",
       "consequence": "Native account/composer and actual Nextdoor posting remain unverified. The private Desk and automatic draft preparation can operate independently.",
-      "workContinuing": "Existing-service Nextdoor Desk canary deployment and private queue verification, with original workers/owners/schedules and household dispatch preserved.",
-      "nextCondition": "Fresh visible existing-profile and composer/activity evidence after actual owner sign-in.",
+      "workContinuing": "Nextdoor Desk/private queue and automated preparation remain LIVE/independently verified. Account identity/composer and all native publication remain unverified; the separate official API eligibility limit remains OPEN.",
+      "nextCondition": "Actual owner forwarding decision, then authorized once-only native email forwarding if approved and owner secure OTP entry. Verify current page and any actual expiry before retry/resend; never disable2FA or reset the existing account.",
       "resolutionRequires": "Actual existing Wendell Grill Sergeant profile/composer verified, or explicit owner cancellation. A Google flow or new-account screen is insufficient.",
       "acknowledgedAt": null,
       "resolvedAt": null,
@@ -1463,6 +1463,15 @@
         "privateProviderReceiptSha256": "bab5675c47cceb088f733275250fc87dc5ecaf639940f3273cf902fb14b29f1b",
         "privateEvidenceRef": "Original established AgentMail Sent, exact subject/reference and native message/thread receipt retained privately; matching owner-only envelope/monitored Reply-To, no attachments. Current session private send/readback record.",
         "noResend": true
+      },
+      "lastVerifiedAt": "2026-12-17T03:10:17.681Z",
+      "authProgress": {
+        "passwordSubmission": "SUBMITTED_THROUGH_SECURE_CONTROL",
+        "nativeStage": "EMAIL_LOGIN_CODE",
+        "verificationEmailFound": true,
+        "forwardingQuestion": "PENDING_OWNER_REPLY",
+        "credentialValueExposed": false,
+        "codeForwarded": false
       }
     }
   ],
