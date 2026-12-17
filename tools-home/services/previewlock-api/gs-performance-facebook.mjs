@@ -258,8 +258,23 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
  }
  async function runCollect({force=false}={}){
   force=force===true;
-  const started=new Date(clock()).toISOString(),{checkpoints,publications}=await store.read(),cp=checkpoints.facebook_graph||{};
-  if((force&&clock()-Date.parse(cp.lastRunUtc)<60000)||(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0)))return {source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',nextEligibleUtc:cp.nextEligibleUtc,errorCategory:cp.lastResult?.errorCategory||null};
+  const started=new Date(clock()).toISOString(),{checkpoints,publications}=await store.read();
+  const notDue=cp=>(force&&clock()-Date.parse(cp.lastRunUtc)<60000)||(cp.nextEligibleUtc&&clock()<Date.parse(cp.nextEligibleUtc)&&(!force||cp.failures>0));
+  const skipped=(cp,errorCategory=cp.lastResult?.errorCategory||null,nextEligibleUtc=cp.nextEligibleUtc)=>({source:FACEBOOK_REEL_SOURCE,status:'skipped_checkpoint',requestCount:0,transportRequestCount:0,nextEligibleUtc,errorCategory});
+  let cp=checkpoints.facebook_graph||{};if(notDue(cp))return skipped(cp);
+  const claimId=randomBytes(16).toString('hex'),expiresAtUtc=new Date(clock()+Math.max(300000,cycleBudgetMs+180000)).toISOString();
+  try{
+   const {receipt}=await store.update(draft=>{
+    const current=draft.checkpoints.facebook_graph||{},lease=current.collectionLease;
+    if(lease&&Date.parse(lease.expiresAtUtc)>clock())throw Object.assign(new FacebookError('facebook_collection_in_progress',409),{nextEligibleUtc:lease.expiresAtUtc});
+    if(notDue(current))throw Object.assign(new FacebookError('facebook_collection_not_due',409),{nextEligibleUtc:current.nextEligibleUtc});
+    draft.checkpoints.facebook_graph={...current,collectionLease:{id:claimId,startedAtUtc:started,expiresAtUtc}};return current;
+   });
+   if(receipt?.persisted!==true)fail('facebook_collection_claim_unverified',503);
+   const {checkpoints:verified}=await store.read();cp=verified.facebook_graph||{};
+   if(cp.collectionLease?.id!==claimId||Date.parse(cp.collectionLease.expiresAtUtc)<=clock())fail('facebook_collection_claim_unverified',503);
+  }catch(e){if(['facebook_collection_in_progress','facebook_collection_not_due'].includes(e.message))return skipped(cp,e.message,e.nextEligibleUtc);throw e;}
+  let commitObservations=null;
   const result={source:FACEBOOK_REEL_SOURCE,forced:force===true,status:'unavailable',requestCount:0,transportRequestCount:0,insertedSnapshots:0,discoveredPubs:0,observedAtUtc:null,coverage:'Reel inventory plus published posts; historical account completeness is not established.',reelInventory:{pages:0,discovered:0,more:false,errorCategory:null}};
   try{
    const {value}=await load(),config=app(value);if(!config)fail('facebook_app_setup_required',409);if(!value.selected)fail(value.pages.length?'facebook_choose_page':'facebook_authorization_required',401);
@@ -348,7 +363,7 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
    while(processed<selected.length&&selected[processed].finished)processed++;
    const inventoryLimited=paginationLimited||reelPaginationLimited||budgetLimited||list.length>MAX_VIDEOS_PER_CYCLE||processed<selected.length;
    // All observations commit atomically through the existing durable CAS store.
-   const written=await store.update(draft=>{let insertedSnapshots=0,discoveredPubs=0;
+   commitObservations=draft=>{let insertedSnapshots=0,discoveredPubs=0;
     const accountId='acct_fb_'+page.id;upsertAccount(draft,{accountId,platform:'facebook',displayName:page.name,externalAccountId:page.id,connectionStatus:'connected',sourceProvider:FACEBOOK_REEL_SOURCE,lastCheckedAtUtc:started});
     // Empty/foreign/unavailable responses must not hide the last saved history.
     if(collected.length)draft.facebookGraphPageId=page.id;
@@ -373,24 +388,28 @@ export function createFacebookSource({store,grantStore,authenticate,key,env=proc
      discoveredPubs++;
     }
     draft.checkpoints.facebook_graph={...(draft.checkpoints.facebook_graph||{}),discoveryAfter:after,reelsDiscoveryAfter:reelAfter,videoOffset:list.length?(offset+processed)%list.length:0,inventoryLimited,heldObjects:held};return {insertedSnapshots,discoveredPubs};
-   });
-   Object.assign(result,written.result);
-   if(written.receipt?.persisted!==true)fail('facebook_observation_write_unverified');
+   };
    result.status=collected.length?(held.length||inventoryLimited?'partial':'success'):'no_observations';result.observedAtUtc=collected.at(-1)?.observedAtUtc||null;result.held=held;result.inventoryLimited=inventoryLimited;result.budgetLimited=budgetLimited;connectionStatus=null;
    // Preserve completed siblings and the cursor before applying provider backoff.
    if(stopError)throw stopError;
   }catch(e){connectionStatus=safe(e);result.status=e.status===429?'rate_limited':e.status===401?'auth_expired':'error';result.errorCategory=safe(e);result.retryAfterSeconds=e.retryAfterSeconds||null;}
   const done=new Date(clock()).toISOString();
-  const checkpoint=await store.update(draft=>{
+  let checkpoint;
+  try{checkpoint=await store.update(draft=>{
+   const lease=draft.checkpoints.facebook_graph?.collectionLease;
+   if(lease?.id!==claimId||Date.parse(lease.expiresAtUtc)<=clock())throw Object.assign(new FacebookError('facebook_collection_superseded',409),{nextEligibleUtc:draft.checkpoints.facebook_graph?.nextEligibleUtc||lease?.expiresAtUtc});
+   const counts=commitObservations?commitObservations(draft):{insertedSnapshots:0,discoveredPubs:0},attemptResult={...result,...counts};
    const old=draft.checkpoints.facebook_graph||{},failed=!['success','partial','no_observations'].includes(result.status),failures=failed?(old.failures||0)+1:0;
    const seconds=failed?Math.min(21600,Math.max(result.retryAfterSeconds||0,300*2**Math.min(failures,5))):300;
    // Normal cadence starts with the collection, while provider failures retain
    // their full delay from completion. The scheduler follows this saved due time.
-   draft.checkpoints.facebook_graph={...old,failures,lastRunUtc:done,lastResult:result,nextEligibleUtc:new Date(Date.parse(failed?done:started)+seconds*1000).toISOString()};
-   draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,forced:force===true,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,transportRequestCount:result.transportRequestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:result.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
-   return draft.checkpoints.facebook_graph.nextEligibleUtc;
-  });
-  result.nextEligibleUtc=checkpoint.result;
+   const {collectionLease,...finished}=old;
+   draft.checkpoints.facebook_graph={...finished,failures,lastRunUtc:done,lastResult:attemptResult,nextEligibleUtc:new Date(Date.parse(failed?done:started)+seconds*1000).toISOString()};
+   draft.collectionRuns.push({runId:'fb_'+hash(started+JSON.stringify(result)).slice(0,20),source:FACEBOOK_REEL_SOURCE,forced:force===true,executionTimestampUtc:started,completionTimestampUtc:done,requestCount:result.requestCount,transportRequestCount:result.transportRequestCount,resultStatus:result.status,errorCategory:result.errorCategory||null,insertedSnapshots:attemptResult.insertedSnapshots,nextEligibleCollectionTimeUtc:draft.checkpoints.facebook_graph.nextEligibleUtc});draft.collectionRuns=draft.collectionRuns.slice(-500);
+   return {...counts,nextEligibleUtc:draft.checkpoints.facebook_graph.nextEligibleUtc};
+  });}catch(e){if(e.message==='facebook_collection_superseded')return {...skipped(cp,e.message,e.nextEligibleUtc),requestCount:result.requestCount,transportRequestCount:result.transportRequestCount,insertedSnapshots:0};throw e;}
+  if(checkpoint.receipt?.persisted!==true)fail('facebook_observation_write_unverified');
+  Object.assign(result,checkpoint.result);
   return result;
  }
  function collect(options){if(!collecting)collecting=runCollect(options).finally(()=>{collecting=null;});return collecting;}
