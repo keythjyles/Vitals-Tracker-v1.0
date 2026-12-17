@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 206,
+  "revision": 207,
   "activeChange": "GS-KEYTHCHAT-RELIABILITY-20261216-13C33E33",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2257,7 +2257,7 @@
       "problemRef": "GS-KEYTHCHAT-CARRIER-FAILURE-20261216-13C33E33 plus independently reproduced email-channel mismatch, manual-only health checks and stalled shared dependency risk.",
       "observedAt": "2026-12-17T03:39:27.533Z",
       "leaseUntil": "2026-12-17T04:39:27.534Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -2290,6 +2290,28 @@
             "result": "PASS_SOURCE_AND_CONFIGURATION_DESIGN",
             "reviewFileSha256": "36ad3e3e83c407318311e44e0451af52447b1e9a606995d1e1a5b3e21d475f8c",
             "pending": "Hosted PR144 exact UI/phone proof before CANARY, then actual prompt/service/alert/watch readback and execution; no configuration or runtime mutation claimed."
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-17T04:21:10.236Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/keythchat_review",
+              "sha256": "f5704a96fa60cef960ac2aef8698b510d8145a8df5c149ea0dee5f9b65d82057",
+              "result": "PASS",
+              "reviewRef": "tools-home/tools/command-center/improvement/review/KEYTHCHAT_RELIABILITY_CANARY_REVIEW_20261216_13C33E33.json; fileSHAca5573d1c724dfd7f9ad0ae80da0d9e30b9ce41f04fa3d0c9984bd1d7052222c",
+              "limits": [],
+              "scope": "Exact source/configuration design and actual hosted synthetic phoneUI canary readiness only; all routine source/UI findings resolved. Actual deployment and behavior remain canary gates."
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "f5704a96fa60cef960ac2aef8698b510d8145a8df5c149ea0dee5f9b65d82057",
+              "evidenceRef": "PR144 exact98da787f9ab27e4c28f062f69cbac84ce1b7e91f all4 native workflows PASS; GS Command49973955038 job154038799472,685service+17focused and updated UI fixture. Native artifact17078679813 exactdigest80f10b775d0556d32a702638c5df0fc1744f5912c9d8004b52a06ed75e4a649f."
+            },
+            "canaryTarget": "Same existing GS service srv-dberk21srm7s73d4kqr0 and PersonalAgentMailWatch6aeb6c867c488191be4f69c8225abd43. Exact main CI before deliberate same-service deployment; current-day original failure alerts and signed existing-watch recovery only. No participant contact today, failed SMSretry, new worker/schedule/plan/keys.",
+            "effectIntentRef": "Exact manifest.acceptance+rollback and private KeythChat_Routine_Repair_R1.json reliabilityRepair.canaryIntent, existing continuity journal dailySENT barrier. Merge PR144 with [skip render]; reread unchanged watch baseline, change prompt only, verify14stablefields, deliberately deploy only exact tested GS main. Verify native deploy/alerts/repair relay/watch run, response receipt bookkeeping and dedup nexttick before remaining coordinator/health/notify settings."
           }
         }
       ],
