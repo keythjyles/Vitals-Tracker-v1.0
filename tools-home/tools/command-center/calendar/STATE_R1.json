@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1179,
+  "revision": 1180,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40018,20 +40018,32 @@
         "title": "GS05 private Metricool source 20261219T225007553Z",
         "revision": "AIABs5_mc7d72aKn1fSJIjc7ZjkdYld6fgpp1qt2I2XevlQKSmK3zeQ4JZw5wMW2dw0d23TFZDWz4_Af3D5cWFLq3dsSv6HNgR9pQzRWzwc",
         "observedAt": "2026-12-19T22:50:48.657Z",
-        "bytes": null,
-        "sha256": null,
+        "bytes": 15420,
+        "sha256": "da185feabc834dace69202a644a237fe75df7866d7a4727f574cd82708035a9d",
         "readbackVerified": true,
         "privateOwnerParentVerified": true,
         "queryCount": 1,
         "rows": {
           "instagram": 37
-        }
+        },
+        "hashEvidence": "UTF-8 exact native text readback; SHA256 implementation matched known abc vector and prior preserved 14809-byte source hash ad61c4bea069d64502f44313cb1125553df1aee8d4350cc9ea25145459f75aac."
       },
       "performance": {
         "instagramReturnedRows": 37,
         "instagramReturnedViewsSum": 71528,
         "knownViewRows": 37,
-        "actualAudienceVelocity": null
+        "actualAudienceVelocity": null,
+        "matchedPriorRows": 36,
+        "matchedReportedGain": 2983,
+        "newRows": 1,
+        "newRowViews": 584,
+        "removedSourceRows": 0,
+        "leadingMatchedGain": {
+          "publication": "DgwkkFXJJvZ",
+          "views": 13360,
+          "gain": 2009
+        },
+        "sourceFreshness": "Provider delayed daily sync; no native timestamp or live velocity."
       },
       "improvementAdoption": {
         "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
@@ -40057,8 +40069,33 @@
       "nextCondition": "Existing source owner reconcile private intake receipt and native ad state; compare historical source to current native catalog; never replay this slot.",
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261219-224700",
-        "delivery": "PENDING_SUBMISSION"
-      }
+        "checkinCommit": "e18afce42335c3cb1b42945d9ecba059baed6904",
+        "checkinRun": 50550280526,
+        "checkinJob": 155977664767,
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-19T22:52:43.623Z"
+        },
+        "sourceGapMessage": {
+          "eventId": "gs05-recovery-source-change-20261219-224700",
+          "commit": "0df3646e84e88b5dfe09a84aff4a77aff142455e",
+          "run": 50550297522,
+          "job": 155977798663,
+          "receipt": {
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "delivery": "VERIFIED_JOB_RECEIPT"
+        }
+      },
+      "intakeLog": {
+        "window": "2026-12-19T22:45:00Z–2026-12-19T22:54:00Z",
+        "matchedGSPerformanceAppLogs": 0,
+        "limit": "No private ingestion receipt exposed; empty filtered logs do not establish success or failure."
+      },
+      "diagnostic": "Initial diagnostic output overflow; narrowed fields. Initial finalization request rejected pre-invocation for extra ref parameter; reread same claim, corrected request, verified commit. Temporary missing message log recovered on same exact job, never resent. Hash unavailable via runtime crypto; verified pure SHA256 against known vector and previous source. No owner transfer required."
     }
   },
   "dispatches": {
