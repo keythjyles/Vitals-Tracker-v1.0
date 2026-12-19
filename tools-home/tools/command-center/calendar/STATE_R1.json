@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1188,
+  "revision": 1189,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40340,7 +40340,17 @@
       },
       "recovery": {
         "dispatchAttempted": false,
-        "reason": "Coordinator native lookup returned 404; no dispatch while unknown."
+        "getRoute": "HTTP404 Action not found",
+        "peekRoute": "SUCCESS",
+        "nativeRun": {
+          "id": "562f2f67-f5a8-8327-a56c-a984b53fb305",
+          "status": "no_update",
+          "completedAt": "2026-12-19T13:55:28.031966Z"
+        },
+        "observedAt": "2026-12-19T23:54:52.349Z",
+        "liveRecoveryEvent": "92c5b75399c240fc9dccade3cb858d44_20261219",
+        "latestElapsedSlot": "2026-12-19T23:17:58.000Z",
+        "reason": "Original recovery claim coord-calendar-recovery-20261216-031758 remains RECONCILE; external effects unknown. Action-wide barrier prevents dispatch. Native peek is supported; get returned 404. No ownership transfer or retry."
       },
       "rollback": "Preserve claim and original provider effect; reconcile exact title, parent and text before retry.",
       "completedAt": "2026-12-19T23:53:54.100Z",
@@ -40398,7 +40408,7 @@
       "result": "Current Instagram response unchanged byte-for-byte from prior 22:50Z source, 37 returned historical Reel records/71528 reported organic views. 2848 likes, 93 comments, 2504 shares, 459 saves. New private source verified exact bytes/owner/parent; no live velocity or ingestion claim. Separate Facebook collector, no suspended-platform query. Native coordinator action 404 unchanged; no dispatch. Current canonical instruction policy changed and read; no assigned review. All holds maintained.",
       "blockers": [
         "Private tracker ingestion and independent exact-source delivery review unverified; native Facebook ad stop unverified.",
-        "Coordinator native run-state lookup 404; no dispatch while unknown."
+        "Coordinator get lookup 404 but native peek now succeeds. Existing recovery RECONCILE claim prevents dispatch pending original owner receipt reconciliation."
       ],
       "nextCondition": "Current existing source/intake owners verify actual ingestion and native Facebook promotion state; preserve exact source and do not replay this slot. New observation only under next eligible claim."
     }
