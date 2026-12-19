@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 229,
-  "activeChange": null,
+  "revision": 234,
+  "activeChange": "GS-GEMINI-TOOLS-20261219-FCD2A91A",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -2577,6 +2577,77 @@
         "diffRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#manifest",
         "rollbackRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#rollback",
         "acceptanceRef": "tools-home/tools/command-center/improvement/review/COCKPIT_FRESHNESS_FINAL_CANDIDATE_20261217_313DA3F8.json#acceptance"
+      }
+    },
+    "GS-GEMINI-TOOLS-20261219-FCD2A91A": {
+      "id": "GS-GEMINI-TOOLS-20261219-FCD2A91A",
+      "claimId": "GS-GEMINI-TOOLS-20261219-FCD2A91A-DOCS",
+      "creatorId": "GS-A0-20261219T233146000Z-FCD2A91A",
+      "authorityRef": "Keyth current December19 conversation: Gemini Pro quick reusable tools at any friction; recover and list graphics/export apps",
+      "problemRef": "Stale INCHAT_TOOLS Overlay R2 pointer; new owner tool-building direction needs persistence",
+      "observedAt": "2026-12-19T23:37:36.534Z",
+      "leaseUntil": "2026-12-20T00:07:36.536Z",
+      "stage": "CANARY",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-19T23:37:36.553Z",
+          "evidence": {
+            "reproductionRef": "Live Vitals Tools contains OverlayR3/ThumbnailR1; main source and live exact hashes verified; baseline INCHAT_TOOLS still points OverlayR2"
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-19T23:37:36.557Z",
+          "evidence": {
+            "beforeSha256": "7e2d16509c67c43b29b7ed5f663c9356e7d9c71276c6741174024686370e5f60",
+            "afterSha256": "edbff3a7df3e8028acc44a8c641483b11e93db9f9ac0fc76019cffca8a85683a",
+            "target": "Canonical gs-command-center-r1 OPERATING_INSTRUCTIONS.md and INCHAT_TOOLS.md only",
+            "diffRef": "tools-home/tools/command-center/improvement/evidence/GS-GEMINI-TOOLS-20261219-FCD2A91A/candidate.diff",
+            "rollbackRef": "Original immutable blobs retained; baseline OPERATING f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c; catalog dd8667849f01f2a04b530cf530908c354a4516c4638155d0ecd3f2ceff5e9f78. Restore only these docs after current-state check.",
+            "acceptanceRef": "Exact small documentation manifest; independent review; preservation/link/hash checks; GitHub blob and live instructionPolicy readbacks. No worker-adoption or runtime-operation claim."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-19T23:37:36.564Z",
+          "evidence": {
+            "reviewRef": "Actual temporary reviewer /root/tools_policy_review; corrected exact candidate independently PASS"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-19T23:37:36.565Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/tools_policy_review",
+              "sha256": "edbff3a7df3e8028acc44a8c641483b11e93db9f9ac0fc76019cffca8a85683a",
+              "result": "PASS",
+              "reviewRef": "tools-home/tools/command-center/improvement/evidence/GS-GEMINI-TOOLS-20261219-FCD2A91A/independent-review.json",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "edbff3a7df3e8028acc44a8c641483b11e93db9f9ac0fc76019cffca8a85683a",
+              "evidenceRef": "Exact documentation preservation, current main/live source, contiguous Markdown table and heading-anchor checks in checks.json"
+            },
+            "canaryTarget": "One actual active GS00 reads the exact candidate and follows tool discovery; no app/media/provider execution",
+            "effectIntentRef": "Commit only the independently reviewed two documentation files and preserved evidence to existing canonical branch after checking current blob identities"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "7e2d16509c67c43b29b7ed5f663c9356e7d9c71276c6741174024686370e5f60",
+        "afterSha256": "edbff3a7df3e8028acc44a8c641483b11e93db9f9ac0fc76019cffca8a85683a",
+        "target": "Canonical gs-command-center-r1 OPERATING_INSTRUCTIONS.md and INCHAT_TOOLS.md only",
+        "diffRef": "tools-home/tools/command-center/improvement/evidence/GS-GEMINI-TOOLS-20261219-FCD2A91A/candidate.diff",
+        "rollbackRef": "Original immutable blobs retained; baseline OPERATING f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c; catalog dd8667849f01f2a04b530cf530908c354a4516c4638155d0ecd3f2ceff5e9f78. Restore only these docs after current-state check.",
+        "acceptanceRef": "Exact small documentation manifest; independent review; preservation/link/hash checks; GitHub blob and live instructionPolicy readbacks. No worker-adoption or runtime-operation claim."
       }
     }
   },
