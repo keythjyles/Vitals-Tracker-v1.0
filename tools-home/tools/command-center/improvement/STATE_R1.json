@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 235,
-  "activeChange": "GS-GEMINI-TOOLS-20261219-FCD2A91A",
+  "revision": 236,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -2587,7 +2587,7 @@
       "problemRef": "Stale INCHAT_TOOLS Overlay R2 pointer; new owner tool-building direction needs persistence",
       "observedAt": "2026-12-19T23:37:36.534Z",
       "leaseUntil": "2026-12-20T00:07:36.536Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -2649,6 +2649,18 @@
             "readbackRef": "Exact corrected local files SHA256/bytes and independent PASS, old instructions preserved outside insertion, current source/live tools match; baseline blobs reread unchanged before save",
             "executionRef": "Active GS00 source recovery located and read both tools, confirmed original-source hash and agent operation; candidate policy/catalog navigation/anchor/table check PASS. No app/media runtime changes.",
             "effectIntentRef": "Atomic canonical two-doc/evidence commit on existing gs-command-center-r1 only; verify exact blobs and live instructionPolicy hash after save. No backend/Pages deploy."
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-19T23:43:09.720Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "edbff3a7df3e8028acc44a8c641483b11e93db9f9ac0fc76019cffca8a85683a",
+            "readbackRef": "Independent GitHub exact-blob readback at52859a555c20602eb506e6d3d11e7c378dce5cb7; live instructionPolicy SHA25639b7c7461fad70a09efa0a4eb11e9ba86c7a182822a7ddc84b7c10fba09253f7 observed 2026-12-19T23:42:32.152Z",
+            "executionRef": "Active GS00 actually located/read existing tools, verified both hosted entries/source hashes, adopted corrected discovery and owner policy. No app/runtime/media change; inactive-worker adoption explicitly unobserved.",
+            "monitorRef": "GS Command regression50554792134 PASS; independent-readback.json; live-policy-readback.json; coordinator message receipt50554879212 saved/readback verified. Documentation only; no runtime deployment needed."
           }
         }
       ],
