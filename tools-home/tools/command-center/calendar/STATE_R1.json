@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1175,
+  "revision": 1176,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -39754,7 +39754,7 @@
       "completionTimeBasis": "Actual board delivery receipt timestamp"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-19T22:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261219-223700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -39776,7 +39776,108 @@
         "instances": 3,
         "coalescedRoutineRange": "2026-12-17T18:37:00Z through 2026-12-19T21:37:00Z; older routine checks coalesced; no dated release replay"
       },
-      "scope": "Distribution read-only release monitor and community capability/receipt reconciliation; no release, spend, provider changes without exact gates"
+      "scope": "Distribution read-only release monitor and community capability/receipt reconciliation; no release, spend, provider changes without exact gates",
+      "completedAt": "2026-12-19T22:42:00.000Z",
+      "completionTimeBasis": "Bounded approximate UTC from actual job-log observation 22:41:54; exact remote commit time in GitHub receipt",
+      "result": "Read-only release monitor and historical community reconciliation completed. Community sends blocked by unavailable native control; no external effects. Current authority and method policy read and used. Missed routine range coalesced, no explicit dated commitment replay.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-19T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "approvalCount": 0,
+        "heldUuidMatch": true,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQ": {
+          "from": "2026-12-12T06:00:00Z",
+          "throughExclusive": "2027-06-20T05:00:00Z",
+          "chunks": 2,
+          "rows": 0,
+          "nextCursor": null,
+          "scope": "vidIQ-originated dated posts only; undated drafts/native schedules not covered"
+        }
+      },
+      "community": {
+        "window": "2026-12-19 16 CT",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "latestLedgerBlob": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "verifiedThrough": "2026-12-15T05:20:20.278Z",
+        "recordedGrandMinimum": {
+          "replies": 207,
+          "likes": 413,
+          "invitations": 5460
+        },
+        "newlyReconciledForeground": true,
+        "reportDelivery": "Prior original report owner inbox independently verified; no resend",
+        "historyIncomplete": true
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "974780c3fcb791281dcd38058277ef514a2159b3",
+          "job": 155973543753,
+          "rev": "01663041e55a0100000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "recovery": {
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "currentCoordinatorStatus": "UNKNOWN: automation get HTTP404 Action not found",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "stateBlob": "b0c212bb704c4ff2047ca74d08f6806eb490e1e2",
+          "activeChange": null,
+          "observations": [
+            "Native controls not advertised; no native execution.",
+            "Public board web unavailable; same GitHub PUSH read worked.",
+            "Log JSON trailing content required bounded parser.",
+            "Coordinator status action HTTP404 before invocation; no dispatch."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261219-223700",
+        "commit": "5c898dcc649b2f3507b2eeca73be9e3863e9e485",
+        "workflowRun": 50549237289,
+        "jobId": 155974411707,
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "jobState": "completed",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": null,
+        "rev": "0166304556473ef0000000338214c31"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator reconcile native binding and recovery; prior owner report delivered, preserve excluded recipients; reconcile same checkin commit if delivery pending; maintain exact release holds."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-19T21:42:00.000Z": {
       "state": "RUNNING",
@@ -45542,7 +45643,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-17T17:40:34Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-17T17:40:52Z",
+    "distribution": "2026-12-19T22:37:55Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
