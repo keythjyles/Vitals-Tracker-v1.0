@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1181,
+  "revision": 1182,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40096,6 +40096,31 @@
         "limit": "No private ingestion receipt exposed; empty filtered logs do not establish success or failure."
       },
       "diagnostic": "Initial diagnostic output overflow; narrowed fields. Initial finalization request rejected pre-invocation for extra ref parameter; reread same claim, corrected request, verified commit. Temporary missing message log recovered on same exact job, never resent. Hash unavailable via runtime crypto; verified pure SHA256 against known vector and previous source. No owner transfer required."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-19T23:37:00.000Z": {
+      "claimId": "distribution-calendar-20261219-233700",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-19T23:41:29.066Z",
+      "claimTimeBasis": "Current Command read observation",
+      "leaseUntil": "2026-12-20T00:01:29.066Z",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261219",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-19T00:00:00",
+      "slotStartUtc": "2026-12-19T23:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "7a9be14e46b338b682e0da9427ea64451a6e8466",
+      "scan": {
+        "from": "2026-12-19T22:37:55Z",
+        "through": "2026-12-19T23:40:17Z",
+        "complete": true,
+        "instances": 1,
+        "coalescedRoutineRange": null
+      },
+      "scope": "Current mapped distribution release monitoring and receipt reconciliation; preserve approval and native access gates."
     }
   },
   "dispatches": {
