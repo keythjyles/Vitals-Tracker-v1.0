@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1189,
+  "revision": 1190,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40390,7 +40390,8 @@
         "stateBlob": "07b26975631e972879e9415bc24290219dde1ffa",
         "revision": 236,
         "activeChange": null,
-        "actualUse": "Fresh Calendar claim, source exact readback and hash, canonical policy and methods observed. No queued exact role05 review or assigned production work; no PASS or deployment."
+        "actualUse": "Fresh Calendar claim, source exact readback and hash, canonical policy and methods observed. No queued exact role05 review or assigned production work; no PASS or deployment.",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581"
       },
       "intakeLog": {
         "window": "2026-12-19T23:47:00Z–2026-12-19T23:54:00Z",
@@ -40410,7 +40411,26 @@
         "Private tracker ingestion and independent exact-source delivery review unverified; native Facebook ad stop unverified.",
         "Coordinator get lookup 404 but native peek now succeeds. Existing recovery RECONCILE claim prevents dispatch pending original owner receipt reconciliation."
       ],
-      "nextCondition": "Current existing source/intake owners verify actual ingestion and native Facebook promotion state; preserve exact source and do not replay this slot. New observation only under next eligible claim."
+      "nextCondition": "Current existing source/intake owners verify actual ingestion and native Facebook promotion state; preserve exact source and do not replay this slot. New observation only under next eligible claim.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261219-234700",
+        "checkinCommit": "25039e9751f88217540e41a5d62594a4de8aac6b",
+        "checkinRun": 50556255677,
+        "checkinJob": 155996273254,
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-19T23:55:00.626Z"
+        },
+        "recoveryMessage": {
+          "eventId": "gs05-recovery-peek-correction-20261219-234700",
+          "commit": "9275c6691a1f0db2cf9c7cfabd06ef49bcc4912e",
+          "run": 50556347601,
+          "job": 155996532670,
+          "delivery": "PENDING_RECEIPT"
+        }
+      }
     }
   },
   "dispatches": {
