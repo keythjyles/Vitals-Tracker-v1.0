@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1172,
+  "revision": 1173,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44975,6 +44975,97 @@
       },
       "commandDirect": "Web read inaccessible; repository fallback used; no board writer",
       "next": "Existing coordinator route via this same notes ledger; acknowledgment pending. No dispatch or change to original claims, cursors, reservations, provider permissions or schedules."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261219T221851Z",
+      "at": "2026-12-19T22:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "73bea70f-d5d4-8329-8bef-ec0915616501",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "02bef7799c606d995138b6cb3d354de1afee6d83",
+      "rollbackBaselineBlob": "02bef7799c606d995138b6cb3d354de1afee6d83",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "evidence": "Current canonical source and methods catalog/guide, four procedures, supplements retrieved. Prior SHA256 bound to same observed blobs; not independently recomputed. Applied uncertainty, no-replay, no new provider effects. Direct board endpoint unavailable. No independent completion or board acknowledgment claimed."
+      },
+      "calendar": {
+        "domains": 5,
+        "rawInstances": 46,
+        "paginationComplete": true,
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261219",
+        "etag": "\"3594233534592702\"",
+        "contractMatched": true,
+        "latestElapsedSlot": "2026-12-19T21:23:26Z",
+        "nextSlot": "2026-12-19T22:23:26Z",
+        "blockedLaterSlots": 125,
+        "priorReportedBlockedSlots": 73,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "originalEffectJournal": "NOT_RECOVERED; current private document search returned prior recovery paragraphs only",
+        "noCursorAdvance": true,
+        "unclaimedDailyReviewDates": [
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "dailyReviewOwner": "existing coordinator"
+      },
+      "coordinator": {
+        "enabled": true,
+        "lastNativeStatus": "no_update",
+        "lastNativeCompletedAt": "2026-12-19T13:55:28.031966Z",
+        "lastSubstantiveRecordedCompletion": "2026-12-17T14:07:22.904726Z",
+        "recoveryClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+        "recoveryState": "RECONCILE",
+        "dispatch": "NONE: action-wide unresolved coordinator recovery; existing reservation terminal inline and no new background activation capability evidenced. Do not borrow identity.",
+        "acknowledgment": "UNVERIFIED; sanitized checkpoint available via existing state notes"
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "paragraphs": 1965,
+        "originalEffectJournal": "NOT_RECOVERED",
+        "privateBodiesNotCopied": true
+      },
+      "resourceMeasurements": {
+        "stateCharacters": 2360002,
+        "historyCoverage": 25,
+        "previous24Statuses": "no_update",
+        "latestResourceSubstantiveResult": "2026-12-17T18:18:51Z checkpoint",
+        "latestPriorCompletedElapsedSeconds": 4185.963,
+        "latestPriorCompletedRunCount": 24,
+        "additionalBlockedSlots": 52,
+        "actualBilling": "UNKNOWN",
+        "ownerInterventionsThisCheck": 0,
+        "externalProviderEffectsThisCheck": 0,
+        "observedToolWaste": "Three attempted get calls returned HTTP 404 action not found; existing peek succeeded. State file 2,360,002 characters; initial unfiltered output truncated; use filtered summaries and targeted retrieval. Avoid repeat get route unless capability changes. No token/billing saving measured."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "b0c212bb704c4ff2047ca74d08f6806eb490e1e2",
+        "activeChange": null,
+        "proposedNext": "Highest priority remains existing GS-IMPROVE-RESOURCE-RECEIPT-RECOVERY: original owner reconcile original durable effect evidence including explicit no-effect proof if available; do not infer from completed runner. Existing coordinator/Engineering preserve claims; independent review and interruption/dedup regression for compact per-run journal and revision-indexed targeted retrieval. Existing blocked coordinator claim likewise requires original actor reconciliation. No competing rollout; target >=50% fewer full-ledger reads with no weakened safeguards; measure actual before/after, not predicted savings."
+      },
+      "commercial": {
+        "dadxMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "lastVerified": "Dec14 original owner and independent public review: 30 active public listings, 4 draft, checkout reached payment methods; eight Printify production funding unverified; no fresh store mutation or verification in blocked resource slot",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "lastVerifiedCommercial": "34 qualified prospects, prepared media materials; native portfolio/discovery/payout and monitoring coverage still unverified in saved ledger; PRO006 recorded collected; no repeat collection/outreach or escalation"
+      },
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0
+      },
+      "rollback": "Remove only this exact note with fresh CAS and increment revision; preserve original claims, all other actor notes, reservations, cursors and provider history."
     }
   ],
   "targetDispatches": {
