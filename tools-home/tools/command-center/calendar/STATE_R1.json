@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1182,
+  "revision": 1183,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40102,7 +40102,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-19T23:41:29.066Z",
       "claimTimeBasis": "Current Command read observation",
       "leaseUntil": "2026-12-20T00:01:29.066Z",
@@ -40120,7 +40120,98 @@
         "instances": 1,
         "coalescedRoutineRange": null
       },
-      "scope": "Current mapped distribution release monitoring and receipt reconciliation; preserve approval and native access gates."
+      "scope": "Current mapped distribution release monitoring and receipt reconciliation; preserve approval and native access gates.",
+      "completedAt": "2026-12-19T23:47:30.079Z",
+      "completionTimeBasis": "Verified Command delivery observation",
+      "result": "Release queue monitored; later Dec16 receipt ledger reconciled and exact unsent report prepared. Native FB controls and independent exact email review remain unavailable.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "approved": 0,
+        "publishedUntouched": 4,
+        "vidIQDestinations": 0,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714"
+      },
+      "community": {
+        "cutoff": "2026-12-17T03:17:30.196Z",
+        "strictMinima": {
+          "replies": 243,
+          "likes": 469,
+          "ownLikes": 378,
+          "audienceLikes": 91,
+          "invitations": 6488
+        },
+        "excludedMorningUnresolvedIds": {
+          "replies": 2,
+          "likes": 2
+        },
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-13",
+            "end": "2026-12-19",
+            "replies": 195,
+            "likes": 467,
+            "invitations": 6188
+          },
+          {
+            "days": 14,
+            "start": "2026-12-06",
+            "end": "2026-12-19",
+            "replies": 239,
+            "likes": 469,
+            "invitations": 6488
+          },
+          {
+            "days": 28,
+            "start": "2026-11-22",
+            "end": "2026-12-19",
+            "replies": 239,
+            "likes": 469,
+            "invitations": 6488
+          }
+        ],
+        "sourceBlobs": [
+          "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+          "eebf78d48ed869e460f3af7d534ebc02c87f6546",
+          "bb8ada2d6326867ad756f7d63c0ec74b67304fa4"
+        ],
+        "report": {
+          "reference": "GS-FB-RECONCILE-20261219-DEC16-R1",
+          "draftId": "1f3c4399-c34f-4e15-a30e-0601f01aa650",
+          "state": "DRAFT_VERIFIED_UNSENT",
+          "review": "PENDING_INDEPENDENT_EXACT_REVIEW",
+          "copies": 38,
+          "verifiedAt": "2026-12-19T23:45:58.440Z"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261219-233700",
+        "commit": "586808403753f41f76aaf9161ec734df1e66e5fd",
+        "workflowRun": 50555565211,
+        "job": 155994140471,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-19T23:47:23.936Z",
+        "rev": "01663053f2a6a7a0000000338214c31"
+      },
+      "improvement": {
+        "policyHash": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+        "catalogHash": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "defects": "Stale rollup baseline; oversized board projection; Gmail sender schema mismatch corrected before draft creation. Existing improvement lane active; no rollout."
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "publication": 0,
+        "send": 0,
+        "spend": 0,
+        "draftCreated": 1
+      },
+      "nextCondition": "Existing reviewer exact draft review and original metadata reconciliation; native access recovery; preserve release gates and unresolved coordinator dispatch barrier."
     }
   },
   "dispatches": {
@@ -45943,7 +46034,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-19T22:40:00Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-19T22:37:55Z",
+    "distribution": "2026-12-19T23:40:17Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
