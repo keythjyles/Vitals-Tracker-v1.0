@@ -4,7 +4,7 @@ For every GS execution read [methods/README.md](methods/README.md) and the live 
 
 # Shared in-chat tools
 
-Schema: GS-InChat-Tools-1 · Updated December 6, 2026
+Schema: GS-InChat-Tools-1 · Updated December 19, 2026
 
 ## Startup discovery
 
@@ -37,14 +37,13 @@ The existing **Command Center · Produce 5 · GS-PRODUCTION-1** initiates five d
 
 | Tool | Use for ordinary requests about | Protocol | Required capabilities |
 | --- | --- | --- | --- |
-| Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R2 | Title-only/list-only graphics, 1–20 rows, individual frame cues against a video bed, grid/free placement, shadows and Scribe | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
-
+| Overlay Studio · GS-TOOL-OVERLAY-STUDIO · R3 | Title-only/list-only graphics, 1–20 rows, individual frame cues against a video bed, grid/free placement, shadows and Scribe | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/OVERLAY_STUDIO.md) | GitHub source/recipe access, current project files, supported browser or execution, actual output review and project saving |
 | Thumbnail Studio · GS-TOOL-THUMBNAIL-STUDIO · R1 | Photo thumbnails/covers, independent multiline headlines and graphics, grid/free placement, opacity and large clean/crop viewing | [Agent operation protocol](https://github.com/keythjyles/Vitals-Tracker-v1.0/blob/gs-command-center-r1/tools-home/tools/command-center/protocols/THUMBNAIL_STUDIO.md) | Connected source/project files, supported browser/execution, actual output inspection and project saving |
 
-### Overlay Studio R2
+### Overlay Studio R3
 
 - **The agent operates it.** Keyth gives ordinary directions; retrieve the current project/recipe, set it, export and review the actual result. Page controls and instructions support this work; Keyth need not copy JSON or hunt files.
-- Source package: `keythjyles/Vitals-Tracker-v1.0`, R2 implementation `5546003bed8bfe6c7d98785df36bf942f5bf2601`, directory `tools-home/tools/overlay-studio/`. Both Tools manifests link the operator guide and RELEASE_R2.json; exact six-runtime hashes and independent review are preserved there. Supplied source stays unchanged, SHA256 `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`.
+- Source package: `keythjyles/Vitals-Tracker-v1.0`, current R3 implementation `be01a6408d055a86543d0e04224649381ca9ab92`, directory `tools-home/tools/overlay-studio/` on main. Both Tools manifests link the operator guide, full user guide and RELEASE_R3.json. R3 adds guide/access; the R2 recipe/runtime behavior and detailed export review remain preserved in RELEASE_R2.json. Supplied source stays unchanged as `upstream.html`, SHA256 `c85a7bc151f587ea1a5070629bc357a4f1c0e67892e65fdea8568c67b099bd37`.
 - Inputs: `GS-Overlay-Studio-2` recipe (R1 migrates), independent title/list switches, 1–20 preserved rows, integer individual cue/reveal frames or stagger, hold/exit, locked X/Y/size with grid/free drag and resize, and shadows. Preview speed and panel disclosure state are separate.
 - Line-cue popup retains bed/overlay preview, speed, frame clock, Play/Pause, single1/double25, dedicated±25 and numeric navigation. Tap a line to mark the frame and pause; adjust its reveal then Play resumes.
 - The real video bed and soundtrack are timing references, excluded from exports. Recipe stores a file metadata reference, not media bytes/hash; reconnect the intended original. Shared Scribe keeps actual-frame/source notes, local history and existing authenticated sync behavior.
@@ -58,6 +57,10 @@ The existing **Command Center · Produce 5 · GS-PRODUCTION-1** initiates five d
 - The agent operates from ordinary owner directions. Independent text/image/shape layers, per-layer formatting/opacity, grid/free placement, original raster images, portable embedded-original project and full-resolution PNG/JPG.
 - Optimized viewing: large sticky phone preview, collapsible sections, Clean/Expand view and small/centered crop checks. Read the canonical protocol and current source before production; preserve image/project/output identity and inspect actual output/crops.
 - Independent exact-version READY, six local model checks and actual browser/export/recovery checks passed. Physical Android/iOS/Safari/cloud backup are not claimed. Same-browser recovery is local, and there is no invented global native chat invocation or automatic model/client-state bridge.
+
+## Tools from recurring friction
+
+Apply Keyth's [December 19 Gemini Pro tool-building direction](OPERATING_INSTRUCTIONS.md#gemini-pro-tool-building-from-recurring-friction--owner-direction-december-19-2026). Search existing tools/recipes first; route useful quick app builds through the existing Resource Optimization owner and Gemini Pro lane. Review exact source/output, test a real task, then host and register accepted versions here. Prefer adjustable previews and selective software exports over repeated full production renders. No new dispatcher, schedule, service or spending is implied.
 
 ## Registering the next in-chat tool
 

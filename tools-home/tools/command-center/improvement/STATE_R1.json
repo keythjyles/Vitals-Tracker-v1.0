@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 234,
+  "revision": 235,
   "activeChange": "GS-GEMINI-TOOLS-20261219-FCD2A91A",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -2587,7 +2587,7 @@
       "problemRef": "Stale INCHAT_TOOLS Overlay R2 pointer; new owner tool-building direction needs persistence",
       "observedAt": "2026-12-19T23:37:36.534Z",
       "leaseUntil": "2026-12-20T00:07:36.536Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -2637,6 +2637,18 @@
             },
             "canaryTarget": "One actual active GS00 reads the exact candidate and follows tool discovery; no app/media/provider execution",
             "effectIntentRef": "Commit only the independently reviewed two documentation files and preserved evidence to existing canonical branch after checking current blob identities"
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-19T23:38:30.126Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "edbff3a7df3e8028acc44a8c641483b11e93db9f9ac0fc76019cffca8a85683a",
+            "readbackRef": "Exact corrected local files SHA256/bytes and independent PASS, old instructions preserved outside insertion, current source/live tools match; baseline blobs reread unchanged before save",
+            "executionRef": "Active GS00 source recovery located and read both tools, confirmed original-source hash and agent operation; candidate policy/catalog navigation/anchor/table check PASS. No app/media runtime changes.",
+            "effectIntentRef": "Atomic canonical two-doc/evidence commit on existing gs-command-center-r1 only; verify exact blobs and live instructionPolicy hash after save. No backend/Pages deploy."
           }
         }
       ],
