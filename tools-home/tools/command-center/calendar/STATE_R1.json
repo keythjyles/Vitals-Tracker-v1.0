@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1180,
+  "revision": 1181,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45410,6 +45410,93 @@
         "spending": 0
       },
       "rollback": "Remove only this exact note with fresh CAS and increment revision; preserve original claims, all other actor notes, reservations, cursors and provider history."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261219T231851Z",
+      "at": "2026-12-19T23:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "7ade6fb1-92b8-8329-88e4-1dcc96197fa5",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "12373b088eab42c3f5fe02bd28b3b749336c30e6",
+      "rollbackBaselineBlob": "12373b088eab42c3f5fe02bd28b3b749336c30e6",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "6675dba97c0e961263fa5a80340c99de6b4e298f",
+      "policySha256PreviouslyRecordedSameBlob": "f135238d0156f9628aa23c57f388b5b052bd908f73c64255eb482b95c2f16e5c",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256PreviouslyRecordedSameBlob": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "actualUse": "Fetched current policy, guide/catalog, four procedures and applicable supplements; applied bounded recovery/no uncertain-effect replay, no media completion or independent review. Previously recorded hashes for same observed blobs, not recomputed. Direct Command endpoint unavailable."
+      },
+      "calendar": {
+        "domains": 5,
+        "boundedQueries": 9,
+        "uniqueReturnedInstances": 50,
+        "paginationComplete": true,
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261219",
+        "etag": "\"3594233534592702\"",
+        "contractMatched": true,
+        "latestElapsedSlot": "2026-12-19T22:23:26Z",
+        "nextSlot": "2026-12-19T23:23:26Z",
+        "blockedLaterSlots": 126,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "originalEffectJournal": "NOT_RECOVERED; eight private paragraphs match earlier recovery references only",
+        "noCursorAdvance": true,
+        "unclaimedDailyReviewDates": [
+          "2026-12-18",
+          "2026-12-19"
+        ]
+      },
+      "coordinator": {
+        "lastNativeStatus": "no_update",
+        "lastNativeCompletedAt": "2026-12-19T13:55:28.031966Z",
+        "recoveryClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+        "recoveryState": "RECONCILE",
+        "dispatch": "NONE; preserve original barrier and existing coordinator identity",
+        "acknowledgment": "UNVERIFIED; sanitized fallback note available to coordinator"
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "write": "REJECTED HTTP400 FAILED_PRECONDITION; same revision and marker absent on readback; no uncertain retry; existing GitHub recovery note fallback",
+        "paragraphs": 1965,
+        "characters": 1533293
+      },
+      "resourceMeasurements": {
+        "stateCharacters": 2383073,
+        "historyCoverage": 25,
+        "finishedRuns": 24,
+        "completed": 1,
+        "no_update": 23,
+        "finishedElapsedSeconds": 205.723,
+        "latestSubstantiveElapsedSeconds": 183.943,
+        "actualBilling": "UNKNOWN",
+        "ownerInterventionsThisCheck": 0,
+        "observedToolWaste": "Six full state fetch requests before fallback write including one local summary error; three private full-doc reads. Targeted revision-indexed receipt retrieval would avoid repeated large reads; savings not measured."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "b0c212bb704c4ff2047ca74d08f6806eb490e1e2",
+        "revision": 229,
+        "activeChange": null,
+        "proposedNext": "Existing GS-IMPROVE-RESOURCE-RECEIPT-RECOVERY; reconcile original durable effect journal or affirmative no-effect proof; existing coordinator/Engineering independent interruption/dedup regression before rollout. Target >=50% fewer full state reads; no competing rollout."
+      },
+      "commercial": {
+        "dadxHistorical": "30 public listings/4 drafts, eight funding unverified",
+        "commercialHistorical": "34 prospects, native monitoring coverage and live portfolio unverified",
+        "publicSearch": "No indexed store results; no fresh business verification under blocked resource claim"
+      },
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "rollback": "Remove only this exact note using fresh CAS and increment revision; preserve all other records, claims, cursors and effects."
     }
   ],
   "targetDispatches": {
