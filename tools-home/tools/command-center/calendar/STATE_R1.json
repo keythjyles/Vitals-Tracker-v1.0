@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1271,
+  "revision": 1272,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43132,7 +43132,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T11:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-113700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -43152,7 +43152,113 @@
         "complete": true,
         "instances": 1
       },
-      "scope": "Read-only release monitor and receipt reconciliation; no new community window or unapproved effects."
+      "scope": "Read-only release monitor and receipt reconciliation; no new community window or unapproved effects.",
+      "completedAt": "2026-12-20T11:39:01.548Z",
+      "completionTimeBasis": "Latest verified board workflow timestamp (lower bound; final submission followed)",
+      "result": "Fresh accessible release monitor and signed foreground checkpoint reconciled; no new external provider effects. Final independent rollup, email review, native access and fresh approval register unverified.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null,
+        "queryBounds": "2026-12-12 through 2027-01-31"
+      },
+      "community": {
+        "priorStrictMinima": {
+          "replies": 308,
+          "likes": 520,
+          "invitations": 6492
+        },
+        "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+        "sourceCheckin": "2026-12-20T11:29:47.718Z",
+        "sourceActivityCutoff": "2026-12-20T11:27:46.542Z",
+        "sourceCumulativeInvites": 4764,
+        "alreadyCounted": 4,
+        "additional": 4760,
+        "deltaFromLastReported": 286,
+        "provisionalCombinedInvitations": 11252,
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-14",
+            "end": "2026-12-20",
+            "replies": 127,
+            "likes": 296,
+            "strictInvitations": 1164,
+            "provisionalInvitations": 5924
+          },
+          {
+            "days": 14,
+            "start": "2026-12-07",
+            "end": "2026-12-20",
+            "replies": 301,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 11252
+          },
+          {
+            "days": 28,
+            "start": "2026-11-23",
+            "end": "2026-12-20",
+            "replies": 304,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 11252
+          }
+        ],
+        "sourceCoverage": "20 prior lists cleared per originator; Courage122123861019509622 All2091,569 loaded,8 prepared unattempted,0 uncertain. Reviewed snapshot4480 per signed originator,154261 bytes indexed in Library. Later284 journal receipts not independently reconciled here.",
+        "newRepliesAndLikesOutsideStrictTotals": 4,
+        "draftState": "Both original drafts listed unsent in originating inbox; no send."
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-113700",
+        "commit": "e0fb351dc21a086a282e5963b9c544ddfc901b56",
+        "workflowRun": 50620382148,
+        "status": "PENDING_READBACK"
+      },
+      "handoff": {
+        "eventId": "distribution-foreground-delta-20261220-113700",
+        "commit": "2bcab7e4f5865bf00c12e960d08595b96bd2e4a8",
+        "workflowRun": 50620403282,
+        "status": "PENDING_READBACK"
+      },
+      "sourceCoverage": {
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "boardRead": {
+          "commit": "c0a81f3dafd64332a72a7be794705592e80928c6",
+          "job": 156195865215,
+          "rev": "016630f1dbecf990000000338214c31"
+        },
+        "improvement": {
+          "revision": 270,
+          "activeChange": null,
+          "observations": [
+            "Same-job transient BlobNotFound recovered without new ID.",
+            "Source-scoped list completion versus total coverage; durable native receipt journal still needs independent general validation."
+          ],
+          "rollout": "NONE"
+        }
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "publication": 0,
+        "email": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile original checkin/handoff receipts, exact ledger and original two email drafts through existing coordinator/reviewer. No duplicate dispatch or native effect."
     }
   },
   "dispatches": {
