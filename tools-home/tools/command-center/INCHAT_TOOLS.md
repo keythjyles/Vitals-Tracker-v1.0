@@ -31,6 +31,13 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 - Verification: independent source/schema/float-audio numerical and explicit interface mock checks passed. Actual browser/physical-phone playback remains unverified under the creation environment's browser restriction. No production mix is implied by opening this tool.
 - Retrieve the exact private kit using the connected file tools and their materialization guidance. Compressed audio embedded in an audition is never the high-quality render source.
 
+## Take Ledger and continuity checks — December 19, 2026
+
+- **Take Ledger · GS-TOOL-TAKE-LEDGER · R1:** ordinary requests to preserve a voice take, its original audio, clean/cued scripts, actual voice/model/settings, provider/history reference and listening notes use [operator instructions](../take-ledger/README.md), [complete user guide](../take-ledger/guide.html) and [release evidence](../take-ledger/RELEASE_R1.json). Retrieve actual source bytes and known settings; preserve unknowns. Operate the existing hosted browser tool, save locally, export a verified packet and preserve it in the private permanent family. Restore and download are independently testable; a local save is not cloud/Android delivery. No model call, upload, audio regeneration or publication.
+- **Existing server and KeythChat health:** open https://gs-previewlock-api.onrender.com/tools/service-health/ and its [detailed continuity guide](https://gs-previewlock-api.onrender.com/tools/gs-performance/continuity-guide.html). Observe fresh household/message-health timestamps and actual Messages receipts separately. Scheduled template texts/alerts execute on the service; full replies and Work-managed reminders remain agent-dependent. No new dashboard service or background worker is added.
+
+Every new/changed tool follows the current detailed user/operator documentation requirement in OPERATING_INSTRUCTIONS.md. Existing independent review, source/family preservation, actual deployment and recipient-delivery requirements remain.
+
 ## Hosted agent production tools
 
 The existing **Command Center · Produce 5 · GS-PRODUCTION-1** initiates five durable jobs and enforces the Five Forces, independent exact-version review and complete distribution packages. Ordinary requests to make a batch use [its protocol](production/PROTOCOL.md), current queue and templates. Requires the authenticated Command writer, reusable media, execution/file delivery and actual independent review. Existing workers consume saved work on their existing runs; a queue entry does not establish execution or continuous activity.
