@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1262,
+  "revision": 1263,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42808,7 +42808,7 @@
       "nextCondition": "Original foreground operator finishes exact source receipt and independent review; existing coordinator/reviewer reconcile original drafts and visibility; Engineering resolve native binding and durable checkpoints."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T10:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-103700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -42829,7 +42829,126 @@
         "complete": true,
         "instances": 1
       },
-      "scope": "Read-only release monitor and foreground reconciliation; no new community window."
+      "scope": "Read-only release monitor and foreground reconciliation; no new community window.",
+      "completedAt": "2026-12-20T10:46:03.157Z",
+      "completionTimeBasis": "Current workflow log retrieval timestamp",
+      "result": "Release queue monitor complete read-only; current foreground aggregate reconciliation advanced, exact final independent rollup and email review blocked; no new provider effects.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "heldUuidMatch": true,
+        "approved": 0,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null,
+        "queryBounds": "2026-12-12 through 2027-01-31"
+      },
+      "community": {
+        "priorStrictMinima": {
+          "replies": 308,
+          "likes": 520,
+          "invitations": 6492
+        },
+        "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+        "sourceCheckin": "2026-12-20T10:33:09.219Z",
+        "sourceCumulativeInvites": 4478,
+        "alreadyCounted": 4,
+        "additional": 4474,
+        "deltaFromLastReported": 553,
+        "provisionalCombinedInvitations": 10966,
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-14",
+            "end": "2026-12-20",
+            "replies": 127,
+            "likes": 296,
+            "strictInvitations": 1164,
+            "provisionalInvitations": 5638
+          },
+          {
+            "days": 14,
+            "start": "2026-12-07",
+            "end": "2026-12-20",
+            "replies": 301,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 10966
+          },
+          {
+            "days": 28,
+            "start": "2026-11-23",
+            "end": "2026-12-20",
+            "replies": 304,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 10966
+          }
+        ],
+        "sourceReceipt": "GS_Facebook_Reactor_Reconciliation_2026-12-19_915B20D9_R2.json indexed latest content 89312 bytes with4241 cumulative at10:09:53Z, exact independent review attested by source check-in; current4478 later journal not independently reconciled",
+        "sourceCoverage": "16 sources exhausted per original actor, current All2506 native post122124296397509622,789 loaded,0 eligible loaded, remaining catalog incomplete. Zero prepared/uncertain per operator.",
+        "newRepliesAndLikesOutsideStrictTotals": 4,
+        "draftState": "Both original drafts retrieved in origin inbox; draft/community-report-review-pending; 38+65 copies; unsent."
+      },
+      "sourceCoverage": {
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "boardRead": {
+          "commit": "600dbfafac307f02696dfa5b147e7144f1231234",
+          "job": 156179011682,
+          "rev": "016630e49dcbe250000000338214c31"
+        },
+        "improvement": {
+          "revision": 270,
+          "activeChange": null,
+          "observations": [
+            "Read-only PUSH fallback transient BlobNotFound then successful same-job retrieval; do not use replacement ID.",
+            "Originator reports atomic private journal and 553 individual receipts post recovery; require independent review before broader adoption.",
+            "Scope-specific list exhaustion and provisional aggregate distinct from independently accepted artifact."
+          ],
+          "rollout": "NONE"
+        },
+        "recovery": {
+          "claim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-103700",
+        "commit": "38f768feff59a4e0aa6fe64a3344c32ce043fa67",
+        "workflowRun": 50615065849,
+        "jobId": 156179936557,
+        "status": "PENDING_READBACK",
+        "lastError": "BlobNotFound transient 10:46:02Z"
+      },
+      "handoff": {
+        "eventId": "distribution-foreground-delta-20261220-103700",
+        "commit": "e4de072ecbc19e640e918b495485857e1b750d8d",
+        "workflowRun": 50615086883,
+        "jobId": 156180006848,
+        "status": "PENDING_READBACK",
+        "lastError": "BlobNotFound transient 10:46:03Z"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "email": 0,
+        "publication": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile original PUSH receipt IDs without resubmission, original foreground operator continues current eligible backlog and durable exact ledger; existing coordinator/reviewer review rollup and exact drafts; native worker binding pending."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-20T10:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261220-104200",
