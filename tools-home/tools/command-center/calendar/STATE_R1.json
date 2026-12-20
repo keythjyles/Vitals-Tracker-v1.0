@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1289,
+  "revision": 1290,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43612,8 +43612,14 @@
         "checkinCommit": "9ed72841b64ddc219492712743b62f3f5aea470b",
         "checkinRun": 50627890039,
         "checkinJob": 156219883811,
-        "delivery": "PENDING",
-        "lastObserved": "[{\"id\":156219837436,\"name\":\"changes\",\"status\":\"completed\",\"conclusion\":\"success\"},{\"id\":156219883811,\"name\":\"board-delivery\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":156219884674,\"name\":\"test\",\"status\":\"completed\",\"conclusion\":\"skipped\"}]"
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "lastObserved": "[{\"id\":156219837436,\"name\":\"changes\",\"status\":\"completed\",\"conclusion\":\"success\"},{\"id\":156219883811,\"name\":\"board-delivery\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":156219884674,\"name\":\"test\",\"status\":\"completed\",\"conclusion\":\"skipped\"}]",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T12:55:42.715Z",
+          "rev": "016631042647d970000000338214c31"
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T13:37:00.000Z": {
@@ -43768,6 +43774,56 @@
         "dispatch": 0
       },
       "nextCondition": "Original board check-in and handoff persisted/readback verified; no replay. Existing foreground operator completes source coverage; coordinator/reviewer reconcile lifetime totals and original two exact email drafts; Engineering native worker binding. Preserve recovery barrier."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-20T13:47:00.000Z": {
+      "claimId": "gs05-calendar-20261220-134700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-20T13:47:33.474Z",
+      "leaseUntil": "2026-12-20T14:07:33.474Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-20T00:00:00",
+      "slotStartUtc": "2026-12-20T13:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "90b7d8143ba98ea42313bbc904b06d57e864c45b",
+      "scan": {
+        "from": "2026-12-20T12:50:51Z",
+        "through": "2026-12-20T13:47:31.750Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "183a398a6959af5b1e2a4dd446dc5643e27df037",
+        "job": 156236293787,
+        "rev": "0166310e9b81a560000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "sourceBlob": "1563027d0238851dd0086c2854a54f6c304f9796"
+      },
+      "collectionIntent": {
+        "started": "2026-12-20T13:45:03.000Z",
+        "title": "GS05 private Metricool source 20261220T134503000Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "providerQueries": [
+          "instagram"
+        ],
+        "status": "INTENT",
+        "scope": "Established IG-only source; FB separate collector; no routine suspended platforms"
+      },
+      "recovery": {
+        "nativeRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
+        "nativeStatus": "completed",
+        "dispatchAttempted": false,
+        "reason": "Original recovery claim remains RECONCILE"
+      },
+      "rollback": "Retain original source and claim; never replay uncertain effects."
     }
   },
   "dispatches": {
@@ -51016,7 +51072,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-20T12:50:51Z",
+    "campaigns": "2026-12-20T13:47:31.750Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
