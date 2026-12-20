@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1349,
+  "revision": 1350,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46092,13 +46092,28 @@
       },
       "recovery": {
         "dispatchAttempted": false,
-        "reason": "Original recovery claim RECONCILE remains present; no dispatch."
+        "reason": "Original recovery claim RECONCILE remains present; no dispatch.",
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "nativeStatus": "completed"
       },
       "blockers": [
         "Tracker ingestion and independent delivery acceptance not verified; native Facebook ad suspension and original coordinator recovery claim unresolved."
       ],
       "nextCondition": "Existing owners reconcile original receipts; no replay.",
-      "improvementFinding": "Fresh Metricool Dec17 documentation confirms daily synchronization; prior and present raw payload equal. Reproduced excessive output when Object.keys applied to instruction string; bounded subsequent extraction to relevant lines. Existing efficiency recommendation stands; no unreviewed cadence change."
+      "improvementFinding": "Fresh Metricool Dec17 documentation confirms daily synchronization; prior and present raw payload equal. Reproduced excessive output when Object.keys applied to instruction string; bounded subsequent extraction to relevant lines. Existing efficiency recommendation stands; no unreviewed cadence change.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261220-214700",
+        "checkinCommit": "2b9f7b476ff0f15d772ed00f9beea3ad25c01437",
+        "checkinRun": 50685160537,
+        "checkinJob": 156399507470,
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T21:56:04.015Z",
+          "rev": "0166317cee1aa0e0000000338214c31"
+        }
+      }
     }
   },
   "dispatches": {
