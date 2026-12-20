@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1192,
+  "revision": 1193,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40437,7 +40437,7 @@
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
       "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T00:37:52.051Z",
       "claimTimeBasis": "Current Command read observation, before CAS save",
       "leaseUntil": "2026-12-20T00:57:52.051Z",
@@ -40455,7 +40455,114 @@
         "instances": 1,
         "coalescedRoutineRange": null
       },
-      "scope": "Existing Distribution release monitoring and bounded recovery, no new community window; preserve all release and provider gates."
+      "scope": "Existing Distribution release monitoring and bounded recovery, no new community window; preserve all release and provider gates.",
+      "completedAt": "2026-12-20T00:40:35.865Z",
+      "completionTimeBasis": "Verified Command board delivery log",
+      "result": "Actual release queue check complete, all accessible pending held; no new community window or native access. Existing exact report draft independently read back as still unsent; exact independent review unavailable.",
+      "queueRead": {
+        "brandId": "7457339",
+        "from": "2026-12-12T00:00:00-06:00",
+        "through": "2027-06-19T23:59:59-05:00",
+        "rows": 19,
+        "held": 15,
+        "publishedRows": 4,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "approvalCount": 0,
+        "heldUuidMatch": true,
+        "targets": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQ": {
+          "from": "2026-12-12T06:00:00Z",
+          "throughExclusive": "2027-06-20T05:00:00Z",
+          "chunks": 2,
+          "rows": 0,
+          "nextCursor": null
+        }
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "previousStrictMinimum": {
+          "replies": 243,
+          "likes": 469,
+          "invitations": 6488,
+          "cutoff": "2026-12-17T03:17:30.196Z"
+        },
+        "report": {
+          "reference": "GS-FB-RECONCILE-20261219-DEC16-R1",
+          "draftId": "1f3c4399-c34f-4e15-a30e-0601f01aa650",
+          "state": "DRAFT_READBACK_UNSENT",
+          "review": "PENDING_INDEPENDENT_EXACT_REVIEW",
+          "links": 38,
+          "html20px": true,
+          "plainText": true,
+          "attachments": 0
+        }
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "7a9545a3b8cf8eddaac9a2d9e2a844ebae733abd",
+          "job": 156009191069,
+          "rev": "0166305e74e39dc0000000338214c31"
+        },
+        "instructionPolicy": {
+          "sha256": "9997612bc0c4350df6cf50481b7ac9fe73656656788f06d85c60ab7aa0af0f92",
+          "state": "CANONICAL_CACHED",
+          "sourceBlob": "e4c79b467678cf1bc6175771e163b2b88ac1c1a3"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "recovery": {
+          "coordinatorEnabled": true,
+          "lastNativeRun": "562f2f67-f5a8-8327-a56c-a984b53fb305",
+          "status": "no_update",
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "fc8974c239f2c9adeb18944261e24c500e81c47b",
+          "activeChange": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
+          "observations": [
+            "Public board inaccessible via web; verified GitHub fallback successful.",
+            "Calendar search summary omitted description/start; exact event read resolved.",
+            "Prior draft provider ambiguous; verified existing AgentMail draft, no duplicate."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-003700",
+        "commit": "98b1c380bd2b27e0070b4e4abc9560dcf2189622",
+        "workflowRun": 50560560721,
+        "jobId": 156009972821,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T00:40:30.605Z",
+        "rev": "0166305fd1d2b500000000338214c31"
+      },
+      "providerEffects": {
+        "publication": 0,
+        "replies": 0,
+        "likes": 0,
+        "invitations": 0,
+        "email": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing reviewer/coordinator verify exact pending draft and original metadata; original Engineering retains native binding recovery. No duplicate send or claim."
     }
   },
   "dispatches": {
@@ -46396,7 +46503,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-19T23:46:40Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-19T23:40:17Z",
+    "distribution": "2026-12-20T00:37:52.051Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
