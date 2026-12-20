@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1194,
+  "revision": 1195,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40565,7 +40565,7 @@
       "nextCondition": "Existing reviewer/coordinator verify exact pending draft and original metadata; original Engineering retains native binding recovery. No duplicate send or claim."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-20T00:42:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "turkey-calendar-claim-20261220-004200",
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
@@ -40588,7 +40588,57 @@
         "ownExactInstanceRead": true
       },
       "coalescedRoutineRange": null,
-      "scope": "Existing GS04 exact production readiness and authorized finishing support; preserve all stops and approvals."
+      "scope": "Existing GS04 exact production readiness and authorized finishing support; preserve all stops and approvals.",
+      "completedAt": "2026-12-20T00:47:17.206Z",
+      "completionTimeBasis": "Verified board-delivery receipt",
+      "result": "Four CORRECTIONS, one BLOCKED, zero independently cleared; original reviewer PAUSED. Strong Enough R3 owner-rejected, exact new recipe still blocked on local-byte-to-file_uri export and recipient download. No provider mutation.",
+      "boardRead": {
+        "commit": "b26e0a270ea5003ab171d59879cab1bee56914b6",
+        "run": 50560993860,
+        "job": 156011343566,
+        "rev": "0166305fd1d2b500000000338214c31",
+        "policyBlob": "e4c79b467678cf1bc6175771e163b2b88ac1c1a3",
+        "policySha256": "9997612bc0c4350df6cf50481b7ac9fe73656656788f06d85c60ab7aa0af0f92",
+        "exactPolicyMatch": true,
+        "methodContext": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "exactCatalogMatch": true
+      },
+      "checkin": {
+        "eventId": "gs04-calendar-checkin-20261220-004200",
+        "commit": "ace42ab6a7fae57a516b38fe3648b22695329b67",
+        "run": 50561188562,
+        "job": 156012025720,
+        "httpStatus": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T00:47:17.206Z"
+      },
+      "recoveryObservation": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "nativeRead": "peek succeeded; last no_update Dec19 13:55Z",
+        "dispatch": false,
+        "reason": "Original RECONCILE barrier remains"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "b5e101790d63f3512e6ff5af8b1c8e9b9d7b85f6",
+        "revision": 262,
+        "activeChange": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
+        "defect": "Type-unsafe string iteration produced 380726 tokens reported before truncation; bounded typed projection and exact string match recovered. Premature job log 404 recovered after same job completed. Recommendations in verified checkin; no rollout.",
+        "actualUse": "Delivery, thumbnail, narration and derivative readiness evidence checked; no PASS invented."
+      },
+      "nextCondition": "Original authorized export bridge, verified recipient download, independent exact AV/crop review and coordinator original effect reconciliation.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -46527,7 +46577,7 @@
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
-    "turkey": "2026-12-19T23:46:40Z",
+    "turkey": "2026-12-20T00:43:48Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-20T00:37:52.051Z",
     "catalog": "2026-12-16T00:38:15Z",
