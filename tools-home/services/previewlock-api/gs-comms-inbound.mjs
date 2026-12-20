@@ -1,6 +1,7 @@
 import {createHash, createHmac, timingSafeEqual} from 'node:crypto';
 import {fail} from './gs-command.mjs';
 import {GmailError, normalizeMail} from './gs-gmail.mjs';
+import {ownsNewReply,pauseHouseholdRecipient} from './gs-household-replies.mjs';
 
 export const TEXTBELT_REPLY_URL = 'https://gs-previewlock-api.onrender.com/api/gs-comms/textbelt-reply';
 const nativeId = /^[a-zA-Z0-9_-]{1,128}$/;
@@ -131,19 +132,20 @@ export function createTextbeltInbound({store, gmail, env = process.env, clock = 
    id = 'textbelt-reply-' + fingerprint([contentFingerprint, previous?.id || 'first']);
    const receivedAt = now(clock);
    if (stop.test(input.text.trim())) person.smsConsent = false;
+   pauseHouseholdRecipient(data,recipient,input.text,receivedAt);
    if (recipient === 'levi' && /^(STOP|STOPALL|UNSUBSCRIBE|CANCEL|END|QUIT|PAUSE|LESS|LATER)$/i.test(input.text.trim())) {
     const routine = data.initiative?.profiles?.levi?.routine;
     if (routine) { routine.enabled = false; routine.version = (routine.version || 0) + 1; routine.pausedAt = receivedAt; routine.updatedAt = receivedAt; routine.pauseReason = 'participant-message'; }
     if (/^PAUSE$/i.test(input.text.trim())) person.smsConsent = false;
    }
-   const monitor = monitored(data, recipient);
+   const monitor = monitored(data, recipient), hosted = monitor && ownsNewReply(data, recipient, input.text);
    data.messages.push({id, direction: 'incoming', recipient, source: 'sms', provider: 'textbelt',
     providerId: textId, parentId: parent.id, text: input.text, subject: 'Text from ' + person.name,
     at: receivedAt, receivedAt, replyFingerprint: contentFingerprint, replyContact: {name: person.name, email: person.email || ''},
     ...(recipient === 'timmy' && monitor ? {replyMonitorPolicy: householdRelayPolicy} : {}),
-    instructionAuthority: false, ...(!monitor ? {monitorStatus: 'recipient_monitor_not_configured'} : {}), receipts: [
+    instructionAuthority: false, ...(hosted ? {hostedReply:true} : {}), ...(!monitor ? {monitorStatus: 'recipient_monitor_not_configured'} : {}), receipts: [
      {recipient, channel: 'inapp', destination: person.name, status: 'SAVED'},
-     ...(monitor ? [{recipient: 'assistant', channel: 'email', destination: replyInbox(env) || 'Monitored inbox', purpose: 'sms_reply_relay',
+     ...(monitor && !hosted ? [{recipient: 'assistant', channel: 'email', destination: replyInbox(env) || 'Monitored inbox', purpose: 'sms_reply_relay',
       status: 'QUEUED', operationId: 'comms-relay-' + id}] : [])
     ]});
    return data;

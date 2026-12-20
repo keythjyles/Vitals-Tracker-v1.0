@@ -79,20 +79,25 @@ export function recordResponseReceipt(data, input, now) {
 
 export function publicCommunicationsHealth(health, runners, now = Date.now()) {
  const date = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : null;
- const selected = Object.fromEntries(['household', 'communicationsHealth'].map(name => { const run = runners[name] || {};
+ const selected = Object.fromEntries(['household', 'communicationsHealth', ...(health.replyEngine || runners.householdReplies ? ['householdReplies'] : [])].map(name => { const run = runners[name] || {};
   return [name, {running: run.running === true, startedAt: date(run.startedAt), completedAt: date(run.completedAt), failed: run.failed === true, failureSince: date(run.failureSince)}]; }));
  const reference = Date.parse(health.startedAt || health.createdAt);
  const stalled = !Number.isFinite(reference) || now - reference > 600000 || Object.values(selected).some(run => run.running && now - Date.parse(run.startedAt) > 600000);
  const storageDown = health.storageFailureSince && now - Date.parse(health.storageFailureSince) > 300000;
  const householdFailed = selected.household.failed;
  const persistentHouseholdFailure = householdFailed && selected.household.failureSince && now - Date.parse(selected.household.failureSince) > 600000;
+ const replyFailed = selected.householdReplies?.failed || health.replyEngine?.enabled && (health.replyEngine.error ||
+  now - Date.parse(health.replyEngine.lastCompletedAt || health.createdAt) > 600000);
  return {httpStatus: stalled || storageDown || persistentHouseholdFailure ? 503 : 200, body: {service: 'keythchat',
-  status: stalled ? 'stalled' : storageDown ? 'storage-unavailable' : !health.completedAt ? 'starting' : householdFailed || health.error || health.openIncidents ? 'degraded' : 'running',
+  status: stalled ? 'stalled' : storageDown ? 'storage-unavailable' : !health.completedAt ? 'starting' : householdFailed || replyFailed || health.error || health.openIncidents ? 'degraded' : 'running',
   createdAt: date(health.createdAt), lastStartedAt: date(health.startedAt), lastCompletedAt: date(health.completedAt),
   error: householdFailed ? 'household_check_unavailable' : ['communications_health_unavailable', 'notification_check_unavailable', 'provider_check_unavailable'].includes(health.error) ? health.error : health.error ? 'unavailable' : null,
   openIncidents: Number.isInteger(health.openIncidents) && health.openIncidents >= 0 && health.openIncidents <= 100 ? health.openIncidents : null,
   cadenceSeconds: 300, replyCompletionThresholdSeconds: 600,
-  voiceAttachments: 'not-supported-by-current-sms-adapter', runners: selected, sensitiveData: false}};
+  voiceAttachments: 'not-supported-by-current-sms-adapter', runners: selected,
+  ...(health.replyEngine ? {replyEngine: {enabled: health.replyEngine.enabled === true, configured: health.replyEngine.configured === true,
+   model: 'gemini-3.5-flash-lite', lastStartedAt: date(health.replyEngine.lastStartedAt), lastCompletedAt: date(health.replyEngine.lastCompletedAt),
+   error: replyFailed ? 'household_reply_unavailable' : null}} : {}), sensitiveData: false}};
 }
 
 export function createCommunicationsHealth({store, syncSms, drainRelays, dispatch, gmail, requiredRunnerStatus = () => null, env = process.env, clock = Date.now}) {

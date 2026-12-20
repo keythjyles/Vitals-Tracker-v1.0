@@ -10,6 +10,7 @@ import {createInitiativeDelivery, deliveryView} from './gs-initiative-delivery.m
 import {createInitiativeCoaching, coachingView, dailyWindowOpen} from './gs-initiative-coaching.mjs';
 import {createInitiativeRoutine} from './gs-initiative-routine.mjs';
 import {createCommunicationsHealth, recordResponseReceipt} from './gs-comms-health.mjs';
+import {createHouseholdReplies,hostedSendAllowed} from './gs-household-replies.mjs';
 import {creditBinding, observeCredits, creditsView, recordCreditPurchase} from './gs-sms-credits.mjs';
 import {initiativeView, authorizeInitiative, pauseInitiative, hasInitiativeSmsConsent} from './gs-initiative.mjs';
 const phonePattern = /^\+[1-9][0-9]{7,14}$/;
@@ -79,6 +80,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
  const coaching = createInitiativeCoaching({store, deliveries, clock});
  const routine = createInitiativeRoutine({coaching, deliveries});
  const inbound = createTextbeltInbound({store, gmail, env, clock});
+ const householdReplies = createHouseholdReplies({store, dispatch:dispatchMessage, env, request, clock});
  const health = createCommunicationsHealth({store, gmail, env, clock, syncSms, requiredRunnerStatus,
   drainRelays: () => inbound.drainRelays({limit: 3}), dispatch: dispatchMessage});
  async function syncTextbelt(current, options = {}) {
@@ -221,6 +223,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     return {status: 200, body: {message: prior, idempotent: true, retryAllowed: false}};
    }
    if (input.rev !== current.rev) fail(409, 'communications_reload_required');
+   if (!hostedSendAllowed(current.data, input, clock())) fail(409, 'household_reply_paused_or_expired');
    const initiativeTask = current.data.initiative?.deliveryTasks?.find(t => t.messageId === input.id);
    if (initiativeTask?.expiresAt && Date.parse(initiativeTask.expiresAt) <= clock()) fail(409, 'delivery_expired');
    if (initiativeTask?.id.startsWith('initiative-daily-') && !dailyWindowOpen(current.data, clock())) fail(409, 'daily_checkin_paused_or_not_due');
@@ -252,6 +255,7 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     try {
      if (['sms', 'smtp'].includes(receipt.channel)) {
       const latest = await store.read();
+      if (!hostedSendAllowed(latest.data, input, clock())) throw new SmsError('household_reply_paused_or_expired');
       if (!latest.data.contacts[receipt.recipient]?.smsConsent || latest.data.contacts[receipt.recipient]?.phone !== receipt.destination || receipt.recipient === 'levi' && !hasInitiativeSmsConsent(latest.data)) throw new SmsError('recipient_sms_consent_required');
       if (initiativeTask?.id.startsWith('initiative-daily-') && !dailyWindowOpen(latest.data, clock())) throw new SmsError('daily_checkin_paused_or_not_due');
       if (initiativeTask?.expiresAt && Date.parse(initiativeTask.expiresAt) <= clock()) throw new SmsError('delivery_expired');
@@ -301,6 +305,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    '/command/messages/style.css': ['communications.css', 'text/css; charset=utf-8'],
    '/command/messages/key/': ['communications-key.html', 'text/html; charset=utf-8'],
    '/command/messages/key.mjs': ['communications-key.mjs', 'text/javascript; charset=utf-8'],
+   '/command/messages/replies.mjs': ['household-replies.mjs', 'text/javascript; charset=utf-8'],
+   '/command/messages/replies-guide.html': ['household-replies-guide.html', 'text/html; charset=utf-8'],
    '/command/initiative/': ['initiative.html', 'text/html; charset=utf-8'],
    '/command/initiative/app.mjs': ['initiative.mjs', 'text/javascript; charset=utf-8']};
   if (Object.hasOwn(files, url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
@@ -311,8 +317,9 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
   }
   if (!url.pathname.startsWith('/api/gs-comms')) return false;
   try {
-   if (url.pathname === '/api/gs-comms/textbelt-reply' && req.method === 'POST')
-    return json(res, 200, await inbound.receive(req));
+   if (url.pathname === '/api/gs-comms/textbelt-reply' && req.method === 'POST') {
+    const result=await inbound.receive(req);void householdReplies.tick().catch(()=>{});return json(res,200,result);
+   }
    // The public callback is only a refresh hint. Its message content is never trusted or saved.
    if (url.pathname === '/api/gs-comms/clicksend' && req.method === 'POST') {
     if (Date.now() - lastWebhook < 15000) return json(res, 429, {error: 'refresh_rate_limited'});
@@ -324,6 +331,8 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    const actor = authenticate?.(req);
    if (!actor) return json(res, 401, {error: 'unauthorized'});
    if (actor.kind !== 'owner') return json(res, 403, {error: 'owner_communications_required'});
+   if (url.pathname === '/api/gs-comms/household-replies' && req.method === 'GET')return json(res,200,await householdReplies.view());
+   if (url.pathname === '/api/gs-comms/household-replies/preflight' && req.method === 'GET')return json(res,200,await householdReplies.preflight(true));
    if (url.pathname === '/api/gs-comms/credits' && req.method === 'GET') {
     const current = await store.read(); return json(res, 200, {credits: creditsView(current.data), rev: current.rev});
    }
@@ -352,6 +361,11 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
    }
    if (req.method !== 'POST') return json(res, 405, {error: 'method_not_allowed'});
    const input = await readJson(req, 24000);
+   if (url.pathname === '/api/gs-comms/household-replies') {
+    if(input.action==='canary')return json(res,200,await householdReplies.canary());
+    if(['configure','resumeRecipient'].includes(input.action))return json(res,200,await householdReplies.configure(input));
+    fail(400,'household_reply_action_required');
+   }
    if (url.pathname === '/api/gs-comms/reply-receipt') {
     const result = await store.update(data => recordResponseReceipt(data, input, clock()) ? data : null);
     return json(res, 200, {saved: true, rev: result.rev});
@@ -453,5 +467,6 @@ export function createCommunications({authenticate, getToken, gmail, env = proce
     {error: error instanceof CommandError || error instanceof SmsError ? error.message : 'communications_unavailable'});
   }
  }
- return {route, syncSms, runDueInitiative: routine.tick, runHealthCheck: health.tick, healthStatus: health.status};
+ return {route, syncSms, runDueInitiative: routine.tick, runHealthCheck: health.tick, runReplyCheck:householdReplies.tick,
+  healthStatus:()=>({...health.status(),replyEngine:householdReplies.status()})};
 }

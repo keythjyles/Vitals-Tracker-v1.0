@@ -88,6 +88,9 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
           GS_COMMS_PROOF_DIR: /tmp/gs-comms-browser
+      - run: node tools-home/tools/command-center/tests/household-replies.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
       - run: node tools-home/tools/command-center/tests/owner-mail.cjs
         env:
           PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
