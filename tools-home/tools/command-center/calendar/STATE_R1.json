@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1325,
+  "revision": 1326,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45113,7 +45113,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "7440358b-4c54-8328-a687-4781debb7959",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T18:40:17Z",
       "claimTimeBasis": "execution cutoff; commit timestamp authoritative",
       "leaseUntil": "2026-12-20T19:00:17Z",
@@ -45131,7 +45131,46 @@
         "nextPageToken": null,
         "ownExactInstanceRead": true
       },
-      "scope": "Own existing production support only; no duplicate recovery, release or spend."
+      "scope": "Own existing production support only; no duplicate recovery, release or spend.",
+      "completedAt": "2026-12-20T18:41:55.581Z",
+      "completionTimeBasis": "Authenticated observation lower bound; closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Actual queue read: 4 corrections, 1 blocked, 0 independently cleared; Strong Enough original private export and tested recipient download unavailable; reviewer paused. No new media. Coordinator original RECONCILE preserved. No duplicate dispatch.",
+      "boardRead": {
+        "eventId": "gs04-read-20261220T184017Z",
+        "commit": "ace8bdc8a8e438797ba965272e8b9cd3a55dec7a",
+        "runId": 50664670519,
+        "jobId": 156335052166,
+        "rev": "0166315132873620000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261220T174200Z",
+        "commit": "9f3705ba6ecc619e8a50ce98780c3e2286f7aed4",
+        "runId": 50664818238,
+        "jobId": 156335528321,
+        "delivery": "PENDING_READBACK_DO_NOT_RESUBMIT"
+      },
+      "observedPolicy": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Due gating, exact delivery and no-replay; no media completion."
+      },
+      "improvementObservation": "Repeated actual string-key enumeration and grouped diagnostic truncation; exact marker/path selection recovered 985722-character board log. Existing proposal retained; independent review pending. No config mutation. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581 registry f11997c01def694fb540e6836c79e28433711e60 state c13f6c72dcdb79482cf54990d2d379be3727e0d8 rev270 activeChange null.",
+      "nextCondition": "Existing authorized export and exact tested recipient download, creator corrections and independent AV review. Reconcile original coordinator and exact check-in receipt without resend.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -52746,7 +52785,7 @@
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
-    "turkey": "2026-12-20T16:46:58Z",
+    "turkey": "2026-12-20T18:40:17Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-20T18:38:03Z",
     "catalog": "2026-12-16T00:38:15Z",
