@@ -107,7 +107,7 @@
       "bodySha256": "85f86d95fa7c9f5cbc8898b688c7bd638198629453fab36c6fdf57a014910949",
       "destination": "Existing saved Keyth contact only",
       "channel": "email",
-      "status": "PROVIDER_ACCEPTED",
+      "status": "OWNER_MAILBOX_ARRIVAL_VERIFIED",
       "intentAt": "2026-12-20T01:41:12.923Z",
       "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN.",
       "attemptHistory": [
@@ -126,7 +126,26 @@
         "1a2911cae9a7f7aa"
       ],
       "acceptedAt": "2026-12-20T01:41:43Z",
-      "resend": false
+      "resend": false,
+      "recipientReceipt": {
+        "ref": "GS-TAKE-R1-74A3EE71",
+        "id": "1a2911cae9a7f7aa",
+        "threadId": "1a2911cae9a7f7aa",
+        "internalDate": "1797730905000",
+        "rfcMessageId": "<CAKNRmXK4Yf=ZU5AenSEuFJtaPMj7DEQBCG62wemwGYEMzwX31g@mail.gmail.com>",
+        "subject": "Ready: GS Take Ledger R1 [GS-TAKE-R1-74A3EE71]",
+        "authoredBodySha256": "85f86d95fa7c9f5cbc8898b688c7bd638198629453fab36c6fdf57a014910949",
+        "bodyContentMatchesReviewed": true,
+        "comparison": "Paragraph content matches after observed provider CRLF and paragraph line rewrapping; raw received bytes differ, not claimed hash-identical.",
+        "ownerRecipientAndApprovedSenderMatch": true,
+        "labels": [
+          "UNREAD",
+          "IMPORTANT",
+          "CATEGORY_PERSONAL",
+          "INBOX"
+        ]
+      },
+      "humanReading": "UNOBSERVED"
     },
     {
       "ref": "GS-HEALTH-R1-74A3EE71",
@@ -134,9 +153,30 @@
       "bodySha256": "b3f8d30f901b628f33bc7b8fb1270995e21726de6daf490dfa28983650d63cd6",
       "destination": "Existing saved Keyth contact only",
       "channel": "email",
-      "status": "SENDING",
+      "status": "OWNER_MAILBOX_ARRIVAL_VERIFIED",
       "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN.",
-      "intentAt": "2026-12-20T01:42:06.701Z"
+      "intentAt": "2026-12-20T01:42:06.701Z",
+      "recipientReceipt": {
+        "ref": "GS-HEALTH-R1-74A3EE71",
+        "id": "1a2911dd45cc7939",
+        "threadId": "1a2911dd45cc7939",
+        "internalDate": "1797730980000",
+        "rfcMessageId": "<CAKNRmX+ie5ocSxZUU1FQ+_Lr2F=1Ygfx-A+1-2DUQv5KxLwUQw@mail.gmail.com>",
+        "subject": "Ready: GS health and continuity controls [GS-HEALTH-R1-74A3EE71]",
+        "authoredBodySha256": "b3f8d30f901b628f33bc7b8fb1270995e21726de6daf490dfa28983650d63cd6",
+        "bodyContentMatchesReviewed": true,
+        "comparison": "Paragraph content matches after observed provider CRLF and paragraph line rewrapping; raw received bytes differ, not claimed hash-identical.",
+        "ownerRecipientAndApprovedSenderMatch": true,
+        "labels": [
+          "UNREAD",
+          "IMPORTANT",
+          "CATEGORY_PERSONAL",
+          "INBOX"
+        ]
+      },
+      "humanReading": "UNOBSERVED",
+      "resend": false,
+      "acceptedAt": "2026-12-20T01:42:58Z"
     },
     {
       "ref": "GS-SMS-R2-74A3EE71",
@@ -144,8 +184,9 @@
       "bodySha256": "c1d0ba8d6c2c32970e53aaa2f054b1c770d42e4dc77a56bdba6bd917cfbe4ade",
       "destination": "Existing saved Keyth contact only",
       "channel": "email",
-      "status": "PREPARED_REVIEWED",
-      "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN."
+      "status": "SENDING",
+      "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN.",
+      "intentAt": "2026-12-20T01:44:25.487Z"
     }
   ],
   "nativeEmailConnection": "Actualsameaccountrenewal/profile/freshownerreadbackverified; independentreloadrecoveredoneinitial502. No privatecredentialsretrieved."
