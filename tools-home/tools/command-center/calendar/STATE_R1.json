@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1333,
+  "revision": 1334,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45397,7 +45397,7 @@
       "claimId": "gs05-calendar-20261220-184700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T19:47:53.319Z",
       "leaseUntil": "2026-12-20T20:07:53.319Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
@@ -45431,10 +45431,61 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "CLAIMED",
-        "scope": "Established IG-only collection; FB separate collector; suspended platforms retained"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "Established IG-only collection; FB separate collector; suspended platforms retained",
+        "documentId": "1rnNUbbEUUm3UkNPMq77AbospXdWfuB9trTgtJCHbCko"
       },
-      "rollback": "Preserve claim and reconcile original provider effects before any replay."
+      "rollback": "Preserve claim and reconcile original provider effects before any replay.",
+      "completedAt": "2026-12-20T19:49:00.484Z",
+      "sourceReceipt": {
+        "documentId": "1rnNUbbEUUm3UkNPMq77AbospXdWfuB9trTgtJCHbCko",
+        "title": "GS05 private Metricool source 20261220T194451000Z",
+        "revision": "AIABs58xpysky6sWljAn3ps9Xs4ijASVb255-TdMYHTIxFB47R82SjAi4UiHoYeoogGs8b89QYXm8WcMFNx7LpMesJcErfVuIhKcZFzX27E",
+        "observedAt": "2026-12-20T19:48:55.910Z",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true,
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637"
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Live Command verified, current Methods read, exact Calendar occurrence claimed, private source collection attempted; no assigned production review or active improvement candidate."
+      },
+      "recovery": {
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "nativeStatus": "completed",
+        "dispatchAttempted": false,
+        "reason": "Original recovery claim remains RECONCILE; no duplicate."
+      },
+      "blockers": [
+        "Tracker ingestion, independent delivery acceptance, native Facebook ad stop and original coordinator recovery claim remain unverified."
+      ],
+      "result": "One IG source preserved, exact readback true, privacy true; raw identical true; actual audience velocity unknown.",
+      "nextCondition": "Reconcile original receipt and verify tracker intake, independent delivery and native ad stop; no duplicate effects.",
+      "improvementFinding": "Metricool help Dec17 confirms daily synchronization https://help.metricool.com/historical-data-available-5zavf. Direct Command read inaccessible, authenticated fallback succeeded. Diagnostic output unexpectedly expanded string indexes; restrict to typeof/length and narrow scalar fields. No policy changes."
     }
   },
   "dispatches": {
