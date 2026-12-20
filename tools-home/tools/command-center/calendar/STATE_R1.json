@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1315,
+  "revision": 1316,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44653,7 +44653,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "23d7cb22-08c8-8328-a122-3e9a415eec6c",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T16:48:30.259Z",
       "claimTimeBasis": "current authenticated board observation; commit authoritative",
       "leaseUntil": "2026-12-20T17:08:30.259Z",
@@ -44677,6 +44677,57 @@
         "through": "2026-12-20T15:42:00.000Z",
         "count": 1,
         "reason": "Prior run cutoff preceded slot; coalesce missed routine interval to latest elapsed slot."
+      },
+      "completedAt": "2026-12-20T16:50:39.926Z",
+      "completionTimeBasis": "Verified board lastCheckin; closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current Command authority and exact queue verified: four CORRECTIONS, one BLOCKED, zero independently cleared. Existing original private local-byte export/recipient download unavailable; reviewer paused, no render. Original coordinator RECONCILE remains; no duplicate dispatch. Prior pending check-in reconciled; current check-in persisted/readback verified.",
+      "boardRead": {
+        "eventId": "turkey-read-20261220T164658Z",
+        "commit": "838b121234aa485e141b5d730fd8d0485ca0eac1",
+        "runId": 50652491688,
+        "jobId": 156297068541,
+        "rev": "01663137f1db62e0000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261220T164200Z",
+        "commit": "3a2218eeadccae4e1bce8c5ef3f2f1c7ae0e23b2",
+        "runId": 50652735059,
+        "jobId": 156297787769,
+        "status": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T16:50:39.926Z",
+        "rev": "01663138aa9cb130000000338214c31"
+      },
+      "priorReceipt": {
+        "eventId": "gs04-checkin-20261220T153918Z",
+        "commit": "6e4d5e69f3e190f1140e3cd928a312d49dafb6d0",
+        "runId": 50645426537,
+        "jobId": 156274887513,
+        "persisted": true,
+        "readbackVerified": true
+      },
+      "observedPolicy": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "No replay, source-bound delivery and independent review gates; no media completion."
+      },
+      "improvementObservation": "Reproduced truncation from string-key enumeration; current exact marker parse 990712 characters to 129 character summary; five isolated checks passed actual/wrong path/duplicate/malformed/output bound. Not independent review or deployed change. Prior recorded defect and current observation in own check-in. Improvement state c13f6c72dcdb79482cf54990d2d379be3727e0d8 revision270 activeChange null. No permanent configuration change.",
+      "nextCondition": "Existing scoped original export/recipient route, exact corrected creator artifact and independent AV acceptance; original coordinator effect reconciliation, no replay of prior private append.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
       }
     }
   },
