@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1283,
+  "revision": 1284,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43609,7 +43609,11 @@
       "improvementFinding": "Fresh official Metricool documentation dated Dec17 confirms daily early-morning sync (https://help.metricool.com/historical-data-available-5zavf). Repeated unchanged response confirms source staleness risk, no cadence modification. Direct web read inaccessible; first log request 404 before job available, original job read succeeded; previous checkin receipt recovered. No duplicate request.",
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261220-124700",
-        "delivery": "INTENT_RESERVED"
+        "checkinCommit": "9ed72841b64ddc219492712743b62f3f5aea470b",
+        "checkinRun": 50627890039,
+        "checkinJob": 156219883811,
+        "delivery": "PENDING",
+        "lastObserved": "[{\"id\":156219837436,\"name\":\"changes\",\"status\":\"completed\",\"conclusion\":\"success\"},{\"id\":156219883811,\"name\":\"board-delivery\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":156219884674,\"name\":\"test\",\"status\":\"completed\",\"conclusion\":\"skipped\"}]"
       }
     }
   },
