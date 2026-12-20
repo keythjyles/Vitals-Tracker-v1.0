@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1340,
+  "revision": 1341,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45506,7 +45506,14 @@
         "checkinEvent": "gs05-calendar-checkin-20261220-184700",
         "checkinCommit": "7924bd2559b592977926d2513433d1de676674ae",
         "checkinRun": 50671823045,
-        "delivery": "PENDING_VERIFICATION"
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "checkinJob": 156357512870,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T19:50:09.518Z",
+          "rev": "01663160c8dd25100000000338214c31"
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-20T20:42:00.000Z": {
@@ -45711,6 +45718,53 @@
         "Existing coordinator recovery original RECONCILE"
       ],
       "nextAction": "Original owner and coordinator reconcile exact R12 register and canonical policy to later signed correction; preserve IG live receipt and existing private FB draft, verify current native FB public state before any action; no parallel submission, no old IG. Existing reviewers reconcile community and drafts, no duplicate sends. No rollout."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-20T20:47:00.000Z": {
+      "claimId": "gs05-calendar-20261220-204700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-20T20:49:23.681Z",
+      "leaseUntil": "2026-12-20T21:09:23.681Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-20T00:00:00",
+      "slotStartUtc": "2026-12-20T20:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "0d63caf6f16554624310077521120a1c55dc891a",
+      "scan": {
+        "from": "2026-12-20T19:44:51Z",
+        "through": "2026-12-20T20:48:28.714Z",
+        "complete": true,
+        "coalesced": [
+          "2026-12-20T19:47:00.000Z"
+        ]
+      },
+      "boardRead": {
+        "commit": "29c1807c733d1febc8d1edf2d770443b6cf6558c",
+        "job": 156376957608,
+        "rev": "0166316d6c5b7e80000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "d09a729ec9cebe063b7e22f0196ec8a29b108b3b9efb9085d1a6fb68c6fc52be",
+        "sourceBlob": "bdfa1904c3bdda4e15d0b712734e6e226653165e"
+      },
+      "collectionIntent": {
+        "started": "2026-12-20T20:46:27.000Z",
+        "title": "GS05 private Metricool source 20261220T204627000Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "providerQueries": [
+          "instagram"
+        ],
+        "status": "CLAIMED",
+        "scope": "Current IG-only collection; FB separate collector, suspended platforms retained"
+      },
+      "rollback": "Retain original claim and reconcile exact provider effects; no replay."
     }
   },
   "dispatches": {
