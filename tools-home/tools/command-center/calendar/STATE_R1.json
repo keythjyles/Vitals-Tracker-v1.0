@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1339,
+  "revision": 1340,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45579,7 +45579,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T20:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-203700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -45600,7 +45600,117 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Existing release monitor and bounded foreground/community receipt reconciliation. No overlapping native effects."
+      "scope": "Existing release monitor and bounded foreground/community receipt reconciliation. No overlapping native effects.",
+      "completedAt": "2026-12-20T20:46:47.2000748Z",
+      "completionTimeBasis": "Actual matching GitHub handoff receipt log timestamp",
+      "result": "Accessible release monitor complete; new R12 signed destination correction and IG publication receipt reconciled; FB private draft preserved; native access and independent community/email reviews remain blocked. No native provider effect.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "pendingDestinations": 31,
+          "enabledPending": 0,
+          "publishedUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null
+        },
+        "approval": {
+          "blob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+          "release": "GS-EMOTIONS-R12",
+          "registeredInstagram": "@sergeant_grill",
+          "signedCorrectedInstagram": "@dropdeadadvice",
+          "signedCorrection": "gs00-r12-corrected-1-20261220-f61cbc9f",
+          "nativeIGReceipt": "gs00-r12-ig-receipt-20261220-f61cbc9f",
+          "nativeIGUrl": "https://www.instagram.com/p/DhLvTlPs1Gg/",
+          "nativeFBPrivateDraft": "1903409167575171",
+          "nativeFBPublicReceipt": null,
+          "latestNativeOnlyDirective": "gs00-fb-native-only-0-20261220-f61cbc9f",
+          "canonicalMismatch": true,
+          "approvalRegisterMismatch": true,
+          "foregroundOwner": "GS-A0-20261220T142600000Z-F61CBC9F"
+        },
+        "community": {
+          "sourceSignedAt": "2026-12-20T18:51:37.322Z",
+          "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+          "strictMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalLifetimeInvitations": 13147,
+          "provisional7days": 7819,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "latestNativeObservation": "2026-12-20T18:48:25.125Z",
+          "campaignSources": 40,
+          "sourceUncertain": 0,
+          "changed": false
+        },
+        "mail": {
+          "draftIds": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "draft/review-pending",
+          "bothReadBack": true,
+          "htmlAndPlainText": true,
+          "sent": 0
+        },
+        "board": {
+          "readJob": 156375279286,
+          "priorCheckin": {
+            "job": 156355852412,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "priorHandoff": {
+            "job": 156355911365,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "checkin": {
+            "eventId": "distribution-checkin-20261220-203700",
+            "commit": "b97dc406f8841b4891d1e58d4accaa551b9860b3",
+            "job": 156376382704,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-20T20:46:27.619Z"
+          },
+          "handoff": {
+            "eventId": "distribution-r12-reconcile-20261220-203700",
+            "commit": "031af473d15fd5faf1aad88d295f21d5700598bb",
+            "job": 156376469709,
+            "persisted": true,
+            "readbackVerified": true
+          }
+        },
+        "policy": {
+          "sha256": "d09a729ec9cebe063b7e22f0196ec8a29b108b3b9efb9085d1a6fb68c6fc52be",
+          "canonicalBlob": "bdfa1904c3bdda4e15d0b712734e6e226653165e",
+          "methods": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "improvementRevision": 270,
+          "activeChange": null
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "Current native Facebook/CUA unavailable; active original foreground release owner",
+        "Approval register and canonical operating text lag latest signed R12 destination/native-only directives",
+        "Independent community lifetime and original email draft reviews pending",
+        "Existing coordinator recovery original RECONCILE"
+      ],
+      "nextAction": "Original owner and coordinator reconcile exact R12 register and canonical policy to later signed correction; preserve IG live receipt and existing private FB draft, verify current native FB public state before any action; no parallel submission, no old IG. Existing reviewers reconcile community and drafts, no duplicate sends. No rollout."
     }
   },
   "dispatches": {
