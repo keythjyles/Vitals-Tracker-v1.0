@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261220-062240-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual bounded recovery Dec20 06:22:40Z, own native run 568dc9bd-ab98-832c-b79d-df403b3a4fe8 observed in_progress. Calendar ACTIVE, registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state 09a007cb64b28971415b07bcf37a9cf279d4cd70 rev1234. Five domain search_events from earliest saved cursor/activation through run start: 55/55 registered noncancelled exact action JSON matches, no next pages. At start latest elapsed engineering slot 05:27Z Dec20, no claim because Dec16 23:27Z RECONCILE claim gs002-calendar-20261216-232700-recovery remains an action-wide barrier. Coordinator last native run completed 02:17:43Z; its original RECONCILE persists. Shared operations exact claim/native ID search returned zero; exact claim commit search zero; incomplete historical coverage, not proof of absence of effects. Current board fallback read run50590880106 job156104383165 matched request path, board rev016630ac86aa9120000000338214c31. Canonical instructions blob1563027d0238851dd0086c2854a54f6c304f9796 exactly equals board instructions; policy SHA256 05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523 CANONICAL_CACHED. Methods 1.1.0 guide/catalog and delivery/thumbnail/narration text retrieved; real use: verify exact prior checkin and distinguish persistence from full completion, preserve release/cover and original effects holds. Prior gs002-checkin-20261220-053103-recovery job156090978668 persisted=true/readbackVerified=true, current separate board read confirms receipt and saved lastCheckin 05:34:13.627Z. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60 and state c13f6c72dcdb79482cf54990d2d379be3727e0d8 rev270 activeChange null; no reviewed assigned repair in observed queue. Self-review: initial search omitted descriptions (55 failed semantic parses), corrected with search_events 55/55. Redundant registry/state/board/method fetches and overlarge projections remain preventable; choose search_events first, exact narrow typed projections, retain one result per call where feasible. No measured credit savings. No code/deploy/publication/spend/dispatch or schedule changes, no FB/IG freshness retest.",
+    "blockers": "Original engineering effect journal and claim/native correlation unverified; original coordinator recovery claim unresolved; no assigned independently reviewed repair; FB/IG freshness unverified.",
+    "nextAction": "Reconcile original effect evidence without replay; verify exact matching PUSH delivery and separate current board readback; proceed only on eligible mapped scope and independently reviewed assigned repair. No owner decision requested."
+  }
+}
