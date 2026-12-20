@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1254,
+  "revision": 1255,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48933,6 +48933,100 @@
         "dispatch": 0
       },
       "rollback": "Remove exact appended note with fresh CAS and increment revision; preserve all other notes, claims, reservations and cursors."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T091851Z",
+      "at": "2026-12-20T09:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "08edf038-1bbc-832f-8fd1-5da966038665",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "6d5eb2580045ee4f2bd06315a85e4fc17d1ec43a",
+      "rollbackBaselineBlob": "6d5eb2580045ee4f2bd06315a85e4fc17d1ec43a",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Previously recorded SHA256 against matching current Git blobs; not recomputed.",
+        "actualUse": "Canonical repository instructions, current method catalog/README and four method files retrieved; applied receipt and private checkpoint safeguards, no media production or live acknowledgment."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "domainsRead": 5,
+        "confirmedMatchingSeriesInstances": 53,
+        "domainCounts": [
+          18,
+          22,
+          4,
+          1,
+          8
+        ],
+        "paginationComplete": true,
+        "coverage": "Earliest persisted cursor per domain through observation. Matching confirmed series, own exact event contract verified; other events not individually validated. Search summaries omitted own description, exact read supplied it.",
+        "scanThrough": "2026-12-20T09:18:51Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261220",
+        "etag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-20T08:23:26Z",
+        "heldLaterSlots": 136,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "originalState": "RECONCILE",
+        "noCursorAdvance": true
+      },
+      "coordinator": {
+        "nativeRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
+        "completedAt": "2026-12-20T02:17:43.151508Z",
+        "ageMinutesAtObservation": 421.13,
+        "dispatch": "NONE; existing RECONCILE barrier, enabled status observed",
+        "acknowledgment": "Unverified; sanitized handoff in shared recovery ledger",
+        "engineeringCorroboration": "5147fefe-a0cc-832c-9a5a-62763a1be4ab completed08:32:26Z; original journal still missing, no reviewed repair, oversized diagnostic outputs."
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "characters": 1533293,
+        "originalReceipt": "Original exact watchdog marker absent; existing references do not constitute complete effect journal.",
+        "write": "Prior protected-write defect not retried; existing checkpoint fallback."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Recover original resource/coordinator effect journals before replay. Existing Engineering and coordinator review revision-indexed targeted retrieval, exact parity and >=50% fewer full reads; no competing rollout. Consider reducing oversized diagnostic projections and redundant retrieval within existing actor procedures. Credit savings unmeasured.",
+        "independentReview": "Engineering corroboration only; implementation review pending."
+      },
+      "resourceMeasurements": {
+        "stateCharacters": 2561045,
+        "finishedRuns": 24,
+        "completed": 11,
+        "no_update": 13,
+        "finishedElapsedSeconds": 1837.632,
+        "actualBilling": "UNKNOWN",
+        "newOwnerInterventions": 0,
+        "newExternalEffects": 0,
+        "originalReceiptsRecovered": 0,
+        "observedToolWaste": "Initial multi-file projection truncated; smaller projections recovered required data. Repeated full ledger/private doc reads remain overhead; use conditional/narrow retrieval where supported."
+      },
+      "commercial": {
+        "dadxMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Prior 30 public/4 draft; eight funding unverified; 34 qualified prospects; existing escalations preserved. No new provider audit under action-wide uncertainty."
+      },
+      "publicReference": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api ; https://docs.github.com/en/rest/repos/contents ; Command endpoint inaccessible via public web read.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "rollback": "Remove exact appended note via fresh CAS and increment revision; preserve every other record."
     }
   ],
   "targetDispatches": {
