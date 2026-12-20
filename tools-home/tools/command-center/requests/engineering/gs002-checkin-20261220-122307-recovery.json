@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261220-122307-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery only. Actual native Engineering run 7010313d-1b00-8328-920f-13305055f0b6 in_progress, coordinator last completed Dec20 02:17:43Z, verified via peek after get returned HTTP404. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, state e9c689456cdfec92daec5696a782a737d5951571 rev1279 observed; five live scans from earliest persisted domain cursor through12:23:07Z, 53 registered private confirmed instances (18/22/4/1/8), all exact action JSON matched by batch details, no pagination or mismatch. Engineering current instance be1be9bdf9ab4db8af9023c549e35fb2_20261220 etag3594233528139198, latest elapsed at observation11:27Z. Original Dec16 23:27Z claim gs002-calendar-20261216-232700-recovery remains RECONCILE; shared operations document exact claim/run search returned zero hits in1965 paragraphs. No new claim, dispatch, replay or cursor advance. Command direct HTTP unavailable, verified fallback read job156210100194 exact request path, rev016630f709448b60000000338214c31; policy SHA256 05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523, exact canonical 95040-character source blob1563027d0238851dd0086c2854a54f6c304f9796. Live catalog SHA256 b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd, repo catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514, current guide and method documents retrieved; applied receipt/no-replay and no unverified completion boundaries, no media method-use claimed. Improvement state rev270 activeChange null, queue observed/needs reproduction rather than assigned reviewed candidate. Previous checkin gs002-checkin-20261220-113021-recovery persisted/readbackVerified true job156194340774 and live matching session lastCheckin11:33:53.118Z. Render public status Dec20 no new incident; not app health. Self-review: initial oversized retrieval truncated; bounded projection and direct batch Calendar detail corrected. Premature log read returned BlobNotFound; wait for terminal job state before reading; successful read confirmed. Native get 404 resolved via peek, not permanent loss. Avoid repeated full policy and document retrieval; compare exact content inside tool and emit only narrow evidence. No resource savings measured. No code, deployment, spend, release, provider mutation or schedule change.",
+    "blockers": "Original effect journal and claim/native correlation missing; coordinator original reconciliation barrier remains; no new independently reviewed assigned repair. Transfer inventory/manifest and FB/IG data freshness not completed.",
+    "nextAction": "Reconcile original exact journal/provider/native evidence under original claim; no replacement or dispatch around barrier. Consume only an independently reviewed assigned repair once eligible. Verify this request's own matching PUSH receipt and saved session; preserve holds."
+  }
+}
