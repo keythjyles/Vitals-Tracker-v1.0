@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1287,
+  "revision": 1288,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43617,7 +43617,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T13:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-133700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -43640,7 +43640,124 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-20T12:37:00Z routine monitoring coalesced; previous 11:37 terminal; no replay of effects",
-      "scope": "Read-only accessible release monitor and signed foreground receipt reconciliation; before next 08 Central community window."
+      "scope": "Read-only accessible release monitor and signed foreground receipt reconciliation; before next 08 Central community window.",
+      "completedAt": "2026-12-20T13:42:07.1339289Z",
+      "completionTimeBasis": "Actual GitHub delivery log retrieval timestamp",
+      "result": "Fresh accessible release monitor and signed original foreground receipt reconciliation; no external provider effects. Native FB access, lifetime independent reconciliation and email draft review blocked.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "heldUuidMatch": true,
+        "approved": 0,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null,
+        "queryBounds": "2026-12-12 through 2027-01-31"
+      },
+      "community": {
+        "priorStrictMinima": {
+          "replies": 308,
+          "likes": 520,
+          "invitations": 6492
+        },
+        "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+        "sourceCheckin": "2026-12-20T13:26:39.823Z",
+        "sourceActivityCutoff": "2026-12-20T13:25:37.597Z",
+        "sourceCumulativeInvites": 5667,
+        "alreadyCounted": 4,
+        "additional": 5663,
+        "deltaFromLastReported": 663,
+        "provisionalCombinedInvitations": 12155,
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-14",
+            "end": "2026-12-20",
+            "replies": 127,
+            "likes": 296,
+            "strictInvitations": 1164,
+            "provisionalInvitations": 6827
+          },
+          {
+            "days": 14,
+            "start": "2026-12-07",
+            "end": "2026-12-20",
+            "replies": 301,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 12155
+          },
+          {
+            "days": 28,
+            "start": "2026-11-23",
+            "end": "2026-12-20",
+            "replies": 304,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 12155
+          }
+        ],
+        "sourceReceipt": "Private GS_Facebook_Reactor_Reconciliation_2026-12-19_915B20D9_R2.json retrieved 444264 bytes, 5629 cumulative at13:21:51Z; original actor attests independent review of exact hash092466d5cd0cdd603ceee14f3e926237866fd96d3ed40efa58f9e374532d8f8f. Later38 not independently reconciled here.",
+        "sourceCoverage": "32 available lists cleared at observation; original native122123025891509622 All5521,79 loaded,7 prepared/unattempted,0 uncertain per source; 11 unmatched headline entries across five lists unknown eligibility.",
+        "newRepliesAndLikesOutsideStrictTotals": 4,
+        "draftState": "Both original drafts listed draft/review-pending, 103 copies; no send."
+      },
+      "sourceCoverage": {
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "boardRead": {
+          "commit": "2320d1b62b552650e5113291023f02a2200b3139",
+          "job": 156233997906,
+          "rev": "0166310c7d607550000000338214c31"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "revision": 270,
+          "activeChange": null,
+          "observations": [
+            "No CUA/native FB binding in current tools; automation status lookup 404; preserve original coordinator barrier.",
+            "Private durable receipt checkpoint supports source reconciliation, not lifetime acceptance; dashboard empty does not prove full list coverage.",
+            "PUSH log retrieval BlobNotFound, preserve stable IDs and reconcile original receipt."
+          ],
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-133700",
+        "commit": "32fee4e5b2f99822050a96b93df043b3633ac9f6",
+        "workflowRun": 50632661959,
+        "jobId": 156234897580,
+        "status": "PENDING_READBACK",
+        "lastError": "BlobNotFound at13:42:07Z"
+      },
+      "handoff": {
+        "eventId": "distribution-foreground-delta-20261220-133700",
+        "commit": "e33f8ccd8623a345401b38d3c76286cbf426d966",
+        "workflowRun": 50632685165,
+        "status": "PENDING_READBACK"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "email": 0,
+        "publication": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile original board delivery receipts with exact stable IDs; original foreground operator completes current source, coordinator/reviewer reconcile lifetime totals and existing exact drafts; Engineering native binding. No replay."
     }
   },
   "dispatches": {
@@ -50896,7 +51013,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T12:46:47Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T10:41:18Z",
+    "distribution": "2026-12-20T13:38:11Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
