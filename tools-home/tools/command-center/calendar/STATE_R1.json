@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1312,
+  "revision": 1313,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51623,6 +51623,85 @@
       },
       "directCommand": "Public endpoint inaccessible on fresh web attempt; repository fallback.",
       "rollback": "Remove only this exact new note with fresh CAS; preserve all intervening state."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T161851Z",
+      "at": "2026-12-20T16:18:51Z",
+      "timeBasis": "Run observation anchor",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a6104e7f-c398-832b-bbd9-4356895aab16",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "801d5dd4357d6b7dc04a65ad0a9f1d045dc26681",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "search": {
+          "matches": 53,
+          "missingDescriptions": 53
+        },
+        "searchEvents": {
+          "matches": 56,
+          "semanticPass": 56,
+          "missingDescriptions": 0
+        },
+        "directCurrentContracts": 4,
+        "latestElapsedResourceSlot": "2026-12-20T15:23:26Z",
+        "heldLaterSlots": 143,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "rawSha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "basis": "Previously calculated digest, same observed blob; not recalculated."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawCatalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "basis": "Previously calculated digest, same observed blob; canonical context hash not independently verified.",
+        "actualUse": "Original-effect reconciliation, scope/privacy/release/spend guards; no media delivery or board event."
+      },
+      "coordinator": {
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "completedAt": "2026-12-20T14:18:29.446740Z",
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+        "disposition": "Stale >75min; unresolved action-wide barrier; no invocation; own sanitized checkpoint available to existing coordinator, acknowledgment not observed."
+      },
+      "engineering": {
+        "nativeRunId": "96a8c9f7-7c44-8328-a888-667878f4654a",
+        "completedAt": "2026-12-20T15:29:43.154106Z",
+        "result": "Original reconciliation barrier corroborated; separate corrected 14-file Ovation source inventory reported; no integration or duplicate work."
+      },
+      "privateOperations": {
+        "read": "1965 paragraphs, 1533293 chars; original run/claim matches are recovery references, not complete original effect journal."
+      },
+      "watchdog": {
+        "dadx": "M0-M3 CRITICAL in versioned ledger; prior 34 total/30 active/4 draft; full funding/payment/shipping acceptance missing, no fresh native audit; existing escalations preserved.",
+        "commercial": "M1/M3/M4 critical, M2 prepared; existing escalations preserved; no fresh native opportunity access."
+      },
+      "improvement": {
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Original receipt recovery first; existing coordinator dedup candidate remains pending. New evidence differentiates search routes: prefer search_events for bounded scans; independent review and parity/cancelled/missing/duplicate/pagination tests before shared instruction change. Exact direct candidate read still mandatory for execution. No competing rollout."
+      },
+      "efficiency": {
+        "ledgerChars": 2701219,
+        "priorOwnNotes": 65,
+        "priorOwnNotesCompactChars": 235527,
+        "finishedChecks": 24,
+        "noUpdate": 6,
+        "elapsedSeconds": 3184.433,
+        "billing": "UNKNOWN",
+        "newExpenditure": 0,
+        "newOwnerInterventions": 0,
+        "externalEffects": 0
+      },
+      "directCommand": "Fresh public endpoint inaccessible; connected GitHub fallback.",
+      "rollback": "Remove only this note via fresh CAS after confirming exact match; preserve other state."
     }
   ],
   "targetDispatches": {
