@@ -3,7 +3,7 @@
   "creatorSessionId": "GS-A0-20261219T235138000Z-74A3EE71",
   "authorityRef": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
   "scope": "New verified ordinary household SMS replies on existingGS service/API/SMS connection; dedicated$5Centralcalendar-monthmodelbudget. Email/TimmyWorkreminders retainedwithcurrentworkers.",
-  "status": "REVIEW_AND_EXACT_HEAD_CI_PASS",
+  "status": "TARGETED_DEPLOYMENT_IN_PROGRESS",
   "sourceCommit": "31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
   "manifestSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
   "review": {
@@ -333,5 +333,47 @@
       "status": "completed",
       "conclusion": "success"
     }
-  ]
+  ],
+  "mainCommit": "380e05540f1220f5587d87424614b32dac0d8ea2",
+  "mainChecks": [
+    {
+      "id": 50561640133,
+      "name": "GS Studio checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 50561640066,
+      "name": "LyricLock independent acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 50561639165,
+      "name": "pages build and deployment",
+      "conclusion": "success"
+    },
+    {
+      "id": 50561640062,
+      "name": "ClipLock cutter checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 50561640101,
+      "name": "GS Command regression",
+      "conclusion": "success"
+    }
+  ],
+  "deployment": {
+    "serviceId": "srv-dberk21srm7s73d4kqr0",
+    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+    "deployId": "dep-dcjieiom7kps73abpf40",
+    "commit": "380e05540f1220f5587d87424614b32dac0d8ea2",
+    "status": "build_in_progress",
+    "startedAt": "2026-12-20T00:54:35.639844Z"
+  },
+  "providerIntent": {
+    "operationId": "household-canary-r1-2026-12",
+    "model": "gemini-3.5-flash-lite",
+    "scope": "One stable staticowner-onlygeneration; noSMS/email send. Usesdedicated$5Centralmonthledgerwith$.32reservation; activatenewincomingSMSonlyafteractualPASS/readback.",
+    "unknownRule": "Readoriginaloperation/nativeoutcomebeforeanyretry; neverresetledger/swapmodelorsender/bypassproviderpermission."
+  }
 }
