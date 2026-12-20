@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1310,
+  "revision": 1311,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44537,7 +44537,7 @@
       "claimId": "gs05-calendar-20261220-154700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T15:50:31.027Z",
       "leaseUntil": "2026-12-20T16:10:31.027Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
@@ -44572,8 +44572,9 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "Established IG-only collection; no suspended platform queries"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "Established IG-only collection; no suspended platform queries",
+        "documentId": "1pQn2kuXwpenZVqGoFtHg8WNTcwjKFDLXSquaOU2dd5g"
       },
       "recovery": {
         "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
@@ -44581,7 +44582,56 @@
         "dispatchAttempted": false,
         "reason": "Original recovery claim remains RECONCILE; no duplicate."
       },
-      "rollback": "Retain original claim and source; reconcile before any replay."
+      "rollback": "Retain original claim and source; reconcile before any replay.",
+      "completedAt": "2026-12-20T15:52:04.031Z",
+      "sourceReceipt": {
+        "documentId": "1pQn2kuXwpenZVqGoFtHg8WNTcwjKFDLXSquaOU2dd5g",
+        "title": "GS05 private Metricool source 20261220T154838000Z",
+        "revision": "AIABs5_4JWXGEoLlWi6Wo8Fv_WW2wAcUIi7jqfaHU1gOAjwMMbxygzeiTugq8Ss3ytKlq_XGGhjgTGLmZJio50Zz4Bj64MgARJ69marL0fg",
+        "observedAt": "2026-12-20T15:51:17.758Z",
+        "bytes": 15793,
+        "sha256": "a49d65c6d66101e8c3c2ba3f36a3fa6e97145ccee6c7f10a57403be6a14a092f",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current Command fallback and method documents read; exact live Calendar event claimed; source preserved and verified; no production work assigned to own reviewer ID or active improvement candidate."
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "intakeLog": {
+        "matched": 0,
+        "limit": "Exact current/prior document IDs; app logs 14:48:46.622Z to 15:51:41.635Z; no matches, not proof of failed intake."
+      },
+      "result": "One IG-only source preserved; unchanged historical 38 Reels, 73,079 reported views and 6,027 interactions. Previous board receipt verified. No suspended-platform queries or ads/spend/publishing.",
+      "blockers": [
+        "Tracker ingestion, independent delivery acceptance, native Facebook advertising suspension and original coordinator recovery claim RECONCILE remain unverified."
+      ],
+      "nextCondition": "Original owners reconcile intake, independent delivery, native ad stop and recovery claim; no replay.",
+      "improvementFinding": "Official Metricool help updated Dec17 reconfirms daily early-morning sync https://help.metricool.com/historical-data-available-5zavf. Exact raw unchanged; no velocity inference. Direct Command web read unavailable, original PUSH fallback verified; repeated wide state read output was excessive, restrict summaries to relevant keys. No rollout or schedule change."
     }
   },
   "dispatches": {
