@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261220-142926-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery only; actual native run 36f62834-a0f8-8328-8465-09d99592e5ba started 14:29:26Z. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd; README 45fb83ccb2a450493e40ef4bb923e3906172db58; state rev1299 blob 8bed0d112010bfed6f5b1da563cfcc51a676baca. 44 exact confirmed registered instances (15/15/4/5/5) across five domains from own saved cursor 2026-12-16T23:27:16Z through 2026-12-20T14:29:26Z, fully paged, batch read full descriptions exact match. Engineering latest elapsed 14:27Z, Dec20 instance etag 3594233528139198. Original Dec16 23:27Z claim gs002-calendar-20261216-232700-recovery remains RECONCILE; no new slot or cursor. Coordinator enabled, completed 14:18:29Z; no dispatch. Verified current board fallback PUSH 50637717791/job156250777072 exact read path and rev01663119216e0580000000338214c31; canonical instruction text equals live, policy SHA256 05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523. Current catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514, methods read and applied to bounded receipt verification and no-replay holds. Improvement state rev270 activeChange null; registered repair queue lacks independently reviewed candidate assigned to this worker. Prior exact check-in 132737 and Ovation gap message verified persisted=true/readbackVerified=true (jobs156231693924/156231783259) and independently visible on current board. Transfer recovery now confirmed routed, no source recovery or recipient acceptance claimed. Shared operations read; original effect evidence not established. Latest native FB small-batch work belongs to original GS003 operator, not Engineering. No provider write, spend, deployment, schedule or code change. Self-review: first calendar search omitted descriptions; exact batch read fixed all 44. First native get returned action404, peek returned real status; initial projection too large, log envelope type not schema; bounded projection and actual envelope resolved. Avoid redundant reads using batch read directly after search and peek for run status; resource savings unknown. Public Render status no Dec20 incidents; application data freshness not tested.",
+    "blockers": "Original Engineering Dec16 effect journal and claim correlation not established; Ovation missing source/base/diff; no reviewed assigned candidate; FB/IG source freshness unverified. No new owner decision.",
+    "nextAction": "Preserve original claim and exact prior receipts. Reconcile original effect journal from original native/provider evidence; monitor actual coordinator recovery of Ovation source, and consume only exact reviewed authorized candidate. No replay, dispatch or competing implementation."
+  }
+}
