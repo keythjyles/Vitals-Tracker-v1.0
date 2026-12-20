@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1207,
+  "revision": 1208,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41009,7 +41009,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-18T09:00:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-self-eval-daily-20261218-late-a0042d3a",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -41024,7 +41024,12 @@
       "inputEventVersion": "\"3594537119387870\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "0ff3d2265cf600731308b713681f675b65ffd88b",
-      "scope": "Late historical evaluation, not backdated delivery; preserve original uncertain recovery barrier."
+      "scope": "Late historical evaluation, not backdated delivery; preserve original uncertain recovery barrier.",
+      "completedAt": "2026-12-20T02:13:35.646Z",
+      "result": {
+        "summary": "Late historical review only. Native prior coordinator results lacked substantive Dec18 report, latest meaningful result Dec17; no Dec18 daily autonomy report registered, no Dec18 activity report in inspected AgentMail Sent. Current evidence cannot reconstruct every Dec18 operation. Retain dated gap; no backdated report or provider retry.",
+        "nextCondition": "Recover actual historical checkpoints and source evidence; current Dec19 report covers observed activity since prior cutoff without asserting full historical coverage."
+      }
     }
   },
   "dispatches": {
