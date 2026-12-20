@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261220-042556-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery Dec20 04:25:56Z. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, observed state 0d8bf575d3a71ac46434971fd58988c4c6e7e223 rev1223. Corrected live search_events scan 45/45 registered private confirmed occurrences across five domains, no next pages; exact engineering instance be1be9bdf9ab4db8af9023c549e35fb2_20261219 etag 3594233528139198. Latest elapsed slot 03:27Z at start; 04:27Z not yet due at start. Original Dec16 23:27Z claim remains RECONCILE; no new claim or cursor advance. Native peek now WORKS: own actual run 29bd6433-da94-832c-a971-9b05421b2591 in_progress, prior 0eaa5c9a-1720-832c-a2e9-76dea8ecad95 completed 03:32:44Z. Coordinator actual prior run completed 02:17:43Z, existing recovery claim still RECONCILE. No dispatch. Exact original claim/native ID search in shared doc and commit search found no effect journal (search coverage limited). Command read fallback push job156073339045, rev016630918d895790000000338214c31, canonical text exact match blob1563027d0238851dd0086c2854a54f6c304f9796, policy SHA256 05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523. Current methods README/delivery/thumbnail/narration retrieved; actual use: prior receipt readback, no-replay barrier, no publication or spending; no completion asserted. Prior event gs002-checkin-20261220-033005-recovery verified persisted/readback true job156058832498, saved lastCheckin 03:32:50.720Z and independently seen in current board. Improvement rev270 activeChange null; no assigned reviewed repair. No FB/IG source freshness retest, deploy or other provider mutation. Self-evaluation: avoidable repeat Calendar read because search omitted descriptions again, oversized projection, erroneous guessed catalog filename 404; use search_events directly and exact method path from README, narrow typed projections; no measured credit savings.",
+    "blockers": "Original Dec16 effect journal and claim/native correlation unresolved; other original recovery holds remain. No active reviewed engineering repair. No current FB/IG freshness proof.",
+    "nextAction": "Use restored native peek for exact original run reconciliation if history permits; obtain durable original effect journal, then resume only assigned reviewed candidate. Preserve current and previous IDs; no dispatch or retry of uncertain effects."
+  }
+}
