@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1272,
+  "revision": 1273,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43153,8 +43153,8 @@
         "instances": 1
       },
       "scope": "Read-only release monitor and receipt reconciliation; no new community window or unapproved effects.",
-      "completedAt": "2026-12-20T11:39:01.548Z",
-      "completionTimeBasis": "Latest verified board workflow timestamp (lower bound; final submission followed)",
+      "completedAt": "2026-12-20T11:41:26.128Z",
+      "completionTimeBasis": "Actual workflow log retrieval timestamp",
       "result": "Fresh accessible release monitor and signed foreground checkpoint reconciled; no new external provider effects. Final independent rollup, email review, native access and fresh approval register unverified.",
       "queueRead": {
         "metricoolRows": 19,
@@ -43217,13 +43217,22 @@
         "eventId": "distribution-checkin-20261220-113700",
         "commit": "e0fb351dc21a086a282e5963b9c544ddfc901b56",
         "workflowRun": 50620382148,
-        "status": "PENDING_READBACK"
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "jobId": 156196597667,
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "016630f38a43b7f0000000338214c31",
+        "lastCheckin": "2026-12-20T11:41:24.323Z"
       },
       "handoff": {
         "eventId": "distribution-foreground-delta-20261220-113700",
         "commit": "2bcab7e4f5865bf00c12e960d08595b96bd2e4a8",
         "workflowRun": 50620403282,
-        "status": "PENDING_READBACK"
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "jobId": 156196578134,
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "016630f382b92150000000338214c31"
       },
       "sourceCoverage": {
         "policy": {
