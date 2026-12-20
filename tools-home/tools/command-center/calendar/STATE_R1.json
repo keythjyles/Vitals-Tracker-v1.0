@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1209,
+  "revision": 1210,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41032,7 +41032,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-19T09:00:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-self-eval-daily-20261219-a0042d3a",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -41047,7 +41047,34 @@
       "inputEventVersion": "\"3594537119387870\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "7d8e41bca665f43004fa536b5b6455e47abdc4a4",
-      "scope": "Own due daily evaluation and actual owner-facing blocker report; preserve original recovery and business claims."
+      "scope": "Own due daily evaluation and actual owner-facing blocker report; preserve original recovery and business claims.",
+      "completedAt": "2026-12-20T02:16:53.286Z",
+      "result": {
+        "summary": "Current daily bounded review performed; 35 open refs prepared and readback verified, actual coordinator checkin persisted/readback verified. Current protected write failed, source lifecycle unknown, separate daily activity report Sent and guarded ledger verified. Original recovery effects and historical mail coverage unresolved. Existing owners' controlled SMS deployment and distribution outcomes inspected; no reviewed new repair or competing rollout.",
+        "reportRef": "GS-AUTONOMY-REPORT/2026-12-19",
+        "reportCommit": "2b13463415cdf0d803a072e2e6cdd98250241f68",
+        "commandRead": {
+          "runId": 50568165700,
+          "jobId": 156033701818
+        },
+        "commandCheckin": {
+          "eventId": "coord-checkin-20261220-020023",
+          "runId": 50569337850,
+          "jobId": 156037479965,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "observedOperatingBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "observedMailBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "observedCatalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "activityReport": {
+          "ref": "gs-daily-activity-2026-12-19",
+          "state": "SENT_READBACK_VERIFIED",
+          "ledgerCommit": "94adb753359f4b2734221541fc01ad6f6c0b3890",
+          "recipientDelivery": "UNVERIFIED"
+        },
+        "nextCondition": "Original receipts reconciled; actual durable writer and lifecycle evidence; independent reviewed bounded repair candidate."
+      }
     }
   },
   "dispatches": {
