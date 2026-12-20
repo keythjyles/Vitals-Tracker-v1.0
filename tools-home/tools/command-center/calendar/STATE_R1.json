@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1258,
+  "revision": 1259,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42637,8 +42637,16 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261220-084700",
         "checkinCommit": "5a48a66010feca7530c21e4439d4af86c9b0bd13",
-        "delivery": "PENDING_PUSH_JOB_RECEIPT",
-        "lastObserved": "Exact PUSH lookup initially returned no workflow runs; preserve original event and reconcile, never resubmit."
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "lastObserved": "Original PUSH board-delivery receipt and fresh current board session match; no resubmission.",
+        "checkinRun": 50604165699,
+        "checkinJob": 156145720943,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T08:52:49.613Z",
+          "rev": "016630cddc63a9d0000000338214c31"
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T09:37:00.000Z": {
