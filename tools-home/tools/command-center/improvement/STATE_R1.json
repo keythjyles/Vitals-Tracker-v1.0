@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 265,
+  "revision": 268,
   "activeChange": "GS-KEYTHCHAT-GEMINI-R2-20261219-74A3EE71",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -3025,7 +3025,7 @@
       "problemRef": "Same household credit-independent reply gap; bounded final19-file source and tests amendment after first existingbrowsercopy failure; prior candidate closed beforeeffects.",
       "observedAt": "2026-12-20T00:47:19.267Z",
       "leaseUntil": "2026-12-20T02:47:19.270Z",
-      "stage": "REPRODUCED",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -3034,9 +3034,59 @@
           "evidence": {
             "reproductionRef": "Original live/source relay-onlygap; original PRactualbrowserfailure and718PASS; exact finalmanifest128e... andreviewedcopycorrection. No realmodelrequestyet."
           }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-20T00:51:20.616Z",
+          "evidence": {
+            "beforeSha256": "aa71e0dc7cf0a08579f5d0f5f7f8e1157baf5a97adad1e9b3b03d1cb26d579cd",
+            "afterSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
+            "target": "ExistingGS householdSMSreplyroute/ownercontrols/fullguides; final19-filemanifest",
+            "diffRef": "PR148 exact31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
+            "rollbackRef": "Pause hostedreplyroute; expectedunchanged19sourcepaths restorebase7bd1. Retainallbudget/nativeoperations/unknownholds; originalsendneverreplaced.",
+            "acceptanceRef": "718PASS+existing4CIchecks/actualChromiumownercontrols; targetedexistingGSdeployexactmerge; source/manual/livepolicyreadback; existingAPIselectedmodel+stableowner-onlycanary/noSMS; enableat$5scopeandreopenactualsavedstate. Realparticipantconversation/physicalphoneawaitseparateobservation."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-20T00:51:20.618Z",
+          "evidence": {
+            "reviewRef": "tools-home/tools/command-center/improvement/review/HOUSEHOLD_REPLIES_20261219_74A3EE71.json@b574f3b09e180969fe6d8daf62dea0e84e09002b"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-20T00:51:20.620Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/continuity_review",
+              "sha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
+              "result": "PASS",
+              "reviewRef": "tools-home/tools/command-center/improvement/review/HOUSEHOLD_REPLIES_20261219_74A3EE71.json@b574f3b09e180969fe6d8daf62dea0e84e09002b independentreview4c8435280294b8ef24f7ede84a2880e41f31bd2fe9506b609d912e548fd6468e",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
+              "evidenceRef": "718tests plus actualGSrun50561213756/job156012077787 andall4exactheadchecksSUCCESS; newownercontrolChromiumPASS00:48:29.3502708Z"
+            },
+            "canaryTarget": "ExistingGS srv-dberk21srm7s73d4kqr0 only; exact19-filemerge plus existingconfiguredGeminiAPI; oneowner-onlystaticnoSMScanary",
+            "effectIntentRef": "tools-home/tools/command-center/improvement/review/HOUSEHOLD_REPLIES_20261219_74A3EE71.json rolloutIntent: [skip render] merge then deliberateexistingGSdeploy; nootherplan/env/sender/worker/timer; modeltestusesdurable$5ledger; activationonlyafterPASS."
+          }
         }
       ],
-      "uncertainEffect": null
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "aa71e0dc7cf0a08579f5d0f5f7f8e1157baf5a97adad1e9b3b03d1cb26d579cd",
+        "afterSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
+        "target": "ExistingGS householdSMSreplyroute/ownercontrols/fullguides; final19-filemanifest",
+        "diffRef": "PR148 exact31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
+        "rollbackRef": "Pause hostedreplyroute; expectedunchanged19sourcepaths restorebase7bd1. Retainallbudget/nativeoperations/unknownholds; originalsendneverreplaced.",
+        "acceptanceRef": "718PASS+existing4CIchecks/actualChromiumownercontrols; targetedexistingGSdeployexactmerge; source/manual/livepolicyreadback; existingAPIselectedmodel+stableowner-onlycanary/noSMS; enableat$5scopeandreopenactualsavedstate. Realparticipantconversation/physicalphoneawaitseparateobservation."
+      }
     }
   },
   "health": [
