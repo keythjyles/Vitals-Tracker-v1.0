@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1245,
+  "revision": 1246,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42322,7 +42322,7 @@
       "claimId": "gs05-calendar-20261220-074700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T07:52:20.510Z",
       "leaseUntil": "2026-12-20T08:12:20.510Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
@@ -42357,14 +42357,69 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "RESERVED",
-        "scope": "Current established IG-only scope; separate Facebook native collector; no suspended platforms"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "Current established IG-only scope; separate Facebook native collector; no suspended platforms",
+        "documentId": "1cbEZ4YVhPGZXf3IJmErwvuSm523JcqgGG7uTDMsixzo"
       },
       "recovery": {
         "dispatchAttempted": false,
         "nativeRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
         "nativeStatus": "completed",
         "reason": "Original recovery claim remains RECONCILE; no redispatch."
+      },
+      "completedAt": "2026-12-20T07:53:46.986Z",
+      "sourceReceipt": {
+        "documentId": "1cbEZ4YVhPGZXf3IJmErwvuSm523JcqgGG7uTDMsixzo",
+        "title": "GS05 private Metricool source 20261220T075027000Z",
+        "revision": "AIABs59jWcCERwJBazsxd6iWzL5lpbTqQnZ9FAgiIvrMCFkHKHR2bxP3zgmU9z0TaY-ihVeacypA8seXxPoPCFKwL0iXOKu2U05TJjplWik",
+        "observedAt": "2026-12-20T07:52:59.574Z",
+        "bytes": 15793,
+        "sha256": "c926c52b83013de71dc65e56d71dc287bcbe6da856bb20d91ab4aafd357bd2f0",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "matchedGain": 0,
+        "actualAudienceVelocity": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Actual current Command read, exact methods, Calendar claim, private source preservation and readback. No assigned independent candidate; no PASS."
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "result": "IG-only collection completed; 38 historical Reel rows, 73,079 reported organic views; raw response identical to 06:50:28 observation. No real-time audience velocity inference. Exact native private source readback and SHA verified. No ads, spend, publication or suspended-platform queries.",
+      "blockers": [
+        "Private tracker ingestion and independent delivery review unverified; native Facebook ad suspension unverified; original coordinator claim remains RECONCILE."
+      ],
+      "nextCondition": "Original owners reconcile private intake, independent delivery and ad-state evidence; preserve original coordinator recovery claim. No replay.",
+      "intakeLog": {
+        "matched": 0,
+        "limit": "Bounded Render app log query 07:50:27–07:54:00Z for exact new document ID returned no records; ingestion unknown."
+      },
+      "improvementFinding": "Repeated byte-identical Metricool observations despite hourly collection; provider documents automatic overnight 24-hour sync (https://help.metricool.com/what-to-do-if-your-social-media-data-isnt-updating-in-metricool-4i4p5). This is evidence of source freshness limitation, not zero audience growth. Consider independent review of incremental collection/unchanged-source handling; no cadence or source contract change authorized or made.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261220-074700",
+        "delivery": "NOT_SUBMITTED_YET"
       }
     }
   },
