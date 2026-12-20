@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1228,
+  "revision": 1229,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47620,6 +47620,90 @@
         "dispatch": 0
       },
       "rollback": "Remove only this exact appended note with fresh CAS, increment revision, preserve other notes/claims/reservations/cursors."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T051851Z",
+      "at": "2026-12-20T05:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "9ca724c1-a6d8-832f-92cb-011d3b81efba",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "fbea1bf728f15cfcefa66763c9b2c500eed77d1d",
+      "rollbackBaselineBlob": "fbea1bf728f15cfcefa66763c9b2c500eed77d1d",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Current Git blob identities match retained SHA256 values; no new SHA256 calculation.",
+        "actualUse": "Applied current Calendar no-replay, owner and release holds, private checkpoint; no new media deliverable or live method acknowledgment."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "domainsRead": 5,
+        "confirmedMatchingSeriesInstances": 53,
+        "paginationComplete": true,
+        "scanFrom": "2026-12-14T17:18:50Z",
+        "scanThrough": "2026-12-20T05:18:51Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261219",
+        "etag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-20T04:23:26Z",
+        "heldLaterSlots": 132,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "originalState": "RECONCILE",
+        "noCursorAdvance": true
+      },
+      "coordinator": {
+        "nativeRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
+        "completedAt": "2026-12-20T02:17:43.151508Z",
+        "ageMinutesAtObservation": 181.13,
+        "dispatch": "NONE; unresolved original recovery claim. Existing escalation records retained.",
+        "acknowledgment": "Not observed; checkpoint route only.",
+        "engineeringCorroboration": "29bd6433-da94-832c-a971-9b05421b2591 completed 04:28:53Z; restored native run-state retrieval, original effect journal remains unresolved."
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "characters": 1535257,
+        "originalReceipt": "Recovery references only; exact original journal not established; no repeated write."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Original receipt recovery first; then revision-indexed targeted reads. Exact one-claim line retrieval parity observed on same blob. Test only, not rollout; no independent acceptance of an index or savings.",
+        "narrowRead": {
+          "blob": "fbea1bf728f15cfcefa66763c9b2c500eed77d1d",
+          "startLine": 19222,
+          "endLine": 19255,
+          "fullChars": 2494381,
+          "returnedChars": 2015,
+          "exactParity": true,
+          "scope": "One existing claim only, not complete action-wide barrier or CAS write evidence. No underlying provider/billing savings inferred."
+        }
+      },
+      "resourceMeasurements": {
+        "finishedRuns": 24,
+        "completed": 7,
+        "no_update": 17,
+        "finishedElapsedSeconds": 1158.218,
+        "actualBilling": "UNKNOWN",
+        "newOwnerInterventions": 0,
+        "newExternalEffects": 0,
+        "originalReceiptsRecovered": 0
+      },
+      "commercial": {
+        "dadxMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Prior 30 public/4 drafts, 8 funding unverified; 34 qualified prospects; native portfolio and mailbox coverage unresolved. Existing escalations retained; no new provider audit under barrier."
+      },
+      "publicReference": "https://docs.github.com/en/rest/repos/contents ; https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api ; direct Command endpoint inaccessible via web.",
+      "rollback": "Remove exact appended note using fresh CAS and increment revision; preserve every other field."
     }
   ],
   "targetDispatches": {
