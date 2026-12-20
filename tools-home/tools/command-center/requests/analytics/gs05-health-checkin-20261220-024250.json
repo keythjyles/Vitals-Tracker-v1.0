@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-health-checkin-20261220-024250",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded health check only: live confirmed private campaigns and recovery Calendar instances read with complete paging through 02:42:50Z. Latest elapsed campaigns slot 01:47Z already BLOCKED with exact private source and verified prior check-in; next slot 02:47Z not yet due at observation. No replay, provider analytics query or new document. Command read via push 7baa6a113269d0260c7b03e2b9fca28f28620ba7, job 156045523701, rev 0166307b7e44c100000000338214c31; direct web unavailable, same-job logs initially BlobNotFound while running then succeeded. Canonical policy SHA256 05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523 (source blob 1563027d0238851dd0086c2854a54f6c304f9796), methods catalog SHA observed, actual use: preserve prior exact source and enforce no early/repeated claim or unverified delivery. Improvement state rev270, blob c13f6c72dcdb79482cf54990d2d379be3727e0d8, protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60: no active change, original deployed acceptance pending, no assigned exact independent review or production work. Coordinator peek confirms latest native run completed 02:17:43Z; original recovery claim remains RECONCILE. No dispatch or change of schedule, ownership, ads, spending, release or suspended-platform work.",
+    "blockers": "Original recovery claim coord-calendar-recovery-20261216-031758 remains RECONCILE; native completion of a later run does not resolve original uncertain effect. Prior private tracker intake/independent delivery and Facebook native advertising suspension remain unverified.",
+    "nextAction": "Original coordinator reconciles exact recovery claim and prior receipt; existing intake/native owners verify their outcomes. GS05 processes only a new eligible Calendar slot after fresh live read and CAS; no repeat of prior source."
+  }
+}
