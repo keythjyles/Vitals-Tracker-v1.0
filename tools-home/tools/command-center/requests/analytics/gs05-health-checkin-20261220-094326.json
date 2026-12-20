@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-health-checkin-20261220-094326",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded actual health check Dec20: live confirmed private campaigns Calendar instance matched; complete scan through 09:43:26Z found latest elapsed slot 08:47Z already terminal BLOCKED with source preserved. No new due campaign action at scan cutoff. Current Command verified through original PUSH read job 156161474069, rev 016630d9675abd60000000338214c31; canonical policy SHA256 05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523 and catalog 1.1.0 read; improvement revision270, no proposed/independent-review candidate, no assigned production review. Actual use: reconciled previous check-in on exact original job 156145720943 (persisted/readback true and matching lastCheckin), CAS receipt correction commit de65770fd1e4b624a98d2ee4628ea67f99418aab verified by immutable readback. Direct public web read unavailable; verified GitHub fallback succeeded. Existing coordinator enabled and last run completed; original recovery claim remains RECONCILE. No new analytics, ads, spend, publishing, dispatch or schedule changes. Prior source unchanged finding not a new observation.",
+    "blockers": "Private tracker ingestion, independent delivery acceptance, native Facebook ad stop and original coordinator recovery remain unverified. No new blocker or owner decision.",
+    "nextAction": "Preserve previous source and original recovery claim; actual owners reconcile outstanding receipts; perform only next eligible Calendar action. No duplicate send or policy change."
+  }
+}
