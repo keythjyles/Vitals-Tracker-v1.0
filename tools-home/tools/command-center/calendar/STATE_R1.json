@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1298,
+  "revision": 1299,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50869,6 +50869,83 @@
       },
       "directCommand": "Public endpoint unavailable via current reader; GitHub fallback",
       "rollback": "Remove only this exact appended supplemental note using fresh CAS and increment revision; preserve all intervening state."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T141851Z",
+      "at": "2026-12-20T14:18:51Z",
+      "timeBasis": "Run observation anchor, not completion",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "658a459d-4444-832b-ab3c-44f36bb0b5ac",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "b30919042b5994f4c94d0526421d6bce117600f5",
+      "priorOwnCheckpoint": "GS-RESOURCE-RECOVERY-20261220T132717Z-OBSERVATION",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domainsRead": 5,
+        "searchRows": 66,
+        "uniqueMatched": 56,
+        "exactCurrentContracts": 4,
+        "latestElapsedResourceSlot": "2026-12-20T13:23:26Z",
+        "heldLaterSlots": 141,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "cursorAdvance": false,
+        "limits": "Search returned descriptions empty; exact current four event readbacks verified, not every historical description."
+      },
+      "policy": {
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "rawSha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "hashBasis": "Recomputed SHA256 of current UTF-8 text; abc known-answer test passed."
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawCatalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "coordinatorObservedCatalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Raw recomputed with known-answer test; separate coordinator method-context hash not independently derived.",
+        "actualUse": "Current method evidence/authority read; original effect barrier, privacy, no replay, and release/spend holds enforced. No media or board write."
+      },
+      "coordinator": {
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "nativeCompletedAt": "2026-12-20T14:18:29.446740Z",
+        "dailyClaim": "coord-self-eval-daily-20261220-83228157",
+        "weeklyClaim": "coord-self-eval-weekly-20261220-83228157",
+        "states": [
+          "BLOCKED",
+          "BLOCKED"
+        ],
+        "verifiedCheckin": "coord-self-eval-checkin-20261220-83228157",
+        "reportCommit": "6db52669c2a59f5f0388059dbe4eef24fadf7da4",
+        "ack": "Coordinator independently recorded Resource duplicate-run/timestamp defect and prior evidence commit in weekly review; this new note not yet acknowledged.",
+        "dispatch": "None; current completed coordinator and unresolved original barriers."
+      },
+      "privateOperations": {
+        "read": "Current shared document read succeeded; original claim references occur in recovery notes; complete original effect journal not established."
+      },
+      "watchdog": {
+        "dadx": "Prior Resource native count 34/30 active/4 draft and Dec14 independent owner public readback; fulfillment funding/payment/shipping acceptance still unverified; current coordinator fresh, no duplicate escalation or provider mutation.",
+        "commercial": "Existing M1/M3/M4 critical escalations recorded; M2 prepared, native crop pending; no changed evidence of live acceptance."
+      },
+      "improvement": {
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "proposal": "Existing coordinator isolated dedup proposal 5/5; GS005 exact independent review and GS002 canary pending. Preserve native IDs, conflicting records and rollback; no competing rollout. Prioritize original receipt recovery. Public support: https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "efficiency": {
+        "priorLedgerCharacters": 2662363,
+        "priorOwnNotes": 63,
+        "priorOwnNotesCompactJsonCharacters": 228031,
+        "finishedChecks": 24,
+        "noUpdate": 8,
+        "elapsedSeconds": 2766.39,
+        "billing": "UNKNOWN",
+        "newExpenditure": 0,
+        "newOwnerInterventions": 0,
+        "externalEffects": 0
+      },
+      "directCommand": "Public web endpoint inaccessible; connected GitHub fallback and coordinator's separate verified check-in.",
+      "rollback": "Remove only this exact new note with fresh CAS; preserve all intervening state."
     }
   ],
   "targetDispatches": {
