@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1344,
+  "revision": 1345,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45829,7 +45829,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T21:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-213700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -45851,7 +45851,91 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitor and foreground reconciliation; no parallel native effects"
+      "scope": "Read-only release monitor and foreground reconciliation; no parallel native effects",
+      "completedAt": "2026-12-20T21:42:39.5755978Z",
+      "completionTimeBasis": "Verified matching handoff PUSH receipt",
+      "result": "Accessible queue and signed foreground receipt reconciliation complete. R12 FB and YouTube publication reported by original actors; TikTok unsubmitted. No independent public native read; release-specific YT/TT authority and exact report reviews unresolved.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "pendingDestinations": 31,
+          "enabledPending": 0,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "facebookReportedPublic": "1475777940795575",
+        "instagramReportedPublic": "DhLvTlPs1Gg",
+        "youtubeReportedPublic": "W2wJ5_2kNnQ",
+        "tiktok": "UNSUBMITTED_REVIEW_BLOCKED",
+        "sourceEvents": [
+          "gs00-linked-photos-20261220-f61cbc9f",
+          "gs-ig-a8b31c74-r12tt-brand"
+        ],
+        "publicWebRead": "UNAVAILABLE",
+        "community": {
+          "strictMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "cutoff": "2026-12-20T18:48:25.125Z",
+          "sourceUnchanged": true
+        },
+        "emailDrafts": {
+          "count": 2,
+          "state": "REVIEW_PENDING_UNSENT",
+          "plainText": true,
+          "html": true
+        },
+        "board": {
+          "readJob": 156394184289,
+          "checkin": {
+            "eventId": "distribution-checkin-20261220-213700",
+            "commit": "522585c99b2a6764086ecd45e1b591f67390378a",
+            "job": 156395007463,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-20T21:42:24.921Z"
+          },
+          "handoff": {
+            "eventId": "distribution-r12-receipts-20261220-213700",
+            "commit": "669b11848dbfd427abd419f0b3c77a565bec7a25",
+            "job": 156395030347,
+            "persisted": true,
+            "readbackVerified": true
+          }
+        },
+        "policy": {
+          "sha256": "d09a729ec9cebe063b7e22f0196ec8a29b108b3b9efb9085d1a6fb68c6fc52be",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "improvementRevision": 270,
+          "rollout": "NONE"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "Native Facebook binding unavailable",
+        "Approval register lags signed IG destination correction; YT/TT scope unresolved",
+        "Independent community/email reviews pending",
+        "Prior coordinator recovery RECONCILE"
+      ],
+      "nextAction": "Original owners reconcile R12 authorization and receipts; preserve native-only Facebook, no duplicate or routine YT/TT restart; keep TikTok and linked-photo decisions with original actors; exact community reviews remain required."
     }
   },
   "dispatches": {
