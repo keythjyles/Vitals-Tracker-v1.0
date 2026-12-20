@@ -3,18 +3,18 @@
   "creatorSessionId": "GS-A0-20261219T235138000Z-74A3EE71",
   "authorityRef": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
   "scope": "New verified ordinary household SMS replies on existingGS service/API/SMS connection; dedicated$5Centralcalendar-monthmodelbudget. Email/TimmyWorkreminders retainedwithcurrentworkers.",
-  "status": "REVIEWED_CANDIDATE",
-  "sourceCommit": "b214f7492a084a969684325416a2f949ace7708f",
-  "manifestSha256": "a951bbda238c22cc49ce1bfb1a6d9878a982866b9a5c6e9e659cb903e9a92528",
+  "status": "REVIEW_AND_EXACT_HEAD_CI_PASS",
+  "sourceCommit": "31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
+  "manifestSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
   "review": {
     "schema": "GS-Household-Replies-Independent-Review-1",
     "reviewer": "/root/continuity_review",
     "independentOfRuntimeCreator": true,
-    "observedAtUtc": "2026-12-20T00:44:29.898220+00:00",
+    "observedAtUtc": "2026-12-20T00:50:10.797799+00:00",
     "authorityRef": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
-    "readiness": "PASS_SOURCE_AND_LOCAL_SYNTHETIC_TESTS",
-    "sourceManifestSha256": "a951bbda238c22cc49ce1bfb1a6d9878a982866b9a5c6e9e659cb903e9a92528",
-    "sourceFileCount": 18,
+    "readiness": "PASS_SOURCE_LOCAL_TESTS_AND_EXACT_HEAD_CI",
+    "sourceManifestSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
+    "sourceFileCount": 19,
     "scope": "Exact18-file candidate; hosted verified-incoming household SMS only, existing runtime/sender/store/timer. Independent reviewer wrote only separate regression tests, not runtime fixes.",
     "sourceInspection": {
       "allListedFileHashesMatch": true,
@@ -113,14 +113,58 @@
       }
     ],
     "limits": [
-      "Actual Chromium owner-control execution in existing CI remains pending at this review snapshot.",
       "No live model preflight/generation, Google billing/quota verification, enablement, SMS send or deployment was performed by reviewer.",
       "Actual paid model canary, enabled readback and subsequent real household incoming/native reply receipt are separate acceptance evidence.",
       "Physical Android receipt/notification behavior, human reading and future uninterrupted uptime are unobserved.",
       "Dedicated household ledger does not cap unrelated API jobs, provider account-wide bills, SMS charges, taxes or hosting; fixed rate/model changes require review.",
       "Email conversation, attachments, separate Timmy encouragement and other Work duties are not migrated by this candidate."
     ],
-    "nextAcceptance": "Verify exact-head CI/browser, authorized existing-service deployment/readback, one stable owner-only model canary and enabled configuration; then retain actual subsequent conversation/native outcomes without replaying old messages or uncertain sends."
+    "nextAcceptance": "Verify exact-head CI/browser, authorized existing-service deployment/readback, one stable owner-only model canary and enabled configuration; then retain actual subsequent conversation/native outcomes without replaying old messages or uncertain sends.",
+    "sourceBindingHistory": [
+      {
+        "sourceManifestSha256": "a951bbda238c22cc49ce1bfb1a6d9878a982866b9a5c6e9e659cb903e9a92528",
+        "sourceFileCount": 18,
+        "readiness": "PASS_SOURCE_AND_LOCAL_SYNTHETIC_TESTS",
+        "preservedReason": "Original18-file independent source review and718-test local run; unchanged service/runtime hashes retained."
+      }
+    ],
+    "sourceCommit": "31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
+    "deltaReview": {
+      "observedAtUtc": "2026-12-20T00:47:37.624110+00:00",
+      "result": "PASS_BOUNDED_COPY_AND_EXISTING_BROWSER_ASSERTION_UPDATE",
+      "parentCommit": "b214f7492a084a969684325416a2f949ace7708f",
+      "changedFiles": [
+        "tools-home/tools/command-center/communications.mjs",
+        "tools-home/tools/command-center/tests/communications.cjs"
+      ],
+      "scope": "Conditional when-enabled explanation plus exact legacy readyHelp/Initiative assertions. No service/runtime file changed; all previously reviewed runtime hashes unchanged. Existing718-test PASS remains applicable; no redundant full-suite rerun.",
+      "ciBrowser": "PASS_ACTUAL_EXACT_HEAD_RUN_50561213756_JOB_156012077787"
+    },
+    "exactHeadCi": {
+      "sourceCommit": "31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
+      "sourceManifestSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
+      "runId": 50561213756,
+      "jobId": 156012077787,
+      "result": "SUCCESS",
+      "runUrl": "https://github.com/keythjyles/Vitals-Tracker-v1.0/actions/runs/50561213756",
+      "actualServiceTests": {
+        "tests": 718,
+        "passed": 718,
+        "failed": 0
+      },
+      "actualBrowserResultAtUtc": "2026-12-20T00:48:29.3502708Z",
+      "browserChecks": [
+        "connection metadata vs paid generation",
+        "budget readback",
+        "canary gate",
+        "enable/pause",
+        "participant resume",
+        "inert model text",
+        "320/390px at140percent text",
+        "linked recovery guide"
+      ],
+      "providerScope": "Synthetic backend and local fixture only; no actual Gemini/SMS operation."
+    }
   },
   "rolloutIntent": {
     "onlyServiceId": "srv-dberk21srm7s73d4kqr0",
@@ -135,5 +179,159 @@
     ],
     "rollback": "Pause only hostedreplyroute; restore exactsourceifneeded; neverdeletebudget/unknownoperations or resendoriginals."
   },
-  "observedAt": "2026-12-20T00:45:44.625Z"
+  "observedAt": "2026-12-20T00:51:19.392Z",
+  "manifest": {
+    "schema": "GS-Exact-Source-Manifest-1",
+    "baseCommit": "7bd1e01a01670f81cc6cd16168a091c1c8da8680",
+    "files": [
+      {
+        "path": ".github/workflows/gs-command.yml",
+        "sha256": "b7171e1c695cbf98d4f0c5bf2f5d4da5568093b8947aa67e7c45fddf8669d664",
+        "bytes": 8049,
+        "beforeSha256": "618fffb1bde12d713b05c86363fb8f4fed5bf7758b01be72f8faa2ccbdbd4e19"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms-health.mjs",
+        "sha256": "7ccd7ddbded373e00bb5a815f4b16b395d4f028fcc6326ed6573c3b0be99f897",
+        "bytes": 16627,
+        "beforeSha256": "f7746a1c8b389a110dc2c21fbc98845867fe7cc2a1bd334db68c089e0b648195"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms-inbound.mjs",
+        "sha256": "a9e72e4936f45945dadf1aafdd45427167fe74a8a2390ba6c7547d7b3dcf8053",
+        "bytes": 11195,
+        "beforeSha256": "daa337d1c85712611f14c3e65ae76d301e9ea0e56d0ac8c8b4f5738dee97ba6b"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-comms.mjs",
+        "sha256": "fef9ea5b45ff34e70d788e61a2866cf95b9c8264ae84ee4ee9bea52fa84cd3d1",
+        "bytes": 36959,
+        "beforeSha256": "2aae278b885fa552b9bf6511bce4d8908266a3ccb8617ff8241c9de298dc87e8"
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-household-replies.independent.test.mjs",
+        "sha256": "3f810800384499cd9a7469d1472ff464f9197febb19ded3d67808912c0dd1bbb",
+        "bytes": 9997,
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-household-replies.mjs",
+        "sha256": "188acbb8ace075e934f86f044ff7a6fe178c6559aa79006223b9d998e8c083ea",
+        "bytes": 18191,
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/gs-household-replies.test.mjs",
+        "sha256": "7e15c3f51ea970b6db05d7489443fed748b0dfcb435ce0b1effafaedd977676c",
+        "bytes": 7241,
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/services/previewlock-api/server.js",
+        "sha256": "4833b365af79a3eab2a9a34aee4a0d0a20dcd1c6ab488d9898970179fbb4b2fe",
+        "bytes": 29247,
+        "beforeSha256": "a9fc998ef7b4c9d775103de72589d2b1896b4a88913fc03b1b84d2e2c4830dd6"
+      },
+      {
+        "path": "tools-home/tools/command-center/INCHAT_TOOLS.md",
+        "sha256": "e2709a9cf14ae89842102e7483e40da93f2ef74710b3909011960114efca857b",
+        "bytes": 26165,
+        "beforeSha256": "da6f313847ff000cb574acb20ab64fc86ec84fa4b577d1fd387e4fbfa145f519"
+      },
+      {
+        "path": "tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md",
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "bytes": 95212,
+        "beforeSha256": "9997612bc0c4350df6cf50481b7ac9fe73656656788f06d85c60ab7aa0af0f92"
+      },
+      {
+        "path": "tools-home/tools/command-center/communications.html",
+        "sha256": "3ef89fe50366e6321b9de74f35de9a0aa4ced705ed215c8b32b2fd383562feb1",
+        "bytes": 8967,
+        "beforeSha256": "f05a3bbb101775f9de3e5c52aa17a3a562f34b58201b01ac65a1740a2e808625"
+      },
+      {
+        "path": "tools-home/tools/command-center/communications.mjs",
+        "sha256": "e5f47013fd80bae448ec22f64eab2f63b2de5831db5121e13b8cf47eae8052bc",
+        "bytes": 16349,
+        "beforeSha256": "86f38696babf66e00653225014999cac5c4631d02b938bcf11e5d0e87d9d40e4"
+      },
+      {
+        "path": "tools-home/tools/command-center/household-replies-guide.html",
+        "sha256": "b16bc35beccbc60a7e233d0a6170d3995278a94c17a4663b19307ff08bf95ec5",
+        "bytes": 10427,
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/tools/command-center/household-replies.mjs",
+        "sha256": "6ed6c9945698a687c13bb20398c298ddb5226132fe5522fa31595644adf08506",
+        "bytes": 4135,
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/tools/command-center/tests/communications.cjs",
+        "sha256": "d9c1b5bc08ff3a41bdf9169ba6369e3b8a83aa164af33eb05bede1f856923c2c",
+        "bytes": 37769,
+        "beforeSha256": "494381a4130ab0f84315beffd3b151fb4fd6c5982b3428c68ada00586b9f20de"
+      },
+      {
+        "path": "tools-home/tools/command-center/tests/household-replies.cjs",
+        "sha256": "7bf29d3bf5e9f94aa718af1a06b28d02ace4644c879876a0d878593fb24be035",
+        "bytes": 5538,
+        "beforeSha256": null
+      },
+      {
+        "path": "tools-home/tools/gs-performance/capacity.html",
+        "sha256": "968b2e35bfdb30fd00ddeb74cda5738f1d0bb30ddfd01905bca406c6753dfb5e",
+        "bytes": 3273,
+        "beforeSha256": "2d1522c20d0e53407e7418e743b748a26ec5dc44e5ce9faf21ea9665f347ccc9"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/capacity.mjs",
+        "sha256": "00881dc8587c717af15c9fb1a159c427adf53429349fb04aaa056a45bed8cc3f",
+        "bytes": 4871,
+        "beforeSha256": "0cb23f96c3efb7128d92410cfc01a74999f384221351cc8656d0362709074f36"
+      },
+      {
+        "path": "tools-home/tools/gs-performance/continuity-guide.html",
+        "sha256": "d6662ea62e80009c2acf1ae167f8929f09eb068968bb0f053f353ec31caaaccb",
+        "bytes": 7766,
+        "beforeSha256": "24684e3d9d02c332a8c96a18a5a4d83bc6115e4b1fa225539d1d7b9f1416ebfd"
+      }
+    ],
+    "sha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb"
+  },
+  "supersededCandidates": [
+    {
+      "sourceCommit": "b214f7492a084a969684325416a2f949ace7708f",
+      "manifestSha256": "a951bbda238c22cc49ce1bfb1a6d9878a982866b9a5c6e9e659cb903e9a92528",
+      "reason": "Existing browser exact guidance assertion required conditionalcopy/test update; original candidate never merged/deployed/generated."
+    }
+  ],
+  "ci": [
+    {
+      "id": 50561213782,
+      "name": "LyricLock independent acceptance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50561213757,
+      "name": "GS Studio checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50561213754,
+      "name": "ClipLock cutter checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50561213756,
+      "name": "GS Command regression",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
 }
