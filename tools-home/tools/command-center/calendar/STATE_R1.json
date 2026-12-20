@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1214,
+  "revision": 1215,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41115,7 +41115,7 @@
       "nextCondition": "Existing authorized export bridge and complete recipient download, then original independent exact-version review. Preserve coordinator recovery reconciliation barrier."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T02:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-023700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -41136,7 +41136,102 @@
         "complete": true,
         "instances": 1
       },
-      "scope": "Existing distribution release monitoring and 20:00 Central community window; preserve native permissions, review and release holds."
+      "scope": "Existing distribution release monitoring and 20:00 Central community window; preserve native permissions, review and release holds.",
+      "completedAt": "2026-12-20T02:44:46.733Z",
+      "completionTimeBasis": "Verified board delivery and saved-session readback",
+      "result": "Release monitor reconciled unchanged; due 20:00 Central community pass blocked by unavailable native controls; existing report exact draft review still pending.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "approved": 0,
+        "heldUuidMatch": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQChunks": 2,
+        "vidIQNextCursor": null
+      },
+      "community": {
+        "window": "2026-12-19/20:00 America/Chicago",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "backlog": "UNKNOWN",
+        "priorStrictMinima": {
+          "replies": 243,
+          "likes": 469,
+          "invitations": 6488,
+          "cutoff": "2026-12-17T03:17:30.196Z"
+        },
+        "report": {
+          "reference": "GS-FB-RECONCILE-20261219-DEC16-R1",
+          "draftId": "1f3c4399-c34f-4e15-a30e-0601f01aa650",
+          "state": "DRAFT_READBACK_UNSENT",
+          "review": "PENDING_INDEPENDENT_EXACT_REVIEW",
+          "links": 38,
+          "html20px": true,
+          "plainText": true
+        }
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "48cd87d31f5835d4f81a0a5019797093e4ee7d12",
+          "job": 156044972017,
+          "rev": "01663079f4df3670000000338214c31"
+        },
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "state": "CANONICAL_CACHED",
+          "blob": "1563027d0238851dd0086c2854a54f6c304f9796"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "recovery": {
+          "coordinatorEnabled": true,
+          "lastNativeRun": "a0042d3a-291c-8320-aedc-69a5e8877844",
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "activeChange": null,
+          "observations": [
+            "Public web read unavailable; verified PUSH fallback after queued logs became available.",
+            "Claim CAS 409 safely reconciled with fresh SHA and same ID.",
+            "Parse-once Metricool and inbox-bound draft lookup reused."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-023700",
+        "commit": "4c5a8ea9b7098150bb08ca3aba1e46018dcb2287",
+        "workflowRun": 50571896829,
+        "jobId": 156045605032,
+        "jobState": "completed",
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T02:44:46.733Z",
+        "rev": "0166307b98a578d0000000338214c31"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "publication": 0,
+        "email": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator native binding and original recovery claim; existing independent reviewer exact pending report review. Reconcile prior receipts; do not duplicate sends."
     }
   },
   "dispatches": {
@@ -47350,7 +47445,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T02:41:19Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T01:37:13Z",
+    "distribution": "2026-12-20T02:40:53Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
