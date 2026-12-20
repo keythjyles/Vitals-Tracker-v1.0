@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1276,
+  "revision": 1277,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43327,7 +43327,7 @@
       "claimId": "gs05-calendar-20261220-114700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T11:53:43.173Z",
       "leaseUntil": "2026-12-20T12:13:43.173Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
@@ -43363,15 +43363,66 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT",
-        "scope": "Current established IG-only scope, FB native separate collector; no YT/TT."
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "Current established IG-only scope, FB native separate collector; no YT/TT.",
+        "documentId": "1M1SiDTYlVv4_rXt5j3Q-1xo5j1_cxgBFSQsGybMfPyI"
       },
       "recovery": {
         "dispatchAttempted": false,
         "nativeRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
         "nativeStatus": "completed",
         "reason": "Original recovery claim RECONCILE; no duplicate dispatch."
-      }
+      },
+      "completedAt": "2026-12-20T11:56:08.140Z",
+      "sourceReceipt": {
+        "documentId": "1M1SiDTYlVv4_rXt5j3Q-1xo5j1_cxgBFSQsGybMfPyI",
+        "title": "GS05 private Metricool source 20261220T115343173Z",
+        "revision": "AIABs5_V4zWXnPWdq3u5XZMvuxM7QS75UeXg9v5F9iPwJsyzmH0Qo7q1K2bF29jlx3Bus4x8Y7UEQsNv9q_FOpSEf2GU18VbxTvcR4P1yxw",
+        "observedAt": "2026-12-20T11:54:43.468Z",
+        "bytes": 15793,
+        "sha256": "d9c634a86e5a9b79348e1b00e4aaef045a79eaa59174e95df6ba2123f13c3595",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Verified live Command fallback, exact method instructions, current Calendar CAS and actual private source readback; no assigned role05 candidate or own production review, no PASS."
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "intakeLog": {
+        "matched": 0,
+        "limit": "Bounded app logs for exact new and prior document IDs 10:48:05Z–11:55:01.449Z returned no records; no ingestion proof."
+      },
+      "result": "IG-only source preserved and exact readback verified, 38 historical reels/73,079 reported organic views; raw identical to previous. No actual velocity inference. No ads, spend, publishing or suspended-platform query.",
+      "blockers": [
+        "Private tracker ingestion, independent delivery review and native Facebook ad suspension unverified; original coordinator recovery claim RECONCILE."
+      ],
+      "nextCondition": "Original owners reconcile actual intake, independent delivery acceptance and native ad stop; coordinator reconcile original recovery claim. No replay.",
+      "improvementFinding": "Fresh Metricool official help confirms daily early-morning sync; https://help.metricool.com/historical-data-available-5zavf. Repeated identical response evidence preserved, no cadence change. Direct public Command web read inaccessible; original fallback PUSH read succeeded. Initial final CAS rejected extra ref argument, reread same claim and use documented branch-only schema; no duplicate provider effects.",
+      "rollback": "Retain original claim/source; never retry uncertain effects under new IDs."
     }
   },
   "dispatches": {
