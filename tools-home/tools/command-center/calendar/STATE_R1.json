@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1215,
+  "revision": 1216,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47024,6 +47024,83 @@
         "dispatch": 0
       },
       "rollback": "Remove only this exact note using fresh CAS and increment revision; preserve all other records/claims/reservations/cursors."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T031850Z",
+      "at": "2026-12-20T03:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "eef2c92d-31f0-832f-8d23-3e18ce379f7c",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "3895822f49d4227abad1e7803b85efa3c07e9b4f",
+      "rollbackBaselineBlob": "3895822f49d4227abad1e7803b85efa3c07e9b4f",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Observed exact Git blob matches preceding recorded SHA256; not independently recalculated.",
+        "actualUse": "Current repository policy and methods retrieved; applied original-effect reconciliation/no-replay, private checkpoint and approval holds. No new deliverable or live acknowledgment."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "confirmedMatchingInstances": 53,
+        "ownerDomains": 5,
+        "scanFrom": "2026-12-14T17:18:50Z",
+        "scanThrough": "2026-12-20T03:18:50Z",
+        "latestElapsedSlot": "2026-12-20T02:23:26Z",
+        "eventId": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261219",
+        "etag": "\"3594233534592702\"",
+        "heldLaterSlots": 130,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "originalNativeRun": "c63a6321-2734-832d-a4ce-4fcd06a977aa",
+        "nextCondition": "Original full effect journal and final receipt, not another submission. No later claim or cursor advance."
+      },
+      "coordinator": {
+        "nativeRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
+        "completedAt": "2026-12-20T02:17:43.151508Z",
+        "report": "Existing coordinator already reported protected document write failure, 128-slot baseline and DadX/commercial limitations. No need for duplicate notice. Current checkpoint is available via existing recovery ledger; acknowledgment unverified. Coordinator original recovery RECONCILE claim preserved.",
+        "engineeringCorroboration": "59fe6b17-b2d8-832c-a465-91602516e8b6 completed 02:27:55.223225Z, reported independent unresolved original engineering journal and diagnostic truncation; no new repair."
+      },
+      "privateOperations": {
+        "read": true,
+        "characters": 1535257,
+        "originalReceipt": "Only recovery references found, original marker 20261214T171850 absent. No fresh write attempted because previous protected-write failure already recorded and coordinator confirmed same defect."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Original receipt recovery followed by bounded revision-indexed lookups. Test against full historical snapshot, require exact claim/receipt parity, no replay, >=50% fewer full reads before acceptance. No competing rollout or independent acceptance claimed."
+      },
+      "resourceMeasurements": {
+        "stateCharacters": 2463700,
+        "finishedRuns": 24,
+        "completed": 5,
+        "no_update": 19,
+        "finishedElapsedSeconds": 878.706,
+        "actualBilling": "UNKNOWN",
+        "newOwnerInterventions": 0,
+        "newExternalEffects": 0,
+        "originalReceiptsRecovered": 0,
+        "observedToolWaste": "Oversized projections truncated twice; narrower outputs worked but underlying full reads repeated. No-update status alone does not establish waste; no measured savings."
+      },
+      "commercial": {
+        "lastVerified": "Coordinator confirms prior 30 public/4 drafts, active Shopify products but current full count not established, eight manufacturing-funding gaps and four stock-control issues; 34 qualified leads. No new sales or marketplace acceptance evidence. Existing escalations retained."
+      },
+      "publicReference": "https://docs.github.com/en/rest/repos/contents (large-file raw retrieval and conditional status; connector ETag support unverified). Live Command web read inaccessible.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "rollback": "Remove only this exact note using fresh CAS, increment revision, preserve all other records."
     }
   ],
   "targetDispatches": {
