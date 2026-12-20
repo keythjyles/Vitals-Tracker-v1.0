@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1319,
+  "revision": 1320,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44731,7 +44731,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T17:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-173700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -44753,7 +44753,152 @@
         "instances": 1
       },
       "scope": "Read-only release monitoring and community receipt reconciliation; no new community window",
-      "coalescedRoutineRange": "16:37Z routine slot coalesced if unclaimed"
+      "coalescedRoutineRange": "16:37Z routine slot coalesced if unclaimed",
+      "nativeRunId": "5f9ecc14-0350-832e-af40-3a13035cc9b2",
+      "nativeRunStartedAt": "2026-12-20T17:46:56.677096Z",
+      "completedAt": "2026-12-20T17:51:47.6921517Z",
+      "completionTimeBasis": "verified Command handoff receipt; later programmatic source-only audit also retained below",
+      "result": "Read-only release checks and community source reconciliation. Existing same-slot own claim predated native start; no second claim or external provider effect. Native FB binding and independent lifetime/draft reviews remain blocked.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "approved": 0,
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null,
+        "queryBounds": "2026-12-12 through 2027-01-31"
+      },
+      "community": {
+        "priorStrictMinima": {
+          "replies": 308,
+          "likes": 520,
+          "invitations": 6492
+        },
+        "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+        "signedSourceCheckin": "2026-12-20T17:02:01.124Z",
+        "sourceCheckpoint": "2026-12-20T17:14:54.858Z",
+        "latestNativeSend": "2026-12-20T16:57:20.130Z",
+        "sourceCumulativeInvites": 6554,
+        "alreadyCounted": 4,
+        "additional": 6550,
+        "deltaFromLastReported": 135,
+        "provisionalCombinedInvitations": 13042,
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-14",
+            "end": "2026-12-20",
+            "replies": 127,
+            "likes": 296,
+            "strictInvitations": 1164,
+            "provisionalInvitations": 7714
+          },
+          {
+            "days": 14,
+            "start": "2026-12-07",
+            "end": "2026-12-20",
+            "replies": 301,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 13042
+          },
+          {
+            "days": 28,
+            "start": "2026-11-23",
+            "end": "2026-12-20",
+            "replies": 304,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 13042
+          }
+        ],
+        "sourceAudit": {
+          "artifact": "GS_Facebook_Reactor_Reconciliation_2026-12-19_915B20D9_R2.json",
+          "bytes": 771883,
+          "sha256": "9d1c4e8b5970e540338c8589154153d5ed778a16461c42dcd802d1d811e63348",
+          "observedSourceLocalSum": "5625 completed reels + 0 completed feed +925 active source +4 dashboard=6554",
+          "postResetDistinctProfiles": 2629,
+          "postResetVerifiedStatuses": 2629,
+          "reportedEarlierDistinct": 3905,
+          "reportedStableCohortDelta": 16,
+          "limits": "Artifact arithmetic and internal post-reset uniqueness verified; native effects not directly re-observed and full historical cross-pass overlap not independently reconciled."
+        },
+        "additionalUnreconciled": {
+          "replies": 9,
+          "likes": 9,
+          "sourceTotals": {
+            "replies": 75,
+            "likes": 61
+          },
+          "baseline": {
+            "replies": 66,
+            "likes": 52
+          },
+          "note": "Programmatic source audit supersedes earlier signed 73/59 and check-in seven each; two more each from current private source, not added to strict minima."
+        },
+        "sourceCoverage": "32 available lists observed to recorded limits. Current post122123025891509622,925 new invitations,1369 status rows after renderer reset (244 following,1112 invited,13 invite), All5543 includes1882 Instagram likes, derived Facebook-only headline3661 not independently established denominator. Six interrupted attempts excluded, one prepared/unattempted, earlier11 unmatched entries remain unknown. Latest source reports audience unanswered0 at17:08:50Z.",
+        "draftState": "Two original AgentMail drafts present, exact review pending, no send.",
+        "nativePass": "BLOCKED_NATIVE_CONTROL"
+      },
+      "sourceCoverage": {
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "state": "CANONICAL_CACHED"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "boardRead": {
+          "commit": "a32897ee477fd057f44388ac6258144bed972bb9",
+          "job": 156317145090,
+          "rev": "01663145307d6940000000338214c31"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "revision": 270,
+          "activeChange": null,
+          "observations": [
+            "Native renderer crash despite existing source guard; six uncertain outcomes retained and excluded; Instagram reactions contaminate combined headline; raw native rows instead of invalid denominator.",
+            "Same job log transient BlobNotFound resolved; prior recovery RECONCILE remains, no dispatch."
+          ],
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-173700",
+        "commit": "7254936696b8cdb3b03aff2bc177c241bf806c1e",
+        "workflowRun": 50659231506,
+        "jobId": 156318097784,
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "0166314646e646f0000000338214c31",
+        "lastCheckin": "2026-12-20T17:51:33.015Z"
+      },
+      "handoff": {
+        "eventId": "distribution-foreground-delta-20261220-173700",
+        "commit": "8e7c27b652822c7751b209fb4b2684705b720d81",
+        "workflowRun": 50659235898,
+        "jobId": 156318110814,
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "016631464ef9164000000338214c31"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "email": 0,
+        "publication": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original operator reconcile six same-source effects without retry and continue bounded source coverage; coordinator independently reconcile lifetime plus nine replies/Likes and exact existing unsent drafts; engineering existing binding and renderer/denominator defect; no competing rollout or release."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-20T17:47:00.000Z": {
       "claimId": "gs05-calendar-20261220-174700",
@@ -52360,7 +52505,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T16:46:58Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T15:39:34Z",
+    "distribution": "2026-12-20T17:46:57Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
