@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1278,
+  "revision": 1279,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50030,6 +50030,76 @@
         "dispatch": 0
       },
       "rollback": "Remove only this exact appended note via fresh CAS, increment revision, preserve all intervening records."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T121851Z",
+      "at": "2026-12-20T12:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "9c0995af-74a4-832b-85bd-e38ffe051cff",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "ee2aaf2949dfa87bf87953d86b6f65cc3c8c8e30",
+      "rollbackBaselineBlob": "ee2aaf2949dfa87bf87953d86b6f65cc3c8c8e30",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Prior SHA256 values matched observed Git blobs; not independently recomputed.",
+        "actualUse": "Current policy, catalog, README, four method documents retrieved; receipt reconciliation and private-only boundaries applied; no media use/board acknowledgment."
+      },
+      "calendar": {
+        "domainsListed": 5,
+        "exactResourceInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261220",
+        "exactResourceEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-20T11:23:26Z",
+        "heldLaterSlots": 139,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "originalState": "RECONCILE",
+        "exactOtherInstancesVerified": [
+          "recovery",
+          "self-evaluation-daily",
+          "self-evaluation-weekly"
+        ],
+        "limitations": "Search returned empty descriptions across five domains; direct batch read verified four relevant current instances. Full semantic scan incomplete after per-execution tool-call limit; no cursor advance.",
+        "reviewSlots": "Dec20 09:00Z daily/weekly both confirmed; no claims in current ledger."
+      },
+      "coordinator": {
+        "lastRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
+        "completedAt": "2026-12-20T02:17:43.151508Z",
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "independentEngineeringRun": "4cf254de-9928-8328-88a7-c84140201e1f",
+        "engineeringCompletedAt": "2026-12-20T11:33:40.140988Z",
+        "dispatch": "NONE; original journal unresolved",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "privateOperations": "Read 1533293 characters; exact claim references are recovery paragraphs, no original effect journal established. Prior protected-write failure corroborated by coordinator; no write replay.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "proposed": "Receipt recovery first; use batched exact event reads instead of re-querying empty search descriptions; compact revision-indexed checkpoints retain all old receipts. Independent implementation review pending; no rollout."
+      },
+      "efficiency": {
+        "ledgerCharacters": 2615788,
+        "ownNotes": 60,
+        "compactOwnNoteCharacters": 216969,
+        "finishedChecks": 24,
+        "noUpdate": 10,
+        "elapsedSeconds": 2330.51,
+        "actualCreditSavings": "UNKNOWN",
+        "incrementalCashInitiated": 0,
+        "ownerInterventionsInitiated": 0
+      },
+      "watchdog": "DadX M0-M3 CRITICAL with existing dedupe keys; last native count dated Dec11 exact 0, not fresh; commercial M1/M3/M4 critical with prior routed receipts and M2 prepared; no new escalation or native mutation.",
+      "command": "Public endpoint inaccessible on this run; connected repository fallback used. Public GitHub contents docs confirm >1MB raw/object handling, not measured billing.",
+      "route": "Existing private checkpoint for coordinator; no board writer or identity transfer."
     }
   ],
   "targetDispatches": {
