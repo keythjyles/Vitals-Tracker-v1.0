@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1320,
+  "revision": 1321,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44904,7 +44904,7 @@
       "claimId": "gs05-calendar-20261220-174700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T17:51:06.025Z",
       "leaseUntil": "2026-12-20T18:11:06.025Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
@@ -44942,8 +44942,9 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT",
-        "scope": "Established IG-only collection; FB separate collector; suspended platforms retained"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "Established IG-only collection; FB separate collector; suspended platforms retained",
+        "documentId": "1IIaMGMHy4RyIB3AF5iduX-38fygutoR5afE2t_U1K5w"
       },
       "recovery": {
         "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
@@ -44951,7 +44952,61 @@
         "dispatchAttempted": false,
         "reason": "Original recovery claim remains RECONCILE"
       },
-      "rollback": "Retain original claim and source; reconcile uncertain effects, no replay."
+      "rollback": "Retain original claim and source; reconcile uncertain effects, no replay.",
+      "completedAt": "2026-12-20T17:52:59.618Z",
+      "sourceReceipt": {
+        "documentId": "1IIaMGMHy4RyIB3AF5iduX-38fygutoR5afE2t_U1K5w",
+        "title": "GS05 private Metricool source 20261220T174858000Z",
+        "revision": "AIABs59li78tQaK5_mLxX7kITF5vN0HAhlEMZxzNBs2eaV3Jdk-TwIYgTzZpyySHQNLkVtft8MmRxRQN1LGVD3hGfKTYySkclwRRUUmdb98",
+        "observedAt": "2026-12-20T17:51:32.340Z",
+        "bytes": 15793,
+        "sha256": "79499eafc31f8a4d1a17bcd24f8b3fff8221bf5f92c3e63266ef90cb6a4f3c5c",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current policy and catalog read, exact private document body readback and sole-owner metadata, prior source byte equality; own live Calendar claim; no assigned review; no PASS."
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "intakeLog": {
+        "matched": 0,
+        "limit": "Exact current/prior doc ID app logs from 15:51:17Z through 17:52:06Z returned no records; not ingestion evidence."
+      },
+      "result": "IG-only observation preserved, no actual audience movement inferred. Original recovery claim unresolved; no new dispatch.",
+      "blockers": [
+        "Tracker ingestion, independent delivery acceptance, native Facebook advertising stop and original coordinator recovery claim remain unverified."
+      ],
+      "nextCondition": "Existing owners reconcile original receipts, no replay.",
+      "improvementFinding": "Metricool December17 historical data help confirms daily sync; current raw payload exact equality. Initial excessive state output and log parser failure corrected by filtered output/first JSON brace parse; no duplicate provider operation. No policy or cadence change without reviewed evidence.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261220-174700",
+        "checkinCommit": "671823b764d6529b070612dea81a27acbc7d9e19",
+        "delivery": "PENDING_READBACK"
+      }
     }
   },
   "dispatches": {
