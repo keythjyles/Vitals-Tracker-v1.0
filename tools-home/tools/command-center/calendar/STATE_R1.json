@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1190,
+  "revision": 1191,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45832,6 +45832,124 @@
         "dispatch": 0
       },
       "rollback": "Remove only this exact note using fresh CAS and increment revision; preserve all other records, claims, cursors and effects."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T001851Z",
+      "at": "2026-12-20T00:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ff19ba77-f1ec-832f-8cfd-5a8a62dc6ad9",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "369c6ee1b40d47a115138f99826b74097f5a3785",
+      "rollbackBaselineBlob": "369c6ee1b40d47a115138f99826b74097f5a3785",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "196f4a3c7a4eeb77333656698ec3cd9d0f54d168",
+      "policySha256": "39b7c7461fad70a09efa0a4eb11e9ba86c7a182822a7ddc84b7c10fba09253f7",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "actualUse": "Fetched canonical policy, current catalog and guide, four method files and applicable family/download/sign-in/release supplements. Applied uncertainty, no-replay, no new provider effects. Direct Command web route inaccessible; source fallback used. No completion/independent review claim."
+      },
+      "calendar": {
+        "domains": 5,
+        "boundedQueries": 10,
+        "uniqueReturnedInstances": 47,
+        "paginationComplete": true,
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261219",
+        "etag": "\"3594233534592702\"",
+        "contractMatched": true,
+        "latestElapsedSlot": "2026-12-19T23:23:26Z",
+        "nextSlot": "2026-12-20T00:23:26Z",
+        "blockedLaterSlots": 127,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "originalState": "RECONCILE",
+        "noCursorAdvance": true,
+        "unclaimedDailyReviewDates": [
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "unresolvedClaims": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          }
+        ]
+      },
+      "coordinator": {
+        "lastNativeStatus": "no_update",
+        "lastNativeCompletedAt": "2026-12-19T13:55:28.031966Z",
+        "dispatch": "NONE; unresolved coordinator recovery claim, no evidence of a new supported background dispatch. Preserve original claims.",
+        "acknowledgment": "UNVERIFIED; existing recovery notes route only"
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "paragraphs": 1965,
+        "characters": 1533293,
+        "matchingParagraphs": 10,
+        "originalEffectJournal": "NOT_RECOVERED; current matches are earlier recovery references",
+        "write": "Not reattempted after prior verified FAILED_PRECONDITION and unchanged document revision; existing GitHub checkpoint route",
+        "privateBodiesNotCopied": true
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "7cffc443a4adc5c278033f9766abacd52a3a714f",
+        "revision": 257,
+        "activeChange": "GS-CONTINUITY-TOOLS-R4-20261219-74A3EE71",
+        "activeStage": "ROLLOUT",
+        "proposedNext": "Preserve active rollout. Existing Engineering/GS00 recover original durable effect journals or explicit no-effect proof; then independently review compact revision-indexed receipt retrieval and interruption/dedup regression, target >=50% fewer full reads. No competing rollout."
+      },
+      "resourceMeasurements": {
+        "stateCharacters": 2403716,
+        "historyCoverage": 25,
+        "finishedRuns": 24,
+        "completed": 2,
+        "no_update": 22,
+        "finishedElapsedSeconds": 422.987,
+        "actualBilling": "UNKNOWN",
+        "newOwnerInterventions": 0,
+        "newExternalEffects": 0,
+        "originalReceiptsRecovered": 0,
+        "observedToolWaste": "Two redundant full-state fetches in initial discovery/summary, plus a required scan/fresh CAS read. Oversized initial tool results truncated; future bounded read/index should return only changed records. Actual billable savings unmeasured."
+      },
+      "commercial": {
+        "dadxMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "lastVerified": "Dec14 30 public listings, 4 drafts; eight funding unverified; no new store measurement",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "lastVerifiedCommercial": "34 qualified, no outreach, native coverage incomplete; no new escalation ID"
+      },
+      "publicRender": {
+        "source": "https://status.render.com/history",
+        "observed": "December 18 free-service start/deploy incident resolved 21:48 UTC; no December 19 incident reported; not proof of project endpoint availability"
+      },
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "rollback": "Remove only this exact note using fresh CAS and increment revision; preserve all other records/claims/reservations/cursors."
     }
   ],
   "targetDispatches": {
