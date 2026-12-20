@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1355,
+  "revision": 1356,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46240,7 +46240,7 @@
       "claimId": "gs05-calendar-20261220-224700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T22:54:06.824Z",
       "leaseUntil": "2026-12-20T23:14:06.824Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
@@ -46275,10 +46275,75 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "IG only, FB separate collector, YT/TT routine suspended"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only, FB separate collector, YT/TT routine suspended",
+        "documentId": "1Roj4DRWYxVQGWGR43HSLzBCHrxHoYz9p2Uipl-7Wzzk"
       },
-      "rollback": "Preserve exact claim and reconcile actual effects; no replay."
+      "rollback": "Preserve exact claim and reconcile actual effects; no replay.",
+      "completedAt": "2026-12-20T22:56:11.582Z",
+      "sourceReceipt": {
+        "documentId": "1Roj4DRWYxVQGWGR43HSLzBCHrxHoYz9p2Uipl-7Wzzk",
+        "title": "GS05 private Metricool source 20261220T225201000Z",
+        "revision": "AIABs5_G0wZ_889Bbi5ma7s3hbZL9l_-zUQj97lnv7JmuIIFFhwfGqlI8YJzejtGGN2ET8TTr6vX0O88cpyy--5HEdFCV2T-M7SY7sM0edQ",
+        "observedAt": "2026-12-20T22:54:28.835Z",
+        "bytes": 15793,
+        "sha256": "6e76d767c53acb179288aca51e0418890445d82993681aa1061fb7dc9ae9fc37",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Canonical current policy and methods read, due Calendar claim saved; private source exact text, prior raw equality and privacy verified; no assigned independent review or rollout. DadX Shopify-only customer link direction read and connected store identity confirmed; public storefront fetch unavailable."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE remains. No new dispatch.",
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker intake and independent delivery acceptance not verified; native FB ad suspension and original coordinator recovery unresolved."
+      ],
+      "nextCondition": "Existing owners reconcile exact original receipts; no replay.",
+      "improvementFinding": "Fresh Metricool Dec17 documentation confirms daily synchronization, raw identical. Early workflow logs 404 resolved by actual job completion; automation get 404 resolved using peek. Retain existing efficiency proposal; no cadence changes.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261220-224700",
+        "checkinCommit": "3b7fd35cdb62b11a07ac9c8f7e07b35072507732",
+        "checkinRun": 50691404200,
+        "checkinJob": 156419339098,
+        "delivery": "RECEIPT_READBACK_NO_SESSION_TIMESTAMP",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": null,
+          "rev": "0166318a42f61e40000000338214c31"
+        }
+      }
     }
   },
   "dispatches": {
