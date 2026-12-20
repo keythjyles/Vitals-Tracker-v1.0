@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1196,
+  "revision": 1197,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40645,7 +40645,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T00:51:28.277Z",
       "leaseUntil": "2026-12-20T01:11:28.277Z",
       "nativeRunId": "95c551f0-845c-8320-bc7d-da9354ae46b5",
@@ -40681,13 +40681,75 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "PREPARED",
-        "scope": "IG only; preserve prior verified collection scope and platform focus; FB separate collector."
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only; preserve prior verified collection scope and platform focus; FB separate collector.",
+        "documentId": "1HEkSH_wQcbdmSxUiEgPKlzJZCC4jCf_cju96gmNWJlM",
+        "documentOwnerParentVerified": true
       },
       "recovery": {
         "dispatchAttempted": false,
         "reason": "Existing coordinator claim coord-calendar-recovery-20261216-031758 RECONCILE; action-wide barrier. No dispatch."
-      }
+      },
+      "completedAt": "2026-12-20T00:52:54.322Z",
+      "sourceReceipt": {
+        "documentId": "1HEkSH_wQcbdmSxUiEgPKlzJZCC4jCf_cju96gmNWJlM",
+        "title": "GS05 private Metricool source 20261220T004915183Z",
+        "observedAt": "2026-12-20T00:52:01.993Z",
+        "revision": "AIABs5-ip06QyimxlBQTUOSXSzs8jPuDcvO2-684z1hg4ODNgwHkLvRGqfkHHvL-THjpkAfE9pSBzDydxbQdAuqGAMR_IyPfXJOtWjPQnL4",
+        "bytes": 15420,
+        "sha256": "a12a10354a9d8b770a7c907a695c77c32ddaa4f98e6ed29d5e357e1aa4f9edd2",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 37
+        },
+        "rawSha256": "f3b6b2ddbb30e41e9f75276b28474492277712aa7fc5aeb523eae920d6253c1b",
+        "hashEvidence": "SHA256 implementation passed abc known-vector preflight; exact native text equality and sole-owner/direct private parent readback."
+      },
+      "performance": {
+        "instagramReturnedRows": 37,
+        "instagramReturnedViewsSum": 71528,
+        "reactions": 2848,
+        "comments": 93,
+        "shares": 2504,
+        "saves": 459,
+        "matchedPriorRows": 37,
+        "matchedReportedGain": 0,
+        "newRows": 0,
+        "removedRows": 0,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null,
+        "sourceFreshness": "Byte-for-byte identical to prior 23:53Z source, not a measure of real-time growth. Metricool help confirms nightly 24-hour synchronization: https://help.metricool.com/what-to-do-if-your-social-media-data-isnt-updating-in-metricool-4i4p5."
+      },
+      "improvementAdoption": {
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "b7785a1b5387a4add07e203db44d45b045b0503c",
+        "revision": 268,
+        "activeChange": "GS-KEYTHCHAT-GEMINI-R2-20261219-74A3EE71",
+        "stage": "CANARY",
+        "actualUse": "Read current canonical policy, live catalog and exact methods; one fresh CAS claim, exact original response and private readback. Active change already has separate independent review; no new role05 assignment or self-review. No mutation of improvement transaction.",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581"
+      },
+      "intakeLog": {
+        "window": "2026-12-20T00:49:00Z–2026-12-20T00:52:21.063Z",
+        "matchedGSPerformanceAppLogs": 0,
+        "limit": "No ingestion receipt; cannot infer failure or success from empty filtered logs."
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "result": "Current private Instagram source is byte-identical to prior 37 historical Reel records/71528 reported organic views; no new measured growth or native velocity claim. Source exact native text and sole-owner/direct private parent verified. Prior observed nightly source-refresh limit persists. Current policy/catalog acknowledged. GitHub board job log first returned BlobNotFound while in progress; same-job read succeeded without replay. Active improvement already independently reviewed, no assigned review. No new ads, spend, publishing, or suspended-platform queries.",
+      "blockers": [
+        "Live tracker ingestion and independent source delivery review remain unverified; native Facebook ad stop not verified.",
+        "Recovery claim coord-calendar-recovery-20261216-031758 remains RECONCILE; do not dispatch on an expired lease."
+      ],
+      "nextCondition": "Existing intake/native owners verify source receipt and native ad state. Reconcile original coordinator claim; no duplicate action. Next new eligible collection only."
     }
   },
   "dispatches": {
