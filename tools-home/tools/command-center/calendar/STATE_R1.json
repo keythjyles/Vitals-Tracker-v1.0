@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1293,
+  "revision": 1294,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43888,7 +43888,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T13:46:23Z",
       "leaseUntil": "2026-12-20T14:06:23Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261220",
@@ -43906,7 +43906,50 @@
         "nextPageToken": null,
         "ownExactInstanceRead": true
       },
-      "coalescedRoutineRange": null
+      "coalescedRoutineRange": null,
+      "completedAt": "2026-12-20T13:50:34.925Z",
+      "completionTimeBasis": "Verified board lastCheckin; closure commit time is authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Command read and own check-in restored after preceding HTTP401; production unchanged four corrections, one blocked; independent reviewer paused. Strong Enough private export/recipient route not established; no render. Coordinator original RECONCILE preserved, no dispatch. Private operations read succeeded; earlier rejected write not retried.",
+      "boardRead": {
+        "eventId": "gs04-read-20261220T134623Z-slot1342",
+        "commit": "4f9b1c89b56309532e127f61d76dee6e7cc3d169",
+        "runId": 50633328952,
+        "jobId": 156236970819,
+        "rev": "0166310e9b81a560000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261220T134200Z",
+        "commit": "4ecdc1983be91f2450c78b228e860426477d6b55",
+        "runId": 50633523160,
+        "jobId": 156237555858,
+        "status": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T13:50:34.925Z",
+        "rev": "016631106be3daf0000000338214c31"
+      },
+      "observedPolicy": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Exact delivery and no replay gates; no media completion"
+      },
+      "improvementObservation": "Diagnostic string-key enumeration caused truncation; bounded typed extraction recovered exact receipt. Prior 401 resolved on current read and checkin; cause not known. No independent reviewed change deployed. Protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581 registry f11997c01def694fb540e6836c79e28433711e60 state c13f6c72dcdb79482cf54990d2d379be3727e0d8 rev270 no activeChange.",
+      "nextCondition": "Existing authorized original export and real recipient download; exact creator correction and independent review; original coordinator effect reconciliation. Do not retry previous private append.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
