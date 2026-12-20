@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1242,
+  "revision": 1243,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42129,7 +42129,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T07:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-073700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -42151,7 +42151,168 @@
         "instances": 2
       },
       "coalescedRoutineRange": "06:37Z elapsed routine monitor coalesced into 07:37Z; no dated release or community window replay",
-      "scope": "Existing release monitor read, foreground ledger reconciliation and review status only; native/approval/spend holds."
+      "scope": "Existing release monitor read, foreground ledger reconciliation and review status only; native/approval/spend holds.",
+      "completedAt": "2026-12-20T07:46:34.180Z",
+      "completionTimeBasis": "Verified board check-in delivery observation",
+      "result": "Accessible release monitor completed; 15 held drafts/31 pending destinations, zero enabled. Foreground actor reports 632 further confirmed follow invitations and all prior 11 uncertain sends reconciled; provisional 9228 aggregate; final independent reconciliation and scheduled native access remain blocked. No external action or email from this worker.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "approved": 0,
+        "heldUuidMatch": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null,
+        "queryBounds": "2026-12-12 through 2027-01-31"
+      },
+      "community": {
+        "status": "FOREGROUND_ACTIVE_SCHEDULED_NATIVE_BLOCKED",
+        "priorStrictMinima": {
+          "replies": 308,
+          "likes": 520,
+          "ownLikes": 378,
+          "audienceLikes": 142,
+          "invitations": 6492,
+          "cutoff": "2026-12-20T04:16:50.417Z"
+        },
+        "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+        "sourceCheckin": "2026-12-20T07:39:45.019Z",
+        "sourceActivityCutoff": "2026-12-20T07:38:18.870Z",
+        "sourceCumulativeInvites": 2740,
+        "alreadyCounted": 4,
+        "additional": 2736,
+        "deltaFromLastReported": 632,
+        "sourceBreakdown": [
+          {
+            "reel": "1127977323553347",
+            "count": 131
+          },
+          {
+            "reel": "1142221735350358",
+            "count": 453
+          },
+          {
+            "reel": "1501811572101839",
+            "count": 1779
+          },
+          {
+            "reel": "3755694444593263",
+            "count": 373
+          }
+        ],
+        "previousUncertain11": "Original actor reports reconciled; zero pending; no retry by scheduled worker",
+        "provisionalCombinedInvitations": 9228,
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-14",
+            "end": "2026-12-20",
+            "replies": 127,
+            "likes": 296,
+            "strictInvitations": 1164,
+            "provisionalInvitations": 3900
+          },
+          {
+            "days": 14,
+            "start": "2026-12-07",
+            "end": "2026-12-20",
+            "replies": 301,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 9228
+          },
+          {
+            "days": 28,
+            "start": "2026-11-23",
+            "end": "2026-12-20",
+            "replies": 304,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 9228
+          }
+        ],
+        "finalIndependentReceipt": "PENDING",
+        "allQueueComplete": false,
+        "drafts": [
+          {
+            "id": "1f3c4399-c34f-4e15-a30e-0601f01aa650",
+            "copies": 38,
+            "links": 38
+          },
+          {
+            "id": "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "copies": 65,
+            "links": 65
+          }
+        ],
+        "draftState": "READBACK_UNSENT_REVIEW_PENDING"
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "578325814bcebf880516490e49a02295d5aab6af",
+          "job": 156125788810,
+          "rev": "016630bd86f1c4e0000000338214c31"
+        },
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "blob": "1563027d0238851dd0086c2854a54f6c304f9796"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "recovery": {
+          "coordinatorEnabled": true,
+          "lastNativeRun": "a0042d3a-291c-8320-aedc-69a5e8877844",
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "activeChange": null,
+          "observations": [
+            "Narrow date window omitted ten protected historical drafts; full register query restores exact UUID set.",
+            "Cumulative foreground snapshots replace previous; final independent ledger required.",
+            "Native controls and independent review absent; public board reader failed, verified PUSH fallback succeeded."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-073700",
+        "commit": "9e872f4d4aabca30debcbaef5d6bad944547716c",
+        "workflowRun": 50598093747,
+        "jobId": 156126663350,
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T07:46:29.328Z",
+        "rev": "016630bf0887ca60000000338214c31"
+      },
+      "handoff": {
+        "eventId": "distribution-foreground-delta-20261220-073700",
+        "commit": "796f18d6706b3cbe405d52e7ed9e1ba56cdb314e",
+        "workflowRun": 50598138560,
+        "jobId": 156126811008,
+        "status": "PENDING_DELIVERY_READBACK"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "publication": 0,
+        "email": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original foreground actor complete remaining source scope and independent reconciliation, existing review route deliver original drafts; existing Engineering resolve scheduled native binding. No duplicate sends or dispatch."
     }
   },
   "dispatches": {
@@ -48793,7 +48954,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T06:44:43Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T05:41:14.000Z",
+    "distribution": "2026-12-20T07:41:57Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
