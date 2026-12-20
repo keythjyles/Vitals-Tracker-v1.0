@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1332,
+  "revision": 1333,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45314,7 +45314,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "8822c573-8910-8328-9aec-9306c94dc9a9",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T19:44:44.172797Z",
       "claimTimeBasis": "native execution start lower bound; commit timestamp authoritative",
       "leaseUntil": "2026-12-20T20:04:44.172797Z",
@@ -45338,7 +45338,60 @@
         "count": 1,
         "reason": "Previous cutoff preceded slot; latest elapsed routine occurrence"
       },
-      "scope": "Existing GS04 support only; preserve original creator/reviewer and release/spend holds"
+      "scope": "Existing GS04 support only; preserve original creator/reviewer and release/spend holds",
+      "completedAt": "2026-12-20T19:48:11.415Z",
+      "completionTimeBasis": "Verified board lastCheckin; closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current authenticated production queue 4 CORRECTIONS, 1 BLOCKED, 0 independently cleared; reviewer PAUSED. Original private local-byte export and tested recipient download unestablished; Drive upload requires file_uri. Original coordinator recovery RECONCILE remains; no dispatch. Shared operations document read succeeded, protected write not tested. Prior checkin reconciled and no replay.",
+      "boardRead": {
+        "eventId": "gs04-read-20261220T194444Z",
+        "commit": "7aaaa8b9903d5458a622bc38cf65b6f705eaadbf",
+        "runId": 50671503894,
+        "jobId": 156356429363,
+        "rev": "0166315f90f6d3a0000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261220T194200Z",
+        "commit": "9a533f79c3c78b7d90ba1fe5503ec0df85775f96",
+        "runId": 50671652610,
+        "jobId": 156356907149,
+        "delivery": "VERIFIED",
+        "status": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T19:48:11.415Z",
+        "rev": "0166316058b88c70000000338214c31"
+      },
+      "priorReceipt": {
+        "eventId": "gs04-checkin-20261220T174200Z",
+        "commit": "9f3705ba6ecc619e8a50ce98780c3e2286f7aed4",
+        "runId": 50664818238,
+        "jobId": 156335528321,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T18:43:35.216Z"
+      },
+      "observedPolicy": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Due gating, exact recipient delivery, independent review, no replay; no media completion."
+      },
+      "improvementObservation": "Grouped file/diagnostic output truncation reproduced; bounded exact marker/field selection of 986016-character board log and exact prior receipt succeeded. Native get 404, peek succeeded. Existing candidate requires independent review, no permanent configuration change. Improvement state c13f6c72dcdb79482cf54990d2d379be3727e0d8 revision270 activeChange null.",
+      "nextCondition": "Original authorized export and verified recipient download, creator corrections and independent exact AV review; original coordinator transaction reconciliation; exact pending receipt if not yet verified.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-20T18:47:00.000Z": {
       "claimId": "gs05-calendar-20261220-184700",
