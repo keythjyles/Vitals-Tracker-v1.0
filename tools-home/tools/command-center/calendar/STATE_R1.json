@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1239,
+  "revision": 1240,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42091,7 +42091,7 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261220-064700",
         "messageEvent": "gs05-ig-source-movement-20261220-064700",
-        "delivery": "PENDING_READBACK",
+        "delivery": "VERIFIED_JOB_RECEIPTS",
         "checkinCommit": "01334774ddd158bfe6fc2fd76806b88bd717eeb9",
         "checkinRun": 50593373182,
         "messageCommit": "e96a941c68eec8f421b3765ddc8cbe9e4955ff99",
@@ -42099,20 +42099,29 @@
         "actualReceipts": [
           {
             "run": 50593373182,
-            "sha": "01334774ddd158bfe6fc2fd76806b88bd717eeb9",
             "job": 156111998616,
-            "status": "in_progress",
-            "receipt": null
+            "receipt": {
+              "eventId": "gs05-calendar-checkin-20261220-064700",
+              "sourceCommit": "01334774ddd158bfe6fc2fd76806b88bd717eeb9",
+              "persisted": true,
+              "readbackVerified": true,
+              "rev": "016630b30b3fbae0000000338214c31",
+              "lastCheckin": "2026-12-20T06:52:50.429Z"
+            }
           },
           {
             "run": 50593376112,
-            "sha": "e96a941c68eec8f421b3765ddc8cbe9e4955ff99",
             "job": 156111997947,
-            "status": "in_progress",
-            "receipt": null
+            "receipt": {
+              "eventId": "gs05-ig-source-movement-20261220-064700",
+              "sourceCommit": "e96a941c68eec8f421b3765ddc8cbe9e4955ff99",
+              "persisted": true,
+              "readbackVerified": true,
+              "rev": "016630b3127101f0000000338214c31"
+            }
           }
         ],
-        "lastObserved": "Original workflows checked; no resubmission. Earlier final metadata update rejected invalid argument before write; fresh state confirms intent remained unchanged; removed unsupported ref argument."
+        "lastObserved": "Both original delivery jobs completed with persisted=true/readbackVerified=true; no resubmission. Earlier final metadata update rejected invalid argument before write; corrected unsupported ref argument after fresh read."
       },
       "intakeLog": {
         "matched": 0,
