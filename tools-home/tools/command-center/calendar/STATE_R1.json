@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1202,
+  "revision": 1203,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40886,7 +40886,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T01:47:26.323Z",
       "leaseUntil": "2026-12-20T02:07:26.323Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261219",
@@ -40923,8 +40923,9 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "RESERVED",
-        "scope": "IG only per latest verified collection scope; FB separate owner; no ads or spend"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only per latest verified collection scope; FB separate owner; no ads or spend",
+        "documentId": "1ACJVYiEw-ctWoeh02ZFjkmgJXodHqqTT3tyEnMfNRAU"
       },
       "recovery": {
         "dispatchAttempted": false,
@@ -40941,9 +40942,51 @@
         "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
         "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
         "revision": 270,
-        "activeChange": null
+        "activeChange": null,
+        "actualUse": "Fresh registry/state CAS, current canonical policy/catalog, exact native source save/readback; preserved old recovery barrier, no false review or rollout.",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60"
       },
-      "rollback": "Retain original claim and provider intent; reconcile exact title/parent/text before retry."
+      "rollback": "Retain original claim and provider intent; reconcile exact title/parent/text before retry.",
+      "completedAt": "2026-12-20T01:48:30.402Z",
+      "sourceReceipt": {
+        "documentId": "1ACJVYiEw-ctWoeh02ZFjkmgJXodHqqTT3tyEnMfNRAU",
+        "title": "GS05 private Metricool source 20261220T014726323Z",
+        "revision": "AIABs5_tzFn8vTooDZ3nzT8CiMdB4D18Af0u6zeNcuBj14cjqHW2G06wFxnBjv2gvq1cIjZwwUredI3M8_qROL_NPvtYflPI4sivejsd9eo",
+        "observedAt": "2026-12-20T01:47:59.358Z",
+        "bytes": 15420,
+        "sha256": "461a850e9e49395fad9de1c94f519141d61560356cda001f14b4ebd8df6d56f5",
+        "rawSha256": "f3b6b2ddbb30e41e9f75276b28474492277712aa7fc5aeb523eae920d6253c1b",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rows": {
+          "instagram": 37
+        },
+        "hashEvidence": "SHA256 known abc vector PASS; native exact text readback and sole-owner/direct private parent observed."
+      },
+      "performance": {
+        "instagramReturnedRows": 37,
+        "instagramReturnedViewsSum": 71528,
+        "reactions": 2848,
+        "comments": 93,
+        "shares": 2504,
+        "saves": 459,
+        "exactRawResponseSame": true,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "result": "Actual IG source preservation verified; raw hash identical to 00:52 observation, 37 historical Reel rows / 71528 reported organic views; no actual velocity inference. Current policy and catalog inspected and applied. No exact role05 improvement review queued, activeChange null at revision270. Native coordinator peek unchanged no_update and original recovery RECONCILE barrier retained. Initial board logs returned 404 while processing; same job later succeeded; no duplicate read intent. No ad, spend, release or suspended-platform query.",
+      "blockers": [
+        "Private tracker ingestion and independent source-delivery review not verified; native Facebook ad stop unverified. Original coordinator recovery claim remains RECONCILE."
+      ],
+      "nextCondition": "Existing intake owner reconcile private exact receipt and ad owner verify native state; original coordinator reconcile same recovery claim. Do not replay current source."
     }
   },
   "dispatches": {
@@ -47008,7 +47051,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-20T00:49:16Z",
+    "campaigns": "2026-12-20T01:45:47Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
