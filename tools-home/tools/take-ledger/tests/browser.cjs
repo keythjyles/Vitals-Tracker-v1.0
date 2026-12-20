@@ -6,7 +6,7 @@ const usage={observedAtUtc:new Date().toISOString(),bootedAtUtc:new Date().toISO
 const server=http.createServer(async(req,res)=>{const p=new URL(req.url,'http://local').pathname;
  if(p==='/api/service-health'){res.setHeader('content-type','application/json');return res.end(JSON.stringify(usage));}
  if(p==='/health/keythchat'){res.setHeader('content-type','application/json');if(healthMode==='unavailable'){res.statusCode=503;return res.end('{}');}return res.end(JSON.stringify({service:'keythchat',status:healthMode,lastCompletedAt:new Date().toISOString(),openIncidents:1,runners:{household:{completedAt:new Date().toISOString()},communicationsHealth:{completedAt:new Date().toISOString()}}}));}
- const mapped=p==='/tools/service-health/'?'tools-home/tools/gs-performance/capacity.html':p==='/tools/service-health/capacity.mjs'?'tools-home/tools/gs-performance/capacity.mjs':p.slice(1);
+ let mapped=p==='/tools/service-health/'?'tools-home/tools/gs-performance/capacity.html':p==='/tools/service-health/capacity.mjs'?'tools-home/tools/gs-performance/capacity.mjs':p.slice(1);if(mapped.endsWith('/'))mapped+='index.html';
  try{const target=path.resolve(root,mapped);if(!target.startsWith(root+'/'))throw Error();const body=await fs.readFile(target);res.setHeader('content-type',mapped.endsWith('.mjs')?'text/javascript':mapped.endsWith('.css')?'text/css':'text/html');res.end(body);}catch{res.statusCode=404;res.end('not found');}
 });
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({headless:true,args:['--no-sandbox']}),page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});const failures=[];page.on('pageerror',e=>failures.push(e.message));
