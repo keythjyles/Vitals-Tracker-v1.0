@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1200,
+  "revision": 1201,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40764,7 +40764,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T01:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-013700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -40785,7 +40785,101 @@
         "complete": true,
         "instances": 1
       },
-      "scope": "Existing release monitoring and bounded recovery; no new community window, exact approval and native gates remain."
+      "scope": "Existing release monitoring and bounded recovery; no new community window, exact approval and native gates remain.",
+      "completedAt": "2026-12-20T01:40:31.826Z",
+      "completionTimeBasis": "Actual board receipt",
+      "result": "Accessible release queue reconciled unchanged; existing unsent report verified; native FB and independent review unavailable. No new community window, no provider mutations.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "approved": 0,
+        "heldUuidMatch": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQChunks": 2,
+        "vidIQNextCursor": null
+      },
+      "community": {
+        "window": "NO_NEW_WINDOW",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newConfirmedActions": 0,
+        "priorStrictMinima": {
+          "replies": 243,
+          "likes": 469,
+          "invitations": 6488,
+          "cutoff": "2026-12-17T03:17:30.196Z"
+        },
+        "report": {
+          "reference": "GS-FB-RECONCILE-20261219-DEC16-R1",
+          "draftId": "1f3c4399-c34f-4e15-a30e-0601f01aa650",
+          "state": "DRAFT_READBACK_UNSENT",
+          "review": "PENDING_INDEPENDENT_EXACT_REVIEW",
+          "links": 38,
+          "html20px": true,
+          "plainText": true
+        }
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "389eea193c3b7e936213d5543025fc945bf6cc27",
+          "job": 156026770469,
+          "rev": "0166306bc3a172b0000000338214c31"
+        },
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "state": "CANONICAL_CACHED",
+          "blob": "1563027d0238851dd0086c2854a54f6c304f9796"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "recovery": {
+          "coordinatorEnabled": true,
+          "lastNativeRun": "562f2f67-f5a8-8327-a56c-a984b53fb305",
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "activeChange": null,
+          "observations": [
+            "Public web board inaccessible; matched PUSH fallback verified.",
+            "Metricool JSON nested in text; parse once and project to avoid extra query.",
+            "Draft lookup must bind inbox+draft ID; wrong inbox 404; exact existing draft read from GS general inbox."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-013700",
+        "commit": "75ba3788eb4050cac8daf176f5d4e089fa246c07",
+        "workflowRun": 50566108138,
+        "jobId": 156027343200,
+        "jobState": "completed",
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T01:40:31.826Z",
+        "rev": "0166306d3c237dc0000000338214c31"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "publication": 0,
+        "email": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original Engineering/coordinator recover native binding and original recovery claim; existing reviewer review exact unsent draft. Reconcile original checkin receipt if pending; no replacement event."
     }
   },
   "dispatches": {
@@ -46857,7 +46951,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T00:43:48Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T00:37:52.051Z",
+    "distribution": "2026-12-20T01:37:13Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
