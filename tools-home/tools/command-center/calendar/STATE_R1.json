@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1361,
+  "revision": 1362,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46485,7 +46485,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "c17aa0af-f680-8324-8e58-b6106ca1e91d",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T23:46:03.456Z",
       "claimTimeBasis": "Observed authenticated board read lower bound; commit timestamp authoritative",
       "leaseUntil": "2026-12-21T00:06:03.456Z",
@@ -46509,7 +46509,55 @@
         "count": 1,
         "reason": "Latest elapsed hourly routine slot; prior run cutoff preceded 22:42Z."
       },
-      "scope": "Existing GS04 support only; preserve original owners, stops, exact release approvals and no-spend holds."
+      "scope": "Existing GS04 support only; preserve original owners, stops, exact release approvals and no-spend holds.",
+      "completedAt": "2026-12-20T23:46:03.456Z",
+      "completionTimeBasis": "Observed authenticated read lower bound; actual closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current authenticated queue four corrections, one blocked, zero cleared; original owner and reviewer paused, creator blocked. Private byte export and tested recipient download remain unestablished. No media or dispatch. Shared operations read succeeded. Original coordinator recovery RECONCILE preserved.",
+      "boardRead": {
+        "eventId": "gs04-read-20261220T234442Z",
+        "commit": "8eaa4c26d082a43232285a3de0b48698cd56875a",
+        "runId": 50696544588,
+        "jobId": 156435591592,
+        "rev": "016631955da19590000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261220T234200Z",
+        "commit": "0459cce6ef3c6afda08c3493970effefcde1dae8",
+        "requestReadbackVerified": true,
+        "delivery": "PENDING_READBACK_DO_NOT_RESUBMIT",
+        "lookupResult": "UNKNOWN Action failed"
+      },
+      "priorReceipt": {
+        "eventId": "gs04-checkin-20261220T224026Z",
+        "commit": "20f6e58608881680ada22247611e75c1683287f5",
+        "runId": 50690207560,
+        "jobId": 156415539646,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T22:43:50.416Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Due gating, no replay, exact private delivery and independent review; no media completion."
+      },
+      "improvementObservation": "Grouped output truncation reproduced; bounded 975692-character exact marker extraction recovered current read and prior receipt. Existing independent improvement review pending. No config change. Current checkin run lookup UNKNOWN Action failed; reconcile original commit only.",
+      "nextCondition": "Original authorized private export, verified recipient download, creator corrections and independent exact AV review; reconcile original coordinator and exact check-in receipts without retry.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -54475,7 +54523,7 @@
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
-    "turkey": "2026-12-20T21:45:29Z",
+    "turkey": "2026-12-20T23:44:42Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-20T23:41:36Z",
     "catalog": "2026-12-16T00:38:15Z",
