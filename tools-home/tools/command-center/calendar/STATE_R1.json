@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1266,
+  "revision": 1267,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43021,7 +43021,7 @@
       "claimId": "gs05-calendar-20261220-094700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T10:47:23.613Z",
       "leaseUntil": "2026-12-20T11:07:23.613Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
@@ -43056,8 +43056,9 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "Current Instagram-only established role; Facebook separate collector; no YT/TT."
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "Current Instagram-only established role; Facebook separate collector; no YT/TT.",
+        "documentId": "1WPN0kfPK5TH6Y1duICqBwDgfFz_kabl3A_we2wUcOtY"
       },
       "recovery": {
         "dispatchAttempted": false,
@@ -43065,7 +43066,56 @@
         "nativeStatus": "completed",
         "reason": "Unresolved original recovery claim RECONCILE"
       },
-      "rollback": "Preserve original claim and source; no replay of uncertain effects."
+      "rollback": "Preserve original claim and source; no replay of uncertain effects.",
+      "completedAt": "2026-12-20T10:48:44.905Z",
+      "sourceReceipt": {
+        "documentId": "1WPN0kfPK5TH6Y1duICqBwDgfFz_kabl3A_we2wUcOtY",
+        "title": "GS05 private Metricool source 20261220T104503000Z",
+        "revision": "AIABs58Y_QCS9qYoyp0tBCnaOTmhPmEqQRpHWJ3MizmneJ_COxVJmh6cj39R10bNdkT75KDOcVDnbA8yQq78Itb_6gXiK2b3J8WywjJhSIA",
+        "observedAt": "2026-12-20T10:48:05.911Z",
+        "bytes": 15793,
+        "sha256": "0d9f5ac6eaf2416c356fc39c4a6682c37c70fd32bdfafbd62667ebe21fd344c9",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current verified board/policy/catalog and exact method reads, live Calendar validation and CAS claim; private source exact readback and hash verified; no assigned independent candidate. No self-review."
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "result": "IG source preserved, 38 returned historical Reels, 73,079 reported organic views; exact byte identity to previous observation. No audience velocity inference. No ads, spend, releases or suspended-platform queries.",
+      "blockers": [
+        "Tracker intake and independent delivery acceptance remain unverified; native Facebook ad suspension unverified; original coordinator recovery claim RECONCILE."
+      ],
+      "nextCondition": "Existing owners reconcile intake, independent review and native ad stop; coordinator reconcile original claim. No replay.",
+      "improvementFinding": "Already recorded synchronization limitation re-confirmed by current official Metricool help. Direct public board read unavailable; original GitHub fallback job succeeded after premature log retrieval 404, no duplicate request.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261220-094700",
+        "delivery": "INTENT_SAVED"
+      }
     }
   },
   "dispatches": {
@@ -49979,7 +50029,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-20T08:47:33Z",
+    "campaigns": "2026-12-20T10:45:03.000Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
