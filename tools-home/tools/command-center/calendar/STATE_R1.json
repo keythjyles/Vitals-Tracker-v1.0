@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1331,
+  "revision": 1332,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45339,6 +45339,49 @@
         "reason": "Previous cutoff preceded slot; latest elapsed routine occurrence"
       },
       "scope": "Existing GS04 support only; preserve original creator/reviewer and release/spend holds"
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-20T18:47:00.000Z": {
+      "claimId": "gs05-calendar-20261220-184700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-20T19:47:53.319Z",
+      "leaseUntil": "2026-12-20T20:07:53.319Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-20T00:00:00",
+      "slotStartUtc": "2026-12-20T18:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "5d1045e18576397d9ac084db56a049c626705a21",
+      "scan": {
+        "from": "2026-12-20T18:44:23Z",
+        "through": "2026-12-20T19:44:51Z",
+        "complete": true
+      },
+      "boardRead": {
+        "commit": "82884249999d7b04a1a9584078f0586a1fc41929",
+        "job": 156356410655,
+        "rev": "0166315f90f6d3a0000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523"
+      },
+      "collectionIntent": {
+        "started": "2026-12-20T19:44:51.000Z",
+        "title": "GS05 private Metricool source 20261220T194451000Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "providerQueries": [
+          "instagram"
+        ],
+        "status": "CLAIMED",
+        "scope": "Established IG-only collection; FB separate collector; suspended platforms retained"
+      },
+      "rollback": "Preserve claim and reconcile original provider effects before any replay."
     }
   },
   "dispatches": {
@@ -53069,7 +53112,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-20T18:44:23Z",
+    "campaigns": "2026-12-20T19:44:51Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
