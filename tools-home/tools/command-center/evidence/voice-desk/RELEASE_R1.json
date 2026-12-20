@@ -1,0 +1,132 @@
+{
+  "projectId": "appgprj_6b2716689c9081918cc2f2081581538a",
+  "sourceCommit": "820846953d87089336c51fe8559ba65ef0cf0707",
+  "sourceManifestSha256": "36b9a5f55957ae916d1f06fe36c7564521ef0e4f1ea95f14bb51e3a79468389d",
+  "archiveSha256": "5416b593a5b906f505ae0bcd8e89ef0c54d74a8e96fadc2b0c5b3c0290990440",
+  "archiveBytes": 644678,
+  "deploymentId": "appgdep_6b275861988c81919d1e4f6982978df7",
+  "versionId": "appgprj_6b2716689c9081918cc2f2081581538a~appgver_b5f18ac4691c819190f624897257fb2f",
+  "status": "succeeded",
+  "envSetRevision": 1,
+  "ownerOnlyPolicyRevision": 1,
+  "recordingUrl": "https://gs-voice-history-23a0ffbf.kjiles71.chatgpt.site/record",
+  "schema": "GS-Recording-Desk-Release-1",
+  "toolId": "GS-TOOL-VOICE-DESK",
+  "release": "R1",
+  "sessionId": "GS-A0-20261219T230959000Z-23A0FFBF",
+  "versionNumber": 6,
+  "guideUrl": "https://gs-voice-history-23a0ffbf.kjiles71.chatgpt.site/guide#recording-desk",
+  "access": {
+    "mode": "custom",
+    "ownerCount": 1,
+    "externalVisitors": 0,
+    "groups": 0,
+    "editors": 0,
+    "revision": 1,
+    "verifiedAfterPublish": true
+  },
+  "nativeSavedArchive": {
+    "format": "tar",
+    "bytes": 4526080,
+    "files": 101,
+    "sha256": "de64fc057802e6768672eee175261902d385eb3e0ed2ff5ae15a72f457e7aee5",
+    "note": "Native Sites archive; separate from submitted compressed source archive."
+  },
+  "unchangedTakeLedgerCodecGitBlob": "1cc16423c953e61876791e73cb12689702727bca",
+  "automated": {
+    "tests": 28,
+    "typescript": "PASS",
+    "lint": "PASS",
+    "productionBuild": "PASS"
+  },
+  "independentReview": {
+    "sourceManifest": "PASS",
+    "phoneCrops320and390At48px": "PASS",
+    "actualDownloadedFiles": "PASS",
+    "metadataAndLifecycleCases": "PASS"
+  },
+  "functionalUse": {
+    "input": "Synthetic 220Hz microphone substitute; real browser MediaRecorder; no owner speech or physical microphone capture",
+    "passed": [
+      "multiple takes with distinct exact scripts",
+      "native playback and full page reload",
+      "name/notes saved before backup",
+      "native original and PCM16 WAV browser downloads",
+      "verified Take Ledger ZIP download",
+      "restore adds byte-identical copies without overwriting originals or current draft",
+      "storage failure retains exportable memory audio",
+      "partial chunk recovery and subsequent save retry",
+      "pending microphone stream cleanup on unmount",
+      "exact writer handoff",
+      "foreground auto-scroll approximately 41px over two seconds at 20px/s",
+      "320px and 390px phone reading layouts at 48px"
+    ]
+  },
+  "qaReceiptSha256": "1913e3c50a7fd4fc868fb3e29608d603074fdb29e48fdc377cd2a438ea3f7bf7",
+  "hostedReadback": [
+    {
+      "path": "/guide",
+      "status": 200,
+      "bytes": 53312,
+      "location": null,
+      "permissionsPolicy": null,
+      "recordingGuide": true
+    },
+    {
+      "path": "/record",
+      "status": 307,
+      "bytes": 0,
+      "location": "/signin-with-chatgpt?return_to=%2Frecord",
+      "permissionsPolicy": null,
+      "recordingGuide": false
+    }
+  ],
+  "captureStorage": "Device/browser-local IndexedDB; not automatic cloud backup",
+  "exports": {
+    "original": "Actual browser MIME/extension retained",
+    "wav": "Derived PCM16; original kept",
+    "backup": "Verified ZIP of original audio and metadata; max32 audio files and100MiB per packet"
+  },
+  "privacyAndCost": {
+    "microphoneUpload": false,
+    "elevenLabsGeneration": false,
+    "keyPermissionExpansion": false,
+    "newStandingServiceOrWorker": false,
+    "existingHistoryReadSecretRevision": 1
+  },
+  "limits": [
+    "Physical Android microphone, file saving/sharing and TalkBack not observed.",
+    "Hosted owner-signed-in recording UI not observed; prior declined shared-browser account choice preserved.",
+    "Each real performance still needs owner listening and artistic acceptance.",
+    "Chunk recovery can be partial; browser-local recovery is not permanent cloud preservation.",
+    "No conversion into Hank voice executed."
+  ],
+  "outputs": [
+    {
+      "name": "GS_Recording_Desk_QA_Backup.zip",
+      "bytes": 573589,
+      "sha256": "9d9701d1d971fbd2964cbc4da44416fd01df088c4624cc5b38788f015bfe581a"
+    },
+    {
+      "name": "GS_Recording_Desk_QA_Restored_Proof.zip",
+      "bytes": 1144988,
+      "sha256": "e3fade3f25cb4d00f1f087d987a73280c304e907bc9f8e7fae04b86e8718c49b"
+    },
+    {
+      "name": "GS_Recording_Desk_QA_Original.m4a",
+      "bytes": 378137,
+      "sha256": "22ef40e17ed34cc215a085f6d4cf57d995791047eec38a9debc5d9935fedcf71"
+    },
+    {
+      "name": "GS_Recording_Desk_QA_Derived.wav",
+      "bytes": 4454444,
+      "sha256": "12e1b15ecc36daf5760760af8b84a17354d9f32be2e3900e30cf826ff231b08b",
+      "comparison": "4454400 decoded PCM bytes; identical frame count; maximum2 LSB difference, RMS0.54885346; container durations differ and cause is not established"
+    },
+    {
+      "name": "GS_Recording_Desk_QA_Recovered.m4a",
+      "bytes": 100842,
+      "sha256": "d535ee494809f20c8c01daab0030a54b0b9d24343818c2a24f1105469baec4c0"
+    }
+  ]
+}
