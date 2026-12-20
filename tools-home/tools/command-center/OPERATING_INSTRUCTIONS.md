@@ -1,3 +1,7 @@
+## DadX customer links — December 20, 2026
+
+GS-DADX-SHOPIFY-20261220-A8B31C74. Keyth directed that nothing customer-facing point to Printify. Use https://0mbvzw-au.myshopify.com/ for DadX on every network. This supersedes earlier storefront link instructions. Check live and queued captions, descriptions, pinned comments, profile links, promotional pages and templates. Replace old store links in place where supported. Preserve unrelated copy, approvals, credits, native IDs, media, schedules and engagement. Do not republish to change a link. Keep historical receipts intact. This direction concerns customer links only and leaves supplier connections, order routing and fulfillment unchanged.
+
 ## Film captions — December 20, 2026
 
 Keyth selected the soft box in Confession_Caption_Box_R5.mp4 as the default for future GS film captions. Keep its width, height and position steady, including behind a single word. Use a translucent black background with feathered edges and no heavy letter shadow. Group speech by meaning and time it to the performance. Clear the box for longer pauses. Keep the approved white lettering and selective gold emphasis.
@@ -141,7 +145,7 @@ Meta Business Suite is the primary route for new Facebook scheduling and native 
 
 The temporary Work support /root/facebook_distribution_support completed five saved private drafts and STOPPED after the native Add AI label save returned Error performing query on We Can Make It and one separate Years test. Only those two save paths were tested; the other three labels were OFF in fresh read-only editors. Source hashes, exact native draft IDs, saved captions, independently reviewed cover previews and scoped error evidence are in the queue. Zero new native schedules/publications are verified. Automatic approval review rejected the WeCan Schedule submission before execution because the required native AI label was not verified as persisted. Do not repeat rejected scheduling or failed label saves under unchanged state, recreate drafts, remove the storefront URL to evade a restriction, or buy a service. First obtain a working supported native label save on the same existing private draft and verify persisted ON from a fresh editor; verify actual saved cover/caption/destination before scheduling. Native access works: no authentication card or missing general owner approval was observed. Existing GS003/coordinator retain the technical escalation; the hourly worker coordinates actual evidence on its unchanged schedule and continues independent duties. A saved checkpoint is not continuous execution. Inspect actual composer destinations and ensure Facebook only for these counterparts, avoiding duplicate IG posts.
 
-Require professional crop-safe covers, direct meaningful tag-and-express-feelings instructions, Facebook Stars support, active authorized DadX/GSX storefront https://grill-sergeant-exchange.printify.me/ until verified cutover, artist Glasco exactly, and required native disclosures. No extra advertising spending. Record exact source hash/version, native Facebook destination, date/time, reviewed cover/crop, schedule/publication identifier, actual destination planner readback and later release receipt. A prepared caption or Metricool-only row is not verified Facebook completion.
+Require professional crop-safe covers, direct meaningful tag-and-express-feelings instructions, Facebook Stars support, active authorized DadX/GSX storefront https://0mbvzw-au.myshopify.com/, artist Glasco exactly, and required native disclosures. No extra advertising spending. Record exact source hash/version, native Facebook destination, date/time, reviewed cover/crop, schedule/publication identifier, actual destination planner readback and later release receipt. A prepared caption or Metricool-only row is not verified Facebook completion.
 
 PROTECT the existing Five Things C December11 and D December15 at6AMAmerica/Chicago, all four exact Metricool records463333852/463334672 and463334823/463335340. Meta may not show an external scheduler's pending record; do not add native duplicates, migrate or retime them. Review repeated Turkey/Bacon releases separately for better fatherhood replacements; no indiscriminate cancellation.
 
@@ -154,7 +158,7 @@ The exact approved source masters are C Five_Things_Final_C_Cut_Revised.mp4, SHA
 
 Actual Metricool brand 7457339 scheduling is saved and independently read back: C Instagram/TikTok/YouTube record 463333852, Facebook record 463334672; D Instagram/TikTok/YouTube record 463334823, Facebook record 463335340. All four are automatic, not drafts, and their eight network targets are PENDING. Scheduled is distinct from published. The original 16 queued records were verified unchanged. Exact captions, source mapping, dates, native UUIDs/planner links, source QA and verification are in production/FIVE_THINGS_CD_RELEASE_0600_R1.json and production/FIVE_THINGS_CD_INDEPENDENT_REVIEW_R1.json.
 
-Existing GS003/Distribution retains future delivery verification and native Facebook engagement. Reconcile these exact records rather than creating duplicate C/D posts or moving them under the older prompt-release instruction. Record real platform IDs/links after publication. Apply the existing native @followers/pin pacing and source-specific analytics rules. Facebook descriptions include the Stars footer; all four networks retain the verified Printify destination and Glasco exactly. No new timer, worker, cash or paid promotion is authorized.
+Existing GS003/Distribution retains future delivery verification and native Facebook engagement. Reconcile these exact records rather than creating duplicate C/D posts or moving them under the older prompt-release instruction. Record real platform IDs/links after publication. Apply the existing native @followers/pin pacing and source-specific analytics rules. Facebook descriptions include the Stars footer; all four networks retain the verified Shopify destination and Glasco exactly. No new timer, worker, cash or paid promotion is authorized.
 
 Routine packaging follow-up remains: the opening title/recap is not automatically centered-grid safe. Preserve the approved video; use an existing reviewed grid-safe cover or a permitted native Fit/position preview when supported. Do not substitute an unrelated cover, infer a crop acceptance from the full portrait frame, or upload an excluded YouTube cover. This nonblocking packaging work does not reopen creative approval or undo the saved release schedule.
 
@@ -250,16 +254,16 @@ Reference: GS-STARS-20261210-5D60F4C4. Keyth confirms Facebook Stars is activate
 Pinned comment — owner revision GS-FBSTARS-20261210-3B3D166F (supersedes the earlier comment wording):
 > ⭐ If our messages mean something to you, support the Grill Sergeant by sending Stars. Help us keep creating.
 >
-> Shop the Grill Sergeant Exchange:
-> https://grill-sergeant-exchange.printify.me/
+> Shop DadX
+> https://0mbvzw-au.myshopify.com/
 
 Edit an already installed Stars comment instead of adding a duplicate. Keyth also requested use of `@followers`; use the real selectable native mention when available for an appropriate audience update. One native-selected mention was added to the existing Courage Stars comment on December 10. Facebook says some followers might receive notifications; neither the tag nor a successful save proves notifications reached everyone. Keep this separate from observed pin status. The later Meaningful community engagement directive requires a native @followers mention in every Facebook pinned comment and supersedes the earlier single-comment limit.
 
 Facebook description footer:
 > ⭐ Support our mission by sending Stars.
 >
-> Shop the Grill Sergeant Exchange:
-> https://grill-sergeant-exchange.printify.me/
+> Shop DadX
+> https://0mbvzw-au.myshopify.com/
 
 Use this Facebook-only footer in upcoming Facebook metadata through existing publication owners. No in-video Stars interruption, guilt-based appeal, replacement of emotional closing, or Stars pitch on thumbnails. Monetize around the message.
 
@@ -270,7 +274,7 @@ Extend the existing GS performance tracker and its applicable floating summary w
 
 Reference: GS-COMMERCE-20261210-4FBB9E02. Effective immediately through Christmas: release all finished technically cleared GS material promptly on the existing authorized accounts; bring both B cuts forward as soon as finishing and exact-version independent review are complete. This owner directive supersedes arbitrary provisional December19/22 and January editorial delays and releases routine finishing and organic execution within this scope. Preserve original task owners, worker identities/schedules, dismissed-team boundaries, required platform permissions, true duplicate/uncertain-delivery reconciliation and exact-version independent review. Keep varied emotional, comedic, patriotic, musical and commercial rotation; avoid nearly identical simultaneous posts on one account. Continue extracting strong moments from existing productions.
 
-Every new release and queued description must promote https://grill-sergeant-exchange.printify.me/ . Add the URL without overwriting existing copy, Glasco credit, settings, media, covers, schedules or destinations. Use relevant organic pinned comments and profile links. Produce dedicated GSX promotional content from actual product imagery and existing assets, with verified prices/personalization and the storefront URL. No paid advertising or additional cash spending is authorized.
+Every new release and queued description must promote https://0mbvzw-au.myshopify.com/ . Add the URL without overwriting existing copy, Glasco credit, settings, media, covers, schedules or destinations. Use relevant organic pinned comments and profile links. Produce dedicated GSX promotional content from actual product imagery and existing assets, with verified prices/personalization and the storefront URL. No paid advertising or additional cash spending is authorized.
 
 Verify the reported eight-live-product baseline and expand GSX to at least30 distinct commercially viable live listings, not color/size variants or duplicative filler. Prioritize fatherhood gifts, grilling accessories, humorous, patriotic and everyday gifts; retain the existing no-journals instruction. Attractive permitted supplier designs, plain products and actual supported personalization are welcome; never force GS branding or copy sellers' artwork. Research category/bestseller evidence, competitive delivered pricing, source/variant availability, print presentation and contribution margin after exposed fees. Verify current product/provider/destination fulfillment estimates; make no Christmas delivery promise without actual current evidence.
 
