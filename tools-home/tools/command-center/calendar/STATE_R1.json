@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1353,
+  "revision": 1354,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46193,15 +46193,21 @@
             "eventId": "distribution-checkin-20261220-223700",
             "commit": "4ab502967ec438d614cb28a20e718ff5e8c24c65",
             "job": 156414983666,
-            "delivery": "PENDING_READBACK"
+            "delivery": "VERIFIED",
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-20T22:42:10.124Z"
           },
           "handoff": {
             "eventId": "distribution-shopify-delta-20261220-223700",
             "commit": "34be5ea44489a8ed6a267a194ccd51a8f7869d65",
             "job": 156415011168,
-            "delivery": "PENDING_READBACK"
+            "delivery": "VERIFIED",
+            "persisted": true,
+            "readbackVerified": true
           },
-          "logError": "404 BlobNotFound while original jobs queued/in progress; no retry submissions"
+          "logError": "404 BlobNotFound while original jobs queued/in progress; no retry submissions",
+          "logErrorResolved": "Original matching jobs returned verified receipts; no resubmission."
         },
         "policy": {
           "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
@@ -46226,8 +46232,7 @@
         "Legacy caption and title uncertain saves require native readback",
         "Independent public URL verification unavailable",
         "Exact approval register and report reviews pending",
-        "Prior recovery RECONCILE",
-        "Board receipt readback pending"
+        "Prior recovery RECONCILE"
       ],
       "nextAction": "Reconcile original PUSH job receipts, never replay; retain current Shopify-only drafts and native editing backlog, no duplicate or paid route; original operator scope and exact reviews preserved."
     }
