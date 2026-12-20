@@ -3,7 +3,7 @@
   "creatorSessionId": "GS-A0-20261219T235138000Z-74A3EE71",
   "authorityRef": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
   "scope": "New verified ordinary household SMS replies on existingGS service/API/SMS connection; dedicated$5Centralcalendar-monthmodelbudget. Email/TimmyWorkreminders retainedwithcurrentworkers.",
-  "status": "TARGETED_DEPLOYMENT_IN_PROGRESS",
+  "status": "VERIFIED_INSTALLED_ENABLED_HOUSEHOLD_SMS",
   "sourceCommit": "31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
   "manifestSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
   "review": {
@@ -363,17 +363,259 @@
     }
   ],
   "deployment": {
-    "serviceId": "srv-dberk21srm7s73d4kqr0",
-    "workspaceId": "tea-d6rno2aa214c73bjm3ag",
-    "deployId": "dep-dcjieiom7kps73abpf40",
-    "commit": "380e05540f1220f5587d87424614b32dac0d8ea2",
-    "status": "build_in_progress",
-    "startedAt": "2026-12-20T00:54:35.639844Z"
+    "commit": {
+      "createdAt": "2026-12-20T00:51:23Z",
+      "id": "380e05540f1220f5587d87424614b32dac0d8ea2",
+      "message": "Merge reviewed bounded household reply service and guides [skip render]\n\nExact19-filemanifest128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb; independent718tests and4exactheadCIchecksPASS. ExistingGS target only; provider canary/activation separately verified under$5household authority."
+    },
+    "createdAt": "2026-12-20T00:54:35.660685Z",
+    "finishedAt": "2026-12-20T00:55:49.412251Z",
+    "id": "dep-dcjieiom7kps73abpf40",
+    "startedAt": "2026-12-20T00:54:35.639844Z",
+    "status": "live",
+    "trigger": "api",
+    "updatedAt": "2026-12-20T00:56:17.208631Z"
   },
   "providerIntent": {
     "operationId": "household-canary-r1-2026-12",
     "model": "gemini-3.5-flash-lite",
     "scope": "One stable staticowner-onlygeneration; noSMS/email send. Usesdedicated$5Centralmonthledgerwith$.32reservation; activatenewincomingSMSonlyafteractualPASS/readback.",
     "unknownRule": "Readoriginaloperation/nativeoutcomebeforeanyretry; neverresetledger/swapmodelorsender/bypassproviderpermission."
+  },
+  "deployedIndependentReview": {
+    "schema": "GS-Household-Replies-Live-Independent-Review-1",
+    "reviewer": "/root/continuity_review",
+    "independentOfRuntimeCreator": true,
+    "observedAtUtc": "2026-12-20T01:02:41.078962+00:00",
+    "readiness": "PASS_SCOPED_DEPLOYED_HOSTED_SMS_REPLY_ACTIVATION",
+    "scope": "Exact reviewed household SMS reply route, deployed source identity, saved real model canary, enabled-state readback and subsequent ordinary hosted runner execution. This does not certify all communications, actual new participant conversation or perpetual operation.",
+    "sourceManifestSha256": "128e3841611e2da7c5a447c6770f1a5eeee10ff83de75bf6089352f5c939debb",
+    "deployedCommit": "380e05540f1220f5587d87424614b32dac0d8ea2",
+    "reviewedCandidateCommit": "31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
+    "immutableTreeEquality": {
+      "result": "PASS",
+      "deployedTree": "e78f31ca0248064d3c3b265b68d45d51188d4679",
+      "candidateTree": "e78f31ca0248064d3c3b265b68d45d51188d4679",
+      "method": "Independent connected GitHub get Git commit metadata for both immutable commits."
+    },
+    "deployment": {
+      "result": "PASS",
+      "method": "Independent Render get_deploy read-only",
+      "workspaceId": "tea-d6rno2aa214c73bjm3ag",
+      "serviceId": "srv-dberk21srm7s73d4kqr0",
+      "deployId": "dep-dcjieiom7kps73abpf40",
+      "status": "live",
+      "finishedAtUtc": "2026-12-20T00:55:49.412251Z",
+      "commit": "380e05540f1220f5587d87424614b32dac0d8ea2"
+    },
+    "publicSourceReadback": {
+      "result": "PASS",
+      "assets": [
+        {
+          "path": "/command/messages/",
+          "status": 200,
+          "sha256": "3ef89fe50366e6321b9de74f35de9a0aa4ced705ed215c8b32b2fd383562feb1",
+          "expected": "3ef89fe50366e6321b9de74f35de9a0aa4ced705ed215c8b32b2fd383562feb1",
+          "matches": true
+        },
+        {
+          "path": "/command/messages/app.mjs",
+          "status": 200,
+          "sha256": "e5f47013fd80bae448ec22f64eab2f63b2de5831db5121e13b8cf47eae8052bc",
+          "expected": "e5f47013fd80bae448ec22f64eab2f63b2de5831db5121e13b8cf47eae8052bc",
+          "matches": true
+        },
+        {
+          "path": "/command/messages/replies.mjs",
+          "status": 200,
+          "sha256": "6ed6c9945698a687c13bb20398c298ddb5226132fe5522fa31595644adf08506",
+          "expected": "6ed6c9945698a687c13bb20398c298ddb5226132fe5522fa31595644adf08506",
+          "matches": true
+        },
+        {
+          "path": "/command/messages/replies-guide.html",
+          "status": 200,
+          "sha256": "b16bc35beccbc60a7e233d0a6170d3995278a94c17a4663b19307ff08bf95ec5",
+          "expected": "b16bc35beccbc60a7e233d0a6170d3995278a94c17a4663b19307ff08bf95ec5",
+          "matches": true
+        },
+        {
+          "path": "/tools/service-health/capacity.mjs",
+          "status": 200,
+          "sha256": "00881dc8587c717af15c9fb1a159c427adf53429349fb04aaa056a45bed8cc3f",
+          "expected": "00881dc8587c717af15c9fb1a159c427adf53429349fb04aaa056a45bed8cc3f",
+          "matches": true
+        },
+        {
+          "path": "/tools/gs-performance/continuity-guide.html",
+          "status": 200,
+          "sha256": "d6662ea62e80009c2acf1ae167f8929f09eb068968bb0f053f353ec31caaaccb",
+          "expected": "d6662ea62e80009c2acf1ae167f8929f09eb068968bb0f053f353ec31caaaccb",
+          "matches": true
+        }
+      ],
+      "allExactHashesMatch": true
+    },
+    "canonicalPolicy": {
+      "result": "PASS",
+      "observed": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "bytes": 95212,
+        "source": "https://raw.githubusercontent.com/keythjyles/Vitals-Tracker-v1.0/gs-command-center-r1/tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md",
+        "state": "CANONICAL",
+        "observedAt": "2026-12-20T00:59:38.828Z"
+      },
+      "expectedSha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "exactMatch": true
+    },
+    "privateNativeUi": {
+      "result": "PASS_SAVED_CANARY_AND_ENABLED_STATE_READBACK",
+      "method": "Independent existing authenticated Messages tab reloaded to R2.0, read-only DOM after connection check settled; no test/send/configure/contact action.",
+      "initialParentTabIdUnavailable": true,
+      "observedTabId": "1326965625",
+      "pageTitle": "GS Messages · GS-TOOL-COMMS · R2.0",
+      "pageNotice": "Saved messages loaded.",
+      "hostedState": "Hosted SMS replies enabled · Gemini connection saved. Email replies and separate Work reminders use their existing workers.",
+      "savedCanaryText": "I am ready to listen whenever you want to chat. - KeythChat",
+      "savedCanaryStatusObserved": "Connection test passed",
+      "displayedBudget": {
+        "month": "2026-12",
+        "timezone": "America/Chicago",
+        "recordedUseUsd": "0.00010",
+        "heldUsd": "0.00000",
+        "limitUsd": "5.00",
+        "requestReserveUsd": "0.32"
+      },
+      "participantPauseText": "No participant pause is recorded.",
+      "toggleText": "Pause hosted replies",
+      "canaryExecutionCount": "Root reported one stable owner-only generation. Reviewer independently observed its saved PASS, exact output and budget; reviewer did not invoke it."
+    },
+    "postActivationOrdinaryExecution": {
+      "result": "PASS_ACTUAL_ENABLED_HOSTED_RUNNER_TICK",
+      "observedAtUtc": "2026-12-20T01:01:25.579568+00:00",
+      "health": {
+        "status": 200,
+        "body": {
+          "service": "keythchat",
+          "status": "degraded",
+          "createdAt": "2026-12-20T00:55:44.217Z",
+          "lastStartedAt": "2026-12-20T01:00:44.225Z",
+          "lastCompletedAt": "2026-12-20T01:00:48.757Z",
+          "error": null,
+          "openIncidents": 1,
+          "cadenceSeconds": 300,
+          "replyCompletionThresholdSeconds": 600,
+          "voiceAttachments": "not-supported-by-current-sms-adapter",
+          "runners": {
+            "household": {
+              "running": false,
+              "startedAt": "2026-12-20T01:00:44.225Z",
+              "completedAt": "2026-12-20T01:00:45.132Z",
+              "failed": false,
+              "failureSince": null
+            },
+            "communicationsHealth": {
+              "running": false,
+              "startedAt": "2026-12-20T01:00:44.225Z",
+              "completedAt": "2026-12-20T01:00:48.757Z",
+              "failed": false,
+              "failureSince": null
+            },
+            "householdReplies": {
+              "running": false,
+              "startedAt": "2026-12-20T01:00:44.225Z",
+              "completedAt": "2026-12-20T01:00:46.116Z",
+              "failed": false,
+              "failureSince": null
+            }
+          },
+          "replyEngine": {
+            "enabled": true,
+            "configured": true,
+            "model": "gemini-3.5-flash-lite",
+            "lastStartedAt": "2026-12-20T01:00:44.225Z",
+            "lastCompletedAt": "2026-12-20T01:00:46.116Z",
+            "error": null
+          },
+          "sensitiveData": false
+        }
+      },
+      "specificProof": "After saved activation, ordinary five-minute householdReplies tick started01:00:44.225Z and completed01:00:46.116Z, enabled/configured true, failed false, error null. Household and communications-health duties also completed."
+    },
+    "existingSourceAndCiReview": {
+      "path": "household-independent-review.json",
+      "sha256": "4c8435280294b8ef24f7ede84a2880e41f31bd2fe9506b609d912e548fd6468e",
+      "readiness": "PASS_SOURCE_LOCAL_TESTS_AND_EXACT_HEAD_CI",
+      "serviceTestsPassed": 718,
+      "exactHeadCiRun": 50561213756,
+      "exactHeadCiJob": 156012077787
+    },
+    "unresolvedLimits": [
+      {
+        "reference": "NATIVE_GS_GMAIL_RECONNECT_REQUIRED",
+        "status": "OPEN_ACTUALLY_OBSERVED",
+        "connections": "SMS: configured · Email: reconnect needed · App inbox: ready",
+        "visibleReplyHealth": "SMS replies reach this inbox, but email forwarding is unavailable. Reconnect GS Gmail.",
+        "scope": "Native GS Gmail route; separate from the Personal AgentMail worker. Notification-email/fallback forwarding health is not accepted by this SMS activation review."
+      },
+      {
+        "reference": "ACTUAL_NEW_HOUSEHOLD_SMS_CONVERSATION",
+        "status": "UNOBSERVED",
+        "scope": "A genuine subsequent inbound household SMS and matching new native reply receipt have not been independently observed. Old messages were not replayed and no SMS/email test was sent by reviewer."
+      },
+      {
+        "reference": "PHYSICAL_ANDROID_AND_HUMAN_READING",
+        "status": "UNOBSERVED",
+        "scope": "Actual handset receipt/notification presentation and a person reading it remain separate evidence."
+      },
+      {
+        "reference": "OTHER_WORK_DUTIES",
+        "status": "UNCHANGED_DEPENDENCY",
+        "scope": "Email conversation, voice attachments, Timmy separate encouragement and other administrative Work actions are not migrated by this route."
+      },
+      {
+        "reference": "HISTORICAL_CARRIER_INCIDENT",
+        "status": "OPEN_RETAINED",
+        "scope": "HealthHTTP200/degraded with one retained original incident; all currently observed runners are fresh and error-free. No original failed SMS was resent."
+      },
+      {
+        "reference": "PROVIDER_AND_BUDGET_DEPENDENCIES",
+        "status": "ONGOING_EXTERNAL_CONDITIONS",
+        "scope": "SMS balance, Gemini model/account availability, fixed reviewed rates, existing hosting and durable storage remain necessary. Dedicated household ledger does not cap unrelated API activity, SMS charges, taxes or hosting."
+      }
+    ],
+    "allNotificationChannelsVerified": false,
+    "reviewerActions": {
+      "readOnlyLiveChecks": true,
+      "newModelCalls": 0,
+      "smsOrEmailSends": 0,
+      "configurationChanges": 0,
+      "contactOrConsentChanges": 0,
+      "fullServiceTestRerunsDuringLiveAcceptance": 0
+    },
+    "nextAction": "Retain exact deployed acceptance and current canonical evidence. Reconcile the native GS Gmail connection separately within its existing authority; preserve all uncertain effects. Observe the next genuine household incoming/native reply without manufacturing a test or replaying a historical message."
+  },
+  "deployedIndependentReviewSha256": "fc06b392cd4e3745808a40e23fe125b025915097f5574843d6457938fdbf7c90",
+  "transaction": {
+    "id": "GS-KEYTHCHAT-GEMINI-R2-20261219-74A3EE71",
+    "stage": "VERIFIED",
+    "stateRevision": 270,
+    "receiptCommit": "7addf2df9625c14bfc04dc5c5f91188c46d35ee4"
+  },
+  "acceptance": {
+    "modelMetadata": "ACTUAL_AVAILABLE",
+    "canaryOperationId": "household-canary-r1-2026-12",
+    "canaryResult": "PASS",
+    "canaryText": "I am ready to listen whenever you want to chat. - KeythChat",
+    "displayedSpentUsd": 0.0001,
+    "displayedReservedUsd": 0,
+    "monthlyCapUsd": 5,
+    "enabledSavedReload": true,
+    "independentPostActivationTick": "2026-12-20T01:00:46.116Z",
+    "actualNewHouseholdRoundtrip": "UNOBSERVED",
+    "physicalAndroid": "UNOBSERVED",
+    "allNotificationChannelsVerified": false,
+    "nativeGsGmail": "RECONNECT_REQUIRED",
+    "emailAndTimmyWorkRuntime": "NOT_MIGRATED"
   }
 }
