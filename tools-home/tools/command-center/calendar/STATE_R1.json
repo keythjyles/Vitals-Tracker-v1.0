@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1359,
+  "revision": 1360,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46377,7 +46377,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T23:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-233700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -46398,7 +46398,86 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only queue monitor and receipt reconciliation; no overlapping native effects."
+      "scope": "Read-only queue monitor and receipt reconciliation; no overlapping native effects.",
+      "completedAt": "2026-12-20T23:45:29.5786103Z",
+      "completionTimeBasis": "Matching board job receipt timestamp",
+      "result": "Fresh accessible release monitoring and current authority reconciliation complete; native Shopify/community operations and exact report review unavailable. No new native business effects.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "community": {
+          "strictPriorMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "cutoff": "2026-12-20T18:48:25.125Z",
+          "campaignInvitations": 6659,
+          "alreadyCounted": 4,
+          "sourceUnchanged": true
+        },
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156434559602,
+          "checkin": {
+            "eventId": "distribution-checkin-20261220-233700",
+            "commit": "731e93acddb123229066b2c42b77b6dd3084ea21",
+            "job": 156435388401,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-20T23:45:23.730Z"
+          },
+          "transientReadError": "404 BlobNotFound while job in progress, original receipt retrieved, no replay"
+        },
+        "policy": {
+          "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+          "canonicalBlob": "4b1585f2a578d355542d6e38215a30b252219295",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "improvementRevision": 270,
+          "rollout": "NONE"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "Native Facebook/IG/TikTok controls not advertised",
+        "Current public URLs inaccessible",
+        "Approval and community lifetime/email exact reviews pending",
+        "Coordinator original RECONCILE; fresh Automations.get HTTP404"
+      ],
+      "nextAction": "Preserve original native Shopify backlog and exact uncertainties; require supported current native controls and readbacks before edits. Existing daily blocker route; no repeated owner query or unsupported dispatch. Consolidate redundant queue reads."
     }
   },
   "dispatches": {
@@ -54366,7 +54445,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T21:45:29Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T22:38:26Z",
+    "distribution": "2026-12-20T23:41:36Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
