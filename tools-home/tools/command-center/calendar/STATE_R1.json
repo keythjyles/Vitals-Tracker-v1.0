@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1356,
+  "revision": 1357,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46336,12 +46336,43 @@
         "checkinCommit": "3b7fd35cdb62b11a07ac9c8f7e07b35072507732",
         "checkinRun": 50691404200,
         "checkinJob": 156419339098,
-        "delivery": "RECEIPT_READBACK_NO_SESSION_TIMESTAMP",
+        "delivery": "VERIFIED_JOB_RECEIPT",
         "receipt": {
           "persisted": true,
           "readbackVerified": true,
-          "lastCheckin": null,
+          "lastCheckin": "2026-12-20T22:55:43.221Z",
           "rev": "0166318a42f61e40000000338214c31"
+        }
+      },
+      "commerce": {
+        "reference": "GS05-DADX-20261220-225201",
+        "source": "Connected Shopify Admin ShopifyQL, direct account query",
+        "period": "2026-12-10 through 2026-12-20 America/Chicago",
+        "store": "https://0mbvzw-au.myshopify.com/",
+        "activeProducts": 30,
+        "nonNullStoreUrls": 30,
+        "completePage": true,
+        "aggregateSessions": 33,
+        "orders": 0,
+        "totalSalesUsdCents": 0,
+        "netSalesUsdCents": 0,
+        "conversionRate": 0,
+        "priorBaseline": {
+          "through": "2026-12-14",
+          "sessions": 19,
+          "orders": 0
+        },
+        "limits": "Public storefront and checkout unavailable; supplier costs, fulfillment dates, campaign clicks, contribution and attribution unverified. No Christmas promise. No raw private source or customer data included.",
+        "candidate": {
+          "productId": "15543303766115",
+          "priceUsdCents": 2995,
+          "productUrl": "https://0mbvzw-au.myshopify.com/products/before-i-drop-dead-son-five-things-heat-reveal-mug",
+          "copy": "Five things every dad wants you to remember. The Five Things heat-reveal mug is $29.95 at DadX.",
+          "status": "PREPARED_NOT_REVIEWED_NOT_PUBLISHED"
+        },
+        "privateCheckpoint": {
+          "status": "BLOCKED",
+          "reason": "Existing shared operations native Docs revision-controlled append returned explicit FAILED_PRECONDITION; re-read confirmed exact note absent and same revision. No duplicate or unguarded retry. Bounded sanitized aggregate retained here."
         }
       }
     }
