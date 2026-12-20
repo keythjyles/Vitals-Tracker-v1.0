@@ -5,6 +5,9 @@ on:
     paths:
       - 'tools-home/services/previewlock-api/**'
       - 'tools-home/tools/command-center/**'
+      - 'tools-home/tools/take-ledger/**'
+      - 'tools-home/tools/gs-performance/capacity.*'
+      - 'tools-home/tools/gs-performance/continuity-guide.html'
       - 'tools-home/tools/derivative-engine/**'
       - 'tools-home/index.html'
       - 'tools-home/tools-manifest.json'
@@ -14,6 +17,9 @@ on:
     paths:
       - 'tools-home/services/previewlock-api/**'
       - 'tools-home/tools/command-center/**'
+      - 'tools-home/tools/take-ledger/**'
+      - 'tools-home/tools/gs-performance/capacity.*'
+      - 'tools-home/tools/gs-performance/continuity-guide.html'
       - 'tools-home/tools/derivative-engine/**'
       - 'tools-home/index.html'
       - 'tools-home/tools-manifest.json'
@@ -127,6 +133,9 @@ jobs:
             /tmp/gs-performance-cockpit-browser/
             /tmp/gs-comms-browser/
           retention-days: 30
+      - run: node tools-home/tools/take-ledger/tests/browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/gs-command-browser/node_modules/playwright
   board-delivery:
     needs: [changes, test]
     if: always() && github.event_name == 'push' && needs.changes.result == 'success' && needs.changes.outputs.requests != '[]' && (needs.test.result == 'success' || needs.test.result == 'skipped')
