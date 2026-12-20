@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1203,
+  "revision": 1204,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -40428,7 +40428,14 @@
           "commit": "9275c6691a1f0db2cf9c7cfabd06ef49bcc4912e",
           "run": 50556347601,
           "job": 155996532670,
-          "delivery": "PENDING_RECEIPT"
+          "delivery": "VERIFIED_JOB_RECEIPT",
+          "receipt": {
+            "persisted": true,
+            "readbackVerified": true,
+            "rev": "01663055ca9acae0000000338214c31",
+            "job": 155996532670
+          },
+          "reconciledByClaim": "gs05-calendar-20261220-014700"
         }
       }
     },
@@ -40986,7 +40993,20 @@
       "blockers": [
         "Private tracker ingestion and independent source-delivery review not verified; native Facebook ad stop unverified. Original coordinator recovery claim remains RECONCILE."
       ],
-      "nextCondition": "Existing intake owner reconcile private exact receipt and ad owner verify native state; original coordinator reconcile same recovery claim. Do not replay current source."
+      "nextCondition": "Existing intake owner reconcile private exact receipt and ad owner verify native state; original coordinator reconcile same recovery claim. Do not replay current source.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261220-014700",
+        "checkinCommit": "2bd8a06943ee4334902115ba27034d9ed0e84470",
+        "checkinRun": 50566912777,
+        "checkinJob": 156029817037,
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T01:49:13.921Z",
+          "rev": "0166306f2e03ad50000000338214c31"
+        }
+      }
     }
   },
   "dispatches": {
