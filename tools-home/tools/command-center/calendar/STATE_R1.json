@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1352,
+  "revision": 1353,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46116,7 +46116,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T22:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-223700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -46138,7 +46138,98 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Current distribution release monitor and community window, no duplicate effects"
+      "scope": "Current distribution release monitor and community window, no duplicate effects",
+      "completedAt": "2026-12-20T22:42:08Z",
+      "completionTimeBasis": "Observed GitHub job log response time",
+      "result": "Current distribution queue monitor and Shopify handoff readback complete; 16 Central community window and native caption/profile/pin edit backlog blocked by missing native controls. TikTok own-brand decision resolved and one submission reported under review, no public verification. No external provider mutations.",
+      "receipts": {
+        "metricool": {
+          "queryFrom": "2026-12-12",
+          "queryTo": "2027-01-31",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "enabledPending": 0,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "shopifyHandoff": "gs-ig-a8b31c74-shoptransfer",
+        "tiktok": {
+          "source": "gs-ig-a8b31c74-ttresolved",
+          "nativeId": "7721506603278650637",
+          "status": "SUBMITTED_UNDER_REVIEW_REPORTED"
+        },
+        "community": {
+          "state": "BLOCKED_NATIVE_CONTROL",
+          "windowLocal": "2026-12-20T16:00:00-06:00",
+          "strictPriorMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "priorCutoff": "2026-12-20T18:48:25.125Z"
+        },
+        "emailDrafts": {
+          "count": 2,
+          "state": "REVIEW_PENDING_UNSENT",
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ]
+        },
+        "board": {
+          "readJob": 156414145433,
+          "checkin": {
+            "eventId": "distribution-checkin-20261220-223700",
+            "commit": "4ab502967ec438d614cb28a20e718ff5e8c24c65",
+            "job": 156414983666,
+            "delivery": "PENDING_READBACK"
+          },
+          "handoff": {
+            "eventId": "distribution-shopify-delta-20261220-223700",
+            "commit": "34be5ea44489a8ed6a267a194ccd51a8f7869d65",
+            "job": 156415011168,
+            "delivery": "PENDING_READBACK"
+          },
+          "logError": "404 BlobNotFound while original jobs queued/in progress; no retry submissions"
+        },
+        "policy": {
+          "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+          "canonicalBlob": "4b1585f2a578d355542d6e38215a30b252219295",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "improvementRevision": 270,
+          "rollout": "NONE"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "No native browser/CUA or direct community controls",
+        "Legacy caption and title uncertain saves require native readback",
+        "Independent public URL verification unavailable",
+        "Exact approval register and report reviews pending",
+        "Prior recovery RECONCILE",
+        "Board receipt readback pending"
+      ],
+      "nextAction": "Reconcile original PUSH job receipts, never replay; retain current Shopify-only drafts and native editing backlog, no duplicate or paid route; original operator scope and exact reviews preserved."
     }
   },
   "dispatches": {
@@ -54047,7 +54138,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T21:45:29Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T21:38:11Z",
+    "distribution": "2026-12-20T22:38:26Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
