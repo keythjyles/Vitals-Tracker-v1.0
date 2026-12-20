@@ -1,3 +1,9 @@
+## Film captions — December 20, 2026
+
+Keyth selected the soft box in Confession_Caption_Box_R5.mp4 as the default for future GS film captions. Keep its width, height and position steady, including behind a single word. Use a translucent black background with feathered edges and no heavy letter shadow. Group speech by meaning and time it to the performance. Clear the box for longer pauses. Keep the approved white lettering and selective gold emphasis.
+
+For 1080 × 1920 portrait video, center the lettering at (510, 1300). Use Liberation Serif Bold at ASS size 72, outline 1.6 and shadow 0. Place the 988 × 196 box at (16, 1202), with 24 px corners, blur 22 and ASS alpha 70 hex. Fade the box in over 120 ms and out over 160 ms around groups of captions. Reflow the text within the box and check it over moving footage at phone size. Scale proportionally for other resolutions. This applies to future edits and leaves existing releases alone.
+
 ## Cross-platform releases and blank sets — December 20, 2026
 
 GS-BLANK-SET-20261220-F61CBC9F. Keyth explicitly allows the same finished video across platforms for a release. Prepare and preserve one set of four distinct untitled blanks per film and their corresponding titled covers. Use a different titled cover from the set for each destination. Track the blank, cover, shared film hash and native post identity separately. This supersedes contrary cross-platform video-version requirements in older instructions, including UNIQUE_PUBLICATION_POSTERS_AND_OBSERVATIONS_R1.md. It does not authorize a duplicate on the same account. Preserve exact email review, native disclosure, manual-only holds, ownership, existing channel scope and release checks. Keyth authorized Master Your Emotions R12 for Facebook and Instagram only in this release.
