@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1297,
+  "revision": 1298,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43984,8 +43984,10 @@
         "commandCheckin": {
           "eventId": "coord-self-eval-checkin-20261220-83228157",
           "runId": 50636166144,
-          "commit": "e802ce855c22019116ba220e7e2b9d777979c6fa",
-          "state": "PENDING_RECEIPT"
+          "jobId": 156245850937,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T14:16:26.024Z"
         },
         "observedOperatingBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
         "observedMailBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
@@ -43999,7 +44001,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-weekly/2026-12-20T09:00:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-self-eval-weekly-20261220-83228157",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -44013,7 +44015,26 @@
       "inputEventVersion": "\"3594537121762238\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "06afc1f696ec09c4f9f6e145b5b6afeb236afc12",
-      "scope": "Weekly independent evaluation after daily closure; no original recovery replay or dispatch"
+      "scope": "Weekly independent evaluation after daily closure; no original recovery replay or dispatch",
+      "completedAt": "2026-12-20T14:17:04Z",
+      "result": {
+        "summary": "Weekly evidence review completed within accessible records. Held opportunities 44 Dec16, 128 Dec19, 141 Dec20 (3.20x Dec16). Open register 35 Dec19, 36 today. Current 9/24 resource no-update checks vs prior 21/24, not a comparable completion/credit metric. Two checkpoint observations share one native run and one timestamp predates actual start; preserve both original receipts. Isolated aggregation proposal 5/5 cases passed (unique run, duplicate evidence retained, chronology flag, missing ID excluded from known count, conflicting state retained). Independent reviewer, actual integration and measured credits saved remain unverified. Owner's smaller community batches already routed; actual adoption unverified. Prior Dec16 SMS failure remains distinct from newer successful delivery observations. No provider change, new spend, rollout or ownership change.",
+        "dailyReviewRef": "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-20T09:00:00.000Z",
+        "commandRead": {
+          "runId": 50634877231,
+          "jobId": 156241782940
+        },
+        "commandCheckin": {
+          "eventId": "coord-self-eval-checkin-20261220-83228157",
+          "runId": 50636166144,
+          "jobId": 156245850937,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T14:16:26.024Z"
+        },
+        "sourceEvidenceCommit": "775d07e1cb1e8d0b03cfa4f083b96f06f7b7950e",
+        "nextCondition": "Existing GS005 independently review exact dedup proposal and GS002 validate canary with native receipt preservation; original effects reconciled before replay; no change on unknown outcome."
+      }
     }
   },
   "dispatches": {
