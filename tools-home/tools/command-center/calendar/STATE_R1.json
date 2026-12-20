@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1323,
+  "revision": 1324,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45009,7 +45009,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T18:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-183700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -45030,7 +45030,83 @@
         "instances": 1
       },
       "scope": "Existing noon community window and release monitor; no overlapping native actions; prior same-run early recovery check-in not a claim.",
-      "nativeRunEvidence": "Current scheduled execution context; own native run_details connector action returned 404 before invocation."
+      "nativeRunEvidence": "Current scheduled execution context; own native run_details connector action returned 404 before invocation.",
+      "completedAt": "2026-12-20T18:39:59Z",
+      "result": "Fresh release monitor completed, no enabled pending release in accessible schedulers. Native noon community and pin action BLOCKED_NATIVE_CONTROL; no effects. Foreground source reconciliation and coordinator handoff completed; report draft review unavailable.",
+      "receipts": {
+        "metricool": {
+          "brandId": "7457339",
+          "bounds": "Dec12-Jan31",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "publishedRows": 4
+        },
+        "releaseRegister": {
+          "blob": "dbc9b428c0e9329588acad1a83230a697facf714",
+          "approvals": 0
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "cursor": null
+        },
+        "community": {
+          "sourceCumulative": 6659,
+          "additional": 6655,
+          "provisionalLifetime": 13147,
+          "provisionalLast7": 7819,
+          "strictHistoricalMinima": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "pendingReplyReconciliation": 13,
+          "pendingLikeReconciliation": 13,
+          "sourceCheckpoint": "2026-12-20T18:34:02Z",
+          "sourceSession": "GS-A0-20261220T033213000Z-915B20D9"
+        },
+        "mail": {
+          "draftIds": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "draft/review-pending",
+          "sent": 0
+        },
+        "board": {
+          "earlyCheckin": {
+            "jobId": 156333650852,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "handoff": {
+            "jobId": 156333766139,
+            "persisted": true,
+            "readbackVerified": true
+          },
+          "finalCheckin": {
+            "eventId": "distribution-checkin-20261220-183700",
+            "commit": "76e610298b8ce166a56e7a7e28f520313c59da2d",
+            "runId": 50664480807,
+            "delivery": "PENDING_READBACK_DO_NOT_RESUBMIT"
+          }
+        }
+      },
+      "blockers": [
+        "Native Facebook/ CUA controls not exposed in current runner",
+        "Independent lifetime/individual reply and draft reviews unavailable",
+        "Native release and pin states unobserved"
+      ],
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0
+      },
+      "nextAction": "Original foreground actor retains source; coordinator/reviewer reconcile lifetime and exact pending email drafts; original final check-in delivery readback only; no retry or new approval; keep holds and native issue."
     }
   },
   "dispatches": {
@@ -52647,7 +52723,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T16:46:58Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T17:46:57Z",
+    "distribution": "2026-12-20T18:38:03Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
