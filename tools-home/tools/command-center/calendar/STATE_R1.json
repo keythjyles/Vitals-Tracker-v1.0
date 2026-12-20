@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1231,
+  "revision": 1232,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41665,7 +41665,7 @@
       "improvementObservation": "Completed read-log JSON contains trailing character; naive parse failed, balanced JSON extraction succeeded. Evidence in verified check-in; no unreviewed permanent change."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T05:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-053700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -41686,7 +41686,120 @@
         "instances": 1
       },
       "scope": "Latest elapsed routine release monitor; previous foreground community reconciliation retained; no duplicate community pass. No external effects before current board read.",
-      "coalescedRoutineRange": "2026-12-20T04:37:00Z if not already covered by preceding routine audit; latest 05:37Z only"
+      "coalescedRoutineRange": "2026-12-20T04:37:00Z if not already covered by preceding routine audit; latest 05:37Z only",
+      "completedAt": "2026-12-20T05:44:58.8729068Z",
+      "completionTimeBasis": "Verified workflow receipt observation",
+      "result": "Accessible release queue unchanged. New ongoing foreground checkpoint reports 1204 additional confirmed invites after previous 4; provisional combined 7696 pending final independent exact ledger reconciliation. No overlap, new native actions, email, spending or draft mutation.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "approved": 0,
+        "heldUuidMatch": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null
+      },
+      "community": {
+        "status": "FOREGROUND_ACTIVE_SCHEDULED_NATIVE_BLOCKED",
+        "priorStrictMinima": {
+          "replies": 308,
+          "likes": 520,
+          "ownLikes": 378,
+          "audienceLikes": 142,
+          "invitations": 6492,
+          "cutoff": "2026-12-20T04:16:50.417Z"
+        },
+        "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+        "sourceCheckin": "2026-12-20T05:38:20.716Z",
+        "sourceActivityCutoff": "2026-12-20T05:37:10.885Z",
+        "sourceCumulativeInvites": 1208,
+        "alreadyCounted": 4,
+        "additional": 1204,
+        "sourceBreakdown": [
+          {
+            "reel": "1127977323553347",
+            "count": 131
+          },
+          {
+            "reel": "1142221735350358",
+            "count": 453
+          },
+          {
+            "reel": "1501811572101839",
+            "count": 620,
+            "inspected": 829,
+            "listTotal": 2545,
+            "complete": false
+          }
+        ],
+        "provisionalCombinedInvitations": 7696,
+        "provisional7DayInvitations": 7396,
+        "finalIndependentReceipt": "PENDING_FOREGROUND_COMPLETION_AND_RECONCILIATION",
+        "drafts": [
+          {
+            "id": "1f3c4399-c34f-4e15-a30e-0601f01aa650",
+            "copies": 38,
+            "links": 38
+          },
+          {
+            "id": "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "copies": 65,
+            "links": 65
+          }
+        ],
+        "draftState": "READBACK_UNSENT_REVIEW_PENDING",
+        "allQueueComplete": false
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "81d6ee1b5dcf1b8a82b2d7b88fd952a164907225",
+          "job": 156093269890,
+          "rev": "016630a2f65abc90000000338214c31"
+        },
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "blob": "1563027d0238851dd0086c2854a54f6c304f9796"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "recovery": {
+          "coordinatorEnabled": true,
+          "lastNativeRun": "a0042d3a-291c-8320-aedc-69a5e8877844",
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "activeChange": null,
+          "observations": [
+            "Public web inaccessible; exact PUSH fallback verified.",
+            "Cumulative session snapshots replace earlier counts; new delta =1208−4. Pending list empty does not prove all-reactor list exhausted. Preserve exact source-scope and private participant ledger; independent final reconciliation pending.",
+            "Native Facebook controls and independent draft reviewer absent."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-053700",
+        "commit": "acfbdd3e34254b2802456c7c229275b1417904ca",
+        "workflowRun": 50587436053,
+        "jobId": 156093761072,
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "persisted": true,
+        "readbackVerified": true,
+        "jobState": "completed",
+        "rev": "016630a3da732210000000338214c31",
+        "lastCheckin": "2026-12-20T05:44:53.427Z"
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-20T04:47:00.000Z": {
       "claimId": "gs05-calendar-20261220-044700",
@@ -48193,7 +48306,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T04:42:32Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T04:35:09Z",
+    "distribution": "2026-12-20T05:41:14.000Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
