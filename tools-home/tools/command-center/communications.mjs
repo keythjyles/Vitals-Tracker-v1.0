@@ -122,7 +122,7 @@ async function checkMailConnection(epoch) {
 function replyExplanation() {
  const initiative = ' See KeythChat replies above for the hosted SMS route and budget. Other conversations use the existing monitored inbox.';
  if (state.sms.provider !== 'textbelt') return 'Check replies retrieves messages and delivery receipts from your connected providers.' + initiative;
- if (emailRepliesReady()) return 'New SMS replies are saved here. Eligible hosted replies are answered directly; other replies are forwarded for an agent response. SMS accepts text; send voice attachments by email.' + initiative;
+ if (emailRepliesReady()) return 'New SMS replies are saved here. When enabled, eligible hosted replies are answered directly; other replies are forwarded for an agent response. SMS accepts text; send voice attachments by email.' + initiative;
  if (state.sms.repliesConnected === true) return 'New SMS replies are saved here. Email forwarding ' +
   (mailConnection === null ? 'is being checked' : 'needs a verified connection') + '. Replies work on messages sent after this update.' + initiative;
  return 'SMS reply setup is needed. Check replies can still check delivery receipts and email replies.' + initiative;

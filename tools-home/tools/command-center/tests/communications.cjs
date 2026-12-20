@@ -123,7 +123,7 @@ const {mkdirSync} = require('node:fs');
   await page.getByText('Messages refreshed.', {exact: true}).waitFor();
   await page.locator('#connections').filter({hasText: 'Email: verified'}).waitFor();
   assert.match(await page.locator('#connections').innerText(), /Replies: email/);
-  const readyHelp = 'New SMS replies are saved here and forwarded for a response. Ordinary replies follow the incoming channel unless you choose otherwise. SMS accepts text; send voice attachments by email.';
+  const readyHelp = 'New SMS replies are saved here. When enabled, eligible hosted replies are answered directly; other replies are forwarded for an agent response. SMS accepts text; send voice attachments by email. See KeythChat replies above for the hosted SMS route and budget. Other conversations use the existing monitored inbox.';
   assert.equal(await page.locator('#reply-routing-help').innerText(), readyHelp);
   await page.getByRole('button', {name: 'Check replies', exact: true}).click();
   await page.getByText('Replies and delivery receipts checked. See the forwarding status above. A saved reply is not an assistant response.', {exact: true}).waitFor();
@@ -381,7 +381,7 @@ const {mkdirSync} = require('node:fs');
   await page.getByRole('button', {name: 'Refresh', exact: true}).click(); await page.getByText('Messages refreshed.', {exact: true}).waitFor();
   assert.equal(await page.locator('#levi-recipient').isVisible(), true);
   assert.equal(await page.locator('#levi-recipient-name').innerText(), 'Participant Fixture');
-  assert.match(await page.locator('#reply-routing-help').innerText(), /Authorized Initiative replies use the same forwarding route/);
+  assert.match(await page.locator('#reply-routing-help').innerText(), /See KeythChat replies above for the hosted SMS route and budget/);
   assert.deepEqual(errors, []); assert.deepEqual(external, []);
   console.log('PASS: 390/360/320px send-first composer in view, collapsed settings with retained draft, visible private inbox, escaped content, older-message access, separate key save with invalid contact, saved-key lock/replacement/cancel/reload, Textbelt provider draft isolation, ambiguous-send dedup, preflight correction; synthetic providers only');
  } finally { await browser?.close(); await new Promise(ok => server.close(ok)); }
