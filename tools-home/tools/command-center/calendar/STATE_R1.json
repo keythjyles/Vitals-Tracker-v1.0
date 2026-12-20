@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1338,
+  "revision": 1339,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45514,7 +45514,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T20:42:22Z",
       "claimTimeBasis": "execution cutoff lower bound; commit timestamp authoritative",
       "leaseUntil": "2026-12-20T21:02:22Z",
@@ -45532,7 +45532,51 @@
         "nextPageToken": null,
         "ownExactInstanceRead": true
       },
-      "scope": "Existing GS04 support only; preserve creator/reviewer, exact email release, no spend."
+      "scope": "Existing GS04 support only; preserve creator/reviewer, exact email release, no spend.",
+      "completedAt": "2026-12-20T20:45:15.434Z",
+      "completionTimeBasis": "verified board lastCheckin; closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Authenticated production queue 4 corrections, 1 blocked, 0 independently cleared; reviewer PAUSED. Private local-byte export and tested recipient download remain unestablished. New canonical December20 caption and four-blank shared-film policy read and applied as future-edit/release constraints, no retroactive changes. Coordinator original RECONCILE remains; no dispatch. Shared operations read succeeded; write not tested.",
+      "boardRead": {
+        "eventId": "gs04-read-20261220T204222Z",
+        "commit": "09e32402727c4cf783c304d2be432ca1fe8cb2c7",
+        "runId": 50677527112,
+        "jobId": 156375517912,
+        "rev": "0166316cbc3801e0000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261220T204200Z",
+        "commit": "5512191ef2ad88eaac1d7d6c0279068a02bf427a",
+        "runId": 50677676161,
+        "jobId": 156375964623,
+        "delivery": "VERIFIED",
+        "status": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T20:45:15.434Z",
+        "rev": "0166316d1a0ace60000000338214c31"
+      },
+      "observedPolicy": {
+        "sha256": "d09a729ec9cebe063b7e22f0196ec8a29b108b3b9efb9085d1a6fb68c6fc52be",
+        "blob": "bdfa1904c3bdda4e15d0b712734e6e226653165e",
+        "state": "CANONICAL"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Due gating, exact delivery and review, no replay; no media completion."
+      },
+      "improvementObservation": "Grouped diagnostic output truncated 30187 tokens versus 10000; compact exact path and marker selection recovered 974748-character board log. Existing candidate independent review pending; no configuration change. Improvement state c13f6c72dcdb79482cf54990d2d379be3727e0d8 revision270 activeChange null.",
+      "nextCondition": "Existing authorized export and actual recipient download, creator corrections, independent exact AV review. Reconcile original coordinator effect, no retry.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T20:37:00.000Z": {
       "state": "RUNNING",
