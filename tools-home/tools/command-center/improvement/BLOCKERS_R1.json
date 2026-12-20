@@ -1587,7 +1587,14 @@
         "at": "2026-12-17T04:45:03.242Z",
         "state": "ACTUAL_NATIVE_GEMINI_PUBLIC_READ_PASS_SESSION_ACTION_NONRETRYABLE_POLICY_DENY",
         "evidence": "Actual new GeminiTask https://gemini.google.com/u/1/app/b1202d7239b289bf public /health/keythchat read succeededHTTP200 at04:30:40Z and returned exact current status/timestamp/count/cadence/unsupportedmedia. Separate single public boolean-only /api/gs-command/session remote-browser probe returned permission_denied: policy check failed with POLICY_DECISION_DENY beforeopeningURL; no HTTP or connected boolean obtained. Task stopped once without retry, sign-in, cookie/token/credential access, alternative privateURL/tool or new schedule. This is actual current provider-policy limit, not a missing general owner authorization or proof of private operation."
-      }
+      },
+      "observationHistory": [
+        {
+          "at": "2026-12-20T01:48:12.798Z",
+          "state": "SEPARATE_APPROVED_HOSTED_SMS_ALTERNATIVE_VERIFIED",
+          "evidence": "GS-KEYTHCHAT-GEMINI-R2-20261219-74A3EE71 VERIFIEDeventstate270; new household-onlyGeminiAPIrouteonexistingGS runswithoutWorkwithin$5. Thisdoesnotresolve/bypassoriginalnativeGeminiTaskprivate-purposebindingdenial. Do notdescribeallhouseholdSMSconversationasstillWorkdependent; email/TimmyWorkmigrationremainseparate."
+        }
+      ]
     },
     {
       "ref": "GS-PERF-FB-REAUTH-20261217-313DA3F8",
@@ -2197,7 +2204,19 @@
         "protectedProfileReadback": "GS mailbox verified",
         "independentOwnerPageReadback": "Root full Messages reload: SMS configured, Email verified, App inbox ready, Replies email",
         "noOperationalSend": true,
-        "scope": "Native GS Gmail grant and transport connection only. Separate hosted email conversations/Timmy dynamic Work runtime and prior finite-purpose mail/history limits remain OPEN; no account-wide coverage/delivery claim."
+        "scope": "Native GS Gmail grant and transport connection only. Separate hosted email conversations/Timmy dynamic Work runtime and prior finite-purpose mail/history limits remain OPEN; no account-wide coverage/delivery claim.",
+        "independentReadback": {
+          "result": "PASS",
+          "at": "2026-12-20T01:32:33.228Z",
+          "reviewSha256": "3fa6f01c5a68ac75b72612d7cd810aa7a54905da5633e60db3182754b98cb1a8",
+          "observed": "Emailverified/reconnecthidden; oneinitial502retainedandordinaryreloadrecovered"
+        },
+        "operationalCompletionEmails": {
+          "count": 3,
+          "ownerMailboxArrivalVerified": true,
+          "receiptRef": "improvement/review/CONTINUITY_COMPLETION_EMAILS_20261219_74A3EE71.json@e821b436498821a1ec936d3da4612837c30c484e",
+          "humanReading": "UNOBSERVED"
+        }
       }
     }
   ]
