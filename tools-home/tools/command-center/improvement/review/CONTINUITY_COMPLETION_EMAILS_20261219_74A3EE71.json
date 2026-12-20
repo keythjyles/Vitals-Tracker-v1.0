@@ -108,8 +108,19 @@
       "destination": "Existing saved Keyth contact only",
       "channel": "email",
       "status": "SENDING",
-      "intentAt": "2026-12-20T01:37:55.455Z",
-      "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN."
+      "intentAt": "2026-12-20T01:41:12.923Z",
+      "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN.",
+      "attemptHistory": [
+        {
+          "at": "2026-12-20T01:41:12.923Z",
+          "result": "DEFINITE_PRE_SEND_REVISION_REJECTION",
+          "uiNotice": "Messages changed. Refresh before sending again.",
+          "savedMatchingMessages": 0,
+          "recipientMatchingMessages": 0,
+          "evidence": "Originaldispatcher checks input.rev before durableoutgoingreservation/provider call. Client409handlerfreshloadsandclearsunsavedpendingoperation. No external send inferred."
+        }
+      ],
+      "nextAction": "Refreshsavedstate then submit unchangedreviewedowner-onlybody once; same stableref, no resendofanynativeoperation."
     },
     {
       "ref": "GS-HEALTH-R1-74A3EE71",
