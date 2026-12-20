@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1219,
+  "revision": 1220,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41341,11 +41341,17 @@
       "nextCondition": "Existing source/native owners reconcile actual ingestion and ad-state evidence; original coordinator reconciles original recovery claim. Preserve source, no replay.",
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261220-034700",
-        "delivery": "PENDING_SAME_JOB_READBACK",
+        "delivery": "VERIFIED_JOB_RECEIPT",
         "checkinCommit": "46673e27f67c37bcc0b5a13072785c8e2e1b163a",
         "checkinRun": 50577809069,
         "checkinJob": 156064098401,
-        "lastObserved": "Board delivery job in_progress; log BlobNotFound during processing; no resubmission."
+        "lastObserved": "Original job completed; same job returned exact persisted/readbackVerified receipt, no resubmission.",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T03:52:51.316Z",
+          "rev": "0166308ad0740390000000338214c31"
+        }
       },
       "intakeLog": {
         "window": "2026-12-20T03:45:00Z–2026-12-20T03:52:40Z",
