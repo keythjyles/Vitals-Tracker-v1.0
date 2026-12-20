@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1288,
+  "revision": 1289,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -43739,14 +43739,24 @@
         "commit": "32fee4e5b2f99822050a96b93df043b3633ac9f6",
         "workflowRun": 50632661959,
         "jobId": 156234897580,
-        "status": "PENDING_READBACK",
-        "lastError": "BlobNotFound at13:42:07Z"
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "lastError": "BlobNotFound at13:42:07Z",
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "0166310e93228a90000000338214c31",
+        "lastCheckin": "2026-12-20T13:42:20.324Z",
+        "verifiedAt": "2026-12-20T13:42:26.3984497Z"
       },
       "handoff": {
         "eventId": "distribution-foreground-delta-20261220-133700",
         "commit": "e33f8ccd8623a345401b38d3c76286cbf426d966",
         "workflowRun": 50632685165,
-        "status": "PENDING_READBACK"
+        "status": "PERSISTED_READBACK_VERIFIED",
+        "jobId": 156234930682,
+        "persisted": true,
+        "readbackVerified": true,
+        "rev": "0166310e9b81a560000000338214c31",
+        "verifiedAt": "2026-12-20T13:42:34.9637994Z"
       },
       "providerEffects": {
         "reply": 0,
@@ -43757,7 +43767,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Reconcile original board delivery receipts with exact stable IDs; original foreground operator completes current source, coordinator/reviewer reconcile lifetime totals and existing exact drafts; Engineering native binding. No replay."
+      "nextCondition": "Original board check-in and handoff persisted/readback verified; no replay. Existing foreground operator completes source coverage; coordinator/reviewer reconcile lifetime totals and original two exact email drafts; Engineering native worker binding. Preserve recovery barrier."
     }
   },
   "dispatches": {
