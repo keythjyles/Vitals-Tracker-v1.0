@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1220,
+  "revision": 1221,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41357,6 +41357,36 @@
         "window": "2026-12-20T03:45:00Z–2026-12-20T03:52:40Z",
         "matchedGSPerformanceAppLogs": 0,
         "limit": "No matching filtered logs; no private ingestion receipt exposed and no success/failure inference."
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-20T03:42:00.000Z": {
+      "claimId": "turkey-calendar-claim-20261220-034200",
+      "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+      "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-20T04:13:32.734Z",
+      "claimTimeBasis": "Live Command read workflow observation lower bound",
+      "leaseUntil": "2026-12-20T04:33:32.734Z",
+      "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261219",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-19T00:00:00",
+      "slotStartUtc": "2026-12-20T03:42:00.000Z",
+      "inputEventVersion": "\"3594233540146558\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "fa748823488b6b92ede2aa285b358ef774de86c3",
+      "scope": "Own GS04 production readiness and authorized finishing only; preserve all stops.",
+      "scan": {
+        "from": "2026-12-20T02:41:19Z",
+        "through": "2026-12-20T04:11:57Z",
+        "complete": true,
+        "nextPageToken": null,
+        "ownExactInstanceRead": true
+      },
+      "coalescedRoutineRange": {
+        "from": "2026-12-20T02:42:00.000Z",
+        "through": "2026-12-20T02:42:00.000Z",
+        "reason": "One missed hourly routine slot coalesced to latest elapsed slot; no dated commitments affected."
       }
     }
   },
