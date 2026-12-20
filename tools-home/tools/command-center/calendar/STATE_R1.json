@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1284,
+  "revision": 1285,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50284,6 +50284,84 @@
       "watchdog": "DadX M0-M3 CRITICAL with existing dedupe keys; last native count dated Dec11 exact 0, not fresh; commercial M1/M3/M4 critical with prior routed receipts and M2 prepared; no new escalation or native mutation.",
       "command": "Public endpoint inaccessible on this run; connected repository fallback used. Public GitHub contents docs confirm >1MB raw/object handling, not measured billing.",
       "route": "Existing private checkpoint for coordinator; no board writer or identity transfer."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T131850Z",
+      "at": "2026-12-20T13:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "dbc98ca4-c590-832b-85d8-6cccab53074c",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "c2c13947580a5d9227201d4af43b050b4efe8fd7",
+      "rollbackBaselineBlob": "c2c13947580a5d9227201d4af43b050b4efe8fd7",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Previously recorded hashes, matching current blobs; not recomputed",
+        "actualUse": "Receipt reconciliation, private-only evidence and no duplicate effects; no media use."
+      },
+      "calendar": {
+        "domains": 5,
+        "searchPages": 11,
+        "matched": 56,
+        "descriptionsInSearch": 0,
+        "exactCurrentReads": 4,
+        "semanticMatches": 4,
+        "latestElapsedResourceSlot": "2026-12-20T12:23:26Z",
+        "heldLaterSlots": 140,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "coordinatorClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+        "review": [
+          {
+            "action": "self-evaluation-daily",
+            "state": "NO_CLAIM"
+          },
+          {
+            "action": "self-evaluation-weekly",
+            "state": "NO_CLAIM"
+          }
+        ],
+        "noCursorAdvance": true
+      },
+      "privateOperations": "Read current 1533293 characters, same revision; original journal not established. Prior protected-write failure not retried.",
+      "coordinator": {
+        "lastCompleted": "2026-12-20T02:17:43.151508Z",
+        "engineeringIndependentRun": "7010313d-1b00-8328-920f-13305055f0b6",
+        "dispatch": "NONE: action-wide barrier",
+        "ack": "UNVERIFIED"
+      },
+      "watchdogCorrection": {
+        "sourceBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "observed": "2026-12-14T23:37:55.017Z",
+        "result": "Ledger lastCoordinatorEvaluation supersedes older baseline: 34 total/30 active/4 draft; independent public readback 30 available listings and order-free checkout reached payment methods. Eight Printify listings funding unverified, no full shipping/payment processing test. No fresh provider count in this recovery-only run; previous 0-count summary stale. Preserve historical CRITICAL and deadlines, no new funding demand."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Original receipt recovery first; compact changed-field checkpoints and targeted revision-indexed reads with independent review, exact receipt parity and no cursor/permission changes. No competing rollout.",
+        "publicReference": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "efficiency": {
+        "ledgerCharacters": 2630231,
+        "priorOwnNotes": 61,
+        "priorOwnNotesCompactJsonCharacters": 220529,
+        "finishedChecks": 24,
+        "noUpdate": 9,
+        "elapsedSeconds": 2537.247,
+        "actualBilling": "UNKNOWN",
+        "ownerInterventionsInitiated": 0,
+        "externalEffectsInitiated": 0
+      },
+      "directCommand": "Public endpoint inaccessible; repository fallback",
+      "rollback": "Remove only this exact appended note using fresh CAS, increment revision; preserve intervening records."
     }
   ],
   "targetDispatches": {
