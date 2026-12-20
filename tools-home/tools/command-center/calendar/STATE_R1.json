@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1198,
+  "revision": 1199,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46271,6 +46271,137 @@
       "publicRender": {
         "source": "https://status.render.com/history",
         "observed": "December 18 free-service start/deploy incident resolved 21:48 UTC; no December 19 incident reported; not proof of project endpoint availability"
+      },
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "rollback": "Remove only this exact note using fresh CAS and increment revision; preserve all other records/claims/reservations/cursors."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T011851Z",
+      "at": "2026-12-20T01:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "6a0e7bfe-b944-832f-ad79-571375cbba7d",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": "UNMAPPED",
+      "sourceStateBlob": "2f585c787790dd751c6b934c16d911563b0d7173",
+      "rollbackBaselineBlob": "2f585c787790dd751c6b934c16d911563b0d7173",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "actualUse": "Current repository policy and catalog read; applicable recovery, uncertain-effect and no-replay gates applied. No live Command read, no new production/use or independent acceptance claimed."
+      },
+      "calendar": {
+        "domains": 5,
+        "boundedQueries": 10,
+        "uniqueReturnedInstances": 45,
+        "paginationComplete": true,
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261219",
+        "etag": "\"3594233534592702\"",
+        "contractMatched": true,
+        "latestElapsedSlot": "2026-12-20T00:23:26Z",
+        "nextSlot": "2026-12-20T01:23:26Z",
+        "blockedLaterSlots": 128,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "originalState": "RECONCILE",
+        "noCursorAdvance": true,
+        "dailyReviewLookup": [
+          {
+            "date": "2026-12-16",
+            "state": "BLOCKED"
+          },
+          {
+            "date": "2026-12-17",
+            "state": "BLOCKED"
+          },
+          {
+            "date": "2026-12-18",
+            "state": "NO_EXACT_CLAIM"
+          },
+          {
+            "date": "2026-12-19",
+            "state": "NO_EXACT_CLAIM"
+          }
+        ],
+        "unresolvedClaims": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          }
+        ]
+      },
+      "coordinator": {
+        "lastNativeStatus": "no_update",
+        "lastNativeCompletedAt": "2026-12-19T13:55:28.031966Z",
+        "dispatch": "NONE; existing recovery claim RECONCILE; no safe replay",
+        "acknowledgment": "UNVERIFIED; existing recovery notes route only"
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "paragraphs": 1965,
+        "characters": 1533293,
+        "originalEffectJournal": "NOT_RECOVERED; exact reference matches earlier recovery records",
+        "write": "Prior FAILED_PRECONDITION verified and document revision unchanged; use existing GitHub checkpoint route; no repeat",
+        "privateBodiesNotCopied": true
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "changedFinding": "GS-CONTINUITY-TOOLS-R4-20261219-74A3EE71 recorded VERIFIED at 00:25:20.984Z; independent exact source/fixture PASS, existing GS deployment LIVE and tool controls observed by original implementation owner. Physical Android and zero-Work open conversation/Timmy migration explicitly outside scope. No own live verification.",
+        "proposedNext": "Original owner/GS00 resolve missing effect journal or prove no effects; independent review of compact revision-indexed receipt lookup and no-replay regression, target >=50% fewer full reads. No competing rollout, no changed permissions."
+      },
+      "resourceMeasurements": {
+        "stateCharacters": 2425900,
+        "historyCoverage": 25,
+        "finishedRuns": 24,
+        "completed": 3,
+        "no_update": 21,
+        "finishedElapsedSeconds": 588.404,
+        "actualBilling": "UNKNOWN",
+        "newOwnerInterventions": 0,
+        "newExternalEffects": 0,
+        "originalReceiptsRecovered": 0,
+        "observedToolWaste": "Multiple full-state reads in discovery/recovery and fresh CAS; output truncation in initial discovery. Full private document read 1.53M chars; only relevant excerpts surfaced. No measured billable savings."
+      },
+      "commercial": {
+        "dadxMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "lastVerified": "Dec14 30 public listings, 4 drafts; eight funding unverified; no new store measurement",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "lastVerifiedCommercial": "34 qualified; existing M4 critical escalation verified routed, no fresh native coverage or outreach; no duplicate escalation"
+      },
+      "publicRender": {
+        "source": "https://render.statuspage.io/history",
+        "observed": "Dec18 incident resolved21:48 UTC, official history no new listed incident; project endpoint not accessible via web. No inference of service outage."
       },
       "providerEffects": {
         "email": 0,
