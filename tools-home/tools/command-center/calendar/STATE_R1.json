@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1255,
+  "revision": 1256,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42433,7 +42433,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T08:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-083700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -42454,7 +42454,28 @@
         "complete": true,
         "instances": 1
       },
-      "scope": "Due release-monitor read and foreground receipt reconciliation; no new community window or unapproved effect."
+      "scope": "Due release-monitor read and foreground receipt reconciliation; no new community window or unapproved effect.",
+      "completedAt": "2026-12-20T08:43:03.293138Z",
+      "result": "Recovered prior completed native run and signed Command check-in; no provider effects reported. Native Facebook, independent review and final ledger reconciliation blocked.",
+      "nativeRunId": "6c3f3f47-1bcc-8332-ba4e-5f6429b6b590",
+      "boardReceipt": {
+        "eventId": "distribution-checkin-20261220-083700",
+        "commit": "33b784758ce3b35510bbb060f6b6e51dc214318d",
+        "workflowRun": 50603254662,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T08:42:47.321Z",
+        "reconciledVia": "18e1d1e6612c37dcd74e4405868ec3e22f124b21/job156159474078"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "email": 0,
+        "publication": 0,
+        "spend": 0,
+        "dispatch": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-20T08:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261220-084200",
@@ -42619,6 +42640,31 @@
         "delivery": "PENDING_PUSH_JOB_RECEIPT",
         "lastObserved": "Exact PUSH lookup initially returned no workflow runs; preserve original event and reconcile, never resubmit."
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T09:37:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "distribution-calendar-20261220-093700",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "requestedRunnerAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "nativeRunId": "051a95b8-0fa4-8332-8a01-531b665435c8",
+      "claimedAt": "2026-12-20T09:38:15.066Z",
+      "leaseUntil": "2026-12-20T09:58:15.066Z",
+      "claimTimeBasis": "Live board workflow log timestamp after elapsed slot",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261220",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-20T00:00:00",
+      "slotStartUtc": "2026-12-20T09:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "62bcc07259c7af69a07b2b277cb15b0e48a24c90",
+      "scan": {
+        "from": "2026-12-20T08:38:13Z",
+        "through": "2026-12-20T09:36:51Z",
+        "complete": true,
+        "instances": 1
+      },
+      "scope": "Due release-monitor and foreground receipt reconciliation, no new community window."
     }
   },
   "dispatches": {
