@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1285,
+  "revision": 1286,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50362,6 +50362,93 @@
       },
       "directCommand": "Public endpoint inaccessible; repository fallback",
       "rollback": "Remove only this exact appended note using fresh CAS, increment revision; preserve intervening records."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T132717Z-OBSERVATION",
+      "at": "2026-12-20T13:27:17Z",
+      "timeBasis": "Run observation anchor, not completion",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "dbc98ca4-c590-832b-85d8-6cccab53074c",
+      "status": "BOUNDED_RECOVERY_SUPPLEMENT",
+      "boardWriter": false,
+      "sourceStateBlob": "0dd60dfc0b78e4f63eda9bf6516845bb31dbb9a0",
+      "rollbackBaselineBlob": "0dd60dfc0b78e4f63eda9bf6516845bb31dbb9a0",
+      "priorSameRunNotes": [
+        {
+          "reference": "GS-RESOURCE-RECOVERY-20261220T131850Z",
+          "at": "2026-12-20T13:18:50Z"
+        }
+      ],
+      "calendar": {
+        "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domainsOwnerVerified": 5,
+        "searchPages": 11,
+        "matchingRows": 63,
+        "searchDescriptionsPresent": 0,
+        "exactCurrentContractMatches": 4,
+        "latestElapsedResourceSlot": "2026-12-20T13:23:26Z",
+        "heldLaterSlots": 141,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "coordinatorClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+        "dailyAndWeeklyDec20": "Live confirmed, no claims in inspected revision 1285",
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "previouslyRecordedSha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "hashBasis": "Matching observed blob; SHA256 not independently recalculated"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "previouslyRecordedCatalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Matching observed blob; SHA256 not independently recalculated",
+        "actualUse": "Read current README, catalog and delivery/thumbnail/narration; applied private-only evidence, exact receipt/no-replay holds; no media work or board attestation"
+      },
+      "privateOperations": {
+        "observedCharacters": 1535257,
+        "originalEffectJournal": "UNVERIFIED; exact references found in recovery paragraphs, no sufficient original receipt",
+        "write": "Not attempted; prior protected-write failure retained"
+      },
+      "coordinator": {
+        "nativeLastCompleted": "2026-12-20T02:17:43.151508Z",
+        "dispatch": "None; original action-wide barrier",
+        "ack": "UNVERIFIED",
+        "engineeringIndependentLastResult": "Original effect-journal reconciliation remains unresolved; previous bounded recovery checkpoint verified"
+      },
+      "watchdog": {
+        "nativeShopifyRead": "34 distinct IDs, 30 ACTIVE, 4 DRAFT; exact count, no next page",
+        "priorLedgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "assessment": "Fresh count corroborates Dec14 original owner inventory; current public availability, fulfillment funding, payment/shipping/checkout not freshly verified; no order or charge, no repeated funding request.",
+        "commercialLedgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "34 qualified prospects previously recorded; native editor, discovery, payout and monitoring gaps remain unverified; no new outreach."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "proposal": "Recover original effects first; dedupe checkpoint per native run and record compact deltas, exact receipt parity and independent review before rollout. Same native ID already exists in earlier timestamped note; preserve as chronology discrepancy, do not count as a separate run.",
+        "publicReferences": [
+          "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+          "https://support.google.com/gemini/answer/16275805"
+        ]
+      },
+      "efficiency": {
+        "priorLedgerCharacters": 2634352,
+        "priorOwnNotes": 62,
+        "priorOwnNotesCompactJsonCharacters": 223858,
+        "finishedChecks": 24,
+        "noUpdate": 9,
+        "elapsedSeconds": 2537.247,
+        "actualBilling": "UNKNOWN",
+        "newExpenditureInitiated": 0,
+        "ownerInterventionsInitiated": 0,
+        "externalEffectsInitiated": 0
+      },
+      "directCommand": "Public endpoint unavailable via current reader; GitHub fallback",
+      "rollback": "Remove only this exact appended supplemental note using fresh CAS and increment revision; preserve all intervening state."
     }
   ],
   "targetDispatches": {
