@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1256,
+  "revision": 1257,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -42642,7 +42642,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T09:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-093700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -42664,7 +42664,131 @@
         "complete": true,
         "instances": 1
       },
-      "scope": "Due release-monitor and foreground receipt reconciliation, no new community window."
+      "scope": "Due release-monitor and foreground receipt reconciliation, no new community window.",
+      "completedAt": "2026-12-20T09:41:21.4630255Z",
+      "completionTimeBasis": "Actual GitHub receipt retrieval observation",
+      "result": "Prior stale claim reconciled; current scheduler release monitor complete with exact 15 held draft UUIDs/31 pending destinations, zero enabled; four published untouched. Foreground 3925 cumulative invitations confirmed by original operator and new private receipt; strict aggregate reconciliation and native access/review remain blocked. No new provider action.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "heldUuidMatch": true,
+        "approved": 0,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null,
+        "queryBounds": "2026-12-12 through 2027-01-31"
+      },
+      "community": {
+        "priorStrictMinima": {
+          "replies": 308,
+          "likes": 520,
+          "invitations": 6492
+        },
+        "sourceSession": "GS-A0-20261220T033213000Z-915B20D9",
+        "sourceCheckin": "2026-12-20T09:20:56.419Z",
+        "sourceActivityCutoff": "2026-12-20T09:17:02.525Z",
+        "sourceCumulativeInvites": 3925,
+        "alreadyCounted": 4,
+        "additional": 3921,
+        "deltaFromLastReported": 420,
+        "provisionalCombinedInvitations": 10413,
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-14",
+            "end": "2026-12-20",
+            "replies": 127,
+            "likes": 296,
+            "strictInvitations": 1164,
+            "provisionalInvitations": 5085
+          },
+          {
+            "days": 14,
+            "start": "2026-12-07",
+            "end": "2026-12-20",
+            "replies": 301,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 10413
+          },
+          {
+            "days": 28,
+            "start": "2026-11-23",
+            "end": "2026-12-20",
+            "replies": 304,
+            "likes": 520,
+            "strictInvitations": 6492,
+            "provisionalInvitations": 10413
+          }
+        ],
+        "sourceReceipt": "GS_Facebook_Reactor_Reconciliation_2026-12-19_915B20D9_R2.json Library v1 16320 bytes; retrieved and read, final independent review pending",
+        "sourceCoverage": "7 lists complete, eighth 1660 of 2288 loaded, 16 remaining observed Invite controls need fresh verification; 16 earlier sends recovered by stable cohort delta, no unresolved send reported; second crash.",
+        "newRepliesAndLikesOutsideStrictTotals": 3,
+        "draftState": "Both original drafts readback unsent review-pending (38+65 links)."
+      },
+      "sourceCoverage": {
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "blob": "1563027d0238851dd0086c2854a54f6c304f9796"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "boardRead": {
+          "commit": "18e1d1e6612c37dcd74e4405868ec3e22f124b21",
+          "job": 156159474078,
+          "rev": "016630d6cec8a6c0000000338214c31"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "activeChange": null,
+          "observations": [
+            "Recovered stale RUNNING prior claim after native terminal status and durable board receipt; no replay.",
+            "Large foreground reactor list crashed twice; volatile ledger lost on kernel reset; preserve bounded durable receipts.",
+            "Direct public reader unavailable; verified PUSH fallback.",
+            "Delivery logs transient BlobNotFound; preserve original request IDs."
+          ],
+          "rollout": "NONE",
+          "independentReview": "PENDING"
+        },
+        "recovery": {
+          "claim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-093700",
+        "commit": "8dab40bea6a644f0bc8fc90e6505381be8e73adf",
+        "workflowRun": 50608814301,
+        "jobId": 156160295644,
+        "status": "PENDING_READBACK",
+        "lastError": "BlobNotFound at09:41:21Z"
+      },
+      "handoff": {
+        "eventId": "distribution-foreground-delta-20261220-093700",
+        "commit": "7848d4a59c999341d2d6b05f2c1f425d8a6e1929",
+        "workflowRun": 50608845431,
+        "jobId": 156160385779,
+        "status": "PENDING_READBACK",
+        "lastError": "BlobNotFound at09:41:21Z"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "publication": 0,
+        "email": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile exact existing PUSH receipts without new IDs; original foreground operator finishes source and exact review; coordinator/reviewer reconcile original drafts and visibility; Engineering native binding and durable checkpoint repair."
     }
   },
   "dispatches": {
@@ -49494,7 +49618,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T08:45:51Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T08:38:13Z",
+    "distribution": "2026-12-20T09:36:51Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
