@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1327,
+  "revision": 1328,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -52427,6 +52427,74 @@
         "dispatch": 0
       },
       "rollback": "Remove only exact note and restore cursor if no newer scan; preserve verified original receipt and concurrent fields."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T191851Z",
+      "at": "2026-12-20T19:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "04096ff3-73c4-832b-ab9b-c6d00452e36d",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "49bdf4b7939594a08002934b128dc46ec53aa76b",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "matches": 62,
+        "semanticPass": 62,
+        "pages": 5,
+        "window": "2026-12-14T17:18:50Z/2026-12-20T19:18:51Z",
+        "latestElapsedResourceSlot": "2026-12-20T18:23:26Z",
+        "heldLaterSlots": 146,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "rawSha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "basis": "Prior measured digest; same observed blob, not recalculated."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawCatalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "actualUse": "Read README and delivery/thumbnail/narration files; preserve original reconciliation and release holds. No media delivery or board write; canonical hash unverified."
+      },
+      "coordinator": {
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "completedAt": "2026-12-20T14:18:29.446740Z",
+        "disposition": "Original recovery RECONCILE barrier; no dispatch. Sanitized private note for coordinator, acknowledgment unverified."
+      },
+      "engineering": {
+        "nativeRunId": "5051608a-d1cc-8328-96c1-e512ed012f22",
+        "completedAt": "2026-12-20T18:31:13.267559Z",
+        "result": "Independent corroboration of engineering effect-journal barrier, not receipt resolution; final engineering check-in unsaved."
+      },
+      "privateOperations": {
+        "chars": 1533293,
+        "originalMatches": 8,
+        "result": "Historical recovery references; exact original effect journal not found."
+      },
+      "watchdog": "Current commercial and DadX ledgers read; existing critical gaps and deduped routes retained. No fresh native store audit under blocked action.",
+      "efficiency": {
+        "ledgerChars": 2740380,
+        "priorOwnNotes": 68,
+        "priorOwnNotesCompactChars": 244308,
+        "finishedChecks": 24,
+        "noUpdate": 3,
+        "elapsedSeconds": 3685.093,
+        "newExpenditure": 0,
+        "newOwnerInterventions": 0,
+        "billing": "UNKNOWN",
+        "newDefect": "Automation get returned 404 Action not found for all three targets; peek succeeded for all three. Use supported peek first for native status; no repeated failed calls. Initial projections oversized; narrower output succeeded."
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Original receipt recovery first; reuse coordinator dedup and targeted retrieval proposal. No competing rollout. Independent acceptance pending."
+      },
+      "directCommand": "Public endpoint inaccessible via web; connected GitHub policy fallback.",
+      "rollback": "Remove only exact note by reference with fresh CAS; preserve concurrent changes."
     }
   ],
   "targetDispatches": {
