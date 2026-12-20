@@ -33,6 +33,7 @@ import {
 const STATIC_FILES = {
   '/tools/service-health/':['capacity.html','text/html; charset=utf-8'],
   '/tools/service-health/capacity.mjs':['capacity.mjs','text/javascript; charset=utf-8'],
+  '/tools/gs-performance/continuity-guide.html':['continuity-guide.html','text/html; charset=utf-8'],
   '/tools/gs-performance/cockpit/':['cockpit.html','text/html; charset=utf-8'],
   '/tools/gs-performance/cockpit/cockpit.mjs':['cockpit.mjs','text/javascript; charset=utf-8'],
   '/tools/gs-performance/cockpit/cockpit-refresh.mjs':['cockpit-refresh.mjs','text/javascript; charset=utf-8'],
