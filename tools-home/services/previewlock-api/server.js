@@ -79,7 +79,7 @@ const performanceDriveSource=createPerformanceDriveSource({key:process.env.GS_CO
  store:performanceStore,grantStore:createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-connection.json'),
  archiveStore:sha=>createYouTubeStore(token,fetch,'/Grill Sergeant/GS Performance Monitor/drive-source-'+sha+'.json',{maxBytes:1048576}),
  authenticate:commandAuth.authenticate});
-const auxiliary=createAuxiliaryRunners({household:communications.runDueInitiative,communicationsHealth:communications.runHealthCheck,nextdoor:nextdoor.runDue},
+const auxiliary=createAuxiliaryRunners({household:communications.runDueInitiative,communicationsHealth:communications.runHealthCheck,householdReplies:communications.runReplyCheck,nextdoor:nextdoor.runDue},
  {onError:name=>console.error('GS auxiliary check unavailable: '+name)});
 const performanceScheduler=createPerformanceScheduler({store:performanceStore,youtubeAccess,facebookSource,gsMailbox,evidence:performanceEvidence,driveSource:performanceDriveSource,onTick:auxiliary.tick});
 const states=new Map();

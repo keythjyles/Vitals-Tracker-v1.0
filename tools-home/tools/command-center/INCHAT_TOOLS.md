@@ -31,6 +31,12 @@ This is a shared project catalog, not a global native ChatGPT tool installation.
 - Verification: independent source/schema/float-audio numerical and explicit interface mock checks passed. Actual browser/physical-phone playback remains unverified under the creation environment's browser restriction. No production mix is implied by opening this tool.
 - Retrieve the exact private kit using the connected file tools and their materialization guidance. Compressed audio embedded in an audition is never the high-quality render source.
 
+## Hosted household SMS reply controls — December 19, 2026
+
+- Launch [GS Messages](https://gs-previewlock-api.onrender.com/command/messages/), then KeythChat replies and $5 monthly limit. [Detailed owner/operator guide](household-replies-guide.html).
+- Within Keyth’s exact $5/month household Gemini API grant, the reviewed route can answer eligible new verified SMS without Work credits. It preserves consent, participant pauses, existing sender, original send/usage identities and unknown barriers. It has no tools, broad private files or project-action authority. Email replies and separate Work reminders remain with their current workers.
+- Refresh status is read-only; connection metadata check does not generate; the stable owner-only canary generates without SMS/email; enable requires actual test PASS. Pause stops unsent work. Inspect actual native receipts separately from configuration and synthetic tests. No grant applies to unrelated API work or provider/account upgrades.
+
 ## Take Ledger and continuity checks — December 19, 2026
 
 - **Take Ledger · GS-TOOL-TAKE-LEDGER · R1:** ordinary requests to preserve a voice take, its original audio, clean/cued scripts, actual voice/model/settings, provider/history reference and listening notes use [operator instructions](../take-ledger/README.md), [complete user guide](../take-ledger/guide.html) and [release evidence](../take-ledger/RELEASE_R1.json). Retrieve actual source bytes and known settings; preserve unknowns. Operate the existing hosted browser tool, save locally, export a verified packet and preserve it in the private permanent family. Restore and download are independently testable; a local save is not cloud/Android delivery. No model call, upload, audio regeneration or publication.
