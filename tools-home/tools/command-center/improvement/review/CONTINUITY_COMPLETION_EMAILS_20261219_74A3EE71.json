@@ -107,7 +107,7 @@
       "bodySha256": "85f86d95fa7c9f5cbc8898b688c7bd638198629453fab36c6fdf57a014910949",
       "destination": "Existing saved Keyth contact only",
       "channel": "email",
-      "status": "SENDING",
+      "status": "PROVIDER_ACCEPTED",
       "intentAt": "2026-12-20T01:41:12.923Z",
       "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN.",
       "attemptHistory": [
@@ -120,7 +120,13 @@
           "evidence": "Originaldispatcher checks input.rev before durableoutgoingreservation/provider call. Client409handlerfreshloadsandclearsunsavedpendingoperation. No external send inferred."
         }
       ],
-      "nextAction": "Refreshsavedstate then submit unchangedreviewedowner-onlybody once; same stableref, no resendofanynativeoperation."
+      "nextAction": "Refreshsavedstate then submit unchangedreviewedowner-onlybody once; same stableref, no resendofanynativeoperation.",
+      "nativeUiReceipt": "keyth/email/Acceptedbyprovider exactsubject/body at2026-12-20T01:41:43Z",
+      "recipientMessageIds": [
+        "1a2911cae9a7f7aa"
+      ],
+      "acceptedAt": "2026-12-20T01:41:43Z",
+      "resend": false
     },
     {
       "ref": "GS-HEALTH-R1-74A3EE71",
@@ -128,8 +134,9 @@
       "bodySha256": "b3f8d30f901b628f33bc7b8fb1270995e21726de6daf490dfa28983650d63cd6",
       "destination": "Existing saved Keyth contact only",
       "channel": "email",
-      "status": "PREPARED_REVIEWED",
-      "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN."
+      "status": "SENDING",
+      "reconcileRule": "OneUIclientoperation; preserveoriginalpendingID/subject/nativeoutcome; no freshsendorproviderretryonUNKNOWN.",
+      "intentAt": "2026-12-20T01:42:06.701Z"
     },
     {
       "ref": "GS-SMS-R2-74A3EE71",
