@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1303,
+  "revision": 1304,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -44197,7 +44197,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-20T14:45:24.791Z",
       "claimTimeBasis": "Observed authenticated read workflow timestamp, lower bound; commit timestamp authoritative",
       "leaseUntil": "2026-12-20T15:05:24.791Z",
@@ -44216,7 +44216,50 @@
         "nextPageToken": null,
         "ownExactInstanceRead": true
       },
-      "coalescedRoutineRange": null
+      "coalescedRoutineRange": null,
+      "completedAt": "2026-12-20T14:48:21.275Z",
+      "completionTimeBasis": "Verified board-delivery log timestamp; closure commit timestamp authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current authority and live queue verified. Four corrections, one blocked, zero postable; assigned reviewer paused and full AV coverage missing. Original Strong Enough export bridge not exposed as supported local-byte conversion; no new render or upload. Native coordinator completed newer run but original recovery RECONCILE preserved; no dispatch. Previous failed private append not retried. Check-in persisted/readback verified.",
+      "boardRead": {
+        "eventId": "turkey-read-20261220T144426Z",
+        "commit": "69717e4b410cffb9b5825642c6b4c60ac87e7b95",
+        "runId": 50639254616,
+        "jobId": 156255540771,
+        "rev": "0166311bfe9a2400000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261220T144200Z",
+        "commit": "1f98eb5763db3f8ac10fc8fd512d6c3f5736bd65",
+        "runId": 50639544303,
+        "jobId": 156256469850,
+        "status": 200,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T14:48:14.021Z",
+        "rev": "0166311d4d2665a0000000338214c31"
+      },
+      "observedPolicy": {
+        "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+        "blob": "1563027d0238851dd0086c2854a54f6c304f9796",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Exact delivery, source, independent review and no replay gates applied; no media completion."
+      },
+      "improvementObservation": "Exact bounded marker parsing succeeded on 990794-character workflow log; grouped source read exceeded diagnostic output cap, guessed uppercase catalog name 404 corrected by README link. No reviewed rollout; current improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581 registry f11997c01def694fb540e6836c79e28433711e60 state c13f6c72dcdb79482cf54990d2d379be3727e0d8 rev270 activeChange null. Coordinator actual last completed 83228157-2dac-832e-bc48-a2008df07e5a at14:18:29Z.",
+      "nextCondition": "Original authorized export and verified recipient download, exact creator correction and independent AV review. Original coordinator recovery and private append reconciliation before replay.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-20T14:47:00.000Z": {
       "claimId": "gs05-calendar-20261220-144700",
