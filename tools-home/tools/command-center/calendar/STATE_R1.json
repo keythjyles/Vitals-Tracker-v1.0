@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1326,
+  "revision": 1327,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -45005,7 +45005,15 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261220-174700",
         "checkinCommit": "671823b764d6529b070612dea81a27acbc7d9e19",
-        "delivery": "PENDING_READBACK"
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "checkinRun": 50659387330,
+        "checkinJob": 156318630893,
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-20T17:53:26.716Z",
+          "rev": "01663146b2c4f070000000338214c31"
+        }
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T18:37:00.000Z": {
@@ -52366,6 +52374,59 @@
       "improvement": "Reuse existing coordinator proposal; no rollout or review claim. This note uses concise stable references; no historical edits. No additional event detail calls. Exact receipt recovery remains first priority.",
       "directCommand": "Public endpoint returned inaccessible; GitHub fallback.",
       "rollback": "Remove only this note by exact reference and fresh CAS; preserve concurrent fields."
+    },
+    {
+      "reference": "gs05-recovery-checkin-20261220T184423Z",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "at": "2026-12-20T18:44:23Z",
+      "status": "PAUSED_NOT_DUE",
+      "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlob": "16895b689de6d8f5e4cd88fd05d682d911d628e1",
+      "scan": {
+        "from": "2026-12-20T17:48:58Z",
+        "through": "2026-12-20T18:44:23Z",
+        "complete": true,
+        "instance": "4e5275a4de7e4fa4927aaaafedece19e_20261220",
+        "inputEventVersion": "\"3594233525727486\"",
+        "latestElapsed": "2026-12-20T17:47:00Z",
+        "newDue": 0
+      },
+      "boardRead": {
+        "commit": "d33cf15e2b961ff5e190326ceaa1a988f84a6c8e",
+        "job": 156336418782,
+        "rev": "01663151e8087890000000338214c31"
+      },
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "actualUse": "Exact previous receipt recovery, no replay, due gating."
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "defect": "String key enumeration and broad state summaries produced oversized diagnostics; select bounded fields and type-check strings, no rollout."
+      },
+      "recovery": {
+        "coordinatorNativeRun": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "dispatch": false
+      },
+      "checkin": {
+        "eventId": "gs05-recovery-checkin-20261220T184423Z",
+        "commit": "1ed7343533f5fb677b49f9b61dbcedf1e85b082e",
+        "delivery": "PENDING_READBACK"
+      },
+      "effects": {
+        "analyticsQueries": 0,
+        "publication": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "rollback": "Remove only exact note and restore cursor if no newer scan; preserve verified original receipt and concurrent fields."
     }
   ],
   "targetDispatches": {
@@ -52780,7 +52841,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-20T17:48:58Z",
+    "campaigns": "2026-12-20T18:44:23Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
