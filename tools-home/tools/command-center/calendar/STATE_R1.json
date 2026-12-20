@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1342,
+  "revision": 1343,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53200,6 +53200,64 @@
       "improvement": "Revision270 activeChange null. Existing dedup/retrieval proposal pending acceptance; prioritize receipt recovery, do not compete. GitHub conditional request guidance https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
       "directCommand": "Public read inaccessible; connected GitHub fallback.",
       "rollback": "Remove only this exact note with fresh CAS; preserve concurrent changes."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T211851Z",
+      "at": "2026-12-20T21:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "5c10edb5-3888-8327-99f6-e96b80364817",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "98f2f3935bd92bdf898544d455ae2c5a5d9ae076",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "domains": 5,
+        "matches": 62,
+        "semanticPass": 62,
+        "pages": 5,
+        "latestElapsedResourceSlot": "2026-12-20T20:23:26Z",
+        "heldLaterSlots": 148,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "bdfa1904c3bdda4e15d0b712734e6e226653165e",
+        "priorRawSha256": "d09a729ec9cebe063b7e22f0196ec8a29b108b3b9efb9085d1a6fb68c6fc52be"
+      },
+      "methods": {
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "version": "1.1.0",
+        "priorRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89"
+      },
+      "actualUse": "Current policy/catalog and operative procedures retrieved; prior SHA256 values matched unchanged blob IDs, not recalculated. Delivery R2 uncertainty rule applied, no media/board action. Canonical context hash unverified.",
+      "coordinator": {
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "completedAt": "2026-12-20T14:18:29.446740Z",
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "acknowledgment": "UNVERIFIED"
+      },
+      "engineering": {
+        "nativeRunId": "23ba4ead-9cec-8324-b219-f3fbeddcee6f",
+        "completedAt": "2026-12-20T20:33:54.300980Z",
+        "result": "Prior check-in and Android handoff reported persisted; original Dec16 effect-journal barrier unresolved, current Command delivery queued."
+      },
+      "privateOps": "Unchanged 1533293 characters; 13 matching paragraphs, no complete original effect journal identified. No duplicate private-body write.",
+      "watchdog": "DadX Dec14 coordinator exact 34/30 active/4 draft, public order-free path to payment; funding/shipping/payment execution unverified. Stale milestone labels retained. Commercial M2 prepared, M3 native blocked, M4 34 prospects but incomplete monitoring. No new escalation send.",
+      "efficiency": {
+        "ledgerChars": 2778278,
+        "priorOwnNotes": 70,
+        "priorOwnNotesCompactChars": 249935,
+        "finishedChecks": 24,
+        "noUpdate": 1,
+        "elapsedSeconds": 4009.91,
+        "newExpenditure": 0,
+        "newOwnerInterventions": 0,
+        "billing": "UNKNOWN",
+        "actualUse": "Event search and peek status successful; repeated full state reads in this check reveal avoidable provider payload, not measured token cost."
+      },
+      "improvement": "Revision270 activeChange null; existing dedup/retrieval proposal pending review. Next: original effect journal and compact stable blocker index; consolidate read/projection within one call and retain fresh CAS/readback. https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+      "directCommand": "Public endpoint not accessible via web; connected GitHub fallback.",
+      "rollback": "Remove only this note by reference and nativeRunId with fresh CAS; retain concurrent changes."
     }
   ],
   "targetDispatches": {
