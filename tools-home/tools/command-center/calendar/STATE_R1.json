@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1247,
+  "revision": 1248,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48644,6 +48644,100 @@
         "dispatch": 0
       },
       "rollback": "Remove only exact appended note with fresh CAS and increment revision; preserve all other notes, claims, reservations and cursors."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261220T081851Z",
+      "at": "2026-12-20T08:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "b9e652de-e8a8-832f-9e6f-f8a577e85c08",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "383744cf1c3d34a98ef485fe62cc03bfb181a424",
+      "rollbackBaselineBlob": "383744cf1c3d34a98ef485fe62cc03bfb181a424",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+      "policyBlob": "1563027d0238851dd0086c2854a54f6c304f9796",
+      "policySha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Current Git blobs match previously recorded SHA256; not independently recomputed.",
+        "actualUse": "Retrieved current canonical policy, methods README/catalog and exact delivery/thumbnail/narration/derivative and supplements; applied no-replay, exact receipt and private-checkpoint safeguards. No media use or live acknowledgment."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "domainsRead": 5,
+        "confirmedMatchingSeriesInstances": 54,
+        "domainCounts": [
+          19,
+          22,
+          4,
+          1,
+          8
+        ],
+        "paginationComplete": true,
+        "coverage": "Per-domain earliest persisted cursor or activation/start, not the same window as previous aggregate count. Exact own instance checked; other matching summaries not individually contract validated.",
+        "scanThrough": "2026-12-20T08:18:51Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261220",
+        "etag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-20T07:23:26Z",
+        "heldLaterSlots": 135,
+        "originalClaim": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+        "originalState": "RECONCILE",
+        "noCursorAdvance": true
+      },
+      "coordinator": {
+        "nativeRunId": "a0042d3a-291c-8320-aedc-69a5e8877844",
+        "completedAt": "2026-12-20T02:17:43.151508Z",
+        "ageMinutesAtObservation": 361.13,
+        "dispatch": "NONE; original action-wide RECONCILE barrier preserved; enabled status verified via peek",
+        "acknowledgment": "Unverified; existing shared recovery ledger is sanitized handoff",
+        "engineeringCorroboration": "d1b554e9-8170-832c-93d3-ba809e981c2d completed 07:34:24Z; original effect journal unresolved, oversized diagnostic retrieval reproduced; no reviewed active repair."
+      },
+      "privateOperations": {
+        "read": "SUCCESS",
+        "characters": 1533293,
+        "originalReceipt": "Exact GS-RESOURCE-WATCHDOG-20261214T171850Z marker absent; original claim/run identifiers in recovery paragraphs only, not complete effect journal.",
+        "write": "Prior protected-write defect not retried. Existing repository checkpoint."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Existing coordinator/Engineering recover original receipts first; independent review of revision-indexed targeted retrieval, exact parity and >=50% fewer full reads, preserve CAS and uncertainty. Prior targeted-read measurement historical; no competing rollout.",
+        "independentReview": "Engineering independently corroborated barrier, retrieval implementation review pending."
+      },
+      "resourceMeasurements": {
+        "stateCharacters": 2544917,
+        "finishedRuns": 24,
+        "completed": 10,
+        "no_update": 14,
+        "finishedElapsedSeconds": 1619.238,
+        "actualBilling": "UNKNOWN",
+        "newOwnerInterventions": 0,
+        "newExternalEffects": 0,
+        "originalReceiptsRecovered": 0,
+        "observedToolWaste": "Overbroad initial output truncated; full private doc read repeated for exact evidence. Automations get returned pre-invocation 404 on all three requested identities; supported peek recovered actual statuses. Compact projections reduce returned context, not proven provider transfer/billing."
+      },
+      "commercial": {
+        "dadxMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialMilestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Prior escalation receipts intact. Historical 30 public/4 draft, eight funding unverified, 34 qualified prospects; portfolio and monitoring gaps persist in ledger. No new substantive provider audit under original uncertainty."
+      },
+      "publicReference": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api ; https://docs.github.com/en/rest/repos/contents ; public Command endpoint inaccessible via web on this run.",
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0
+      },
+      "rollback": "Remove exact appended note with fresh CAS and increment revision; preserve all other notes, claims, reservations and cursors."
     }
   ],
   "targetDispatches": {
