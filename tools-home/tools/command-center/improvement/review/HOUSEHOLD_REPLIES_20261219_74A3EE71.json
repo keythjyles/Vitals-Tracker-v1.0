@@ -1,0 +1,139 @@
+{
+  "schema": "GS-Household-Reply-Release-1",
+  "creatorSessionId": "GS-A0-20261219T235138000Z-74A3EE71",
+  "authorityRef": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
+  "scope": "New verified ordinary household SMS replies on existingGS service/API/SMS connection; dedicated$5Centralcalendar-monthmodelbudget. Email/TimmyWorkreminders retainedwithcurrentworkers.",
+  "status": "REVIEWED_CANDIDATE",
+  "sourceCommit": "b214f7492a084a969684325416a2f949ace7708f",
+  "manifestSha256": "a951bbda238c22cc49ce1bfb1a6d9878a982866b9a5c6e9e659cb903e9a92528",
+  "review": {
+    "schema": "GS-Household-Replies-Independent-Review-1",
+    "reviewer": "/root/continuity_review",
+    "independentOfRuntimeCreator": true,
+    "observedAtUtc": "2026-12-20T00:44:29.898220+00:00",
+    "authorityRef": "GS-KEYTHCHAT-GEMINI-20261219-74A3EE71",
+    "readiness": "PASS_SOURCE_AND_LOCAL_SYNTHETIC_TESTS",
+    "sourceManifestSha256": "a951bbda238c22cc49ce1bfb1a6d9878a982866b9a5c6e9e659cb903e9a92528",
+    "sourceFileCount": 18,
+    "scope": "Exact18-file candidate; hosted verified-incoming household SMS only, existing runtime/sender/store/timer. Independent reviewer wrote only separate regression tests, not runtime fixes.",
+    "sourceInspection": {
+      "allListedFileHashesMatch": true,
+      "paidApiOrSmsCalled": false,
+      "providerMutation": false,
+      "uiSecurity": "Existing owner-only authentication/request protections retained; model and status text rendered with textContent; no credential returned by new controls; public health allowlists nonprivate fields."
+    },
+    "checks": [
+      {
+        "name": "Full existing service suite",
+        "result": "PASS",
+        "tests": 718,
+        "passed": 718,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "8a30f6ea3d0bfefc9e190e8b9882d5ad8238ca47cc958dbc53eb30ce9add2382",
+        "durationMs": 3972.854196
+      },
+      {
+        "name": "Independent boundary regressions",
+        "result": "PASS",
+        "tests": 7,
+        "path": "tools-home/services/previewlock-api/gs-household-replies.independent.test.mjs",
+        "coverage": [
+          "signed per-contact PAUSE/LESS/LATER",
+          "expired/invalid/future generated restart suppression",
+          "global pause after reply reservation",
+          "global pause after durable outgoing reservation and before provider",
+          "overlapping runtimes retain hosted ownership without Work relay",
+          "concurrent monthly budget reservations",
+          "durable enabled status before initial tick"
+        ]
+      },
+      {
+        "name": "Syntax of runtime, owner controls and browser fixture",
+        "result": "PASS"
+      },
+      {
+        "name": "Budget design",
+        "result": "PASS",
+        "monthlyRouteMicroUsd": 5000000,
+        "perRequestReservedMicroUsd": 320000,
+        "maximumInputTokens": 1048576,
+        "maximumOutputAndThinkingTokens": 512,
+        "inputUsdPerMillion": 0.3,
+        "outputUsdPerMillion": 2.5,
+        "worstCaseRequestUsd": 0.3158528,
+        "unknownReservationsRetained": true,
+        "separateFromAccountWideBillsSmsAndHosting": true
+      },
+      {
+        "name": "Pause and final native-send gates",
+        "result": "PASS",
+        "note": "Both engine selection and original dispatcher pre-reservation/final-provider checks bind current configuration, participant pause/consent, phone, source age, text and exact channel."
+      },
+      {
+        "name": "Context and effect scope",
+        "result": "PASS",
+        "note": "Only bounded same-participant ordinary SMS context; no model tools, private project fetch, uploads, email generation or publication. Obvious protected inputs use established relay; filter is not a comprehensive data classifier."
+      },
+      {
+        "name": "Official model limits/rates independently opened",
+        "result": "PASS",
+        "urls": [
+          "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite",
+          "https://aistudio.google.com/docs/pricing"
+        ],
+        "note": "Model page lists1,048,576 input and65,536 output limit; Standard $.30/M input and$2.50/M output including thinking. Candidate requests512 output/thinking and reserves$.32 conservatively."
+      }
+    ],
+    "correctedFindings": [
+      {
+        "id": "HOUSEHOLD-REVIEW-PAUSE-1",
+        "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+        "problem": "Non-Levi participant pause did not persist hosted stop."
+      },
+      {
+        "id": "HOUSEHOLD-REVIEW-RESTART-2",
+        "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+        "problem": "Old generated operation could send after restart without fresh-age check."
+      },
+      {
+        "id": "HOUSEHOLD-REVIEW-FINAL-GATE-3",
+        "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+        "problem": "Pause after engine reservation was absent at original native-provider gate."
+      },
+      {
+        "id": "HOUSEHOLD-REVIEW-OWNERSHIP-4",
+        "status": "FIXED_AND_INDEPENDENTLY_RECHECKED",
+        "problem": "Concurrent runtime could queue Work fallback while another model operation remained active."
+      },
+      {
+        "id": "HOUSEHOLD-REVIEW-STATUS-5",
+        "status": "FIXED_AND_SOURCE_RECHECKED",
+        "problem": "Startup live.enabled overwrote saved configuration and could hide actual runner failure."
+      }
+    ],
+    "limits": [
+      "Actual Chromium owner-control execution in existing CI remains pending at this review snapshot.",
+      "No live model preflight/generation, Google billing/quota verification, enablement, SMS send or deployment was performed by reviewer.",
+      "Actual paid model canary, enabled readback and subsequent real household incoming/native reply receipt are separate acceptance evidence.",
+      "Physical Android receipt/notification behavior, human reading and future uninterrupted uptime are unobserved.",
+      "Dedicated household ledger does not cap unrelated API jobs, provider account-wide bills, SMS charges, taxes or hosting; fixed rate/model changes require review.",
+      "Email conversation, attachments, separate Timmy encouragement and other Work duties are not migrated by this candidate."
+    ],
+    "nextAcceptance": "Verify exact-head CI/browser, authorized existing-service deployment/readback, one stable owner-only model canary and enabled configuration; then retain actual subsequent conversation/native outcomes without replaying old messages or uncertain sends."
+  },
+  "rolloutIntent": {
+    "onlyServiceId": "srv-dberk21srm7s73d4kqr0",
+    "baselineCommit": "7bd1e01a01670f81cc6cd16168a091c1c8da8680",
+    "steps": [
+      "CI exact Chromium owner controls",
+      "TargetedGS deploy after exact reviewed merge",
+      "Read existingAPI metadata",
+      "One stable owner-only no-SMS canary within $5 ledger",
+      "Enable under exact saved authority and read back",
+      "Observe subsequent actual incoming/native response separately"
+    ],
+    "rollback": "Pause only hostedreplyroute; restore exactsourceifneeded; neverdeletebudget/unknownoperations or resendoriginals."
+  },
+  "observedAt": "2026-12-20T00:45:44.625Z"
+}
