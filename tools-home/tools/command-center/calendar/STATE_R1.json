@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1225,
+  "revision": 1226,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -41417,7 +41417,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-20T03:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261220-033700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -41441,7 +41441,7 @@
       "scope": "Mapped release-monitor read and new foreground community receipt reconciliation; no new community window; all existing holds.",
       "reportIntent": {
         "reference": "GS-FB-RECONCILE-20261219-915B20D9-R1",
-        "state": "DRAFT_PREPARED_INTENT",
+        "state": "DRAFT_READBACK_VERIFIED_UNSENT",
         "clientId": "gs-fb-reconcile-20261219-915b20d9-r1",
         "sourceBlob": "08e09265deccbf95549b5fdd9d55980d8cd7fd04",
         "privateReceiptSha256": "70e4e8812b83f09488be80300977813a75a3dcd8e19ae6cfc76878df8c989f6a",
@@ -41455,8 +41455,165 @@
           "audienceLikes": 142,
           "invitations": 6492
         },
-        "delivery": "UNSENT_DRAFT_ONLY; exact independent review before any send; no resend of old reports."
-      }
+        "delivery": "UNSENT_DRAFT_ONLY; exact independent review before any send; no resend of old reports.",
+        "draftId": "298b5d63-cd2f-4daf-9539-e9fe7078004e"
+      },
+      "completedAt": "2026-12-20T04:40:47.562Z",
+      "completionTimeBasis": "Actual verified Command check-in workflow receipt",
+      "result": "Release monitor reconciled unchanged; new foreground Dec19 catch-up public/private scope and exact ID reconciliation complete, distinct unsent new report saved/read back. Native scheduled controls and independent exact draft review unavailable.",
+      "queueRead": {
+        "metricoolRows": 19,
+        "heldDrafts": 15,
+        "pendingTargets": 31,
+        "enabledPending": 0,
+        "publishedUntouched": 4,
+        "approved": 0,
+        "heldUuidMatch": true,
+        "approvalLedgerBlob": "dbc9b428c0e9329588acad1a83230a697facf714",
+        "vidIQDestinations": 0,
+        "vidIQNextCursor": null
+      },
+      "community": {
+        "status": "FOREGROUND_RECEIPT_RECONCILED_SCHEDULED_NATIVE_BLOCKED",
+        "activityVerifiedThroughUtc": "2026-12-20T04:16:50.417Z",
+        "priorStrictMinima": {
+          "publicReplies": 243,
+          "commentLikes": 469,
+          "invitations": 6488
+        },
+        "newForegroundPublic": {
+          "replies": 65,
+          "likes": 51,
+          "invitations": 4
+        },
+        "separatePrivateGroup": {
+          "replies": 1,
+          "likes": 1
+        },
+        "strictMinima": {
+          "publicReplies": 308,
+          "commentLikes": 520,
+          "ownLikes": 378,
+          "audienceLikes": 142,
+          "invitations": 6492
+        },
+        "windows": [
+          {
+            "days": 7,
+            "start": "2026-12-13",
+            "end": "2026-12-19",
+            "replies": 260,
+            "likes": 518,
+            "invitations": 6192
+          },
+          {
+            "days": 14,
+            "start": "2026-12-06",
+            "end": "2026-12-19",
+            "replies": 304,
+            "likes": 520,
+            "invitations": 6492
+          },
+          {
+            "days": 28,
+            "start": "2026-11-22",
+            "end": "2026-12-19",
+            "replies": 304,
+            "likes": 520,
+            "invitations": 6492
+          }
+        ],
+        "undatedGrandOnlyReplies": 4,
+        "unresolvedPriorEffects": {
+          "dec16RepliesWithoutNativeId": 2,
+          "dec16LikesWithoutTargetId": 2
+        },
+        "dedup": {
+          "publicReplyOverlap": 0,
+          "publicLikeOverlap": 0
+        },
+        "sourceBlob": "08e09265deccbf95549b5fdd9d55980d8cd7fd04",
+        "privateReceiptSha256": "70e4e8812b83f09488be80300977813a75a3dcd8e19ae6cfc76878df8c989f6a",
+        "previousReport": {
+          "draftId": "1f3c4399-c34f-4e15-a30e-0601f01aa650",
+          "copies": 38,
+          "status": "UNSENT_INDEPENDENT_REVIEW_PENDING"
+        },
+        "report": {
+          "reference": "GS-FB-RECONCILE-20261219-915B20D9-R1",
+          "draftId": "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+          "status": "UNSENT_INDEPENDENT_REVIEW_PENDING",
+          "copies": 65,
+          "exactHtmlAndTextReadback": true,
+          "links": 65,
+          "html20px": true,
+          "unverifiedTitleRows": 37
+        }
+      },
+      "sourceCoverage": {
+        "boardRead": {
+          "commit": "3b5f4da60ca38bc35e7131c6a09438bfe41a1abe",
+          "job": 156075736164,
+          "rev": "01663093da742c80000000338214c31"
+        },
+        "policy": {
+          "sha256": "05d3c36db3191b7b572529db82eceeb7d5782c9cfbc8198c7a199868ee173523",
+          "state": "CANONICAL_CACHED",
+          "blob": "1563027d0238851dd0086c2854a54f6c304f9796"
+        },
+        "methods": {
+          "libraryVersion": "1.1.0",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+        },
+        "recovery": {
+          "coordinatorEnabled": true,
+          "lastNativeRun": "a0042d3a-291c-8320-aedc-69a5e8877844",
+          "originalClaim": "coord-calendar-recovery-20261216-031758",
+          "state": "RECONCILE",
+          "dispatch": "NONE"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "activeChange": null,
+          "observations": [
+            "Source visibility filter excluded one private-group reply and Like from public counts; exact native-ID intersections verified disjoint.",
+            "Inbox-bound draft read 404 reproduced; list original inbox then fetch correct draft ID fixed it.",
+            "Public Command web failed; verified push fallback succeeded."
+          ],
+          "independentReview": "NOT_PERFORMED",
+          "rollout": "NONE"
+        }
+      },
+      "boardCheckin": {
+        "eventId": "distribution-checkin-20261220-033700",
+        "commit": "d004fc34726373b267f556c2b25a2b959b7e9cf4",
+        "workflowRun": 50581924016,
+        "jobId": 156076829182,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-20T04:40:42.225Z",
+        "rev": "0166309581c8e220000000338214c31"
+      },
+      "reviewHandoff": {
+        "eventId": "distribution-review-handoff-20261220-033700",
+        "commit": "2a4a7cf2f23be5b2c5b619989894ad050d5bbaaa",
+        "workflowRun": 50581951679,
+        "jobId": 156076894723,
+        "status": "SUBMITTED_AWAITING_DELIVERY_READBACK"
+      },
+      "providerEffects": {
+        "reply": 0,
+        "like": 0,
+        "invite": 0,
+        "publication": 0,
+        "email": 0,
+        "spend": 0,
+        "dispatch": 0,
+        "draftCreated": 1
+      },
+      "nextCondition": "Existing independent reviewer verifies exact original drafts, metadata, recipient; original sender reconciles Sent/owner inbox. No resend without evidence. Original Engineering/coordinator native binding and recovery claim remain."
     }
   },
   "dispatches": {
@@ -47835,7 +47992,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T04:11:57Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T02:40:53Z",
+    "distribution": "2026-12-20T04:35:09Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
