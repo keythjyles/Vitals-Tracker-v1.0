@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1477,
+  "revision": 1478,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59369,6 +59369,98 @@
       "rollback": {
         "baselineBlob": "0b90e7be332445f574ed628d2d229072621ed57d",
         "scope": "Remove only this exact note with fresh CAS after comparison; preserve all intervening records, claims, receipts, and history."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T181851Z",
+      "at": "2026-12-21T18:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "d9a1397f-3bd0-8323-bfb2-a731494da981",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "1a10059363cd2dcd73c8f4724e77f4ba0cb0ceff",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 10,
+        "searchCalls": 10,
+        "avoidableCalls": 5,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-22T06:00:00Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T17:23:26.000Z",
+        "heldLaterSlots": 169,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current-day read-only health scan, not historical certification. search omitted descriptions in five calls; search_events with explicit timezone returned all ten matching confirmed private contracts including one future catalog occurrence. No new claims or replay."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Previously measured digest associated with unchanged freshly observed Git blob; not recalculated."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Previously measured raw digest associated with unchanged freshly observed Git blob; not recalculated; not a live board attestation.",
+        "actualUse": "Read guide and current catalog and four applicable procedure sources. Applied original claim reconciliation, preserved receipts, and separate technical checkpoint versus completed deliverable. No media or provider delivery."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "status": "completed; over 75 minutes old",
+        "recoveryUncertainClaims": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          }
+        ],
+        "dispatch": "none; existing uncertain recovery and resource receipts preserved, no replacement dispatch"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "priority": "Original resource receipt reconciliation first. Private register yielded recovery mentions only, not exact complete original effect journal. Next propose existing coordinator/engineering compact revision-bound current-claims index preserving original claims/receipts, with exact parity test and rollback. Direct search_events with explicit timezone is validated by today's second pass. No competing rollout.",
+        "independentEvidence": "Engineering 7b369fe9-342c-8320-9257-44731e733af5 reports 69 registered occurrences, same omitted-description defect, no active repair and unresolved original engineering receipt. Distribution c1fe8dbf-2a78-8326-90b2-411ee88effb7 reports prior execution recovered without duplicate, 15 protected drafts/31 held destinations/zero enabled releases, current check-in delivery pending. Not acceptance of a new repair.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4227.983,
+        "duplicateNativeRunIds": 0,
+        "ledgerCharsBefore": 3107487,
+        "shopifyTotal": 34,
+        "shopifyCountPrecision": "EXACT",
+        "shopifyHasNextPage": false,
+        "shopifyStatusSplit": "Last reported 30 active/4 draft; not separately aggregated in current response",
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Direct public Command endpoint unavailable via fresh web access; GitHub fallback used.",
+        "Repeated full ledger and registry reads; initial diagnostic output truncated. Actual credit savings unmeasured.",
+        "Current-day only; original journal missing, historical cursor retained. No new independent repair review.",
+        "DadX count observed, payment/fulfillment readiness not verified. Commercial prepared portfolio/pipeline evidence retained; native acceptance gaps remain. No substantive legacy or Gemini work attempted while original barrier remains.",
+        "KeythChat and weekly care paperwork cancellations respected."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "1a10059363cd2dcd73c8f4724e77f4ba0cb0ceff",
+        "scope": "Remove only this exact note using fresh SHA after comparison; preserve intervening history, receipts and claims."
       }
     }
   ],
