@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1380,
+  "revision": 1381,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47100,7 +47100,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T02:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-023700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -47122,7 +47122,90 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Current distribution release monitoring and 20CT community window, subject to verified provider access, exact source ownership and all holds"
+      "scope": "Current distribution release monitoring and 20CT community window, subject to verified provider access, exact source ownership and all holds",
+      "completedAt": "2026-12-21T02:39:30.1646586Z",
+      "completionTimeBasis": "Verified matching PUSH check-in receipt timestamp",
+      "result": "Accessible release-monitor reads completed; 20CT community pass blocked by absent advertised native controls. Existing source and reviews retained; no external effects.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "community": {
+          "strictPriorMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "cutoff": "2026-12-20T18:48:25.125Z",
+          "freshNativeVerification": false,
+          "eveningPass": "BLOCKED_NATIVE_CONTROL"
+        },
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156495438033,
+          "checkin": {
+            "eventId": "distribution-checkin-20261221-023700",
+            "commit": "245ccbc7294023b17f98fe5a73f40aaf6a898d2c",
+            "job": 156496387914,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-21T02:39:24.045Z"
+          },
+          "transientLogError": "404 while job in progress; matching original log recovered"
+        }
+      },
+      "policy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "improvementRevision": 270,
+        "rollout": "NONE"
+      },
+      "recovery": {
+        "coordinatorEnabled": true,
+        "lastCompleted": "2026-12-21T02:12:14.249796Z",
+        "priorOccurrenceState": "RECONCILE",
+        "dispatched": false
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "No advertised native social/CUA controls",
+        "Exact community email independent review pending",
+        "Historical link changes and corrected release approval register require reconciliation",
+        "Original coordinator recovery RECONCILE"
+      ],
+      "nextAction": "Use canonical Dec12–Jan31 queue window and exact original grillsergeant inbox; isolate independent read errors. Preserve all holds and source ownership; no replay; route existing daily blocker reporting."
     }
   },
   "dispatches": {
