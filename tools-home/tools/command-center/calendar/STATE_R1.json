@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1423,
+  "revision": 1424,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48710,7 +48710,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "fd7f9a0b-f9cc-832c-b0d2-400eec048345",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T08:51:35.963Z",
       "leaseUntil": "2026-12-21T09:11:35.963Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -48747,10 +48747,69 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT",
-        "scope": "IG only; FB separate collector; routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only; FB separate collector; routine YT/TT held",
+        "documentId": "1ucz_4blVK2rLeGNoHI28kCtcr0aYQtf8Y6XaPsuKTds"
       },
-      "rollback": "Preserve claim; reconcile exact native effects before retry."
+      "rollback": "Preserve claim; reconcile exact native effects before retry.",
+      "completedAt": "2026-12-21T08:54:00.446Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1ucz_4blVK2rLeGNoHI28kCtcr0aYQtf8Y6XaPsuKTds",
+        "title": "GS05 private Metricool source 20261221T085026822Z",
+        "revision": "AIABs5-t_zh3I6IrzLz6UM1fxba_kelq4PxptqMpRDXp0-TbAkh9rxErsw_4fVaCGuRZNi6-ieE7K82tKKkNVeZex6C9MLA2NmdixFdgrl4",
+        "observedAt": "2026-12-21T08:53:33.642Z",
+        "bytes": 15709,
+        "sha256": "2016426f32ddf77c6528b5d78594283dfdd0918efd53eb10f351fc8103d9c4b4",
+        "rawSha256": "8a996f12117fd19c2b193542815bb23721f295dde95012575e6eeb483c31c5b4",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 74269,
+        "reactions": 2980,
+        "comments": 96,
+        "shares": 2584,
+        "saves": 471,
+        "rawIdentical": true,
+        "matchedRows": 38,
+        "matchedNetViewsGain": 0,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Read current Command, current methods and applicable policy; verified native run identity and Calendar instance, CAS claim, prior source SHA and current exact private text/readback. No active improvement change; no independent PASS claimed."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE claim persists; no duplicate.",
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker ingestion, independent delivery acceptance, native Facebook advertising suspension and original coordinator recovery remain unverified."
+      ],
+      "nextCondition": "Existing owners reconcile original receipts and independent cadence review; preserve holds.",
+      "improvementFinding": "Fresh Metricool documentation December17 confirms nightly sync; same raw source after last refresh. Prior hash failure prevented by known-vector self-test and prior raw hash check before any provider effects. First diagnostic output was truncated; subsequent projections narrowed. No config change.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-084700",
+        "delivery": "PENDING"
+      }
     }
   },
   "dispatches": {
