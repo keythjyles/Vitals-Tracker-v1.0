@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1419,
+  "revision": 1420,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48616,7 +48616,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "626617f6-698c-8324-b77e-7ea84c7e10f2",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T07:45:15.677Z",
       "claimTimeBasis": "Authenticated current board observation lower bound; commit authoritative",
       "leaseUntil": "2026-12-21T08:05:15.677Z",
@@ -48633,7 +48633,52 @@
         "complete": true,
         "ownExactInstanceRead": true
       },
-      "scope": "Existing role04 production support only; preserve original ownership and all holds."
+      "scope": "Existing role04 production support only; preserve original ownership and all holds.",
+      "completedAt": "2026-12-21T07:45:15.677Z",
+      "completionTimeBasis": "Authenticated current board observation lower bound; closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current queue four corrections, one blocked, zero independently cleared. Original private export and recipient download unavailable; independent reviewer paused. No unauthorized rerender or duplicate dispatch.",
+      "boardRead": {
+        "commit": "c563b74fbefee1e100a0dcddd05fc4d9840b139f",
+        "runId": 50753839015,
+        "jobId": 156616742872,
+        "rev": "016631ff89820dd0000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261221T074200Z",
+        "commit": "96c01405702f8836d05b1181c9e54ecf2f9fd221",
+        "requestBlob": "78da896ead7cdc20457c25f993fb7893a372c6dc",
+        "requestReadbackVerified": true,
+        "delivery": "PENDING_READBACK_DO_NOT_RESUBMIT"
+      },
+      "priorReceipt": {
+        "commit": "e2b32aaea944755f01c379224832cc90ecd30a0f",
+        "jobId": 156591573204,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T06:48:53.015Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Applied exact delivery and independent review gates; no completion claimed."
+      },
+      "improvementObservation": "Recovered from grouped output and repeated string enumeration truncation; exact marker and bounded scalar projections of 973946-char log. No rollout; independent review pending.",
+      "nextCondition": "Original authorized private export, creator corrections, tested recipient download and independent AV review; preserve original coordinator recovery barrier.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
@@ -57120,7 +57165,7 @@
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
     "recovery": "2026-12-16T02:33:49Z",
-    "turkey": "2026-12-21T06:44:30Z",
+    "turkey": "2026-12-21T07:43:38Z",
     "resources": "2026-12-14T17:18:50Z",
     "distribution": "2026-12-21T07:37:29.525Z",
     "catalog": "2026-12-16T00:38:15Z",
