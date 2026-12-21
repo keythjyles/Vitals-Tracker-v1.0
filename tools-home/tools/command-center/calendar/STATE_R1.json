@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1472,
+  "revision": 1473,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50308,7 +50308,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T17:40:33.983Z",
       "claimTimeBasis": "Authenticated current board observation lower bound; commit authoritative",
       "leaseUntil": "2026-12-21T18:00:33.983Z",
@@ -50327,7 +50327,46 @@
         "nextPageToken": null
       },
       "scope": "Existing role04 bounded production support only; all existing holds preserved.",
-      "rollback": "Preserve claim and reconcile actual effects; no history deletion."
+      "rollback": "Preserve claim and reconcile actual effects; no history deletion.",
+      "completedAt": "2026-12-21T17:40:33.983Z",
+      "completionTimeBasis": "Latest authenticated board observation lower bound; closure commit authoritative, exact completion time unobserved",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Exact current Command production.work has four CORRECTIONS and one BLOCKED; designated independent reviewer and original production owner are PAUSED. Strong Enough R3 owner-rejected artifact remains protected. Current Drive upload_file consumes a connector file_uri, not local bytes; original authorized export bridge is not established. No new corrected artifact, tested recipient download or independent AV/crop acceptance. No rerender, duplicate upload, provider submission or review claim.",
+      "boardRead": {
+        "commit": "feeb55103c81ad4e93d4666b68cda88459582809",
+        "runId": 50860325950,
+        "jobId": 156980448014,
+        "rev": "01663282aa1fa6f0000000338214c31",
+        "verified": true
+      },
+      "priorReceipt": {
+        "commit": "058866d2619a6278a66e3866ff2a00cfc5d1c4f6",
+        "jobId": 156942143491,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T16:44:45.925Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Read current method definitions and applicable delivery, lineage, cover and approval requirements. Applied no-delivery/no-review-completion guard; no artifact method use claimed."
+      },
+      "improvementObservation": "Grouped first read exceeded 21342 tokens and truncated; re-read bounded projections. Parsed exact 976163-character workflow log by matching one JSON marker, using typed shape checks and bounded excerpts. Native Automations get own and coordinator returned pre-invocation HTTP404 Action not found; unresolved existing coordinator RECONCILE barrier preserved. No independent review or rollout. Shared operations doc read succeeded. Public DadX search returned no matches and direct URL unavailable in this tool; not outage proof.",
+      "nextCondition": "Original authorized implementation or demonstrated role04 private export route delivers corrected saved 22149 recipe and R127 cover/package into existing family, verifies recipient download and obtains actual independent AV/crop review through designated or authorized replacement. Preserve existing coordinator RECONCILE barrier; no duplicate dispatch.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      },
+      "checkinEvent": "gs04-checkin-20261221T173909Z"
     }
   },
   "dispatches": {
