@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1504,
+  "revision": 1505,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51313,7 +51313,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "974d68e6-9e54-8324-903b-878d44456c31",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T22:49:41.495Z",
       "leaseUntil": "2026-12-21T23:09:41.495Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -51350,7 +51350,49 @@
         ],
         "status": "INTENT_SAVED"
       },
-      "rollback": "Retain claim; reconcile same intent before retry."
+      "rollback": "Retain claim; reconcile same intent before retry.",
+      "completedAt": "2026-12-21T22:49:55.025Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1J46aD-1wOFOkRpVDPEqa6XnFGSU0oFMLtWR5TpJ9BVc",
+        "title": "GS05 private Metricool source 20261221T224627891Z",
+        "observedAt": "2026-12-21T22:49:48.773Z",
+        "sha256": "0bd97c0ed2f41a853627c2a3bf664978f0edcea237d150a93cb5794c00cebead",
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "bytes": 627,
+        "queryCount": 1,
+        "revision": "AIABs5_o_tOWw09FL8N-_uU5gsLKx7X-Le7mL-j56vSRQs_kVXAeuHBn5j5n25Fyux7TvtGSfPSV4bCTXDLzM1c-U-whkKZ5LeV3pVzSFQM",
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true
+      },
+      "performance": {
+        "rows": 0,
+        "rawIdentical": true,
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "actualAudienceVelocity": null
+      },
+      "effects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Instagram empty response; prior valid baseline retained. Tracker ingestion, native ad-stop and original coordinator recovery remain unverified.",
+      "nextAction": "Preserve previous baseline, reconcile exact source receipt and intake; no reconnect or replacement dispatch.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "actualUse": "Fresh Calendar and Command, CAS claim, hash known vector and previous raw digest, private folder preflight, bounded source query and readback.",
+        "defect": "Combined diagnostics initially exceeded output cap; bounded projections corrected retrieval."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-214700",
+        "delivery": "PENDING"
+      }
     }
   },
   "dispatches": {
