@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1496,
+  "revision": 1497,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50968,7 +50968,7 @@
       "checkinEvent": "gs04-checkin-20261221T194341Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T20:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-203700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -50989,7 +50989,46 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring and recovery; no unapproved mutations."
+      "scope": "Read-only release monitoring and recovery; no unapproved mutations.",
+      "completedAt": "2026-12-21T20:43:24.158369Z",
+      "reconciledAt": "2026-12-21T21:41:58Z",
+      "result": "Original completed run and exact PUSH check-in verified; accessible queue monitoring completed; native engagement and independent review blocked.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-203700",
+          "commit": "84124be1f70be29fa084e5f64b2c963224dc0705",
+          "workflowRun": 50894680981,
+          "job": 157099652214,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T20:43:35.520Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original claim reconciled; fresh eligible slot only."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-21T20:47:00.000Z": {
       "claimId": "gs05-calendar-20261221-204700",
