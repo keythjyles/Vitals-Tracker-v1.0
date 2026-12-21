@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1362,
+  "revision": 1363,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54104,6 +54104,66 @@
       },
       "improvement": "No active change observed. Existing coordinator receipt recovery and deduplication/targeted retrieval proposal remains priority. No competing rollout; recommend same-blob compact blocker reference and measurement of actual transferred bytes, avoid needless rereads; GitHub https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api. Independent acceptance and savings unverified.",
       "rollback": "Remove only this exact note by reference/nativeRunId with fresh CAS; preserve concurrent changes."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T001852Z",
+      "at": "2026-12-21T00:18:52Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "67f4756b-7758-8327-97ef-2da2ba632f4f",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "cd3f63e77133760a4d65575fe08e4f597440ecc2",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "domains": 5,
+        "matches": 79,
+        "semanticPass": 79,
+        "pages": 5,
+        "scanFrom": "2026-12-12T06:00:00Z",
+        "scanThrough": "2026-12-21T00:18:52Z",
+        "latestElapsedResourceSlot": "2026-12-20T23:23:26Z",
+        "heldLaterSlots": 151,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Prior measured hash matched fresh blob; not recalculated"
+      },
+      "methods": {
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "version": "1.1.0",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Prior measured hash matched fresh blob; not recalculated; canonical context unverified"
+      },
+      "actualUse": "Current policy and four methods fetched; applied no replay, exact approval and Shopify-only link scope. No production or provider action.",
+      "coordinator": {
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "completedAt": "2026-12-20T14:18:29.446740Z",
+        "status": "Stale >75m; original recovery RECONCILE; no dispatch or acknowledgment."
+      },
+      "engineering": {
+        "nativeRunId": "d1425e43-54b4-8324-9252-4d053941d59e",
+        "completedAt": "2026-12-20T23:34:06.851002Z",
+        "result": "Independent report confirms receipt barrier, prior checkpoint persisted and delivery queued."
+      },
+      "privateOps": "Actual shared doc read 1533293 text chars; references do not resolve original effect journal. Direct public Command web open unavailable.",
+      "watchdog": "DadX ledger historical critical gates; last coordinator record Dec14 30 active/4 draft, public readback 30; funding/payment/shipping not reverified. Commercial 34 prospect preparation documented; native monitoring/portfolio gaps retained. No repeated escalation.",
+      "efficiency": {
+        "ledgerChars": 2823659,
+        "priorOwnNotes": 73,
+        "priorOwnNotesCompactChars": 259069,
+        "finishedChecks": 24,
+        "noUpdate": 0,
+        "elapsedSeconds": 4094.781,
+        "duplicateNativeRunIds": 0,
+        "newExpenditure": 0,
+        "newOwnerInterventions": 0,
+        "billing": "UNKNOWN",
+        "actualUse": "Calendar event search 79/79; peek 3/3; repeated full state read remains overhead."
+      },
+      "improvement": "No active change observed at improvement rev270; existing coordinator dedup/targeted retrieval proposal pending. Prioritize receipt recovery; no competing rollout. Preserve rollback baseline blob cd3f63e77133760a4d65575fe08e4f597440ecc2; rollback only own appended note with fresh CAS if necessary."
     }
   ],
   "targetDispatches": {
