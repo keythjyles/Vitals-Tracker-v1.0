@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1441,
+  "revision": 1442,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -49339,7 +49339,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "7ca4a28c-006c-8328-a6cb-eb3e44d49176",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T11:53:10.949Z",
       "leaseUntil": "2026-12-21T12:13:10.949Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -49373,10 +49373,69 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "RESERVED",
-        "scope": "IG only; FB separate collector; routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only; FB separate collector; routine YT/TT held",
+        "documentId": "1M-NtUtj_aW9iJFEzNmvek9iVsYnErK4ha6zGusK1Xhk"
       },
-      "rollback": "Preserve original claim; reconcile exact native effects before retry."
+      "rollback": "Preserve original claim; reconcile exact native effects before retry.",
+      "completedAt": "2026-12-21T11:54:33.227Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1M-NtUtj_aW9iJFEzNmvek9iVsYnErK4ha6zGusK1Xhk",
+        "title": "GS05 private Metricool source 20261221T115050988Z",
+        "revision": "AIABs5-ziiHx80NHUCfMaBcHurAietsZbyWGPoaWHlJaDyi_3_RTwGOnzAnzlp9f6W0dh6JLOEvzr39DhQFOd2EF2axsYOpdI4oxQowSZhg",
+        "observedAt": "2026-12-21T11:53:57.616Z",
+        "bytes": 15709,
+        "sha256": "94b2ab1af9167b5961c7df3e8a5fc650a371e8c9d9d0c9183e97941c57adce87",
+        "rawSha256": "8a996f12117fd19c2b193542815bb23721f295dde95012575e6eeb483c31c5b4",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 74269,
+        "reactions": 2980,
+        "comments": 96,
+        "shares": 2584,
+        "saves": 471,
+        "rawIdentical": true,
+        "matchedRows": 38,
+        "matchedNetViewsGain": 0,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Read authenticated Command current policy/catalog, current calendar live instance and CAS; independently reread prior exact source hash before provider query, verified new source native exact text and sole-owner/direct-parent; no assigned independent candidate."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE claim persists; no duplicate.",
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker ingestion, independent delivery acceptance, native Facebook advertising suspension and original coordinator recovery remain unverified."
+      ],
+      "nextCondition": "Existing owners reconcile original receipts and independent cadence review; no new release or spend authority.",
+      "improvementFinding": "Prior SHA timing defect corrected: known-vector self-test and prior exact raw-source digest passed before provider effects. Oversized initial multi-file diagnostic output truncated; bounded typed projections subsequently used. Board job logs queried before completion returned 404 BlobNotFound; exact same job after completion succeeded. Wait for actual job completion before reading logs. Metricool Dec17 public documentation confirms early morning daily sync; hourly historical source again identical. No configuration change or new owner work.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-114700",
+        "delivery": "PENDING"
+      }
     }
   },
   "dispatches": {
