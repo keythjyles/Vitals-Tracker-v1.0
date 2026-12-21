@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1404,
+  "revision": 1405,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48022,7 +48022,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "77e7c474-8e1c-8324-abb0-c605a3c62753",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T05:41:20.734Z",
       "leaseUntil": "2026-12-21T06:01:20.734Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261220",
@@ -48038,7 +48038,51 @@
         "complete": true,
         "ownExactInstanceRead": true
       },
-      "scope": "Existing GS04 production support only, preserve original owners, stops, approvals and no-spend restrictions."
+      "scope": "Existing GS04 production support only, preserve original owners, stops, approvals and no-spend restrictions.",
+      "completedAt": "2026-12-21T05:41:20.734Z",
+      "completionTimeBasis": "Authenticated board observation lower bound; actual closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current queue four corrections, one blocked, zero independently cleared. No new verified private export capability or recipient download; original independent review required. No duplicate dispatch.",
+      "boardRead": {
+        "commit": "5d0610d2762f7bf7d3b33eb93128bd2291adecc4",
+        "runId": 50737057375,
+        "jobId": 156563693086,
+        "rev": "016631e2ebf55f20000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261221T044200Z",
+        "commit": "9891460c34ace543b8e92985f8cc0f003bd84d90",
+        "requestBlob": "67c4b2379d8c196ba18cff1a80d1f69c9958206b",
+        "requestReadbackVerified": true,
+        "delivery": "PENDING_READBACK_DO_NOT_RESUBMIT"
+      },
+      "priorReceipt": {
+        "commit": "f70b8902eedfe6f457bcfb1fa0be10683f9b4091",
+        "jobId": 156542112662,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T04:44:56.827Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "actualUse": "Applied exact delivery and review gates; no completion claimed."
+      },
+      "improvementObservation": "Grouped output truncation; bounded marker extraction of 977226-character log. Initial check-in creation 409 concurrent branch movement; verified exact path 404, retried same request ID successfully. No rollout; independent review pending.",
+      "nextCondition": "Reconcile exact check-in PUSH receipt; resume only on verified original export binding and creator corrections, tested download and independent review. Preserve all holds and original recovery barrier.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
