@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1386,
+  "revision": 1387,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55171,6 +55171,66 @@
         "actualUse": "10/10 current-day instances, five searches unchanged; 69 fewer instances versus historical 79 (different coverage). Full state and private doc reads still costly. Coordinator independently reports prior metrics."
       },
       "improvement": "Improvement revision 270 activeChange null. Prioritize same original receipt recovery using exact provider file/folder IDs and paginated lookup where available; no competing rollout. Coordinator owns compact reference/dedup proposal; independent acceptance pending. Public guidance https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api and https://developers.google.com/workspace/calendar/api/guides/sync; connector does not expose syncToken. Rollback only this note with fresh CAS; preserve all other records."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T031851Z",
+      "at": "2026-12-21T03:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "2c04d7b3-5ebc-8327-9891-79322f199b24",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "840a6a673a6175e65e3305bab92a62c3ef0b34f2",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "matches": 10,
+        "semanticPass": 10,
+        "scanFrom": "2026-12-20T06:00:00Z",
+        "scanThrough": "2026-12-21T03:18:51Z",
+        "latestElapsedResourceSlot": "2026-12-21T02:23:26Z",
+        "heldLaterSlots": 154,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current day only; historical/dated backlog preserved. search returned blank descriptions; search_events returned 10/10 exact semantic matches. Prefer latter; one own exact read_event confirmed. Avoid redundant search calls."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Fresh blob matched prior measured hash; not recalculated."
+      },
+      "methods": {
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "version": "1.1.0",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Prior measured hash matched fresh catalog blob; not recalculated.",
+        "readmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f"
+      },
+      "actualUse": "Read current method guide/catalog and source files; applied no-replay, exact scope and evidence rules. No media completion or method adoption beyond bounded check claimed. Direct public Command endpoint not accessible via web read.",
+      "coordinator": {
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "completedAt": "2026-12-21T02:12:14.249796Z",
+        "status": "Existing actual completed run within 75 minutes at observation; prior Resource findings acknowledged. No new dispatch. Current checkpoint uptake unverified."
+      },
+      "independent": {
+        "distribution": "ee459764-42c8-832a-83a9-a1a3239093b7 completed 02:40:12Z: 15/15 corrected drafts, 31 held destinations, 0 enabled; native Facebook community blocked. No live history correction or publication. Redundant scheduler queries and incorrect mailbox lookup corrected by Distribution.",
+        "engineering": "d158e6c3-4d80-8324-bd4a-887eb4b82c89 completed 02:33:17Z: separate original claim barrier holds 99 slots; Ovation 14 files recovered, source provenance pending. Oversized diagnostic projections/JSON extraction corrected by Engineering."
+      },
+      "privateOps": "1533293 chars/1965 paragraphs; original claim matches recovery notes only. Exact references searched in both connected Gmail accounts: zero matching IDs; no complete original effects journal recovered. No authenticated Gemini browser/task tool exposed.",
+      "watchdog": "Fresh Shopify exact 34 total, 30 ACTIVE/4 DRAFT, no next page. Inventory confirms prior count; payment, fulfillment funding and shipping acceptance unverified. Commercial ledger 34 qualified prospects, M1/M3/M4 critical gaps and existing escalations retained; M2 prepared only. No new authorization card inferred.",
+      "efficiency": {
+        "ledgerChars": 2879266,
+        "finishedChecks": 24,
+        "elapsedSeconds": 4165.373,
+        "noUpdate": 0,
+        "duplicateNativeRunIds": 0,
+        "newOwnerRequests": 0,
+        "newExpenditureInitiated": 0,
+        "actualOwnerInterventions": "UNKNOWN",
+        "billing": "UNKNOWN",
+        "actualUse": "Five unnecessary initial search calls returned empty descriptions, corrected via five search_events calls and own detail read; use search_events directly for later contract checks. This run did not measure net credit savings."
+      },
+      "improvement": "Improvement revision270 activeChange null; existing receipt recovery and coordinator compact reference/dedup proposal remain priority. Prefer exact targeted lookups; do not rerun original effects. Public GitHub conditional retrieval guidance https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api. No competing rollout. Rollback only this note via fresh CAS, preserve concurrent records."
     }
   ],
   "targetDispatches": {
