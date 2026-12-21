@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1371,
+  "revision": 1372,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46921,7 +46921,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "650a5445-9378-8324-bb8a-42e7b7778474",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T01:45:32.217Z",
       "leaseUntil": "2026-12-21T02:05:32.217Z",
       "providerEventId": "a39a03a3b0724a82ba04d409334c7489_20261220",
@@ -46943,7 +46943,48 @@
         "count": 1,
         "reason": "Latest elapsed hourly routine slot."
       },
-      "scope": "Existing GS04 production support; preserve all approvals, original owners, stops and no-spend holds."
+      "scope": "Existing GS04 production support; preserve all approvals, original owners, stops and no-spend holds.",
+      "completedAt": "2026-12-21T01:45:32.217Z",
+      "completionTimeBasis": "authenticated read lower bound; closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Authenticated queue unchanged: four corrections, one blocked, zero cleared; original private export/file_uri, actual recipient download and independent AV review not established. Creator blocked and reviewer paused. Original coordinator RECONCILE retained; no dispatch or media changes.",
+      "boardRead": {
+        "eventId": "gs04-read-20261221T014339Z",
+        "commit": "9688a0ed3b3830ae6a47b83db78ea0d2453d9306",
+        "runId": 50709512923,
+        "jobId": 156476631981,
+        "rev": "016631afb7f72270000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261221T014200Z",
+        "commit": "2cce4c308c95ada8e0e92e799f50822bad563c95",
+        "requestReadbackVerified": true,
+        "runId": 50709743179,
+        "jobId": 156477430159,
+        "delivery": "PENDING_READBACK_DO_NOT_RESUBMIT"
+      },
+      "priorReceipt": {
+        "eventId": "gs04-checkin-20261221T003755Z",
+        "commit": "f3bc53bdcd91f18b80a31dd39c64278880980f3a",
+        "jobId": 156454166721,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T00:41:03.529Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Exact delivery/independent review gates, no media completion."
+      },
+      "improvementObservation": "Grouped diagnostic truncation, get 404 recovered by peek, early log BlobNotFound recovered via bounded exact extraction of 975045-character log; independent existing review pending, no rollout.",
+      "nextAction": "Only resume authorized source export and actual recipient download when binding established; exact independent review. No duplicate coordinator dispatch."
     }
   },
   "dispatches": {
