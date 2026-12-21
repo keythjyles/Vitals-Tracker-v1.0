@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1511,
+  "revision": 1512,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51519,7 +51519,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "c94bfcf9-5da0-8324-a92f-2a3918571dc4",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T23:50:48.023Z",
       "leaseUntil": "2026-12-22T00:10:48.023Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -51556,9 +51556,75 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "PARTIAL_SOURCE_PRESERVED_EMPTY",
+        "documentId": "1IBPrNHqiQCSLAC60HdPkJPjVuLp6wnEghUT9vlxmtZo"
       },
-      "rollback": "Retain exact claim and reconcile original effect receipts; no replacement ID."
+      "rollback": "Retain exact claim and reconcile original effect receipts; no replacement ID.",
+      "completedAt": "2026-12-21T23:52:06.021Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1IBPrNHqiQCSLAC60HdPkJPjVuLp6wnEghUT9vlxmtZo",
+        "title": "GS05 private Metricool source 20261221T234733491Z",
+        "revision": "AIABs5_YNw67k0FchdRAUs0FH3mCFB6S4j6Dt_wOqwMN7hBJiLH58tyxPphz6K5YtnLmeoMiOHEc_AytCXOO-NMtznKWKqEom8HYa9-wI48",
+        "observedAt": "2026-12-21T23:51:26.425Z",
+        "bytes": 627,
+        "sha256": "dce9d980d1bba781a0bd38fa59b80fa7f446863d0aed80d8e2acad8d706829e7",
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "rawIdentical": true,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 1
+      },
+      "performance": {
+        "rows": 0,
+        "actualAudienceVelocity": null,
+        "priorValidRows": 38,
+        "priorValidOrganicViews": 74269,
+        "priorValidInteractions": 6131
+      },
+      "effects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Identical empty Instagram response; account-specific recovery, tracker ingestion, independent delivery, native ad-stop verification and original coordinator RECONCILE remain unresolved.",
+      "nextAction": "Retain last valid baseline; reconcile actual source connection and intake under original ownership, no duplicate alert or unauthorized reconnect.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Current policy/catalog via Command fallback; live Calendar and SHA claim verified, known-vector and both preceding source digests passed; one private observation exact text/owner/parent readback. No PASS or rollout.",
+        "defects": [
+          {
+            "effect": "Combined read output truncated; bounded field extraction corrected.",
+            "prevention": "Project typed fields and lengths before emitting results."
+          },
+          {
+            "effect": "Automation get action 404; peek returned actual native run.",
+            "prevention": "Use supported read-only peek; no replacement dispatch."
+          },
+          {
+            "effect": "Workflow logs temporarily missing before job completion.",
+            "prevention": "Reconcile same PUSH job and read after completed; no new request."
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorNativeRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "originalState": "RECONCILE",
+        "dispatch": "Not attempted; original uncertainty barrier retained."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-234700",
+        "delivery": "PENDING",
+        "previousReceipt": "gs05-calendar-checkin-20261221-214700 verified on current board"
+      }
     }
   },
   "dispatches": {
