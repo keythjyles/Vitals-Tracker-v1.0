@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1398,
+  "revision": 1399,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47800,7 +47800,7 @@
       "claimId": "gs05-calendar-20261221-044700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T04:48:13.729Z",
       "claimTimeBasis": "Authenticated board read timestamp lower bound",
       "leaseUntil": "2026-12-21T05:08:13.729Z",
@@ -47836,10 +47836,71 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "IG only, FB separate collector, routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only, FB separate collector, routine YT/TT held",
+        "documentId": "1zNJRwCyCW4NOnDqR7HDWoXiq3KPRAfMEtbo3u-LM-tc"
       },
-      "rollback": "Reconcile original effects, no replay."
+      "rollback": "Reconcile original effects, no replay.",
+      "completedAt": "2026-12-21T04:51:18.319Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1zNJRwCyCW4NOnDqR7HDWoXiq3KPRAfMEtbo3u-LM-tc",
+        "title": "GS05 private Metricool source 20261221T044706000Z",
+        "revision": "AIABs5-9lncTRhDfxRVZ-hHnlOOGyhxabHjoqtCePqEl1TnKvSwKIacZvYXGCOabp5aPs0tlfe8v1ZKuulwvtHZJEh22FTA1hY4IrKWPLtY",
+        "observedAt": "2026-12-21T04:49:52.273Z",
+        "bytes": 15793,
+        "sha256": "665b6631bbe501eef443c5c74b3c1d15e14c722b546a9d8379006af971c5634f",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true,
+        "startPrecision": "Runtime supplied seconds; milliseconds not independently known."
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current board/policy/catalog, live event, exact CAS claim and private source readback; no new assigned candidate."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery remains unresolved; no duplicate dispatch.",
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker intake, independent delivery acceptance, native ad stop and original coordinator recovery unverified."
+      ],
+      "nextCondition": "Existing owners reconcile original receipts and cadence review; no replay.",
+      "improvementFinding": "Reproduced excessive output and SHA helper const reassignment after provider effects. Recovered exact existing title and parent, canonical text and SHA test; no replay. Test hash before any effect and bound projections. Daily sync documented https://help.metricool.com/historical-data-available-5zavf. No configuration change.",
+      "boardRequests": {
+        "delivery": "PENDING_ORIGINAL_REQUEST",
+        "checkinEvent": "gs05-calendar-checkin-20261221-044700",
+        "checkinCommit": "812fb71c94ad94a079a2ca71c5df8f035f63b930",
+        "checkinRun": 50730919247,
+        "checkinJob": 156544416331
+      }
     }
   },
   "dispatches": {
