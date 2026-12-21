@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1448,
+  "revision": 1449,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -49616,7 +49616,7 @@
       "claimId": "gs05-calendar-20261221-124700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T12:52:21.038Z",
       "leaseUntil": "2026-12-21T13:12:21.038Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -49651,10 +49651,70 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "CLAIMED",
-        "scope": "IG only; FB separate collector; routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only; FB separate collector; routine YT/TT held",
+        "documentId": "1RDHM8nnPhBUjz1U3o8Rhb-AliH4TQpNPonML35nFKM4"
       },
-      "rollback": "Retain original claim and reconcile actual provider effects before retry."
+      "rollback": "Retain original claim and reconcile actual provider effects before retry.",
+      "completedAt": "2026-12-21T12:52:38.266Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1RDHM8nnPhBUjz1U3o8Rhb-AliH4TQpNPonML35nFKM4",
+        "title": "GS05 private Metricool source 20261221T124830000Z",
+        "revision": "AIABs5_mqipkPxKdpvmGrknRK75UovFlZow2a8y0hBjwGuZM66UXV_aat5fx3cHYaR12jnNWsf46f08VYm1BNw0AQoI_SPd9aC-VQFsV2Is",
+        "observedAt": "2026-12-21T12:52:31.520Z",
+        "bytes": 15709,
+        "sha256": "131596227d1e36567b893bbb9f84807930f3657efab2fa2def8ac4f874456ee5",
+        "rawSha256": "8a996f12117fd19c2b193542815bb23721f295dde95012575e6eeb483c31c5b4",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true,
+        "startPrecision": "Runtime supplied seconds; milliseconds unknown."
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 74269,
+        "reactions": 2980,
+        "comments": 96,
+        "shares": 2584,
+        "saves": 471,
+        "rawIdentical": true,
+        "matchedRows": 38,
+        "matchedNetViewsGain": 0,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current authenticated policy/catalog, actual calendar claim, prior SHA test before query and exact private readback attempted. No assigned independent review."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE unresolved, native coordinator run unchanged",
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker ingestion, independent delivery acceptance, native Facebook ad suspension and original coordinator recovery remain unverified."
+      ],
+      "nextCondition": "Original owners reconcile exact receipts; preserve prior effects, no repeat; cadence review remains pending.",
+      "improvementFinding": "Oversized diagnostic recurred when enumerating board instructions string; replace with typeof and length guard and bounded arrays. SHA known vector and prior raw digest passed before effects. Metricool current Dec17 daily sync documentation corroborates historical refresh only. Prior Command check-in exact receipt observed in new board read. No configuration change.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-124700",
+        "delivery": "PENDING"
+      }
     }
   },
   "dispatches": {
