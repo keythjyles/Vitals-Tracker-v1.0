@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1444,
+  "revision": 1445,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -49438,7 +49438,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T12:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-123700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -49472,7 +49472,79 @@
       "boardRead": {
         "commit": "3a2205f7ed754ecabe7e2d2a9383decab70d6598",
         "job": 156779554946
-      }
+      },
+      "completedAt": "2026-12-21T12:41:49.025Z",
+      "completionTimeBasis": "Verified matching Command saved check-in timestamp",
+      "result": "Accessible distribution monitoring completed; no new business mutations. Native Facebook community and historical edit controls and independent email reviews remain blocked.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156779554946,
+          "checkin": {
+            "eventId": "distribution-checkin-20261221-123700",
+            "commit": "a5147ec50c88b90c6ebb15764cae03217cc08d98",
+            "workflowRun": 50802884421,
+            "job": 156781320180,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-21T12:41:49.025Z"
+          }
+        }
+      },
+      "policy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "canonicalBlob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "improvementRevision": 270,
+        "rollout": "NONE"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "recovery": {
+        "coordinatorEnabled": true,
+        "lastCompleted": "2026-12-21T02:12:14.249796Z",
+        "priorOccurrenceState": "RECONCILE",
+        "dispatched": false
+      },
+      "blockers": [
+        "Native FB community/FB IG TT edit and CUA bindings absent; IG comment list read-only",
+        "Independent exact email review pending",
+        "Historical Shopify correction and release approval reconciliation pending",
+        "Original coordinator recovery RECONCILE"
+      ],
+      "nextCondition": "Preserve existing review and release holds; continue with changed native access or review evidence; no duplicate sends.",
+      "improvementFinding": "Oversized diagnostic projection caused truncation and repeat reads; corrected with bounded typed projections. Original pending check-in recovered by exact request-directory commit and completed PUSH job. No independent candidate or rollout; cost savings unknown."
     }
   },
   "dispatches": {
