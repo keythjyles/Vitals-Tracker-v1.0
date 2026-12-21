@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1463,
+  "revision": 1464,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50067,7 +50067,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T15:44:40.195Z",
       "claimTimeBasis": "Authenticated current board observation lower bound; commit authoritative",
       "leaseUntil": "2026-12-21T16:04:40.195Z",
@@ -50089,7 +50089,46 @@
         ]
       },
       "scope": "Existing role04 bounded production support; preserve all holds and ownership.",
-      "rollback": "Preserve original claim and reconcile effects; do not delete history."
+      "rollback": "Preserve original claim and reconcile effects; do not delete history.",
+      "completedAt": "2026-12-21T15:44:40.195Z",
+      "completionTimeBasis": "Latest authenticated board observation lower bound; closure commit authoritative, exact completion wall clock not observed",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current production.work: four CORRECTIONS, one BLOCKED, zero independently cleared. Existing owner-rejected Strong Enough R3 canonical artifact preserved. Current Drive upload_file contract consumes connector file_uri only; no supported local-byte output bridge established. Designated reviewer PAUSED. No rerender, new upload, independent PASS or release.",
+      "boardRead": {
+        "commit": "fb1df88b5b95611ad8fa794fffda4501be6ddfee",
+        "runId": 50837415431,
+        "jobId": 156900399146,
+        "rev": "0166326a37998620000000338214c31",
+        "verified": true
+      },
+      "priorReceipt": {
+        "commit": "06ece71336965d22022864d07f9b0a52f180473e",
+        "jobId": 156859128319,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T14:45:17.420Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Read current applicable method files, use exact family/recipe, recipient-download and independent review gates; no delivered media claim."
+      },
+      "improvementObservation": "Grouped policy reads exceeded 28292 tokens and truncated; bounded typed projections recovered actual 976039-character Command log and verified exact marker/path. New native Automations get coordinator attempted and returned HTTP404 Action not found prior to invocation; coordinator run-state not verified. Existing recovery RECONCILE barrier independently prohibits dispatch. Improvement rev270 activeChange null; report observation through own checkpoint; no permanent configuration or independent review.",
+      "nextCondition": "Existing authorized creator or demonstrated role04 private local-byte-to-file_uri bridge delivers saved 22149 recipe and R127 package, verifies recipient download and obtains designated independent AV/crop review or authorized replacement. Reconcile existing coordinator barrier through original actor; no duplicate dispatch. DadX public search empty and direct access unavailable, not outage proof.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      },
+      "checkinEvent": "gs04-checkin-20261221T154314Z"
     }
   },
   "dispatches": {
