@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1460,
+  "revision": 1461,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58580,6 +58580,96 @@
         "limitation": "Repeated full-state/registry fetches and oversized diagnostic output occurred; avoid in future. Calendar direct search avoided five extra calls vs last run."
       },
       "improvement": "Existing receipt recovery first; compact revision-bound active-claims projection with exact history/receipt equivalence, independent reviewer and rollback next. No new candidate or rollout; original barriers retained. Current GitHub conditional-read guidance consulted. Baseline blob is rollback reference."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T151850Z",
+      "at": "2026-12-21T15:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "98871e6e-30b8-8323-a5bb-231b3e44fe7e",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "8441d547d1dd4df8989f6b8ded4e0dccaf204dae",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 9,
+        "searchCalls": 5,
+        "extraCalendarCalls": 4,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-21T15:18:50Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T14:23:26Z",
+        "heldLaterSlots": 166,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Bounded current-day health, not full historical backlog; search omitted descriptions; four batched details returned nine exact semantic matches. No later claim."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "bytes": 97590,
+        "hashBasis": "Fresh local SHA256 of exact retrieved UTF8, checked against standard abc vector and previous recorded digest."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "bytes": 17197,
+        "hashBasis": "Fresh raw file digest; not live board canonical catalog hash.",
+        "actualUse": "Read guide/catalog, four media methods and family/download/sign-in supplements. Applied original-effect reconciliation and completion/receipt distinction; no actual media delivery or release."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "status": "completed",
+        "dailyClaim": "BLOCKED",
+        "dispatch": "none; original recovery RECONCILE retained; coordinator recently completed, no duplicate invocation"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "priority": "GS-IMPROVE-RESOURCE-RECEIPT-RECOVERY; original effect journal missing in current private document, no new external evidence sufficient to clear claim. Next compact revision-bound active-claims index; current documented search_events with timezone rather than search plus batch details. No competing rollout.",
+        "independentEvidence": "Engineering actual completed run 6177ff67-b204-8320-b102-0e9916a67272 confirms excessive diagnostic retrieval and own reconciliation barrier; Distribution e2d5889b-ad9c-8326-8b99-1b85d14419fa confirms receipt marker correction, no new release and 15 held drafts/31 destinations. Not independent acceptance of a new repair.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4229.803,
+        "duplicateNativeRunIds": 0,
+        "ledgerCharsBefore": 3063474,
+        "privateDocExtractChars": 1535257,
+        "shopifyActive": 30,
+        "shopifyDraft": 4,
+        "shopifyUniqueIds": 34,
+        "shopifyHasNextPage": false,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Public Command endpoint inaccessible in this run; no live attestation.",
+        "Multiple full-state reads and initial oversized output occurred; no reduction in ledger retrieval verified.",
+        "Current-day scan only; no full historical backlog certification.",
+        "No authenticated Gemini browser capability exposed in this execution; not attempted due to claim barrier.",
+        "Original receipt not recovered; no new claim, cursor advance or replay. Payment/fulfillment readiness unverified.",
+        "Current owner cancellations for KeythChat and weekly care paperwork respected; no related work or restart."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "8441d547d1dd4df8989f6b8ded4e0dccaf204dae",
+        "scope": "Remove only this exact note with fresh SHA after comparing current note and preserving all sibling writes; do not revert whole historical ledger."
+      }
     }
   ],
   "targetDispatches": {
