@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1424,
+  "revision": 1425,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56942,6 +56942,73 @@
         "actualUse": "Eight matches from five searches, no extra detail calls; prior ten-call regression avoided. Repeated full-state retrieval and oversized projections remain avoidable cost; current response filtering does not reduce upstream retrieval."
       },
       "improvement": "Existing coordinator first reconcile exact original effect receipts, then review compact claims index and revision-addressed history; current revision270 activeChange null. GitHub public guidance rechecked Dec21 https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api ; no new rollout. Rollback own note only via fresh CAS preserving concurrent work."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T091850Z",
+      "at": "2026-12-21T09:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a8dfcd5e-d0b0-8327-b0fc-fee3413ea8fa",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "dbde2ca5136e593f6a91c7bf58612cfa727c7506",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "matches": 9,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-21T09:18:50Z",
+        "latestElapsedResourceSlot": "2026-12-21T08:23:26.000Z",
+        "heldLaterSlots": 160,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current-day bounded health read, not full historical scan; all pages returned, 9/9 engine/action/runner matches, prior effect unknown."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Current blob identical to preceding freshly hashed checkpoint; SHA256 not recomputed this run."
+      },
+      "methods": {
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "version": "1.1.0",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Unchanged blob from prior raw SHA256; no fresh SHA256.",
+        "actualUse": "Retrieved current guide, catalog, four core methods; applied original-effect barrier, no media completion, no duplicate dispatch or release, no board-writer identity."
+      },
+      "coordinator": {
+        "lastRun": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "completedAt": "2026-12-21T02:12:14.249796Z",
+        "ageMinutes": 426.6,
+        "recoveryBarriers": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claim": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          }
+        ],
+        "route": "Existing coordinator reads own recovery checkpoint; no invocation or current acknowledgment."
+      },
+      "independent": {
+        "engineering": "3beb97aa-9098-8324-94d7-849780d7d7ea completed 08:25:20Z, same receipt barrier, oversized projections and repeated reads; no independent repair review.",
+        "distribution": "2f6c16ed-a4f4-832a-8ee2-d81b25c2d752 completed 09:12:18Z; 15 protected drafts/31 held targets/0 enabled, vidIQ queue empty, native FB unavailable; two community email drafts unsent pending independent review."
+      },
+      "watchdog": "Shopify native read 30 ACTIVE/4 DRAFT no next page; payment/fulfillment readiness unverified. Commercial M1/M3/M4 critical, M2 prepared, existing escalation unchanged. Shared operations 1965 paragraphs; no new original effect receipt established. No Gemini authenticated browser action exposed.",
+      "efficiency": {
+        "ledgerChars": 2972018,
+        "finishedChecks": 24,
+        "elapsedSeconds": 4241.015,
+        "duplicateNativeRunIds": 0,
+        "calendarSearchCalls": 10,
+        "automationStatusGet404": 4,
+        "automationStatusPeekSuccess": 4,
+        "newOwnerRequests": 0,
+        "newExpenditureInitiated": 0,
+        "billing": "UNKNOWN",
+        "actualOwnerInterventions": "UNKNOWN",
+        "actualUse": "Regression: search returned 9 event IDs with no parseable contracts; search_events with explicit Chicago TZ and marker extraction verified 9/9 in five calls. Use search_events directly. Automation get failed HTTP404 prior to invocation; peek succeeded, use peek directly. Four unnecessary failed status calls and five redundant search calls this run. Repeated multi-MB ledger retrieval remains waste."
+      },
+      "improvement": "Original claim receipt recovery first; existing coordinator review compact revision-indexed claims and immutable history, avoid full ledger retrieval and repeated wrong Calendar/automation methods. Improvement state revision270 activeChange null. GitHub guidance checked Dec21 https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api. No new rollout. Rollback only this exact note via fresh CAS preserving concurrent work."
     }
   ],
   "targetDispatches": {
