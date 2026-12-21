@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1415,
+  "revision": 1416,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56508,6 +56508,64 @@
         "actualUse": "Direct search_events with explicit America/Chicago returned all 14 contracts in five searches versus ten preceding search calls; 50% reduction in Calendar search calls only, windows differ. Automations get returned 404; peek succeeded for all three workers. Full state and private register reads remain expensive; no net credit savings claimed."
       },
       "improvement": "Revision270 activeChange null observed. Prioritize original claim receipt/effect journal recovery and compact deduplicated checkpoint retrieval through existing coordinator. Google incremental sync guide https://developers.google.com/workspace/calendar/api/guides/sync verified Dec21; current connector lacks sync tokens. No competing rollout; no independent review of a new change obtained. Rollback only this note with fresh CAS and retain concurrent history."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T071853Z",
+      "at": "2026-12-21T07:18:53Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "19e91c4d-c9e0-8327-91bc-a853927c4b55",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "72221ea99e7f47542bcc32fc4c58ce378b0c2e05",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "matches": 8,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-21T07:18:53Z",
+        "latestElapsedResourceSlot": "2026-12-21T06:23:26Z",
+        "heldLaterSlots": 158,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current local date bounded health read; no pagination; not a complete historic scan. No new claim or replay."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Prior raw hash bound to unchanged observed blob; fresh digest not available."
+      },
+      "methods": {
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "version": "1.1.0",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Prior raw hash bound to unchanged observed blob; fresh digest not available.",
+        "actualUse": "Current catalog and four core method files fetched; enforced no completion without original evidence, release holds, and no duplicate media work. No board acknowledgment or media use claim."
+      },
+      "coordinator": {
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "completedAt": "2026-12-21T02:12:14.249796Z",
+        "ageMinutes": 306.65,
+        "status": "Existing recovery claim RECONCILE; coordinator native original no_update corroborated in history, not proof of absent effects. No new invocation. Existing coordinator private checkpoint route; new uptake unverified."
+      },
+      "independent": {
+        "engineering": "887feda7-7e90-8324-9fd0-755a954ca741 completed 06:35:51Z; 103 held slots, original provenance/device acceptance unresolved; reported narrower diagnostic projections.",
+        "distribution": "1021e886-d2f8-832a-94ba-436e24a5fb89 completed 06:48:38Z; 15 Shopify-only drafts/31 held destinations/0 enabled; native Facebook unavailable; no new publication. Reports procedural retrieval corrections."
+      },
+      "privateOps": "1965 paragraphs, original claim mentions recovery only, no recovered effects journal. No Gemini browser binding discovered. No dispatch/login.",
+      "watchdog": "Fresh Shopify 34 returned, 30 ACTIVE, 4 DRAFT, no next page; payment execution, manufacturing funding and shipping readiness unverified. Commercial M1/M3/M4 critical and M2 prepared per existing ledger; original escalation retained, no new owner ask.",
+      "efficiency": {
+        "ledgerChars": 2948977,
+        "finishedChecks": 24,
+        "elapsedSeconds": 4302.252,
+        "duplicateNativeRunIds": 0,
+        "newOwnerRequests": 0,
+        "newExpenditureInitiated": 0,
+        "billing": "UNKNOWN",
+        "actualOwnerInterventions": "UNKNOWN",
+        "actualUse": "Five search_events calls, eight valid descriptions, zero extra reads; narrower local-date bounded scan versus prior 14 cross-midnight. Repeated full-state reads remain wasteful (current run performed multiple full reads); projected output does not lower upstream bytes. No net credit savings claimed."
+      },
+      "improvement": "Revision270 activeChange null. Existing coordinator should prioritize original receipt reconciliation, then independently review a compact current-claims/checkpoint index with stable original references and exact full-state fallback/CAS. GitHub guidance freshly checked Dec21 https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api . Connector does not expose conditional headers. No rollout or independent candidate review. Rollback only own note via fresh CAS preserving concurrent changes."
     }
   ],
   "targetDispatches": {
