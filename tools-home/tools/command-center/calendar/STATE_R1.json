@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1449,
+  "revision": 1450,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58122,6 +58122,70 @@
         "limitation": "Repeated full-state/registry reads and oversized diagnostic responses occurred this run. Existing recovery methods save 5 Calendar and 4 status requests versus previously reported inefficient path, not measured billing savings."
       },
       "improvement": "Existing registry receipt-recovery priority retained, improvement revision270 activeChange null. Original per-effect journal or independently verified no-effect evidence required; propose compact index with same-revision integrity and immutable historical ledger, reviewed by existing Analytics and implemented only by original owner. No competing rollout. Public Command web open failed; fresh GitHub conditional retrieval guidance https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api checked Dec21. Rollback only this note by fresh CAS after verifying exact reference, preserve concurrent changes."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T131901Z",
+      "at": "2026-12-21T13:19:01Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ff2ee80c-9be4-8323-9cc5-69dbccd56227",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "5c51724d439a70fa945877ba269720529f9309c8",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 9,
+        "searchCalls": 10,
+        "extraCalendarCalls": 5,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-21T13:19:01Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T12:23:26Z",
+        "heldLaterSlots": 164,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Bounded current-day health only. Initial search returned no descriptions; search_events with explicit Central timezone returned 9/9 exact normalized JSON matches. Dated backlog not certified complete."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "priorRawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Exact observed Git blob matches prior measured raw digest; not recalculated."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "priorRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Prior raw digest, not fresh or canonical digest.",
+        "actualUse": "Read current guide, catalog and four media methods. Applied original-claim reconciliation, private actor scope and no unsupported completion; no media/release or board acknowledgment."
+      },
+      "coordinator": {
+        "lastRun": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "completedAt": "2026-12-21T02:12:14.249796Z",
+        "ageMinutes": 667,
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "route": "Existing shared checkpoint; no coordinator acknowledgment or dispatch. Original effects unresolved."
+      },
+      "independent": {
+        "engineering": "e241692d-7700-8320-a109-51c0b1de6da7 completed12:27:27Z independently corroborates oversized diagnostics and unresolved original claim.",
+        "distribution": "9f97b908-b258-8326-b43e-ab491c49d13d completed12:42:58Z reports 15 protected Shopify drafts,31 held destinations,0 enabled pending,empty vidIQ queue; recovered previous original receipt. No native community access."
+      },
+      "watchdog": "Fresh Shopify 34 distinct product IDs, 30 ACTIVE/4 DRAFT, no next page. Payment/funding/shipping unverified. Existing milestone escalations retained. Shared Operations exact old claim/native run matches are subsequent recovery notes, not complete original journal. Three bounded GitHub commit searches found zero matching commits. No authenticated Gemini browser action exposed; no canceled incident restarted. Public Command open inaccessible.",
+      "efficiency": {
+        "ledgerChars": 3037247,
+        "finishedChecks": 24,
+        "elapsedSeconds": 4262.14,
+        "duplicateNativeRunIds": 0,
+        "calendarSearchCalls": 10,
+        "extraCalendarCalls": 5,
+        "automationStatusPeekSuccess": 4,
+        "newOwnerRequests": 0,
+        "newExpenditureInitiated": 0,
+        "billing": "UNKNOWN",
+        "actualOwnerInterventions": "UNKNOWN",
+        "limitation": "Repeated full-state/registry reads and initial broad diagnostic projections caused avoidable context. Prior working search_events method should be used first; no confirmed new cost savings."
+      },
+      "improvement": "Revision270, no active change; existing receipt-recovery queue remains priority. Proposed next existing-coordinator repair: revision-bound compact active-claims index, preserve immutable history, test exact pending/claim/receipt equivalence and rollback; conditional retrieval where supported. No competing rollout or independent acceptance claim. Rollback checkpoint baseline blob retained."
     }
   ],
   "targetDispatches": {
