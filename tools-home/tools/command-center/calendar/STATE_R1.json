@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1436,
+  "revision": 1437,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -49165,7 +49165,7 @@
       "claimId": "gs05-calendar-20261221-104700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T10:50:54.589Z",
       "leaseUntil": "2026-12-21T11:10:54.589Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -49202,10 +49202,68 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "PREPARED",
-        "scope": "IG only; Facebook separate collector; routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only; Facebook separate collector; routine YT/TT held",
+        "documentId": "1Bnv3yUOtyBhCAvlXxkZZjY9j9v9HgkR5egsESzSse8I"
       },
-      "rollback": "Preserve original claim and reconcile actual effects; no replay."
+      "rollback": "Preserve original claim and reconcile actual effects; no replay.",
+      "completedAt": "2026-12-21T10:53:39.767Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1Bnv3yUOtyBhCAvlXxkZZjY9j9v9HgkR5egsESzSse8I",
+        "title": "GS05 private Metricool source 20261221T104928000Z",
+        "revision": "AIABs59hXIN8Tvkl8qzTXbPpYEa7bNuqOTosmIvLAQ6YP7GtuR5GrR-fVkboWjNtVm-sTZMiBoTCun8gCCA60cgD71hj76xbr3tzng0g7m8",
+        "observedAt": "2026-12-21T10:52:42.734Z",
+        "bytes": 15709,
+        "sha256": "42ccb91aa57978a6bb26e0f38718d9ba28e9cc90cc2f3326421e7338fb4f4d82",
+        "rawSha256": "8a996f12117fd19c2b193542815bb23721f295dde95012575e6eeb483c31c5b4",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true,
+        "startPrecision": "Runtime supplied seconds; milliseconds unknown."
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 74269,
+        "reactions": 2980,
+        "comments": 96,
+        "shares": 2584,
+        "saves": 471,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current authenticated policy and methods, exact Calendar eligibility/claim, private parent check, exact source readback and hash compared. No independent candidate assigned."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE claim persists; no duplicate.",
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker ingestion, independent delivery acceptance, native Facebook ad suspension and original coordinator recovery remain unverified."
+      ],
+      "nextCondition": "Existing owners reconcile original receipts; independent cadence review pending.",
+      "improvementFinding": "Repeated oversized diagnostic projection due to enumerating string keys; use length and bounded array projections only. Hash verified after preservation using known vector and prior raw hash; move self-test before external effects next time. Metricool Dec17 documentation confirms daily early-morning sync; current raw identical. No policy or schedule change.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-104700",
+        "delivery": "PENDING"
+      }
     }
   },
   "dispatches": {
