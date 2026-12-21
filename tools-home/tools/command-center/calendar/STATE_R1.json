@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1492,
+  "revision": 1493,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50996,7 +50996,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "5c3aff8a-bf98-8324-a1dc-a49c8ae971e9",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T20:53:34.868Z",
       "leaseUntil": "2026-12-21T21:13:34.868Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -51033,10 +51033,58 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "IG only, Facebook separate current route; no suspended routine YT/TT, spending or release"
+        "status": "PARTIAL_SOURCE_PRESERVED_EMPTY",
+        "scope": "IG only, Facebook separate current route; no suspended routine YT/TT, spending or release",
+        "documentId": "1GXMuFEyDfuUQWXDEzeIY5687Ql7Ej3TLD9aTLeuypew"
       },
-      "rollback": "Preserve exact claim and reconcile effect receipts; no replacement ID."
+      "rollback": "Preserve exact claim and reconcile effect receipts; no replacement ID.",
+      "completedAt": "2026-12-21T20:56:07.976Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1GXMuFEyDfuUQWXDEzeIY5687Ql7Ej3TLD9aTLeuypew",
+        "title": "GS05 private Metricool source 20261221T205059767Z",
+        "revision": "AIABs5-RlJTeVRCb0UQqWalmS4wvCeToggEgu2uGtxdFnWhQYosPsLasAGQBkGhBsDsv2SgZsM4UISaxt-yYHRiPH9cWx8BQ7rcXjE-Zh7M",
+        "observedAt": "2026-12-21T20:55:23.237Z",
+        "bytes": 627,
+        "sha256": "9f60990ce94e59c9e5c86d3e7d15f7c86bbd887c36178ddda62b9a941624e34f",
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 1,
+        "rows": 0,
+        "byteIdenticalToPrevious": true,
+        "writeAcknowledged": true
+      },
+      "result": "Exact Instagram response remains empty; no zero activity or velocity inferred. Source preserved; live tracker ingestion and independent delivery acceptance not established. No duplicate alert; original interruption notice already recorded.",
+      "blockers": "Account-specific source interruption, tracker ingestion, independent delivery acceptance, native ad-stop verification and original coordinator RECONCILE remain unresolved.",
+      "nextAction": "Retain last valid baseline; reconcile source ingestion and next authorized due collection, no reconnection or replacement dispatch; independent efficiency proposal remains pending review.",
+      "improvement": {
+        "revision": 270,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "assignedReview": false,
+        "defects": [
+          {
+            "effect": "Initial combined retrieval was truncated; bounded state field projection and board string type check corrected it.",
+            "prevention": "Emit compact typed projections only."
+          },
+          {
+            "effect": "Copied prior SHA from truncated diagnostic, causing safe preflight abort before any provider query.",
+            "correction": "Fetched exact SHA directly from prior source receipt; verified full digest matched private source and known vector before query.",
+            "prevention": "Compare exact full structured hashes rather than copied excerpts."
+          }
+        ],
+        "actualUse": "Calendar live instance and own claim, current board authority, policy/catalog identifiers and prior source verification used before one IG query; no independent PASS."
+      },
+      "effects": {
+        "analyticsQueries": 1,
+        "publishing": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "reconnection": 0
+      }
     }
   },
   "dispatches": {
@@ -60447,7 +60495,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-21T18:47:50Z",
+    "campaigns": "2026-12-21T20:51:00Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
