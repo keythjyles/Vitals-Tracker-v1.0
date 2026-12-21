@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1455,
+  "revision": 1456,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -49758,7 +49758,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T13:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-133700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -49779,7 +49779,90 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Bounded distribution release monitoring and community binding check; current board authority read pending, no external effects until reconciled."
+      "scope": "Bounded distribution release monitoring and community binding check; current board authority read pending, no external effects until reconciled.",
+      "nativeRunId": "e2d5889b-ad9c-8326-8b99-1b85d14419fa",
+      "completedAt": "2026-12-21T14:36:54.490Z",
+      "completionTimeBasis": "Latest observed workflow job timestamp; native run completion not yet observable",
+      "result": "Accessible distribution monitor completed; no business effects. Native FB controls and independent email review remain blocked.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086,
+          "queryFrom": "2026-12-12",
+          "queryTo": "2027-01-31"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156853531888,
+          "checkin": {
+            "eventId": "distribution-checkin-20261221-133700",
+            "commit": "89bfa7a36d1184e45c8854ee1e6ccf8914b29bc1",
+            "workflowRun": 50824430636,
+            "job": 156855218449,
+            "deliveryState": "VERIFIED",
+            "jobStatus": "completed",
+            "persisted": true,
+            "readbackVerified": true
+          }
+        },
+        "community": {
+          "freshNativeVerification": false
+        },
+        "publicVerification": {
+          "instagram": "https://www.instagram.com/p/DhLvTlPs1Gg/",
+          "outcome": "Public read inaccessible; signed original publication evidence preserved, no duplicate."
+        }
+      },
+      "policy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "canonicalBlob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "improvementRevision": 270,
+        "rollout": "NONE"
+      },
+      "recovery": {
+        "coordinatorEnabled": true,
+        "lastCompleted": "2026-12-21T14:09:56.647678Z",
+        "priorOccurrenceState": "RECONCILE",
+        "dispatched": false
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "Native FB/IG mutation and CUA controls absent",
+        "Exact email review pending",
+        "Historical native Shopify corrections and release-specific approval reconciliation pending",
+        "Original coordinator recovery RECONCILE"
+      ],
+      "improvementFinding": "Actual type-marker vs schema parser mismatch corrected by parsing type and bounded typed projection; draft lookup 404 resolved via read-only list of actual original GS inbox. No independent rollout or measured savings.",
+      "nextCondition": "Reconcile original check-in receipt if pending; continue only next eligible claimed occurrence, preserve original native effects and all holds."
     }
   },
   "dispatches": {
@@ -58744,7 +58827,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T12:44:04Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-21T12:38:39.480Z",
+    "distribution": "2026-12-21T14:35:04Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
