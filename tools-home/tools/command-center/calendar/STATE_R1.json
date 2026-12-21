@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1396,
+  "revision": 1397,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47729,7 +47729,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "5ea589ca-7324-8324-ae1c-2408da2ac6bb",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T04:41:29.664Z",
       "claimTimeBasis": "Authenticated board read lower bound; commit authoritative",
       "leaseUntil": "2026-12-21T05:01:29.664Z",
@@ -47748,7 +47748,53 @@
         "ownExactInstanceRead": true
       },
       "coalescedRoutineRange": null,
-      "scope": "Existing GS04 production support only. Preserve all exact source, approval, role, spend and independent review restrictions."
+      "scope": "Existing GS04 production support only. Preserve all exact source, approval, role, spend and independent review restrictions.",
+      "completedAt": "2026-12-21T04:41:29.664Z",
+      "completionTimeBasis": "Authenticated current board observation lower bound; closure commit authoritative",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Live queue four CORRECTIONS, one BLOCKED, zero independently cleared. Existing Strong Enough private export and recipient download unavailable; original reviewer paused, creator blocked; no re-render or duplicate dispatch.",
+      "boardRead": {
+        "commit": "c42bc21741e5b97ce7e6eacda2442285f85115d8",
+        "runId": 50729857199,
+        "jobId": 156541076732,
+        "rev": "016631d78fcae280000000338214c31",
+        "verified": true
+      },
+      "boardReceipt": {
+        "eventId": "gs04-checkin-20261221T034200Z",
+        "commit": "f70b8902eedfe6f457bcfb1fa0be10683f9b4091",
+        "requestBlob": "03a1b5febe063a30673e80a4a25fba1572ad4e20",
+        "requestReadbackVerified": true,
+        "delivery": "PENDING_READBACK_DO_NOT_RESUBMIT"
+      },
+      "priorReceipt": {
+        "eventId": "gs04-checkin-20261221T033843Z",
+        "commit": "019904d77acf0ba4a0c4e9bf2e5264e959e71e57",
+        "jobId": 156519028847,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T03:41:48.332Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Verified delivery and independent review gates; no unsupported completion."
+      },
+      "improvementObservation": "Grouped output truncation recovered via exact marker extraction. Invalid extra ref argument rejected before CAS; same claim saved after verified absence using documented schema. Independent review pending.",
+      "nextCondition": "Reconcile this check-in's exact PUSH delivery; resume exact creator correction and original authorized export only with verified binding, tested recipient download and independent reviewer. No duplicate dispatch.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      }
     }
   },
   "dispatches": {
