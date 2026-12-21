@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1403,
+  "revision": 1404,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47909,7 +47909,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T05:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-053700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -47930,7 +47930,91 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Hourly release monitoring and bounded reconciliation; no unverified effects."
+      "scope": "Hourly release monitoring and bounded reconciliation; no unverified effects.",
+      "completedAt": "2026-12-21T05:42:14.5157692Z",
+      "completionTimeBasis": "Actual original board-delivery receipt and log retrieval timestamp",
+      "result": "Accessible release monitoring and reconciliation executed; native controls, exact independent review and recovery barrier remain pending. No business effects.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "community": {
+          "strictPriorMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "cutoff": "2026-12-20T18:48:25.125Z",
+          "freshNativeVerification": false
+        },
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156563381675,
+          "checkin": {
+            "eventId": "distribution-checkin-20261221-053700",
+            "commit": "5cee6183f1cb1a0be8cc8fd654fad4157c767c28",
+            "job": 156564038507,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-21T05:42:13.528Z"
+          },
+          "transientLogError": "BlobNotFound 404 while log unavailable; original completed job receipt recovered without replay."
+        }
+      },
+      "policy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "canonicalBlob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "improvementRevision": 270,
+        "rollout": "NONE"
+      },
+      "recovery": {
+        "coordinatorEnabled": true,
+        "lastCompleted": "2026-12-21T02:12:14.249796Z",
+        "priorOccurrenceState": "RECONCILE",
+        "liveContainers": 6,
+        "dispatched": false
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "No native FB/IG/TikTok mutation controls or CUA advertised; IG comment read only",
+        "Independent review pending for both existing community email drafts",
+        "Historical link corrections, public visibility and exact approval synchronization unverified",
+        "Existing coordinator recovery RECONCILE"
+      ],
+      "nextAction": "Use one aggregated scheduler call and bound board output to relevant fields. Preserve source claims, all holds and uncertain effects. Native readback and independent review before effects; no replay or competing rollout."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T04:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261221-044200",
