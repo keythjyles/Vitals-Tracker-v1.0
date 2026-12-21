@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1476,
+  "revision": 1477,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50442,7 +50442,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "5cfd7ae2-4494-8328-814d-c340e6c1d4bc",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T17:49:53.741Z",
       "leaseUntil": "2026-12-21T18:09:53.741Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -50479,10 +50479,77 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "RESERVED",
-        "scope": "IG only, FB separate; preserve no-spend/no-release and suspended routine YT/TT"
+        "status": "PARTIAL_SOURCE_PRESERVED_EMPTY",
+        "scope": "IG only, FB separate; preserve no-spend/no-release and suspended routine YT/TT",
+        "documentId": "1dD22PQj9liGKjhZi4yfLfI9mdliooinyUun_5oKarPk"
       },
-      "rollback": "Preserve claim and reconcile exact provider effects; no replacement ID."
+      "rollback": "Preserve claim and reconcile exact provider effects; no replacement ID.",
+      "completedAt": "2026-12-21T17:51:17.923Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1dD22PQj9liGKjhZi4yfLfI9mdliooinyUun_5oKarPk",
+        "title": "GS05 private Metricool source 20261221T174723869Z",
+        "revision": "AIABs58ipusEGgyQql8rZzAJMQG8khl5OS1apLgOqITze3p7g783zksQpVgNNQLvazKYjHb0kkzkS_5BlnEv3ow4lVk4I6twBcPQp-KZh3U",
+        "observedAt": "2026-12-21T17:50:45.309Z",
+        "bytes": 627,
+        "sha256": "37f80e93e2faf972c1ee3aadfde765f2864b5baacd58516f6d2ace37c28e7bf8",
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true
+      },
+      "performance": {
+        "instagramReturnedRows": 0,
+        "instagramReturnedViewsSum": null,
+        "interactions": null,
+        "matchedRows": 0,
+        "matchedNetViewsGain": null,
+        "actualAudienceVelocity": null,
+        "previousValidSource": "1RDHM8nnPhBUjz1U3o8Rhb-AliH4TQpNPonML35nFKM4",
+        "previousValidRows": 38,
+        "previousValidOrganicViews": 74269,
+        "previousValidInteractions": 6131,
+        "interpretation": "Third consecutive byte-identical empty response; no inference of zero audience or deleted content."
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current Command and policy/catalog observed through authenticated read, live Calendar claim with CAS and readback, SHA-256 known-vector and previous empty digest test before collection, folder privacy preflight, native document exact text and metadata readback. No eligible candidate identified."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE claim remains unresolved; native coordinator completed; no replay.",
+        "nativeRunId": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Third consecutive empty Instagram Reel response; cause unverified.",
+        "Tracker ingestion, independent delivery acceptance, native Facebook advertising suspension and original coordinator recovery unverified."
+      ],
+      "nextCondition": "Preserve last valid baseline. Existing coordinator/Engineering reconcile source health and tracker intake; no reconnect or duplicate provider query in this slot. Collection cadence recommendation requires independent review.",
+      "improvementFinding": "Overbroad discovery and nested state output reproduced truncation; corrected with explicit fields and tail slices. Use exact-name discovery and project only bounded keys before emitting. Public Command web inaccessible; authenticated GitHub fallback succeeded. Current Metricool documentation Dec17 confirms daily early-morning sync, not the cause of the interruption. No policy rollout or owner handoff.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-174700",
+        "delivery": "PENDING",
+        "previousReceipt": {
+          "eventId": "gs05-calendar-checkin-20261221-154700",
+          "commit": "67bf6d3fcccab5ed9e24480ef08cac55d69e3023",
+          "publicReadback": true,
+          "lastCheckin": "2026-12-21T16:48:43.321Z"
+        }
+      }
     }
   },
   "dispatches": {
