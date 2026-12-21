@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1484,
+  "revision": 1485,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50591,7 +50591,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T18:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-183700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -50612,7 +50612,46 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Existing accessible release monitoring and local noon community window; preserve exact review, native access, owner, and release holds; no duplicate sends."
+      "scope": "Existing accessible release monitoring and local noon community window; preserve exact review, native access, owner, and release holds; no duplicate sends.",
+      "completedAt": "2026-12-21T18:41:44.130039Z",
+      "reconciledAt": "2026-12-21T19:38:06Z",
+      "result": "Original completed native run and exact PUSH receipt verified; accessible monitoring finished, native engagement and independent reviews blocked.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-183700",
+          "commit": "e49fcb930e9829c255de269b48144f0f3fceec79",
+          "workflowRun": 50871909955,
+          "job": 157020817499,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T18:41:43.527Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Prior exact claim reconciled; only fresh eligible slot."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T18:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261221-184200",
