@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1465,
+  "revision": 1466,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58776,6 +58776,92 @@
       "rollback": {
         "baselineBlob": "8441d547d1dd4df8989f6b8ded4e0dccaf204dae",
         "scope": "Remove only this exact note with fresh SHA after comparing current note and preserving all sibling writes; do not revert whole historical ledger."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T161855Z",
+      "at": "2026-12-21T16:18:55Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "2b47e983-9984-8323-92a3-83051cd647f5",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "60d288a276c3dcae4ea16ba55d89959d396a1aca",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "domains": 5,
+        "semanticMatches": 10,
+        "searchCalls": 10,
+        "avoidableCalls": 5,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-21T16:18:55Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T15:23:26Z",
+        "heldLaterSlots": 167,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current-day health scan only, including one future catalog event not due. Initial five search calls returned no descriptions; five search_events with explicit timezone returned ten exact matching contracts. No new claims or replay."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Prior measured digest associated with unchanged observed blob; not recomputed."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Prior measured digest associated with unchanged observed blob; not recomputed; not live catalog attestation.",
+        "actualUse": "Retrieved guide, catalog and exact media method documents. Applied original-effect reconciliation and distinction between saved checkpoint and completion. No media or delivery performed."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "status": "completed; over 75 minutes old",
+        "dispatch": "none; action-wide original recovery RECONCILE remains; no unsafe invocation"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "priority": "Original resource receipt recovery first; original native result and complete effect journal remain unlocated; private record matched recovery notes only. Next propose direct search_events with explicit timezone and compact revision-bound active-claims projection with exact history/receipt equivalence, independent reviewer and rollback. No competing rollout.",
+        "independentEvidence": "Engineering 99a67b9d-0c60-8320-9928-46ccd551c4df reports original receipt barrier, excessive projections and no active repair. Distribution cbc801b0-8e54-8326-8608-a75a184d529d reports Command check-in saved but execution-state finalization blocked; 15 protected drafts, 31 held destinations, zero enabled releases. Not acceptance of a new repair.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4242.4,
+        "duplicateNativeRunIds": 0,
+        "ledgerCharsBefore": 3074650,
+        "privateDocExtractChars": 1533293,
+        "shopifyActive": 30,
+        "shopifyDraft": 4,
+        "shopifyUniqueIds": 34,
+        "shopifyHasNextPage": false,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Direct Command public endpoint inaccessible; GitHub fallback only.",
+        "Repeated full-state/registry reads and oversized diagnostics occurred; no actual context/credit savings certified.",
+        "Current-day scan only, historical cursor not advanced.",
+        "No browser connector exposed; Gemini substantive work not attempted due to original claim barrier.",
+        "Original receipt not recovered; no new claim, replay or cursor advance. Payment/fulfillment readiness unverified; milestone ledger remains CRITICAL with prior escalation history.",
+        "Owner cancellations for KeythChat and weekly care paperwork respected."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "60d288a276c3dcae4ea16ba55d89959d396a1aca",
+        "scope": "Remove only this exact note using fresh SHA after comparison; preserve all other writes and history."
       }
     }
   ],
