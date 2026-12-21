@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261221-042702-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery on actual native run 0a92763e-a708-8324-a51a-89ed45eb91ee started 2026-12-21T04:27:01.772850Z. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, state 6d0ae046ac03782227ac18e4723819e50653a943 rev1393, 54/54 live instances from persisted per-domain cursors through 04:27:02Z matched exact registered JSON and noncancelled state; all five pages complete. Own daily container be1be9bdf9ab4db8af9023c549e35fb2_20261220 etag 3594233528139198, latest elapsed 04:27Z, original Dec16 23:27Z RECONCILE claim unchanged (101 later hourly slots held). Coordinator original Dec16 03:17:58Z RECONCILE; native last run completed 02:12:14Z. No replacement claim, cursor advance, dispatch or replay. Direct public board inaccessible; authenticated exact read commit ba3c97e512e383efc07cc9c11dcb8f5a0d5b022e job156535951300 verified COMMAND authority and canonical exact policy text blob 4b1585f2a578d355542d6e38215a30b252219295 sha256 969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22. Prior check-in gs002-checkin-20261221-032452-reconcile persisted at 03:28:33.419Z. Current catalog1.1.0 and four exact method documents read; applied delivery/no-replay and current authority boundaries; no media completion. Improvement STATE c13f6c72dcdb79482cf54990d2d379be3727e0d8 rev270 activeChange null. Production queue five existing owner items; no new reviewed engineering candidate. Ovation direct recursive 8 pages 14 files 191065 bytes; manifest/base/diff not present. Shared operations record read; original recovery event absent from rolling board history. Render 13 samples peak 282.8 MiB (55.2%), latest 218.17 MiB, 512 MiB limit; 34 HTTP200, one404 and one409, no 5xx series returned. Public status reporting Dec20 operational, not actual app or source freshness. Self-review: oversized projection recurred (Object.keys on policy string) and initial native automation get 404; corrected via bounded typed projections and peek. Avoid enumeration of scalar strings and use known working peek first. Resource savings unmeasured. No code, deployment, publication, permission, spending, dispatch or schedule changes.",
+    "blockers": "Original Engineering/coordinator effect journals and exact native correlation unresolved. Ovation source provenance and Android build/device acceptance remain outstanding. No reviewed repair assigned.",
+    "nextAction": "Reconcile original claim and actual effect journal using original IDs; verify checkpoint delivery. Consume only an independently reviewed exact candidate under current due authority. Preserve all holds and schedules."
+  }
+}
