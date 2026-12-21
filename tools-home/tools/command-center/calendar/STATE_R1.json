@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1466,
+  "revision": 1467,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50039,7 +50039,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T14:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-143700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -50060,7 +50060,47 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring and recovery; preserve holds; board read pending."
+      "scope": "Read-only release monitoring and recovery; preserve holds; board read pending.",
+      "completedAt": "2026-12-21T15:38:34.176866Z",
+      "reconciledAt": "2026-12-21T16:37:35Z",
+      "result": "Recovered original completed native run and exact saved Command check-in. Accessible read-only monitoring completed; community/native edits and independent email review remain blocked; no business effects.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-143700",
+          "commit": "4990b51921335c18353354daf6022fe30fd22bd5",
+          "workflowRun": 50835997414,
+          "job": 156895424416,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T15:37:40.826Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original completed run and exact receipt recovered; no repeat of prior slot. Next due slot still requires current authority and claim."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T15:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261221-154200",
