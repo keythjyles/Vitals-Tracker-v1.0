@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1414,
+  "revision": 1415,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48389,7 +48389,7 @@
       "claimId": "gs05-calendar-20261221-064700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T06:51:17.194Z",
       "leaseUntil": "2026-12-21T07:11:17.194Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -48423,10 +48423,82 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT",
-        "scope": "IG only; FB separate collector; routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only; FB separate collector; routine YT/TT held",
+        "documentId": "1M0o7ksrQ16590oEvYeGK4uwib3pCE0KV9Y8e8-pjSd4"
       },
-      "rollback": "Preserve original claim; reconcile original effects before retry."
+      "rollback": "Preserve original claim; reconcile original effects before retry.",
+      "completedAt": "2026-12-21T06:53:57.739Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1M0o7ksrQ16590oEvYeGK4uwib3pCE0KV9Y8e8-pjSd4",
+        "title": "GS05 private Metricool source 20261221T064935000Z",
+        "revision": "AIABs5-oVffO1dcEr4TPkEHX5kCBcSjUntSACD_DpFeL-WLKVYK6xWIOAsPKJVg7U1ewbjVuc0EyhjKYn4zBp643GNR4vVjr1phf0hREMq0",
+        "observedAt": "2026-12-21T06:53:17.824Z",
+        "bytes": 15709,
+        "sha256": "bcefe051916f403d60fa9c9b06339fa61bff3e387426c39e4d95bd1a8cc3a13f",
+        "rawSha256": "8a996f12117fd19c2b193542815bb23721f295dde95012575e6eeb483c31c5b4",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": false,
+        "startPrecision": "Runtime supplied seconds; milliseconds not independently known."
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 74269,
+        "reactions": 2980,
+        "comments": 96,
+        "shares": 2584,
+        "saves": 471,
+        "rawIdentical": false,
+        "matchedRows": 38,
+        "matchedNetViewsGain": 1190,
+        "actualAudienceVelocity": null,
+        "topGains": [
+          {
+            "id": "4048896874338622425_23468654091",
+            "views": 14904,
+            "gain": 654
+          },
+          {
+            "id": "4051503838403158986_23468654091",
+            "views": 6045,
+            "gain": 384
+          },
+          {
+            "id": "4051963577188650036_23468654091",
+            "views": 2373,
+            "gain": 80
+          }
+        ]
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current authenticated policy and catalog, live registered occurrence, CAS claim, SHA selftest and prior source hash validated before provider effects, exact native text/private ownership readback and 38 ID-matched comparison. No eligible new independent review."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE remains; no duplicate",
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker intake, independent delivery acceptance, native Facebook ad stop and original coordinator recovery remain unverified."
+      ],
+      "nextCondition": "Original owners reconcile receipts; independent cadence review remains pending.",
+      "improvementFinding": "Metricool nightly synchronization documentation reconfirmed; first changed source since prior daily refresh supports cadence proposal, not a change authorization. Initial diagnostic output enumerated string indices despite previous prevention rule; use bounded type-checked projections only. Direct board web read inaccessible; exact PUSH fallback verified. No configuration change."
     }
   },
   "dispatches": {
@@ -56850,7 +56922,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-21T05:49:33Z",
+    "campaigns": "2026-12-21T06:49:35Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
