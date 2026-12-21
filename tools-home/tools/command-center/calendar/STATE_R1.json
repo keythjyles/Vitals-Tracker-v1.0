@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1493,
+  "revision": 1494,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60080,6 +60080,89 @@
       "rollback": {
         "baselineBlob": "f2c44cacdc5cabc098f1a276b5ae22ccfcaed55c",
         "scope": "Remove only this exact note using fresh CAS after comparison; preserve all intervening claims, receipts and history."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T211850Z",
+      "at": "2026-12-21T21:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "24069192-b760-8333-a6f5-edd7eba08d19",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "d6d2a293eaaa54a0e75b9f954c2f4726ecb4ce40",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 10,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-22T06:00:00Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T20:23:26.000Z",
+        "heldLaterSlots": 172,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current day read-only health scan. Ten confirmed matching contracts including future catalog; no future or historical replay. Original RECONCILE claim blocks new substantive resource execution."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Fresh UTF-8 SHA256, abc known-answer test passed; matches prior digest. Live Command inaccessible."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh UTF-8 SHA256; not a live board attestation.",
+        "actualUse": "Read current guide/catalog and applicable delivery, thumbnail, narration, derivative and preservation supplements. Applied actual original receipt reconciliation, no replay, and separation of technical readback from delivery. No media execution."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "status": "completed; stale >75 minutes",
+        "dispatch": "none; original coordinator RECONCILE barrier and resource claim retained. Existing coordinator can read sanitized note; acknowledgment unverified."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "priority": "GS-IMPROVE-RESOURCE-RECEIPT-RECOVERY first. Original native completion recorded in claim; private register contains repeated reconciliation mentions, not complete original effect journal. Next candidate existing owner compact revision-bound active-claims index with exact parity and rollback, independently reviewed before any rollout. Prefer five search_events calls with explicit timezone, confirmed ten matches without extra details.",
+        "independentEvidence": "Engineering run 803d1713-0030-8330-b38f-d6224f244a18 independently reports unresolved receipt barrier and redundant Calendar retrieval/oversized diagnostics; Distribution run 9ec8d1bc-a87c-8322-9bfe-71a114d9ecdd confirms original receipt recovered without duplicate, 15 protected drafts/31 held destinations/zero enabled pending releases, current check-in pending and Emotions R12 native release unverified after approval expired. No independent acceptance of new repair.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4312.464,
+        "duplicateNativeRunIds": 0,
+        "ledgerCharsBefore": 3146958,
+        "privateDocResponseJsonChars": 2162923,
+        "shopifyActive": 30,
+        "shopifyDraft": 4,
+        "shopifyUniqueIds": 34,
+        "shopifyHasNextPage": false,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Direct Command public endpoint inaccessible on this run; GitHub fallback. Oversized diagnostic output truncated and full registry/state reads repeated; avoidable context cost unmeasured. Current-day scan only, no historical certification. Original journal remains missing; no new legacy work or provider execution. DadX count verified, funding/fulfillment and payment processing not verified. Commercial native acceptance gaps persist; existing escalation deduplication preserved. No new owner action requested.",
+        "KeythChat and weekly paperwork cancellations respected."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "d6d2a293eaaa54a0e75b9f954c2f4726ecb4ce40",
+        "scope": "Remove only exact note using fresh SHA and preserve intervening history and original claims."
       }
     }
   ],
