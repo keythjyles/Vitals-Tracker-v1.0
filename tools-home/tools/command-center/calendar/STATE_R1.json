@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1364,
+  "revision": 1365,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46560,7 +46560,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T00:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-003700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -46581,7 +46581,89 @@
         "complete": true,
         "instances": 1,
         "nextPageToken": null
-      }
+      },
+      "completedAt": "2026-12-21T00:45:20.905Z",
+      "completionTimeBasis": "Verified matching board receipt log",
+      "result": "Fresh accessible queue and source reconciliation complete; no new native effects; scheduled native binding and independent reviews remain blocked.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "community": {
+          "strictPriorMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "cutoff": "2026-12-20T18:48:25.125Z",
+          "sourceUnchanged": true
+        },
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156455025454,
+          "checkin": {
+            "eventId": "distribution-checkin-20261221-003700",
+            "commit": "cfb74f16456ce81b1fcf80a8641fab2e6397b27b",
+            "job": 156455658910,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-21T00:45:15.620Z"
+          },
+          "transientLogError": "404 BlobNotFound while job running; original receipt recovered without replay"
+        },
+        "policy": {
+          "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "improvementRevision": 270,
+          "rollout": "NONE"
+        },
+        "recovery": {
+          "coordinatorEnabled": true,
+          "lastCompleted": "2026-12-20T14:18:29.446740Z",
+          "priorOccurrenceState": "RECONCILE",
+          "dispatched": false
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "No advertised native social or CUA controls",
+        "Historical native edit backlog and public visibility unverified",
+        "Exact approval register and community email review pending",
+        "Prior coordinator RECONCILE unresolved"
+      ],
+      "nextAction": "Preserve original owners, exact holds and uncertain effects. No replay. Resolve native binding and review with existing coordinator. Avoid redundant wrong-inbox lookups; original draft inbox verified."
     }
   },
   "dispatches": {
@@ -54609,7 +54691,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-20T23:44:42Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-20T23:41:36Z",
+    "distribution": "2026-12-21T00:41:45Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
