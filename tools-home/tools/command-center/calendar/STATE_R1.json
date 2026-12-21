@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1498,
+  "revision": 1499,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60293,6 +60293,67 @@
         "baselineBlob": "d6d2a293eaaa54a0e75b9f954c2f4726ecb4ce40",
         "scope": "Remove only exact note using fresh SHA and preserve intervening history and original claims."
       }
+    },
+    {
+      "id": "gs05-recovery-checkin-20261221-214608",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "at": "2026-12-21T21:46:08Z",
+      "status": "NO_NEW_DUE_AT_EVALUATION_CUTOFF",
+      "scan": {
+        "from": "2026-12-21T20:51:00Z",
+        "through": "2026-12-21T21:46:08Z",
+        "ownCalendarComplete": true,
+        "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
+        "inputEventVersion": "\"3594233525727486\"",
+        "latestElapsed": "2026-12-21T20:47:00.000Z",
+        "existingClaim": "gs05-calendar-20261221-204700",
+        "nextSlot": "2026-12-21T21:47:00.000Z"
+      },
+      "boardRead": {
+        "commit": "a0c158d48f78630a30767ef0514ee4ed8dcc9bb3",
+        "job": 157141445168,
+        "rev": "016632bcad623980000000338214c31"
+      },
+      "policySha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "improvement": {
+        "revision": 270,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "review": "No active candidate or own production review found; no PASS."
+      },
+      "priorReceipt": {
+        "eventId": "gs05-calendar-checkin-20261221-204700",
+        "job": 157108337490,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T20:57:00.318Z"
+      },
+      "recovery": {
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "state": "RECONCILE",
+        "coordinatorRunId": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "nativeStatus": "completed",
+        "dispatch": false
+      },
+      "actualUse": "Authenticated current Command read, verified previous delivery receipt, checked live registered campaign event against elapsed slot, inspected improvement and methods catalog, no early or repeated provider collection. Existing 20:47Z claim recorded empty source and no fresh audience velocity. Fresh public Metricool status and troubleshooting sources do not establish account-specific recovery.",
+      "defect": "Combined registry and nested state diagnostic output truncated twice; bounded projections subsequently succeeded. Prevention: emit only exact relevant fields and small slices, never full state or descriptions in combined output.",
+      "effects": {
+        "analyticsQueries": 0,
+        "spending": 0,
+        "publication": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Next genuinely due mapped slot; original coordinator/Engineering reconcile source health, tracker intake and ad-stop receipt; no reconnection or duplicate dispatch.",
+      "rollback": "Remove only exact note using fresh CAS; preserve other changes.",
+      "rollbackBaselineBlob": "43667df8cfe4268963a79447ff39716b8d5760f0",
+      "checkinIntent": "gs05-recovery-checkin-20261221-214608"
     }
   ],
   "targetDispatches": {
