@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1481,
+  "revision": 1482,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50619,7 +50619,7 @@
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T18:44:03.877Z",
       "claimTimeBasis": "Authenticated board observation lower bound; commit authoritative",
       "leaseUntil": "2026-12-21T19:04:03.877Z",
@@ -50641,7 +50641,46 @@
         ]
       },
       "scope": "Existing role04 bounded production support; all stops and holds preserved.",
-      "rollback": "Preserve original claim and reconcile actual effects; do not delete history."
+      "rollback": "Preserve original claim and reconcile actual effects; do not delete history.",
+      "completedAt": "2026-12-21T18:44:05.529Z",
+      "completionTimeBasis": "Latest observed workflow timestamp lower bound; closure commit authoritative; exact completion time not observed",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "result": "Current Command queue: four CORRECTIONS, one BLOCKED, zero independently cleared. Original role04 owner and designated independent reviewer PAUSED. Unit4 owner-rejected Strong Enough R3 remains protected. Current connector contract for Drive upload_file accepts file_uri, not local bytes; no existing authorized private output bridge demonstrated. No rerender, upload, provider submission or PASS.",
+      "boardRead": {
+        "commit": "5fd981cc5c8873e3e36e5541985fbe6e74d2e129",
+        "runId": 50872305701,
+        "jobId": 157022358337,
+        "rev": "016632935b07c730000000338214c31",
+        "verified": true
+      },
+      "priorReceipt": {
+        "commit": "dba1c312ca43c467c1212a212822eb8b1a74d6b5",
+        "jobId": 156982318654,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T17:43:28.926Z"
+      },
+      "observedPolicy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "state": "CANONICAL_CACHED"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Fetched current methods and applied exact family, recipient-download, independent-review, new unique cover and approval gates. No artifact use or delivery claimed."
+      },
+      "improvementObservation": "Initial grouped diagnostic exceeded 34199 tokens and truncated. Bounded typed projections recovered necessary registry/state. Exact type marker (not schema) parsed 977018-character Command log without string-index enumeration; initial catalog filename assumption CATALOG_R1.json returned 404, README links catalog.json and exact blob was retrieved. Native own/coordinator get returned HTTP404 prior to invocation; existing recovery RECONCILE barrier preserved. Improvement rev270 activeChange null; report observation via own check-in, no independent review or permanent change. Public storefront search empty/direct inaccessible; not outage evidence.",
+      "nextCondition": "Original authorized implementation or demonstrated existing role04 private export bridge must execute saved 22149 recipe and R127 cover/package, verify exact output delivery, obtain designated or explicitly authorized independent AV/crop review. Reconcile coordinator barrier through original actor. No duplicate dispatch or new owner handoff.",
+      "effects": {
+        "generation": 0,
+        "publication": 0,
+        "spending": 0,
+        "dispatch": 0,
+        "email": 0
+      },
+      "checkinEvent": "gs04-checkin-20261221T184231Z"
     }
   },
   "dispatches": {
