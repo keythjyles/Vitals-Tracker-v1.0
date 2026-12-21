@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1473,
+  "revision": 1474,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50171,7 +50171,7 @@
       "checkinEvent": "gs04-checkin-20261221T154314Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T16:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-163700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -50195,7 +50195,46 @@
           "2026-12-21T15:37:00.000Z"
         ]
       },
-      "scope": "Read-only release monitoring; catch-up community access check; no unapproved mutations. Prior claim recovered by exact native run and board receipt."
+      "scope": "Read-only release monitoring; catch-up community access check; no unapproved mutations. Prior claim recovered by exact native run and board receipt.",
+      "completedAt": "2026-12-21T16:42:09.960004Z",
+      "reconciledAt": "2026-12-21T17:41:35Z",
+      "result": "Original completed native run and persisted/readback-verified Command check-in recovered; no business mutations. Native community/edits and exact independent email reviews remain blocked.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-163700",
+          "commit": "92753737102c43b35207bb99b5ef0e4566019945",
+          "workflowRun": 50848958775,
+          "job": 156940698386,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T16:42:16.326Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original effect reconciled; retain holds and execute only a fresh eligible claim."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-21T15:47:00.000Z": {
       "claimId": "gs05-calendar-20261221-154700",
