@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1366,
+  "revision": 1367,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46669,7 +46669,7 @@
       "claimId": "gs05-calendar-20261221-004700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T00:49:31.667Z",
       "claimTimeBasis": "Authenticated board-read lower bound; commit authoritative",
       "leaseUntil": "2026-12-21T01:09:31.667Z",
@@ -46710,10 +46710,77 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "IG only, FB separate collector, routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only, FB separate collector, routine YT/TT held",
+        "documentId": "1V_ORG3xUR2iP7SHmncDs_T00XhEcCFL3dQ0o7WIhFzE"
       },
-      "rollback": "Preserve exact claim and reconcile effects; no replay."
+      "rollback": "Preserve exact claim and reconcile effects; no replay.",
+      "completedAt": "2026-12-21T00:53:36.661Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1V_ORG3xUR2iP7SHmncDs_T00XhEcCFL3dQ0o7WIhFzE",
+        "title": "GS05 private Metricool source 20261221T004818000Z",
+        "revision": "AIABs59Gbgl2X-tMq7kYjDXzM7fuiCTMHY4XszJnEnWYs8ZshgwW4XENoUJtBaPxMmyoXJo43xZ5dckC_mlXZ3Tox4oVTowZ6Rl-q8RhbLU",
+        "observedAt": "2026-12-21T00:51:16.279Z",
+        "bytes": 15793,
+        "sha256": "94334ae20fe00f6797fcd21cc02b12c733dbbfe65e50b8878e15dfd5f784bb48",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true,
+        "startPrecision": "Runtime supplied seconds; milliseconds not independently known, zero-padded in title."
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Fresh authenticated policy, catalog and applicable methods read; Calendar due claim, source privacy, exact text readback, hash and prior-byte equality verified; no assigned independent review or rollout."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE claim persists; no duplicate.",
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Private tracker ingestion and independent delivery acceptance remain unverified; native Facebook advertising stop unverified; original coordinator RECONCILE remains."
+      ],
+      "nextCondition": "Existing owners reconcile exact original receipts and independent review; preserve holds.",
+      "improvementFinding": "Metricool fresh Dec17 help confirms daily synchronization; raw source again identical. Prior efficiency recommendation stands. Excessive state/registry output reproduced on initial diagnostic, bounded subsequent extraction. WebCrypto unavailable, used known SHA-256 abc test and local JS digest on native readback, no extra provider query. Board log uses type rather than schema marker; exact path read confirmed. No config change.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-004700",
+        "checkinCommit": "6790c40a18291687f7fa1bdd75f822e810abf7d5",
+        "checkinRun": 50703692036,
+        "checkinJob": 156458254547,
+        "delivery": "VERIFIED_JOB_RECEIPT",
+        "receipt": {
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T00:52:48.829Z",
+          "rev": "016631a46f553da0000000338214c31"
+        }
+      }
     }
   },
   "dispatches": {
@@ -54734,7 +54801,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-20T22:52:01Z",
+    "campaigns": "2026-12-21T00:48:18Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
