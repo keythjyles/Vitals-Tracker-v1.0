@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1427,
+  "revision": 1428,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48681,7 +48681,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T08:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-083700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -48703,7 +48703,23 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Existing hourly release monitoring and bounded recovery; all holds retained."
+      "scope": "Existing hourly release monitoring and bounded recovery; all holds retained.",
+      "completedAt": "2026-12-21T09:12:20.523Z",
+      "result": "Recovered original signed check-in receipt from completed push job; monitoring completed with native community and independent review blockers, no business mutations reported. No replay.",
+      "reconciliation": {
+        "observedAt": "2026-12-21T09:42:00Z",
+        "nativeRunStatus": "completed",
+        "nativeCompletedAt": "2026-12-21T09:12:18.845262Z",
+        "originalCommit": "1e8f077271aabcd68530c4ecb2ab480a0d5ff465",
+        "eventId": "distribution-checkin-20261221-090803",
+        "workflowRun": 50767158027,
+        "job": 156660854485,
+        "persisted": true,
+        "readbackVerified": true,
+        "lastCheckin": "2026-12-21T09:12:20.523Z",
+        "priorReceiptPendingResolved": true
+      },
+      "nextCondition": "Original check-in verified; retain actual native and email review blockers. No replay of this occurrence."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-21T08:47:00.000Z": {
       "claimId": "gs05-calendar-20261221-084700",
