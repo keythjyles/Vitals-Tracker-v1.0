@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1394,
+  "revision": 1395,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47617,7 +47617,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T04:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-043700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -47638,7 +47638,90 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only due release monitoring and reconciliation; preserve all holds and unknown effects."
+      "scope": "Read-only due release monitoring and reconciliation; preserve all holds and unknown effects.",
+      "completedAt": "2026-12-21T04:41:38.6122400Z",
+      "completionTimeBasis": "Actual matching PUSH check-in readback timestamp",
+      "result": "Accessible release monitoring and reconciliation executed; native controls, exact independent review, and existing recovery barrier remain blocked. No business effects.",
+      "receipts": {
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "community": {
+          "strictPriorMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "cutoff": "2026-12-20T18:48:25.125Z",
+          "freshNativeVerification": false
+        },
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156540217160,
+          "checkin": {
+            "eventId": "distribution-checkin-20261221-043700",
+            "commit": "73ee9f1fdf761591ad9728b7276e1b0a3c3909b5",
+            "job": 156540837412,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-21T04:41:33.119Z"
+          },
+          "transientLogError": "Original queued job 404 then verified; no replay"
+        }
+      },
+      "policy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "canonicalBlob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "improvementRevision": 270,
+        "rollout": "NONE"
+      },
+      "recovery": {
+        "coordinatorEnabled": true,
+        "lastCompleted": "2026-12-21T02:12:14.249796Z",
+        "priorOccurrenceState": "RECONCILE",
+        "dispatched": false
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "No native CUA/Facebook mutation tools advertised",
+        "Existing independent email review and approval register synchronization pending",
+        "Historical Shopify corrections and native visibility unverified",
+        "Existing recovery RECONCILE"
+      ],
+      "nextAction": "Preserve holds, source claims and uncertain effects. Exact native access and independent review before effects. Use exact log envelope parsing; no duplicate request or rollout."
     }
   },
   "dispatches": {
@@ -55954,7 +56037,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T02:43:12Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-21T03:37:08Z",
+    "distribution": "2026-12-21T04:38:00Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
