@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1384,
+  "revision": 1385,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -47287,7 +47287,7 @@
       "claimId": "gs05-calendar-20261221-024700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T02:51:32.000Z",
       "claimTimeBasis": "Runtime cutoff; commit authoritative",
       "leaseUntil": "2026-12-21T03:11:32.000Z",
@@ -47325,10 +47325,69 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT",
-        "scope": "IG only, FB separate collector, routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only, FB separate collector, routine YT/TT held",
+        "documentId": "1scQ_i6yIBSX6chiQ2Q0EkrZA_42yfOGqFfIV904VkKY"
       },
-      "rollback": "Reconcile original effects; no replay."
+      "rollback": "Reconcile original effects; no replay.",
+      "completedAt": "2026-12-21T02:54:55.203Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1scQ_i6yIBSX6chiQ2Q0EkrZA_42yfOGqFfIV904VkKY",
+        "title": "GS05 private Metricool source 20261221T025132000Z",
+        "revision": "AIABs5-om52P4R3fIfUBs9Si0ZPxaj5NaXXj0-iiFpVu8hYkbx6cXn57l72FupXKvd_CcZ-T1-o02qeg6-I7IbFfcJ4jaE7QaRoUMqqfXM0",
+        "observedAt": "2026-12-21T02:54:49.891Z",
+        "bytes": 15793,
+        "sha256": "0e4fb67c2f4496d4205f5e35aea3a2c0f7c084f30efc8275cfdcbcc81d82f6a9",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true,
+        "startPrecision": "Runtime supplied seconds, zero-padded in title."
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Fresh board and policy/catalog/method reads, confirmed private event, exact CAS claim, verified private document ownership/readback and tested SHA256. No new candidate assigned."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Existing recovery barrier, coordinator actual completed run observed; no duplicate",
+        "nativeRunId": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker ingestion and independent delivery acceptance unverified; native Facebook ad stop and original recovery unresolved."
+      ],
+      "nextCondition": "Existing owners reconcile original receipts and independent review. No replay of this slot.",
+      "improvementFinding": "Fresh Metricool documentation confirms daily synchronization; identical raw result. Existing efficiency proposal stands. Avoid enumerating Object.keys on large string instructions; use length and bounded excerpts. Automations.get 404; peek read succeeded. No config change.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-024700",
+        "checkinCommit": "02653ee66a23f3fcfbbb5d2bad252fbc54ccaa48",
+        "delivery": "COMMITTED_PENDING_RECEIPT"
+      }
     }
   },
   "dispatches": {
@@ -55518,7 +55577,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-21T01:51:32Z",
+    "campaigns": "2026-12-21T02:51:32Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
