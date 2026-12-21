@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261221-143056-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery only. ACTIVE Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd; state rev1454 blob ecdad8d311ffb7ac9a179f978ff775e1d29b2978. Five nonoverlapping current-day domain scans, 9/9 confirmed registered semantic contracts, complete pagination for 06:00–14:30:56Z only; not full dated backlog. Engineering due phase 14:27Z held by original 2026-12-16T23:27Z RECONCILE claim, 111 subsequent hourly phases. Original board receipt is persisted in ledger but does not prove original effects; exact claim/native/receipt search of shared operations text returned no matches. Coordinator native completed 14:09:56Z; original recovery reconciliation remains required. No new dispatch/claim. Current Command read PUSH job156850543761, rev0166325b866af3e0000000338214c31, canonical instructions exact match, policy SHA256 969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22, catalog current above; read methods guide, family supplement and current method definitions; applied no-replay, owner-bound receipt distinction and no unsupported completion. Improvement revision270 activeChange null. Render 13:30:56–14:30:56Z 61 samples, peak 300.98MiB, latest 229.76MiB, limit512MiB; 47 HTTP200, 1 HTTP404, 1 HTTP502. Filtered 502 log query returned zero rows; cause unknown, not reproduced. Public status reports no Dec21 incidents. FB/IG freshness not verified. Prior saved session check-in 13:32:24Z observed. Self-review: oversized registry projection and redundant full-state/metrics/log retrieval occurred; narrow projection and cache a single fetch per tool execution; costs unknown. Existing Ovation integration preserved; no code/deployment/provider write/spend or schedule changes.",
+    "blockers": "Original effect journal and exact native correlation remain missing; no reviewed repair candidate. Full historical Calendar scan not certified; isolated HTTP502 cause unverified.",
+    "nextAction": "Reconcile exact original claim and native/provider journal without replay. Preserve all owner stops and holds. Use bounded summaries and one retrieval per source where possible. If recurrent 502 appears, correlate exact request and timestamp with service logs before proposing a repair. Only implement a current independently reviewed authorized candidate."
+  }
+}
