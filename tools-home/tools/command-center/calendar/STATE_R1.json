@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1489,
+  "revision": 1490,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50840,7 +50840,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T19:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-193700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -50861,7 +50861,46 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Existing accessible release monitoring and bounded recovery; preserve all holds and review requirements."
+      "scope": "Existing accessible release monitoring and bounded recovery; preserve all holds and review requirements.",
+      "completedAt": "2026-12-21T19:42:07.879304Z",
+      "reconciledAt": "2026-12-21T20:39:05Z",
+      "result": "Original completed run and exact PUSH check-in verified; accessible queue monitoring completed, native engagement and independent review blocked.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-193700",
+          "commit": "79b3671066db09a321c105fc737504264eabeeb2",
+          "workflowRun": 50883218245,
+          "job": 157060077543,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T19:42:26.932Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original claim reconciled; fresh eligible slot only."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T19:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261221-194200",
