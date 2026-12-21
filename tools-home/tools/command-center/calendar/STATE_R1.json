@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1505,
+  "revision": 1506,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60615,6 +60615,97 @@
       "rollback": {
         "baselineBlob": "e28bccbe6e90c5431513c835e1e45e9a7bdcba2b",
         "scope": "Remove only exact note with fresh CAS; preserve intervening history and all original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T231850Z",
+      "at": "2026-12-21T23:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "cb58cc3e-0ff4-8333-a9df-6a0bef70b4c4",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "7c160e9deaba24e81f6894113ba214a86e196ebb",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 10,
+        "searchCalls": 10,
+        "avoidableCalendarCalls": 5,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-22T06:00:00Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T22:23:26.000Z",
+        "heldLaterSlots": 174,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current-day recovery health read; original RECONCILE retained. The first search route omitted descriptions for all ten events; the full-description search route returned exact matching JSON in all five domains. No historical backlog certification."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "previousRawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Fresh Git blob identity; previous raw digest only, not recalculated."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "previousRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh Git blob identity; previous raw digest only, no live attestation.",
+        "actualUse": "Retrieved exact current method files, applied delivery versus technical readback distinction and original-effect/no-replay rule; no production delivery attempted."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "status": "completed; stale",
+        "dispatch": "None; original action-wide reconciliation unresolved, unchanged prior inline-only route. Coordinator may read this sanitized checkpoint; acknowledgment not verified."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "priority": "Original receipt recovery under same claim; three targeted commit searches returned zero and shared operations contains recovery mentions only. Engineering independently corroborates recurring retrieval inefficiency (7e4bb9c3-1afc-8330-9aab-1b961a7aa2a6). Distribution reports prior record reconciled (ae1a633e-752c-8322-9275-fc5bd3187d0d), 15 protected drafts,31 held destinations,0 enabled pending. Propose existing Engineering/coordinator review revision-bound compact read index; no rollout.",
+        "projection": {
+          "sourceChars": 3175564,
+          "projectionChars": 33742,
+          "activeCount": 6,
+          "occurrenceStateCounts": {
+            "DONE": 1,
+            "BLOCKED": 584,
+            "RECONCILE": 4,
+            "undefined": 1,
+            "RUNNING": 2
+          },
+          "scope": "Read-only diagnostic projection of selected fields and unresolved occurrence states. Not authoritative, not a complete action/deduplication index; needs independent parity, dated backlog, terminal keys, dispatch intent, rollback and stale-index tests. No credit saving established."
+        },
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4325.216,
+        "duplicateNativeRunIds": 0,
+        "privateDocTextChars": 1535257,
+        "shopifyActive": 30,
+        "shopifyDraft": 4,
+        "shopifyUniqueIds": 34,
+        "shopifyHasNextPage": false,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Repeated registry/state reads and oversized initial diagnostic outputs were avoidable; public Command inaccessible, no original journal, no new substantive resource claim, no independent acceptance of repair or current payment/fulfillment verification.",
+        "KeythChat and care paperwork cancellations respected."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "7c160e9deaba24e81f6894113ba214a86e196ebb",
+        "scope": "Remove only this exact appended note with fresh CAS, preserve intervening history and original claims."
       }
     }
   ],
