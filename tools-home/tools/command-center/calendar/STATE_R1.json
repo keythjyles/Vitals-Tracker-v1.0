@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1509,
+  "revision": 1510,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51324,7 +51324,7 @@
       "actorAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "requestedRunnerAutomationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
       "nativeRunId": "06606e4b-5af8-8330-8782-19f611abd43b",
-      "state": "RUNNING",
+      "state": "RECONCILE",
       "claimedAt": "2026-12-21T22:48:13.003Z",
       "claimTimeBasis": "Current authenticated board log lower bound; commit time authoritative",
       "leaseUntil": "2026-12-21T23:08:13.003Z",
@@ -51346,7 +51346,24 @@
         ]
       },
       "scope": "Existing role04 bounded production support; preserve stops, exact approvals and no new expenditure.",
-      "rollback": "Retain original claim, reconcile actual effects before any retry."
+      "rollback": "Retain original claim, reconcile actual effects before any retry.",
+      "reconciliation": {
+        "observedAt": "2026-12-21T23:48:00.698Z",
+        "nativeRunId": "06606e4b-5af8-8330-8782-19f611abd43b",
+        "nativeRunStatus": "completed",
+        "nativeCompletedAt": "2026-12-21T22:49:25.900717Z",
+        "nativeResult": "Prior result reports claim committed but closure and Command check-in unconfirmed; reports no spending, generation, publication or duplicate dispatch. No external submission intent in prior claim.",
+        "boardRead": {
+          "commit": "58615ffbc6b8ec7cb3912cca65084a9cfd15a5d5",
+          "jobId": 157215121386,
+          "rev": "016632d6f677a2e0000000338214c31",
+          "ownLastCheckin": "2026-12-21T21:43:00.616Z"
+        },
+        "result": "Native completion confirmed but exact prior closure and independent provider-effect reconciliation absent. Retain original claim and action-wide barrier; current live queue unchanged. No new claim or provider operation in this run.",
+        "nextCondition": "Reconcile prior original claim evidence and exact provider effects before releasing action-wide barrier; no replacement ID.",
+        "reconciledBySessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+        "currentNativeRunId": "434dc0ee-c820-8330-b1c8-0ae54d287783"
+      }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-21T21:47:00.000Z": {
       "claimId": "gs05-calendar-20261221-214700",
