@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1488,
+  "revision": 1489,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59838,6 +59838,90 @@
       "rollback": {
         "baselineBlob": "1a10059363cd2dcd73c8f4724e77f4ba0cb0ceff",
         "scope": "Remove only this exact note using fresh SHA after comparison; preserve intervening history, receipts and claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T201851Z",
+      "at": "2026-12-21T20:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "7e29d29f-eb84-8333-8d2e-6ac4109feb9f",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "f2c44cacdc5cabc098f1a276b5ae22ccfcaed55c",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 10,
+        "searchCalls": 5,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-22T06:00:00Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T19:23:26.000Z",
+        "heldLaterSlots": 171,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current-day read-only health scan including future catalog occurrence; no historical backlog certification or future-slot execution. Five searches with explicit timezone returned all descriptions; no extra detail calls. Existing RECONCILE action-wide barrier precludes new claim, replay or substantive work."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Fresh UTF-8 SHA256; abc known-answer test passed; matches previously recorded source digest. Live board unavailable."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh UTF-8 SHA256; matches prior raw digest; no live board attestation.",
+        "actualUse": "Retrieved guide/catalog, delivery/thumbnail/narration/derivative and family/download/sign-in procedures. Applied receipt reconciliation, no duplicate effects, and distinct technical checkpoint vs actual completed delivery. No media work or owner messages."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "status": "completed; over 75 minutes old",
+        "dispatch": "none; original recovery RECONCILE claim preserved. Existing coordinator may consume sanitized checkpoint; delivery/acknowledgment unverified."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "priority": "Existing GS-IMPROVE-RESOURCE-RECEIPT-RECOVERY first. Exact c63a6321 commit search returned zero; private document yielded only recovery mentions, not original effect journal. Next propose compact revision-bound active claim/receipt index to existing coordinator/engineering, parity/regression and independent review before rollout. No competing implementation.",
+        "independentEvidence": "Engineering run 1f1f7190-9c34-8320-9f44-bb08f175f201 reports unresolved original receipt barrier and repeated retrieval waste, revision270 no reviewed repair. Distribution run 8de8088a-a1c0-8326-9028-a89baa0b90f3 reports prior unfinished execution finalized without duplicate, 15 protected drafts/31 held destinations/zero enabled pending releases, current receipt delivery pending. Emotions R12 approval window reported ending Dec21 13:52 CT, now elapsed; native publication unverified, no retry. Independent actor evidence, not acceptance of a new repair.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4241.853,
+        "duplicateNativeRunIds": 0,
+        "ledgerCharsBefore": 3133829,
+        "privateDocExtractChars": 1533293,
+        "shopifyActive": 30,
+        "shopifyDraft": 4,
+        "shopifyUniqueIds": 34,
+        "shopifyHasNextPage": false,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Fresh public Command web read unavailable; verified GitHub source fallback. Full ledger and document reads still expensive; initial diagnostic output truncated, actual credit savings unmeasured.",
+        "Current-day scan only; no historical certification or cursor advance. Original journal not found, no authenticated Gemini execution attempted under original barrier.",
+        "DadX count read fresh; payment/fulfillment readiness not established. Commercial milestones retrieved; no new substantive legacy work under original barrier. Native provider release verification and independent repair acceptance unavailable.",
+        "KeythChat and weekly paperwork cancellations preserved; no provider mutations."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "f2c44cacdc5cabc098f1a276b5ae22ccfcaed55c",
+        "scope": "Remove only this exact note using fresh CAS after comparison; preserve all intervening claims, receipts and history."
       }
     }
   ],
