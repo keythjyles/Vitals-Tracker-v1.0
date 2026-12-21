@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1367,
+  "revision": 1368,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54387,6 +54387,68 @@
         "actualUse": "Calendar event search 79/79; peek 3/3; repeated full state read remains overhead."
       },
       "improvement": "No active change observed at improvement rev270; existing coordinator dedup/targeted retrieval proposal pending. Prioritize receipt recovery; no competing rollout. Preserve rollback baseline blob cd3f63e77133760a4d65575fe08e4f597440ecc2; rollback only own appended note with fresh CAS if necessary."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T011851Z",
+      "at": "2026-12-21T01:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "bcd591c5-19fc-8327-b792-78cc05e13675",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "d0baded6b78ce85905920329f3cebba11cd8d750",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "domains": 5,
+        "matches": 10,
+        "semanticPass": 10,
+        "pages": 5,
+        "scanFrom": "2026-12-20T06:00:00Z",
+        "scanThrough": "2026-12-21T01:18:51Z",
+        "latestElapsedResourceSlot": "2026-12-21T00:23:26Z",
+        "heldLaterSlots": 152,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current-day bounded inspection only; historical backlog retained, not re-enumerated or certified."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Prior measured hash matched current blob; not recomputed"
+      },
+      "methods": {
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "version": "1.1.0",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Prior measured hash matched current blob; not recomputed; live board unavailable"
+      },
+      "actualUse": "Four exact methods read; applied receipt/no replay, owner approval, source/lineage preservation and Shopify-only scope. No new provider work.",
+      "coordinator": {
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "completedAt": "2026-12-20T14:18:29.446740Z",
+        "status": "Stale >75m; original recovery claim RECONCILE, no dispatch/ack."
+      },
+      "engineering": {
+        "nativeRunId": "6f420cef-5818-8324-97da-b8d2f276ce69",
+        "completedAt": "2026-12-21T00:29:49.230536Z",
+        "result": "Independent report confirms original journal unresolved and full-event retrieval fixes missing descriptions."
+      },
+      "privateOps": "Fresh Docs read 1533293 text chars; recovery references do not resolve original effect journal. No browser/Gemini connector surfaced. Public Command direct open unavailable.",
+      "watchdog": "Original DadX gates CRITICAL, existing Dec14 coordinator evidence 30 active/4 draft and 30 public; funding/payment/shipping unverified. Commercial 34 prospects prepared, native coverage incomplete. Existing escalations retained, no repeats. No fresh commerce provider mutation.",
+      "efficiency": {
+        "ledgerChars": 2837109,
+        "priorOwnNotes": 74,
+        "priorOwnNotesCompactChars": 261844,
+        "finishedChecks": 24,
+        "elapsedSeconds": 4065.104,
+        "noUpdate": 0,
+        "duplicateNativeRunIds": 0,
+        "newExpenditureInitiated": 0,
+        "newOwnerRequests": 0,
+        "actualOwnerInterventions": "UNKNOWN",
+        "billing": "UNKNOWN",
+        "actualUse": "Current-day Calendar 10/10 rather than historical 79; 69 fewer returned instances versus last check, narrower coverage explicitly retained. Five search calls unchanged. Full state/Docs reads still required."
+      },
+      "improvement": "Existing coordinator owns compact checkpoint/targeted retrieval proposal; no independent acceptance of a new rollout. Improvement revision270 activeChange null. Original effect journal recovery highest priority. Rollback only this note with fresh CAS, preserve every other record; baseline d0baded6b78ce85905920329f3cebba11cd8d750"
     }
   ],
   "targetDispatches": {
