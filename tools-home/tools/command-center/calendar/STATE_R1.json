@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1411,
+  "revision": 1412,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -48197,7 +48197,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T06:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-063700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -48218,7 +48218,97 @@
         "instances": 2,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring and bounded reconciliation; preserve exact approval and native controls."
+      "scope": "Read-only release monitoring and bounded reconciliation; preserve exact approval and native controls.",
+      "completedAt": "2026-12-21T06:47:46.121Z",
+      "completionTimeBasis": "Verified matching saved board check-in timestamp",
+      "result": "Accessible scheduler and receipt monitoring completed; native community, historical link corrections, independent email review and recovery reconciliation remain blocked. No business effects.",
+      "receipts": {
+        "metricool": {
+          "queryFrom": "2026-12-12",
+          "queryTo": "2027-01-31",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "oldPrintifyDrafts": 0,
+          "futureDatedDrafts": 4,
+          "futureDatedDestinations": 6,
+          "priorDatedDrafts": 11,
+          "priorDatedDestinations": 25,
+          "publishedRowsUntouched": 4,
+          "legacyPublishedRowWithPrintify": 462999086
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "nextCursor": null,
+          "credits": 0
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "community": {
+          "strictPriorMinimum": {
+            "replies": 308,
+            "likes": 520,
+            "invitations": 6492
+          },
+          "provisionalInvitations": 13147,
+          "unreconciledReplies": 13,
+          "unreconciledLikes": 13,
+          "cutoff": "2026-12-20T18:48:25.125Z",
+          "freshNativeVerification": false
+        },
+        "emailDrafts": {
+          "ids": [
+            "298b5d63-cd2f-4daf-9539-e9fe7078004e",
+            "1f3c4399-c34f-4e15-a30e-0601f01aa650"
+          ],
+          "state": "REVIEW_PENDING_UNSENT",
+          "htmlAndPlainText": true
+        },
+        "board": {
+          "readJob": 156590114750,
+          "checkin": {
+            "eventId": "distribution-checkin-20261221-063700",
+            "commit": "7fb2013ad31143b13f377d5db29f623d212e96b2",
+            "job": 156591107569,
+            "persisted": true,
+            "readbackVerified": true,
+            "lastCheckin": "2026-12-21T06:47:46.121Z"
+          },
+          "transientLogError": "BlobNotFound404 on in-progress original job; original completed receipt recovered without replay"
+        }
+      },
+      "policy": {
+        "sha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "canonicalBlob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "improvementRevision": 270,
+        "rollout": "NONE"
+      },
+      "recovery": {
+        "coordinatorEnabled": true,
+        "lastCompleted": "2026-12-21T02:12:14.249796Z",
+        "priorOccurrenceState": "RECONCILE",
+        "liveContainers": 7,
+        "dispatched": false
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "blockers": [
+        "No native FB/IG/TikTok mutation or CUA binding advertised",
+        "Both independent email reviews pending",
+        "Historical Shopify corrections and exact approval register synchronization unverified",
+        "Prior recovery RECONCILE"
+      ],
+      "nextAction": "Use registered full scheduler range and derive future subset in same response, bounded field extraction, exact automation peek and original job log reconciliation. Existing improvement and daily blocker route; no unreviewed rollout or duplicate effects."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T06:42:00.000Z": {
       "claimId": "turkey-calendar-claim-20261221-064200",
