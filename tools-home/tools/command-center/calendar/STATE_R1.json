@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1430,
+  "revision": 1431,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57208,6 +57208,75 @@
         "actualUse": "Regression: search returned 9 event IDs with no parseable contracts; search_events with explicit Chicago TZ and marker extraction verified 9/9 in five calls. Use search_events directly. Automation get failed HTTP404 prior to invocation; peek succeeded, use peek directly. Four unnecessary failed status calls and five redundant search calls this run. Repeated multi-MB ledger retrieval remains waste."
       },
       "improvement": "Original claim receipt recovery first; existing coordinator review compact revision-indexed claims and immutable history, avoid full ledger retrieval and repeated wrong Calendar/automation methods. Improvement state revision270 activeChange null. GitHub guidance checked Dec21 https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api. No new rollout. Rollback only this exact note via fresh CAS preserving concurrent work."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T101854Z",
+      "at": "2026-12-21T10:18:54Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "18b0d33d-9f7c-8323-974c-12b4ef14ab79",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "d9c07fa8f71926df223bb9800afb8d519bd676d6",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "matches": 9,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-21T10:18:54Z",
+        "latestElapsedResourceSlot": "2026-12-21T09:23:26.000Z",
+        "heldLaterSlots": 161,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Bounded current-day health read; no next pages; 9/9 registered action/engine/runner identities match, original claim unresolved; no full backlog rescan or replay."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Current blob matches preceding measured raw SHA256; not recalculated this run."
+      },
+      "methods": {
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "version": "1.1.0",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Identical blob, prior raw SHA256 not freshly recalculated; not canonical digest.",
+        "actualUse": "Guide/catalog and four core method sources retrieved; applied no-replay, independent review, exact release holds, no board writer; no new delivery or adoption event claimed."
+      },
+      "coordinator": {
+        "lastRun": "759ba4fa-777c-8326-9891-54e6991dcfc8",
+        "completedAt": "2026-12-21T02:12:14.249796Z",
+        "ageMinutes": 486.66,
+        "recoveryBarriers": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claim": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          }
+        ],
+        "route": "Existing coordinator private checkpoint only; acknowledgment not observed; daily evaluation Calendar instance confirmed due at 09:00Z, completion not established; preserve all dated obligations and original receipt barriers."
+      },
+      "independent": {
+        "engineering": "76d0a256-81d4-8324-812e-e8ea01cb2250 completed 09:26:25Z, corroborates original barrier and repeated oversized projections.",
+        "distribution": "97ca390b-4558-832a-b6b4-4fbb704c395d completed 09:47:42Z; 15 protected drafts/31 held targets/0 enabled; successfully recovered previous original Command receipt by original commit and workflow, without duplicate submit; current check-in verified.",
+        "analytics": "0dd4c1d1-6f1c-832c-946f-72e7145a7b9a completed 09:45:15Z; no eligible independent review; prior check-in receipt verified, current pending."
+      },
+      "watchdog": "Fresh Shopify exact 34:30 ACTIVE/4 DRAFT, no next page; no payment/funding/shipping evidence. Existing DadX critical milestones and prior L2 receipts retained; commercial escalations already exist, no duplicate. Private Doc 1965 paragraphs, original claim references are recovery notes not original effect journal; GitHub commit searches resource committer-date:2026-12-14 and c63a6321 empty, no proof absence from nondefault branch. No authenticated Gemini browser action exposed.",
+      "efficiency": {
+        "ledgerChars": 2986483,
+        "finishedChecks": 24,
+        "elapsedSeconds": 4268.336,
+        "duplicateNativeRunIds": 0,
+        "calendarSearchCalls": 5,
+        "automationStatusPeekSuccess": 5,
+        "calendarExtraDetailCalls": 0,
+        "failedStatusGetCalls": 0,
+        "newOwnerRequests": 0,
+        "newExpenditureInitiated": 0,
+        "billing": "UNKNOWN",
+        "actualOwnerInterventions": "UNKNOWN",
+        "actualUse": "Prior wrong Calendar and automation status routes avoided; 5 searches and 5 native status reads (one additional independent reviewer). Repeated upstream full-state retrieval persists; no actual credit savings measured."
+      },
+      "improvement": "Prioritize original receipt recovery by adapting independently observed Distribution's original-commit/workflow approach; exact Resource original effect journal remains missing. Next compact current-claims index and immutable history, review through existing coordinator/role05; improvement revision270 activeChange null; no competing rollout. GitHub conditional retrieval guidance freshly checked Dec21 https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api . Rollback this note only through fresh CAS preserving concurrent work."
     }
   ],
   "targetDispatches": {
