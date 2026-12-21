@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1373,
+  "revision": 1374,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -46990,7 +46990,7 @@
       "claimId": "gs05-calendar-20261221-014700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T01:53:09.185Z",
       "claimTimeBasis": "Authenticated read timestamp lower bound; commit authoritative",
       "leaseUntil": "2026-12-21T02:13:09.185Z",
@@ -47027,10 +47027,69 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED",
-        "scope": "IG only, Facebook separate collector, routine YT/TT held"
+        "status": "PARTIAL_SOURCE_PRESERVED",
+        "scope": "IG only, Facebook separate collector, routine YT/TT held",
+        "documentId": "1l00VqSoRpCX4VH0iGy6i1SyYdrMDNJXJ5v4VbhGuGhM"
       },
-      "rollback": "Preserve exact intent; reconcile effects before retry."
+      "rollback": "Preserve exact intent; reconcile effects before retry.",
+      "completedAt": "2026-12-21T01:55:49.601Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1l00VqSoRpCX4VH0iGy6i1SyYdrMDNJXJ5v4VbhGuGhM",
+        "title": "GS05 private Metricool source 20261221T015132000Z",
+        "revision": "AIABs58uGBmGPfkaTV5NULi_DQIGLEKBo1d0Tb__94vUfv2OPx6KPTJ_UkOeKubbFYUukijybV2_PpdWBxEiWlh22a94dlH4fxBP_kMo0lU",
+        "observedAt": "2026-12-21T01:54:33.946Z",
+        "bytes": 15793,
+        "sha256": "ffc793bad29bf4e51eff946e51672aa63b8de6d43a386b3417439b992d3eb918",
+        "rawSha256": "625b05c263fce48397ffe2fbd7a1aedced392f2c71321a18f7b84c48a13bf637",
+        "readbackVerified": true,
+        "privateOwnerParentVerified": true,
+        "queryCount": 1,
+        "rawIdentical": true,
+        "startPrecision": "Runtime supplied seconds, zero-padded in title."
+      },
+      "performance": {
+        "instagramReturnedRows": 38,
+        "instagramReturnedViewsSum": 73079,
+        "reactions": 2912,
+        "comments": 94,
+        "shares": 2555,
+        "saves": 466,
+        "rawIdentical": true,
+        "actualAudienceVelocity": null
+      },
+      "providerEffects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "publication": 0,
+        "spending": 0,
+        "dispatches": 0
+      },
+      "improvementAdoption": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "revision": 270,
+        "activeChange": null,
+        "actualUse": "Current Command policy and methods steps read; claim and exact source preservation/privacy/hash verified. No assigned independent review or competing change."
+      },
+      "recovery": {
+        "dispatchAttempted": false,
+        "reason": "Original recovery RECONCILE remains, no duplicate invocation.",
+        "nativeRunId": "83228157-2dac-832e-bc48-a2008df07e5a",
+        "nativeStatus": "completed"
+      },
+      "blockers": [
+        "Tracker intake and independent delivery acceptance unverified; native Facebook ad stop and original coordinator recovery unresolved."
+      ],
+      "nextCondition": "Existing owners reconcile original receipts and independent review; preserve no-ad/no-spend.",
+      "improvementFinding": "Fresh Metricool docs confirm daily sync; raw source identical again. Existing efficiency recommendation pending independent review. Initial diagnostic extraction exceeded output limit; narrowed subsequent state and log reads. WebCrypto unavailable; tested JS SHA256 abc vector and hashed native source readback. No schedule/cadence change.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261221-014700",
+        "checkinCommit": "5595395ee204c309cd553668f2ea4ab2570fc83e",
+        "delivery": "PENDING_WORKFLOW_VERIFICATION"
+      }
     }
   },
   "dispatches": {
