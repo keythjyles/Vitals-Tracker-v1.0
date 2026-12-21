@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1508,
+  "revision": 1509,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51435,7 +51435,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T23:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-233700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -51456,7 +51456,46 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Current accessible release monitoring and bounded recovery; preserve holds, no duplicate effects."
+      "scope": "Current accessible release monitoring and bounded recovery; preserve holds, no duplicate effects.",
+      "completedAt": "2026-12-21T23:44:18.2479425Z",
+      "result": "Accessible queue monitoring and original receipt reconciliation completed; no pending enabled release. Native engagement and exact independent email reviews remain blocked. Current exact PUSH receipt persisted and verified.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-233700",
+          "commit": "5b30b0fcb0fc2a8f5471aeb613d7f0947586f1ee",
+          "workflowRun": 50927971320,
+          "job": 157212897688,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T23:44:11.830Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT",
+          "count": 2
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Current monitoring complete. Future eligible slot requires fresh provider checks; native access and independent exact email reviews must actually be demonstrated."
     }
   },
   "dispatches": {
@@ -61192,7 +61231,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-21T22:37:46Z",
+    "distribution": "2026-12-21T23:39:27Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
