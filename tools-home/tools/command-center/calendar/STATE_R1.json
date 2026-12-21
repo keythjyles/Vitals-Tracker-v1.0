@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1500,
+  "revision": 1501,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51192,7 +51192,7 @@
       "checkinEvent": "gs04-checkin-20261221T213923Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T21:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-213700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -51213,7 +51213,46 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring and bounded recovery; no unapproved mutations."
+      "scope": "Read-only release monitoring and bounded recovery; no unapproved mutations.",
+      "completedAt": "2026-12-21T21:46:09.169815Z",
+      "reconciledAt": "2026-12-21T22:37:46Z",
+      "result": "Original completed native run and exact PUSH job receipt independently confirmed by current Command read. Accessible monitoring completed; native engagement and exact independent email reviews blocked.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-213700",
+          "commit": "bcb265f6cbabcd931c549aff7f8402a86cea2295",
+          "workflowRun": 50906664696,
+          "job": 157140737693,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T21:46:35.738Z",
+          "independentReadJob": 157172927478
+        },
+        "metricool": {
+          "rows": 51,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Original claim reconciled; fresh eligible slot only."
     }
   },
   "dispatches": {
