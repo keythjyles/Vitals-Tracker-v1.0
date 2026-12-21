@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1478,
+  "revision": 1479,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -50408,7 +50408,7 @@
       "checkinEvent": "gs04-checkin-20261221T173909Z"
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-21T17:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261221-173700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -50435,7 +50435,46 @@
         "job": 156940698386,
         "persisted": true,
         "readbackVerified": true
-      }
+      },
+      "completedAt": "2026-12-21T17:46:45.051272Z",
+      "reconciledAt": "2026-12-21T18:35:41Z",
+      "result": "Original native run completed; exact original PUSH check-in receipt persisted and readbackVerified. Accessible release monitoring completed; native community/historical edits and independent email review remain blocked. No business effects.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261221-173700",
+          "commit": "dc5b6ca5ac9d61edcadd7126bdd043f6582b43af",
+          "workflowRun": 50861562745,
+          "job": 156984582517,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T17:46:51.430Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Same original claim reconciled; preserve holds and only claim a fresh elapsed eligible slot."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-21T17:47:00.000Z": {
       "claimId": "gs05-calendar-20261221-174700",
