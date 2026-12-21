@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1452,
+  "revision": 1453,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -49722,7 +49722,7 @@
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "requestedRunnerAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "nativeRunId": "ffd3fb9f-a710-8320-997f-251782ce74c6",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-21T14:06:24.861Z",
       "leaseUntil": "2026-12-21T14:26:24.861Z",
       "providerEventId": "7da3d4c1f0e5474e91a4a5debd431560_20261221T090000Z",
@@ -49731,7 +49731,31 @@
       "inputEventVersion": "\"3594537119387870\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "b9052e2a67ba65565e7d1e5a31237124c5d3ce36",
-      "scope": "Daily GS evaluation, excluding canceled workflows; no repeat of original recovery claim."
+      "scope": "Daily GS evaluation, excluding canceled workflows; no repeat of original recovery claim.",
+      "completedAt": "2026-12-21T14:08:58.260Z",
+      "result": {
+        "summary": "Daily bounded evaluation completed; 32 continuing unrelated autonomy limits recorded and readback verified. Verified current board read and own check-in. Original recovery action remains RECONCILE; no new claim or side effects under it. Latest full mail audit not evidenced; source lifecycle/write status unknown. No eligible independently reviewed new repair. Existing owner stop applied; excluded canceled scopes.",
+        "reportRef": "GS-AUTONOMY-REPORT/2026-12-21",
+        "reportCommit": "52d33fa72c9648f4f80e788e2aa84d897e02df88",
+        "boardReadJob": 156831573151,
+        "boardReceipt": {
+          "eventId": "coord-daily-checkin-20261221-ffd3fb9f",
+          "commit": "d99c0f2d44ef650dc3b632895fd92c721efe8deb",
+          "jobId": 156834450709,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-21T14:08:30.217Z"
+        },
+        "policySha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "mailPolicyBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "resource": {
+          "held": 164,
+          "seconds24": 4262,
+          "creditSavings": null
+        },
+        "nextCondition": "Original recovery and resource transaction receipts, verified mail audit outcome, independent review of compact read projection, supported native controls. No duplicate dispatch."
+      }
     }
   },
   "dispatches": {
