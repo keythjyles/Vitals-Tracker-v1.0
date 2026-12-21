@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1453,
+  "revision": 1454,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58227,6 +58227,78 @@
         "limitation": "Repeated full-state/registry reads and initial broad diagnostic projections caused avoidable context. Prior working search_events method should be used first; no confirmed new cost savings."
       },
       "improvement": "Revision270, no active change; existing receipt-recovery queue remains priority. Proposed next existing-coordinator repair: revision-bound compact active-claims index, preserve immutable history, test exact pending/claim/receipt equivalence and rollback; conditional retrieval where supported. No competing rollout or independent acceptance claim. Rollback checkpoint baseline blob retained."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261221T141851Z",
+      "at": "2026-12-21T14:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "42d44a00-b6d8-8323-9cc6-580a5ccb2e93",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "346fd8cad93fc12cbfc1ee1cb1a1fae9fdf3aa24",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 9,
+        "searchCalls": 5,
+        "extraCalendarCalls": 0,
+        "scanFrom": "2026-12-21T06:00:00Z",
+        "scanThrough": "2026-12-21T14:18:51Z",
+        "nextPage": false,
+        "latestElapsedResourceSlot": "2026-12-21T13:23:26Z",
+        "heldLaterSlots": 165,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Bounded current-day health; full historical backlog not certified."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "priorRawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Matching prior measured Git blob; SHA256 not freshly recalculated."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "priorRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Matching prior measured raw digest; not recalculated.",
+        "actualUse": "Read four current methods; applied receipt distinction, original claim preservation and no unsupported completion."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "reportedDailyEvaluationReceipt": "55869fff05c4d7e235c83b212e910f0068a36862",
+        "receiptCommitFound": true,
+        "reportedCommandWorkflow": "50818415683",
+        "route": "Existing shared checkpoint, no borrowed writer or redispatch.",
+        "dailyState": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-21T09:00:00.000Z",
+            "state": "BLOCKED",
+            "claimId": "coord-self-eval-daily-20261221-ffd3fb9f"
+          }
+        ]
+      },
+      "independent": {
+        "engineering": "cad900e3-65dc-8320-a25b-64ba7dbda905 reports continuing receipt barrier and diagnostic overhead.",
+        "distribution": "6638e791-e3cc-8326-a832-5090da70d77d reports no due action, original delivery unverified, native FB unavailable."
+      },
+      "watchdog": "34 distinct Shopify IDs, 30 ACTIVE/4 DRAFT, no next page. Payment/funding/shipping not independently verified. Commercial M2 prepared; native M1/M3 blocked. Original private operations journal still lacks complete original effects. Direct public Command read inaccessible.",
+      "efficiency": {
+        "ledgerChars": 3044568,
+        "finishedChecks": 24,
+        "elapsedSeconds": 4225.239,
+        "duplicateNativeRunIds": 0,
+        "calendarSearchCalls": 5,
+        "extraCalendarCalls": 0,
+        "automationStatusPeekSuccess": 4,
+        "newOwnerRequests": 0,
+        "newExpenditureInitiated": 0,
+        "billing": "UNKNOWN",
+        "actualOwnerInterventions": "UNKNOWN",
+        "limitation": "Repeated full-state/registry fetches and oversized diagnostic output occurred; avoid in future. Calendar direct search avoided five extra calls vs last run."
+      },
+      "improvement": "Existing receipt recovery first; compact revision-bound active-claims projection with exact history/receipt equivalence, independent reviewer and rollback next. No new candidate or rollout; original barriers retained. Current GitHub conditional-read guidance consulted. Baseline blob is rollback reference."
     }
   ],
   "targetDispatches": {
