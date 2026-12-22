@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1516,
+  "revision": 1517,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51697,7 +51697,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "26d5d997-e8bc-8324-9c23-cffbbc3b9c92",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T00:51:49.140Z",
       "leaseUntil": "2026-12-22T01:11:49.140Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -51732,9 +51732,73 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "PARTIAL_SOURCE_PRESERVED_EMPTY",
+        "documentId": "1xHQdSY-mz6H1VdnaCtCsUDZr6bBWK6oEeM9szEglE9M"
       },
-      "rollback": "Retain same claim and reconcile exact provider/source receipts; never retry under replacement ID."
+      "rollback": "Retain same claim and reconcile exact provider/source receipts; never retry under replacement ID.",
+      "completedAt": "2026-12-22T00:53:07.138Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1xHQdSY-mz6H1VdnaCtCsUDZr6bBWK6oEeM9szEglE9M",
+        "title": "GS05 private Metricool source 20261222T004806557Z",
+        "revision": "AIABs5-Ox0dkv56Jfn-TkmudWIqYgDVVXkF3IhSNsATeRuzWxmCltKYMOohXbirRkRFE9bjI74MQ088aElMeCs42yky7W-LviLhuBgyctWY",
+        "observedAt": "2026-12-22T00:52:29.931Z",
+        "sha256": "f382f6cf48903b1f252c10d27d09743a011a496878abfc07d01d7bea3bf92cb3",
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "bytes": 627,
+        "queryCount": 1,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "rawIdentical": true
+      },
+      "performance": {
+        "rows": 0,
+        "actualAudienceVelocity": null,
+        "priorValidRows": 38,
+        "priorValidOrganicViews": 74269,
+        "priorValidInteractions": 6131
+      },
+      "effects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Identical empty Instagram response; account-specific recovery, tracker ingestion, independent delivery, native ad-stop verification and original coordinator RECONCILE remain unverified.",
+      "nextAction": "Retain last valid baseline; original collector/Engineering reconciles connection and intake. No new owner question, no reconnect, no duplicate dispatch or provider mutation.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Current canonical policy/catalog verified through exact GitHub board-delivery read; live Calendar occurrence and CAS claim; SHA256 known-vector test, raw digest matches prior observation; exact private document text, owner and parent verified. No independent PASS or rollout claimed.",
+        "defects": [
+          {
+            "effect": "Combined reads and Object.keys on string instruction text caused oversized diagnostics and output truncation.",
+            "cause": "Incorrect string-as-object projection and unbounded registry output.",
+            "correction": "Use typeof/length and bounded text excerpts, projected fields for registry/state, no raw private text.",
+            "verification": "Bounded subsequent board read showed policy/catalog, own last check-in, no assigned production review; source save output was receipt-only.",
+            "prevention": "Never enumerate string keys or emit complete operational registry/state; project explicit fields and cap lengths before output."
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorNativeRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "originalState": "RECONCILE",
+        "dispatch": "Not attempted; existing unresolved recovery occurrence retained."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-004700",
+        "delivery": "PENDING",
+        "previousReceipt": "gs05-calendar-checkin-20261221-234700 present on current authenticated board, exact own lastCheckin 2026-12-21T23:53:05.628Z"
+      },
+      "collectionScope": "Instagram current focus and preceding observed collection contract; TikTok/YouTube routine held, no native Facebook analytics route used."
     }
   },
   "dispatches": {
