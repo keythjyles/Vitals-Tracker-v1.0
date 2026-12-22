@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1536,
+  "revision": 1537,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -62189,6 +62189,85 @@
       "rollback": {
         "baselineBlob": "f7a966e49fefe0a4772a871e54833913fa5fca67",
         "scope": "Remove only exact appended note using fresh CAS; preserve intervening records, original claims and all settings. No external effects to reverse."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T051851Z",
+      "at": "2026-12-22T05:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ffe2cd5e-7088-8333-b949-06a26ccb6edc",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "42ead817fc5b257cf4e6072aa657311ad76e39c2",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 11,
+        "occurrencesMatched": 70,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "latestElapsedResourceSlot": "2026-12-22T04:23:26.000Z",
+        "heldLaterSlots": 180,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Live expanded five-domain scan from minimum existing cursor per domain; 70 confirmed matching contracts. Current own event 7bcc0a0e20aa490ab7261b5e863ce6c4_20261221, etag 3594233534592702. No new claim or dispatch."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "actualUse": "Applied same-ID uncertainty barrier, no future slot, stopped KeythChat and care paperwork scope, existing release and no-spend holds; no live Command attestation."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "readmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh UTF-8 SHA256 with abc vector verified; raw hash only.",
+        "actualUse": "Distinguished actual native run completion from original effect journal and independent acceptance; no media completion claimed."
+      },
+      "coordinator": {
+        "lastRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "completedAt": "2026-12-22T02:11:16.019888Z",
+        "ageSeconds": 11254.98,
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "status": "STALE_CHECKPOINT; RECONCILE retained; no redispatch. Existing coordinator result acknowledged earlier findings only."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "priority": "Reconcile original claim/effect journal; current Shared Operations 1965 paragraphs,1533293 text chars, revision AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA; no original complete journal recovered. Engineering latest completed 04:29:20Z independently reports five Calendar queries and oversized diagnostics. Propose revision-indexed compact diagnostics with full-ledger parity tests and independently reviewed rollback; no rollout. Consolidate same-run reads to avoid repeated full ledger transfer.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "ledgerChars": 3258175,
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4537.923,
+        "calendarCalls": 5,
+        "priorRedundantBaselineCalls": 10,
+        "duplicateNativeRunIdsInLatest25History": 0,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0,
+        "dadxFreshProviderCount": "NOT_REMEASURED_BOUNDED_RECOVERY",
+        "commercial": "M2 prepared native crop pending; M1/M3/M4 critical per current milestone ledger"
+      },
+      "limitations": [
+        "Direct Command endpoint inaccessible via current web read; GitHub fallback succeeds. No supported Gemini browser tool exposed. Repeated full-ledger reads occurred in this run; no actual transfer or billing savings claimed. No independent new repair acceptance or original effect journal. No fresh storefront checkout or native marketplace proof."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "42ead817fc5b257cf4e6072aa657311ad76e39c2",
+        "scope": "Remove only exact appended checkpoint and preserve intervening history using fresh CAS; no external effect to reverse."
       }
     }
   ],
