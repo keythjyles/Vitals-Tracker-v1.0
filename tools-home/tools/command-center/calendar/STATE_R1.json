@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1554,
+  "revision": 1555,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -63209,6 +63209,92 @@
       "rollback": {
         "baselineBlob": "22d937df82f5e0c7223474522ef881105ce2b55a",
         "scope": "Remove only exact appended note under fresh CAS, preserving all intervening records, original claim and settings. No external effect to reverse."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T091851Z",
+      "at": "2026-12-22T09:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "19e23a5a-6404-8333-bbab-e277c72812b3",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "3eb31ee8ac157572b9c42762a38d560e434325d4",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticIdentityCadenceMatches": 11,
+        "occurrencesMatched": 90,
+        "searchCalls": 10,
+        "avoidableCalendarCalls": 5,
+        "latestElapsedResourceSlot": "2026-12-22T08:23:26.000Z",
+        "heldLaterSlots": 184,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Five domain scans from earliest saved cursor through run observation; first reader omitted usable description in all 90 matches, second search_events returned 90 confirmed engine/action/runner/cadence matches, no next pages. Not full per-field/ownership verification. No claim or replay."
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "bytes": 98295,
+        "hashBasis": "Fresh SHA-256 over connected UTF-8 content; implementation self-test abc PASS; matches prior baseline.",
+        "actualUse": "Original action-wide receipt barrier, no premature execution, FB/IG focus, release/email, spending and stop holds, later KeythChat and paperwork cancellation preserved. No sign-in action."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "bytes": 17197,
+        "hashBasis": "Fresh raw UTF-8 SHA-256; matches prior baseline, not live board attestation.",
+        "actualUse": "Read current README and delivery R2, thumbnail R1, narration R1; no unsupported completion claim or board acknowledgment."
+      },
+      "coordinator": {
+        "lastRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "completedAt": "2026-12-22T02:11:16.019888Z",
+        "ageSeconds": 25654,
+        "status": "Current peek succeeded for own, coordinator and Engineering. Engineering latest run ee60b17f-dec8-8330-8a49-3a70ab5ead37 confirms its access recovery, recurring incorrect-reader defect and six avoidable calls; independent acceptance not established. Original coordinator recovery RECONCILE preserved; no invocation. Route sanitized note via existing ledger only; acknowledgment unverified."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedRevision": 270,
+        "activeChange": null,
+        "proposal": "Original receipt recovery remains highest value; existing Engineering reader-selection correction requires independent review. Use search_events from initial request; validate semantic identity/cadence, explicit all-day date and pagination. Then propose revision-indexed compact diagnostics with complete unresolved claims, dispatch locks, cursors and receipts and independent parity test. No competing rollout.",
+        "publicBasis": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "recentCompletedRuns": 24,
+        "elapsedSeconds": 4694.371,
+        "duplicateNativeIds": 0,
+        "ledgerChars": 3312202,
+        "diagnosticProjectionChars": 23812,
+        "projectionScope": "Read-only partial diagnostic projection; deliberately excludes full historical receipts, cannot authorize action or replace ledger. Size reduction is not measured provider transfer/billing savings.",
+        "ownerInterventionsRequestedThisRun": 0,
+        "ownerInterventionsHistorical": "UNKNOWN",
+        "newCompletedSubstantiveOutputs": 0,
+        "actualCreditSavings": "UNKNOWN",
+        "originalReceipt": "Fresh private Shared Operations read returned prior reconciliation notes but not original complete effect journal; original native run completion previously verified, outside 25-run history now.",
+        "dadx": "Dated ledger records Dec14 independent 34 total/30 active/4 draft, no password gate and payment-method reach; eight Printify items production funding and full shipping/payment/fulfillment unverified. Not fresh store read. Existing original escalations retained.",
+        "commercial": "Existing ledger 34 prospects, M1/M3 critical native access, M2 prepared native crop pending, M4 critical coverage; prior receipts retained. No new substantive scans under barrier."
+      },
+      "limitations": [
+        "Public Command endpoint inaccessible on this run; connected GitHub fallback used.",
+        "Repeated full ledger and registry retrieval and first two oversized diagnostic outputs truncated; self-inflicted avoidable overhead.",
+        "Calendar reader selection error reproduced; independent reviewer acceptance and original effect receipt missing.",
+        "No browser task binding exposed; no provider action attempted. No current store, Gemini meter, or native marketplace verification."
+      ],
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "publication": 0,
+        "spendingInitiated": 0,
+        "dispatches": 0
+      },
+      "rollback": {
+        "baselineBlob": "3eb31ee8ac157572b9c42762a38d560e434325d4",
+        "scope": "Own appended checkpoint only; preserve all other claims and concurrent edits; rollback requires fresh SHA and exact candidate match."
       }
     }
   ],
