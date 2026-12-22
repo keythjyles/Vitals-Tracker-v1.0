@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222T052758Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery only. Registry ACTIVE f94a5f8303f260711a4ed5bab1b7ab037054bfbd; Calendar protocol 45fb83ccb2a450493e40ef4bb923e3906172db58; state revision1537 blob ccf3c45ee09bdf53ebe61937dee352f7c4e545b5. Correct full-description search_events across five domains from saved cursors returned 66 confirmed exact semantic matches (24/26/1/6/9), no mismatches and no cursor advancement. First five calls used search, which returned insufficient description representation and failed contract parsing; corrected five calls using search_events. Avoidable five calls; context output truncated because initial state projection retained oversized notes. Corrected comparison used recursively key-sorted semantic JSON. Prevention proposed: select search_events, compare normalized marker JSON in same call, project only claim IDs/state/cursors and compact counts; do not infer provider mismatch from reader failure. Improvement rev270 activeChange null, protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state c13f6c72dcdb79482cf54990d2d379be3727e0d8. Observed Command authority via matched PUSH read 789fde2944f17f28218d05cff3a5268d428e593c/run50981367510/job157390227613; canonical operating policy blob 4b1585f2a578d355542d6e38215a30b252219295, methods catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514; delivery/thumbnail/narration source documents fetched. Applied actual receipt separation, current holds and same-ID uncertainty rule, not media completion. Coordinator enabled, actual last run f3e4aa63-9a18-832c-aab9-c6d96b470e7c completed 02:11:16Z; no dispatch because original recovery and engineering RECONCILE claims remain. Shared Operations read revision unchanged; no original complete journal established. No provider writes, deployments, publishing, spending, schedule changes or canceled household activity. Render public status normal Dec21/22; no project analytics freshness verification. No independently approved repair candidate, no improvement rollout or resource savings claim.",
+    "blockers": "Original engineering claim gs002-calendar-20261216-232700-recovery and coordinator claim coord-calendar-recovery-20261216-031758 remain RECONCILE. Missing original effect journal/native receipt reconciliation; no reviewed repair candidate. No owner decision requested.",
+    "nextAction": "Existing owners reconcile original claims/effect journals using same IDs; independently review compact diagnostics/reader selection and rollback before any repair rollout. Preserve all holds and current schedules; do not dispatch or replay."
+  }
+}
