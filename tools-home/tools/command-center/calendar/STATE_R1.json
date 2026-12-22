@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1579,
+  "revision": 1580,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53944,7 +53944,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T14:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-143700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -53966,7 +53966,66 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-22T13:37:00Z not claimed on early prior wake; coalesced to 14:37Z",
-      "scope": "Current due distribution/community window; read-only queue monitoring and authorized community work only if native binding, current authority and dedup verified."
+      "scope": "Current due distribution/community window; read-only queue monitoring and authorized community work only if native binding, current authority and dedup verified.",
+      "completedAt": "2026-12-22T14:40:50Z",
+      "result": "Accessible distribution monitoring executed; all 15 registered draft UUIDs remain held, 31 destinations, all Shopify captions, zero enabled pending. vidIQ empty. Due native community and public link verification blocked by missing controls. Prior recovery receipt independently matched on current board read. No external engagement or release effects. Current check-in exact request persisted in GitHub; delivery as recorded.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-143700",
+          "commit": "3cb578402ed989f4690cddcc6b2bd27cdd941b01",
+          "requestBlob": "66f125c47b13e043ac39efc9bac8dc607e9e42a0",
+          "delivery": "PENDING_READBACK",
+          "workflowRun": 51085158659,
+          "job": 157740454571
+        },
+        "currentRead": {
+          "commit": "9a4844f49dd5ffbc8c70318aff493e254333abc5",
+          "job": 157738176549,
+          "rev": "0166339c1c490ff0000000338214c31",
+          "observedAt": "2026-12-22T14:38:13.095Z"
+        },
+        "priorRecovery": {
+          "eventId": "distribution-recovery-20261222-133328",
+          "commit": "0021bd065130cbd02df0e673e321e3e00a04ae47",
+          "lastCheckin": "2026-12-22T13:37:40.724Z",
+          "matchingReceipt": true
+        },
+        "metricool": {
+          "window": "2026-12-12–2027-01-31 America/Chicago",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "heldUuidExact": true,
+          "shopifyDrafts": 15,
+          "legacyPrintifyDrafts": 0,
+          "enabledPending": 0,
+          "publishedRowsUntouched": 4,
+          "legacyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Release hold and exact UUID, native evidence and uncertain effect gates applied"
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile exact existing check-in delivery and independent readback; native engagement/control and exact review binding required. Do not retry under new ID. Preserve current coordinator RECONCILE barrier."
     }
   },
   "dispatches": {
@@ -65012,7 +65071,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-22T12:36:21Z",
+    "distribution": "2026-12-22T14:36:43Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-22T13:57:39Z"
