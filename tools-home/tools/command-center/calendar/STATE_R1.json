@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1527,
+  "revision": 1528,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51980,7 +51980,7 @@
       "collectionScope": "Instagram only in current FB/IG focus; routine YT/TT held; native Facebook analytics not collected."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T02:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-023700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -52001,7 +52001,50 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Current accessible release monitoring and 20 Central community pass, no duplicate effects; preserve all holds."
+      "scope": "Current accessible release monitoring and 20 Central community pass, no duplicate effects; preserve all holds.",
+      "completedAt": "2026-12-22T03:35:25.824Z",
+      "result": "Prior same-actor native run completed Dec22 02:44:10.889792Z; exact original Command check-in recovered with persisted/readbackVerified and separate public board read. Original run reported 15 held drafts/31 pending destinations, zero enabled pending; vidIQ pending scan empty; 20 Central community pass blocked by native binding. No new provider action or duplicate retry in recovery.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-023700",
+          "commit": "70e9f3c0f3c1cbf46c330ea02a8c771ed1bf0d35",
+          "workflowRun": 50956579493,
+          "job": 157308736262,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T02:43:57.223Z",
+          "independentReadCommit": "2cdcf180a4f6b6563a94e967a838784df1795bf9",
+          "independentReadJob": 157334297256
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT",
+          "count": 2,
+          "basis": "Original same-run board receipt; not reopened"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing native binding and independent email review required; next eligible slot only. No duplicate effects."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-22T02:47:00.000Z": {
       "claimId": "gs05-calendar-20261222-024700",
