@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1546,
+  "revision": 1547,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -62749,6 +62749,89 @@
       "rollback": {
         "baselineBlob": "c2ea9350a12117018a214595df1d83ae80d6fc2c",
         "scope": "Remove only exact appended note using fresh CAS; preserve intervening records, original claims, settings and prior history. No external effect to reverse."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T071851Z",
+      "at": "2026-12-22T07:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "5cb43569-9214-8333-9c5e-7a2e148e2c0f",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "080009cdaeebaecec8d82f07c26a8cde23fac1ec",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticIdentityCadenceMatches": 11,
+        "occurrencesMatched": 69,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "latestElapsedResourceSlot": "2026-12-22T06:23:26.000Z",
+        "heldLaterSlots": 182,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Five live bounded domain reads, no next pages, confirmed registered IDs and engine/action/runner/cadence comparisons. No full per-field contract equality asserted. Original same-ID claim remains RECONCILE. No new claim or replay."
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "rawSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "hashBasis": "Fresh SHA-256 of connected UTF-8 file text, SHA-256 known-vector self-test passed.",
+        "actualUse": "Preserve original uncertainty barriers, no premature or duplicate execution, current owner stop for KeythChat and weekly paperwork, exact release/email approvals, no spend, current Facebook/Instagram scope. New Dec22 Meta challenge guidance recorded in current policy; no login attempted."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "readmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "hashBasis": "Fresh raw UTF-8 file digest, not live canonical catalog digest.",
+        "actualUse": "Read delivery R2, thumbnail R1 and narration R1. Distinguish native completion from full effects and independently verified delivery; no media acceptance or board acknowledgment claimed."
+      },
+      "coordinator": {
+        "lastRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "completedAt": "2026-12-22T02:11:16.019888Z",
+        "ageSeconds": 18455,
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "status": "STALE_CHECKPOINT; original RECONCILE barrier and prior COMPLETE_INLINE target dispatch retained. No safe redispatch; sanitized private note available via existing coordinator read route; receipt of this note not verified."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "priority": "Recover original effect journal under same claim, not another repeat of funding request. Shared Operations revision AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA returned 1965 paragraphs; original ID matches are later reconciliation notes, not full original receipt. Engineering actual completed 06:27:13Z independently reports recurring oversized diagnostics and redundant repo retrieval; no reviewed repair active. Recommend bounded revision-indexed diagnostics with lossless original-claim/receipt parity and independent interrupted-finalization regression review. No competing rollout.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "ledgerChars": 3287740,
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4607.664,
+        "calendarCalls": 5,
+        "priorRedundantBaselineCalls": 10,
+        "duplicateNativeRunIdsInLatest25History": 0,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0,
+        "dadxLastVerifiedCoordinatorActive": 30,
+        "dadxLastVerifiedCoordinatorDraft": 4,
+        "dadxFreshProviderCount": "NOT_REMEASURED_BOUNDED_RECOVERY",
+        "commercial": "M1/M3/M4 CRITICAL, M2 prepared native crop pending, per existing ledger. No repeated escalation.",
+        "avoidanceLimit": "Repeated full ledger reads and oversized diagnostic output in this run; five Calendar requests only. No measured token/credit savings."
+      },
+      "limitations": [
+        "Current direct Command public URL read inaccessible; GitHub fallback read available. No authenticated Gemini browser action exposed. Original receipt absent from retrieved recovery notes; no independent repair acceptance or new provider readiness evidence. No claim of exhaustive receipt search or owner acknowledgment."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "080009cdaeebaecec8d82f07c26a8cde23fac1ec",
+        "scope": "Remove only this exact appended note using fresh CAS, preserving intervening records and original claim; no external effects to reverse."
       }
     }
   ],
