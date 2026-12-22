@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1593,
+  "revision": 1594,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54498,7 +54498,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T17:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-173700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -54519,7 +54519,55 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-22T16:37:00Z missed; latest elapsed 17:37Z",
-      "scope": "Existing distribution release monitor, read-only; preserve current exact approvals and no-spend; no new scheduled community window, unresolved native access."
+      "scope": "Existing distribution release monitor, read-only; preserve current exact approvals and no-spend; no new scheduled community window, unresolved native access.",
+      "completedAt": "2026-12-22T17:42:17.323Z",
+      "result": "Original claimed read-only monitoring result recovered from exact signed check-in and matching PUSH delivery, independently confirmed in later fresh board read. Original actor reported 15 held drafts, 31 held destinations, zero enabled pending, no external actions. Native community and public storefront remain unverified. No replay. Original native run ID not bound; current later native run is recovery only.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-173700",
+          "commit": "2e61874933fa71e0bbfa0da969382ed9a11863ce",
+          "workflowRun": 51126114022,
+          "job": 157884528628,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "016633c7ef2a77f0000000338214c31",
+          "lastCheckin": "2026-12-22T17:42:17.323Z"
+        },
+        "independentRead": {
+          "commit": "0ea7886fb2697933d36b7c642c4830b151a40447",
+          "workflowRun": 51126948119,
+          "job": 157887288272,
+          "rev": "016633c7ef2a77f0000000338214c31",
+          "matchingReceipt": true,
+          "matchingSession": true
+        },
+        "metricool": {
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "source": "original signed check-in, not fresh provider re-scan"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "reconciliation": {
+        "observedRunId": "eeb9195c-1fe0-8332-9fde-58b7b939bd76",
+        "observedRunStartedAt": "2026-12-22T17:44:26.613448Z",
+        "originalNativeRunId": "UNBOUND",
+        "originalCheckinSavedBeforeCurrentRun": true,
+        "scope": "Same worker recovery; exact receipt and no external effects attestation; no new execution or submission",
+        "priorStateBlob": "134cc2623fb4bfbcfa0b920a643f14cab079286e",
+        "independentActorReview": "PENDING"
+      },
+      "nextCondition": "Resume next eligible original mapped slot only after current authority and native controls are verified; no repeat of this occurrence."
     }
   },
   "dispatches": {
