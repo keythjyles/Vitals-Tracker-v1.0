@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1619,
+  "revision": 1620,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55609,7 +55609,7 @@
       "claimId": "gs05-calendar-20261222-234700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T23:50:40.420Z",
       "leaseUntil": "2026-12-23T00:10:40.420Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -55647,9 +55647,72 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1nQkwlgQWT-u00hvxIuAJG3ontxzgFSiXmHK3NlAQ-TU"
       },
-      "rollback": "Preserve exact claim and reconcile uncertain provider effects before retry."
+      "rollback": "Preserve exact claim and reconcile uncertain provider effects before retry.",
+      "completedAt": "2026-12-22T23:51:34.152Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "queryCount": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T23:51:25.662Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T23:51:27.212Z",
+            "rows": 0,
+            "chars": 149
+          }
+        },
+        "observedAt": "2026-12-22T23:51:27.212Z",
+        "title": "GS05 private Metricool source 20261222T234750000Z",
+        "characters": 995,
+        "documentId": "1nQkwlgQWT-u00hvxIuAJG3ontxzgFSiXmHK3NlAQ-TU",
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "exactText": true,
+        "revision": "AIABs5_l2lj2S8rZqjmyuAQbW9cdAOx7FgDdptLU51_q3_1_c1XyCVhuGk13ST9bdAesoIKAv_In-MX_edwUU9JYZpnue8GiiBc5P9XaY-A"
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Actual native Docs exact readback and owner-only direct parent verified; FB/IG Reel query counts recorded separately. Corrected prior create-response parser defect on this new observation. No intake verification.",
+      "nextCondition": "Existing owners reconcile source connectivity, native ingestion and native ad suspension; no repeat of prior blank source, no cadence mutation without reviewed change.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Calendar claim CAS, prior blank doc readback, native create result.fileId, exact source readback and privacy check; no independent repair PASS."
+      },
+      "recovery": {
+        "coordinatorNativeRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "coordinatorNativeStatus": "completed",
+        "dispatch": "Original recovery RECONCILE barrier preserved."
+      },
+      "defects": [
+        {
+          "effect": "Oversized initial combined source projection and log JSON parsing needed extra reads.",
+          "correction": "Bounded projection and balanced JSON extraction from exact workflow job.",
+          "prevention": "Project state within connector execution; parse the bounded JSON object before output."
+        }
+      ],
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-234700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "gs05-calendar-checkin-20261222-224402 observed in authenticated board with matching own lastCheckin 22:47:17.019Z."
+      }
     }
   },
   "dispatches": {
@@ -67169,7 +67232,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-22T21:48:10Z",
+    "campaigns": "2026-12-22T23:47:50Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
