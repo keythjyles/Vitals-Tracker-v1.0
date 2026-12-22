@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1604,
+  "revision": 1605,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54726,7 +54726,19 @@
         "board": {
           "eventId": "distribution-checkin-20261222-183700",
           "commit": "56b9443b501e6c3d68e7310a6c34467790a89a15",
-          "delivery": "PENDING_READBACK"
+          "delivery": "VERIFIED_WORKFLOW_AND_FRESH_BOARD_READ",
+          "workflowRun": 51139837906,
+          "job": 157932459228,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "016633d60bb5c770000000338214c31",
+          "lastCheckin": "2026-12-22T18:45:25.025Z",
+          "separateRead": {
+            "commit": "5d51d2fb5586795126269424081b1c4423eb824a",
+            "job": 157977126310,
+            "rev": "016633e2ecc3c230000000338214c31"
+          },
+          "independentActorReview": "PENDING"
         },
         "currentRead": {
           "commit": "ff8d5c9515486521b57a235c97d71df6f775c2ae",
@@ -54900,7 +54912,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T19:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-193700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -54921,7 +54933,58 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Existing due read-only distribution monitor, preserve current approval holds and no spend; native community not attempted outside authorized window."
+      "scope": "Existing due read-only distribution monitor, preserve current approval holds and no spend; native community not attempted outside authorized window.",
+      "completedAt": "2026-12-22T19:47:45.667Z",
+      "result": "Current due read-only monitoring executed. Exact 15 drafts held across 31 destinations; zero enabled pending. Native FB and public storefront access unverified. Prior check-in delivery and separate board read reconciled. Current checkpoint committed; delivery pending. No new community window and no provider mutation.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-193700",
+          "commit": "9b2786119940f044d26f377d9a205e443c4037b0",
+          "delivery": "PENDING_READBACK"
+        },
+        "currentRead": {
+          "commit": "5d51d2fb5586795126269424081b1c4423eb824a",
+          "job": 157977126310,
+          "rev": "016633e2ecc3c230000000338214c31",
+          "observedAt": "2026-12-22T19:45:08.386Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "heldUuidExact": true,
+          "shopifyDrafts": 15,
+          "enabledPending": 0,
+          "heldFlags": true,
+          "publishedRowsUntouched": 4,
+          "legacyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0,
+          "scope": "FB/IG"
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Exact held UUIDs and current approval gate, original receipt no-replay"
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "communityLedgerBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify original check-in delivery and independent review; original coordinator recovery RECONCILE remains action-wide barrier, no redispatch; native FB and storefront access remain unverified; no replay."
     }
   },
   "dispatches": {
