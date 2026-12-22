@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222-022418-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery only; actual native own run 5e705a23-30a0-8330-bee5-46693419c2a9 in progress. Command read job157299511931 rev 016632fb004c52e0000000338214c31; canonical policy blob 4b1585f2a578d355542d6e38215a30b252219295, exact text match=true, instructionPolicy {\"sha256\":\"969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22\",\"bytes\":97590,\"source\":\"https://raw.githubusercontent.com/keythjyles/Vitals-Tracker-v1.0/gs-command-center-r1/tools-home/tools/command-center/OPERATING_INSTRUCTIONS.md\",\"state\":\"CANONICAL_CACHED\",\"observedAt\":\"2026-12-22T02:25:22.165Z\"}; catalog b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd. Prior event gs002-checkin-20261222-012648-reconcile present=true. Active Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, state b4054e2ddc5a0b0f0cd74c9b4847b77b19cd3873 rev1523. 89 matching registered instances across five domains, four domains scanned from activation in 3-day chunks and storage from its saved cursor; no reported mismatches. Tool-call cap interrupted batch after four domains; storage completed separately. No cursor advance or claim. Latest elapsed engineering slot 01:27Z, 122 later slots held by Dec16 RECONCILE. Coordinator native run f3e4aa63-9a18-832c-aab9-c6d96b470e7c completed, its original claim remains RECONCILE. Shared Ops current revision read; no original journal established. Improvement rev270 activeChange=null. Method/policy applied to evidence-bound no-replay and no provider effects; no media completion claimed. Public Render status operational Dec21; no project metric measurement. Coordinator reports IG empty source; not zero views. Self-review: repeated full state reads, activation-wide queries instead of cursor-per-domain, and enumerating string indices in diagnostic output caused avoidable cost; exact prevention is bounded typed projection (never Object.keys on text), one current ledger read per phase and minimum applicable cursor per domain, with pagination and no cursor advance while unresolved. No measured savings or independent repair approval. No release, email, spend, deploy, identity or schedule changes.",
+    "blockers": "Original Engineering effect journal and exact claim/native correlation absent; coordinator RECONCILE; no active reviewed engineering repair. Current source freshness not independently measured.",
+    "nextAction": "Reconcile exact original claim and native/provider journal without replay. Existing coordinator and independent reviewer route only; no new dispatch while barrier remains. Verify current check-in receipt."
+  }
+}
