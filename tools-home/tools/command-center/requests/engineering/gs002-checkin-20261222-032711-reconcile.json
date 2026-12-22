@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222-032711-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual bounded recovery. Current Command read PUSH job 157330944232 rev 016633086013c650000000338214c31; prior own check-in 2026-12-22T02:27:44.418Z confirmed; instructions exact canonical blob 4b1585f2a578d355542d6e38215a30b252219295 SHA256 969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state rev1527 blob 99686ab50527fade27a8ff26b07e93e3e84e55c7. Five domain scans from earliest relevant cursor: 21+26+6+1+9=63 registered occurrences, five queries, all paginated coverage complete and exact semantic JSON matched. Latest own elapsed slot 2026-12-22T03:27:00Z, actual own native run in_progress, coordinator completed at 02:11:16Z. No replay/claim/dispatch/cursor advance. Improvement rev270 blob c13f6c72dcdb79482cf54990d2d379be3727e0d8 activeChange null. Current methods documents fetched; applied no-replay and honest delivery gates; no completed media method use or independent acceptance claimed. Shared operations document read succeeded. Transfer folder traversal returned one file (gs-performance/index.html) vs historic 14; no manifest/diff observed, completeness/provenance discrepancy not resolved, no rebuild. Render public status operational Dec21/22; actual GS service metrics and FB/IG freshness unmeasured. No provider writes, publications, deployment, spending or scope changes. Efficiency: calendar scan correctly used one query per domain and zero false mismatches; oversized initial source projections, repeated ledger retrieval and log wrapper parsing error required correction; use result.content directly and compact state projection, keep one run-local snapshot until an actual CAS write needs fresh SHA. Independent acceptance and resource savings unmeasured.",
+    "blockers": "Original engineering RECONCILE claim gs002-calendar-20261216-232700-recovery and original coordinator recovery claim remain action-wide barriers. Missing original effect journal; no active commander repair candidate. Transfer inventory discrepancy remains unverified.",
+    "nextAction": "Recover original effect journal and independently reconcile same claim, or consume exact reviewed commander repair candidate when eligible; verify this exact check-in receipt, avoid duplicate sends and do not run legacy substantive work while barrier holds."
+  }
+}
