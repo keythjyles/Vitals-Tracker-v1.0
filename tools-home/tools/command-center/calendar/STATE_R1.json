@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1612,
+  "revision": 1613,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55247,8 +55247,23 @@
           "eventId": "distribution-checkin-20261222-213700",
           "commit": "9babf6db2c855bb0c5718bf69c1de5bce29459a5",
           "workflowRun": 51177068410,
-          "delivery": "PENDING_READBACK",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED_WORKFLOW_AND_PUBLIC_READBACK",
+          "independentActorReview": "PENDING",
+          "job": 158061693634,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "016633fd887c3dc0000000338214c31",
+          "lastCheckin": "2026-12-22T21:42:05.020Z",
+          "reconciliation": {
+            "readCommit": "4ee8918614ab3ae9898d676441e87c19e43897ae",
+            "readJob": 158064838326,
+            "readRev": "016633fd887c3dc0000000338214c31",
+            "observedAt": "2026-12-22T21:46:03.089Z",
+            "scope": "Original event receipt and exact saved session independently retrieved by separate public read workflow; independent actor review remains PENDING. No new due slot, no provider replay.",
+            "policySha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+            "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+            "libraryVersion": "1.1.0"
+          }
         },
         "currentRead": {
           "commit": "f35a5a7dc40acb7e1bab9f01480521bcfd235864",
