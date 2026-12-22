@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1614,
+  "revision": 1615,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55337,7 +55337,7 @@
       "claimId": "gs05-calendar-20261222-214700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T21:50:54.946Z",
       "leaseUntil": "2026-12-22T22:10:54.946Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -55366,6 +55366,7 @@
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
       },
       "instructionPolicy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
         "blob": "d28da897b23598382b25762c0e3afe7146b47062"
       },
       "collectionIntent": {
@@ -55376,12 +55377,92 @@
           "facebook",
           "instagram"
         ],
-        "status": "RESERVED_NO_EFFECT"
+        "status": "DOC_CREATED_VERIFIED_BLANK_RAW_NOT_PRESERVED",
+        "documentId": "1hDp23yT5iFUYgZ78p6Yzpcz0kMN0hHt2Gf8HcwE6wPw"
       },
       "rollback": "Preserve claim and original effects; reconcile before retry.",
       "recovery": {
         "coordinatorStatusRead": "HTTP404",
         "dispatch": "Withheld; unresolved original recovery claim."
+      },
+      "completedAt": "2026-12-22T21:52:52.187Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1hDp23yT5iFUYgZ78p6Yzpcz0kMN0hHt2Gf8HcwE6wPw",
+        "title": "GS05 private Metricool source 20261222T214810000Z",
+        "revision": "AIABs589nZSkjbaIIfaxM4dh82_aXxxKqjHFU7AYSLMB8L79L9PuZCKRzHyz5az7HH5Tl-erHI6TlaUzdn4BG8b_Tbunnsza9J1m17Q5Pfg",
+        "observedAt": "2026-12-22T21:51:34.786Z",
+        "characters": 0,
+        "exactText": false,
+        "privateVerified": true,
+        "writeAcknowledged": false,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T21:51:33.212Z",
+            "rows": 0,
+            "rawChars": 149,
+            "rawIdentical": null
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T21:51:34.786Z",
+            "rows": 0,
+            "rawChars": 149,
+            "rawIdentical": null
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 0,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null
+      },
+      "result": "Both assigned FB/IG Reel queries returned zero rows, not zero audience activity. Native document created in private source folder, readback verified blank; raw responses not preserved. Create response used result.fileId, which this run's extraction failed to handle. The exact source text was not retained across isolated calls; do not reconstruct or requery this observation. No private ingest evidence. Existing coordinator recovery barrier retained.",
+      "nextCondition": "On next genuinely due observation handle actual result.fileId and preserve exact source in one bounded operation; validate metadata and text. Do not retry current observation or duplicate document. Engineering/source owner reconcile Meta account binding, FB intake contract and native ad stop. Independent source-health gate review remains pending.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Fresh live board verified canonical policy/catalog, exact Calendar instance, CAS claim readback, two actual analytics queries, native Docs create and private blank readback. No method completion or independent PASS. Original acceptance remains pending unknown owner-report delivery, not eligible for self-certification.",
+        "efficiencyEvidence": {
+          "priorExactEmptyPairClaims": 12,
+          "currentAdditionalEmptyPair": 1,
+          "minimumQueriesForThosePairs": 26,
+          "actualCreditCost": null,
+          "priorReviewRef": "gs05-calendar-checkin-20261222-134700",
+          "newChange": false
+        },
+        "defects": [
+          {
+            "effect": "Native Docs create returned result.fileId; caller looked at id/file_id/documentId and stopped before write. Blank document and discarded exact response text.",
+            "cause": "Create response field mismatch, no durable raw staging before result handling.",
+            "correction": "Read actual created document using returned fileId, confirmed blank and private. Do not fabricate raw bytes or repeat provider calls; exact same observation cannot be recovered from this run's output.",
+            "verification": "Actual native Docs text readback zero characters, sole-owner/direct-parent metadata verified.",
+            "prevention": "Use documented/observed result.fileId with validated fallbacks; emit bounded result summary including exact empty response when safe in private context, and ensure create/write/readback handled without losing source on error. Never create twice."
+          },
+          {
+            "effect": "Initial combined repository diagnostics truncated and a parallel call failed on coordinator HTTP404.",
+            "cause": "Unbounded nested output and aggregate Promise.all without per-operation catches.",
+            "correction": "Use targeted projections and per-call catches; do not dispatch coordinator.",
+            "verification": "Live board read matched PUSH, exact Calendar and policy hashes verified; prior own checkin exists.",
+            "prevention": "Bound output at source; isolate independent read errors."
+          }
+        ]
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-214700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "gs05-calendar-checkin-20261222-194700; own saved lastCheckin 2026-12-22T20:47:34.621Z; commit 5c76b32a55875ddebd6ae9cd3c82ae340fd0966c"
       }
     }
   },
