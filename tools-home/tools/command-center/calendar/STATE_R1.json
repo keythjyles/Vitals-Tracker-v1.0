@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1533,
+  "revision": 1534,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -52277,7 +52277,7 @@
       "collectionScope": "Instagram only as preceding actual FB/IG focus; no current FB observation; routine YT/TT held."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T03:37:00.000Z": {
-      "state": "RECONCILE",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-033700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -52300,16 +52300,27 @@
       },
       "scope": "Current accessible release monitoring, prior early wake did not process this slot; no duplicate effects, preserve holds.",
       "completedAt": "2026-12-22T04:38:37Z",
-      "result": "Actual accessible monitoring completed. Current Command checkpoint committed once; matching board-delivery job in_progress, no receipt yet. Original run did not perform any new native or provider mutation. Reconcile original check-in before new claim.",
+      "result": "Accessible queue monitoring completed and exact original Command checkpoint independently verified. Native engagement and independent email reviews remain blocked; no duplicate provider or audience actions.",
       "receipts": {
         "board": {
           "eventId": "distribution-checkin-20261222-033700-catchup",
           "commit": "99b6b97508f5bf1e43e99f9649febb110640ce3e",
           "workflowRun": 50973732843,
           "job": 157365187270,
-          "persisted": null,
-          "readbackVerified": null,
-          "state": "PENDING_READBACK"
+          "persisted": true,
+          "readbackVerified": true,
+          "state": "VERIFIED",
+          "lastCheckin": "2026-12-22T04:38:33.923Z",
+          "rev": "01663318c35457a0000000338214c31",
+          "independentRead": {
+            "commit": "58a69779af40eab6bd9aa14effee0ff6d6faf913",
+            "workflowRun": 50973899558,
+            "job": 157365746542,
+            "rev": "01663318f5f7ee20000000338214c31",
+            "observedAt": "2026-12-22T04:39:46.861Z",
+            "matchingSession": true,
+            "matchingReceipt": true
+          }
         },
         "metricool": {
           "window": "2026-12-12–2027-01-31 America/Chicago",
@@ -52340,7 +52351,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Reconcile exact original Command job and independent board readback, then finalize same claim BLOCKED. No repeat provider actions. Native FB/IG access, independent email reviews and release ledger reconciliation remain outstanding."
+      "nextCondition": "Next eligible monitoring only; preserve all native access and exact email-review barriers, original source ownership and release holds. No repeat of this occurrence."
     }
   },
   "dispatches": {
