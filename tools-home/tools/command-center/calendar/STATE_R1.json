@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1519,
+  "revision": 1520,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51801,7 +51801,7 @@
       "collectionScope": "Instagram current focus and preceding observed collection contract; TikTok/YouTube routine held, no native Facebook analytics route used."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T01:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-013700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -51822,7 +51822,50 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Release monitoring and bounded recovery; no duplicate effects; preserve exact holds."
+      "scope": "Release monitoring and bounded recovery; no duplicate effects; preserve exact holds.",
+      "completedAt": "2026-12-22T01:44:53.162Z",
+      "result": "Same native run monitoring verified: 19 Metricool rows, 15 protected drafts/31 pending destinations, 0 enabled pending, 15 Shopify-only drafts, 4 published rows untouched; vidIQ pending scan empty. Board receipt and independent live readback matched original check-in. Native community and exact independent email reviews remain blocked; no external mutation.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-013700",
+          "commit": "abc97546eb5ec7bbd56a98835714f5f6ab2b436a",
+          "workflowRun": 50946654819,
+          "job": 157275889548,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T01:40:13.625Z",
+          "independentReadCommit": "21b18ecf29d73f09957c6889abc17d02c856e6a2",
+          "independentReadJob": 157278282126
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT",
+          "count": 2,
+          "basis": "Original same-run verified board receipt; no new send"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Native supported controls and independent exact email review; reconcile original uncertain effects before any retry. No new owner decision."
     }
   },
   "dispatches": {
