@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1611,
+  "revision": 1612,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55218,7 +55218,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T21:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-213700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -55239,7 +55239,84 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due read-only monitoring and prior receipt reconciliation; preserve all approval, release, stop and no-spend gates."
+      "scope": "Due read-only monitoring and prior receipt reconciliation; preserve all approval, release, stop and no-spend gates.",
+      "completedAt": "2026-12-22T21:41:22Z",
+      "result": "Current due read-only monitoring executed. Exact15 drafts held across31 destinations, zero enabled pending. Prior transient extra YouTube on UUID6268048285999647572 absent in two fresh provider reads, cause UNKNOWN; no provider mutation by this worker. Native FB/storefront unverified. Prior checkpoint verified in new board read, current committed, delivery pending.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-213700",
+          "commit": "9babf6db2c855bb0c5718bf69c1de5bce29459a5",
+          "workflowRun": 51177068410,
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "currentRead": {
+          "commit": "f35a5a7dc40acb7e1bab9f01480521bcfd235864",
+          "job": 158059607870,
+          "rev": "016633facd1fac40000000338214c31",
+          "priorEventId": "distribution-checkin-20261222-203700",
+          "priorLastCheckin": "2026-12-22T20:42:03.328Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "byNetwork": {
+            "youtube": 10,
+            "tiktok": 10,
+            "instagram": 10,
+            "facebook": 1
+          },
+          "heldIdsExact": true,
+          "shopifyDrafts": 15,
+          "enabledPending": 0,
+          "igDisabled": true,
+          "additionalTarget": {
+            "uuid": "6268048285999647572",
+            "id": 477583016,
+            "previousNetworks": [
+              "instagram",
+              "tiktok",
+              "youtube"
+            ],
+            "observedNetworks": [
+              "instagram",
+              "tiktok"
+            ],
+            "provenance": "UNKNOWN",
+            "observations": 2
+          },
+          "historicalPrintifyCachedIds": [
+            462669915,
+            462670155,
+            462999086,
+            463333852,
+            463334672
+          ],
+          "nativeLiveText": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Current due gate, hold/UUID-target reconciliation, no-replay verified prior receipt."
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile current original board event delivery; independently review temporary target discrepancy and diagnostic guard; native binding and original coordinator recovery RECONCILE remain."
     }
   },
   "dispatches": {
