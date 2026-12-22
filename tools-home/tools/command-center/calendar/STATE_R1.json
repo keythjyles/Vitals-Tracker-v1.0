@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1559,
+  "revision": 1560,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53264,7 +53264,7 @@
       "publicStatus": "StatusGator reports Metricool generally operational Dec22; no proof of account recovery."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T10:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-103700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -53286,7 +53286,56 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-22T09:37:00Z missed routine slot; early native run completed before due time; coalesced into 10:37Z",
-      "scope": "Current release monitoring only; preserve all holds; coordinator original RECONCILE; no community window."
+      "scope": "Current release monitoring only; preserve all holds; coordinator original RECONCILE; no community window.",
+      "completedAt": "2026-12-22T10:43:40Z",
+      "result": "Actual accessible Metricool/vidIQ queue monitoring completed; own board check-in receipt persisted and readback verified matching actor and original commit. Independent separate board read requested, pending. Native community/live customer-link audit and independent email reviews remain blocked. No provider mutations.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-103700",
+          "commit": "ef00e1d67b26e47fe3aade3f7031d9f3f81eaeb7",
+          "workflowRun": 51037043408,
+          "job": 157575668504,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T10:43:33.531Z",
+          "rev": "0166336a573458c0000000338214c31",
+          "independentRead": {
+            "commit": "92cbc6d6906e30d64053b359a7277aa664614ae5",
+            "status": "PENDING"
+          }
+        },
+        "metricool": {
+          "window": "2026-12-12–2027-01-31 America/Chicago",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4,
+          "legacyPrintifyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT",
+          "count": 2,
+          "basis": "Prior checkpoint, no newly due report"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile original separate readback request, then next eligible monitoring. Preserve native and review blockers, original coordinator RECONCILE, all stops. No duplicate submission."
     }
   },
   "dispatches": {
