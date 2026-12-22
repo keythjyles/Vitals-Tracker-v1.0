@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222T113043Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native run 55943cdc-7354-832c-8fc5-788a61c34bc1. Bounded recovery only. ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state 54a66c4fd48d484336ff1a1de009e58d6f6ba583 rev1563. Five complete live domain scans with search_events from earliest persisted cursor/baseline to 11:30:43Z: 77 registered occurrences, zero semantic identity/cadence/status mismatches; no cursor advance. Latest engineering instance be1be9bdf9ab4db8af9023c549e35fb2_20261222, etag 3594233528139198, elapsed slot 11:27Z; 132 subsequent hourly slots held by original RECONCILE claim. Current Command read commit d88fcedd33399eaadc95f9ca10f95adedeb960bc/job157607580048 rev0166336c20235660000000338214c31; exact instructions matched canonical blob d28da897b23598382b25762c0e3afe7146b47062, policy SHA256 6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624. Read current delivery/thumbnail/narration methods; actual delivery rule applied by verifying prior persisted/readbackVerified checkin job157564467810 and distinguishing current request from acceptance. No media method use claimed. Improvement rev270 activeChange null. Coordinator enabled, last native run completed 02:11:16Z; original recovery barrier remains. Shared Operations read succeeded; original effect journal not established. Reproduced recurring reader defect: search returned 77 ID matches but contract parsing failed all 77; correct search_events returned 77 exact matches, zero mismatches; five avoidable calls. Initial combined source projection also exceeded output limit; subsequent narrow projections corrected output. Proposed independently reviewed prevention: use search_events for contract-bearing scans and summarize registry/state and logs inside tool call, reject missing descriptions or wrong recurring ID before attestation. No owner intervention or measured credit savings. Render public status reports no Dec22 incidents; project metrics not established. No claim, dispatch, code change, provider effects, publication, spend or schedule changes.",
+    "blockers": "Original Engineering gs002-calendar-20261216-232700-recovery and coordinator coord-calendar-recovery-20261216-031758 remain RECONCILE; original effect journal/native correlation and independent reviewed repair missing.",
+    "nextAction": "Reconcile original claim effect journal and exact native/provider receipts; retain existing barriers and ownership, never replay. Existing independent reviewer evaluate reader/projection prevention with measured before/after; no configuration or code rollout without reviewed exact candidate."
+  }
+}
