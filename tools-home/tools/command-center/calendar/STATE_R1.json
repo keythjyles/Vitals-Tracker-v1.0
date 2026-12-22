@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1595,
+  "revision": 1596,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54574,7 +54574,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "fbf342e2-fcac-8320-beaf-0cc83baf49d0",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T17:51:51.739Z",
       "leaseUntil": "2026-12-22T18:11:51.739Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -54611,9 +54611,91 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "1C635zR4EGj7j0efxvC4szKdtKeafIX9dVBzvr_X7e94"
       },
-      "rollback": "Retain original claim and reconcile all uncertain effects; no new ID."
+      "rollback": "Retain original claim and reconcile all uncertain effects; no new ID.",
+      "completedAt": "2026-12-22T17:53:43.544Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "collectionScope": "FB/IG only; routine YT/TT held.",
+      "sourceReceipt": {
+        "documentId": "1C635zR4EGj7j0efxvC4szKdtKeafIX9dVBzvr_X7e94",
+        "title": "GS05 private Metricool source 20261222T174837026Z",
+        "revision": "AIABs5-sM9WJEYQ6PPi8NWR8LSbCc20HpfeGjbm8Keix8CW0KbM4rRmCZ0HPKmi5Dun4RGhJMXorcyI1x0WaeI_YXdtk-JLCcj4TGk1fRD8",
+        "observedAt": "2026-12-22T17:52:30.714Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T17:52:29.298Z",
+            "rows": 0,
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T17:52:30.714Z",
+            "rows": 0,
+            "rawIdentical": true
+          }
+        }
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "brandSettingsReads": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Exact FB/IG Reel payloads remain identical empty results. Private source text/parent/sole-owner verified. Additional read-only brand lookup confirmed registered brand exists, did not establish connected account status. No new performance conclusion. No eligible improvement or own bound production review in current state/board.",
+      "nextCondition": "Existing owners reconcile source binding, intake receipt and native ad suspension; independently review repeated empty polling. Do not infer zero activity or change cadence without reviewed change.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Observed current board policy/catalog, fetched repository sources (selected excerpts displayed), verified current live private Calendar contract, CAS claim, exact native Docs preservation. No PASS, rollout, ingestion or delivery certification."
+      },
+      "efficiencyEvidence": {
+        "identicalPairedClaimsIncludingThis": 9,
+        "minimumQueries": 18,
+        "minimumDocuments": 9,
+        "cost": null,
+        "priorReviewRef": "gs05-calendar-checkin-20261222-134700",
+        "newChange": false,
+        "proposal": "Independently review a source-health gate, compare provider nightly synchronization against repeated empty responses, preserve hourly check-ins and require reviewed exact reversible configuration before reducing redundant source polling."
+      },
+      "defects": [
+        {
+          "effect": "Overbroad tool discovery and diagnostic output exceeded cap; redundant retrieval. Initial Calendar summary omitted descriptions/start; erroneous zero semantic matches.",
+          "correction": "Exact-name discovery, bounded claim projection, read exact current live campaigns occurrence; matched authenticated board-delivery job. Avoid Object.keys on string and unbounded ledger dumps.",
+          "verification": "Own exact Calendar contract confirmed; current board authority, policy and catalog observed. Full semantic recovery scan of other actions not established.",
+          "prevention": "Use type checks and bounded projections; use full-field/exact event reads rather than summary for contract validation."
+        }
+      ],
+      "recovery": {
+        "coordinatorNativeRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "coordinatorNativeStatus": "completed",
+        "dispatch": "Original recovery RECONCILE barrier preserved; no dispatch.",
+        "calendarSearches": 6,
+        "exactOwnRead": 1,
+        "allOtherSemanticContractsVerified": false
+      },
+      "publicStatus": "Metricool help center currently documents nightly sync and date range/connection/permissions as possible causes, not a confirmed account diagnosis. https://help.metricool.com/instagram-analytics-shows-no-data-kbmcu",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-174700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "Previous check-in event gs05-calendar-checkin-20261222-164700 observed in current authenticated board and matching own saved session timestamp 16:52:05.323Z."
+      }
     }
   },
   "dispatches": {
