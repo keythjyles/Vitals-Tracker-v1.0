@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222T212604Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual bounded recovery run 81331e67-6fac-8328-bdb9-fdadf2a07b7b; ACTIVE Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state 2e98b6fc6ef3ea09edc3cbdb125541538a3c0d9f rev1610. Scanned all five domains from earliest registered baseline through 21:26:04Z Dec22, 98 matched and validated registered descriptions/runner and noncancelled status (31/35/11/10/11); no further pages. Exact engineering instance be1be9bdf9ab4db8af9023c549e35fb2_20261222 confirmed etag 3594233528139198; latest elapsed slot 20:27Z at scan cutoff (141 subsequent hourly slots). No cursor advance, claim or dispatch. Current board read job 158051962001: authority COMMAND; policy exact text equals repository blob d28da897b23598382b25762c0e3afe7146b47062, SHA256 6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624; method README 576e899e372578313b70ddd67d709e7aa31ced2f; actual use of receipt/readback and no-replay guards. Previous checkin gs002-checkin-20261222T203056Z persisted=true/readbackVerified=true job 158013575334 and saved lastCheckin 20:34:41.724Z. Improvement state rev270 activeChange=null. Coordinator enabled, last native run completed 14:08:48Z, original reconciliation barrier persists. Shared operations document accessible; no exact original journal recovered in inspected lines. Render public status Dec22 no incidents; project metric freshness not verified. Self-review: five wrong Calendar search calls yielded 98 series matches but lacked description; search_events then validated all 98. First repository projection truncated; board projection mistakenly enumerated a 98113-character string's indices, generating 193654 output tokens (tool-reported). Corrected typed scalar projection yielded bounded policy comparison. Prevention candidate for independent review: use search_events for description and parent ID; inspect a single schema sample before fanout; never Object.keys on untyped strings/arrays, cap serialized output globally before text(); no claim of credit savings or adopted change. No owner work requested; no provider mutation, deploy, spend or schedule change.",
+    "blockers": "Original engineering claim gs002-calendar-20261216-232700-recovery remains RECONCILE: original effect journal and claim/native-run correlation missing. No active reviewed engineering repair candidate. Coordinator original reconciliation barrier unchanged.",
+    "nextAction": "Recover exact original journal and native/provider receipts under original claim, not a new event; request coordinator/independent reviewer evaluate typed bounded retrieval guard and outstanding repair candidate. Maintain existing stops and permissions; no dispatch while barrier persists."
+  }
+}
