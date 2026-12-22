@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1591,
+  "revision": 1592,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -65308,6 +65308,94 @@
         "baselineBlob": "75fe099b383685beaf5099d4bf4c183d454c25a2",
         "baselineRevision": 1588,
         "scope": "Only own appended note and revision; restore exact baseline only if candidate SHA matches and no concurrent change; preserve all prior notes and claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T171851Z",
+      "at": "2026-12-22T17:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "bb00fca4-2630-832f-9a86-0fadb015a200",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "730ffe0c16b856ed0d541b74eb656ea1f6522b5e",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "occurrencesMatched": 77,
+        "domainMatches": [
+          31,
+          10,
+          29,
+          1,
+          6
+        ],
+        "allPagesComplete": true,
+        "scope": "Private confirmed events matched exact registered series, action, runner and engine JSON; no cursor advance or new claim.",
+        "latestElapsedResourceSlot": "2026-12-22T16:23:26.000Z",
+        "heldLaterSlots": 192,
+        "originalClaim": "resources-calendar-20261214-c63a6321"
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "previousVerifiedRawSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "hashBasis": "Fresh source blob matches recorded baseline; raw SHA256 not recalculated; selected current source read, not full line-by-line review.",
+        "actualUse": "No legacy substantive work or replay; no owner correspondence, canceled household/paperwork, spending, or release actions."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "previousVerifiedRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh matching catalog blob; raw SHA256 not recalculated",
+        "documentsRead": [
+          "README.md (excerpt)",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "catalog.json (excerpt)"
+        ],
+        "actualUse": "Preserve uncertainty and historical records; no deliverable completion or independent approval claimed."
+      },
+      "coordinator": {
+        "lastRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "completedAt": "2026-12-22T14:08:48.021880Z",
+        "ageSeconds": 11402.978,
+        "enabled": true,
+        "materialChange": "Watchdog remains stale; original recovery claim RECONCILE, no dispatch. Prior morning report acknowledges earlier resource evidence only.",
+        "engineering": "Native ac268b0c-c2a8-832c-8c6f-934e2b8fbf8f completed 16:31:28.129007Z; reports six unnecessary Calendar calls then correct reader, 137 held slots, no reviewed candidate active.",
+        "delivery": "Existing private checkpoint route to coordinator; current acknowledgment not established."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "proposal": "Existing Engineering and Analytics reviewer: recover original per-effect journal, reconcile exact original native execution; add durable intent/receipt and same-claim finalization guard. Then test single-read compact diagnostic projection with cursor equivalence, stale SHA, stopped owner and duplicate dispatch regressions. No new rollout; no lease bypass.",
+        "publicBasis": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+        "observedBenefit": "Five Calendar queries and three native status reads successful first attempt; no avoided-credit claim. Six unnecessary Calendar calls independently reported by Engineering. Prior 24-run elapsed 4924.036s vs current 4983.411s, +59.375s."
+      },
+      "measurements": {
+        "recentCompletedRuns": 24,
+        "elapsedSeconds": 4983.411,
+        "ledgerChars": 3426389,
+        "openClaims": 5,
+        "openClaimProjectionChars": 998,
+        "ownerInterventionsRequestedThisRun": 0,
+        "ownerInterventionsHistorical": "UNKNOWN",
+        "newCompletedSubstantiveOutputs": 0,
+        "actualCreditSavings": "UNKNOWN",
+        "originalReceipt": "Shared Operations read at same revision AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA. Targeted matches include recovery notes documenting native completion 2026-12-14T17:20:54.727179Z; complete external-effect journal remains unverified.",
+        "dadx": "Ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 unchanged from prior checkpoint; historical 34 total/30 active/4 draft, current fulfillment/funding/checkout unverified; no duplicate escalation.",
+        "commercial": "Ledger 49dcde19a776617ebc2707b821af73201ef89885; preparation accepted, live marketplace/discovery/payout remains unverified; no duplicate escalation.",
+        "avoidableRetrieval": "Repeated full ledger reads and one oversized discovery/diagnostic response caused truncation; one mis-specified commit argument corrected. No provider effect. Actual billing unknown.",
+        "cashInitiated": 0
+      },
+      "limits": "Direct Command public endpoint inaccessible via web. No authenticated Gemini browser tool exposed. No external-effect journal or independent acceptance established. No live adoption claim for production changes.",
+      "rollback": {
+        "baselineBlob": "730ffe0c16b856ed0d541b74eb656ea1f6522b5e",
+        "scope": "Remove only this appended private note and reverse this revision increment under a fresh SHA if unchanged and authorized; never revert concurrent records or external effects."
       }
     }
   ],
