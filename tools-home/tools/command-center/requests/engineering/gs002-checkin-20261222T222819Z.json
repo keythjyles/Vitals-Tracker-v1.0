@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222T222819Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native run 910f7520-9fc8-8328-9cf6-3a657c870190. Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state 3da19e06bc6125f464a0c176031e4dffa53c6c19 revision 1615. Five live domain reads, 98 matched and validated registered engine/action/runner/private/noncancelled occurrences; scanned from baseline (broader than saved cursors due to string-cursor handling defect), no cursor advancement. Latest engineering container be1be9bdf9ab4db8af9023c549e35fb2_20261222, version 3594233528139198, latest elapsed slot 22:27Z. 143 later hourly slots held by original RECONCILE claim. Recovery also remains RECONCILE; coordinator last completed 14:08:48Z. No invocation. Command authenticated read f73c0c5a07a0e47aae45bc0b9ac374b7e91c7d2f, board-delivery job 158095330597, authority COMMAND rev016634004ddb6b80000000338214c31, instructions match operating blob d28da897b23598382b25762c0e3afe7146b47062 exactly. Prior job 158053398634 confirms persisted=true/readbackVerified=true and saved lastCheckin 21:29:51.322Z. Methods catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514 and board SHA256 observed; current catalog and method documents fetched, actual delivery/effect reconciliation rule applied, no media completion claimed. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state c13f6c72dcdb79482cf54990d2d379be3727e0d8 activeChange null. Shared Operations read 1965 paragraphs; no exact original claim journal established. Efficiency defects this run: initial diagnostic returned 30,804 tokens before truncation; unnecessary re-fetches, one mistaken uppercase catalog path 404, and string cursor misinterpreted as object expanded five queries to baseline. Correction for review: use lowercase methods/catalog.json; read string cursor directly, select only needed scalar values, do not return nested reservation history, filter response in same call, avoid rereading immutable content by retaining needed fields. No measured credit savings, no independent review or rollout. No publication, external correspondence, deployment, spending, permission/schedule changes, Space, or new worker.",
+    "blockers": "Original engineering claim gs002-calendar-20261216-232700-recovery remains RECONCILE, no original operation journal or conclusive native/provider effects evidence; no independently reviewed active repair candidate.",
+    "nextAction": "GS00 and existing independent reviewer reconcile the exact original journal/receipts and assess cursor/output correction with representative regression evidence; only then consider one bounded CAS-protected repair. Preserve original claim and all owner holds; no replay."
+  }
+}
