@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1590,
+  "revision": 1591,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54380,7 +54380,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "e7223457-4560-8320-ade0-779fc334513a",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T16:49:56.640Z",
       "leaseUntil": "2026-12-22T17:09:56.640Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -54416,9 +54416,86 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "1YO_cCQeKCyHExwTN25MD6EMvSPdVj7D7XwJBI7aJA8c"
       },
-      "rollback": "Retain original claim and receipt; reconcile uncertain effects before retry."
+      "rollback": "Retain original claim and receipt; reconcile uncertain effects before retry.",
+      "completedAt": "2026-12-22T16:51:11.826Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "collectionScope": "FB/IG only; routine YT/TT held.",
+      "sourceReceipt": {
+        "documentId": "1YO_cCQeKCyHExwTN25MD6EMvSPdVj7D7XwJBI7aJA8c",
+        "title": "GS05 private Metricool source 20261222T164715485Z",
+        "revision": "AIABs59mIDVVmX9NjQT1aMcd0mKuYfS3KYubxJX97rTun5Cek8lEu-XRgcZEkkidCqehawGYDmD7iERZFBEShI8ATr7tFrYRImHTQGsrPkU",
+        "observedAt": "2026-12-22T16:50:32.244Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T16:50:30.871Z",
+            "rows": 0,
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T16:50:32.244Z",
+            "rows": 0,
+            "rawIdentical": true
+          }
+        }
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Exact paired Reel responses remain identical empty datasets. Native private source text and owner-only permissions/direct parent readback verified. No new performance conclusion. No independent review assignment observed in current board or active improvement state.",
+      "nextCondition": "Existing owners reconcile account source, intake receipt and native ad suspension. Existing independent review of polling inefficiency remains pending; no cadence mutation.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Current authenticated Command policy/catalog, verified calendar claim CAS, exact native Docs write/readback, privacy and prior response comparison. No PASS or rollout.",
+        "efficiencyEvidence": {
+          "identicalPairedClaimsIncludingThis": 8,
+          "minimumQueries": 16,
+          "minimumDocuments": 8,
+          "cost": null,
+          "priorReviewRef": "gs05-calendar-checkin-20261222-134700",
+          "newChange": false
+        },
+        "defects": [
+          {
+            "effect": "Initial combined diagnostic exceeded output cap; public Command HTTP inaccessible.",
+            "correction": "Bounded projections and one exact authenticated GitHub read request; matched actual PUSH board-delivery job.",
+            "verification": "Current board policy/catalog and previous check-in read from job 157842645346.",
+            "prevention": "Project only relevant state and avoid printing full logs/records."
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorNativeRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "coordinatorNativeStatus": "completed",
+        "dispatch": "Original recovery RECONCILE barrier preserved; no dispatch."
+      },
+      "publicStatus": "Dec22 independent status monitoring found general service availability, not proof of account-specific recovery.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-164700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "Prior check-in gs05-calendar-checkin-20261222-154700 verified in board snapshot; saved own session 15:55:19.116Z."
+      }
     }
   },
   "dispatches": {
