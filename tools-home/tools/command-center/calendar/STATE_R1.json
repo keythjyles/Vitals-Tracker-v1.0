@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1548,
+  "revision": 1549,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -52867,7 +52867,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T07:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-073700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -52888,7 +52888,59 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only current release monitoring and bounded recovery; preserve all holds. Native controls not advertised in this runtime."
+      "scope": "Read-only current release monitoring and bounded recovery; preserve all holds. Native controls not advertised in this runtime.",
+      "completedAt": "2026-12-22T07:42:35Z",
+      "result": "Accessible queue monitoring completed; exact Command check-in persisted and separately verified from fresh readback. Native community/customer-link audit and independent email reviews remain blocked. No provider mutation or duplicate effects.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-073700",
+          "commit": "07d39b66886b29124691648d8ffbd16668e29cea",
+          "workflowRun": 51002430601,
+          "job": 157458623152,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T07:40:54.823Z",
+          "independentRead": {
+            "commit": "b07cf320828eb31bb5afdde33f314e8560755117",
+            "workflowRun": 51002647905,
+            "job": 157459421444,
+            "rev": "01663341848e56c0000000338214c31",
+            "matchingSession": true,
+            "matchingReceipt": true
+          }
+        },
+        "metricool": {
+          "window": "2026-12-12–2027-01-31 America/Chicago",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4,
+          "legacyPrintifyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT",
+          "count": 2,
+          "basis": "prior verified checkpoint, no new due report"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Native supported authenticated controls and independent exact review; preserve original coordinator uncertainty, holds and stops. Next eligible monitoring only; no duplicate effect."
     }
   },
   "dispatches": {
