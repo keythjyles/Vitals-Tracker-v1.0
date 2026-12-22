@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1514,
+  "revision": 1515,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -51627,7 +51627,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T00:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-003700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -51648,7 +51648,49 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Current accessible release monitoring and bounded recovery; preserve all holds and original effects."
+      "scope": "Current accessible release monitoring and bounded recovery; preserve all holds and original effects.",
+      "completedAt": "2026-12-22T00:46:28.074Z",
+      "result": "Accessible queue monitoring completed; current Command check-in receipt persisted and readback verified. No enabled pending releases. Native engagement/edit verification and exact independent email reviews remain blocked.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-003700",
+          "commit": "006006aeb7a33e1622398ec2f19f9d198cda07f4",
+          "workflowRun": 50938158676,
+          "job": 157247372250,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T00:46:22.017Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT",
+          "count": 2,
+          "html20px": true,
+          "plainText": true
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Native supported controls and independent exact review; fresh provider checks in next eligible slot. No duplicate effect."
     }
   },
   "dispatches": {
