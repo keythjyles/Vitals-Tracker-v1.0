@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1553,
+  "revision": 1554,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53023,7 +53023,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "50d1ed0b-57d8-8324-8891-1547ff72d402",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T08:48:40.127Z",
       "leaseUntil": "2026-12-22T09:08:40.127Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -53059,9 +53059,100 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED_NO_PROVIDER_EFFECT_YET"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "1eNhho5MCCEKLQw5KjWIK3Kt1m6hY5FGJsU8zGCC3p3M"
       },
-      "rollback": "Retain original claim and actual effects; no replacement ID."
+      "rollback": "Retain original claim and actual effects; no replacement ID.",
+      "completedAt": "2026-12-22T08:50:01.885Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1eNhho5MCCEKLQw5KjWIK3Kt1m6hY5FGJsU8zGCC3p3M",
+        "title": "GS05 private Metricool source 20261222T084530788Z",
+        "revision": "AIABs5-HuRf2NbZC_J-ggQKcABQ663_GDplnSPndOjh_CRDm4J_0YM2rIY70y7529Wr009sHDkdJDQyVtdpVnqDa2ffkFiE_nchBfoHbMEA",
+        "observedAt": "2026-12-22T08:49:19.016Z",
+        "bytes": 995,
+        "sha256": "df42029e4ed5544f8c246a3b5df3b0c735bfe9a40bf964dc71820b071e38d865",
+        "queryCount": 2,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T08:49:17.913Z",
+            "rows": 0,
+            "rawSha256": "8f0f78f9448b5578e7aed4d26c4d3ecdb79b7938d2dc97940c105f064490e14f",
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T08:49:19.016Z",
+            "rows": 0,
+            "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+            "rawIdentical": true
+          }
+        }
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null,
+        "priorValidInstagramRows": 38,
+        "priorValidOrganicViews": 74269,
+        "priorValidInteractions": 6131
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Both Reel datasets empty and byte-identical to prior verified sources; no evidence of zero engagement. Tracker ingestion and native ad suspension unverified. Prior coordinator reconciliation unresolved.",
+      "nextAction": "Preserve last valid baseline. Original owner reconciles source connection and tracker intake; no reconnect/consent/outreach or duplicate query for this observation. Verify native ad hold when supported. Preserve existing stops.",
+      "collectionScope": "Facebook and Instagram only per current platform focus; YT/TT routine held.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Current authenticated Command read and methods catalog observed, exact live Calendar and claimed due occurrence; two exact private FB/IG source responses, revision-guarded write, readback and sole-owner/direct-parent checks. No candidate review or rollout claimed.",
+        "defects": [
+          {
+            "effect": "Initial aggregate diagnostic output truncated",
+            "cause": "Oversized nested registry/state projections",
+            "correction": "Narrowed to explicit own action and scalar fields",
+            "verification": "Exact current state, source receipt, own session and review queue isolated",
+            "prevention": "Cap output before emission; do not emit full nested state."
+          },
+          {
+            "effect": "Native run-state projection raised TypeError",
+            "cause": "run_details is an object not array",
+            "correction": "Read actual object shape",
+            "verification": "Actual current native run ID and coordinator completed run verified",
+            "prevention": "Inspect types and extract last_run rather than slicing run_details."
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorNativeRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "dispatch": "Not attempted; original unresolved recovery retained."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-074700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "Previous 064700 receipt present in current authenticated board; own lastCheckin 2026-12-22T07:46:26.426Z."
+      },
+      "publicProviderEvidence": {
+        "status": "Dec22 public availability monitoring reports operational; account-specific recovery not verified",
+        "references": [
+          "https://statusgator.com/services/metricool/appmetricoolcom",
+          "https://help.metricool.com/what-to-do-if-your-social-media-data-isnt-updating-in-metricool-4i4p5"
+        ]
+      }
     }
   },
   "dispatches": {
