@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1588,
+  "revision": 1589,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -65092,6 +65092,100 @@
         "baselineBlob": "8e1d00ec0cfcdd0b5a1784e4f827cba4bd5fa327",
         "baselineRevision": 1583,
         "scope": "Only own appended note and revision; restore exact baseline only when candidate SHA matches and no concurrent change."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T161851Z",
+      "at": "2026-12-22T16:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "599c981a-2448-832f-a7db-1158a508c821",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "75fe099b383685beaf5099d4bf4c183d454c25a2",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "occurrencesMatched": 70,
+        "confirmedPrivateMatchingEngine": 70,
+        "actionIds": 11,
+        "scanScope": "Five bounded domain reads from earliest applicable cursors; no additional pages returned. Checked registered series IDs, engine marker, private/confirmed status. Latest per-action runner mapping matched; not claiming exact full per-occurrence validation. No cursor advance or new claim.",
+        "latestElapsedResourceSlot": "2026-12-22T15:23:26.000Z",
+        "heldLaterSlots": 191,
+        "originalClaim": "resources-calendar-20261214-c63a6321"
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "previousVerifiedRawSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "hashBasis": "Observed fresh source blob matches prior baseline; raw SHA256 not independently recalculated",
+        "actualUse": "Applied uncertainty barrier, existing owner stops and no new release/email/spend; no legacy execution under timer alone."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "previousVerifiedRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Observed fresh source blob matches prior baseline; raw SHA256 not freshly calculated",
+        "documentsRead": [
+          "README.md",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "catalog.json"
+        ],
+        "actualUse": "No DONE/delivery/acceptance claimed without exact evidence; no production method-use created."
+      },
+      "coordinator": {
+        "lastRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "completedAt": "2026-12-22T14:08:48.021880Z",
+        "ageSeconds": 7802.978,
+        "enabled": true,
+        "materialChange": "Age now exceeds 75-minute watchdog threshold; earlier completed morning result acknowledged previous findings. Existing recovery action itself is RECONCILE; do not invoke/replay across action-wide barrier. Existing reservation terminal inline only; no new dispatch.",
+        "engineering": "Native 15817e87-c91c-832c-8c4d-3bbc9e63b77b completed 15:26:01.451683Z; 98 occurrences in five calls, 135 engineering slots held; independent reproduction of retrieval overhead, no active independently reviewed repair.",
+        "delivery": "Own existing private checkpoint route; acknowledgment of this new note not established."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "proposal": "Existing Engineering and independent reviewer: original effect journal recovery and same-claim finalization first. Require durable per-effect intent and receipt; test stale SHA, uncertain effect, duplicate dispatch and stopped-owner regressions before any canary. Then revision-indexed bounded diagnostics. No new rollout or ownership change.",
+        "publicBasis": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+        "observedBenefit": "Five Calendar queries, no redundant Calendar query; three native status reads succeeded first attempt. 70 matched instances vs prior 73 across different windows; not equivalent-work saving."
+      },
+      "measurements": {
+        "recentCompletedRuns": 24,
+        "elapsedSeconds": 4924.036,
+        "duplicateNativeIds": 0,
+        "ledgerChars": 3414251,
+        "openClaims": 5,
+        "ownerInterventionsRequestedThisRun": 0,
+        "ownerInterventionsHistorical": "UNKNOWN",
+        "newCompletedSubstantiveOutputs": 0,
+        "actualCreditSavings": "UNKNOWN",
+        "originalReceipt": "Shared Operations unchanged revision; 1,535,835 text characters fetched, targeted matching excerpts still lack complete original external-effect journal. Original native completion previously recorded 2026-12-14T17:20:54.727Z; no inference of zero external effects.",
+        "dadx": "Milestone ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14: December14 verified 34 total/30 active/4 draft; funding, fulfillment and actual payment processing unverified. Existing escalations preserved; no duplicate.",
+        "commercial": "Milestone ledger 49dcde19a776617ebc2707b821af73201ef89885: prepared materials and prior 34 prospects; live portfolio/discovery/payout unverified; existing escalations preserved. No new outreach.",
+        "blueAngels": "Existing private R2 cut and approved source relation verified in continuity text; no regeneration or release."
+      },
+      "limitations": [
+        "Direct Command web endpoint not accessible; connected GitHub fallback used.",
+        "Initial discovery and multi-file output truncated; redundant repository retrieval and full Docs provider read occurred despite filtered excerpts. No measured transfer/credit saving.",
+        "No complete original effect journal, independent repair acceptance, current provider balances or acknowledgment of this checkpoint."
+      ],
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "publication": 0,
+        "media": 0,
+        "spendingInitiated": 0,
+        "dispatches": 0
+      },
+      "rollback": {
+        "baselineBlob": "75fe099b383685beaf5099d4bf4c183d454c25a2",
+        "baselineRevision": 1588,
+        "scope": "Only own appended note and revision; restore exact baseline only if candidate SHA matches and no concurrent change; preserve all prior notes and claims."
       }
     }
   ],
