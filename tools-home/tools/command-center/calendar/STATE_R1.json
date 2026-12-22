@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1561,
+  "revision": 1562,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53342,7 +53342,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "874099d2-8a48-8320-9e20-3e0c21b484ee",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T10:49:07.515Z",
       "leaseUntil": "2026-12-22T11:09:07.515Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -53380,9 +53380,92 @@
           "facebook",
           "instagram"
         ],
-        "status": "PLANNED"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "1z30TF0NJ99clkhsDglYZa2mtMB9u8Nat_aV5RYYSaH4"
       },
-      "rollback": "Preserve original claim and effects; no replacement ID."
+      "rollback": "Preserve original claim and effects; no replacement ID.",
+      "completedAt": "2026-12-22T10:50:24.299Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1z30TF0NJ99clkhsDglYZa2mtMB9u8Nat_aV5RYYSaH4",
+        "title": "GS05 private Metricool source 20261222T104636847Z",
+        "revision": "AIABs5_FyOTJHINNicmAkSh3gCt5sLvzyhOSnqUgsGRuA79VoaZSYNTBd2O-Te734o3HtTsJKgnb5ggtEBMBUN6MgzM7dGc4TUkMMgULWkc",
+        "observedAt": "2026-12-22T10:49:42.912Z",
+        "characters": 995,
+        "queryCount": 2,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T10:49:41.652Z",
+            "rows": 0,
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T10:49:42.912Z",
+            "rows": 0,
+            "rawIdentical": true
+          }
+        }
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null,
+        "priorValidInstagramRows": 38,
+        "priorValidOrganicViews": 74269,
+        "priorValidInteractions": 6131
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Both exact Reel sources remain empty and identical; no evidence of zero engagement. Tracker ingestion and native ad status not verified. Coordinator original RECONCILE barrier retained; no dispatch.",
+      "nextAction": "Original owners reconcile current source connection, intake, and native ad status. Preserve original receipts and prior valid baseline; no reconnect, repeated observation, release or spending.",
+      "collectionScope": "Facebook and Instagram under current focus, routine YT/TT held.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Current canonical policy/catalog verified through authenticated Command read. Actual due-slot claim, two source queries and revision-guarded private write/readback verified. No candidate approved or rollout.",
+        "defects": [
+          {
+            "effect": "Initial combined registry diagnostic output truncated",
+            "cause": "Large nested state output exceeded output cap",
+            "correction": "Isolated own action/state/queue projections and read Calendar README separately",
+            "verification": "Own current action, active registry, due instance and claim verified",
+            "prevention": "Filter nested content before emission; limit individual diagnostic outputs."
+          },
+          {
+            "effect": "Initial authenticated board log parser threw SyntaxError",
+            "cause": "Expected schema marker rather than actual type marker",
+            "correction": "Parsed exact type GS-Command-Public-Read-1 and matched request path",
+            "verification": "Actual board revision, instructionPolicy, methodContext and own session read",
+            "prevention": "Inspect log marker and select exact type before JSON parsing."
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorNativeRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "coordinatorNativeStatus": "completed",
+        "dispatch": "Not attempted; prior recovery RECONCILE retained."
+      },
+      "publicStatus": "StatusGator reports operational general Metricool Dec22; no account-specific recovery evidence.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-104700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "Prior own session check-in observed at 2026-12-22T09:47:26.626Z; exact prior receipt not independently matched in this run."
+      }
     }
   },
   "dispatches": {
