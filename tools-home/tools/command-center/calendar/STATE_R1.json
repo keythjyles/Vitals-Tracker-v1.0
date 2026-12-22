@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1556,
+  "revision": 1557,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53159,7 +53159,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "792631a1-db5c-8324-9782-38354219a4ba",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T09:45:11.620Z",
       "leaseUntil": "2026-12-22T10:05:11.620Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -53195,9 +53195,73 @@
           "facebook",
           "instagram"
         ],
-        "status": "PREPARED"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "17_oTXQ5Xga-njMachkUBFO-6HmnI6_MtW5Z7A-qDQ3U"
       },
-      "rollback": "Retain original claim and provider effects; no replacement ID."
+      "rollback": "No change to other actors or original receipts; own claim terminal, source document retained.",
+      "completedAt": "2026-12-22T09:46:25.050Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "17_oTXQ5Xga-njMachkUBFO-6HmnI6_MtW5Z7A-qDQ3U",
+        "title": "GS05 private Metricool source 20261222T094231228Z",
+        "revision": "AIABs59mBXFxucqFx7SfqGgvK6CDYCqDa8_7IT3oLdtagUn0T2ykBOYlsRQYY1AckGNnoLMi03Q0-Fbbj70PapYBl6HoTn9FB5wpjdGwG64",
+        "observedAt": "2026-12-22T09:45:51.703Z",
+        "characters": 995,
+        "queryCount": 2,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T09:45:50.256Z",
+            "rows": 0,
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T09:45:51.703Z",
+            "rows": 0,
+            "rawIdentical": true
+          }
+        }
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null,
+        "priorValidInstagramRows": 38,
+        "priorValidOrganicViews": 74269,
+        "priorValidInteractions": 6131
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Both Reel datasets remain empty, not evidence of zero engagement. Tracker ingestion and native advertising suspension unverified; original coordinator RECONCILE claim remains unresolved. No eligible independent review in improvement state revision 270.",
+      "nextAction": "Retain prior valid baselines; original owner reconciles existing account/source and intake. Preserve original coordinator claim and no-ad/no-spend/no-reconnect holds. No repeated query for this observation.",
+      "collectionScope": "Facebook and Instagram only under current focus. No YT/TT routine work.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Current canonical policy and live catalog observed; applied exact own claim, no replay, private text verification and scope holds. No candidate approved or rollout."
+      },
+      "lesson": {
+        "defect": "Oversized diagnostic output recurred and broad five-domain scan exceeded per-call tool limit.",
+        "effect": "Truncated diagnostic output and incomplete broader recovery scan; own live Calendar occurrence subsequently verified with search_events, no other work dispatched.",
+        "correction": "Limit emitted diagnostics to action-relevant keys, counts, state and exact candidate; split domain scans into bounded calls. Own scan complete, other-domain scan not certified.",
+        "verification": "Own registered private occurrence, cadence, fresh board fallback and native own run verified. Coordinator actual latest completed run read, original RECONCILE barrier retained.",
+        "prevention": "Filter before emitting; never dump full ledgers or use a single unbounded multi-domain call."
+      },
+      "publicStatus": "StatusGator reports Metricool generally operational Dec22; no proof of account recovery."
     }
   },
   "dispatches": {
@@ -63755,7 +63819,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-22T08:45:31Z",
+    "campaigns": "2026-12-22T09:42:31Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
