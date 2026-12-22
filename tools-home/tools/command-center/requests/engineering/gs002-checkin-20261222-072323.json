@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222-072323",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Bounded recovery only. Current Command authenticated PUSH read commit 1b77b23833baabf287869d27c03af663b5878b7f job 157449899260, matched request path, COMMAND rev 01663337a2d0a4b0000000338214c31; observed policy SHA256 6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624 and methods catalog 1.1.0 from live snapshot. Connected registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, state f5b9679bd0b8708b4c8c84662e8b3971115ef97e rev1547, five Calendar searches from activation through 07:23:23Z returned 97 registered confirmed owner-organized occurrences; zero mismatches on engine/action/runner/cadence, not full per-field equality. Own latest elapsed slot 06:27Z; original 2026-12-16 23:27Z same-ID RECONCILE blocks 127 later hourly slots. Improvement revision270 activeChange null. Current policy/method use: preserve original claim, no replay or deployment; preserve cancellation, manual FB, exact package/email approval and no spend. Shared Operations read 1965 paragraphs; no original engineering journal identified by exact claim search. New bounded defect: initial multi-file and ledger projection exceeded output budget and caused repeated fetches; corrected per-file scalar projection and exact job-line extraction succeeded. Proposed guard: cap aggregate serialized output before emitting, keep one parsed registry/ledger per execution and project only relevant fields; independent regression and savings not established. Coordinator native get returned action unavailable HTTP404, no dispatch. No provider mutation, schedule, spend or production change. Public Render status reports no Dec22 incidents; account-specific freshness not measured.",
+    "blockers": "Original engineering and coordinator RECONCILE claims; original effect journal/native correlation missing; coordinator run-state reader unavailable this execution. No reviewed candidate.",
+    "nextAction": "Recover original same-ID effect journal and exact native/provider receipts; verify current target run state before any dispatch; no replay, no cursor advancement. Independent reviewer to verify bounded output prevention; no unapproved rollout."
+  }
+}
