@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1606,
+  "revision": 1607,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54999,7 +54999,7 @@
       "nextCondition": "Verify original check-in delivery and independent review; original coordinator recovery RECONCILE remains action-wide barrier, no redispatch; native FB and storefront access remain unverified; no replay."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T20:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-203700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -55020,7 +55020,68 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due read-only distribution release monitoring; preserve native community gates and approval holds; prior board receipt reconciled."
+      "scope": "Due read-only distribution release monitoring; preserve native community gates and approval holds; prior board receipt reconciled.",
+      "completedAt": "2026-12-22T20:41:39.393Z",
+      "result": "Fresh read-only monitoring completed; 15 exact held drafts, 32 actual held destinations including additional YouTube on 6268048285999647572 relative to 31 archived baseline. No enabled pending. No provider effects. Native FB/storefront unverified. Board event committed, delivery pending.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-203700",
+          "commit": "a1d9f346858423b10c293b7bca3f1cb416a2d367",
+          "delivery": "PENDING_READBACK"
+        },
+        "currentRead": {
+          "commit": "77a60432692eabeb2fea0106119ade4c79a9fa96",
+          "job": 158016268240,
+          "rev": "016633ee78cf0b50000000338214c31"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 32,
+          "byNetwork": {
+            "youtube": 11,
+            "tiktok": 10,
+            "instagram": 10,
+            "facebook": 1
+          },
+          "heldUuidExact": true,
+          "shopifyDrafts": 15,
+          "enabledPending": 0,
+          "publishedRowsUntouched": 4,
+          "baselineBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+          "additionalTarget": {
+            "uuid": "6268048285999647572",
+            "id": 477583016,
+            "network": "youtube",
+            "status": "PENDING",
+            "draft": true,
+            "autoPublish": false,
+            "provenance": "UNKNOWN"
+          }
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Exact approval and per-UUID destination reconciliation; prior receipt no replay"
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing coordinator/Engineering reconcile native binding and original recovery uncertainty; independently review per-UUID destination-diff method and additional held target provenance. Keep all drafts held, no replay. Verify this exact check-in receipt and saved session before claiming delivery."
     }
   },
   "dispatches": {
