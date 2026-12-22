@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1598,
+  "revision": 1599,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54698,7 +54698,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T18:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-183700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -54719,7 +54719,56 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due read-only queue monitoring and community pass conditional on available native binding; preserve all exact approvals, stops, no spend."
+      "scope": "Due read-only queue monitoring and community pass conditional on available native binding; preserve all exact approvals, stops, no spend.",
+      "completedAt": "2026-12-22T18:45:16.476Z",
+      "result": "Current due monitoring performed. Exact registered drafts held. Noon community unavailable before any external action. Public store unverified. Original check-in request committed; delivery pending. No repeat of this occurrence.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-183700",
+          "commit": "56b9443b501e6c3d68e7310a6c34467790a89a15",
+          "delivery": "PENDING_READBACK"
+        },
+        "currentRead": {
+          "commit": "ff8d5c9515486521b57a235c97d71df6f775c2ae",
+          "job": 157930623301,
+          "rev": "016633d3f6e34400000000338214c31",
+          "observedAt": "2026-12-22T18:42:52.963Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "heldUuidExact": true,
+          "shopifyDrafts": 15,
+          "enabledPending": 0,
+          "publishedRowsUntouched": 4,
+          "legacyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Exact release approval and held UUID reconciliation, no replay"
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+        "communityLedgerBlob": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify exact original check-in delivery/readback; native binding and public storefront verification remain open; no repeat of completed monitoring or uncertain effects."
     }
   },
   "dispatches": {
