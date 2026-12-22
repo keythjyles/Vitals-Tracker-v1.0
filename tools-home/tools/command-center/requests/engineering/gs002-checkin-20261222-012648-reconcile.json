@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "methodContext": {
+    "libraryVersion": "1.1.0",
+    "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+  },
+  "event": {
+    "id": "gs002-checkin-20261222-012648-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "text": "Actual bounded recovery: five live Calendar domains, five complete pages, 66 unique events; all engine/action/runner identifiers matched registered mappings; no claims or native dispatch. Cutoff 2026-12-22T01:26:48Z precedes 01:27 engineering slot. Original claim gs002-calendar-20261216-232700-recovery RECONCILE; native journal still not established. Existing coordinator also has unresolved recovery claim(s): coord-calendar-recovery-20261216-031758. Current Command read job 157269666801 rev 016632ed78335ed0000000338214c31; canonical instructions exact equality true; blob 4b1585f2a578d355542d6e38215a30b252219295; Methods 1.1.0, catalog b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd. Improvement state rev270 activeChange null. Prior own lastCheckin 2026-12-22T00:33:47.626Z. Self-review: five Calendar calls, one per domain with descriptions, no duplicate calendar fetches; initial overlarge GitHub projection truncated and log JSON parser misselected inner schema, corrected. No quantified credit savings. No production/deploy/provider/release/email/spend changes. Public Render status operational Dec21; project service metrics and FB/IG freshness not verified.",
+    "blockers": "Original engineering effect journal and exact native/provider reconciliation missing; no active reviewed repair candidate. Do not infer absence of effects from missing journal or lease expiration.",
+    "nextAction": "Preserve original claim. Reconcile exact original journal/native/provider receipts and independently reviewed repair candidate before new claim. Use one bounded paginated full-description Calendar query per domain; parse board log from outer type marker, project only needed fields."
+  }
+}
