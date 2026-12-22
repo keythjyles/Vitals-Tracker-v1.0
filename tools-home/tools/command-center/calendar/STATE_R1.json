@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1594,
+  "revision": 1595,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54568,6 +54568,52 @@
         "independentActorReview": "PENDING"
       },
       "nextCondition": "Resume next eligible original mapped slot only after current authority and native controls are verified; no repeat of this occurrence."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-22T17:47:00.000Z": {
+      "claimId": "gs05-calendar-20261222-174700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "nativeRunId": "fbf342e2-fcac-8320-beaf-0cc83baf49d0",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-22T17:51:51.739Z",
+      "leaseUntil": "2026-12-22T18:11:51.739Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-22T00:00:00",
+      "slotStartUtc": "2026-12-22T17:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "9b8933ac400bfb6886ecac849fde37a1537688c6",
+      "scan": {
+        "from": "2026-12-22T16:47:16Z",
+        "through": "2026-12-22T17:48:37Z",
+        "complete": true,
+        "coalescedSlots": []
+      },
+      "boardRead": {
+        "commit": "689642df9caac3bdd9c3fb58f1abdb890daff410",
+        "job": 157890398283,
+        "rev": "016633c966e29c40000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062"
+      },
+      "collectionIntent": {
+        "started": "2026-12-22T17:48:37.026Z",
+        "title": "GS05 private Metricool source 20261222T174837026Z",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ],
+        "status": "INTENT_SAVED"
+      },
+      "rollback": "Retain original claim and reconcile all uncertain effects; no new ID."
     }
   },
   "dispatches": {
@@ -65883,7 +65929,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-22T16:47:16Z",
+    "campaigns": "2026-12-22T17:48:37Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
