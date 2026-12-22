@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1609,
+  "revision": 1610,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55095,7 +55095,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "7682daeb-1648-8330-964a-39bac0d2b903",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T20:45:24.429Z",
       "leaseUntil": "2026-12-22T21:05:24.429Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -55135,9 +55135,87 @@
           "facebook",
           "instagram"
         ],
-        "status": "PREPARED"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "1GcWP3G6yGD6g4_rTqLh6kW6HxJNvQtnvKiGRvngPrCY"
       },
-      "rollback": "Reconcile same claim and original provider effects before retry; preserve previous records."
+      "rollback": "Reconcile same claim and original provider effects before retry; preserve previous records.",
+      "completedAt": "2026-12-22T20:46:26.304Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "collectionScope": "FB/IG reels only; suspended YT/TT routine work",
+      "sourceReceipt": {
+        "documentId": "1GcWP3G6yGD6g4_rTqLh6kW6HxJNvQtnvKiGRvngPrCY",
+        "title": "GS05 private Metricool source 20261222T204221069Z",
+        "revision": "AIABs5_vwaccwGDrv6pED9fT-7fwgV-Cu12sS1U0HtG-oJtAsOW5PpOPCOuEoibihj0X-oPjudzpuwsFsrgQYcubDtGq64agSN7i3aYJWrw",
+        "observedAt": "2026-12-22T20:45:49.381Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T20:45:47.811Z",
+            "rows": 0,
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T20:45:49.381Z",
+            "rows": 0,
+            "rawIdentical": true
+          }
+        }
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Current due paired Reel collection preserved in private native Docs with exact text and sole owner/parent verified; both byte-equivalent raw texts to preceding claim. Actual audience totals unknown. No active improvement change or own assigned production review in observed state. Coordinator actual peek succeeded, previous HTTP404 not reproduced; original recovery RECONCILE remains, no dispatch.",
+      "nextCondition": "Original source owner/Engineering verifies Meta account binding and native ingestion including Facebook contract; independent source-health gating proposal remains pending, no change to polling or schedule. Reconcile original coordinator effect journal before dispatch. Native ad state unverified.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Read current canonical board policy/catalog hashes via matched PUSH; exact Calendar instance and CAS claim before two provider calls and exact private Docs preservation; no completion or acceptance claimed. Policy/method excerpts retrieved; full line-by-line audit not claimed.",
+        "efficiencyEvidence": {
+          "identicalPairedClaimsIncludingThis": 11,
+          "minimumQueries": 22,
+          "minimumDocuments": 11,
+          "actualCreditCost": null,
+          "priorReviewRef": "gs05-calendar-checkin-20261222-134700",
+          "newChange": false
+        }
+      },
+      "defects": [
+        {
+          "effect": "Oversized initial registry/state and instruction-key diagnostics exceeded tool output cap; additional reads required.",
+          "cause": "Unbounded projection of nested objects and Object.keys on instruction string.",
+          "correction": "Use only bounded typed summaries, exact source lines and length for strings.",
+          "verification": "Five live Calendar domain queries returned 73 matching validated instances, no repeated Calendar search, exact candidate read succeeded.",
+          "prevention": "Type-check and cap every projection before text; avoid duplicated GitHub full-ledger retrieval; do not print instruction string indices."
+        }
+      ],
+      "recovery": {
+        "coordinatorNativeRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "coordinatorNativeStatus": "completed",
+        "previous404NotReproduced": true,
+        "dispatch": "Withheld: original recovery claim RECONCILE."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-194700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReadback": "Command public read shows own lastCheckin 19:47:49.231Z and receipt gs05-calendar-checkin-20261222-194437."
+      }
     }
   },
   "dispatches": {
