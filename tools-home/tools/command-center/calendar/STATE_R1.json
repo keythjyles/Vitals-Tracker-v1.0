@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1585,
+  "revision": 1586,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54158,7 +54158,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T15:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-153700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -54179,7 +54179,74 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Own due distribution monitoring and read-only recovery; preserve all holds, reconcile prior native community window."
+      "scope": "Own due distribution monitoring and read-only recovery; preserve all holds, reconcile prior native community window.",
+      "completedAt": "2026-12-22T15:44:13.695Z",
+      "result": "Accessible monitoring executed. Exact 15 held draft UUIDs, 31 destinations, zero enabled pending. Shopify admin identity verified; public store and native Facebook remain unverified. No new community window or external effects. Prior board receipt independently reconciled. Current check-in committed; see actual delivery state.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-153700",
+          "commit": "1cb026cdebbfe80983160608bf1bb3d99b4a55de",
+          "delivery": "VERIFIED_WORKFLOW_READBACK",
+          "workflowRun": 51099391982,
+          "job": 157790492066,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "016633ad7bb84a30000000338214c31",
+          "independentReview": "PENDING"
+        },
+        "currentRead": {
+          "commit": "047b505a119df1169c4eb26f89c2595dea0b42b6",
+          "job": 157788375284,
+          "rev": "016633a99c1a7c00000000338214c31",
+          "observedAt": "2026-12-22T15:41:13.011Z"
+        },
+        "prior": {
+          "eventId": "distribution-checkin-20261222-143700",
+          "commit": "3cb578402ed989f4690cddcc6b2bd27cdd941b01",
+          "matchingReceipt": true,
+          "lastCheckin": "2026-12-22T14:41:09.043Z"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "heldUuidExact": true,
+          "shopifyDrafts": 15,
+          "enabledPending": 0,
+          "publishedRowsUntouched": 4,
+          "legacyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "shopify": {
+          "domain": "0mbvzw-au.myshopify.com",
+          "name": "DadX",
+          "plan": "Basic",
+          "adminIdentityVerified": true,
+          "publicAccess": "UNVERIFIED"
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Exact held UUID and release approval reconciliation"
+        },
+        "approvalRegisterBlob": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile original check-in receipt if pending, native binding and independent exact review; no repeated external effects."
     }
   },
   "dispatches": {
@@ -65320,7 +65387,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-22T14:36:43Z",
+    "distribution": "2026-12-22T15:39:26Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-22T13:57:39Z"
