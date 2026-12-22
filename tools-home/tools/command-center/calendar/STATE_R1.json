@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1551,
+  "revision": 1552,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -52943,7 +52943,7 @@
       "nextCondition": "Native supported authenticated controls and independent exact review; preserve original coordinator uncertainty, holds and stops. Next eligible monitoring only; no duplicate effect."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T08:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-083700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -52964,7 +52964,59 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only accessible release monitoring and bounded recovery. No new community window, preserve native blockers and exact holds."
+      "scope": "Read-only accessible release monitoring and bounded recovery. No new community window, preserve native blockers and exact holds.",
+      "completedAt": "2026-12-22T08:42:26Z",
+      "result": "Accessible queue monitoring completed; exact Command check-in persisted/readback verified and independently matched. Native community/live customer-link audit and exact independent email reviews remain blocked. No provider mutation or duplicate effects.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-083700",
+          "commit": "db60d218444fd7eb9fdd625f06938f2f54434f1f",
+          "workflowRun": 51013085855,
+          "job": 157494128956,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T08:40:59.126Z",
+          "independentRead": {
+            "commit": "c571e4e30aa241d8e1c24336f33756f00150cf32",
+            "workflowRun": 51013324269,
+            "job": 157494939080,
+            "rev": "0166334ef204b290000000338214c31",
+            "matchingSession": true,
+            "matchingReceipt": true
+          }
+        },
+        "metricool": {
+          "window": "2026-12-12–2027-01-31 America/Chicago",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4,
+          "legacyPrintifyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "emailDrafts": {
+          "state": "REVIEW_PENDING_UNSENT",
+          "count": 2,
+          "basis": "Prior verified checkpoint; no new due report"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Native supported authenticated controls and exact independent review. Preserve original coordinator uncertainty, holds and stops. No new-ID retry."
     }
   },
   "dispatches": {
