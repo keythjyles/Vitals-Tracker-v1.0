@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1541,
+  "revision": 1542,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -62461,6 +62461,89 @@
       "rollback": {
         "baselineBlob": "42ead817fc5b257cf4e6072aa657311ad76e39c2",
         "scope": "Remove only exact appended checkpoint and preserve intervening history using fresh CAS; no external effect to reverse."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T061851Z",
+      "at": "2026-12-22T06:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a1046203-06e8-8333-b614-bff0b7125d8f",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "c2ea9350a12117018a214595df1d83ae80d6fc2c",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 11,
+        "occurrencesMatched": 69,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "latestElapsedResourceSlot": "2026-12-22T05:23:26.000Z",
+        "heldLaterSlots": 181,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Live five-domain expanded scan from minimum existing cursor per domain, 69 confirmed exact semantic contracts, no pagination or mismatch. Own confirmed Dec21 daily container; Dec22 06:23:26Z future at observation. Original claim retained."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "priorVerifiedRawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Current repository blob matched previous raw hash observation; raw SHA256 not recalculated this run.",
+        "actualUse": "Applied action-wide uncertainty barrier, no future slot, no new release or provider action, current customer link and release constraints, later owner cancellation of KeythChat and weekly paperwork."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "readmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "priorVerifiedRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Current blob matched previous measurement; raw digest not recalculated.",
+        "actualUse": "Read current delivery/thumbnail/narration procedures, distinguish native completion and complete effect evidence, no independently verified media delivery claim."
+      },
+      "coordinator": {
+        "lastRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "completedAt": "2026-12-22T02:11:16.019888Z",
+        "ageSeconds": 14854.981,
+        "originalClaim": "coord-calendar-recovery-20261216-031758",
+        "status": "STALE_CHECKPOINT; original RECONCILE barrier remains; no redispatch. Prior result acknowledges earlier findings only. This sanitized note is available through existing ledger, coordinator adoption unverified."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "priority": "Recover original same-ID effect journal; current Shared Operations revision unchanged, 1965 paragraphs and 1533293 text chars; six matching recovery paragraphs do not constitute original journal. Independent Engineering completed 05:31:02Z, reports reader selection regression causing five unnecessary calls despite correct procedure previously demonstrated. Existing coordinator/Engineering should enforce deterministic reader selection and compact revision-indexed diagnostics only after full-ledger parity and independent review. No competing rollout. Consolidate repeated same-run ledger reads; actual transport/billing savings not established.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "ledgerChars": 3272329,
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4563.81,
+        "calendarCalls": 5,
+        "priorRedundantBaselineCalls": 10,
+        "duplicateNativeRunIdsInLatest25History": 0,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0,
+        "dadxLastCoordinatorActive": 30,
+        "dadxLastCoordinatorDraft": 4,
+        "dadxFreshProviderCount": "NOT_REMEASURED_BOUNDED_RECOVERY",
+        "commercial": "M2 prepared native crop pending; M1/M3/M4 critical per current ledger. M4 34 qualified prospects prepared, monitoring coverage incomplete."
+      },
+      "limitations": [
+        "Direct Command endpoint current web read inaccessible, GitHub fallback available. Repeated full-ledger reads and oversized tool output occurred in current run; actual billing savings unknown.",
+        "No authenticated Gemini browser tool exposed; no original effect journal, current independent repair acceptance, native marketplace or checkout/fulfillment certification. No owner handoff or new provider action."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "c2ea9350a12117018a214595df1d83ae80d6fc2c",
+        "scope": "Remove only exact appended note using fresh CAS; preserve intervening records, original claims, settings and prior history. No external effect to reverse."
       }
     }
   ],
