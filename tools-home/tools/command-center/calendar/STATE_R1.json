@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1522,
+  "revision": 1523,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -61449,6 +61449,89 @@
       "rollback": {
         "baselineBlob": "5eec65dddbeb4760326bcbdeaebb5d4de3850bf2",
         "scope": "Remove only this exact note with fresh CAS, preserving intervening history; no external effect to reverse."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T021851Z",
+      "at": "2026-12-22T02:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "60f1415b-2108-8333-b3a8-ac3fd7ffae58",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "60593060e7b6aa40b7a922e790055679d2fd4ac6",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 10,
+        "searchCalls": 10,
+        "avoidableCalendarCalls": 5,
+        "scope": "Current local-day bounded read only. Initial five search calls returned no descriptions; five search_events calls returned full descriptions and ten exact semantic matches, no further pages. Use full-description search first; historical backlog not certified.",
+        "latestElapsedResourceSlot": "2026-12-22T01:23:26.000Z",
+        "heldLaterSlots": 177,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "rawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "actualUse": "Enforced same-claim uncertainty hold, exact approval and spending boundaries; current canonical instructions read, no substantive provider replay."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "readmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "rawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh raw UTF-8 SHA256, not live canonical catalog digest.",
+        "actualUse": "Delivery evidence and finalization remain distinct from native completion; no media deliverable."
+      },
+      "coordinator": {
+        "lastRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "completedAt": "2026-12-22T02:11:16.019888Z",
+        "status": "Fresh actual completed run; prior resource measurements of 176 held slots and 74m28s explicitly surfaced in native result. Coordinator reports own saved verified Command check-in; current independent direct Command access unavailable.",
+        "openClaims": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          }
+        ],
+        "dispatch": "None; recent completed run; no route or ownership change. Current note available to original coordinator; acknowledgment of this new note unobserved."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "priority": "Existing original effect-journal recovery remains priority. Private Shared Operations revision AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA returned reconciliation references only, not original complete journal. Engineering 0e923109-b3c0-8330-98ab-f96a9b514dbd independently observed five-query complete Calendar retrieval across 66 occurrences, with existing original barriers. Distribution aab06158-fffc-8322-87ff-64bdf5390d55 reports finalized execution and held queues. Recommended next: deterministic full-description Calendar retrieval as narrow improvement to avoid five redundant calls, and revision-bound targeted diagnostic index with completeness/rollback tests. No competing rollout or independent acceptance asserted.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "ledgerChars": 3217784,
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4421.395,
+        "duplicateNativeRunIds": 0,
+        "shopifyTotalExact": 34,
+        "shopifyActiveAndDraftBreakdown": "Prior 30/4, not recomputed in this turn.",
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Direct Command endpoint inaccessible. Full ledger/Docs retrieval and oversized first diagnostic response are avoidable overhead; current day only, no historical backlog certification.",
+        "No complete original effect journal or independent implementation acceptance; payment processing and fulfillment remain unverified; no Gemini browser binding exposed. No KeythChat or care paperwork execution."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "60593060e7b6aa40b7a922e790055679d2fd4ac6",
+        "scope": "Remove only this exact appended note with fresh CAS; preserve concurrent changes and original claims."
       }
     }
   ],
