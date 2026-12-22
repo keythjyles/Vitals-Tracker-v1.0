@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1576,
+  "revision": 1577,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53896,7 +53896,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/self-evaluation-daily/2026-12-22T09:00:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "coord-self-eval-daily-20261222-6a5da910",
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
@@ -53911,7 +53911,37 @@
       "inputEventVersion": "\"3594537119387870\"",
       "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
       "sourceStateBlobBeforeClaim": "9b34771ebe6ba5464e5dfda8d366fda34305a922",
-      "scope": "Own due daily bounded evaluation, excluding owner-canceled scopes; preserve original recovery barrier; no dispatch or provider send."
+      "scope": "Own due daily bounded evaluation, excluding owner-canceled scopes; preserve original recovery barrier; no dispatch or provider send.",
+      "completedAt": "2026-12-22T14:07:41.383Z",
+      "result": {
+        "summary": "Daily active-GS bounded review executed. Verified Command read and check-in, 32 open active references report committed/readback; repeated protected HTTP400 checkpoint failure and incomplete mailbox coverage; original recovery effects unresolved; no independently approved new repair. Latest analytics five empty cycles, ten queries and five docs without readings; prior valid values retained. Resource 188 held, 4797 seconds/24 checks, Engineering 134 held. Shopify 30 ACTIVE/4 DRAFT. Distribution previous receipt recovered; native FB controls remain unavailable. Two targeted Gmail searches found two creative messages, no commercial subject matches; latest personal event worker reports Score4 audition package saved, exact delivery independently unverified. No new dispatch, external correspondence, publish, spend or rollout.",
+        "reportRef": "GS-AUTONOMY-REPORT/2026-12-22",
+        "reportCommit": "2f78535dcc4cbe83f1931947375184baa47a6b30",
+        "reportReadbackVerified": true,
+        "commandRead": {
+          "runId": 51076072354,
+          "jobId": 157708906135
+        },
+        "commandCheckin": {
+          "eventId": "coord-daily-checkin-20261222-6a5da910",
+          "runId": 51077375327,
+          "jobId": 157713517909,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T14:06:40.024Z"
+        },
+        "policySha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "operatingBlob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "mailPolicyBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "resource": {
+          "held": 188,
+          "seconds24": 4797,
+          "engineeringHeld": 134,
+          "creditSavings": null
+        },
+        "nextCondition": "Reconcile original effect journal, verified protected source writes, independently reviewed compact diagnostic/cadence proposal, actual native/analytics controls. No bypass of original recovery claim."
+      }
     }
   },
   "dispatches": {
@@ -54750,7 +54780,25 @@
       "registryBlob": "3a68710c63ad8a3e1af1de66c9331f28949f47b7",
       "readmeBlob": "926b0ab108010f17fb93c09760d3b91725791ef1",
       "firstDueSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-12T22:17:58.000Z",
-      "nativeRunId": "4344c28b-8970-832a-b070-9cabb741b8e7"
+      "nativeRunId": "4344c28b-8970-832a-b070-9cabb741b8e7",
+      "lastHealthCheck": {
+        "at": "2026-12-22T14:07:41.383Z",
+        "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+        "nativeRunId": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "policySha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "mailPolicyBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "actualUse": "Current source and methods read; applied source verification, owner stops, evidence-separated completion, no replay, exact claim and readback, daily open-limit report; recovery RECONCILE retained.",
+        "boardReceipt": {
+          "eventId": "coord-daily-checkin-20261222-6a5da910",
+          "runId": 51077375327,
+          "jobId": 157713517909,
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-22T14:06:40.024Z"
+        }
+      }
     },
     "Automation_175571b5dff081919f4a6cbf0bc5fa25": {
       "actorSessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
@@ -64850,7 +64898,7 @@
     "distribution": "2026-12-22T12:36:21Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
-    "self-evaluation-daily": "2026-12-15T09:33:49Z"
+    "self-evaluation-daily": "2026-12-22T13:57:39Z"
   },
   "pendingDated": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/calendar-signin-followup/2026-12-12T22:26:34.000Z": {
