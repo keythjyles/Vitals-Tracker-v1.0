@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1596,
+  "revision": 1597,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -65596,6 +65596,109 @@
       "rollback": {
         "baselineBlob": "730ffe0c16b856ed0d541b74eb656ea1f6522b5e",
         "scope": "Remove only this appended private note and reverse this revision increment under a fresh SHA if unchanged and authorized; never revert concurrent records or external effects."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T181851Z",
+      "at": "2026-12-22T18:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "64f72272-d420-832f-a570-bee97c13d97c",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "4e677906b2604caaae027eb19659a4e6c455b868",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "searchCalls": 10,
+        "avoidableCalendarCalls": 5,
+        "seriesMatched": 70,
+        "fullyValidated": 42,
+        "validationLimit": "Other 28 production-domain occurrences matched series in first reader; second reader returned all 29 but only current resource event inspected in detail. No cursor advances, no claim or dispatch.",
+        "exactResourceEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261222",
+        "eventVersion": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2026-12-22T17:23:26.000Z",
+        "heldLaterSlots": 193,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "unresolved": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6",
+            "state": "RECONCILE",
+            "nativeRunId": "49bf5d6f-1b20-8324-9511-c4ce985c4c33"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "claimId": "resources-calendar-20261214-c63a6321",
+            "state": "RECONCILE",
+            "nativeRunId": "c63a6321-2734-832d-a4ce-4fcd06a977aa"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE",
+            "nativeRunId": "90764f9d-ebd8-8333-8e63-ef54849a8b85"
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "claimId": "gs002-calendar-20261216-232700-recovery",
+            "state": "RECONCILE",
+            "nativeRunId": null
+          },
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "claimId": "turkey-calendar-claim-20261221-224200",
+            "state": "RECONCILE",
+            "nativeRunId": "06606e4b-5af8-8330-8782-19f611abd43b"
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorEnabled": true,
+        "lastCompleted": "2026-12-22T14:08:48.021880Z",
+        "ageSeconds": 15002.979,
+        "originalCoordinatorRunStatus": "no_update; does not prove no effects",
+        "originalResourceJournal": "Targeted Docs lookup and paragraph read retrieved historical Dec14 recovery checkpoint, original completed native result not full external-effect journal; preserve barrier",
+        "dispatch": "None; unresolved action-wide claims and known previous inline results. No retry under new ID."
+      },
+      "measurement": {
+        "completedResourceChecks": 24,
+        "totalSeconds": 5017.392,
+        "duplicateNativeIds": 0,
+        "avoidableCalendarCalls": 5,
+        "avoidableStatusReaderCalls": 3,
+        "oversizedDiagnosticReproduced": true,
+        "fullStateChars": 3442714,
+        "compactDiagnosticChars": 1207,
+        "ownerInterventionsRequested": 0,
+        "newSubstantiveDeliverablesThisRun": 0,
+        "additionalCashInitiated": 0,
+        "actualBilledCredits": null,
+        "independentObservation": "Engineering native completed result 3ce322c5-d9d8-832c-92dc-bdcf4dabd84e reports 73 occurrences across five domains with zero redundant Calendar searches vs six previously, oversized repository diagnostics; not candidate acceptance."
+      },
+      "policy": {
+        "operatingBlob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "methodsReadmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recalculated": false,
+        "liveBoardHash": null,
+        "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "improvementStateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Applied current Calendar action-wide barrier and delivery evidence rules; no assertion of current live board adoption. Read applicable Methods source files. Preserved current owner release/email holds, later cancellations and existing identity."
+      },
+      "commercial": {
+        "summary": "Existing saved ledger M1/M3/M4 critical, M2 prepared, 34 leads; live portfolio and complete mailbox monitoring unverified. DadX prior saved exact zero products on Dec12; no fresh provider count in blocked recovery. No duplicate escalation or fresh commercial operation."
+      },
+      "nextHighestValue": "Existing coordinator/Engineering: reconcile original effect journal and implement independently reviewed finalization guard before any new claim, followed by exact reader contract and revision-indexed retrieval. Acceptance: interrupted finalization, uncertain send, stale SHA, duplicate dispatch, missing receipt, changed policy; verify original claim IDs and rollback. No competing rollout.",
+      "limitations": "Direct Command web endpoint inaccessible; first Calendar reader omitted usable contract, five redundant requests; three status reader results initially misparsed and reread; repeated GitHub reads and oversized outputs. Actual credit cost not measured. Independent review of repair and acknowledgment pending.",
+      "route": "Existing coordinator consumes private state note; no board writer or direct correspondence. Checkpoint only; no publication, email, schedule changes, spend or other provider mutations.",
+      "rollback": {
+        "priorBlob": "4e677906b2604caaae027eb19659a4e6c455b868",
+        "priorRevision": 1596,
+        "operation": "append own private recovery note only; preserve prior claims and historical notes; revert only exact own note under fresh CAS if needed."
       }
     }
   ],
