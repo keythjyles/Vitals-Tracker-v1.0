@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1535,
+  "revision": 1536,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -52358,7 +52358,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "789b4be1-0af8-8324-9fc8-9dc089101d7a",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T04:52:36.651Z",
       "leaseUntil": "2026-12-22T05:12:36.651Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -52393,9 +52393,80 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "RESERVED"
+        "status": "PARTIAL_SOURCE_PRESERVED_EMPTY",
+        "documentId": "1l2NdrbcZmz9W_re-NfTui44uTCj5ZNT1r6eVNVTEBX8"
       },
-      "rollback": "Retain same claim and original provider effects; no replacement ID."
+      "rollback": "Retain same claim and original provider effects; no replacement ID.",
+      "completedAt": "2026-12-22T04:54:07.112Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1l2NdrbcZmz9W_re-NfTui44uTCj5ZNT1r6eVNVTEBX8",
+        "title": "GS05 private Metricool source 20261222T045010949Z",
+        "revision": "AIABs59EbR-0PDdKW0Sc6gMk0BKFPJ2MkVuaBBKVNJn1PG1vSOAeqWmhIWl7OXMqC5xcaES6J47TZzoTb_AQ0dn0wnmeZe_UykREklYXna4",
+        "observedAt": "2026-12-22T04:53:32.463Z",
+        "bytes": 627,
+        "sha256": "b54d3fd702d3210127e2f4930d749ed5cd0717c5f2cce32493a2dd9d7160ed90",
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "rawIdentical": true,
+        "queryCount": 1,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "ingestionVerified": false
+      },
+      "performance": {
+        "rows": 0,
+        "actualAudienceVelocity": null,
+        "priorValidRows": 38,
+        "priorValidOrganicViews": 74269,
+        "priorValidInteractions": 6131
+      },
+      "effects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Identical empty Instagram response; private tracker ingestion, independent method review and native ad-stop not verified. Original coordinator uncertainty retained.",
+      "nextAction": "Retain prior failed blank document unchanged and last valid performance baseline. Original owners reconcile connection and intake; independent role-appropriate review of corrected metadata guard remains pending; no duplicate query or dispatch.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Actual Command and methods read, live private calendar, CAS claim and one exact IG source preservation. Corrected invocation-local metadata guard using normalized parent_ids; old document readback demonstrated old guard false and corrected guard true; new actual write/readback succeeded. No policy/configuration rollout or independent acceptance claimed.",
+        "defects": [
+          {
+            "effect": "Previous source not preserved due to metadata guard mismatch",
+            "cause": "Adapter returns parent_ids, not parents",
+            "correction": "Current invocation uses actual normalized schema, folder sole-owner preflight, new doc direct-parent/sole-owner check before and after write, retains raw response in same invocation until exact text readback.",
+            "verification": "Prior original document metadata reproduced old guard false/corrected true; current source exact readback, digest test abc, private owner and direct parent checks passed. Independent review not performed.",
+            "prevention": "Preflight actual schema, hold raw payload until durable exact readback, never reconstruct failed earlier query."
+          },
+          {
+            "effect": "Initial multi-file diagnostic output exceeded tool output cap",
+            "cause": "Unbounded aggregate projection",
+            "correction": "Subsequent explicit projections and separate reads",
+            "verification": "Board read, own claim and current provider receipt isolated",
+            "prevention": "Bound output before emission."
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorNativeRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "dispatch": "Not attempted; original unresolved recovery retained."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-044700",
+        "delivery": "PENDING",
+        "previousReceipt": "gs05-calendar-checkin-20261222-034700 present in current authenticated board"
+      },
+      "collectionScope": "Instagram only, same as preceding current FB/IG focus. No Facebook native, TikTok or YouTube observations."
     }
   },
   "dispatches": {
@@ -62533,7 +62604,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-22T03:48:30Z",
+    "campaigns": "2026-12-22T04:50:11Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
