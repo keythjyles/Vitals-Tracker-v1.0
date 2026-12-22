@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1571,
+  "revision": 1572,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -64166,6 +64166,102 @@
         "baselineBlob": "e5d4eba414bb385f190a3f6213357c90e9c82e67",
         "baselineRevision": 1568,
         "scope": "Only this note; if current exact candidate and no intervening mutation, restore baseline using fresh SHA; otherwise preserve concurrent records."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T131851Z",
+      "at": "2026-12-22T13:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "afffa419-ba58-832f-a642-78f5591bb2de",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "4d8b3e1502f97b838f13fba88ab6f85b5751688c",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticIdentityCadenceMatches": 11,
+        "occurrencesMatched": 73,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "latestElapsedResourceSlot": "2026-12-22T12:23:26.000Z",
+        "heldLaterSlots": 188,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Correct search_events reader first attempt; live private domain mappings, series, cadence and runner match; no exact candidate claim or execution under action-wide barrier."
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "previousVerifiedRawSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "hashBasis": "Current fetched Git blob matches previous raw SHA-256 baseline; raw SHA-256 not recalculated this run.",
+        "actualUse": "No replay, release, spending, login, household or care-paperwork work; no ownership or stop change."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "previousVerifiedRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Same fetched source blob as prior raw hash; no current runtime attestation.",
+        "documentsRead": [
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "DERIVATIVE_R2.md",
+          "PRODUCTION_FAMILY_DELIVERY_R1.md",
+          "DRIVE_DOWNLOAD_DELIVERY_R1.md",
+          "SIGNIN_AUTHORIZATION_EMAIL_R1.md"
+        ],
+        "actualUse": "Separate diagnostic evidence, delivery, and independent acceptance; no DONE claim."
+      },
+      "coordinator": {
+        "lastRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "completedAt": "2026-12-22T02:11:16.019888Z",
+        "ageSeconds": 40054,
+        "originalRunStatus": "Native 90764f9d-ebd8-8333-8e63-ef54849a8b85 no_update; not proof of no provider effects. Existing RECONCILE barrier prevents dispatch.",
+        "engineering": "Native ddd51f6b-2760-832c-ad78-48e8f658814f completed 12:35:23Z independently reports correct five-domain reader first attempt, 71 occurrences; oversized diagnostics and log parsing remain defective.",
+        "delivery": "Existing checkpoint for coordinator consumption; not board delivery or acknowledgment."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedRevision": 270,
+        "activeChange": null,
+        "proposal": "Original exact run/effect journal recovery first. Targeted Docs exact-text range + paragraph read successfully locates recovery note without emitting full document; use revision-bound index to eliminate repeated full-document retrieval. Existing Engineering should independently test finalization guard and compact diagnostics; preserve unknown outcomes and all original claim IDs. No rollout by this actor.",
+        "publicBasis": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "recentCompletedRuns": 24,
+        "elapsedSeconds": 4796.945,
+        "duplicateNativeIds": 0,
+        "ledgerChars": 3364193,
+        "diagnosticProjectionChars": 2867,
+        "projectionScope": "Local unresolved-claim IDs/states, target reservations, cursors and pending dated items; not receipt authority.",
+        "openClaims": 5,
+        "ownerInterventionsRequestedThisRun": 0,
+        "ownerInterventionsHistorical": "UNKNOWN",
+        "newCompletedSubstantiveOutputs": 0,
+        "actualCreditSavings": "UNKNOWN",
+        "originalReceipt": "Exact native ID found with two targeted Google Docs queries at unchanged document revision. Returned Dec14 18:18:51Z recovery paragraph confirms native completion 17:20:54.727Z and reported funding-card requirement, no card added or new expenditure by worker, but explicitly lacks complete effect journal. Three GitHub commit-text searches found no matches; not proof of absence. Original run outside 25 recent native history.",
+        "dadx": "Milestone ledger retrieved; no current native readiness evidence under barrier.",
+        "commercial": "Milestone ledger read; prepared deliverables and 34 prospects, native access/monitoring unresolved."
+      },
+      "limitations": [
+        "Direct Command public endpoint inaccessible; canonical source read, no fresh live board acknowledgment.",
+        "First broad retrieval produced truncated output and repeated repository reads; targeted Docs lookup was additional to initial full read, so no current provider-transfer saving claimed.",
+        "No independent acceptance of exact repair or original receipt."
+      ],
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "publication": 0,
+        "media": 0,
+        "spendingInitiated": 0,
+        "dispatches": 0
+      },
+      "rollback": {
+        "baselineBlob": "4d8b3e1502f97b838f13fba88ab6f85b5751688c",
+        "baselineRevision": 1571,
+        "scope": "Own appended diagnostic note and revision only; restore prior exact blob only with current candidate SHA and no intervening change; otherwise preserve other changes."
       }
     }
   ],
