@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1583,
+  "revision": 1584,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -64779,6 +64779,101 @@
         "baselineBlob": "ddf1e8fc47fc7fa12ba690faeb36560efa331c03",
         "baselineRevision": 1577,
         "scope": "Only own appended note and revision; restore exact baseline only with matching candidate SHA and no intervening change."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T151851Z",
+      "at": "2026-12-22T15:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ab59a0a9-6260-832f-a370-565cd2f93315",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "8e1d00ec0cfcdd0b5a1784e4f827cba4bd5fa327",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "occurrencesMatched": 73,
+        "actionContractsMatched": 11,
+        "identityAndPrivateStatusMismatches": 0,
+        "scanScope": "Earliest applicable persisted cursor or activation/first-occurrence per domain; all returned pages complete. No cursor advance, no exact candidate claim or external effects. The prior broad scan returned 98, current 73; difference is fewer returned instances across different windows, not equivalent-work credit savings.",
+        "latestElapsedResourceSlot": "2026-12-22T14:23:26.000Z",
+        "heldLaterSlots": 190,
+        "originalClaim": "resources-calendar-20261214-c63a6321"
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "previousVerifiedRawSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "hashBasis": "Fresh source blob matches prior measured baseline; not fresh raw SHA256",
+        "actualUse": "No replay; preserve cancellation of household/paperwork, manual FB and exact release/email holds; no new owner correspondence or spend."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "previousVerifiedRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh catalog blob matches previous measured baseline; no fresh raw SHA256",
+        "documentsRead": [
+          "README.md",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "catalog.json"
+        ],
+        "actualUse": "No DONE, new media, delivery or independent acceptance asserted from prior record."
+      },
+      "coordinator": {
+        "lastRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "completedAt": "2026-12-22T14:08:48.021880Z",
+        "ageSeconds": 4202.979,
+        "enabled": true,
+        "materialChange": "Native peek first attempt worked for coordinator, resource and engineering. Coordinator's latest result cites previous worker evidence; no current note acknowledgment yet. Coordinator age under 75 minutes; recovery original claim remains RECONCILE. No invocation.",
+        "engineering": "Native ad9e13e7-6a18-832c-8c86-8ca0f246604c completed 14:25:55.841083Z; reported 63 matched occurrences in five queries, no unnecessary Calendar calls; 134 engineering slots held; no independently reviewed candidate active.",
+        "delivery": "Existing private checkpoint route; no board-writer identity or independent acceptance claim."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "proposal": "Existing Engineering/Analytics route: prioritize exact original effect-journal recovery and same-claim finalization guard, then one reviewed revision-indexed diagnostic reader. Persist per-effect intent/receipt before/after operation; reconcile original IDs and only terminalize the original claim once exact journal is complete or no external effects proven. Canary tests must reject uncertain effects, duplicate dispatch, stale SHA and stopped owners; compare bounded scan coverage/bytes/time; no competing rollout.",
+        "publicBasis": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+        "observedBenefit": "Three unnecessary status requests avoided compared with previous result; five Calendar queries, 73 returned registered occurrences versus prior broad 98. Projection size only, not provider transfer or billable saving."
+      },
+      "measurements": {
+        "recentCompletedRuns": 24,
+        "elapsedSeconds": 4866.493,
+        "duplicateNativeIds": 0,
+        "ledgerChars": 3397344,
+        "diagnosticProjectionChars": 2663,
+        "openClaims": 5,
+        "ownerInterventionsRequestedThisRun": 0,
+        "ownerInterventionsHistorical": "UNKNOWN",
+        "newCompletedSubstantiveOutputs": 0,
+        "actualCreditSavings": "UNKNOWN",
+        "originalReceipt": "Shared Operations revision AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA read, original December14 recovery record located, native completion documented; complete effect journal remains unverified. Full document text 1535835 chars; filtered excerpts only.",
+        "dadx": "Ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14: 34 total/30 active/4 draft verified December14, public path reached payment methods without purchase; funding/fulfillment/actual payment processing unverified; historical escalations retained.",
+        "commercial": "Ledger 49dcde19a776617ebc2707b821af73201ef89885: 34 prospects, Pro006 collected, exact prepared materials independently reviewed, live portfolio/native partnership/discovery/monitoring/payout unverified. Existing L2 routes verified, no duplicate notice.",
+        "blueAngels": "Private existing R2 delivery record locates source-bound review cut fa656fbdbdacb53949cb43c68f41c7dfb83c0a05ecc3871880abc9caad509904; retain existing output and no repeat generation or release."
+      },
+      "limitations": [
+        "Direct Command endpoint inaccessible on this web read; GitHub fallback used.",
+        "Initial diagnostic discovery and multi-file response truncated; repeated full ledger and repository reads; no proven reduction in provider transfer or credits.",
+        "No original effect journal, current provider balances, live checkout/funding, independent repair acceptance or current coordinator acknowledgment."
+      ],
+      "providerEffects": {
+        "email": 0,
+        "sms": 0,
+        "publication": 0,
+        "media": 0,
+        "spendingInitiated": 0,
+        "dispatches": 0
+      },
+      "rollback": {
+        "baselineBlob": "8e1d00ec0cfcdd0b5a1784e4f827cba4bd5fa327",
+        "baselineRevision": 1583,
+        "scope": "Only own appended note and revision; restore exact baseline only when candidate SHA matches and no concurrent change."
       }
     }
   ],
