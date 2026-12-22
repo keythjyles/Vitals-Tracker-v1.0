@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1567,
+  "revision": 1568,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53556,7 +53556,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "cfe6b1a5-19e0-8320-a02b-89d28ce7b071",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T11:51:37.663Z",
       "leaseUntil": "2026-12-22T12:11:37.663Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -53592,9 +53592,83 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "1hbdAnYqYDRSf7Tq7EzaUCZD2B5_rJezawFZvWXXjL60"
       },
-      "rollback": "Retain exact claim/receipts; no duplicate effects."
+      "rollback": "Retain exact claim/receipts; no duplicate effects.",
+      "completedAt": "2026-12-22T11:53:02.638Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1hbdAnYqYDRSf7Tq7EzaUCZD2B5_rJezawFZvWXXjL60",
+        "title": "GS05 private Metricool source 20261222T114922217Z",
+        "revision": "AIABs58xy_9kvPd101hd0FeNtVj3IEB7MO8t3FWv5FEOpK1j8K-klkihD5ACrkyAeEd5NKkTflbp9t44-X_y9pql3vKzq8YZT217jSA04qk",
+        "observedAt": "2026-12-22T11:52:09.484Z",
+        "characters": 995,
+        "queryCount": 2,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T11:52:08.158Z",
+            "rows": 0,
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T11:52:09.484Z",
+            "rows": 0,
+            "rawIdentical": true
+          }
+        }
+      },
+      "collectionScope": "Facebook and Instagram only under current canonical platform focus; routine YT/TT held.",
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Both exact Reel sources empty; account-specific recovery, tracker intake and native ad suspension unverified. No eligible review at revision270. Coordinator native completed; preserve original reservation.",
+      "nextAction": "Original owners reconcile analytics connection and intake, native ad status. Preserve last valid baselines; no reconnect, repeated observation or spending. Consider review of recurring empty-source polling cost through existing coordinator; no cadence change authorized here.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Current policy/catalog authenticated read; real due-slot CAS and private source revision-guarded exact write/readback. No candidate rollout.",
+        "defects": [
+          {
+            "effect": "Combined diagnostics exceeded output cap; second projection enumerated string character keys.",
+            "cause": "Object.keys applied to instruction string and broad registry dump.",
+            "correction": "Use typeof string and length; bound per-section projections and output.",
+            "verification": "Authenticated board policy/catalog, exact own session and prior receipt parsed; production work five entries, none bound.",
+            "prevention": "Never enumerate string keys or emit raw state; use bounded typed projections."
+          },
+          {
+            "effect": "Automation get returned HTTP 404 prior to invocation.",
+            "correction": "Used existing peek read-only route.",
+            "verification": "Own actual in-progress native run and coordinator completed run verified.",
+            "prevention": "Use proven peek route for native run status."
+          }
+        ]
+      },
+      "publicStatus": "StatusGator Dec22 reported operational; no account-specific proof.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-114700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "Verified in authenticated board read gs05-calendar-checkin-20261222-104700; commit36fa7f9f38d14a73233c0db77f8e584abf153f21."
+      }
     }
   },
   "dispatches": {
