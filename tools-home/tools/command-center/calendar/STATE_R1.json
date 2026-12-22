@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1617,
+  "revision": 1618,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55496,8 +55496,24 @@
           "eventId": "distribution-checkin-20261222-233700",
           "commit": "ceba7a50db8697e6c0025bdd565c18c18d7b681f",
           "requestBlob": "402a80f4e10d5d6469e80b56f49bbc97f09fb363",
-          "delivery": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED_WORKFLOW_AND_PUBLIC_READBACK",
+          "independentActorReview": "PENDING",
+          "workflowRun": 51200181629,
+          "job": 158141081398,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "016634184fdd3cf0000000338214c31",
+          "lastCheckin": "2026-12-22T23:41:52.929Z",
+          "reconciliation": {
+            "readCommit": "0f68b75b2d9a8eafab4fea9348bc4a35632ab9db",
+            "readJob": 158144524322,
+            "readRev": "01663418994e99f0000000338214c31",
+            "observedAt": "2026-12-22T23:47:39.894Z",
+            "scope": "Exact original event and saved own session verified; same scheduled run ID observed in progress again, no new elapsed distribution slot or external effect replay. Independent actor review remains pending.",
+            "policySha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+            "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+            "libraryVersion": "1.1.0"
+          }
         },
         "priorBoard": {
           "eventId": "distribution-recovery-20261222-223428",
