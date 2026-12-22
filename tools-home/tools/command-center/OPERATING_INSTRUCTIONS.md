@@ -1,3 +1,7 @@
+## Meta login number-matching — December 22, 2026
+
+GS-AUTH-META-NOTIFICATION-20261222-A0AF6B74. Keyth confirmed that a Facebook login number-matching challenge was not cleared by the Facebook notification, but the matching Instagram notification did clear it. When Facebook asks for a login approval number, remind Keyth to check his Instagram notifications as well, even when signing in to Facebook. Use only the legitimate first-party matching challenge for the current sign-in; verify the live authenticated state after approval. Do not store or request passwords or one-time codes in project records. This is an observed account-specific workaround rather than a guarantee about future challenges.
+
 ## DadX customer links — December 20, 2026
 
 GS-DADX-SHOPIFY-20261220-A8B31C74. Keyth directed that nothing customer-facing point to Printify. Use https://0mbvzw-au.myshopify.com/ for DadX on every network. This supersedes earlier storefront link instructions. Check live and queued captions, descriptions, pinned comments, profile links, promotional pages and templates. Replace old store links in place where supported. Preserve unrelated copy, approvals, credits, native IDs, media, schedules and engagement. Do not republish to change a link. Keep historical receipts intact. This direction concerns customer links only and leaves supplier connections, order routing and fulfillment unchanged.
