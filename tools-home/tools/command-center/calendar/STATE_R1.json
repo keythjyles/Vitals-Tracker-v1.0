@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1512,
+  "revision": 1513,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60938,6 +60938,85 @@
       "rollback": {
         "baselineBlob": "7c160e9deaba24e81f6894113ba214a86e196ebb",
         "scope": "Remove only this exact appended note with fresh CAS, preserve intervening history and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T001851Z",
+      "at": "2026-12-22T00:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "c709bf5b-219c-8333-95bf-9e8e8a64dd18",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "c6f2ebadc504938b93e87b5383e9e0b89158f675",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticMatches": 10,
+        "searchCalls": 5,
+        "batchDetailCalls": 10,
+        "avoidableCalendarCalls": 10,
+        "latestElapsedResourceSlot": "2026-12-21T23:23:26.000Z",
+        "heldLaterSlots": 175,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Current-day only; no historical backlog certification. Search returned no descriptions; five batch responses were initially projected using the wrong result key; second batch correctly parsed result.responses. Ten exact contracts matched, confirmed/private/self-organizer. Catalog at 00:30Z not yet due. No substantive resource action or replay."
+      },
+      "policy": {
+        "blob": "4b1585f2a578d355542d6e38215a30b252219295",
+        "previousRawSha256": "969dbd2ddd3b01765f2b06c6da413aaa7c99a8fd8503921884645b506c167e22",
+        "hashBasis": "Current exact Git blob; previous raw digest not recalculated."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "readmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "previousRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Current Git blob identity, not fresh raw or live catalog digest",
+        "actualUse": "Read current README/catalog and delivery, thumbnail and narration files; applied distinction between provider receipt, technical readback, independent acceptance and no-replay. No media delivery attempted."
+      },
+      "coordinator": {
+        "lastRun": "ffd3fb9f-a710-8320-997f-251782ce74c6",
+        "completedAt": "2026-12-21T14:09:56.647678Z",
+        "status": "completed; stale",
+        "dispatch": "None; coordinator original recovery claim coord-calendar-recovery-20261216-031758 remains RECONCILE. Prior inline route terminal, do not replay. Sanitized checkpoint available to existing coordinator; acknowledgment not observed."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "priority": "Original receipt recovery first; targeted private Docs range found original run ID only in Dec14 recovery record which explicitly reports missing effect journal; no sufficient receipt. Distribution latest 4517d6a9-72dc-8322-9c28-2aa5c890a740 reports both prior/current finalization and 15 protected drafts,31 held destinations,0 pending enabled; Engineering 6f54924f-e4d8-8330-aaf6-27525491cf19 independently reports 12 repeated Calendar queries and no reviewed repair. Proposal: use deterministic full-description retrieval and validate response schema before repeating requests; revision-bound compact active index is secondary, requires independent parity/rollback tests, no adoption. Existing coordinator/Engineering and Analytics reviewer own respective steps; no competing rollout.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "ledgerChars": 3191181,
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4371.457,
+        "duplicateNativeRunIds": 0,
+        "shopifyActive": 30,
+        "shopifyDraft": 4,
+        "shopifyUniqueIds": 34,
+        "shopifyHasNextPage": false,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0
+      },
+      "limitations": [
+        "Public Command read failed; original effect journal absent in located recovery paragraph; repeated ledger reads and diagnostic output truncation were avoidable; no independent acceptance, live policy hash or payment/fulfillment proof.",
+        "No KeythChat/care paperwork actions."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "c6f2ebadc504938b93e87b5383e9e0b89158f675",
+        "scope": "Remove only exact appended note using fresh CAS, preserve intervening history and original claims."
       }
     }
   ],
