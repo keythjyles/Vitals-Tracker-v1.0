@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1572,
+  "revision": 1573,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53707,9 +53707,21 @@
           "commit": "ff15a0b71bf62669432447ee2a18e974d795027c",
           "workflowRun": 51059833087,
           "job": 157653086219,
-          "delivery": "PENDING_VERIFICATION",
-          "persisted": null,
-          "readbackVerified": null
+          "delivery": "VERIFIED",
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "016633849367a880000000338214c31",
+          "lastCheckin": "2026-12-22T12:40:55.521Z",
+          "independentRead": {
+            "status": "VERIFIED",
+            "commit": "988bf8328fbd8bb0ff6ddc324d780f3215c7df90",
+            "workflowRun": 51070878517,
+            "job": 157690953419,
+            "rev": "0166339046de0910000000338214c31",
+            "matchingSession": true,
+            "matchingReceipt": true,
+            "observedAt": "2026-12-22T13:35:07.357Z"
+          }
         },
         "currentRead": {
           "commit": "745d223151b932dfc8b9abc0c89102fe60ef0ba1",
@@ -53748,7 +53760,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Recover original checkin PUSH job and independent readback; no replacement ID. Native binding and independent exact review required for blocked work; all holds retained."
+      "nextCondition": "Original check-in delivery and independent readback reconciled. Native binding and independent exact review required for blocked work; all holds retained."
     }
   },
   "dispatches": {
