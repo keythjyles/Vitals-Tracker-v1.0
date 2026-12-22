@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1574,
+  "revision": 1575,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53767,7 +53767,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "4bd25b9d-93d0-8320-87a1-4abc2272c82f",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T13:53:23.471Z",
       "leaseUntil": "2026-12-22T14:13:23.471Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -53805,9 +53805,95 @@
           "facebook",
           "instagram"
         ],
-        "status": "RESERVED"
+        "status": "TWO_EMPTY_SOURCES_PRESERVED",
+        "documentId": "1xaApMZhogCAKLrY4vdBX0CWR7PdbHkleCwyPvAUzYYw"
       },
-      "rollback": "Retain original claim/receipts; no duplicate effects."
+      "rollback": "Retain original claim/receipts; no duplicate effects.",
+      "completedAt": "2026-12-22T13:54:48.751Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "collectionScope": "FB/IG only under current canonical platform focus; routine YT/TT held.",
+      "sourceReceipt": {
+        "documentId": "1xaApMZhogCAKLrY4vdBX0CWR7PdbHkleCwyPvAUzYYw",
+        "title": "GS05 private Metricool source 20261222T134924977Z",
+        "revision": "AIABs58EZEO59puIRe8S9Dy_Tx3uORsmlcjxUv8PO2LsiFEv0QTCpP9q3mpoFFevxFp1Xs1ptJUowXEZpOGwtA0t9cFxjUhmPHbsUJxZTDI",
+        "observedAt": "2026-12-22T13:53:53.792Z",
+        "characters": 995,
+        "queryCount": 2,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-22T13:53:52.105Z",
+            "rows": 0,
+            "rawIdentical": true
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-22T13:53:53.792Z",
+            "rows": 0,
+            "rawIdentical": true
+          }
+        }
+      },
+      "performance": {
+        "facebookRows": 0,
+        "instagramRows": 0,
+        "actualAudienceVelocity": null
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Exact FB/IG Reel sources empty; account-specific recovery, tracker ingestion and native ad suspension unverified. No active improvement change or bound production review. Coordinator original RECONCILE barrier retained; no invocation.",
+      "nextAction": "Existing owners reconcile account source, intake and native ad status. Preserve last valid baseline; no reconnect, repeated observation, release or spending. Route repeated polling efficiency evidence to existing coordinator for independent review; do not modify cadence or adopt an unreviewed change.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Current Command policy and catalog verified via matching push read; Calendar claim CAS plus actual FB/IG preservation and exact private native text readback. No rollout.",
+        "defects": [
+          {
+            "effect": "Combined initial diagnostics exceeded output cap; exact get automation action unavailable HTTP404.",
+            "cause": "Overbroad output projection and unavailable connector action.",
+            "correction": "Bounded structured projections; proven peek route.",
+            "verification": "Actual current own native run and coordinator last completed run verified; exact claim and Command read matched.",
+            "prevention": "Filter outputs inside tool; use existing peek for native state."
+          }
+        ],
+        "efficiencyEvidence": {
+          "priorIdenticalEmptyPairedClaims": 4,
+          "includingThisRun": 5,
+          "exampleSlots": [
+            "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-22T08:47:00.000Z",
+            "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-22T10:47:00.000Z",
+            "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-22T11:47:00.000Z"
+          ],
+          "minimumQueriesInThesePairedClaims": 10,
+          "minimumDocumentsInThesePairedClaims": 5,
+          "actualCost": null,
+          "proposal": "Independent review of failure-state polling and duplicate payload preservation without weakening observation history or cadence authority. Provider documentation describes nightly per-network synchronization; no account-specific diagnosis. No change authorized or made here."
+        }
+      },
+      "recovery": {
+        "coordinatorNativeRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "coordinatorNativeStatus": "completed",
+        "dispatch": "Not attempted: original unresolved recovery claim retained."
+      },
+      "publicStatus": "StatusGator Dec22 00:03Z observed Metricool operational, no account-specific recovery proof.",
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-134700",
+        "delivery": "NOT_SUBMITTED",
+        "previousReceipt": "gs05-calendar-checkin-20261222-114700 confirmed in actual current board snapshot; latest saved own check-in 12:47:07Z PAUSED."
+      }
     }
   },
   "dispatches": {
