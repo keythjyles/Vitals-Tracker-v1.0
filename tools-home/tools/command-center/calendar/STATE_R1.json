@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1525,
+  "revision": 1526,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -52008,7 +52008,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "39fd9de0-534c-8324-a2cf-9484e20f44d0",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-22T02:51:33.416Z",
       "leaseUntil": "2026-12-22T03:11:33.416Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261221",
@@ -52043,9 +52043,73 @@
         "providerQueries": [
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "PARTIAL_SOURCE_PRESERVED_EMPTY",
+        "documentId": "1atHeo81e7Lm3Okgxj-oBKiz1vpB0ZFwfHKZ_jov2EGQ"
       },
-      "rollback": "Retain original claim and reconcile same source/effects; no replacement ID."
+      "rollback": "Retain original claim and reconcile same source/effects; no replacement ID.",
+      "completedAt": "2026-12-22T02:52:41.207Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1atHeo81e7Lm3Okgxj-oBKiz1vpB0ZFwfHKZ_jov2EGQ",
+        "title": "GS05 private Metricool source 20261222T024850351Z",
+        "revision": "AIABs59R0b36ipeE6RRrQLYZSJ2Q-vkU2GqVhksRihsW60xjr-b7sYMtDlVURniMHHjyqW-Lt-IHeWASSgkqqKq9uJPYu3FGstbZA15efVk",
+        "observedAt": "2026-12-22T02:52:02.551Z",
+        "bytes": 627,
+        "sha256": "9e6bc65390eddd223b0576208e88db99e4db811c1a29cb48012d562b0fae30b6",
+        "rawSha256": "1678b4c7b7437ce0d1cfbfb2cbed3de797639e07a7c87ccb74e25730149b3b94",
+        "rawIdentical": true,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 1,
+        "writeAcknowledged": true
+      },
+      "performance": {
+        "rows": 0,
+        "actualAudienceVelocity": null,
+        "priorValidRows": 38,
+        "priorValidOrganicViews": 74269,
+        "priorValidInteractions": 6131
+      },
+      "effects": {
+        "analyticsQueries": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spending": 0,
+        "publishing": 0,
+        "dispatches": 0
+      },
+      "blockers": "Identical empty Instagram response; tracker ingestion, independent acceptance and native ad-stop unverified. Original coordinator recovery RECONCILE retained.",
+      "nextAction": "Keep baseline; original owners reconcile account connection and intake; no unauthorized reconnect or repeated alert.",
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "assignedReview": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "actualUse": "Exact current Command policy/catalog through matching PUSH job; current Calendar instance, own CAS claim and exact private source readback; raw digest matches prior. No independent PASS or rollout."
+      },
+      "defects": [
+        {
+          "effect": "Initial combined diagnostics exceeded output cap; one subsequent state projection emitted oversized nested reservation.",
+          "cause": "Unbounded per-file aggregate and nested historical objects.",
+          "correction": "Bound subsequent fields and output exact receipt only.",
+          "verification": "Matching board-read job and own claim, raw digest and private document exact readback.",
+          "prevention": "Project bounded per-file fields before emitting; never serialize nested historical reservations or whole registries into diagnostics."
+        }
+      ],
+      "recovery": {
+        "coordinatorNativeRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "originalState": "RECONCILE",
+        "dispatch": "Not attempted; actual recent coordinator run completed; original barrier not cleared."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261222-024700",
+        "delivery": "PENDING",
+        "previousReceipt": "gs05-calendar-checkin-20261222-014700 present in current board with saved own check-in"
+      },
+      "collectionScope": "Instagram only consistent with preceding observed collection contract; routine YT/TT held; Facebook native analytics not collected."
     }
   },
   "dispatches": {
