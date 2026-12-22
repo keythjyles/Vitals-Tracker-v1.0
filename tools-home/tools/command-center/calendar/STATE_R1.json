@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1549,
+  "revision": 1550,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -62908,6 +62908,95 @@
       "rollback": {
         "baselineBlob": "080009cdaeebaecec8d82f07c26a8cde23fac1ec",
         "scope": "Remove only this exact appended note using fresh CAS, preserving intervening records and original claim; no external effects to reverse."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261222T081850Z",
+      "at": "2026-12-22T08:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "25c63c99-9c80-8333-b103-6ab543fd01fd",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "22d937df82f5e0c7223474522ef881105ce2b55a",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "semanticIdentityCadenceMatches": 11,
+        "occurrencesMatched": 73,
+        "searchCalls": 5,
+        "avoidableCalendarCalls": 0,
+        "latestElapsedResourceSlot": "2026-12-22T07:23:26.000Z",
+        "heldLaterSlots": 183,
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "cursorAdvance": false,
+        "scope": "Five live domain searches, no next pages; matched registered event IDs, confirmed status, engine/action/runner/cadence. Not a full per-field contract comparison. No new claim, no future slot or replay."
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "priorVerifiedRawSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "hashBasis": "Current connected blob matched last measured raw digest; not freshly calculated.",
+        "actualUse": "Applied original action-wide receipt barrier, no premature execution, FB/IG current scope, release and spending holds, and later KeythChat and weekly paperwork cancellation. No login or other external provider action."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "blob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "readmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "priorVerifiedRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Current fetched catalog blob matches prior raw digest; not live canonical catalog digest or newly calculated.",
+        "actualUse": "Read current delivery R2, thumbnail R1, narration R1. No output/delivery completion asserted without effect receipts or independent review; no board acknowledgment."
+      },
+      "coordinator": {
+        "lastRun": "f3e4aa63-9a18-832c-aab9-c6d96b470e7c",
+        "completedAt": "2026-12-22T02:11:16.019888Z",
+        "ageSeconds": 22054,
+        "unresolvedClaims": [
+          {
+            "key": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claim": "coord-calendar-recovery-20261216-031758"
+          }
+        ],
+        "status": "Current connected native run-state read succeeded; Engineering latest completed 07:25:55Z reported its own 404 on coordinator lookup. Access differs by execution context. Existing action-wide barrier preserved; no run_now or transfer. Sanitized checkpoint through existing ledger, coordinator receipt not verified."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "priority": "Original same-ID effect receipt recovery first. Current Shared Operations revision unchanged, eight exact ID/claim matches are later recovery paragraphs, not original full effect journal. No blind replay or duplicate funding request. Engineering independently reports repeated large diagnostics and redundant reads, plus native coordinator lookup 404 in its context; current connected peek works. Propose coordinator/Engineering use deterministic native read path and compact revision-indexed claim/receipt projection with full parity and interrupted-write regression tests. No competing rollout.",
+        "source": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+      },
+      "measurements": {
+        "ledgerChars": 3296555,
+        "last24CompletedChecks": 24,
+        "elapsedSeconds": 4666.276,
+        "calendarCalls": 5,
+        "priorRedundantBaselineCalls": 10,
+        "duplicateNativeRunIdsInLatest25History": 0,
+        "creditSavings": "UNKNOWN",
+        "ownerInterventionsTotal": "UNKNOWN",
+        "newOwnerInterventionRequested": 0,
+        "extraCashInitiatedUSD": 0,
+        "dadxLastVerifiedCoordinatorActive": 30,
+        "dadxLastVerifiedCoordinatorDraft": 4,
+        "dadxFreshProviderCount": "NOT_REMEASURED_BOUNDED_RECOVERY",
+        "commercial": "M1/M3/M4 critical, M2 prepared only, 34 qualified prospects prepared but monitoring incomplete per fetched ledger.",
+        "avoidanceLimit": "Repeated full-ledger reads in this run, two oversized diagnostic outputs truncated; actual token/credit savings unmeasured."
+      },
+      "limitations": [
+        "Direct Command web read returned inaccessible; GitHub fallback used. No authenticated Gemini browser action exposed; original full effect journal not found in bounded retrieval. No independent repair acceptance, fresh store checkout or commercial native verification. No owner intervention requested."
+      ],
+      "providerEffects": {
+        "publication": 0,
+        "email": 0,
+        "sms": 0,
+        "media": 0,
+        "spending": 0
+      },
+      "rollback": {
+        "baselineBlob": "22d937df82f5e0c7223474522ef881105ce2b55a",
+        "scope": "Remove only exact appended note under fresh CAS, preserving all intervening records, original claim and settings. No external effect to reverse."
       }
     }
   ],
