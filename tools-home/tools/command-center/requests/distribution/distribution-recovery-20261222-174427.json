@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+  "sessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+  "event": {
+    "id": "distribution-recovery-20261222-174427",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual Dec22 17:44Z recovery-only run eeb9195c-1fe0-8332-9fde-58b7b939bd76: Automation peek returned actual current in_progress run, live private registered Calendar instance etag 3594260546893982 confirmed. Prior 17:37Z claim remained RUNNING before this later native start. Exact original check-in 2e61874933fa71e0bbfa0da969382ed9a11863ce PUSH51126114022/job157884528628 persisted=true/readbackVerified=true; separate fresh Command read 0ea7886fb2697933d36b7c642c4830b151a40447 PUSH51126948119/job157887288272 matched receipt/session 17:42:17Z. Original signed report attests read-only monitoring 15 held drafts/31 destinations/0 enabled pending and no external effects; not a fresh queue count. Reconciled same original claim to BLOCKED with CAS state before 134cc2623fb4bfbcfa0b920a643f14cab079286e, commit ec18d226a55dcdf5d7c515bbef3beb2c626bdeda, immutable blob 9b8933ac400bfb6886ecac849fde37a1537688c6; original native run ID remains unbound; separate actor review pending. No repeat slot. Current operating blob d28da897b23598382b25762c0e3afe7146b47062; current live catalog1.1.0 b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd; delivery, thumbnail, narration and improvement sources retrieved; applied no-replay and truthful receipt rules. Improvement registry f11997c01def694fb540e6836c79e28433711e60, protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, state c13f6c72dcdb79482cf54990d2d379be3727e0d8 activeChange null. Reproduced defect: original saved check-in before later run but Calendar claim still RUNNING, requiring manual recovery pass; broad diagnostic tool output truncated. Feed existing improvement queue: finalize receipt-bound state before exit, preserve immutable original run attribution, bounded field selection and read-only receipt reconciliation; no new rollout without independent review. Fresh public store search/open did not verify DadX accessibility. No CUA advertised; no new native activity or release work because same slot already processed. No external actions/email/spend or schedule changes.",
+    "blockers": "Native FB/IG binding unavailable; public storefront unverified by supported web read; original native run ID unbound, independent review pending. No new sign-in challenge or owner decision.",
+    "nextAction": "Verify this recovery check-in receipt independently; preserve holds and perform only next mapped due action. Existing coordinator/Engineering owns binding and finalization reliability issue."
+  }
+}
