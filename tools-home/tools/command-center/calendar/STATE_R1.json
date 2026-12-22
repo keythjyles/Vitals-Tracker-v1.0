@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1616,
+  "revision": 1617,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55466,7 +55466,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T23:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-233700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -55488,7 +55488,106 @@
         "nextPageToken": null,
         "coalescedRoutineSlot": "2026-12-22T22:37:00.000Z"
       },
-      "scope": "Due read-only monitoring; coalesced missed routine slot and 16:00 community capability check; preserve approvals and no spending."
+      "scope": "Due read-only monitoring; coalesced missed routine slot and 16:00 community capability check; preserve approvals and no spending.",
+      "completedAt": "2026-12-22T23:41:55.797Z",
+      "result": "Due monitoring complete; native community catch-up blocked. Fresh Metricool 15 held drafts/31 destinations, zero enabled pending; 4 historical published rows unchanged. Early phase gap recovered with latest elapsed slot; no new provider effects. Previous check-in receipt verified; this check-in request immutable readback verified, delivery pending.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-233700",
+          "commit": "ceba7a50db8697e6c0025bdd565c18c18d7b681f",
+          "requestBlob": "402a80f4e10d5d6469e80b56f49bbc97f09fb363",
+          "delivery": "REQUEST_READBACK_VERIFIED_DELIVERY_PENDING",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-recovery-20261222-223428",
+          "commit": "0019bd7f82611843663bf1bf11606606ad9aeaf0",
+          "savedAt": "2026-12-22T22:38:04.027Z",
+          "readCommit": "04a2491f048386814d105e8a0dfefc8dd4d900ed",
+          "readJob": 158139210824,
+          "rev": "016634157b962890000000338214c31"
+        },
+        "metricool": {
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "byNetwork": {
+            "facebook": 1,
+            "instagram": 10,
+            "youtube": 10,
+            "tiktok": 10
+          },
+          "heldIds": [
+            477582360,
+            477582451,
+            477582474,
+            477582497,
+            477582522,
+            477582866,
+            477582881,
+            477582899,
+            477582916,
+            477582955,
+            477582973,
+            477582985,
+            477583000,
+            477583016,
+            477583036
+          ],
+          "igDisabled": true,
+          "shopifyDrafts": 15,
+          "enabledPending": 0,
+          "futureHeldDrafts": 4,
+          "futureHeldDestinations": 6
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0,
+          "nextCursor": null
+        },
+        "community": {
+          "status": "BLOCKED_NATIVE_CONTROL",
+          "window": "2026-12-22/16",
+          "catchup": true,
+          "sourceLedger": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+          "historicalTotals": {
+            "replies": 207,
+            "likes": 413,
+            "invitations": 5460,
+            "cutoff": "2026-12-14 23:20 America/Chicago"
+          },
+          "newEffects": 0
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Current live elapsed slot and coalescing, original receipt, release holds and no replay"
+        },
+        "improvement": {
+          "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+          "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+          "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+          "activeChange": null,
+          "observedDefects": [
+            "Early wake at 23:36:55 before phase and prior run 22:34:27–22:37:55 with no claim despite later elapsed slot; fresh scan through23:38:43 recovered next eligible slot.",
+            "Oversized diagnostics reproduced by Object.keys on string instruction body; string type guard and bounded headings applied on reread; unnecessary partial Metricool range query followed by required full protected-draft range."
+          ],
+          "review": "PENDING; route via own existing checkin; no rollout",
+          "rollbackBaseline": "2d23884a5bfa3a45d39264ab637671ed0700c751"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify exact current board delivery; existing Engineering/coordinator review early-phase guard and native binding; original coordinator reconciliation remains; no duplicate sends."
     }
   },
   "dispatches": {
@@ -67015,7 +67114,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-22T21:38:40.151Z",
+    "distribution": "2026-12-22T23:38:43.456Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-22T13:57:39Z"
