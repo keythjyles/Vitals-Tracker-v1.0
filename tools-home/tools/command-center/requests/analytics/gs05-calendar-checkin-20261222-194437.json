@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-calendar-checkin-20261222-194437",
+    "type": "checkin",
+    "status": "PAUSED",
+    "text": "At actual check-in cutoff 2026-12-22T19:44:37Z, live private campaigns instance and explicit hourly cadence verified; latest elapsed 18:47Z slot already BLOCKED with prior source receipt, next 19:47Z slot not yet due at cutoff. No duplicate analytics query or source document. Authenticated board read edb770caadb0d4f92a2fe01f63e48567bbc9e68e job157977911740 rev016633e2ecc3c230000000338214c31 verified previous gs05-calendar-checkin-20261222-184700 receipt and saved lastCheckin18:51:32.527Z. Current canonical policy SHA2566b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624; method catalog observed and applicable method documents fetched, applied no-premature-completion and preservation guard. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60 and current state read; activeChange null; no assigned production review in current board. No independent PASS or rollout. Defect: diagnostic applied Object.keys to instruction string, resulting in output truncation; corrected by bounded projection and typed fields, prior receipt verified. Coordinator get action returned HTTP404 before invocation, so preserve original RECONCILE barrier and do not dispatch. Direct public read inaccessible; verified GitHub PUSH fallback successful. No ads, spend, publishing, schedule or provider mutations.",
+    "blockers": "Coordinator native run-state read currently unavailable; existing recovery RECONCILE barrier retained. Earlier analytics source-health and native ingestion/ad status gaps remain unresolved, not re-polled in this early check.",
+    "nextAction": "At next eligible actual slot use current Calendar/Command and reconcile original effects; coordinator/Engineering review existing source-health and intake mismatch without a duplicate rollout or owner question.",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
