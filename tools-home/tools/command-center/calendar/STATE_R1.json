@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1605,
+  "revision": 1606,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -54940,7 +54940,19 @@
         "board": {
           "eventId": "distribution-checkin-20261222-193700",
           "commit": "9b2786119940f044d26f377d9a205e443c4037b0",
-          "delivery": "PENDING_READBACK"
+          "delivery": "VERIFIED_WORKFLOW_AND_FRESH_BOARD_READ",
+          "workflowRun": 51153248343,
+          "job": 157979157797,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "016633e4091e4680000000338214c31",
+          "lastCheckin": "2026-12-22T19:48:00.516Z",
+          "separateRead": {
+            "commit": "77a60432692eabeb2fea0106119ade4c79a9fa96",
+            "job": 158016268240,
+            "rev": "016633ee78cf0b50000000338214c31"
+          },
+          "independentActorReview": "PENDING"
         },
         "currentRead": {
           "commit": "5d51d2fb5586795126269424081b1c4423eb824a",
@@ -54985,6 +54997,30 @@
         "dispatch": 0
       },
       "nextCondition": "Verify original check-in delivery and independent review; original coordinator recovery RECONCILE remains action-wide barrier, no redispatch; native FB and storefront access remain unverified; no replay."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T20:37:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "distribution-calendar-20261222-203700",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "nativeRunId": "3cb2919b-7bb4-832e-ab2a-25e1d5726193",
+      "claimedAt": "2026-12-22T20:38:20Z",
+      "leaseUntil": "2026-12-22T20:58:20Z",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261222",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-22T00:00:00",
+      "slotStartUtc": "2026-12-22T20:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "7dea360a68cd56de24591b985375844297a756d1",
+      "scan": {
+        "from": "2026-12-22T19:43:30Z",
+        "through": "2026-12-22T20:38:20Z",
+        "complete": true,
+        "instances": 1,
+        "nextPageToken": null
+      },
+      "scope": "Due read-only distribution release monitoring; preserve native community gates and approval holds; prior board receipt reconciled."
     }
   },
   "dispatches": {
@@ -66511,7 +66547,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-22T19:43:30Z",
+    "distribution": "2026-12-22T20:38:20Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-22T13:57:39Z"
