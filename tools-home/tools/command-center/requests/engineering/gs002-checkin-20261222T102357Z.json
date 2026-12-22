@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261222T102357Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native run 9b9205e2-ba08-832c-87a8-7cc475e3c393. Bounded recovery only. ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state b976440ebfeb391c26d269cb2c0f0aff264a386e rev1558. Five live private Calendar domain searches, 98 unique registered instances, zero semantic identity/cadence/status mismatches, no remaining pages; broad baseline scan, no cursor advance or full candidate read. Latest elapsed engineering slot at run observation 09:27Z; 130 subsequent hourly slots held. Original claim gs002-calendar-20261216-232700-recovery remains RECONCILE. Shared Operations current revision reread; no original effect journal established. Coordinator native peek succeeded, last actual completion 02:11:16Z; enabled, no redispatch under barrier. GitHub live Command read job 157563192754: COMMAND, canonical cached instruction SHA256 6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624, exact text equality with source blob d28da897b23598382b25762c0e3afe7146b47062. Current catalog and actual delivery R2, thumbnail R1, narration R1, derivative R2, permanent-family guidance read; applied no-replay and no false delivered/completion distinction, FB/IG scope and current holds. Prior check-in job 157522919753 persisted/readbackVerified true and live lastCheckin 09:25:03Z. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state c13f6c72dcdb79482cf54990d2d379be3727e0d8 rev270 activeChange null. No candidate accepted. Self-review: diagnostic output overflow reproduced twice (initial unbounded file projections, then Object.keys on 98113-character instruction string yielded 98113 indices); redundant fetches to recover. Corrected exact equality comparison returned true using scalar summaries. Prevention: type-check every value, fixed capped scalar allowlist before emitting, parse once per available response, never expand string keys or nested reservation history. Route exact examples to GS00 and role05 for independent review; no code/config rollout or measured savings. No external dispatch, release, emails, spending, or changes to worker settings. Render public status Dec22 no incidents; project analytics freshness not tested.",
+    "blockers": "Original effect journal/native correlation absent; coordinator recovery barrier; no active reviewed candidate. No new owner decision.",
+    "nextAction": "Recover original claim-bound native effect receipts and independently reconcile before any new claim/dispatch. Existing GS00/role05 to review bounded diagnostic projection proposal against exact current ledger, retain full source and unresolved locks; no production repair without exact accepted candidate."
+  }
+}
