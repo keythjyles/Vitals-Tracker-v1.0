@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1570,
+  "revision": 1571,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -53508,7 +53508,13 @@
           "rev": "016633772b3d7cc0000000338214c31",
           "lastCheckin": "2026-12-22T11:40:56.721Z",
           "independentRead": {
-            "status": "PENDING"
+            "status": "VERIFIED",
+            "commit": "745d223151b932dfc8b9abc0c89102fe60ef0ba1",
+            "workflowRun": 51059270432,
+            "job": 157651186746,
+            "rev": "0166338359135690000000338214c31",
+            "matchingSession": true,
+            "matchingReceipt": true
           }
         },
         "currentRead": {
@@ -53671,7 +53677,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-22T12:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261222-123700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -53692,7 +53698,57 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Accessible release monitoring; no new community window, preserve all holds. Live confirmed daily container; elapsed slot at fresh clock check."
+      "scope": "Accessible release monitoring; no new community window, preserve all holds. Live confirmed daily container; elapsed slot at fresh clock check.",
+      "completedAt": "2026-12-22T12:40:41Z",
+      "result": "Fresh accessible Metricool/vidIQ monitoring completed without provider mutations. Prior checkin independently matched. New checkin file committed; matching PUSH delivery job logs not yet available (404 BlobNotFound). Native Facebook/live link and independent email reviews remain blocked.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261222-123700",
+          "commit": "ff15a0b71bf62669432447ee2a18e974d795027c",
+          "workflowRun": 51059833087,
+          "job": 157653086219,
+          "delivery": "PENDING_VERIFICATION",
+          "persisted": null,
+          "readbackVerified": null
+        },
+        "currentRead": {
+          "commit": "745d223151b932dfc8b9abc0c89102fe60ef0ba1",
+          "job": 157651186746,
+          "rev": "0166338359135690000000338214c31"
+        },
+        "metricool": {
+          "window": "2026-12-12–2027-01-31 America/Chicago",
+          "rows": 19,
+          "heldDrafts": 15,
+          "heldDestinations": 31,
+          "enabledPending": 0,
+          "shopifyDrafts": 15,
+          "publishedRowsUntouched": 4,
+          "legacyPrintifyHistoricalRow": 462999086,
+          "liveCaption": "UNVERIFIED"
+        },
+        "vidIQ": {
+          "destinations": 0,
+          "credits": 0
+        },
+        "policy": {
+          "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+          "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+          "libraryVersion": "1.1.0",
+          "use": "Release hold and duplicate-safe evidence gates applied"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "captionEdits": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Recover original checkin PUSH job and independent readback; no replacement ID. Native binding and independent exact review required for blocked work; all holds retained."
     }
   },
   "dispatches": {
@@ -64532,7 +64588,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-22T11:38:00Z",
+    "distribution": "2026-12-22T12:36:21Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-15T09:33:49Z"
