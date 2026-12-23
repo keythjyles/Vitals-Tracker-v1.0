@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1700,
+  "revision": 1701,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58779,7 +58779,7 @@
       "claimId": "distribution-calendar-20261223-183700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T18:42:00.000Z",
       "leaseUntil": "2026-12-23T19:02:00.000Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -58796,7 +58796,103 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring and due community window; preserve holds and original ownership."
+      "scope": "Read-only release monitoring and due community window; preserve holds and original ownership.",
+      "completedAt": "2026-12-23T18:43:47.684Z",
+      "result": "Fresh accessible release monitoring complete: 15 protected drafts/31 pending destinations, zero enabled. Noon community pass blocked by unavailable native controls. Reconciled later historical ledger; no new provider effects.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "enabledPending": 0,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "shopifyHeldCaptions": 15,
+        "publishedRowsPreserved": 4
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0,
+        "scope": "FB/IG"
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "window": "2026-12-23/12",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceLedger": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "historicalCutoff": "2026-12-14 23:20 Central",
+        "recordedMinimums": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "ownLikes": 342,
+          "audienceLikes": 71,
+          "followInvitations": 5460
+        },
+        "historicalPeriodsNotCurrent": true
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar gate and release holds; verified previous checkin and later source ledger."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Native Facebook/CUA absent; existing Engineering issue.",
+          "Calendar search omitted all-day start/description; exact event read recovered.",
+          "Workflow log initial404 resolved via same job.",
+          "Large output projection corrected.",
+          "Checkin file creation returned UNKNOWN; fresh path read404; no new ID or blind retry."
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "currentAuthorityRead": {
+          "commit": "ff82d4844e452fda1f91ace50c8b052a1d070a91",
+          "job": 158849760737,
+          "rev": "01663514e79c6a50000000338214c31"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-173700",
+          "job": 158805557608,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "board": {
+          "eventId": "distribution-checkin-20261223-183700",
+          "delivery": "UNKNOWN_CREATE_RETURNED_ERROR_PATH_404",
+          "independentActorReview": "PENDING"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile exact checkin creation and receipt under same ID; no replay of provider effects. Existing native binding issue; preserve recovery barriers and holds."
     }
   },
   "dispatches": {
