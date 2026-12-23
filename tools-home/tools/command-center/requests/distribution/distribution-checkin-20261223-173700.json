@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+  "sessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+  "event": {
+    "id": "distribution-checkin-20261223-173700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Dec23 11:37 Central actual due slot verified and claimed via CAS 6ac4b43ca8173425cc482c2b059e138fe87b153b. Command read job158804026770 rev0166350737be9a90000000338214c31; prior checkin163700 persisted and independently read back in job158765282210 and current snapshot. Current canonical policy SHA2566dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d and catalog1.1.0 observed; applied Calendar gate and release hold criteria, not a new media delivery. Metricool 19 rows, all 15 protected drafts/31 pending destinations held (FB1/IG10/YT10/TT10), zero enabled, 15 held captions contain Shopify URL; 4 published rows untouched. vidIQ FB/IG pending list empty, no cursor, zero credits. Approval register60a660f95d6c2de89ee2b72a6e6ac1d433119a32. 08 community window previously blocked; no new window due. No advertised signed-in Facebook/CUA controls; public search unrelated and exact Page/storefront inaccessible to web reader. Share source and backlog unknown. No engagement, publishing, emails, expenditure or external provider mutations. Prior historical minimum184 replies/343 comment Likes/5361 invitations cutoff Dec14 06:31 Central; no extrapolation. Improvement protocol/state read, activeChange null; native binding gap persists; all-day Calendar search omission recovered by exact event read; workflow log initially not yet available, then recovered via same job and bounded JSON extraction. No independent actor review or rollout. Recovery RECONCILE preserved; no dispatch.",
+    "blockers": "Native signed-in Page controls absent, public storefront unverified, independent review pending; existing recovery uncertainty remains.",
+    "nextAction": "Verify this exact check-in delivery/readback; retain existing engineering native-control issue and preserve release holds, ownership and original pending effects; no blind replay."
+  }
+}
