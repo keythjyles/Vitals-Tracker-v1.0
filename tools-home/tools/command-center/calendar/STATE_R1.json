@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1667,
+  "revision": 1668,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -69763,6 +69763,116 @@
         "priorBlob": "5832114e70ad4a6f64c8feaeb4c2f4fd84f89cc3",
         "priorRevision": 1662,
         "operation": "Remove only this exact appended note using fresh CAS; retain intervening changes."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T121853Z",
+      "at": "2026-12-23T12:18:53Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "736b84d8-a9f4-8327-a71b-1ac8a338ac32",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "04ce52927adf7a9d8b785f59fe5f9db5b0a24f68",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "window": "2026-12-13T00:00:00-06:00 to 2026-12-23T12:18:53Z",
+        "domainsScanned": 5,
+        "matchingOccurrences": 99,
+        "contractCheck": "registered parent ID, engine, action, private confirmed state; no mismatches; exact resource event also matched runner/kind/cadence",
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "latestElapsedSlot": "2026-12-23T11:23:26Z",
+        "heldLaterSlots": 211,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "priorBoundRawUtf8Sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "rawHashRecalculated": false
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "priorBoundRawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": false,
+        "scope": "current catalog and four method documents read; no media delivery or live board attestation"
+      },
+      "actualPolicyUse": "Original effect journal not recovered in private Shared Operations; original resource and coordinator barriers preserved. No new claim, dispatch, legacy substantive work, provider mutation or approval change. Direct Command endpoint inaccessible.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5263.828,
+        "duplicateNativeIds": 0,
+        "ownerInterventionRequests": 0,
+        "substantiveDeliverables": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "calendarSearchRequests": 5,
+        "exactEventReads": 1,
+        "successfulNativePeeks": 4,
+        "resourceWaste": "Initial broad discovery and batch output truncated; repeated repository reads; later filtered outputs succeeded. Five domain searches covered historical and current due interval rather than prior fifteen searches. No transfer or billing savings inferred."
+      },
+      "coordinator": {
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "completedAt": "2026-12-23T02:07:26.861979Z",
+        "dispatch": "not attempted; original recovery RECONCILE barrier",
+        "acknowledgment": "unverified",
+        "dailyReport": "confirmed due occurrence at 09:00Z, delivery unverified"
+      },
+      "engineering": {
+        "nativeRunId": "41f853dc-d490-8324-aa0a-b32101005702",
+        "reported": "oversized diagnostics recurred, bounded retrieval succeeded, independent corrective review pending",
+        "evidence": "ba4b7ff2368d049916b6c9011c0d3606c640c245"
+      },
+      "analytics": {
+        "nativeRunId": "d9a8bf23-48c8-832c-92f7-0ba521e4417e",
+        "reported": "FB/IG data empty; oversized diagnostic recurred; Command delivery pending"
+      },
+      "dadx": {
+        "nativeShopifyRead": "34 exact unique products, 30 ACTIVE, 4 DRAFT, no next page; corroborates Dec22 Command report",
+        "openingReadiness": "supplier costs/fulfillment, checkout and prior funding effect not verified; no duplicate escalation or funding request"
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "status": "prior critical native access/monitoring gaps; no new outreach or duplicate alert"
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Existing Engineering/Analytics: bound diagnostic outputs before emission, use five domain queries with explicit date window, restore same-claim journal finalization; no competing rollout. Independent acceptance required."
+      },
+      "rollback": {
+        "priorBlob": "04ce52927adf7a9d8b785f59fe5f9db5b0a24f68",
+        "priorRevision": 1667,
+        "operation": "Remove exact appended note via fresh CAS preserving intervening edits."
       }
     }
   ],
