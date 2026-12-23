@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1628,
+  "revision": 1629,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55933,7 +55933,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T01:52:22.212Z",
       "leaseUntil": "2026-12-23T02:12:22.212Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -55971,9 +55971,71 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1_2xelUJ5B9z5hH7TgT9JkHcscZcWLjCSMu4dYuO7rwQ"
       },
-      "rollback": "Reconcile original claim and provider effects before retry; preserve records."
+      "rollback": "Reconcile original claim and provider effects before retry; preserve records.",
+      "completedAt": "2026-12-23T01:53:25.724Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1_2xelUJ5B9z5hH7TgT9JkHcscZcWLjCSMu4dYuO7rwQ",
+        "revision": "AIABs59pDj3vC_BIywq93zp_3Km2XGyvNWinxI0i7qAoV41jes5zRS8umMXoqeLl4uc4oxjIS9SlrbiLJZpOhk37nwSBpy_x_Dh2jppMfYU",
+        "observedAt": "2026-12-23T01:52:49.107Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T01:52:47.938Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T01:52:49.107Z",
+            "rows": 0,
+            "chars": 149
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Both FB/IG Reel datasets again empty, not zero audience activity; exact private source readback and sole-owner direct parent verified. No ingestion or native ad suspension proof. Prior 234700 check-in visible in board receipts. Coordinator get returned HTTP404; original recovery RECONCILE barrier remains, no dispatch.",
+      "nextCondition": "Engineering/source owner verify account binding, intake receipt and native ad stop. Independent source-health gating review remains pending; public Metricool documentation confirms routine automatic nightly 24-hour per-network sync, which strengthens case for reviewed polling gate, but does not prove this account/API refresh cadence. No schedule or policy change.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Actual current Command policy/catalog read via matching PUSH; exact Calendar event and CAS claim; two actual provider requests; exact private native Docs readback and privacy verification. No independent PASS.",
+        "publicEvidence": "https://help.metricool.com/what-to-do-if-your-social-media-data-isnt-updating-in-metricool-4i4p5 (checked Dec22 Central): nightly 24h automatic per-network sync; not proof of account-specific actual cadence."
+      },
+      "defects": [
+        {
+          "effect": "Initial nested registry/state projections exceeded output cap; extra retrieval required. Board log parser first searched schema rather than actual type field.",
+          "cause": "Unbounded combined projections and incorrect envelope discriminator.",
+          "correction": "Bounded typed summaries; actual type GS-Command-Public-Read-1 balanced JSON parsed and matching request verified.",
+          "verification": "Job 158214942909 exact request path; live policy/catalog and prior receipt verified.",
+          "prevention": "Project relevant fields before output; parse actual type discriminator."
+        }
+      ],
+      "recovery": {
+        "coordinatorStatusRead": "HTTP404",
+        "dispatch": "Withheld: unresolved original recovery claim."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-014700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptVerified": "gs05-calendar-checkin-20261222-234700"
+      }
     }
   },
   "dispatches": {
