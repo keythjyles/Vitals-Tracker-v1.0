@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1638,
+  "revision": 1639,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56262,7 +56262,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-23T04:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261223-043700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -56284,7 +56284,94 @@
         "nextPageToken": null
       },
       "coalescedRoutineRange": "2026-12-23T03:37:00Z; preceding run completed before phase; no new community window",
-      "scope": "Read-only release monitoring, receipt reconciliation; no new community window or mutations to providers without verified current authority."
+      "scope": "Read-only release monitoring, receipt reconciliation; no new community window or mutations to providers without verified current authority.",
+      "completedAt": "2026-12-23T04:45:30.378Z",
+      "result": "Due read-only release monitoring performed; 15 held drafts/31 destinations and zero enabled pending. Prior board receipt verified. No new community window; native Facebook and storefront coverage remain unavailable. No external provider effects.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "igDisabled": true,
+        "queryWindow": "2026-12-12 through 2027-01-31 Central",
+        "futureRows": 4,
+        "futureHeldDestinations": 6
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0
+      },
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar and exact approval holds, prior receipt reconciliation"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "All-day search missing start/end/description; exact event read recovered.",
+          "Premature workflow-log fetch 404 BlobNotFound; terminal job logs returned exact board read.",
+          "Overbroad tool/state output truncation; scoped projection recovered relevant evidence.",
+          "Wrong abbreviated commit query returned no matches; exact commit push query located intended job."
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-043700",
+          "commit": "085a90a63fed8e143a0f26e011b5b27a36ae231b",
+          "requestBlob": "9cab44dcc899043e6cb9604949050ef80d5cf64f",
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-033333",
+          "readCommit": "e867ce2d0234d0327f3b9dc3c6807fe57c37e121",
+          "readJob": 158304896022,
+          "rev": "016634582ef7bf20000000338214c31",
+          "lastCheckin": "2026-12-23T03:36:44.631Z",
+          "persisted": true,
+          "readbackVerified": true
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify exact board receipt; await native control binding and actual source; no repeat of this slot."
     }
   },
   "dispatches": {
