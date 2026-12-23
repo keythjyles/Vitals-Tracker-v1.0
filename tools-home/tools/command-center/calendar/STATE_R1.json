@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1689,
+  "revision": 1690,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58316,7 +58316,7 @@
       "claimId": "distribution-calendar-20261223-163700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T16:42:30Z",
       "leaseUntil": "2026-12-23T17:02:30Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -58333,7 +58333,102 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring; prior 08 community window blocked; no new window; preserve holds."
+      "scope": "Read-only release monitoring; prior 08 community window blocked; no new window; preserve holds.",
+      "completedAt": "2026-12-23T16:44:47.371Z",
+      "result": "Accessible release monitor complete; 15 held drafts, 31 pending destinations, zero enabled. No new community window; native access absent. Public exact Page and storefront inaccessible. No engagement, publishing, emails, spend or provider mutations.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "enabledPending": 0,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "shopifyHeldCaptions": 15,
+        "publishedRowsPreserved": 4
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "priorWindow": "2026-12-23/08",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "historicalCutoff": "2026-12-14 06:31 Central"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar gate and release containment; source policy and approval register read."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Native Facebook/CUA unavailable; existing issue",
+          "All-day search missing start/description; exact read recovered",
+          "Broad projection truncated; targeted extraction recovered",
+          "Local finalization script had undefined branch variable; no write occurred; corrected using fresh SHA"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "currentAuthorityRead": {
+          "commit": "bbc4b592038411cea86046ebb3318b0e86d4275b",
+          "job": 158763805879,
+          "rev": "016634f8e77ac0b0000000338214c31"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-153700",
+          "job": 158716981062,
+          "persisted": true,
+          "readbackVerified": true,
+          "publicReadJob": 158763805879
+        },
+        "board": {
+          "eventId": "distribution-checkin-20261223-163700",
+          "commit": "0728c1fc1c73e0c25e638382f0cd1b12841d4910",
+          "requestBlob": "3d82d01369f7df69e519a11e161909a7218495ff",
+          "workflowRunId": 51385223235,
+          "job": 158765282210,
+          "delivery": "VERIFIED",
+          "independentActorReview": "PENDING",
+          "persisted": true,
+          "readbackVerified": true,
+          "lastCheckin": "2026-12-23T16:44:19.816Z"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Existing engineering native binding; reconcile exact current checkin if pending. Recovery RECONCILE barrier retained. No replay."
     }
   },
   "dispatches": {
@@ -71499,7 +71594,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-23T15:37:16.565Z",
+    "distribution": "2026-12-23T16:40:52Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-23T14:02:45Z"
