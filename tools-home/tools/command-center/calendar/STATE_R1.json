@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1686,
+  "revision": 1687,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58199,7 +58199,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T15:46:00.654Z",
       "leaseUntil": "2026-12-23T16:06:00.654Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -58238,11 +58238,78 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "143nG4n7Z1pxfaW8OxVnRhfI7i-pYx22y22loDpfeAYo"
       },
       "rollback": {
         "priorBlob": "fac33d529c9d4176d0d567fc7d77110dd61463ff",
         "operation": "Reconcile original claim, never erase uncertain effects or retry under new ID"
+      },
+      "completedAt": "2026-12-23T15:47:48.893Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "143nG4n7Z1pxfaW8OxVnRhfI7i-pYx22y22loDpfeAYo",
+        "revision": "AIABs5_Wl4Sb8iQvlnAJbdoKPbnufiIEbyDmE1_RxN7XZIn76lrttzMypJp9wownnkEixsRqh1Xic8XIBSeiEriTXMn4RszfzIiUX6deVYo",
+        "observedAt": "2026-12-23T15:46:33.603Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T15:46:32.454Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T15:46:33.603Z",
+            "rows": 0,
+            "chars": 149
+          }
+        },
+        "timestampQualification": "Envelope started is actual recorded collection-intent start; exact native automation start milliseconds were not obtained."
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "brandSettingsReads": 1,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "Fresh FB/IG Reel queries returned empty rows; not proof of zero activity. Metricool brand7457339 still named Grill Sergeant. Exact native Doc text, sole-owner permission and direct parent verified. Tracker intake and native ad-stop unverified. No bound production review. Applied current policy and methods to FB/IG-only collection and no false completion. Main ingestion guide still describes historical IG/TikTok/YouTube transport; current FB source compatibility not established.",
+      "nextCondition": "Existing source/Engineering owners reconcile FB/IG analytics capability and private intake receipt; no duplicate queries or document for this slot; preserve current no-ad hold and original coordinator RECONCILE barrier.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "review": "No exact queued independent candidate located at observed state; no PASS claimed. Existing Engineering/Analytics compact diagnostic repair remains needed.",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60"
+      },
+      "defects": [
+        {
+          "effect": "Oversized output recurred; one diagnostic reported 195332 tokens before truncation, in addition to broad initial discovery/batch truncation.",
+          "cause": "Object.keys on a long string of current Command instructions expands one key per character; first claim guard incorrectly assumed raw Drive owners field instead of normalized owner permission.",
+          "correction": "Use typeof/length for strings and fixed scalar projections; validate sole owner via permission list and direct parent via normalized parent_ids; avoid repeating provider queries.",
+          "verification": "Exact claim CAS, two bounded analytics queries, one private Doc create/write, exact text and normalized metadata readback succeeded. No measured token/credit savings.",
+          "prevention": "Hard-cap serialized diagnostic length before every emission, including schema discovery, and never enumerate string indexes; normalize provider response field names explicitly."
+        }
+      ],
+      "recovery": {
+        "coordinatorNativeRun": "3143821d-ec58-832c-833e-a69725e66e41",
+        "lastCompletedAt": "2026-12-23T14:11:57.617243Z",
+        "unresolved": "Original recovery 2026-12-16T03:17:58Z RECONCILE remains; no new dispatch",
+        "calendarMatched": 99,
+        "paginationRemaining": 0,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-134700"
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-144700",
+        "delivery": "NOT_SUBMITTED"
       }
     }
   },
@@ -71285,7 +71352,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-23T13:48:30Z",
+    "campaigns": "2026-12-23T15:42:41Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
