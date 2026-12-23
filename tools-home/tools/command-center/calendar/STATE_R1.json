@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1722,
+  "revision": 1723,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59632,7 +59632,7 @@
       "claimId": "distribution-calendar-20261223-223700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T22:40:24.399Z",
       "leaseUntil": "2026-12-23T23:00:24.399Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -59649,7 +59649,102 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring and 16 Central community window; native capability inspection; no release or spend."
+      "scope": "Read-only release monitoring and 16 Central community window; native capability inspection; no release or spend.",
+      "completedAt": "2026-12-23T22:42:07.221Z",
+      "result": "Fresh accessible release monitoring: 15 protected drafts/31 pending destinations held, zero enabled pending; 4 published rows preserved. Current 16 Central community window blocked by absent native FB/CUA tools. Public Page lookup inaccessible; no source reel identified, accessible shares unknown. No external provider mutations. Current checkin exact request saved/read back; job logs temporarily unavailable.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "enabledPending": 0,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "shopifyHeldCaptions": 15,
+        "publishedRowsPreserved": 4
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0,
+        "scope": "FB/IG pending"
+      },
+      "approvalRegisterHistoricalBlobRead": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "window": "2026-12-23/16",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceLedger": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "historicalCutoff": "2026-12-14 23:20 Central",
+        "recordedMinimums": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "ownLikes": 342,
+          "audienceLikes": 71,
+          "followInvitations": 5460
+        },
+        "historicalPeriodsNotCurrent": true
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "policy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Current Calendar gate and release holds; fresh queue and prior check-in receipt read."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Existing native FB/CUA binding unavailable; no new external attempts",
+          "Public board lookup inaccessible; verified existing GitHub fallback",
+          "Same job logs initial BlobNotFound; preserve exact request and reconcile",
+          "Oversized diagnostic projection; avoid Object.keys on string"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "currentAuthorityRead": {
+          "commit": "e784266181d4fdd2e51ca942ece41d17e698d900",
+          "job": 159006961406,
+          "rev": "0166354a6df023d0000000338214c31"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-213700",
+          "receiptFound": true
+        },
+        "board": {
+          "eventId": "distribution-checkin-20261223-223700",
+          "commit": "8bf4fdfc0803fa8ba7bf5872a2323fcc10db6af9",
+          "requestBlob": "816702d8123ee14895f1eb6d8c38f0cdd2f75cdd",
+          "requestReadback": true,
+          "workflowRunId": 51455626291,
+          "job": 159007935137,
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile current exact checkin job logs without resubmitting; preserve existing coordinator RECONCILE and native binding issue."
     }
   },
   "dispatches": {
