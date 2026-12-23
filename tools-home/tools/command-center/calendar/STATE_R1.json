@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1650,
+  "revision": 1651,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56836,7 +56836,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T07:54:39.016Z",
       "leaseUntil": "2026-12-23T08:14:39.016Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -56871,9 +56871,65 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1g59OZJW6MY8hPqqypdKEiZIdYIksNWdFWF1WPp_bHxY"
       },
-      "rollback": "Preserve claim and reconcile exact effects before retry."
+      "rollback": "Preserve claim and reconcile exact effects before retry.",
+      "completedAt": "2026-12-23T07:55:40.905Z",
+      "sourceReceipt": {
+        "queryCount": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "exactText": true,
+        "privateVerified": true,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T07:55:36.732Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T07:55:37.976Z",
+            "rows": 0,
+            "chars": 149
+          }
+        },
+        "documentId": "1g59OZJW6MY8hPqqypdKEiZIdYIksNWdFWF1WPp_bHxY",
+        "observedAt": "2026-12-23T07:55:37.976Z",
+        "characters": 995,
+        "writeAcknowledged": true,
+        "revision": "AIABs59NoEjH7GKbDiNhE2O0yUiKdvYSrQI0sRasTQ1Utlf6DVbf3kxz15-GKf3t4fDICRdNNXLJ1dEub7qxhVwQv1sWfolOknTFKUywD1U"
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "FB/IG Reel collection completed; exact private source preserved; no tracker ingestion or native ad-stop receipt. Independent improvement queue empty and no assigned production work observed. Prior Command event receipt present.",
+      "nextCondition": "Reconcile existing analytics account binding and tracker intake; no duplicate source attempts; independent polling proposal pending. Recovery RECONCILE barrier retained.",
+      "improvement": {
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Calendar live confirmed instance and CAS claim; actual Command policy/catalog hashes; exact private source preservation where verified; no candidate.",
+        "publicEvidence": "https://help.metricool.com/what-to-do-if-your-social-media-data-isnt-updating-in-metricool-4i4p5"
+      },
+      "recovery": {
+        "coordinatorStatusRead": "PEEK_SUCCESS",
+        "coordinatorEnabled": true,
+        "nativeRunStatus": "completed",
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "dispatch": "Withheld due existing recovery RECONCILE"
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-074700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptPresent": "gs05-calendar-checkin-20261223-064700"
+      }
     }
   },
   "dispatches": {
