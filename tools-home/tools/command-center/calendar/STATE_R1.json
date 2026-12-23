@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1643,
+  "revision": 1644,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56494,7 +56494,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T05:49:07.295Z",
       "leaseUntil": "2026-12-23T06:09:07.295Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261222",
@@ -56532,9 +56532,75 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1IBWUqOFrvg6TYMeyQhrJjY3sGuFF0bdnk_Thc9Hzvb4"
       },
-      "rollback": "Preserve original claim and reconcile exact effects before retry."
+      "rollback": "Preserve original claim and reconcile exact effects before retry.",
+      "completedAt": "2026-12-23T05:50:20.455Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1IBWUqOFrvg6TYMeyQhrJjY3sGuFF0bdnk_Thc9Hzvb4",
+        "revision": "AIABs5-xKEMduzhO7XuxszZndyutxcqaGVvoMeg7YqPajP9_7MT7CC9DoeMc5zhs9YBXtaV0e_piwvgUtB5njlq8GP-jfk53FGd3tdgBnE8",
+        "observedAt": "2026-12-23T05:49:46.334Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T05:49:45.203Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T05:49:46.334Z",
+            "rows": 0,
+            "chars": 149
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Both FB/IG Reel sources returned empty datasets. Actual private source exact text/sole-owner/direct parent verified. No tracker ingestion or native ad-suspension receipt. Supported Automations peek successfully returned actual enabled coordinator state and last completed native run, avoiding the previous 404 get route. Original recovery RECONCILE remains; no dispatch.",
+      "nextCondition": "Existing Engineering/source owner reconcile account binding and intake; verify native advertising stop via authorized route. Independent source-health/polling gate candidate still not available; no policy or cadence change.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Live Command matching PUSH read; policy/catalog hashes verified; actual Calendar contract and CAS claim; two FB/IG provider reads; exact private native Docs save/readback. No assigned independent production review or active improvement candidate; no PASS. Supported coordinator peek returned verified native run status.",
+        "publicEvidence": "https://help.metricool.com/what-to-do-if-your-social-media-data-isnt-updating-in-metricool-4i4p5 rechecked Dec22 Central; automatic nightly 24-hour per-network sync; does not prove account-specific cadence."
+      },
+      "defects": [
+        {
+          "effect": "Initial tool discovery and combined registry/state projection exceeded output cap, requiring extra retrieval.",
+          "cause": "Unbounded descriptions and nested diagnostic projection.",
+          "correction": "Filtered relevant fields in-isolate; source retrieval, write and verification in single isolate; coordinator peek instead of previously failing get.",
+          "verification": "Actual coordinator completed native run c2c6420d-984c-8332-9634-71673b00d598; exact private source readback true.",
+          "prevention": "Project scalar fields, cap nested output before emission, use supported peek for native state. No measured billing savings."
+        }
+      ],
+      "recovery": {
+        "coordinatorStatusRead": "PEEK_SUCCESS",
+        "coordinatorEnabled": true,
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "nativeRunStatus": "completed",
+        "completedAt": "2026-12-23T02:07:26.861979Z",
+        "dispatch": "Withheld due original recovery RECONCILE barrier; no retry."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-054700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptVerified": "gs05-calendar-checkin-20261223-034700"
+      }
     }
   },
   "dispatches": {
