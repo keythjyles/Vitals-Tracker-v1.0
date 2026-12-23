@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1654,
+  "revision": 1655,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -68898,6 +68898,107 @@
       "proposal": "Existing Engineering owns the locally tested compact diagnostic; Analytics independently reviews exact candidate and verifies preservation of uncertainty and error evidence before one controlled rollout. Existing coordinator reconciles original effect journals; no competing implementation.",
       "limits": "Redundant connector retrieval and output truncation in discovery/initial batch; filtered later reads; no historical full scan or live board attestation; no provider billing claim.",
       "rollback": "Retain exact previous state blob 78e08cf0688913085a77f05345cbfcbb1b1aa8c2; checkpoint-only append, no policy or prior claim edits."
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T091850Z",
+      "at": "2026-12-23T09:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "4ff447ad-6340-832b-b1fa-899ea1ab0dbc",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "56a1157539e785397540aecbc3e95697e200e0eb",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "currentDayDomainsScanned": 5,
+        "confirmedPrivateContracts": 9,
+        "mismatches": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "latestElapsedSlot": "2026-12-23T08:23:26.000Z",
+        "heldLaterSlots": 208,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "historicalCoverage": "not completed; no cursor advanced",
+        "searchSummaryMissingDescriptions": 9,
+        "correctedSearchEventsContracts": 9,
+        "avoidableSearchRequests": 5
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "rawUtf8Sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "hashProvenance": "current blob matches previously recorded raw hash; not freshly recalculated"
+      },
+      "methods": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "limit": "four current method source files fetched; no live canonical hash attestation; public endpoint inaccessible."
+      },
+      "actualPolicyUse": "Calendar ACTIVE; preserve original RECONCILE and action-wide barrier, no new claim or dispatch. Private register original marker search returned recovery notes, no resolved journal established. No legacy provider actions. No KeythChat or care work.",
+      "metrics": {
+        "completedRunsInNativeHistory": 24,
+        "duplicateNativeIds": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "searchRequests": 10,
+        "avoidableSearchRequests": 5,
+        "benefit": "Correct search_events returned all 9 contracts with five requests; initial search returned 9 missing descriptions. This is observed retrieval correctness, not proven production credit savings."
+      },
+      "coordinator": {
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "completedAt": "2026-12-23T02:07:26.861979Z",
+        "dispatch": "not attempted; original action-wide RECONCILE barrier",
+        "delivery": "existing checkpoint route; acknowledgment not verified",
+        "dailyAutonomyReport": "today's 09:00Z Calendar occurrence observed; coordinator delivery not verified; preserve original owner and intent"
+      },
+      "engineering": {
+        "nativeRunId": "2ddda93b-0cec-8328-8981-81e1014ad5a1",
+        "completedAt": "2026-12-23T08:30:12.381613Z",
+        "reported": "oversized output recurred twice; compact retrieval subsequently succeeded; no active independently reviewed repair candidate",
+        "priorCorrection": "ae5396bdd77924a8c80544cb20e0915eee99a6de",
+        "independentReview": "PENDING",
+        "productionImplementation": "UNVERIFIED",
+        "source": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/42b213ca949f768ade1c3d1a8122d60adfd4c7c0"
+      },
+      "analytics": {
+        "nativeRunId": "7f35da97-2c84-8330-80b6-58893b91a665",
+        "reported": "oversized diagnostic corrected by bounded retrieval; no independent exact candidate acceptance reported"
+      },
+      "proposal": "Existing Engineering and Analytics owners: standardize search_events for descriptions, enforce compact diagnostic output at connector boundary, independently review exact prior correction against real ledger and original uncertain journal; no competing implementation. Coordinator reconcile original receipt before any dispatch.",
+      "limits": "Initial tool discovery and combined retrieval truncated; redundant repository reads and five avoidable Calendar searches; historical full scan incomplete; live public endpoint inaccessible; independent repair acceptance not verified. No owner action requested.",
+      "rollback": {
+        "priorBlob": "56a1157539e785397540aecbc3e95697e200e0eb",
+        "priorRevision": 1654,
+        "operation": "Remove only exact appended note with fresh CAS; preserve intervening writes and original claims."
+      }
     }
   ],
   "targetDispatches": {
