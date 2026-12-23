@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1717,
+  "revision": 1718,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59486,8 +59486,14 @@
           "requestBlob": "8ff6337a5939a007fcdbedf79d1df6e3215c068e",
           "workflowRunId": 51444999039,
           "requestReadback": true,
-          "delivery": "PENDING",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED",
+          "independentActorReview": "PENDING",
+          "job": 158971888252,
+          "persisted": true,
+          "readbackVerified": true,
+          "boardRev": "0166353fb217b190000000338214c31",
+          "lastCheckin": "2026-12-23T21:43:25.023Z",
+          "postAttempts": 1
         }
       },
       "effects": {
@@ -59500,7 +59506,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Reconcile same current board delivery; existing Engineering native-control blocker; preserve recovery RECONCILE."
+      "nextCondition": "Current check-in delivered and readback verified. Independent review pending; existing native binding gap and recovery RECONCILE preserved."
     }
   },
   "dispatches": {
