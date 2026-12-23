@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1706,
+  "revision": 1707,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59125,8 +59125,14 @@
           "eventId": "distribution-checkin-20261223-193700",
           "commit": "3103e91e19baf53be5b6d5150b43e31fa23aca3d",
           "requestBlob": "37f218c9c100f4a1138273747d80b6136ef037ad",
-          "delivery": "PENDING_READBACK",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED",
+          "independentActorReview": "PENDING",
+          "workflowRunId": 51422238128,
+          "job": 158893632649,
+          "persisted": true,
+          "readbackVerified": true,
+          "boardRev": "0166352533ff6ee0000000338214c31",
+          "lastCheckin": "2026-12-23T19:44:53.116Z"
         }
       },
       "effects": {
@@ -59139,7 +59145,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Verify actual current board delivery; no duplicate prior send. Existing Engineering native control gap and coordinator RECONCILE preserved."
+      "nextCondition": "Current checkin delivery verified; independent actor review pending. Existing native-control binding issue and coordinator RECONCILE preserved; no duplicate prior send."
     }
   },
   "dispatches": {
