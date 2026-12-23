@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1633,
+  "revision": 1634,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -67524,6 +67524,97 @@
         "priorBlob": "f4a3d3b246e854fe8534b423938ed5a72f007cac",
         "priorRevision": 1629,
         "operation": "Remove only exact own note under fresh CAS preserving intervening writes and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T031850Z",
+      "at": "2026-12-23T03:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "9604ca2e-26bc-832b-b8b2-6897257a0ce5",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "6be21a476af1868a5ccd50adfc37d826cd7ecfa4",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "registeredInstances": 9,
+        "searchCalls": 5,
+        "pagesRemaining": 0,
+        "window": "2026-12-22T06:00:00Z–2026-12-23T03:18:50Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261222",
+        "eventVersion": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T02:23:26.000Z",
+        "heldLaterSlots": 202,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "claimId": "resources-calendar-20261214-c63a6321",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "claimId": "gs002-calendar-20261216-232700-recovery",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "claimId": "turkey-calendar-claim-20261221-224200",
+            "state": "RECONCILE"
+          }
+        ],
+        "limitations": "Today-only bounded live health scan, not complete cursor-to-now coverage. No cursor changes; no execution attempted."
+      },
+      "recovery": {
+        "coordinatorLastCompleted": "2026-12-23T02:07:26.861979Z",
+        "coordinatorNativeRun": "c2c6420d-984c-8332-9634-71673b00d598",
+        "coordinatorEnabled": true,
+        "originalResourceJournal": "Shared Operations returned historical recovery mentions only; original effect journal still not established.",
+        "dispatch": "None: original action-wide uncertainty remains; coordinator completed 71 minutes before observation."
+      },
+      "measurement": {
+        "completedResourceChecks": 24,
+        "totalSeconds": 5246.716,
+        "duplicateNativeIds": 0,
+        "ownerInterventionsRequested": 0,
+        "newSubstantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "actualBilledCredits": null,
+        "independentObservation": "Engineering actual completed run a7987e77-df60-8328-be57-31e2f840496b at 02:26:42Z reported fresh 194812-token oversized diagnostic, despite zero redundant Calendar searches. Prior Command independent five-test compact diagnostic evidence retained. This run initially emitted oversized schema/registry/state summaries, truncated; later filtering reduced output; no token billing measured."
+      },
+      "policy": {
+        "operatingBlob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "operatingSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "methodsReadmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recalculated": true,
+        "liveBoardHash": null,
+        "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "improvementStateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Applied Calendar receipt barrier; no new claim or media delivery, no spending. Current operating and method source read; no broad adoption certification."
+      },
+      "commercial": "Current milestone ledgers read; commercial M1/M3/M4 remain critical; Command's 30 active/4 draft admin observation retained, checkout and revenue unverified. No replay, outreach or new store mutation.",
+      "nextHighestValue": "Existing Engineering and Analytics: enforce compact diagnostic output limit before model exposure, verify all unresolved claims survive, then reconcile original journal and finalization with independent review. No competing rollout.",
+      "limitations": "Direct Command endpoint inaccessible in web context; initial overly broad tool schema and diagnostic output truncated, repeated retrieval for policy hash and CAS. No full historical Calendar scan or actual billed-credit evidence. No new external effect or owner request.",
+      "route": "Own existing private recovery checkpoint for coordinator; no board-writer identity or current receipt of coordinator acknowledgment.",
+      "rollback": {
+        "priorBlob": "6be21a476af1868a5ccd50adfc37d826cd7ecfa4",
+        "priorRevision": 1633,
+        "operation": "Remove only this exact note under fresh CAS; preserve intervening writes and original claims."
       }
     }
   ],
