@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1682,
+  "revision": 1683,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -70586,6 +70586,123 @@
         "priorBlob": "4575919a139b3576797c90b457109cf8fb249823",
         "priorRevision": 1679,
         "operation": "Remove only exact appended note with fresh CAS preserving all intervening writes."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T151850Z",
+      "at": "2026-12-23T15:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "0b52efe2-28a0-8327-8a14-0a5bc572d53d",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "61632d1593854fa7d82fb2bcd32e5611cf03dfe8",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "window": "2026-12-13T00:00:00-06:00 through 2026-12-23T15:18:50Z",
+        "domainsScanned": 5,
+        "matchingOccurrences": 99,
+        "contractCheck": "Registered calendar and series/instance IDs, noncancelled, marker JSON top-level fields matched; comparison did not recursively check nested cadence. Exact own event read and hourly cadence confirmed separately. No historical completeness claim.",
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T14:23:26Z",
+        "heldLaterSlots": 214,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "priorBoundRawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "rawHashRecalculated": false,
+        "scope": "Current policy retrieved; latest sections inspected. Calendar gate, stops and no-writer boundary applied."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "priorBoundRawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": false,
+        "scope": "Guide and exact four method documents retrieved; relevant delivery rule inspected; no deliverable, board acknowledgment or independent media acceptance claimed."
+      },
+      "actualPolicyUse": "Original resource RECONCILE barrier retained. Shared Operations read, modified Dec15, original effect journal not found in recovered snippets. No later claim, provider mutation, legacy substantive work, Gemini dispatch/login or coordinator invocation. Direct public Command endpoint inaccessible by web tool. No authenticated Gemini browser action discovered.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5242.529,
+        "duplicateNativeIds": 0,
+        "calendarSearchRequests": 5,
+        "exactEventReads": 1,
+        "calendarSearchReductionVsPriorRun": "10 to 5 (50%); same 99 top-level matches; not a billing measure",
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "resourceWaste": "Initial broad tool discovery and repository batch emitted 14295 and 23397 tokens before truncation respectively; repeated repository reads and four avoidable initial automation lookups due to wrong response envelope; one wrong catalog path. Exact search_events route avoided the five preliminary Calendar requests."
+      },
+      "coordinator": {
+        "nativeRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "completedAt": "2026-12-23T14:11:57.617243Z",
+        "ageMinutesAtCheck": 66.87,
+        "dispatch": "Not invoked; original recovery RECONCILE barrier and recent completed check.",
+        "acknowledgment": "Prior results surfaced in morning evaluation; current note acknowledgment unverified."
+      },
+      "engineering": {
+        "nativeRunId": "5622f384-432c-8324-9dcc-3f2a93ba3157",
+        "completedAt": "2026-12-23T14:32:38.131713Z",
+        "reported": "Oversized diagnostic recurred and was contained; no independently reviewed candidate active.",
+        "evidence": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/c323e14f3945326224df7f85a1b4f6461a06a88a"
+      },
+      "analytics": {
+        "nativeRunId": "a5996f8c-b75c-832c-93b0-f85989dd5a88",
+        "completedAt": "2026-12-23T14:46:26.853055Z",
+        "reported": "Current native completed run verified; latest result absent in response, no new independent acceptance asserted."
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "nativeShopifyRead": "34 exact unique products: 30 ACTIVE and 4 DRAFT, no next page",
+        "openingReadiness": "Checkout, fulfillment, actual public listing availability, costs and prior funding effect unverified."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "status": "Existing milestone gaps remain; no live monitoring or new outreach claimed."
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "proposal": "Existing Engineering/Analytics should enforce compact typed diagnostics prior to model emission and validate recursive contract comparison, original same-claim effect journal recovery and a representative completed run. Use exact search_events and bounded output, no competing rollout; actual credits unknown."
+      },
+      "rollback": {
+        "priorBlob": "61632d1593854fa7d82fb2bcd32e5611cf03dfe8",
+        "priorRevision": 1682,
+        "operation": "Remove only exact appended note via fresh SHA CAS, preserve all concurrent changes and claims."
       }
     }
   ],
