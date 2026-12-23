@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1719,
+  "revision": 1720,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59514,7 +59514,7 @@
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "94bb4bc2-db04-8328-9837-82db3ad8137f",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T21:44:48.589Z",
       "leaseUntil": "2026-12-23T22:04:48.589Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -59550,9 +59550,83 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1UfUeTDJklQcco29vP0SUBfpg3rlmLe3LaGLEhqSXBY0"
       },
-      "rollback": "Preserve original claim and reconcile effects; baseline d3b3a32fa7a8760d7b924b7771e037b67406bb65"
+      "rollback": "Preserve original claim and reconcile effects; baseline d3b3a32fa7a8760d7b924b7771e037b67406bb65",
+      "completedAt": "2026-12-23T21:46:19.784Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1UfUeTDJklQcco29vP0SUBfpg3rlmLe3LaGLEhqSXBY0",
+        "revision": "AIABs593C8MDZIliZ0mEKxd9oWv3yu0Y3VEG1T-_evpMKUJ8e8knK_2DArt3dIsDYkXsPTr7HJfpaJqW3d544B-c_YYXifZh4xPoarfyLwU",
+        "observedAt": "2026-12-23T21:45:28.094Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-23T21:45:25.267Z"
+          },
+          "instagram": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-23T21:45:28.094Z"
+          }
+        }
+      },
+      "timestampQualification": "Native run start truncated to millisecond precision from actual run_details",
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 2,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "FB/IG Reel datasets remain empty, not zero activity. Native source exact corrected envelope readback verified; intake and native ad suspension unverified. Coordinator run-state read via peek succeeded, but original RECONCILE barrier remains; no dispatch. No independent active candidate.",
+      "nextCondition": "Existing source/Engineering owners reconcile empty datasets, FB intake compatibility and exact Doc revisions; native ad stop requires verified supported access; coordinator original effects remain unresolved. No duplicate query/document or dispatch.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "review": "No active change or independent-review candidate; no PASS",
+        "actualUse": "Live Calendar instance, own CAS claim, current board policy/catalog, private corrected source readback."
+      },
+      "defects": [
+        {
+          "effect": "Combined initial output truncated again.",
+          "cause": "Multiple nested registry/state objects emitted in one call.",
+          "correction": "Scalar field projection and bounded outputs.",
+          "verification": "Subsequent board read parsed and source observations preserved.",
+          "prevention": "Cap aggregate emitted output, not each item independently."
+        },
+        {
+          "effect": "Initial Doc envelope double-wrapped provider text, 1145 characters.",
+          "cause": "Connector response object contained text property; wrapper was serialized instead of its original text.",
+          "correction": "Same document, requiredRevisionId CAS replacement, original raw text retained; no repeated queries.",
+          "verification": "995-character exact readback, both sources parsed headers/rows with zero rows; intake of initial or corrected revision unverified.",
+          "prevention": "Unwrap connector text and validate parsed headers/rows before document creation; no raw data in diagnostics."
+        }
+      ],
+      "recovery": {
+        "calendarDomains": 5,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-194700",
+        "coordinatorRunState": "completed via exact peek",
+        "coordinatorLastRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "originalRecoveryRunId": "90764f9d-ebd8-8333-8e63-ef54849a8b85",
+        "originalBarrier": "RECONCILE",
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-204700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
