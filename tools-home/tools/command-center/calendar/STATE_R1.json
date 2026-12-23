@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1676,
+  "revision": 1677,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57821,7 +57821,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T13:50:52.934Z",
       "leaseUntil": "2026-12-23T14:10:52.934Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -57857,9 +57857,70 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1gxd_TOdpQcZF2aadIIGK3Z65gAxejCv24ktkJvKH4SM"
       },
-      "rollback": "Preserve exact original claim and reconcile effects; baseline 8038fdfeec1a19da0ca8fba041e6c2456f66ebbd"
+      "rollback": "Preserve exact original claim and reconcile effects; baseline 8038fdfeec1a19da0ca8fba041e6c2456f66ebbd",
+      "completedAt": "2026-12-23T13:52:05.797Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1gxd_TOdpQcZF2aadIIGK3Z65gAxejCv24ktkJvKH4SM",
+        "revision": "AIABs5_y1yotC2GzD-giBtohSeVrgErSe7_zKz4x18-TAyNZRy3-1soPLagEeCJermVw_gfj0fB_b6mHptwpaZoeHMe5vDXx2wc0ag4UXqE",
+        "observedAt": "2026-12-23T13:51:33.020Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T13:51:31.414Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T13:51:33.020Z",
+            "rows": 0,
+            "chars": 149
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "Both current FB/IG Reel result sets empty. Native private Doc exact text, sole owner and direct parent verified. Command prior check-in present and current policy/catalog observed. No active improvement transaction or bound production review; tracker intake and native ad suspension remain unverified.",
+      "nextCondition": "Existing source and engineering owners reconcile account binding, authorization and private tracker intake. No reconnect or duplicate query for this slot. Preserve original coordinator RECONCILE barrier.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Read exact registered private Calendar instance, CAS claim, actual current Command snapshot and private source readback. No assigned active candidate approved.",
+        "publicEvidence": "https://help.metricool.com/instagram-analytics-shows-no-data-kbmcu; nightly per-network sync and permissions are possible causes only."
+      },
+      "defects": [
+        {
+          "effect": "Initial broad tool discovery and combined nested file diagnostics were truncated.",
+          "cause": "Emitted full schemas and registry/state nested fields rather than scalar allowlist.",
+          "correction": "Exact-name lookup and bounded projection; provider query/write/readback in one isolate.",
+          "verification": "Both raw 149-character responses preserved and exact Doc readback confirmed; token savings not measured.",
+          "prevention": "Project exact scalar fields before serialization and cap output per call; avoid dumping entire registry/state."
+        }
+      ],
+      "recovery": {
+        "dispatch": "No dispatch; prior recovery RECONCILE remains an action-wide barrier."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-134700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptPresent": "gs05-calendar-checkin-20261223-124700"
+      }
     }
   },
   "dispatches": {
