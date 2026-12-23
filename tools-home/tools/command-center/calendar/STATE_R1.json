@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1622,
+  "revision": 1623,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55715,7 +55715,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-23T00:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261223-003700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -55736,7 +55736,81 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due release monitor; new share acknowledgment instruction observed; preserve four community windows and all holds."
+      "scope": "Due release monitor; new share acknowledgment instruction observed; preserve four community windows and all holds.",
+      "completedAt": "2026-12-23T00:38:00Z",
+      "result": "Due release monitoring complete; 15 held drafts/31 destinations; zero enabled pending. New share instruction observed, no native controls or new community window. No external effects.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "igDisabled": true,
+        "shopifyDrafts": 15
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null
+      },
+      "shareAcknowledgment": {
+        "authority": "GS_FB_SHARE_ACK_20261222",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null,
+        "sourceReelId": null,
+        "reason": "No native browser/CUA or share-post mutation binding; no eligible new community window; public lookup cannot verify exact source."
+      },
+      "shopify": {
+        "adminIdentityVerified": true,
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0"
+      },
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-003700",
+          "commit": "0b0e567233a6014b1e2d549f835f22353108fb71",
+          "requestBlob": "48cdfc733c5b1914c4892036090aa53ce9d1cf87",
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261222-233700",
+          "readCommit": "87f06db95fda810f72ddf7199f8654c401b45df6",
+          "readJob": 158173570107,
+          "rev": "01663422393199d0000000338214c31"
+        }
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Automations get 404 pre-invocation; exact-ID peek returned actual run status.",
+          "CAS call extra ref argument rejected pre-invocation; reread state and same intended claim saved with branch only."
+        ],
+        "review": "PENDING; own checkpoint records; no rollout"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0
+      },
+      "nextCondition": "Verify exact board delivery; at eligible community window check actual native binding and source ID; preserve holds."
     }
   },
   "dispatches": {
