@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1666,
+  "revision": 1667,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57487,7 +57487,7 @@
       "claimId": "distribution-calendar-20261223-113700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T12:04:36Z",
       "leaseUntil": "2026-12-23T12:24:36Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -57504,7 +57504,96 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due read-only release monitoring; preserve all native, approval, community, ownership and spend holds."
+      "scope": "Due read-only release monitoring; preserve all native, approval, community, ownership and spend holds.",
+      "completedAt": "2026-12-23T12:06:42Z",
+      "result": "Due accessible release monitor complete, unchanged 15 protected drafts/31 destinations, no enabled pending. Native Facebook share controls and public storefront visibility unverified; no new community window or external effects.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "futureRows": 4,
+        "shopifyHeldCaptions": 15,
+        "historicalSchedulerOldLink": "462999086; native state unknown"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar exact claim, release approval hold and exact previous readback"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Calendar all-day search empty description/start; exact read_event recovered",
+          "Output truncation caused by string keys; use type-aware projections",
+          "Native signed-in Facebook controls absent; existing issue"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-113700",
+          "commit": "7134d0f86bebaa49cc32836d47d1591ef1e80699",
+          "requestBlob": "1f6f46a450348f44dcc604607988c820550d5a2b",
+          "workflowRunId": 51328390090,
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-103700",
+          "job": 158515384465,
+          "persisted": true,
+          "readbackVerified": true,
+          "publicReadJob": 158567854810
+        },
+        "currentAuthorityRead": {
+          "commit": "b74aed1fcb9742e3ad182823afc189c53c38c74b",
+          "job": 158567854810,
+          "rev": "016634bb0950a9b0000000338214c31"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile current check-in receipt; native Page/share control and independent review required; no duplicate execution."
     }
   },
   "dispatches": {
