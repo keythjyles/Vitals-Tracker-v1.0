@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1705,
+  "revision": 1706,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59015,7 +59015,7 @@
       "claimId": "distribution-calendar-20261223-193700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T19:42:28.610Z",
       "leaseUntil": "2026-12-23T20:02:28.610Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -59050,7 +59050,96 @@
           "dispatch": 0
         },
         "disposition": "No evidence of saved checkin; do not blindly recreate or retry; new slot independent read-only monitoring."
-      }
+      },
+      "completedAt": "2026-12-23T19:44:44.745Z",
+      "result": "Fresh accessible release monitoring complete: 15 protected drafts/31 pending destinations, zero enabled. Noon community window previously blocked, no new window. Native controls unavailable; no provider mutations. Prior 183700 checkin path absent and matching current board receipt absent; current checkin separately submitted and exact request read back.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "enabledPending": 0,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "shopifyHeldCaptions": 15,
+        "publishedRowsPreserved": 4,
+        "from": "2026-12-12",
+        "to": "2027-01-31"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0,
+        "scope": "FB/IG pending",
+        "from": "2026-12-23",
+        "to": "2027-01-31"
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "priorWindow": "2026-12-23/12",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "1d9166bacaa83410028a44c3f37fe2d3ae87d2ff",
+        "historicalCutoff": "2026-12-14 23:20 Central"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Live authority, Calendar gate, exact approval/held queue reconciliation."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "No advertised native Facebook/CUA binding; existing issue",
+          "All-day Calendar search omitted details; exact event read recovered",
+          "Same workflow job initially404 then successful",
+          "Local projection error corrected before write",
+          "Narrow Metricool range omitted older held drafts, widened to original bounds"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "currentAuthorityRead": {
+          "commit": "bc382ac7db90e3a81e49f78126b1fe12bd43a846",
+          "job": 158891958680,
+          "rev": "0166352260b7ba20000000338214c31"
+        },
+        "board": {
+          "eventId": "distribution-checkin-20261223-193700",
+          "commit": "3103e91e19baf53be5b6d5150b43e31fa23aca3d",
+          "requestBlob": "37f218c9c100f4a1138273747d80b6136ef037ad",
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify actual current board delivery; no duplicate prior send. Existing Engineering native control gap and coordinator RECONCILE preserved."
     }
   },
   "dispatches": {
@@ -72556,7 +72645,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-23T17:37:31Z",
+    "distribution": "2026-12-23T19:40:54Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-23T14:02:45Z"
