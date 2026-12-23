@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1662,
+  "revision": 1663,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -69436,6 +69436,116 @@
         "priorBlob": "11b14b10fcea09899c6c756fde1df7bc033dba14",
         "priorRevision": 1659,
         "operation": "Remove only exact appended note using fresh CAS; retain intervening changes."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T111850Z",
+      "at": "2026-12-23T11:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "52fee81d-210c-8327-9f6c-ab07c4a330e1",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "5832114e70ad4a6f64c8feaeb4c2f4fd84f89cc3",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domainsScanned": 5,
+        "currentDayContracts": 9,
+        "historicalContracts": 83,
+        "historicalWindow": "2026-12-14T00:00:00-06:00 to 2026-12-23T00:00:00-06:00",
+        "mismatches": 0,
+        "remainingHistoricalGap": "Storage cursor Dec13 precedes this window; no cursor advanced",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "latestElapsedSlot": "2026-12-23T10:23:26Z",
+        "heldLaterSlots": 210,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ]
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "priorBoundRawUtf8Sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "rawHashRecalculated": false
+      },
+      "methods": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "priorBoundRawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": false,
+        "scope": "Current guide and four method documents retrieved; no media use or live board attestation."
+      },
+      "actualPolicyUse": "Calendar gate applied; original resource and coordinator action-wide reconciliation barriers preserved. No dispatch or substantive legacy action. Shared Operations read succeeded; last modified Dec15, no complete original effect journal found in matched checkpoints. Public Command URL read failed; public search unrelated.",
+      "metrics": {
+        "completedRunsInNativeHistory": 24,
+        "totalElapsedSeconds": 5284.671,
+        "duplicateNativeIds": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "calendarSearchRequests": 15,
+        "knownLossyCalendarSearchRequests": 0,
+        "failedAutomationGetRequests": 0,
+        "successfulPeekRequests": 4,
+        "benefit": "Used search_events and peek directly, eliminating prior five lossy Calendar requests and four unsuccessful automation get requests; validated 92 occurrences across today and historical window. Initial batched retrieval emitted 32060 tokens before truncation; redundant state/registry reads incurred. Actual billing savings unmeasured."
+      },
+      "coordinator": {
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "completedAt": "2026-12-23T02:07:26.861979Z",
+        "dispatch": "not attempted; recovery claim remains RECONCILE",
+        "delivery": "existing checkpoint route; acknowledgment unverified",
+        "dailyAutonomyReport": "today 09:00Z confirmed Calendar event; actual delivery unverified"
+      },
+      "engineering": {
+        "nativeRunId": "96748e99-8828-8324-90e7-46154e5cc67d",
+        "completedAt": "2026-12-23T10:29:01.204719Z",
+        "reported": "one diagnostic exceeding 193000 tokens before truncation; no active independently reviewed repair candidate",
+        "source": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/4156604fcb09ffa8e2d594e5154a5c98672b6fae"
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "implementation": "not attempted; existing Engineering/Analytics review route preserved"
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "status": "existing critical native-access/monitoring gaps; no new escalation or native action"
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "status": "ledger read; current live product count and original funding-effect receipts not verified; no repeat funding request"
+      },
+      "proposal": "Existing Engineering and independent Analytics: enforce a strict output budget before any tool response is emitted, preserve raw response in authorized storage, return only stable IDs/status/counts and evidence pointers; require representative actual execution and reconcile original effect journals before re-enabling later action slots. No competing rollout.",
+      "limits": "No fresh raw SHA256 calculation, no complete historical storage scan, no direct Command access, no independent acceptance or current provider usage/billing figures. Checkpoint not itself coordinator acknowledgment.",
+      "rollback": {
+        "priorBlob": "5832114e70ad4a6f64c8feaeb4c2f4fd84f89cc3",
+        "priorRevision": 1662,
+        "operation": "Remove only this exact appended note using fresh CAS; retain intervening changes."
       }
     }
   ],
