@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1687,
+  "revision": 1688,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -70937,6 +70937,123 @@
         "priorBlob": "61632d1593854fa7d82fb2bcd32e5611cf03dfe8",
         "priorRevision": 1682,
         "operation": "Remove only exact appended note via fresh SHA CAS, preserve all concurrent changes and claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T161850Z",
+      "at": "2026-12-23T16:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ac300188-09b8-8327-92f2-8f21f2a7a335",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "87520ad4a8125fd5e14090b1eaff4d7cd928ace1",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "window": "2026-12-13T00:00:00-06:00 through 2026-12-23T16:18:50Z",
+        "domainsScanned": 5,
+        "matchingOccurrences": 99,
+        "contractMismatches": 0,
+        "contractCheck": "Recursive canonical comparison of complete registered marker JSON (including nested cadence), registered calendar and series/instance IDs and noncancelled status; domain counts 32/35/10/11/11. Current own organizer self and confirmed. No historical completeness claim.",
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T15:23:26Z",
+        "heldLaterSlots": 215,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "rawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "rawHashRecalculated": true,
+        "scope": "Canonical source fetched; current dual-title, Meta authentication and DadX policy sections inspected; Calendar holds and no-writer boundary applied."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": true,
+        "scope": "Guide/catalog and four exact method documents retrieved. No media method-use or independent output review asserted."
+      },
+      "actualPolicyUse": "Original claim retained. Fresh Shared Operations read, revision AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA; original claim reference matches recovery records, not original complete effect journal. No replay, new resource claim, provider mutation, legacy substantive work, Gemini dispatch/login or coordinator invocation. Direct Command endpoint unavailable via web open; canonical GitHub policy fallback read. No native authenticated Gemini browser capability identified in available tools.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5184.083,
+        "duplicateNativeIds": 0,
+        "calendarSearchRequests": 5,
+        "calendarSearchReductionVsPriorInefficientBaseline": "10 to 5, same 99 occurrences, now full nested contract comparison; no billing estimate",
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "resourceWaste": "Initial repository summary emitted 16148 tokens before truncation; required bounded rereads and multiple redundant repository reads. No repeated initial Calendar or failed automation-status queries."
+      },
+      "coordinator": {
+        "nativeRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "completedAt": "2026-12-23T14:11:57.617243Z",
+        "ageMinutesAtCheck": 126.87,
+        "dispatch": "Not invoked: original recovery RECONCILE barrier and prior inline-only activation result; existing native schedule observed twice daily, no modification.",
+        "acknowledgment": "Morning result verified; this note acknowledgment unverified."
+      },
+      "engineering": {
+        "nativeRunId": "33152b83-2054-8324-b091-86012ec081eb",
+        "completedAt": "2026-12-23T15:26:04.509878Z",
+        "reported": "780683 characters reduced to 32 in local type-safe formatting; six local regression checks passed; permanent acceptance/deployment not established.",
+        "evidence": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/c27189250825edd79e614aae09c8b6d05d4351b2"
+      },
+      "analytics": {
+        "nativeRunId": "03ae95c2-40bc-832c-9faf-d5d5e95220f3",
+        "completedAt": "2026-12-23T15:49:13.104345Z",
+        "reported": "Independent role reports enumeration of long instruction string defect; permanent acceptance outstanding; no independent candidate approval claimed."
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "lastReportedNativeCount": "30 ACTIVE, 4 DRAFT from previous checkpoint; not freshly counted on this bounded run",
+        "openingReadiness": "Public listing/checkout/fulfillment and prior funding effect unverified; no new funding request."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "status": "Existing native access/monitoring gaps remain; no outreach or live monitoring claim."
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "proposal": "Highest value: existing Engineering/Analytics review exact compact diagnostic correction and original same-claim journal recovery. Enforce type-safe pre-output summary and use recursive contract comparisons; acceptance requires real run evidence, no competing rollout."
+      },
+      "rollback": {
+        "priorBlob": "87520ad4a8125fd5e14090b1eaff4d7cd928ace1",
+        "priorRevision": 1687,
+        "operation": "Remove only this exact appended note via fresh SHA CAS; preserve all other notes, claims and concurrent changes."
       }
     }
   ],
