@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1624,
+  "revision": 1625,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55781,8 +55781,20 @@
           "eventId": "distribution-checkin-20261223-003700",
           "commit": "0b0e567233a6014b1e2d549f835f22353108fb71",
           "requestBlob": "48cdfc733c5b1914c4892036090aa53ce9d1cf87",
-          "delivery": "PENDING_READBACK",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED_WORKFLOW_AND_PUBLIC_READBACK",
+          "independentActorReview": "PENDING",
+          "workflowRun": 51210259659,
+          "job": 158175133412,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "01663425293ca650000000338214c31",
+          "lastCheckin": "2026-12-23T00:39:22.320Z",
+          "reconciliation": {
+            "readCommit": "073162993dccfe2cecc1e2c8735bfb3a7d8db478",
+            "readJob": 158207105987,
+            "readRev": "016634302fa125d0000000338214c31",
+            "scope": "Actual original event receipt and matching saved session observed, independent actor review pending."
+          }
         },
         "priorBoard": {
           "eventId": "distribution-checkin-20261222-233700",
@@ -55811,6 +55823,30 @@
         "spend": 0
       },
       "nextCondition": "Verify exact board delivery; at eligible community window check actual native binding and source ID; preserve holds."
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-23T01:37:00.000Z": {
+      "state": "RUNNING",
+      "claimId": "distribution-calendar-20261223-013700",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "nativeRunId": "bca25936-237c-832e-a42c-ab35b6f8c765",
+      "claimedAt": "2026-12-23T01:37:05Z",
+      "leaseUntil": "2026-12-23T01:57:05Z",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261222",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-22T00:00:00",
+      "slotStartUtc": "2026-12-23T01:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "841bb73b899e95f941717816f88ca58636076d2b",
+      "scan": {
+        "from": "2026-12-23T00:37:07.000Z",
+        "through": "2026-12-23T01:37:05Z",
+        "complete": true,
+        "instances": 1,
+        "nextPageToken": null
+      },
+      "scope": "Read-only release monitor; no new community window elapsed; preserve all holds and original ownership."
     }
   },
   "dispatches": {
@@ -67517,7 +67553,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-23T00:37:07.000Z",
+    "distribution": "2026-12-23T01:37:05Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-22T13:57:39Z"
