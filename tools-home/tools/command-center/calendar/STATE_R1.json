@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1670,
+  "revision": 1671,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57596,7 +57596,7 @@
       "nextCondition": "Reconcile current check-in receipt; native Page/share control and independent review required; no duplicate execution."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-23T12:47:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "gs05-calendar-20261223-124700",
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
@@ -57625,7 +57625,8 @@
           "facebook",
           "instagram"
         ],
-        "status": "RESERVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1FbOatTn5S47_kpWUgmgIFCmBH9FoQq6pWkZb6bet0ok"
       },
       "boardRead": {
         "commit": "89c7924acbffb191dfdeb20a0d75324e113944b7",
@@ -57635,6 +57636,70 @@
       "methodContext": {
         "libraryVersion": "1.1.0",
         "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "completedAt": "2026-12-23T12:53:59.594Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "instructionPolicy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624"
+      },
+      "sourceReceipt": {
+        "documentId": "1FbOatTn5S47_kpWUgmgIFCmBH9FoQq6pWkZb6bet0ok",
+        "revision": "AIABs58BaHK_ufQ6NYg4x3R7_JpFWrffuFHFfM4fuP_IRKy6QrV1JnuchJILo2ajoWeBfugEYvSQk4c6PTV998DzhUHfUi0jja9Y_rpc_fI",
+        "observedAt": "2026-12-23T12:53:10.343Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T12:53:09.129Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T12:53:10.343Z",
+            "rows": 0,
+            "chars": 149
+          }
+        }
+      },
+      "effects": {
+        "ads": 0,
+        "spending": 0,
+        "publication": 0,
+        "dispatch": 0
+      },
+      "result": "Two current FB/IG Reel provider results empty; private source saved and exact text and sole-owner/direct-parent readback verified. Native ad suspension and tracker intake unverified. Prior Command receipt verified. No active independent improvement candidate or bound production review.",
+      "nextCondition": "Existing engineering/source owners reconcile provider permission/connection and private ingestion receipt; reconcile original coordinator claim without redispatch. No new owner question or duplicate query.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Exact live Calendar instance, CAS claim, current policy/catalog, private native Doc readback; no candidate assigned for independent review.",
+        "publicEvidence": "https://help.metricool.com/access-to-instagram-from-metricool-connection-types-and-differences-kcsrb confirms connection types differ; does not establish current account cause."
+      },
+      "defects": [
+        {
+          "effect": "Oversized diagnostic output truncated twice, including Object.keys on string instructions (98113 characters).",
+          "cause": "Unbounded enumeration of string indices and nested state history.",
+          "correction": "Use typeof checks and fixed scalar projection with output cap; no raw state or instruction keys.",
+          "verification": "Subsequent state and source receipts were projected to bounded fields; no provider query replay.",
+          "prevention": "Before emitting result use explicit scalar allowlist, array cap and string length/slice; never Object.keys on string."
+        }
+      ],
+      "recovery": {
+        "coordinator": "Native last run completed 2026-12-23T02:07:26.861979Z; original 2026-12-16T03:17:58Z RECONCILE remains action-wide barrier. No dispatch."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-124700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptPresent": "gs05-calendar-checkin-20261223-104700"
+      },
+      "rollback": {
+        "claimBaselineBlob": "2448147e3d310760315b9262544b51a7330c4d25",
+        "rule": "Preserve actual receipts; no rollback of source or claims; reconcile original only."
       }
     }
   },
