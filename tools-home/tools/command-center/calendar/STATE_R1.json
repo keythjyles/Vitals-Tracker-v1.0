@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1653,
+  "revision": 1654,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56935,7 +56935,7 @@
       "claimId": "distribution-calendar-20261223-083700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T08:39:22.671Z",
       "leaseUntil": "2026-12-23T08:59:22.671Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -56952,7 +56952,94 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due read-only release monitoring and prior receipt reconciliation; no new community window or provider mutation."
+      "scope": "Due read-only release monitoring and prior receipt reconciliation; no new community window or provider mutation.",
+      "completedAt": "2026-12-23T08:41:32.892Z",
+      "result": "Read-only release monitoring completed. 15 protected drafts/31 destinations held, zero enabled pending; no new community window or native control; no provider effects.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "futureRows": 4,
+        "futureHeldDestinations": 6,
+        "shopifyHeldCaptions": 15,
+        "historicalSchedulerOldLink": "462999086; native state unknown"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar due gate, current approval and release holds, prior receipt reconciliation"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "revision": 270,
+        "observedDefects": [
+          "Instruction string enumerated as individual keys caused output truncation; type check and bounded projection recovered",
+          "No native signed-in Facebook controls; existing issue"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-083700",
+          "commit": "9f707f542902f1d9d0f87acaca11321fa9e72a49",
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-073700",
+          "job": 158399530252,
+          "persisted": true,
+          "readbackVerified": true,
+          "publicReadJob": 158434279979
+        },
+        "currentAuthorityRead": {
+          "commit": "e46b64995021e151b0756faa9e1de8f20a5f1b98",
+          "job": 158434279979,
+          "rev": "0166348e6f6bacc0000000338214c31"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify exact current checkpoint delivery; native signed-in share controls needed. No replay."
     }
   },
   "dispatches": {
@@ -69232,7 +69319,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-23T07:38:49.563Z",
+    "distribution": "2026-12-23T08:37:51Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-22T13:57:39Z"
