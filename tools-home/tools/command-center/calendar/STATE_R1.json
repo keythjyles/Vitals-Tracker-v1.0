@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1631,
+  "revision": 1632,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56038,7 +56038,7 @@
       }
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-23T02:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261223-023700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -56059,7 +56059,93 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due release monitor and 20:00 Central community capability check, including share acknowledgments; no ownership or permission change."
+      "scope": "Due release monitor and 20:00 Central community capability check, including share acknowledgments; no ownership or permission change.",
+      "completedAt": "2026-12-23T02:43:27Z",
+      "result": "Release monitoring completed; 20 Central community pass blocked, no native controls. 15 held drafts/31 destinations, zero enabled pending; no external effects. Prior Command receipt reconciled; current request committed with immutable readback.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-023700",
+          "commit": "fba332b53fccb26c01240a8ffb8684f3364de0d6",
+          "requestBlob": "bf42061ec1899007167012031b922fd19c3d2adc",
+          "delivery": "PENDING",
+          "workflowRun": 51230758102,
+          "independentActorReview": "PENDING",
+          "job": 158243364230,
+          "workflowStatus": "in_progress"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-013700",
+          "readCommit": "15566b6daa50438f9f2010d0d195226dfc858484",
+          "readJob": 158241943089,
+          "rev": "0166343d26c3f7e0000000338214c31",
+          "lastCheckin": "2026-12-23T01:39:03.333Z",
+          "persisted": true,
+          "readbackVerified": true
+        }
+      },
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "igDisabled": true
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null
+      },
+      "shopify": {
+        "adminIdentityVerified": true,
+        "publicVisibility": "UNVERIFIED"
+      },
+      "community": {
+        "window": "2026-12-22/20",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "history": "Not refreshed from native; preserve later original foreground receipts, no current totals extrapolated"
+      },
+      "shareAcknowledgment": {
+        "authority": "GS_FB_SHARE_ACK_20261222",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Actual calendar gate, original receipt, release hold verification"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Calendar search returned blank start/end/description; exact read_event recovered complete contract; retain established retrieval improvement candidate. No native Facebook action binding."
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile exact original board receipt; native binding and actual shares needed; no repeat or schedule restoration."
     }
   },
   "dispatches": {
