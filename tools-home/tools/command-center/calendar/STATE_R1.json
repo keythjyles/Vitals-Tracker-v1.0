@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1678,
+  "revision": 1679,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57927,7 +57927,7 @@
       "actorSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
       "actorAutomationId": "6b0d936a65a48191bdf9d232a41e426e",
       "nativeRunId": "3143821d-ec58-832c-833e-a69725e66e41",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T14:07:00Z",
       "leaseUntil": "2026-12-23T14:27:00Z",
       "providerEventId": "7da3d4c1f0e5474e91a4a5debd431560_20261223T090000Z",
@@ -57944,6 +57944,27 @@
         "complete": true,
         "instances": 5,
         "nextPageToken": null
+      },
+      "completedAt": "2026-12-23T14:09:55.308Z",
+      "result": {
+        "summary": "Daily evaluation executed, 32 continuing active GS limits recorded/readback verified. Current board read and own BLOCKED check-in verified. Original recovery and four other claims remain RECONCILE; no new dispatch or duplicate effects. Latest mail coverage outcome absent, source lifecycle/write fields unavailable; original finite binding renewal unverified. Resource 212 held/5295s per24 checks; engineering 158 held and diagnostic overflow; current analytics worker empty source responses. Distribution held15 drafts/31 destinations/0 enabled. Resource reports Shopify30 active/4 draft; own admin read succeeded, public view unavailable. New dual-title directive applied. No independently reviewed repair available, no provider mutation, spending or canceled-work processing.",
+        "reportRef": "GS-AUTONOMY-REPORT/2026-12-23",
+        "reportCommit": "b5473d60abacb5651003fe4f8aa6f984238aca32",
+        "reportBlob": "5b995c48bfa6d9a631299276fdf9d8bf8d9b8bf8",
+        "boardReadJob": 158647045321,
+        "boardCheckin": {
+          "eventId": "coordinator-checkin-20261223-am-3143821d",
+          "commit": "958ef5070812acd8560892bca1cbfd8769059bbf",
+          "run": 51352183091,
+          "job": 158650499450,
+          "persisted": true,
+          "readbackVerified": true
+        },
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "mailPolicyBlob": "0f72629b1c532439664b9ed1ffe85947da6063aa",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "nextCondition": "Reconcile original execution effects with actual receipts. Independent exact-candidate review of bounded diagnostic projection; do not deploy until accepted. Current mailbox coverage/lifecycle and native controls remain unverified."
       }
     }
   },
@@ -70762,7 +70783,7 @@
     "distribution": "2026-12-23T13:33:03Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
-    "self-evaluation-daily": "2026-12-22T13:57:39Z"
+    "self-evaluation-daily": "2026-12-23T14:02:45Z"
   },
   "pendingDated": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/calendar-signin-followup/2026-12-12T22:26:34.000Z": {
