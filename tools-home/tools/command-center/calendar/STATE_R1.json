@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1659,
+  "revision": 1660,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -69223,6 +69223,107 @@
         "priorBlob": "56a1157539e785397540aecbc3e95697e200e0eb",
         "priorRevision": 1654,
         "operation": "Remove only exact appended note with fresh CAS; preserve intervening writes and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T101902Z",
+      "at": "2026-12-23T10:19:02Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "c69fe402-ced4-8327-bb0f-614b2810e064",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "11b14b10fcea09899c6c756fde1df7bc033dba14",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "currentDayDomainsScanned": 5,
+        "confirmedPrivateContracts": 9,
+        "mismatches": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "latestElapsedSlot": "2026-12-23T09:23:26.000Z",
+        "heldLaterSlots": 209,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "historicalCoverage": "incomplete; no cursor advanced",
+        "searchSummaryMissingDescriptions": 8,
+        "correctedSearchEventsContracts": 9,
+        "avoidableSearchRequests": 5
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "rawUtf8Sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624"
+      },
+      "methods": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "limit": "current guide and four method sources retrieved; no live catalog attestation, no media method use"
+      },
+      "actualPolicyUse": "Original resource and recovery claims preserved. Shared Operations read: nine original-reference/recovery matches; no original effect journal located. No new claim, dispatch, provider mutation, or legacy execution.",
+      "metrics": {
+        "completedRunsInNativeHistory": 24,
+        "totalElapsedSeconds": 5248.131,
+        "duplicateNativeIds": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "searchRequests": 10,
+        "avoidableSearchRequests": 5,
+        "failedAutomationGetRequests": 4,
+        "successfulPeekRequests": 4,
+        "benefit": "search_events returns contract descriptions; 9 verified in five calls. Diagnostic output capped in later reads. Initial discovery and combined fetch truncated; redundant retrieval incurred."
+      },
+      "coordinator": {
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "completedAt": "2026-12-23T02:07:26.861979Z",
+        "dispatch": "not attempted; existing recovery RECONCILE barrier",
+        "delivery": "existing checkpoint route; acknowledgment unverified",
+        "dailyAutonomyReport": "today 09:00Z confirmed Calendar event; actual delivery unverified"
+      },
+      "engineering": {
+        "nativeRunId": "675e1f49-3958-8328-8009-4735145ffd5c",
+        "completedAt": "2026-12-23T09:34:19.322033Z",
+        "reported": "oversized diagnostics recurred; bounded retrieval succeeded; implementation and independent review pending",
+        "source": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/96f0469c3f91a7d11300b56f7074ad93e05bc0c2"
+      },
+      "analytics": {
+        "nativeRunId": "b4fa6f6c-6be0-8330-b344-59e02af6d624",
+        "completedAt": "2026-12-23T09:58:59.770600Z",
+        "reported": "empty FB/IG dataset, repeated excessive diagnostics, independent efficiency review unresolved"
+      },
+      "proposal": "Existing Engineering and Analytics: use verified search_events and peek rather than known lossy/failing routes, enforce compact output before model context, recover original effect journal; independent exact-candidate review before rollout. Do not start competing change.",
+      "limits": "Historical scan incomplete; direct Command endpoint inaccessible; no independent production acceptance; no credit meter. Full provider reads filtered, not proven transfer savings.",
+      "rollback": {
+        "priorBlob": "11b14b10fcea09899c6c756fde1df7bc033dba14",
+        "priorRevision": 1659,
+        "operation": "Remove only exact appended note using fresh CAS; retain intervening changes."
       }
     }
   ],
