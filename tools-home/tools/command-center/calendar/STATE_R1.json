@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1726,
+  "revision": 1727,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -73284,6 +73284,121 @@
         "priorBlob": "053ac8bdd5228040839df6ef17a34f1e941e35c9",
         "priorRevision": 1720,
         "operation": "Remove exact appended note under fresh SHA CAS; preserve concurrent edits and claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T231851Z",
+      "at": "2026-12-23T23:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "55b1c55a-bf58-8323-bd90-6afcbea07eec",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "d345e4b3ebfa2afea53d2efa7e7a74895d6d8c8a",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domainsScanned": 5,
+        "matchingOccurrences": 85,
+        "contractMismatches": 0,
+        "scanRequests": 5,
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T22:23:26Z",
+        "heldLaterSlots": 222,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "rawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "bytes": 99166,
+        "rawHashRecalculated": true
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "bytes": 17197,
+        "rawHashRecalculated": true,
+        "scope": "Current guide/catalog and delivery/thumbnail/narration documents fetched; relevant excerpts reviewed, no media or completed method_use claimed."
+      },
+      "actualPolicyUse": "Public Command endpoint inaccessible via web; canonical repository fallback. All five live domain scans exact semantic contract match; no claim or dispatch because original uncertainty barriers persist. Shared Operations metadata modified time Dec15 05:46:39Z; no redundant full scan for unchanged historical journal. No provider mutation.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5010.987,
+        "calendarSearchRequests": 5,
+        "avoidableCalendarRequests": 0,
+        "priorCalendarRequests": 6,
+        "calendarRequestReductionPercent": 16.6667,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "resourceWaste": "Tool schema discovery 13975 tokens and initial repository projections 13138 tokens before truncation; six state fetches including CAS baseline (approximately 3.83M characters each, not context or billed units), redundant registry reads, one rejected Docs fields selector (modifiedTime) corrected with documentId,title,revisionId. Subsequent compact state projections and five complete Calendar calls succeeded."
+      },
+      "coordinator": {
+        "nativeRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "completedAt": "2026-12-23T14:11:57.617243Z",
+        "dispatch": "Not invoked: unresolved original recovery claim; native last completed over nine hours ago; sanitized note for existing coordinator, actual delivery unverified."
+      },
+      "engineering": {
+        "nativeRunId": "9c480140-5658-8320-b080-3a7840d1f76d",
+        "reported": "Engineering corrected 107 false contract mismatches in its latest actual run; independent review pending. 167 elapsed later engineering intervals held.",
+        "evidence": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/1e7a3920a43866d8e3f18e861bb3479f1ad1d58e"
+      },
+      "analytics": {
+        "nativeRunId": "4fda586a-8434-8328-bc01-15eb753ffb77",
+        "reported": "Prior document formatting defect did not recur, first-write content and ownership verified; oversized diagnostics recurred; tracker ingestion and native advertising suspension unverified. Command delivery pending."
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "lastReportedNativeCount": "30 ACTIVE, 4 DRAFT; not freshly recounted",
+        "priorIndependentEvidence": "Dec14 23:14:19Z 30 distinct public listings, no password gate, order-free checkout reached payment methods; eight Printify listings funding unverified, no full shipping-rate/payment processing test.",
+        "openingReadiness": "Full readiness unverified; preserve existing escalation and original owners."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "status": "Existing escalations preserved; 34 qualified prospects in saved ledger, M4 native coverage incomplete. No new outreach or fresh provider poll under resource barrier."
+      },
+      "improvement": {
+        "activeChange": null,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "proposal": "Existing Engineering correction and original receipt recovery remain priority. Consolidate registry/state reads, compact projections, preserve mandatory fresh CAS/verification; revision-bound negative journal searches, compare actual completed outputs, tool counts and owner interventions. No new rollout, independent acceptance not claimed."
+      },
+      "rollback": {
+        "priorBlob": "d345e4b3ebfa2afea53d2efa7e7a74895d6d8c8a",
+        "priorRevision": 1726,
+        "operation": "Remove exact appended note under fresh SHA CAS; preserve concurrent edits and all original claims."
       }
     }
   ],
