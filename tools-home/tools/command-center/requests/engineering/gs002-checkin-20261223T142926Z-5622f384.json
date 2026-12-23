@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261223T142926Z-5622f384",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual engineering run 5622f384-432c-8324-9dcc-3f2a93ba3157. Calendar ACTIVE; registry blob f94a5f8303f260711a4ed5bab1b7ab037054bfbd; state blob 6bf0a594dc752f21043567f096a275a6227789a2 rev1680. Bounded live scans from earliest per-domain persisted cursors through 14:29:26Z: 81 registered matches in five domains (27/35/7/1/11), zero contract mismatches, complete paging; exact engineering current instance confirmed private and matching. Current slot 14:27Z remains blocked by original Dec16 23:27Z RECONCILE (159 subsequent hourly slots); no new claim or dispatch. Native peek verified current in_progress run; previous check-in gs002-checkin-20261223T132908Z-9e90ff20 persisted/readbackVerified via push job 158624948772. Live Command fallback read job 158665761888 matched this run's exact request; COMMAND authority, instructions exactly equal canonical blob cbfdff05752a4fcf3fee3a0ca748ef2e7965a859; observed policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d; method catalog 1.1.0 read; delivery method applied to distinguish previous receipt from pending current check-in, no media completion claimed. Improvement registry f11997c01def694fb540e6836c79e28433711e60 ACTIVE; state c13f6c72dcdb79482cf54990d2d379be3727e0d8 rev270 activeChange null. Diagnostic output defect reproduced on initial parallel read: 36,124 tokens before truncation due to aggregate output of multiple 19k-character slices. Corrected subsequent retrieval with type checks, counts/selected fields only; no full state/board log dump. Prevention: enforce aggregate output budget, not merely per-file limits; prior reports already track defect. No measured credit savings, independently reviewed repair, deployment, spend, publication, or provider mutation.",
+    "blockers": "Original engineering operation effect journal and claim/native-run correlation unresolved; original coordinator RECONCILE and no active reviewed repair candidate. Current run cannot clear uncertainty based on newer native run status.",
+    "nextAction": "Original owner reconciles exact Dec16 claim/effect journal against provider and native receipts before subsequent claim. Existing independent reviewer/commander to review bounded diagnostic repair; preserve original IDs, no replay. No owner decision needed for this run."
+  }
+}
