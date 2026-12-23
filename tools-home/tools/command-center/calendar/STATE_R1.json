@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1673,
+  "revision": 1674,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57706,7 +57706,7 @@
       "claimId": "distribution-calendar-20261223-123700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T13:34:49.757Z",
       "leaseUntil": "2026-12-23T13:54:49.757Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -57723,7 +57723,94 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due distribution monitoring; existing community gates, all holds preserved"
+      "scope": "Due distribution monitoring; existing community gates, all holds preserved",
+      "result": "Accessible release monitoring completed: all 15 protected drafts remain held across 31 destinations; zero enabled pending. No new community window due as of 07:33 Central. Native signed-in Facebook controls absent; public storefront visibility unverified. No provider mutations.",
+      "observedThroughUtc": "2026-12-23T13:34:49.757Z",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "enabledPending": 0,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "futureRows": 4,
+        "futureHeldDestinations": 6,
+        "shopifyHeldCaptions": 15,
+        "historicalSchedulerOldLink": "462999086; native state unknown"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "historicalCutoff": "2026-12-14 06:31 Central"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar gate, release holds, Shopify-only customer links, current dual-title distinction, exact previous receipt reconciliation"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "No advertised native Facebook/CUA binding; existing issue",
+          "Initial broad tool/registry projection truncated; targeted projections recovered"
+        ],
+        "review": "PENDING; no rollout or independent actor review"
+      },
+      "receipts": {
+        "currentAuthorityRead": {
+          "commit": "239195fcdb81f32781b01030462fad0d4b447fa8",
+          "job": 158626248225,
+          "rev": "016634d213d81e40000000338214c31"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-113700",
+          "job": 158569186048,
+          "persisted": true,
+          "readbackVerified": true,
+          "publicReadJob": 158626248225
+        },
+        "board": {
+          "eventId": "distribution-checkin-20261223-123700",
+          "delivery": "NOT_YET_SUBMITTED",
+          "independentActorReview": "PENDING"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify check-in delivery. Existing engineering native signed-in Page/share control required. Preserve holds; no replay."
     }
   },
   "dispatches": {
