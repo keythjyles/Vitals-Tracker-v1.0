@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1691,
+  "revision": 1692,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58435,7 +58435,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T16:52:51.806Z",
       "leaseUntil": "2026-12-23T17:12:51.806Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -58472,9 +58472,75 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1ORCFwtsq9PdymrBn-bPs3k-eeECN2BgzccaPAFRmyLo"
       },
-      "rollback": "Preserve original claim and reconcile original effects; baseline 15241e6ecac312ef37685a6a853511202df47abe"
+      "rollback": "Preserve original claim and reconcile original effects; baseline 15241e6ecac312ef37685a6a853511202df47abe",
+      "completedAt": "2026-12-23T16:54:17.964Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1ORCFwtsq9PdymrBn-bPs3k-eeECN2BgzccaPAFRmyLo",
+        "revision": "AIABs5-KJ0wQ2Pz20VtSbuxQa8CIDS1G6Atzc63A_BuyNCDgj1c-cZTy-_dpAq0pOk93vtLZUa67uXgz6crxfA7ZuubaqK3Eke9khFzQ5Hw",
+        "observedAt": "2026-12-23T16:53:34.900Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T16:53:33.572Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T16:53:34.900Z",
+            "rows": 0,
+            "chars": 149
+          }
+        }
+      },
+      "timestampQualification": "started is actual collection intent time, not native run start milliseconds",
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "Current FB/IG Reel rows empty, not zero activity. Native Doc exact content and sole owner/direct parent verified. Current Command read and policy/catalog observed; no active improvement or bound production review. Original coordinator recovery RECONCILE barrier remains; no dispatch.",
+      "nextCondition": "Existing source/Engineering owners reconcile empty source and native ad/ingestion verification; no new query or document for this slot. Main guide blob78cccf3cf075be394ae96f183c22c1dda2b9cb41 still documents historical three-platform intake; FB compatibility unverified.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "activeChange": null,
+        "review": "No exact candidate in independent review in observed state; no PASS.",
+        "actualUse": "Verified live Calendar, CAS claim, current Command policy/catalog, private source preservation; prior own check-in receipt present.",
+        "publicEvidence": "https://help.metricool.com/instagram-analytics-shows-no-data-kbmcu; possible sync/authorization causes, no proven account-specific diagnosis."
+      },
+      "defects": [
+        {
+          "effect": "Initial combined discovery and registry/schema diagnostic truncated; later bounded calls succeeded.",
+          "cause": "Broad matching and excessive nested fields rather than fixed scalar projection.",
+          "correction": "Exact-name tool discovery and small scalar projections; do not enumerate strings. Native source query/write/readback handled in one isolate.",
+          "verification": "Claim and actual two provider results plus exact native Doc content and ownership verified; no measured token savings.",
+          "prevention": "Cap output before every emission; use typeof and length for strings and scalar projections for large state."
+        }
+      ],
+      "recovery": {
+        "calendarMatched": 85,
+        "paginationRemaining": 0,
+        "unresolved": "Recovery 2026-12-16T03:17:58Z RECONCILE remains; no dispatch",
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-144700"
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-164700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
