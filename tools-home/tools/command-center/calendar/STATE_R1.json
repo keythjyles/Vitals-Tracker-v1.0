@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1623,
+  "revision": 1624,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -67006,6 +67006,95 @@
         "priorBlob": "07c4cf365c0ad936bfb5d93874ccabdec61cd96a",
         "priorRevision": 1620,
         "operation": "Remove exact own note only under fresh CAS; preserve other changes and claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T011851Z",
+      "at": "2026-12-23T01:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "5c99386b-ed5c-832b-a2bb-437309c38ddc",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "32bd22cc921bb28fb8cd157e0688689ef22a6556",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "registeredInstances": 71,
+        "exactEngineActionRunnerMatches": 71,
+        "correctedReader": "search_events",
+        "incorrectReader": "search returned blank descriptions for 71 registered instances; five initial requests plus one targeted diagnostic were avoidable",
+        "searchCalls": 11,
+        "exactInstanceRead": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261222",
+        "eventVersion": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T00:23:26Z",
+        "heldLaterSlots": 200,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "claimId": "resources-calendar-20261214-c63a6321",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "claimId": "gs002-calendar-20261216-232700-recovery",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "claimId": "turkey-calendar-claim-20261221-224200",
+            "state": "RECONCILE"
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorLastCompleted": "2026-12-22T14:08:48.021880Z",
+        "coordinatorNativeRun": "6a5da910-193c-8326-93cb-503ddd5be64a",
+        "coordinatorEnabled": true,
+        "originalResourceJournal": "Current Shared Operations text matches historical recovery notes only; exact original external-effect journal remains unestablished.",
+        "dispatch": "None; preserve original action-wide reconciliation barriers."
+      },
+      "measurement": {
+        "completedResourceChecks": 24,
+        "totalSeconds": 5255.822,
+        "duplicateNativeIds": 0,
+        "ownerInterventionsRequested": 0,
+        "newSubstantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "actualBilledCredits": null,
+        "independentObservation": "Engineering native run 5313ab15-d368-8328-80c7-140963f930f5 completed 00:26:09Z reported 14 avoidable calls from wrong reader and two oversized diagnostics; this run independently reproduced missing descriptions via search and verified 71 contracts via search_events. No independent repair acceptance."
+      },
+      "policy": {
+        "operatingBlob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "methodsReadmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recalculated": false,
+        "liveBoardHash": null,
+        "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "improvementStateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Read current source methods and applied exact receipt/uncertainty barrier. No media delivery or adoption claim."
+      },
+      "commercial": "Prior coordinator's 30 active/4 draft counts and 34 qualified prospects retained; milestone evidence still lacks fulfillment and live portfolio/discovery coverage. No new native store or outreach test.",
+      "nextHighestValue": "Existing Engineering/coordinator prioritize original journal and finalization recovery. Bind search_events as the correct reader; add regression test for nonempty semantic contract and bounded output, then independently review under existing single-change protocol. GitHub conditional GET guidance verified publicly; current connector lacks conditional header argument, no new service.",
+      "limitations": "Direct Command endpoint not accessible via web. Redundant repository reads; initial diagnostic output truncated; no actual credits measured. No raw SHA256 recalculation. No rollout or external communications.",
+      "route": "Own private checkpoint in existing state for coordinator read; no board writer or acknowledgment claimed.",
+      "rollback": {
+        "priorBlob": "32bd22cc921bb28fb8cd157e0688689ef22a6556",
+        "priorRevision": 1623,
+        "operation": "Remove exact own note only under fresh CAS, preserve concurrent changes and claims."
       }
     }
   ],
