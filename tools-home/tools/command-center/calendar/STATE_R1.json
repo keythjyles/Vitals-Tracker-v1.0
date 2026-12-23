@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1639,
+  "revision": 1640,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -67931,6 +67931,105 @@
         "priorBlob": "0e2a907da72970b6ad04e17711c37cad81c5ffce",
         "priorRevision": 1636,
         "operation": "Remove only exact reference under fresh CAS; retain intervening writes and all original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T051853Z",
+      "at": "2026-12-23T05:18:53Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a90eeb93-7ee8-832b-aeab-e3fffe42913d",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "7a6bf04f45dcd39cb9fc5351e542e9ec0ec08ae8",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "registeredInstances": 74,
+        "checkedEngineActionRunnerPrivateConfirmed": 74,
+        "contractMismatches": 0,
+        "searchCalls": 11,
+        "exactReads": 1,
+        "successfulScanCalls": 5,
+        "avoidableSearchCalls": 6,
+        "windows": "Per-domain earliest current action cursor/activation, through 2026-12-23T05:18:53Z; all five scans no next page. No cursor advance.",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261222",
+        "eventVersion": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T04:23:26Z",
+        "heldLaterSlots": 204,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "claimId": "resources-calendar-20261214-c63a6321",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "claimId": "gs002-calendar-20261216-232700-recovery",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "claimId": "turkey-calendar-claim-20261221-224200",
+            "state": "RECONCILE"
+          }
+        ]
+      },
+      "recovery": {
+        "coordinatorLastCompleted": "2026-12-23T02:07:26.861979Z",
+        "coordinatorNativeRun": "c2c6420d-984c-8332-9634-71673b00d598",
+        "coordinatorEnabled": true,
+        "originalResourceJournal": "Current Shared Operations text returned historical recovery references; complete original effects journal still not established. Original native completion and exact private recovery reference retained in claim. No new dispatch because recovery action also RECONCILE.",
+        "dispatch": "None; direct native get returned HTTP 404, supported peek returned actual status for four existing targets."
+      },
+      "measurement": {
+        "completedResourceChecks": 24,
+        "totalSeconds": 5238,
+        "distinctCompletedRunIds": 24,
+        "duplicateCompletedRunIds": 0,
+        "newSubstantiveDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalCashInitiated": 0,
+        "actualBilledCredits": null,
+        "independentObservation": "Engineering native run bae3852a-b890-8328-9976-8f466a8ec2b1 completed 04:27:17Z independently reports recurring 404 and two oversized diagnostics; coordinator's previous independently validated compact 741-character representation retained. Current run reproduced wrong Calendar search: 74 candidate events, zero contract matches using search; search_events with exact per-domain bounds validated 74/74; six avoidable searches including one diagnostic probe. First batch output was truncated (25,359 tokens), later bounded summaries succeeded. No actual billing measurement."
+      },
+      "policy": {
+        "operatingBlob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "operatingSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "methodsReadmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recalculated": false,
+        "liveBoardHash": null,
+        "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "improvementStateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Applied uncertainty barrier and exact Calendar contract validation. Four method sources and catalog retrieved; no creative/delivery method use claimed. No adoption attestation on behalf of another actor.",
+        "hashBasis": "Unchanged current Git blob IDs tie to prior calculated SHA256 values, not freshly recalculated."
+      },
+      "commercial": {
+        "dadx": "Saved ledger original builder and independent public readback reports 34 total/30 active/4 draft; no fresh native checkout or manufacturing funding verification, no revenue measured. Prior escalation history retained.",
+        "commercial": "Current ledger M1/M3 native access blocked; M4 34 prospects prepared, monitoring coverage incomplete, prior L2 routing recorded. No new commercial action during barrier."
+      },
+      "nextHighestValue": "Engineering/Analytics: standardize description-bearing Calendar search_events and native peek, enforce pre-output diagnostic size caps, recover original effects journal before finalization. Require independent tests of exact receipt/claim preservation, no duplicate actions, bounded output and measured benefit before one controlled rollout; no competing implementation.",
+      "limitations": "Public Command endpoint read unavailable; canonical GitHub fallback used. Redundant GitHub retrieval and first output truncation occurred. Current native get returned 404, peek succeeded. No independent new repair acceptance, coordinator receipt for this note or measured billing.",
+      "route": "Existing private recovery checkpoint for coordinator only; no board writer; acknowledgment not yet established.",
+      "rollback": {
+        "priorBlob": "7a6bf04f45dcd39cb9fc5351e542e9ec0ec08ae8",
+        "priorRevision": 1639,
+        "operation": "Remove only exact reference with fresh CAS; preserve intervening writes and all original claims."
       }
     }
   ],
