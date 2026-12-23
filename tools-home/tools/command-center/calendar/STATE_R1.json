@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1671,
+  "revision": 1672,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -69980,6 +69980,119 @@
         "priorBlob": "04ce52927adf7a9d8b785f59fe5f9db5b0a24f68",
         "priorRevision": 1667,
         "operation": "Remove exact appended note via fresh CAS preserving intervening edits."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T131851Z",
+      "at": "2026-12-23T13:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ca610bde-6d9c-8327-9251-5dd7b57646ac",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "da22c58f651b2a478f66484d33c8c5595ede8f45",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "window": "2026-12-13T00:00:00-06:00 to 2026-12-23T13:18:51Z",
+        "domainsScanned": 5,
+        "matchingOccurrences": 106,
+        "contractCheck": "Registered calendar and parent event ID, engine/action/runner markers, noncancelled; zero mismatches. Own exact instance independently read through read_event; cadence and kind confirmed.",
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "latestElapsedSlot": "2026-12-23T12:23:26Z",
+        "heldLaterSlots": 212,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "rawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "observedChange": "Dec23 dual-title clarification; Dead Men Don’t Speak (Before You Learn the Hard Way / The Hard Way) vs Dead Men Don’t Give Advice (cemetery / phone-call sermon), separate film families. No release authorization."
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "scope": "Current guide and four methods read; delivery evidence rule applied by not claiming media completion or board acknowledgment. No actual media use."
+      },
+      "actualPolicyUse": "Calendar gate and original same-claim barriers preserved. No new resource claim, dispatch, provider mutation or legacy creative work. Shared Operations read; last modified Dec15, original complete effect journal not verified. Direct Command endpoint inaccessible; public search unrelated. No authenticated Gemini browser tool discovered. No retry or new login.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5295.063,
+        "duplicateNativeIds": 0,
+        "ownerInterventionRequests": 0,
+        "substantiveDeliverables": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "calendarSearchRequests": 5,
+        "exactEventReads": 1,
+        "successfulNativePeeks": 4,
+        "resourceWaste": "Broad tool discovery and initial batch output were truncated (19,556 tokens before truncation for batch); redundant repository reads. Subsequent filtered domain search verified all 106 matches with 5 requests, retaining prior 15-to-5 improvement; actual model/billing savings unmeasured."
+      },
+      "coordinator": {
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "completedAt": "2026-12-23T02:07:26.861979Z",
+        "dispatch": "not attempted; original recovery RECONCILE barrier",
+        "acknowledgment": "unverified",
+        "dailyReport": "due occurrence 09:00Z confirmed; actual delivery not verified"
+      },
+      "engineering": {
+        "nativeRunId": "a2c514f1-d554-8324-a574-df835361b912",
+        "completedAt": "2026-12-23T12:28:33.017885Z",
+        "reported": "initial diagnostic exceeded 20,000 tokens; bounded retrieval succeeded, permanent correction and independent review pending",
+        "evidence": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/02c63b5d614d93531dbe2f008e5f2c955610f5d4"
+      },
+      "analytics": {
+        "nativeRunId": "edae5a65-4b3c-832c-98a3-0bae2c0db89f",
+        "completedAt": "2026-12-23T12:55:10.312128Z",
+        "reported": "checkpoint 1671; FB/IG datasets empty not zero activity, repeated oversized diagnostic, tracker ingestion and native advertising suspension unverified; current Command delivery pending"
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "nativeShopifyRead": "34 exact unique products, 30 ACTIVE and 4 DRAFT, no next page; unchanged since previous check",
+        "openingReadiness": "checkout, supplier costs, fulfillment and prior funding effect not verified; no repeat funding request"
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "status": "existing M1/M3 native access blocked, M2 prepared native crop pending, M4 monitoring coverage incomplete; no new escalation/outreach"
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "protocolSha256": "56c40a3da17a9529e8f5667e804ea07fa5f9604cf6092cc17ca285e9b78d0400",
+        "proposal": "Existing Engineering and independent Analytics: enforce output bound before emission; return stable IDs/counts/status and evidence pointers, retain raw response privately. Require actual representative execution, and recover original resource and coordinator effect journals under same claims. No competing rollout. Coordinator has independently reproduced compact representation but actual repair acceptance unverified."
+      },
+      "rollback": {
+        "priorBlob": "da22c58f651b2a478f66484d33c8c5595ede8f45",
+        "priorRevision": 1671,
+        "operation": "Remove only this exact appended note via fresh CAS preserving intervening edits; never roll back unrelated claims."
       }
     }
   ],
