@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1708,
+  "revision": 1709,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59152,7 +59152,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T19:49:41.231Z",
       "leaseUntil": "2026-12-23T20:09:41.231Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -59188,9 +59188,89 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1NAPFSlY11sVq-pml5aBZl-_5wWEgtO3hH2kjkyheLo8"
       },
-      "rollback": "Preserve original claim, reconcile all effects; baseline 66b220703b8983db045545844537dfe77e3e2eae"
+      "rollback": "Preserve original claim, reconcile all effects; baseline 66b220703b8983db045545844537dfe77e3e2eae",
+      "completedAt": "2026-12-23T19:51:38.039Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1NAPFSlY11sVq-pml5aBZl-_5wWEgtO3hH2kjkyheLo8",
+        "revision": "AIABs58TblgqrdvQOHms4cyK4JzWReaGFtb6TVaH1UcppUjLwvqmZBDqh6C8Wjn4OtTw0Rg2wOsB4diJl40RWWCmUUYD84H-KXMuMDjsM9Q",
+        "observedAt": "2026-12-23T19:50:27.867Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T19:50:26.649Z",
+            "rows": 0,
+            "chars": 149,
+            "shape": [
+              "headers",
+              "rows"
+            ]
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T19:50:27.867Z",
+            "rows": 0,
+            "chars": 149,
+            "shape": [
+              "headers",
+              "rows"
+            ]
+          }
+        }
+      },
+      "timestampQualification": "started is actual collection intent, not exact native run start milliseconds",
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "Exact private FB/IG source document verified; both Reel datasets empty, not zero activity. Tracker ingestion and native ad suspension unverified. No active improvement review candidate.",
+      "nextCondition": "Existing source/Engineering owners reconcile FB/IG missing data and actual intake. Native ad status requires supported verified route. No duplicate provider calls for this slot. Coordinator run-state read failed HTTP404; do not dispatch under unknown state.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "review": "No active candidate or proposed/independent-review change; no PASS",
+        "actualUse": "Current live Command snapshot via matching PUSH read, current source instructions, exact Calendar event and CAS claim, source preservation and verified private readback."
+      },
+      "defects": [
+        {
+          "effect": "Initial combined registry output truncated again",
+          "cause": "Oversized aggregate output projections including nested records",
+          "correction": "Bounded scalar projections and exact tool lookups",
+          "verification": "Parsed board logs internally, verified matching path and previous receipt, and verified source Doc without emitting raw data",
+          "prevention": "Never emit unbounded nested objects or multiple long descriptions; cap total output before text."
+        },
+        {
+          "effect": "Coordinator native run status lookup failed",
+          "cause": "Automations.get returned HTTP404 Action not found before invocation",
+          "correction": "No dispatch attempted; run state unknown",
+          "verification": "Actual connector error; no native wake claim",
+          "prevention": "Require successful run-state read and shared CAS reservation before any dispatch"
+        }
+      ],
+      "recovery": {
+        "calendarDomains": 5,
+        "scope": "Current date instances in five domains, own cursor interval covered; other owners' older cursor obligations not advanced",
+        "dispatches": 0,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-184700",
+        "coordinatorRunState": "UNKNOWN_HTTP404"
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-194700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
