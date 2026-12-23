@@ -1,3 +1,12 @@
+## Dual-title film identification — December 23, 2026
+
+GS00-CATALOG-DUAL-TITLES-20261223-B72F613C. Keyth directs that the team use both names together whenever discussing these films, including the board, production, analytics, release planning and asset references, so there is no ambiguity:
+
+- **Dead Men Don’t Speak (Before You Learn the Hard Way / The Hard Way)** — the rearview-mirror/relationships film; production alias **Relationships 1**.
+- **Dead Men Don’t Give Advice (cemetery / phone-call sermon)** — a separate film; the 17.84-second Cymbals R2 master with the headstone and pick-up-the-phone message.
+
+Do not merge the films, interchange their names, change their public titles or treat this clarification as a release authorization. Preserve existing Facebook holds, publication identities, schedules, exact versions, asset history and owners.
+
 ## Meta login number-matching — December 22, 2026
 
 GS-AUTH-META-NOTIFICATION-20261222-A0AF6B74. Keyth confirmed that a Facebook login number-matching challenge was not cleared by the Facebook notification, but the matching Instagram notification did clear it. When Facebook asks for a login approval number, remind Keyth to check his Instagram notifications as well, even when signing in to Facebook. Use only the legitimate first-party matching challenge for the current sign-in; verify the live authenticated state after approval. Do not store or request passwords or one-time codes in project records. This is an observed account-specific workaround rather than a guarantee about future challenges.
