@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1679,
+  "revision": 1680,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -70358,6 +70358,123 @@
         "priorBlob": "da22c58f651b2a478f66484d33c8c5595ede8f45",
         "priorRevision": 1671,
         "operation": "Remove only this exact appended note via fresh CAS preserving intervening edits; never roll back unrelated claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T141851Z",
+      "at": "2026-12-23T14:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "bd1ef89d-a948-8327-9159-cb7b14a9c820",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "4575919a139b3576797c90b457109cf8fb249823",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "window": "2026-12-13T00:00:00-06:00 through 2026-12-23T14:18:51Z",
+        "domainsScanned": 5,
+        "matchingOccurrences": 99,
+        "contractMismatches": 0,
+        "paginationRemaining": 0,
+        "coverage": "99 matches returned by search_events; earlier 106 count not reconciled; no historical coverage or cursor advance claimed. First five search requests lacked full contract metadata; corrected by search_events.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T13:23:26Z",
+        "heldLaterSlots": 213,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "priorBoundRawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "rawHashRecalculated": false
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "priorBoundRawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": false,
+        "scope": "Current guide/catalog and applicable procedure headers retrieved; no media delivery, independent review or live board acknowledgment claimed."
+      },
+      "actualPolicyUse": "Original resource claim preserved. Shared Operations current modified Dec15; exact references are recovery notes, not missing complete original effect journal. No later claim, retry, new dispatch or substantive legacy execution. Public endpoint inaccessible by web tool. Coordinator independently completed new native run; no dispatch needed.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5243.646,
+        "duplicateNativeIds": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "calendarSearchRequests": 10,
+        "avoidableCalendarRequests": 5,
+        "exactEventReads": 1,
+        "successfulNativePeeks": 4,
+        "resourceWaste": "Overbroad tool discovery and initial repository batch emitted truncated outputs (24971 and 27676 tokens reported before truncation); redundant repository reads. Correct search_events returned all 99 matched contracts from five domains; five preceding search requests lacked details. No claimed credit savings."
+      },
+      "coordinator": {
+        "nativeRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "completedAt": "2026-12-23T14:11:57.617243Z",
+        "reported": "Daily evaluation and Command check-in saved at 08:09 CT; 212 held resource slots as of prior check; compact diagnostic acceptance outstanding.",
+        "dispatch": "not attempted; recent completion and original RECONCILE barrier",
+        "acknowledgment": "Prior resource metrics reproduced in coordinator result; this note's acknowledgment unverified."
+      },
+      "engineering": {
+        "nativeRunId": "9e90ff20-6da8-8324-a85e-84e9f870ef47",
+        "completedAt": "2026-12-23T13:32:48.633523Z",
+        "reported": "195387 tokens before truncation; no independently reviewed repair active",
+        "evidence": "ec743708d7bc94182e44fcbc63d1d15b29698ff0"
+      },
+      "analytics": {
+        "nativeRunId": "ae44ceed-4788-832c-9497-aab4d2319cbb",
+        "completedAt": "2026-12-23T13:53:00.035217Z",
+        "reported": "Checkpoint1677; oversized diagnostic recurred; no independent improvement candidate; FB/IG datasets empty and tracker ingestion/native ad status unverified."
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "nativeShopifyRead": "34 unique products, 30 ACTIVE 4 DRAFT, hasNextPage false; unchanged.",
+        "openingReadiness": "Checkout, supplier costs and fulfillment not verified; no duplicate escalation or funding request."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityLedgerBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "status": "Existing milestone gaps persist in ledger; no new outreach or claim of live monitoring."
+      },
+      "improvement": {
+        "revision": 270,
+        "activeChange": null,
+        "proposal": "Existing Engineering and Analytics to enforce typed narrow output before model emission and use exact search_events contract route directly. Recover original same-claim journals; review candidate and test representative execution before rollout. No competing rollout."
+      },
+      "rollback": {
+        "priorBlob": "4575919a139b3576797c90b457109cf8fb249823",
+        "priorRevision": 1679,
+        "operation": "Remove only exact appended note with fresh CAS preserving all intervening writes."
       }
     }
   ],
