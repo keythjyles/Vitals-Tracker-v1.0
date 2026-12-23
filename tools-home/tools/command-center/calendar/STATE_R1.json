@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1625,
+  "revision": 1626,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -55825,7 +55825,7 @@
       "nextCondition": "Verify exact board delivery; at eligible community window check actual native binding and source ID; preserve holds."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-23T01:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261223-013700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -55846,7 +55846,80 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitor; no new community window elapsed; preserve all holds and original ownership."
+      "scope": "Read-only release monitor; no new community window elapsed; preserve all holds and original ownership.",
+      "completedAt": "2026-12-23T01:38:00Z",
+      "result": "Due read-only monitoring completed; same 15 protected drafts/31 held destinations, zero enabled pending, prior board receipt verified, new check-in committed/readback verified, native/community/storefront and independent actor review unresolved. No new community window elapsed.",
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-013700",
+          "commit": "1bc169229ba998753c45fac1e3d4df99cc09a7fc",
+          "requestBlob": "39622098c020b02669636c48a92f6ff1fe8a9c42",
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-003700",
+          "job": 158175133412,
+          "readCommit": "073162993dccfe2cecc1e2c8735bfb3a7d8db478",
+          "readJob": 158207105987,
+          "rev": "016634302fa125d0000000338214c31",
+          "persisted": true,
+          "readbackVerified": true
+        }
+      },
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "igDisabled": true,
+        "shopifyDrafts": 15
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar gate and existing hold/receipt reconciliation"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Public read log uses type not schema; corrected parser found valid receipt.",
+          "Early wake before hourly phase; fresh live recheck recovered due slot."
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify exact new board delivery; retain holds and check native binding at eligible community window."
     }
   },
   "dispatches": {
