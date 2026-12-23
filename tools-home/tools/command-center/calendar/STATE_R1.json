@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1641,
+  "revision": 1642,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56348,8 +56348,16 @@
           "eventId": "distribution-checkin-20261223-043700",
           "commit": "085a90a63fed8e143a0f26e011b5b27a36ae231b",
           "requestBlob": "9cab44dcc899043e6cb9604949050ef80d5cf64f",
-          "delivery": "PENDING_READBACK",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED_WORKFLOW_AND_PUBLIC_READBACK",
+          "independentActorReview": "PENDING",
+          "workflowRun": 51249780593,
+          "job": 158306247458,
+          "persisted": true,
+          "readbackVerified": true,
+          "rev": "0166345c404246b0000000338214c31",
+          "lastCheckin": "2026-12-23T04:45:50.826Z",
+          "separatePublicRead": "VERIFIED",
+          "publicReadJob": 158335464082
         },
         "priorBoard": {
           "eventId": "distribution-checkin-20261223-033333",
@@ -56374,7 +56382,7 @@
       "nextCondition": "Verify exact board receipt; await native control binding and actual source; no repeat of this slot."
     },
     "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-23T05:37:00.000Z": {
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimId": "distribution-calendar-20261223-053700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
@@ -56395,7 +56403,91 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring and prior receipt reconciliation; no new community window, preserve native binding blocker and all holds."
+      "scope": "Read-only release monitoring and prior receipt reconciliation; no new community window, preserve native binding blocker and all holds.",
+      "completedAt": "2026-12-23T05:45:29.074Z",
+      "result": "Due release monitor executed read-only; all 15 protected drafts remain held, no native community access. No external effects.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "futureRows": 4,
+        "futureHeldDestinations": 6,
+        "shopifyHeldCaptions": 15,
+        "historicalSchedulerOldLink": "462999086; native state unknown"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar gate, exact receipt reconciliation, approval and release holds"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Calendar all-day search blanks; exact read recovered",
+          "Broad output truncated; scoped projections recovered",
+          "Native control binding absent; existing engineering issue"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-053700",
+          "commit": "a62facfcaabcddc2acf0f89785ac44bd9758bf7a",
+          "requestBlob": "33844add92e021eee0fbe93597cbcef76948d0d5",
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-043700",
+          "readCommit": "459073ce88edbf6cd59779c129bff989152a49ee",
+          "readJob": 158335464082,
+          "persisted": true,
+          "readbackVerified": true
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify exact current checkpoint receipt; native source/control required; no replay."
     }
   },
   "dispatches": {
