@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1664,
+  "revision": 1665,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57383,7 +57383,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T11:46:57.186Z",
       "leaseUntil": "2026-12-23T12:06:57.186Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -57419,9 +57419,69 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1ErohK8-Q4rba7fIHlLb90mc6bHMHjbPNzt1U390ufMo"
       },
-      "rollback": "Preserve claim and reconcile exact effects before retry."
+      "rollback": "Preserve claim and reconcile exact effects before retry.",
+      "completedAt": "2026-12-23T11:47:58.378Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1ErohK8-Q4rba7fIHlLb90mc6bHMHjbPNzt1U390ufMo",
+        "revision": "AIABs58sv6tQSlNFwQv4Xd4yAwstL6JRWDMCTFPD1Wjc4w0wUX3A__qTEpeoslWywvcb6bZTd0zize_okc3srJe1xpzzFRreGiNJwOqq5pE",
+        "observedAt": "2026-12-23T11:47:23.233Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T11:47:21.657Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T11:47:23.233Z",
+            "rows": 0,
+            "chars": 149
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Two current FB/IG Reel responses empty; exact private native document text and sole-owner/direct-parent permissions verified. No tracker ingestion or native ad-stop evidence; no bound production review or active improvement candidate.",
+      "nextCondition": "Existing analytics source owner reconciles account binding and tracker intake. Preserve unresolved recovery claim and independent polling-efficiency review; do not repeat this slot.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Live Calendar exact instance, CAS claim and actual Command policy/catalog read, exact private source readback. No independent candidate.",
+        "publicEvidence": "https://help.metricool.com/instagram-analytics-shows-no-data-kbmcu; per-network nightly sync does not establish account-specific cause."
+      },
+      "defects": [
+        {
+          "effect": "Initial calendar and tool-schema diagnostics truncated.",
+          "cause": "Emitted broad nested registry/state and multiple complete tool descriptions together.",
+          "correction": "Project only action-specific scalar fields; cap serialized diagnostics; retain private raw responses within one isolate.",
+          "verification": "Two provider responses and exact document readback succeeded; no measured cost reduction.",
+          "prevention": "Hard cap each tool output before emitting, never whole state or nested reservations."
+        }
+      ],
+      "recovery": {
+        "dispatch": "Withheld due to existing recovery RECONCILE occurrence; no identity takeover."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-104700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptPresent": "gs05-calendar-checkin-20261223-094700"
+      }
     }
   },
   "dispatches": {
