@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1702,
+  "revision": 1703,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -58899,7 +58899,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T18:50:26.756Z",
       "leaseUntil": "2026-12-23T19:10:26.756Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -58935,9 +58935,81 @@
           "facebook",
           "instagram"
         ],
-        "status": "PREPARED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1jckVOdDoHv68ygWsA-uOJvlr0wKHpGusux-HGBhatrY"
       },
-      "rollback": "Preserve same claim and reconcile any original external effect; baseline f852d4af02da191fc5a11815433aff7c93ede01e"
+      "rollback": "Preserve same claim and reconcile any original external effect; baseline f852d4af02da191fc5a11815433aff7c93ede01e",
+      "completedAt": "2026-12-23T18:51:21.269Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1jckVOdDoHv68ygWsA-uOJvlr0wKHpGusux-HGBhatrY",
+        "revision": "AIABs5-_CFaGlWrWtgvKfXzqoFJPJtC24zhKMV-bVbDDZkTIvmDdaNYjwLAhzoEtQJgTOeabn3o8cKZdN681-z5i0nl00eA6UYfDGlATBfI",
+        "observedAt": "2026-12-23T18:51:16.033Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T18:51:15.296Z",
+            "rows": 0,
+            "chars": 149,
+            "shape": [
+              "headers",
+              "rows"
+            ]
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T18:51:16.033Z",
+            "rows": 0,
+            "chars": 149,
+            "shape": [
+              "headers",
+              "rows"
+            ]
+          }
+        }
+      },
+      "timestampQualification": "started is actual collection intent time; not native run start milliseconds",
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "FB/IG Reel source preserved; provider rows as returned, not inferred zero activity. Tracker ingestion and native ad suspension unverified. No active improvement candidate.",
+      "nextCondition": "Existing source/Engineering owners reconcile empty source and intake compatibility; native ad state requires supported verified route; no duplicate queries or document for slot.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "review": "No active independent candidate; no PASS",
+        "actualUse": "Live calendar scan; CAS claim; current policy and method context observed; source preservation attempted and independently checked."
+      },
+      "defects": [
+        {
+          "effect": "Combined discovery/registry output truncated before bounded projections.",
+          "cause": "Large nested registries and multiple descriptions emitted together.",
+          "correction": "Exact tool names and bounded scalar projections; raw source kept inside one isolate.",
+          "verification": "Subsequent calendar/board and private source readbacks parsed without raw diagnostic emission.",
+          "prevention": "Limit total text output before each emission; never enumerate long instruction strings."
+        }
+      ],
+      "recovery": {
+        "calendarDomains": 5,
+        "paginationRemaining": 0,
+        "dispatches": 0,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-174700"
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-184700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
