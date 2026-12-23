@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1651,
+  "revision": 1652,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -68697,6 +68697,97 @@
         "priorRevision": 1646,
         "operation": "Remove only exact note reference with fresh CAS; retain intervening writes and all original claims."
       }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T081852Z",
+      "at": "2026-12-23T08:18:52Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "0fffc7b1-8f1c-832b-9c5d-b49c7d553adf",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "78e08cf0688913085a77f05345cbfcbb1b1aa8c2",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "currentDayDomainsScanned": 5,
+        "confirmedPrivateContracts": 7,
+        "mismatches": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "etag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T07:23:26.000Z",
+        "heldLaterSlots": 207,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "historicalCoverage": "not completed; no cursor advanced",
+        "searchSummaryMissingDescriptions": 7,
+        "batchReadbackRestored": 7
+      },
+      "policy": {
+        "blob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "rawUtf8Sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624"
+      },
+      "methods": {
+        "libraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "rawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "previousCanonicalReportedSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "limit": "Raw file hash not asserted as live canonical catalog hash; live public endpoint inaccessible. Four exact method files fetched, no media method completion claimed."
+      },
+      "actualPolicyUse": "Original uncertain claim preserved; no new slot, dispatch, publishing, spend, email or schedule effect. Private register searched original run marker; recovery notes only, original journal remains missing.",
+      "metrics": {
+        "completedRuns": 24,
+        "elapsedSeconds": 5195.992,
+        "duplicateNativeIds": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN"
+      },
+      "coordinator": {
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "completedAt": "2026-12-23T02:07:26.861979Z",
+        "dispatch": "not attempted; existing action-wide RECONCILE barrier",
+        "delivery": "existing checkpoint route, acknowledgment pending"
+      },
+      "engineering": {
+        "nativeRunId": "fd747fa0-4dc8-8328-81cf-ee252938c8d2",
+        "reportedBeforeChars": 773795,
+        "reportedAfterChars": 32,
+        "reportedTestsPassed": 5,
+        "reportedTestsTotal": 5,
+        "independentReview": "PENDING",
+        "productionImplementation": "UNVERIFIED",
+        "source": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/ae5396bdd77924a8c80544cb20e0915eee99a6de"
+      },
+      "proposal": "Existing Engineering owns the locally tested compact diagnostic; Analytics independently reviews exact candidate and verifies preservation of uncertainty and error evidence before one controlled rollout. Existing coordinator reconciles original effect journals; no competing implementation.",
+      "limits": "Redundant connector retrieval and output truncation in discovery/initial batch; filtered later reads; no historical full scan or live board attestation; no provider billing claim.",
+      "rollback": "Retain exact previous state blob 78e08cf0688913085a77f05345cbfcbb1b1aa8c2; checkpoint-only append, no policy or prior claim edits."
     }
   ],
   "targetDispatches": {
