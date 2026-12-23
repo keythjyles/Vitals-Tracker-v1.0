@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1732,
+  "revision": 1733,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60052,7 +60052,7 @@
           }
         }
       },
-      "timestampQualification": "Collection claim timestamp used; native automation get HTTP404, exact native start not obtained.",
+      "timestampQualification": "Actual collection claim timestamp used in immutable source title/envelope; subsequent exact peek recovered native start 2026-12-23T23:50:38.657954Z. Source may already be imported; preserve exact existing document, no duplicate or blind rewrite.",
       "effects": {
         "analyticsQueries": 2,
         "documentCreates": 1,
@@ -60086,6 +60086,20 @@
           "correction": "Used actual collection claim timestamp and qualified it; no dispatch.",
           "verification": "Observed HTTP404; no guessed native run ID.",
           "prevention": "Keep native timestamp unavailable separate from collection timestamp."
+        },
+        {
+          "effect": "Source title/envelope uses claim time instead of native run start",
+          "cause": "Native get returned HTTP404; supported exact peek was invoked after save",
+          "correction": "Actual run ID/start recorded in this receipt, no replacement or repeat provider query",
+          "verification": "Native peek returned current in_progress run and exact start",
+          "prevention": "Use supported exact-ID peek before claim and source creation; if unavailable preserve precise qualification."
+        },
+        {
+          "effect": "Potential FB intake compatibility gap is source-code evidenced",
+          "cause": "Main MCP_INGESTION guide 78cccf3cf075be394ae96f183c22c1dda2b9cb41 and converter d30eca028eaba53189d9d444b5ee7cbea5d4f68f document/accept only IG/TikTok/YouTube; no Facebook row handling in this converter",
+          "correction": "Route exact source-code evidence to Engineering; no unsupported production modification",
+          "verification": "Current main file content read; actual deployed intake path/receipt remains unverified",
+          "prevention": "Require exact FB envelope parser/adapter and real ingestion receipt before declaring coverage."
         }
       ],
       "recovery": {
@@ -60094,12 +60108,17 @@
         "contractMismatches": 0,
         "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-224700",
         "coordinatorReservation": "COMPLETE_INLINE",
-        "dispatches": 0
+        "dispatches": 0,
+        "coordinatorRunState": "completed via exact peek",
+        "coordinatorLastRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "originalBarrier": "RECONCILE"
       },
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261223-234700",
         "delivery": "NOT_SUBMITTED"
-      }
+      },
+      "nativeRunId": "232048b5-e070-8328-8fc0-51c5e6b75d60",
+      "nativeRunStartedAt": "2026-12-23T23:50:38.657954Z"
     }
   },
   "dispatches": {
