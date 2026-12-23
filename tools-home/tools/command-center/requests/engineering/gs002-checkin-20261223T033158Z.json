@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261223T033158Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native run 754b797d-d310-8328-ad5a-4a04f2ecb407 started 2026-12-23T03:31:57Z. ACTIVE Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd; README 45fb83ccb2a450493e40ef4bb923e3906172db58; state 9a3511b820a49a5e2578b60ea916c638f164d2e1. Five live domain searches from earliest applicable persisted action cursors through 03:31:58Z, 74 registered occurrences, zero checked engine/action/runner/status mismatches, zero unknown, all pages exhausted. Engineering confirmed instance be1be9bdf9ab4db8af9023c549e35fb2_20261222 etag 3594233528139198; 03:27Z elapsed but original 2026-12-16T23:27Z RECONCILE prevents claim. Coordinator native completed, original RECONCILE retained, no dispatch. Current Command read job 158269499416, rev 01663441bd969c40000000338214c31; instructions exact match repository, policy SHA256 6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624; methods catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514, current method files fetched; actual use: preserve receipt/effect boundaries, prior checkin gs002-checkin-20261223T022317Z job 158234259499 persisted/readbackVerified and own saved lastCheckin 02:26:42.120Z. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, state c13f6c72dcdb79482cf54990d2d379be3727e0d8 activeChange null. Shared operations doc read succeeded; bounded original-date GS002 commit search returned no matches, not proof of absent effects. No authorized repair candidate. Public Render status operational; project-specific metric freshness not verified. Self-review: two broad diagnostic projections truncated (one 10296 tokens, another 22114); avoid raw nested samples, use field allowlists and hard output bounds before tool emission. Corrected five-domain scan used exactly five calls; native get 404, peek returned actual run evidence. No measured savings. No publishing, email, deployment, dispatch, spending, source or schedule changes.",
+    "blockers": "Original effect journal and claim/native-run correlation missing; coordinator recovery RECONCILE; no active independently reviewed engineering repair candidate.",
+    "nextAction": "Retain original occurrence and no-replay barrier. Reconcile original operation journal and exact native/provider receipts before any new claim. Commander/independent reviewer to evaluate exact bounded diagnostic output guard; no self-approved rollout. No owner action requested."
+  }
+}
