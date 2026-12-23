@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1723,
+  "revision": 1724,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59730,8 +59730,13 @@
           "requestReadback": true,
           "workflowRunId": 51455626291,
           "job": 159007935137,
-          "delivery": "PENDING_READBACK",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED",
+          "independentActorReview": "PENDING",
+          "persisted": true,
+          "readbackVerified": true,
+          "boardRev": "0166354cb6ce4cc0000000338214c31",
+          "lastCheckin": "2026-12-23T22:41:39.223Z",
+          "postAttempts": 1
         }
       },
       "effects": {
@@ -59744,7 +59749,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Reconcile current exact checkin job logs without resubmitting; preserve existing coordinator RECONCILE and native binding issue."
+      "nextCondition": "Current checkin delivery verified. Independent review pending; preserve existing coordinator RECONCILE and native binding issue."
     }
   },
   "dispatches": {
