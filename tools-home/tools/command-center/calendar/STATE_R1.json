@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1716,
+  "revision": 1717,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59397,7 +59397,7 @@
       "claimId": "distribution-calendar-20261223-213700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T21:41:00.000Z",
       "leaseUntil": "2026-12-23T22:01:00.000Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -59414,7 +59414,93 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Read-only release monitoring; no new community window; native capability inspection. Preserve all holds."
+      "scope": "Read-only release monitoring; no new community window; native capability inspection. Preserve all holds.",
+      "completedAt": "2026-12-23T21:43:00.000Z",
+      "result": "Fresh accessible release monitoring: 15 protected drafts/31 pending destinations disabled; zero enabled pending. Four published rows preserved. All held captions retain Shopify link. No new community window. Native Facebook/CUA not advertised; public Page inaccessible. No provider mutations. Previous board check-in verified, current request saved/readback; delivery pending.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "enabledPending": 0,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "shopifyHeldCaptions": 15,
+        "publishedRowsPreserved": 4,
+        "from": "2026-12-12",
+        "to": "2027-01-31"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0,
+        "scope": "FB/IG pending"
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "priorWindow": "2026-12-23/12",
+        "nativeControl": "UNAVAILABLE"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "policy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Live Command authority, Calendar gate and exact held queue/approval reconciliation"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Existing native FB binding gap; no CUA advertised",
+          "Public board read inaccessible, GitHub fallback succeeded",
+          "Output projection exceeded limit; later use bounded explicit fields"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "currentAuthorityRead": {
+          "commit": "3058f38c0b4c47fb64a0dcf83ffca487d3ae130b",
+          "job": 158970351967,
+          "rev": "0166353d2ab34a70000000338214c31"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-203700",
+          "receiptFound": true
+        },
+        "board": {
+          "eventId": "distribution-checkin-20261223-213700",
+          "commit": "79d9931c3996b7c7635ef934a7e9f33809793e46",
+          "requestBlob": "8ff6337a5939a007fcdbedf79d1df6e3215c068e",
+          "workflowRunId": 51444999039,
+          "requestReadback": true,
+          "delivery": "PENDING",
+          "independentActorReview": "PENDING"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile same current board delivery; existing Engineering native-control blocker; preserve recovery RECONCILE."
     }
   },
   "dispatches": {
@@ -73146,7 +73232,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-23T20:38:47Z",
+    "distribution": "2026-12-23T21:39:39Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-23T14:02:45Z"
