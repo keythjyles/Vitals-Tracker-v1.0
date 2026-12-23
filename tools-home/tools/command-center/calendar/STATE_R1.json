@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1658,
+  "revision": 1659,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57158,7 +57158,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T09:54:36.652Z",
       "leaseUntil": "2026-12-23T10:14:36.652Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -57196,9 +57196,75 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT_SAVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1YFvlgCqFnsqF9mSHs46r8kSbID_iWbfEvuCImUs-42c"
       },
-      "rollback": "Preserve original claim and reconcile exact provider effects before retry."
+      "rollback": "Preserve original claim and reconcile exact provider effects before retry.",
+      "completedAt": "2026-12-23T09:56:47.964Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1YFvlgCqFnsqF9mSHs46r8kSbID_iWbfEvuCImUs-42c",
+        "revision": "AIABs59MlVdz2MpWaACquStWC8ib5KMNDnrVzImttAl1fJDaiw0hWyUoQjAbpQ4_IFxZC0xqeGheq9ORxNsSbscYQgGsRl_N0ZRL70MzEhc",
+        "observedAt": "2026-12-23T09:55:57.996Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T09:55:55.934Z",
+            "chars": 149,
+            "rows": 0
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T09:55:57.996Z",
+            "chars": 149,
+            "rows": 0
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "Current FB/IG Reel responses empty; exact private native source text, direct parent and sole owner verified. Activity unknown. Tracker ingestion and native advertising stop unverified. No active improvement change or production work bound to this reviewer. Prior board receipt present; no false PASS.",
+      "nextCondition": "Existing source owner reconcile account binding and native intake; independent polling proposal remains pending; no schedule change. Original recovery RECONCILE remains protected.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "methodCatalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "actualUse": "Current policy/catalog observed in matching PUSH job; live Calendar and CAS claim; exact private source preservation. No eligible independent candidate; no PASS.",
+        "publicEvidence": "https://help.metricool.com/instagram-analytics-shows-no-data-kbmcu current Dec23: nightly independent sync, date range, connection type, permissions and history limits; no account-specific diagnosis."
+      },
+      "defects": [
+        {
+          "effect": "Initial broad combined diagnostic output truncated twice, requiring bounded retrieval.",
+          "cause": "Large nested state and repeated history emitted without hard output cap.",
+          "correction": "Use specific scalar projections and bounded diagnostic emissions; retain exact source in single isolate.",
+          "verification": "Actual matching board job and exact private native document readback succeeded; no billing savings measured.",
+          "prevention": "Never emit raw state/whole registry; hard cap serialized diagnostic text before output."
+        }
+      ],
+      "recovery": {
+        "coordinatorStatusRead": "PEEK_SUCCESS",
+        "coordinatorEnabled": true,
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "nativeRunStatus": "completed",
+        "dispatch": "Withheld due original recovery RECONCILE barrier."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-094700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptPresent": "gs05-health-checkin-20261223-084505"
+      }
     }
   },
   "dispatches": {
