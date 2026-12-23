@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1725,
+  "revision": 1726,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59757,7 +59757,7 @@
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "4fda586a-8434-8328-bc01-15eb753ffb77",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T22:51:08.505Z",
       "leaseUntil": "2026-12-23T23:11:08.505Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -59798,9 +59798,76 @@
           "facebook",
           "instagram"
         ],
-        "status": "RESERVED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "19Ec9HvB4aTf8dOovictXwTX9T2jKe9j4tP7azTSFoaY"
       },
-      "rollback": "Preserve claim; reconcile effects; prior blob 0f693ed297cb04298be4c88a45f398247ecf9d8f"
+      "rollback": "Preserve claim; reconcile effects; prior blob 0f693ed297cb04298be4c88a45f398247ecf9d8f",
+      "completedAt": "2026-12-23T22:52:22.213Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "19Ec9HvB4aTf8dOovictXwTX9T2jKe9j4tP7azTSFoaY",
+        "revision": "AIABs5-AF-fTovowwLVQf5Hiul0iepBGWbZYVpZKqFA7eHgQVqe2gYgf-UHutSHvkKMX_iiIHAOHHmpzIhsKWTGXpb7IU4n0KOHW246gArM",
+        "observedAt": "2026-12-23T22:51:36.295Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-23T22:51:34.621Z"
+          },
+          "instagram": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-23T22:51:36.295Z"
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "FB/IG Reel responses empty, not zero activity. One native document write and exact text/sole-owner readback successful; prior double wrapping avoided. Ingestion and native ad suspension unverified. No active improvement review candidate. Coordinator last run completed but original RECONCILE barrier persists; no dispatch.",
+      "nextCondition": "Existing source and Engineering owners reconcile empty datasets and private intake receipt; original coordinator journal must be reconciled before dispatch. Native ad status requires supported verified access. No repeated query or document creation for this slot.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "review": "No active change; no PASS",
+        "actualUse": "Current Command read, live Calendar contract, own CAS claim and private exact readback. Prior envelope double-wrap prevention observed: first write exact, no correction write."
+      },
+      "defects": [
+        {
+          "effect": "Initial discovery and combined state diagnostics exceeded output cap again.",
+          "cause": "Emitting multiple full descriptions and nested states",
+          "correction": "Exact name lookup and bounded scalar projections",
+          "verification": "85 matching instances in five domain requests, zero mismatches; own board snapshot parsed without emitting full bodies",
+          "prevention": "Project scalar fields and cap aggregate output before emitting; never enumerate strings or nested reservation history."
+        }
+      ],
+      "recovery": {
+        "calendarDomains": 5,
+        "matchingOccurrences": 85,
+        "contractMismatches": 0,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-204700",
+        "coordinatorRunState": "completed",
+        "coordinatorLastRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "originalBarrier": "RECONCILE",
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-224700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
