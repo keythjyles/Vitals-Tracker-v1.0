@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1656,
+  "revision": 1657,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -57045,7 +57045,7 @@
       "claimId": "distribution-calendar-20261223-093700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T09:37:41Z",
       "leaseUntil": "2026-12-23T09:57:41Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -57062,7 +57062,96 @@
         "instances": 1,
         "nextPageToken": null
       },
-      "scope": "Due release monitor; read-only queue reconciliation, existing community gate, preserve all holds."
+      "scope": "Due release monitor; read-only queue reconciliation, existing community gate, preserve all holds.",
+      "completedAt": "2026-12-23T09:39:38Z",
+      "result": "Due release monitoring complete for accessible queues; no enabled pending release, no new community window; native Facebook controls absent.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "enabledPending": 0,
+        "futureRows": 4,
+        "futureHeldDestinations": 6,
+        "shopifyHeldCaptions": 15,
+        "historicalSchedulerOldLink": "462999086; native state unknown"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "status": "NO_NEW_WINDOW",
+        "nativeControl": "UNAVAILABLE",
+        "sourceLedger": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e"
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "shopify": {
+        "publicVisibility": "UNVERIFIED"
+      },
+      "policy": {
+        "sha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Calendar and release gates, exact receipt verification"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "revision": 270,
+        "observedDefects": [
+          "Calendar all-day search blank description; exact read_event recovers",
+          "No native signed-in Facebook controls; existing issue",
+          "Recovery RECONCILE barrier retained"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "board": {
+          "eventId": "distribution-checkin-20261223-093700",
+          "commit": "cbc00da131ddc33e84aa5f6eeb0a7c824b0a7927",
+          "requestBlob": "6972bdb067acb89cf28de6803eac785bfa90fb2b",
+          "delivery": "PENDING_READBACK",
+          "independentActorReview": "PENDING"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261223-083700",
+          "job": 158435654346,
+          "persisted": true,
+          "readbackVerified": true,
+          "publicReadJob": 158471384798
+        },
+        "currentAuthorityRead": {
+          "commit": "65cc1435ca673f3637bb9a4ef1e292074f384f20",
+          "job": 158471384798,
+          "rev": "0166349cc09ddbb0000000338214c31"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Reconcile exact check-in delivery and independent review; native share control needed. No replay."
     }
   },
   "dispatches": {
