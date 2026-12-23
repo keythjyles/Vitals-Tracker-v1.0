@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1731,
+  "revision": 1732,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59987,7 +59987,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T23:53:18.218Z",
       "leaseUntil": "2026-12-24T00:13:18.218Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -60025,9 +60025,81 @@
           "facebook",
           "instagram"
         ],
-        "status": "PREPARED"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1cLmZA84Gda320xTYReesY50ym0lV7ej96AssUGjZPec"
       },
-      "rollback": "Preserve original claim; reconcile actual effects before any retry; baseline e96d8f97f05afe4638a4896697f6b4a4253862cc"
+      "rollback": "Preserve original claim; reconcile actual effects before any retry; baseline e96d8f97f05afe4638a4896697f6b4a4253862cc",
+      "completedAt": "2026-12-23T23:54:24.014Z",
+      "sourceReceipt": {
+        "documentId": "1cLmZA84Gda320xTYReesY50ym0lV7ej96AssUGjZPec",
+        "revision": "AIABs5-T701KiDM2sv-xDjYAiWYVaEGJqoE-MgotuH0OwvYlZ7AwU9zARKs1dNbhzbjqEJs4Rt4zDUWJfP2AZtteUs-sLODJ_Z7SZGclo1k",
+        "observedAt": "2026-12-23T23:53:53.031Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-23T23:53:51.441Z"
+          },
+          "instagram": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-23T23:53:53.031Z"
+          }
+        }
+      },
+      "timestampQualification": "Collection claim timestamp used; native automation get HTTP404, exact native start not obtained.",
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "Exact private FB/IG Reel envelope saved on first write; both responses empty, not zero activity. Tracker ingestion and native ad suspension unverified. No active improvement candidate.",
+      "nextCondition": "Existing source/Engineering owners reconcile empty source and private intake; verify ad suspension using supported native access. Preserve original coordinator dispatch uncertainty.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "review": "No active candidate; no PASS",
+        "actualUse": "Live Calendar contract, own CAS claim, actual board policy/catalog, exact private source preservation; previous double-wrap defect avoided."
+      },
+      "defects": [
+        {
+          "effect": "Initial aggregate discovery output truncated.",
+          "cause": "Multiple full tool descriptions and registry prefixes emitted together.",
+          "correction": "Bounded scalar projections and exact tool names.",
+          "verification": "Live scan and board log parsed; source first-write exact readback.",
+          "prevention": "Cap aggregate output; never emit nested state or long instruction strings."
+        },
+        {
+          "effect": "Native own automation get returned HTTP404.",
+          "cause": "Connector action unavailable before invocation.",
+          "correction": "Used actual collection claim timestamp and qualified it; no dispatch.",
+          "verification": "Observed HTTP404; no guessed native run ID.",
+          "prevention": "Keep native timestamp unavailable separate from collection timestamp."
+        }
+      ],
+      "recovery": {
+        "calendarDomains": 5,
+        "matchingOccurrences": 7,
+        "contractMismatches": 0,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261223-224700",
+        "coordinatorReservation": "COMPLETE_INLINE",
+        "dispatches": 0
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-234700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
