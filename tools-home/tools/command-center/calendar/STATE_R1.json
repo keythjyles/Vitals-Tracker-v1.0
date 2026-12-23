@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1645,
+  "revision": 1646,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -56607,7 +56607,7 @@
       "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
       "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-23T06:52:39.534Z",
       "leaseUntil": "2026-12-23T07:12:39.534Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -56642,9 +56642,74 @@
           "facebook",
           "instagram"
         ],
-        "status": "INTENT"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1fqF9P4EzXDMOnV04PVVGUxJR71938g_0Eu93O7ynhd8"
       },
-      "rollback": "Preserve claim and reconcile exact effects before retry."
+      "rollback": "Preserve claim and reconcile exact effects before retry.",
+      "completedAt": "2026-12-23T06:53:52.642Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1fqF9P4EzXDMOnV04PVVGUxJR71938g_0Eu93O7ynhd8",
+        "revision": "AIABs5_hH0UA46mD0wRSs7wcq-aHWA2vIVTRevdbKoG3L29FXCtVptODVAtVrWS4GuLyG9mfSrKST9muDjjXK3yPfDt9ulsUZH8s-B0uufg",
+        "observedAt": "2026-12-23T06:53:05.719Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "writeAcknowledged": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "retrievedAtUtc": "2026-12-23T06:53:04.480Z",
+            "rows": 0,
+            "chars": 149
+          },
+          "instagram": {
+            "retrievedAtUtc": "2026-12-23T06:53:05.719Z",
+            "rows": 0,
+            "chars": 149
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0
+      },
+      "result": "FB/IG Reel datasets returned zero rows; activity unknown. Exact source private native Docs preservation verified. Prior Command receipt present and lastCheckin advanced; independent delivery flags not inspected. No assigned production review or active improvement candidate; no PASS.",
+      "nextCondition": "Existing source owner to reconcile account binding and intake; independent source-health/polling proposal pending; native ad-stop verification remains unavailable. Preserve original recovery barrier.",
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Calendar exact live instance and fresh CAS claim; matching Command PUSH read with current policy/catalog; 2 provider queries and exact private native Docs readback; no independent candidate or implementation.",
+        "publicEvidence": "https://help.metricool.com/instagram-analytics-shows-no-data-kbmcu current Dec23 confirms per-network independent nightly 24-hour synchronization. No account disconnection or permission renewal authorized."
+      },
+      "defects": [
+        {
+          "effect": "Combined diagnostic result truncated twice; second oversized output exceeded 190000 estimated tokens.",
+          "cause": "Enumerated keys of large instruction string; combined nested registry outputs exceeded budget.",
+          "correction": "Use explicit scalar fields and length, not Object.keys on strings; cap serialized result before emitting.",
+          "verification": "Source capture exact and privacy verified; compact board and coordinator outputs succeeded earlier this run. No measured billing savings.",
+          "prevention": "Check type before key enumeration; hard cap serialized diagnostic output."
+        }
+      ],
+      "recovery": {
+        "coordinatorStatusRead": "PEEK_SUCCESS",
+        "coordinatorEnabled": true,
+        "nativeRunId": "c2c6420d-984c-8332-9634-71673b00d598",
+        "nativeRunStatus": "completed",
+        "dispatch": "Withheld due original recovery RECONCILE barrier."
+      },
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261223-064700",
+        "delivery": "NOT_SUBMITTED",
+        "priorReceiptPresent": "gs05-calendar-checkin-20261223-054700"
+      }
     }
   },
   "dispatches": {
