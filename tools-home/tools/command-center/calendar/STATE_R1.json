@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1646,
+  "revision": 1647,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -68368,6 +68368,114 @@
         "priorBlob": "7a6bf04f45dcd39cb9fc5351e542e9ec0ec08ae8",
         "priorRevision": 1639,
         "operation": "Remove only exact reference with fresh CAS; preserve intervening writes and all original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T071851Z",
+      "at": "2026-12-23T07:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "8a045eb2-bfa8-832b-8c1a-7d7389a6a8a1",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "a8de2b4dfff5fdd6f6ce3927d5524710d22b7985",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "engineStatus": "ACTIVE",
+        "summaryScan": {
+          "window": "2026-12-13T00:00:00Z–2026-12-23T07:18:51Z",
+          "registeredMatches": 106,
+          "searchCalls": 5,
+          "descriptionContractsNotVerified": 106
+        },
+        "exactReadback": {
+          "window": "2026-12-23T06:00:00Z–2026-12-23T07:18:51Z",
+          "searchCalls": 5,
+          "batchCalls": 4,
+          "matchingContracts": 7,
+          "mismatches": 0,
+          "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+          "etag": "\"3594233534592702\""
+        },
+        "latestElapsedSlot": "2026-12-23T06:23:26Z",
+        "heldLaterSlots": 206,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6",
+            "nativeRunId": "49bf5d6f-1b20-8324-9511-c4ce985c4c33"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321",
+            "nativeRunId": "c63a6321-2734-832d-a4ce-4fcd06a977aa"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "nativeRunId": "90764f9d-ebd8-8333-8e63-ef54849a8b85"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery",
+            "nativeRunId": null
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200",
+            "nativeRunId": "06606e4b-5af8-8330-8782-19f611abd43b"
+          }
+        ],
+        "limitations": "Original per-action historical cursor coverage not established by common summary scan; no cursor advance. Search responses did not provide usable contract validation; batch read verified seven current-day exact instances. Redundant second search and registry retrieval occurred."
+      },
+      "recovery": {
+        "coordinatorLastCompleted": "2026-12-23T02:07:26.861979Z",
+        "coordinatorNativeRun": "c2c6420d-984c-8332-9634-71673b00d598",
+        "coordinatorEnabled": true,
+        "ownOriginalJournal": "Private Shared Operations read returned 1965 paragraphs, 59 textual matches largely recovery mentions. Exact original effect receipt not established. Preserve both original RECONCILE claims. No fresh claim, dispatch, replay, legacy action or cursor update."
+      },
+      "measurement": {
+        "completedResourceChecks": 24,
+        "totalSeconds": 5195.847,
+        "duplicateNativeRunIds": 0,
+        "newSubstantiveDeliverablesThisRun": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalCashInitiated": 0,
+        "actualBilledCredits": null,
+        "independentObservation": "Engineering actual completed run 27c782e3-23a0-8328-b7a1-247f23baaba2 (06:28:43Z) reported 28283 initial diagnostic tokens before truncation and compact follow-up; Analytics actual run 6a9ea4f8-a958-8330-8515-b075a5157ba5 (06:54:56Z) confirmed recurrence, no independent candidate. Prior coordinator validated compact 741 versus 3530107 chars, five structural tests, not production adoption. This run initially emitted oversized diagnostic text and repeated retrieval, then bounded result summaries in isolate. No measured credit savings."
+      },
+      "policy": {
+        "operatingBlob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "operatingSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "methodsReadmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recalculated": false,
+        "hashBasis": "Earlier SHA256s linked by identical current fetched Git blobs, not new raw digest",
+        "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "improvementStateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "activeChange": null,
+        "actualUse": "Calendar uncertainty barrier applied, no new effects. Current methods source fetched, no delivery or creative use; no live board acknowledgment asserted."
+      },
+      "commercial": {
+        "dadx": "Ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 retains 30 active/4 draft and independent public readback at Dec14, order-free checkout to payment methods; full shipping/payment and eight Printify production funding unverified. No live checkout re-test in this bounded recovery.",
+        "commercial": "Ledger 49dcde19a776617ebc2707b821af73201ef89885 retains M1/M3/M4 critical, M2 native crop pending; 34 qualified prospects per saved ledger, monitoring incomplete. No new substantive polling or outreach."
+      },
+      "nextHighestValue": "Existing Engineering and Analytics owners: implement already-reviewed compact diagnostic output before context ingress and repair effect-journal/finalization reconciliation. Independently compare exact claims, output size and native receipts; no competing rollout.",
+      "limitations": "Direct public Command endpoint attempted via web and inaccessible; current GitHub source and native reports used instead. Fresh raw SHA256 not recomputed. Current policy reading was bounded, no actual methods delivery/use. Repeated repository/Calendar retrieval and oversized first diagnostic. No current coordinator receipt or independent repair acceptance.",
+      "route": "Existing private calendar recovery notes for coordinator, no board-writer authority. Coordinator acknowledgment not established.",
+      "rollback": {
+        "priorBlob": "a8de2b4dfff5fdd6f6ce3927d5524710d22b7985",
+        "priorRevision": 1646,
+        "operation": "Remove only exact note reference with fresh CAS; retain intervening writes and all original claims."
       }
     }
   ],
