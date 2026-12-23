@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1636,
+  "revision": 1637,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -67724,6 +67724,101 @@
         "priorBlob": "6be21a476af1868a5ccd50adfc37d826cd7ecfa4",
         "priorRevision": 1633,
         "operation": "Remove only this exact note under fresh CAS; preserve intervening writes and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261223T041852Z",
+      "at": "2026-12-23T04:18:52Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "524ed322-238c-832b-bf4f-e1dc62373ea6",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "0e2a907da72970b6ad04e17711c37cad81c5ffce",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "registeredInstances": 82,
+        "checkedEngineActionRunnerPrivateConfirmed": 82,
+        "searchCalls": 5,
+        "batchReads": 9,
+        "window": "2026-12-14T17:18:50Z–2026-12-23T04:18:52Z",
+        "exactInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261222",
+        "eventVersion": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-23T03:23:26Z",
+        "heldLaterSlots": 203,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "claimId": "resources-calendar-20261214-c63a6321",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "claimId": "coord-calendar-recovery-20261216-031758",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "claimId": "gs002-calendar-20261216-232700-recovery",
+            "state": "RECONCILE"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "claimId": "turkey-calendar-claim-20261221-224200",
+            "state": "RECONCILE"
+          }
+        ],
+        "limitations": "Shared lower bound is resource cursor, not full per-action historical cursor coverage. No cursor advance."
+      },
+      "recovery": {
+        "coordinatorLastCompleted": "2026-12-23T02:07:26.861979Z",
+        "coordinatorNativeRun": "c2c6420d-984c-8332-9634-71673b00d598",
+        "coordinatorEnabled": true,
+        "originalResourceJournal": "Shared Operations fresh text only yielded recovery mentions, not original receipt. Preserve original RECONCILE; no dispatch because recovery action also RECONCILE.",
+        "dispatch": "None."
+      },
+      "measurement": {
+        "completedResourceChecks": 24,
+        "totalSeconds": 5274.216,
+        "newSubstantiveDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalCashInitiated": 0,
+        "actualBilledCredits": null,
+        "independentObservation": "Engineering run 754b797d-d310-8328-ad5a-4a04f2ecb407 completed 03:36Z reported two oversized truncated diagnostics; independent Analytics run 0ce8bce8-80dc-8330-9472-77f95b0710b3 completed 03:52Z also reports recurrence, no candidate. Prior coordinator five-test compact diagnostic validated 741 versus 3530107 chars; production implementation and savings unverified. Current filtered outputs still truncated twice on schema/registry summaries, plus redundant state reads. Need compact in-isolate filtering and pre-output cap."
+      },
+      "policy": {
+        "operatingBlob": "d28da897b23598382b25762c0e3afe7146b47062",
+        "operatingSha256": "6b741710f419b47e96ac2541d4ee689835e6101cbb9866b61db903b0fbc40624",
+        "methodsReadmeBlob": "576e899e372578313b70ddd67d709e7aa31ced2f",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recalculated": false,
+        "liveBoardHash": null,
+        "improvementProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "improvementStateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "actualUse": "Calendar uncertainty barrier applied, no new claims or effects. Current instructions and method source files retrieved; no delivery/creative use.",
+        "hashBasis": "Prior freshly computed SHA256 values linked by unchanged Git blob identifiers observed this run."
+      },
+      "commercial": {
+        "dadx": "Coordinator latest report 30 active and 4 drafts, no current checkout/manufacturing funding/revenue evidence. Original deadlines preserved; no new owner request.",
+        "commercial": "Saved commercial ledger has 34 prospects; native portfolio/payout readiness not verified; no dispatch/outreach."
+      },
+      "nextHighestValue": "Existing Engineering/Analytics: enforce bounded diagnostics before model output, recover original effect journal and repair finalization; avoid competing rollout. Original coordinator and resource barriers retained.",
+      "limitations": "No fresh direct Command endpoint read; used connected GitHub and native coordinator result. Raw SHA256 not recomputed. No independent new repair acceptance or measured billing. Extra state retrieval and output truncation occurred.",
+      "route": "Existing private recovery checkpoint for coordinator only, no board-writer authority; coordinator acknowledgment of this note not established.",
+      "rollback": {
+        "priorBlob": "0e2a907da72970b6ad04e17711c37cad81c5ffce",
+        "priorRevision": 1636,
+        "operation": "Remove only exact reference under fresh CAS; retain intervening writes and all original claims."
       }
     }
   ],
