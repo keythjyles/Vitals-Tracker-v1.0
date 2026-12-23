@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1704,
+  "revision": 1705,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -59009,6 +59009,47 @@
       "boardRequests": {
         "checkinEvent": "gs05-calendar-checkin-20261223-184700",
         "delivery": "NOT_SUBMITTED"
+      }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/distribution/2026-12-23T19:37:00.000Z": {
+      "claimId": "distribution-calendar-20261223-193700",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-23T19:42:28.610Z",
+      "leaseUntil": "2026-12-23T20:02:28.610Z",
+      "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
+      "providerCalendarId": "2d3a2911bdde8c6bdfdf9414c2e87862dac9d5b49c6a355a3eb174bed5383d6d@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-23T00:00:00",
+      "slotStartUtc": "2026-12-23T19:37:00.000Z",
+      "inputEventVersion": "\"3594260546893982\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "6dddb0a471917749eebd9c862882a2625f99ecdd",
+      "scan": {
+        "from": "2026-12-23T17:37:31Z",
+        "through": "2026-12-23T19:40:54Z",
+        "complete": true,
+        "instances": 1,
+        "nextPageToken": null
+      },
+      "scope": "Read-only release monitoring; noon community window already blocked; no new community window. Preserve holds and prior uncertain checkin; exact path 404 and live board prior receipt absent, no external engagement/publishing effects. No retry of prior checkin.",
+      "priorBoardReconciliation": {
+        "eventId": "distribution-checkin-20261223-183700",
+        "pathRead": "404",
+        "boardReadJob": 158891958680,
+        "boardRev": "0166352260b7ba20000000338214c31",
+        "receiptFound": false,
+        "priorExternalEffects": {
+          "publicReplies": 0,
+          "commentLikes": 0,
+          "shareLikes": 0,
+          "followInvitations": 0,
+          "emails": 0,
+          "publications": 0,
+          "spend": 0,
+          "dispatch": 0
+        },
+        "disposition": "No evidence of saved checkin; do not blindly recreate or retry; new slot independent read-only monitoring."
       }
     }
   },
