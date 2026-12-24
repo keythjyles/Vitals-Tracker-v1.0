@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1750,
+  "revision": 1751,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60727,7 +60727,7 @@
       "claimId": "distribution-calendar-20261224-033700",
       "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
       "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-24T04:01:55.115Z",
       "leaseUntil": "2026-12-24T04:21:55.115Z",
       "providerEventId": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
@@ -60749,7 +60749,101 @@
         "through": "2026-12-24T02:37:00Z",
         "reason": "Latest elapsed hourly monitoring slot; catch up missed 20 Central community window once."
       },
-      "scope": "Existing read-only release monitoring and catch-up community window, native controls only, preserve holds."
+      "scope": "Existing read-only release monitoring and catch-up community window, native controls only, preserve holds.",
+      "completedAt": "2026-12-24T04:03:37.827Z",
+      "result": "Current read-only release inventory reconciled. 15 held drafts, 31 pending destinations disabled, zero enabled; 4 published rows intact. Missed 20 Central community window checked; native authenticated Facebook unavailable, direct public Page inaccessible and source share reel not uniquely verified. No engagement or other provider mutations. Prior 02:34Z check-in verified on live board; current request saved and exact immutable readback verified, workflow delivery pending.",
+      "metricool": {
+        "rows": 19,
+        "heldDrafts": 15,
+        "heldDestinations": 31,
+        "enabledPending": 0,
+        "byNetwork": {
+          "facebook": 1,
+          "instagram": 10,
+          "youtube": 10,
+          "tiktok": 10
+        },
+        "shopifyHeldCaptions": 15,
+        "publishedRowsPreserved": 4,
+        "from": "2026-12-12",
+        "to": "2027-01-31"
+      },
+      "vidIQ": {
+        "destinations": 0,
+        "nextCursor": null,
+        "credits": 0,
+        "scope": "FB/IG pending"
+      },
+      "approvalRegister": "60a660f95d6c2de89ee2b72a6e6ac1d433119a32",
+      "community": {
+        "window": "2026-12-23/20",
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceLedgerR1": "3f7d53eaea726d9ce4d3a25f6d8522d15480552e",
+        "laterHistoricalCutoff": "2026-12-14 23:20 Central",
+        "historicalMinimumsFromPriorRecordedCheckpoint": {
+          "publicReplies": 207,
+          "commentLikes": 413,
+          "followInvitations": 5460
+        },
+        "historicalPeriodsNotCurrent": true
+      },
+      "shareAcknowledgment": {
+        "status": "BLOCKED_NATIVE_CONTROL",
+        "sourceReelId": null,
+        "newLikes": 0,
+        "alreadyReacted": null,
+        "skipped": null,
+        "unresolved": null
+      },
+      "policy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "libraryVersion": "1.1.0",
+        "use": "Live authority, Calendar gate, actual queue readback and release approval holds"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedDefects": [
+          "Native FB/CUA binding unavailable",
+          "Public board inaccessible, existing GitHub fallback succeeds",
+          "Initial read job log BlobNotFound; same job subsequently readable",
+          "Log JSON has terminal suffix; balanced JSON extraction succeeded"
+        ],
+        "review": "PENDING; no rollout"
+      },
+      "receipts": {
+        "currentAuthorityRead": {
+          "commit": "5e8c5b6b7beb6556f089aceb9bb5a5a7a9c9f618",
+          "job": 159173550195,
+          "rev": "01663591f1226fe0000000338214c31"
+        },
+        "priorBoard": {
+          "eventId": "distribution-checkin-20261224-023410",
+          "receiptFound": true,
+          "lastCheckin": "2026-12-24T02:37:28.040Z"
+        },
+        "board": {
+          "eventId": "distribution-checkin-20261224-033700",
+          "commit": "fc8bff44207960f692ec5f0d16671c0651e6d75d",
+          "requestBlob": "de773de885e9ed705fee8f25c3314204f3ec7320",
+          "requestReadback": true,
+          "delivery": "PENDING_WORKFLOW",
+          "independentActorReview": "PENDING"
+        }
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0,
+        "dispatch": 0
+      },
+      "nextCondition": "Verify same check-in delivery; native binding and independent review remain pending. No repeat of this slot or duplicate coordinator dispatch."
     }
   },
   "dispatches": {
@@ -75214,7 +75308,7 @@
     "recovery": "2026-12-16T02:33:49Z",
     "turkey": "2026-12-21T21:39:23Z",
     "resources": "2026-12-14T17:18:50Z",
-    "distribution": "2026-12-24T01:37:00Z",
+    "distribution": "2026-12-24T03:59:54Z",
     "catalog": "2026-12-16T00:38:15Z",
     "farm": "2026-12-14T06:57:43Z",
     "self-evaluation-daily": "2026-12-23T14:02:45Z"
