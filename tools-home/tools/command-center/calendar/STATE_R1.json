@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1751,
+  "revision": 1752,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60751,7 +60751,7 @@
       },
       "scope": "Existing read-only release monitoring and catch-up community window, native controls only, preserve holds.",
       "completedAt": "2026-12-24T04:03:37.827Z",
-      "result": "Current read-only release inventory reconciled. 15 held drafts, 31 pending destinations disabled, zero enabled; 4 published rows intact. Missed 20 Central community window checked; native authenticated Facebook unavailable, direct public Page inaccessible and source share reel not uniquely verified. No engagement or other provider mutations. Prior 02:34Z check-in verified on live board; current request saved and exact immutable readback verified, workflow delivery pending.",
+      "result": "Current read-only release inventory reconciled. 15 held drafts, 31 pending destinations disabled, zero enabled; 4 published rows intact. Missed 20 Central community window checked; native authenticated Facebook unavailable, direct public Page inaccessible and source share reel not uniquely verified. No engagement or other provider mutations. Prior 02:34Z check-in verified on live board; current request saved and exact immutable readback verified, workflow delivery and saved session verified.",
       "metricool": {
         "rows": 19,
         "heldDrafts": 15,
@@ -60829,8 +60829,15 @@
           "commit": "fc8bff44207960f692ec5f0d16671c0651e6d75d",
           "requestBlob": "de773de885e9ed705fee8f25c3314204f3ec7320",
           "requestReadback": true,
-          "delivery": "PENDING_WORKFLOW",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED",
+          "independentActorReview": "PENDING",
+          "workflowRunId": 51505662623,
+          "job": 159174710513,
+          "persisted": true,
+          "readbackVerified": true,
+          "boardRev": "01663594b6d9e2b0000000338214c31",
+          "lastCheckin": "2026-12-24T04:03:47.016Z",
+          "postAttempts": 1
         }
       },
       "effects": {
@@ -60843,7 +60850,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Verify same check-in delivery; native binding and independent review remain pending. No repeat of this slot or duplicate coordinator dispatch."
+      "nextCondition": "Native binding and independent review remain pending. No repeat of this slot or duplicate coordinator dispatch."
     }
   },
   "dispatches": {
