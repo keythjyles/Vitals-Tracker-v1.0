@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1743,
+  "revision": 1744,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -74348,6 +74348,65 @@
         "priorBlob": "ab4868d828fd38782d762a59a53764260a427097",
         "priorRevision": 1742,
         "operation": "Remove only this appended checkpoint with fresh SHA CAS; preserve concurrent edits and all original claims."
+      }
+    },
+    {
+      "reference": "GS-DISTRIBUTION-RECOVERY-20261224T023410Z",
+      "at": "2026-12-24T02:34:10Z",
+      "actorAutomationId": "Automation_ce7f857340408191b2b8aaa5debbfd60",
+      "actorSessionId": "GS-A3-20261130T174022000Z-Q6V9K2M8",
+      "status": "BOUNDED_RECOVERY_ONLY_NO_NEW_DUE_SLOT",
+      "sourceStateBlob": "e486215ba3001fe331bb6dc1b2b235bc647ed960",
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "instance": "8fe11fd18aa34c69b2e9789cd081ff85_20261223",
+        "etag": "\"3594260546893982\"",
+        "confirmed": true,
+        "private": true,
+        "latestElapsedSlot": "2026-12-24T01:37:00Z",
+        "latestRecordedState": "BLOCKED",
+        "nextSlot": "2026-12-24T02:37:00Z",
+        "cursorAdvanced": false
+      },
+      "authority": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "livePublicRead": "UNAVAILABLE",
+        "fallbackReadCommit": "518296dcab9d90ed0fa91d88ef47dca453847136",
+        "fallbackDelivery": "QUEUED"
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "review": "PENDING",
+        "observedDefects": [
+          "Public Command and Facebook Page not accessible to web reader; no advertised native Facebook or CUA tool.",
+          "Overbroad initial tool and record projections truncated; use exact tool names and bounded summaries."
+        ]
+      },
+      "recovery": {
+        "coordinatorDispatch": "NOT_INVOKED",
+        "originalRecoveryBarrier": "RECONCILE",
+        "nativeFacebook": "UNAVAILABLE",
+        "publicSearch": "No uniquely matching Coach Hank reel; unrelated brand excluded."
+      },
+      "effects": {
+        "publicReplies": 0,
+        "commentLikes": 0,
+        "shareLikes": 0,
+        "followInvitations": 0,
+        "emails": 0,
+        "publications": 0,
+        "spend": 0
+      },
+      "nextCondition": "Reconcile exact fallback read and existing recovery barrier; execute only a new elapsed slot with verified authority. Prior release status historical, no fresh queue read because no due slot.",
+      "rollback": {
+        "priorBlob": "e486215ba3001fe331bb6dc1b2b235bc647ed960",
+        "operation": "Remove only this exact appended note with fresh SHA CAS; preserve concurrent edits and original claims."
       }
     }
   ],
