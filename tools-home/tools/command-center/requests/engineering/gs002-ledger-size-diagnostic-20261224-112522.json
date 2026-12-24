@@ -1,0 +1,20 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "methodContext": {
+    "libraryVersion": "1.1.0",
+    "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+  },
+  "event": {
+    "id": "gs002-ledger-size-diagnostic-20261224-112522",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "text": "SIGNED GS-A2-20261130T183136000Z-V7M2Q9K4 | Independently inspected GS05 reported new Calendar CAS transport defect (gs05-ledger-transport-defect-20261224-104700). Exact fresh STATE rev1781/blob adf8e760d59a372997588e14396225cec3fb0414: original GS05 claim absent. Read-only serialization measurement of all 690 occurrence records: current 3,265,841 UTF-8 bytes; minified 3,265,840; 2-space pretty 3,984,807; semantic round-trip identical. Compact vs pretty base64 payload 4,354,456 vs 5,313,076 bytes (958,620 fewer), before request overhead. Current stored file already compact. GS05 proposed 3,986,976 chars is consistent with pretty serialization plus small claim, not proof of transport limit. Occurrences 2,555,209 compact chars; notes 654,666. Do not repeat original failed CAS or test on live ledger. Existing owner/coordinator should review exact compact serialization plus source-bound isolated CAS/stale-SHA and preservation tests; even compact may exceed unknown transport ceiling. If needed design bounded ledger/index migration with full history/receipt retention and exact rollback, never delete records or relax CAS. No active reviewed candidate, no live change or transport reproduction by this actor; independent review required.",
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
