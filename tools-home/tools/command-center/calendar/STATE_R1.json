@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1746,
+  "revision": 1747,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -74523,6 +74523,120 @@
       "rollback": {
         "priorBlob": "e486215ba3001fe331bb6dc1b2b235bc647ed960",
         "operation": "Remove only this exact appended note with fresh SHA CAS; preserve concurrent edits and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261224T031853Z",
+      "at": "2026-12-24T03:18:53Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "05f40eb5-5804-8323-b381-b433b453bc85",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "af7e4eed4616222bf5f247e6b2a867a338c08638",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domainsScanned": 5,
+        "matchingOccurrences": 79,
+        "contractMismatches": 0,
+        "scanRequests": 5,
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-24T02:23:26Z",
+        "heldLaterSlots": 226,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "lastVerifiedRawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "rawHashRecalculated": false
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "lastVerifiedRawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": false
+      },
+      "actualPolicyUse": "Canonical repository fallback after public endpoint unavailable. Direct full-field Calendar retrieval; preserved original action-wide barriers, no later claim or replay. Re-read private Shared Operations for original exact run/claim; seven recovery paragraphs, no original complete effect journal. No board identity borrowed.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5009.848,
+        "nativeHistoryRecords": 25,
+        "nativeHistoryUniqueIds": 25,
+        "calendarSearchRequests": 5,
+        "priorCalendarSearchRequests": 11,
+        "requestsAvoidedComparedToPrior": 6,
+        "calendarRequestReductionPct": 54.5454545,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "avoidableCost": "Repeated multi-megabyte repository retrieval and truncated broad diagnostics; unchanged private document re-read yielded no original journal. Scope output to exact evidence and avoid rereading unchanged private document on routine checks."
+      },
+      "coordinator": {
+        "nativeRunId": "4ab7b95c-cf5c-8324-8dac-eeaf63373fa1",
+        "completedAt": "2026-12-24T02:11:27.690923Z",
+        "dispatch": "NOT_INVOKED; completed 67m25s before observation; original recovery barrier remains; no new native dispatch.",
+        "delivery": "Prior findings acknowledged; current private note delivery not yet verified."
+      },
+      "engineering": {
+        "nativeRunId": "8aab5985-8f20-8320-bf37-3562258fd9dd",
+        "completedAt": "2026-12-24T02:31:19.518662Z",
+        "reported": "108 occurrences, zero mismatches, 171 blocked intervals, native execution history HTTP404, diagnostic correction requires independent review.",
+        "evidence": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/9aafbcbf4675a04f31735e66ac34aa154d5e5250"
+      },
+      "privateSource": {
+        "revision": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "originalJournal": "NOT_FOUND; reconciliation notes only"
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "status": "No new native verification; preserve existing deduped escalation and funding/payment/fulfillment uncertainty."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "status": "Existing native access and monitoring gaps, no new outreach."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "proposal": "Recover original receipt journals first; independent review of existing diagnostic correction, then bounded compact state projections and revision-based read reuse. No competing rollout or claims of deployment."
+      },
+      "rollback": {
+        "priorBlob": "af7e4eed4616222bf5f247e6b2a867a338c08638",
+        "priorRevision": 1746,
+        "operation": "Remove only this exact appended note with fresh SHA CAS; preserve concurrent edits and all original claims."
       }
     }
   ],
