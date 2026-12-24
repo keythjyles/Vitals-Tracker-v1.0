@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1742,
+  "revision": 1743,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -74237,6 +74237,117 @@
         "priorBlob": "256830f6b18890d69b8cd8daab433382504b2633",
         "priorRevision": 1736,
         "operation": "Remove only this exact appended checkpoint using fresh SHA CAS and preserve concurrent edits and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261224T021850Z",
+      "at": "2026-12-24T02:18:50Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "340da930-9474-8323-b777-2dc11b83e22c",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "ab4868d828fd38782d762a59a53764260a427097",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domainsScanned": 5,
+        "matchingOccurrences": 82,
+        "contractMismatches": 0,
+        "scanRequests": 5,
+        "avoidableCalendarRequests": 0,
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-24T01:23:26Z",
+        "heldLaterSlots": 225,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "lastVerifiedRawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "rawHashRecalculated": false
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "lastVerifiedRawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": false,
+        "scope": "Current guide/catalog and four current methods retrieved; no media work claimed."
+      },
+      "actualPolicyUse": "Direct public Command endpoint inaccessible; GitHub fallback, exact nested Calendar contract readback with search_events directly; preserved original unresolved claims, no native dispatch or legacy substantive work. Private operations metadata unchanged from prior; no full duplicate read. No Space.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 4974.951,
+        "nativeHistoryRecords": 25,
+        "nativeHistoryUniqueIds": 25,
+        "calendarSearchRequests": 5,
+        "priorCalendarSearchRequests": 11,
+        "requestsAvoidedComparedToPrior": 6,
+        "calendarRequestReductionPct": 54.5454545,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "resourceWaste": "Initial tool discovery and aggregate retrieval output truncated; avoid broad tool-name regex and unbounded registry dumps; repeated GitHub retrieval and one avoidable invalid Docs metadata selector. Full-field Calendar route successful without duplicate calls."
+      },
+      "coordinator": {
+        "nativeRunId": "4ab7b95c-cf5c-8324-8dac-eeaf63373fa1",
+        "completedAt": "2026-12-24T02:11:27.690923Z",
+        "reported": "Actual completed coordinator result states verified check-in 20:10 CT, acknowledges previous resource metrics (224 blocked, 83m58s) and five unresolved claims. This is evidence prior sanitized results reached coordinator, not confirmation of current checkpoint delivery.",
+        "dispatch": "Not invoked; coordinator recently completed; original recovery claim remains RECONCILE."
+      },
+      "engineering": {
+        "nativeRunId": "e1b01dc5-5e70-8320-80d1-10ca54cca65c",
+        "reported": "73 occurrences and zero mismatches in its latest completed result; original reconciliation barrier unresolved; permanent independent review pending.",
+        "evidence": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/57a9678ac89b91ee0bc771922f0d9ac13adae372"
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "status": "No new native verification in bounded recovery; preserve existing funding/payment/fulfillment uncertainty and deduped alerts."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "status": "Existing critical coverage gaps, no new outreach."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "activeChange": null,
+        "proposal": "Prioritize original receipt journal recovery; existing Engineering full-field Calendar route demonstrates cross-worker repeatability, require independent exact-version acceptance before permanent change. Next cost reduction: use precise tool-name discovery and bounded projections, avoid repeated multi-megabyte state reads except for fresh CAS. No competing rollout."
+      },
+      "rollback": {
+        "priorBlob": "ab4868d828fd38782d762a59a53764260a427097",
+        "priorRevision": 1742,
+        "operation": "Remove only this appended checkpoint with fresh SHA CAS; preserve concurrent edits and all original claims."
       }
     }
   ],
