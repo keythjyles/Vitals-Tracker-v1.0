@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1736,
+  "revision": 1737,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -73887,6 +73887,120 @@
         "priorBlob": "8f7bf41c684af92e8480928efb74679e77ebfe38",
         "priorRevision": 1733,
         "operation": "Remove exact appended note only using fresh SHA CAS, preserve concurrent edits and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261224T011851Z",
+      "at": "2026-12-24T01:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "d525362d-97e4-8323-a755-e26353cb9cad",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "sourceStateBlob": "256830f6b18890d69b8cd8daab433382504b2633",
+      "calendar": {
+        "engineStatus": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domainsScanned": 5,
+        "matchingOccurrences": 82,
+        "contractMismatches": 0,
+        "scanRequests": 11,
+        "avoidableCalendarRequests": 6,
+        "paginationRemaining": 0,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261223",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-24T00:23:26Z",
+        "heldLaterSlots": 224,
+        "unresolved": [
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/storage/2026-12-13T23:07:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/resources/2026-12-14T16:23:26.000Z",
+            "state": "RECONCILE",
+            "claimId": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/recovery/2026-12-16T03:17:58.000Z",
+            "state": "RECONCILE",
+            "claimId": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/engineering/2026-12-16T23:27:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "k": "GS-CALENDAR-ENGINE-20261212-1C97D305/turkey/2026-12-21T22:42:00.000Z",
+            "state": "RECONCILE",
+            "claimId": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "cursorAdvance": false,
+        "reproduction": "Calendar search returned 82 apparent mismatches; search_events full descriptions and sorted nested JSON verified all 82; no actual provider drift. Avoid the deficient initial search route."
+      },
+      "policy": {
+        "blob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "lastVerifiedRawUtf8Sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "rawHashRecalculated": false
+      },
+      "methods": {
+        "version": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "lastVerifiedRawUtf8Sha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashRecalculated": false,
+        "scope": "Current guide/catalog and four method documents retrieved; no media delivery or independent acceptance claimed."
+      },
+      "actualPolicyUse": "Public Command endpoint inaccessible; repository fallback. Exact semantic Calendar validation, original uncertainty barrier preserved, no dispatch or substantive legacy action. Shared Operations metadata last modified 2026-12-15T05:46:39.765Z unchanged; no duplicate full document retrieval. No Space.",
+      "metrics": {
+        "completedNativeRuns": 24,
+        "totalElapsedSeconds": 5037.65,
+        "nativeHistoryUniqueIds": 25,
+        "nativeHistoryRecords": 25,
+        "calendarSearchRequests": 11,
+        "avoidableCalendarRequests": 6,
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "resourceWaste": "Initial schema aggregate truncated at 20748 tokens; file projection aggregate truncated at 23420 tokens; repeated large state reads, 6 avoidable Calendar calls. Do not conflate context output with billed usage."
+      },
+      "coordinator": {
+        "nativeRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "completedAt": "2026-12-23T14:11:57.617243Z",
+        "dispatch": "Not invoked: unresolved original recovery claim; last completion >11 hours ago. Sanitized result in existing checkpoint; coordinator receipt unverified."
+      },
+      "engineering": {
+        "nativeRunId": "08c5561c-551c-8320-b562-8445af815ed4",
+        "reported": "85 false mismatches corrected in last check; no independently reviewed repair candidate active.",
+        "evidence": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/b2cb800b4126a4f54d5b5669bfd10d1aeaf4ba54"
+      },
+      "analytics": {
+        "nativeRunId": "bff233a5-dbe8-8328-a886-95f6f1c65a6b",
+        "reported": "Timestamp defect corrected and private analytics source first-write ownership/content verification reported. FB and IG Reel datasets remain empty; current Command delivery and ingestion unverified."
+      },
+      "dadx": {
+        "ledgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "lastReportedNativeCount": "30 ACTIVE, 4 DRAFT; historical only",
+        "openingReadiness": "Payment-stage path historically verified, funding/payment/fulfillment unverified; no new escalation duplicate."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "status": "Historical critical gates and coverage gaps retained; no outreach."
+      },
+      "improvement": {
+        "activeChange": null,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "stateBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "proposal": "Existing Engineering correction should select search_events directly and limit projections before output; acceptance: five complete domain requests, exact nested semantic match, no false mismatches or truncated diagnostics, preserve original uncertainty barriers. Independent Analytics review required before permanent implementation. Existing highest priority receipt journal recovery; no competing rollout."
+      },
+      "rollback": {
+        "priorBlob": "256830f6b18890d69b8cd8daab433382504b2633",
+        "priorRevision": 1736,
+        "operation": "Remove only this exact appended checkpoint using fresh SHA CAS and preserve concurrent edits and original claims."
       }
     }
   ],
