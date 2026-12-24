@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1748,
+  "revision": 1749,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60603,7 +60603,7 @@
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "375c6593-f9a0-8328-854b-bb455547fcb8",
       "nativeRunStartedAt": "2026-12-24T03:45:07.867811Z",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-24T03:47:33.000Z",
       "leaseUntil": "2026-12-24T04:07:33.000Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -60640,10 +60640,88 @@
           "facebook",
           "instagram"
         ],
-        "status": "RESERVED",
-        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3"
+        "status": "RAW_SOURCE_NOT_PRESERVED",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3",
+        "documentId": "1DdpOIylc7OFK5jU79wt9Zf-1Y6YRoTx6om2HwkxOf0w"
       },
-      "rollback": "Retain original claim and reconcile exact provider effects before retry; baseline 76011e055c2a923ad2a3be2db9ee42ce51eb88b8"
+      "rollback": "Retain original claim and reconcile exact provider effects before retry; baseline 76011e055c2a923ad2a3be2db9ee42ce51eb88b8",
+      "completedAt": "2026-12-24T03:49:24.000Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1DdpOIylc7OFK5jU79wt9Zf-1Y6YRoTx6om2HwkxOf0w",
+        "revision": "AIABs5-e8U8nf-arnDf57HEBREnVioSDPuFF05hNI5QRc_r6ZYMy_XafQyqyd0V7YVm9ywe4PLaJGPkhduAxI9u7QjgtC_FiC_m6C7jhrj8",
+        "observedAt": "2026-12-24T03:48:58.003Z",
+        "queryCount": 2,
+        "exactText": false,
+        "emptyDocVerified": true,
+        "privateVerified": true,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-24T03:48:56.423Z"
+          },
+          "instagram": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-24T03:48:58.003Z"
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 0,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "New source preservation defect: connector returns normalized parent_ids and permissions, not raw parents/owners. Over-strict check correctly stopped write but discarded exact in-memory source on isolate exit. Readback independently confirmed correct private sole-owner/direct-parent empty Doc; no raw response available to recreate honestly. Two empty Reel responses observed, not zero activity. Prior Command check-in verified. No current independent review candidate.",
+      "nextCondition": "Preserve exact empty original Doc and claim; no query replay or fabricated source. For next genuinely due observation, validate normalized metadata and persist exact raw response in same isolate, with bounded sanitized receipt and verified readback. Existing Engineering/source owner reconcile FB adapter, empty rows, intake and native ad status. Original coordinator RECONCILE remains; no replacement dispatch.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "review": "No active candidate; original acceptance delegated to coordinator, no PASS",
+        "actualUse": "Live due phase checked after early start; CAS claim, source observations, fail-closed write and exact document/metadata reconciliation; no repeat."
+      },
+      "recovery": {
+        "calendarDomains": 5,
+        "returnedInstances": 79,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261224-024700",
+        "coordinatorRunState": "completed",
+        "coordinatorLastRunId": "4ab7b95c-cf5c-8324-8dac-eeaf63373fa1",
+        "originalBarrier": "RECONCILE unresolved",
+        "dispatches": 0
+      },
+      "defects": [
+        {
+          "effect": "Exact raw analytics source not preserved; blank private document created.",
+          "cause": "Metadata validator expected raw API parents/owners instead of connector normalized parent_ids/permissions; data was held only in ephemeral isolate.",
+          "correction": "Readback confirmed normalized sole owner, exact title/direct parent and empty content. No repeat or synthetic data. Next genuine collection must verify normalized metadata before disposing source.",
+          "verification": "Actual document ID and readback revision in sourceReceipt; no content write.",
+          "prevention": "Validate exact connector response shape on metadata before source write; handle both normalized and raw schema with explicit owner-only permission, never lose raw result on recoverable validation failure. Independent review required for permanent change."
+        },
+        {
+          "effect": "Oversized diagnostic output truncated.",
+          "cause": "Object.keys applied to 98,974-character instruction string, plus broad initial state projections.",
+          "correction": "Use typeof checks and scalar lengths/hash references, never enumerate string keys.",
+          "verification": "Prior receipt and exact board policy/catalog obtained by targeted projection; no false review."
+        },
+        {
+          "effect": "Direct native get returned HTTP404.",
+          "cause": "get route unavailable in current environment.",
+          "correction": "Exact-ID peek route successfully returned own and coordinator actual run status.",
+          "verification": "Actual own run and prior coordinator completed ID bound in claim/recovery."
+        }
+      ],
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261224-034700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
@@ -75101,7 +75179,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-24T02:52:01Z",
+    "campaigns": "2026-12-24T03:47:33Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
