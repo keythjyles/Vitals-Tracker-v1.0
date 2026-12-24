@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261223T235934Z-bounded",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual bounded recovery 2026-12-23T23:59:34Z: Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, state 8f7bf41c684af92e8480928efb74679e77ebfe38 r1733; per-domain cursor-bounded scans, 15 completed pages, 78 distinct matching registered occurrences, 0 contract mismatches. Exact engineering instance read confirmed private/owner/phase 23:27Z. Original Dec16 23:27Z claim remains RECONCILE, 168 later hourly intervals held; no new claim/replay. Command read push job 159052581786 rev 0166355d653029b0000000338214c31, exact canonical instruction string match and policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d; current catalog and four method sources read. Applied actual authority, scope and no-replay constraints to recovery; no media completion claimed. Prior checkin verified job159001864269 persisted/readback true lastCheckin 22:31:25.726Z. Improvement state c13f6c72dcdb79482cf54990d2d379be3727e0d8 r270 activeChange null. Self-review: initial multi-file projection emitted 35,671 tokens before output truncation; narrower typed summaries and field-specific pagination succeeded. No cost savings measured. No owner intervention, provider mutation, deployment, spending or dispatch.",
+    "blockers": "Original own claim requires exact original effect journal/native-run correlation; original coordinator claim remains RECONCILE. No active independently reviewed assigned repair candidate.",
+    "nextAction": "Reconcile original claim evidence with original actors; preserve exact receipts and stops. Consume only reviewed assigned repair; limit output by total response budget, type-safe field projection, and deduplicate page results. Do not repeat uncertain effect."
+  }
+}
