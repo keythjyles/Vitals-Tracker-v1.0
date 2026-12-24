@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1741,
+  "revision": 1742,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60370,7 +60370,7 @@
       "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
       "nativeRunId": "f1654830-7420-8328-b71a-027087df4ac3",
       "nativeRunStartedAt": "2026-12-24T01:55:07.811659Z",
-      "state": "RUNNING",
+      "state": "BLOCKED",
       "claimedAt": "2026-12-24T01:57:40.649Z",
       "leaseUntil": "2026-12-24T02:17:40.649Z",
       "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
@@ -60408,9 +60408,77 @@
           "facebook",
           "instagram"
         ],
-        "status": "PENDING"
+        "status": "SOURCE_PRESERVED",
+        "documentId": "1WJmjnGq4TGENfNZEDTekUirNvy_BcJht7DCCkNbf_r0"
       },
-      "rollback": "Retain original intent and reconcile exact provider effects; baseline 7182c2f883ae02bdc03d0f8912e1f3fe86419c6b"
+      "rollback": "Retain original intent and reconcile exact provider effects; baseline 7182c2f883ae02bdc03d0f8912e1f3fe86419c6b",
+      "completedAt": "2026-12-24T01:59:32.619Z",
+      "sourceRegistryBlobAtClose": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceReceipt": {
+        "documentId": "1WJmjnGq4TGENfNZEDTekUirNvy_BcJht7DCCkNbf_r0",
+        "revision": "AIABs58h-9UqZc1IvnXdlN00ChAqELleCb_UrH5oKSyYyGenbKZsLmdALd3sjM7gwprM6oZ9460ILSc8VmhrUmb7X489WAL2HlwxShjJ3xo",
+        "observedAt": "2026-12-24T01:58:18.703Z",
+        "characters": 995,
+        "exactText": true,
+        "privateVerified": true,
+        "queryCount": 2,
+        "ingestionVerified": false,
+        "sources": {
+          "facebook": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-24T01:58:17.155Z"
+          },
+          "instagram": {
+            "rows": 0,
+            "chars": 149,
+            "retrievedAtUtc": "2026-12-24T01:58:18.703Z"
+          }
+        }
+      },
+      "effects": {
+        "analyticsQueries": 2,
+        "documentCreates": 1,
+        "documentWrites": 1,
+        "adsLaunched": 0,
+        "spendingInitiated": 0,
+        "publishingActions": 0,
+        "dispatches": 0
+      },
+      "result": "Two exact FB/IG Reel responses empty; not zero activity. First-write private document content/owner/parent verified. Targeted Render log query for current and prior exact document IDs through 01:58:55Z returned no matching logs, not proof of missing ingestion. Previous Command check-in readback confirmed. Native advertising suspension remains unverified. No active independent improvement candidate; original deployed acceptance pending remains not PASS.",
+      "nextCondition": "Existing Engineering/source owners reconcile FB converter coverage and empty native-provider responses; require actual private ingestion receipt and supported ad status. Preserve earlier unresolved coordinator outcome; no replacement dispatch. Do not repeat this slot's queries/document.",
+      "improvement": {
+        "revision": 270,
+        "blob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "observedProtocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "observedRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "review": "No active candidate; no PASS; original deployed acceptance pending.",
+        "actualUse": "Own actual native run timestamp, live Calendar contract, own CAS claim, current board policy/catalog, exact private source write/readback; bounded targeted service-log check."
+      },
+      "recovery": {
+        "calendarDomains": 5,
+        "matchingOccurrences": 7,
+        "contractMismatches": 0,
+        "priorOwnCheckinVerified": "gs05-calendar-checkin-20261224-004700",
+        "coordinatorReservation": "COMPLETE_INLINE",
+        "coordinatorRunState": "completed",
+        "coordinatorLastRunId": "3143821d-ec58-832c-833e-a69725e66e41",
+        "originalBarrier": "Earlier RECONCILE remains unresolved; no dispatch",
+        "dispatches": 0
+      },
+      "defects": [
+        {
+          "effect": "Initial combined tool descriptions/registry diagnostic truncated.",
+          "cause": "Overlarge nested projections emitted in a batch.",
+          "correction": "Exact tool-name lookup and bounded scalar projections, parsed actual board line without printing full source.",
+          "verification": "Own native run, seven live contracts, first-write exact private source, matching prior check-in verified.",
+          "prevention": "Output names only during discovery; one exact schema and compact targeted record summaries. Do not enumerate instruction strings or full histories."
+        }
+      ],
+      "boardRequests": {
+        "checkinEvent": "gs05-calendar-checkin-20261224-014700",
+        "delivery": "NOT_SUBMITTED"
+      }
     }
   },
   "dispatches": {
@@ -74584,7 +74652,7 @@
     }
   },
   "actionCursors": {
-    "campaigns": "2026-12-24T00:48:44Z",
+    "campaigns": "2026-12-24T01:55:08Z",
     "storage": "2026-12-13T23:23:09Z",
     "engineering": "2026-12-16T23:27:16Z",
     "calendar-signin-followup": "2026-12-12T22:33:48Z",
