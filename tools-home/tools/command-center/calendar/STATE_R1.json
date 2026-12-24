@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1747,
+  "revision": 1748,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60595,6 +60595,55 @@
         "checkinEvent": "gs05-calendar-checkin-20261224-024700",
         "delivery": "NOT_SUBMITTED"
       }
+    },
+    "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-24T03:47:00.000Z": {
+      "claimId": "gs05-calendar-20261224-034700",
+      "actorSessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+      "actorAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "requestedRunnerAutomationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+      "nativeRunId": "375c6593-f9a0-8328-854b-bb455547fcb8",
+      "nativeRunStartedAt": "2026-12-24T03:45:07.867811Z",
+      "state": "RUNNING",
+      "claimedAt": "2026-12-24T03:47:33.000Z",
+      "leaseUntil": "2026-12-24T04:07:33.000Z",
+      "providerEventId": "4e5275a4de7e4fa4927aaaafedece19e_20261223",
+      "providerCalendarId": "5ae709662f7eda560506325b3056ea85f82083ea7647c3d4d66f9271d5db51e6@group.calendar.google.com",
+      "providerOccurrenceStart": "2026-12-23T00:00:00",
+      "slotStartUtc": "2026-12-24T03:47:00.000Z",
+      "inputEventVersion": "\"3594233525727486\"",
+      "sourceRegistryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+      "sourceStateBlobBeforeClaim": "76011e055c2a923ad2a3be2db9ee42ce51eb88b8",
+      "scan": {
+        "through": "2026-12-24T03:45:08Z",
+        "domains": 5,
+        "complete": true,
+        "returned": 79,
+        "exactOwnInstanceRecheckedAfterDue": true
+      },
+      "priorOwnSlot": "GS-CALENDAR-ENGINE-20261212-1C97D305/campaigns/2026-12-24T02:47:00.000Z",
+      "boardRead": {
+        "commit": "d577ac551ed745f6b0cc20c12d5c0cf0e3fa7112",
+        "job": 159166611175,
+        "rev": "0166358df14fb950000000338214c31"
+      },
+      "methodContext": {
+        "libraryVersion": "1.1.0",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+      },
+      "instructionPolicy": {
+        "sha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d"
+      },
+      "collectionIntent": {
+        "started": "2026-12-24T03:45:07.867Z",
+        "title": "GS05 private Metricool source 20261224T034507867Z",
+        "providerQueries": [
+          "facebook",
+          "instagram"
+        ],
+        "status": "RESERVED",
+        "folder": "1Y8cMETTQMOOuRfd6i0Ts8tRWZrOlArE3"
+      },
+      "rollback": "Retain original claim and reconcile exact provider effects before retry; baseline 76011e055c2a923ad2a3be2db9ee42ce51eb88b8"
     }
   },
   "dispatches": {
