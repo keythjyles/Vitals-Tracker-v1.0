@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261224T052446-bounded",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native run 34081e73-5870-8320-b2e2-58b7e9059052 began 2026-12-24T05:24:45.916451Z, before 05:27 slot. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state eea94d1e4cfdab2af2e19c1568aef7387200449f revision 1757. Bounded live expanded five-domain scan from earliest persisted cursors to 05:24:46Z, 9 paged date-window queries, 82 distinct matched occurrences (30+32+8+1+11), zero semantic contract mismatches. Own exact confirmed private Dec23 occurrence, etag 3594233528139198; latest elapsed at scan 04:27Z. Original Dec16 engineering and coordinator claims still RECONCILE; 173 later elapsed hourly slots at scan. No claims, dispatches or provider writes. Native peek succeeded for both existing tasks (25 recent runs each); engineering in progress, coordinator last completed 02:11:27Z. Shared Operations unchanged Dec15 revision, no exact original engineering claim/run journal. Direct public URL inaccessible; verified fallback read commit 44bdd43778e3e76acaf9aec6c2ea173c6d18f470 PUSH 51517553691 job 159213455413, COMMAND revision 016635a02aa6f370000000338214c31, exact instruction equality with canonical blob cbfdff05752a4fcf3fee3a0ca748ef2e7965a859, observed policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d, catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514 and current three method documents read. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state c13f6c72dcdb79482cf54990d2d379be3727e0d8 revision270 activeChange null. Actual policy use: preserved action-wide uncertainty barrier, did bounded recovery only, honored manual FB and approval/spending holds, prior checkin verified via PUSH job 159188197873 persisted/readback true and current board own session lastCheckin 04:31:57.926Z. Reproduced oversized combined state projection; corrected with narrow per-source scalar summaries and direct full-field Calendar search, no missing-description false mismatches. Permanent diagnostic candidate still lacks independent review; no measured billing savings. No deployment, publication, schedule, grant, ownership or spending change.",
+    "blockers": "Original Dec16 effect journal and exact native/provider receipt correlation remain unavailable; no active independently reviewed candidate. No owner decision required.",
+    "nextAction": "Retain original claims; reconcile original effect journal and coordinator barrier with existing owner, then consume commander exact independently reviewed candidate under CAS with rollback. Do not repeat uncertain operations or claim new work from timer alone."
+  }
+}
