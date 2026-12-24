@@ -1,7 +1,7 @@
 {
   "schema": "GS-Calendar-State-1",
   "engineId": "GS-CALENDAR-ENGINE-20261212-1C97D305",
-  "revision": 1739,
+  "revision": 1740,
   "createdAt": "2026-12-12T21:38:08.881Z",
   "occurrences": {
     "GS-CALENDAR-ENGINE-20261212-1C97D305/bootstrap-proof/2026-12-12T21:33:25.000Z": {
@@ -60272,7 +60272,7 @@
       },
       "scope": "Read-only release monitor; native capability check; no new community window before 20 Central; all holds.",
       "completedAt": "2026-12-24T01:41:49.300Z",
-      "result": "Fresh read-only release monitoring: 15 protected drafts/31 pending destinations disabled, zero enabled pending; four published rows preserved. All held captions have current Shopify link. Native FB/CUA not advertised; public Page inaccessible. No new community window, no share source/eligibility observed. Current authority fallback verified; check-in request committed and immutable readback verified; delivery receipt pending.",
+      "result": "Fresh read-only release monitoring: 15 protected drafts/31 pending destinations disabled, zero enabled pending; four published rows preserved. All held captions have current Shopify link. Native FB/CUA not advertised; public Page inaccessible. No new community window, no share source/eligibility observed. Current authority fallback verified; check-in request committed and immutable readback verified; delivery and saved session verified.",
       "metricool": {
         "rows": 19,
         "heldDrafts": 15,
@@ -60342,8 +60342,13 @@
           "requestReadback": true,
           "workflowRunId": 51484604919,
           "job": 159105349750,
-          "delivery": "PENDING_READBACK",
-          "independentActorReview": "PENDING"
+          "delivery": "VERIFIED",
+          "independentActorReview": "PENDING",
+          "persisted": true,
+          "readbackVerified": true,
+          "boardRev": "01663574e831c2b0000000338214c31",
+          "lastCheckin": "2026-12-24T01:41:28.315Z",
+          "postAttempts": 1
         }
       },
       "effects": {
@@ -60356,7 +60361,7 @@
         "spend": 0,
         "dispatch": 0
       },
-      "nextCondition": "Reconcile same check-in delivery; independent review and native binding unresolved. No duplicate request or dispatch."
+      "nextCondition": "Independent review and native binding unresolved; continue next eligible slot, no duplicate dispatch."
     }
   },
   "dispatches": {
