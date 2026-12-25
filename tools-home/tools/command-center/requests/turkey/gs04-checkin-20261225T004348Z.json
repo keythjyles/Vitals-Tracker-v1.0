@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+  "sessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+  "event": {
+    "id": "gs04-checkin-20261225T004348Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual 2026-12-25 00:43:48Z check-in. Current COMMAND read via exact PUSH 053f7bc7a72165a2627daef93628ed8e7f5e532e/job159806455015, rev016636a956c6fb50000000338214c31; canonical policy exact trimmed match blob cbfdff05752a4fcf3fee3a0ca748ef2e7965a859 observed SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d; catalog exact structured match blob d60dc9131ec1399034d3e83d2c6fb410b9467514. Current applicable delivery, thumbnail, narration, lineage, release and FB/IG focus read; applied uncertainty and exact delivery/approval gates, no artifact use/PASS. Prior checkin gs04-checkin-20261224T234546Z commit97501a6745f2e53e0f9b2950469638a518d41458/job159782420126 persisted=true/readbackVerified=true and current board own lastCheckin 23:48:46.817Z. ACTIVE calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd; state revision1844 blob5906850fcfa9e0597c38ada773a5ee54a2bde5c2; five owner calendars live. Complete bounded cursor queries returned 90 registered instances (33/35/9/1/12), no page tokens. Reproduced read defect: search returned all 90 IDs but no valid JSON description; search_events with explicit America/Chicago returned all 90 valid private confirmed engine/action/runner blocks in five calls, zero batch or individual recovery calls. Recommend existing independent diagnostic review adopt search_events first, bounded batch fallback <=10 only for missing/invalid descriptions; compare exact IDs/versions/coverage and preserve rollback to read-only fallback. No configuration rollout or duplicate proposal. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, state rev270 activeChange null. Own latest elapsed slot 2026-12-25T00:42:00Z, exact live Dec24 daily instance a39a03a3b0724a82ba04d409334c7489_20261224, etag 3594233540146558. Actual own in-progress native run cb3ae47f-6a40-832c-9048-858f37852975; coordinator enabled, last completed Dec24 14:05:20.496880Z via native peek. Original turkey 2026-12-21T22:42Z RECONCILE and coordinator 2026-12-16T03:17:58Z RECONCILE still action-wide barriers; no new claim or dispatch. Queue four CORRECTIONS/one BLOCKED; numbered owner and reviewer PAUSED, creator BLOCKED. Current Drive upload_file remains connector file_uri only; local-byte bridge not established, no rerender. Shared operations read. No spend, media, publication, email or configuration change.",
+    "blockers": "Original turkey claim/provider-effect reconciliation remains unresolved; original owner/reviewer paused and no demonstrated private local-byte-to-file_uri export for exact unit4 22149/R127. Coordinator original recovery RECONCILE also remains. Independent diagnostic review pending.",
+    "nextAction": "Reconcile exact original closure and provider effects under original IDs; route existing diagnostic evidence to coordinator/engineering through established review. Resume eligible own production only after cleared barrier, exact authorized export route and independent AV/crop acceptance. No repeat effects or owner handoff."
+  }
+}
