@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 279,
+  "revision": 280,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5616,6 +5616,46 @@
         "baselineBlob": "c75bc94d10c614b77642a996cf87427e10bac2b0",
         "baselineRevision": 278,
         "procedure": "Remove only this exact health observation with fresh CAS if appropriate; preserve all concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T131853Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T13:18:53Z",
+      "evidenceRef": "calendar/STATE_R1.json@f9f0dee91976f63ce56ee3be15aa018d43671fec; native resource run 3162b898-b3ac-8323-b19b-acc0a6595f06; coordinator completed native 2026-12-26T02:09:51Z",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Sanitized coordinator health route only; no board writer, private source bodies, rollout, dispatch or provider mutation.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "GitHub fallback; current delivery/thumbnail/narration files read; applied original uncertainty and release/spend holds. No live board attestation."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "boundedWindowRegisteredInstances": 8,
+        "missingDescriptionMarkersInSummaryRoute": 8,
+        "exactFullEventReadsVerified": 2,
+        "coverage": "Current local-day through check time only; not complete persisted-cursor scan, no cursor advancement. Own and recovery exact current instances verified via full event read.",
+        "unresolvedClaims": 5,
+        "heldResourceSlotsElapsedAfterOriginalClaim": 284,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 939.366,
+        "previousFiveReportedSeconds": 933.285,
+        "fullCalendarStateReads": 2,
+        "secondStateCodeUnits": 3563156,
+        "identicalBlobOnBothReads": "UNVERIFIED_FIRST_OUTPUT_TRUNCATED",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Reproduced summary route missing all eight registered action descriptions; two exact full-event reads returned valid contracts. Original resource and coordinator claims remain RECONCILE, no external-effect journal obtained from targeted historical checkpoint. Coordinator last completed 02:09:51Z, over 11h before observation; Engineering native completed 12:32:25Z, no fresh independent result body available. Current live Command public endpoint inaccessible; commercial and DadX versioned ledgers read, no fresh native saleability or coverage. Initial broad response truncated, prompting redundant full-state read; cannot establish identical SHA from first output. No claim or retry permitted.",
+      "next": "Existing coordinator/Engineering prioritize exact original receipt reconciliation and compact filtered state extraction on first read. Use full-event route for candidate action contracts, not summary route. Independent review of proposed procedure required; no new rollout started. Acceptance: identical barrier and due-slot decisions against same blob, one full read for read-only check, zero replays, measured elapsed/tool volume. Preserve all existing holds.",
+      "rollback": {
+        "baselineBlob": "4cec06ff65f5ba3fe9a7d0bc9aa8438bbf5a0c65",
+        "baselineRevision": 279,
+        "procedure": "Remove only this exact health observation via fresh CAS if appropriate; preserve all concurrent records and original claims."
       }
     }
   ]
