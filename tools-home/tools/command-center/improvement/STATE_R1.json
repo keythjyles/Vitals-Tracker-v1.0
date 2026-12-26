@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 271,
+  "revision": 272,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5291,6 +5291,50 @@
         "baselineBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
         "baselineRevision": 270,
         "scope": "Only this health append; do not overwrite concurrent changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T051851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T05:18:51Z",
+      "evidenceRef": "calendar/STATE_R1.json@6983f5326092a24015e8ce4f0535415afdc34db6; previous health GS-RESOURCE-HEALTH-20261226T041851Z",
+      "result": "BOUNDED_RECOVERY_ONLY_MEASURED_DUPLICATE_READ",
+      "scope": "Sanitized own health observation for existing coordinator; no board writer, claim changes, private content, new rollout or dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Canonical fallback and three relevant method documents read; enforced action-wide no-replay, no spending and release holds. Public board read unavailable."
+      },
+      "measurements": {
+        "matchingCalendarEntries": 104,
+        "contractIdentityMismatches": 0,
+        "domains": 5,
+        "searchPages": 9,
+        "ownInstanceExactCadenceVerified": true,
+        "unresolvedClaims": 5,
+        "heldResourceSlots": 276,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1262.906,
+        "runHistoryWindow": 25,
+        "completed": 6,
+        "noUpdate": 18,
+        "inProgress": 1,
+        "identicalFullStateReads": 2,
+        "duplicateStateTextCodeUnits": 3523944,
+        "fullStateTextCodeUnitsRead": 7047888,
+        "privateContinuityTextCodeUnits": 1533293,
+        "ownerInterventionRequests": 0,
+        "duplicateDispatches": 0,
+        "substantiveOutputs": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Measured identical second full Calendar state fetch in this run; no mutation of that state followed. This is avoidable connector transfer, not measured token/billing savings. Private continuity text unchanged and over published Google Docs capacity; exact failure cause unconfirmed. Original resource and coordinator reconciliation claims persist. Coordinator's last native completion is older than 75 minutes; no replacement invocation because original action-wide barrier remains. Existing commercial and DadX escalation evidence unchanged.",
+      "next": "Existing Engineering/coordinator: recover original receipt first, then benchmark one authoritative state snapshot per read-only check, plus compact private journal and immutable historical references. Fresh CAS read remains mandatory immediately before mutation. Independent review and rollback required; no rollout started.",
+      "rollback": {
+        "baselineBlob": "7c3a90dde6a6c3dfdb47bf766826c8f59ed78e7f",
+        "baselineRevision": 271,
+        "scope": "Only this health append; preserve concurrent updates and all prior claims/history."
       }
     }
   ]
