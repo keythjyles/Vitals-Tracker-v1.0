@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 287,
+  "revision": 288,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -6025,6 +6025,95 @@
         "baselineRevision": 286,
         "scope": "Remove only exact appended health record with fresh CAS if rollback warranted; preserve concurrent updates, claims and history."
       }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261226T211850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261226T211850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T21:18:51Z",
+      "nativeRunId": "e564deb0-f240-8333-babf-07930574b1de",
+      "evidenceRef": "calendar/STATE_R1.json@9b7f87916676ec0a48e4dc68e1cd65ae99819728; actual native run e564deb0-f240-8333-babf-07930574b1de; Engineering completed a14f4822-4774-8330-b591-654ccf5eb9a3",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Own existing sanitized checkpoint; no board-writer namespace or rollout. Existing coordinator is the authorized recipient via this shared improvement health ledger; receipt/reading not observed.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policyRawSha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Current fetched Git blob SHAs match prior recorded raw SHA256 values; no fresh raw SHA256 calculation. Live Command public endpoint inaccessible via web.",
+        "actualUse": "Read current Calendar README/registry/state, improvement protocol/registry/state, operating policy, platform focus and methods catalog/README plus actual delivery, thumbnail, narration and derivative documents. Applied action-wide uncertainty barriers and current live event contracts; no new generation, release, email, purchase, provider mutation or source-sharing change."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "9b7f87916676ec0a48e4dc68e1cd65ae99819728",
+        "stateRevision": 1936,
+        "resourceSlot": "2026-12-26T20:23:26Z",
+        "recoverySlot": "2026-12-26T21:17:58Z",
+        "heldResourceSlotsElapsedAfterOriginalClaim": 292,
+        "resourceInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261226",
+        "resourceEtag": "\"3594233534592702\"",
+        "recoveryInstance": "92c5b75399c240fc9dccade3cb858d44_20261226",
+        "recoveryEtag": "\"3594233537202430\"",
+        "coverage": "Bounded current-day searches: Production and Command domains 3 rows each, 6/6 descriptions, no next page. Own and recovery instance confirmed private, matching registered series/action/runner and hourly phase. No full outage scan or cursor advance. Separate Engineering native completed result reports 105/105 historical registered instances across all five domains passing direct retrieval, action-contract and privacy checks; not independently repeated here.",
+        "unresolvedClaims": [
+          {
+            "action": "storage",
+            "claim": "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          },
+          {
+            "action": "resources",
+            "claim": "resources-calendar-20261214-c63a6321"
+          },
+          {
+            "action": "recovery",
+            "claim": "coord-calendar-recovery-20261216-031758"
+          },
+          {
+            "action": "engineering",
+            "claim": "gs002-calendar-20261216-232700-recovery"
+          },
+          {
+            "action": "turkey",
+            "claim": "turkey-calendar-claim-20261221-224200"
+          }
+        ],
+        "coordinator": {
+          "lastCompleted": "2026-12-26T14:09:18.773053Z",
+          "nativeRunId": "89bf1bec-e140-832a-98d5-527537863de4",
+          "currentSchedule": "DAILY BYHOUR=8,20",
+          "enabled": true,
+          "atObservationMinutesSinceCompletion": 429.54,
+          "reasonNoDispatch": "Action-wide recovery RECONCILE remains; no replacement dispatch."
+        },
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "calendarFullStateReads": 2,
+        "identicalStateBlobConfirmedOnTwoReads": true,
+        "stateCodeUnitsEachConfirmed": 3611202,
+        "minimumDuplicateStateCodeUnits": 3611202,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 959.476,
+        "previousFiveWindowSeconds": 979.41,
+        "actualCreditCost": "UNKNOWN",
+        "nativeShopifyCount": 34,
+        "nativeShopifyActive": 30,
+        "nativeShopifyDraft": 4,
+        "nativeShopifyPrecision": "EXACT",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0
+      },
+      "privateContinuity": {
+        "read": true,
+        "coverage": "Large private record read, only bounded relevant content considered; no current original journal recovery established. No private text exported. Revision not asserted due to exact string uncertainty."
+      },
+      "finding": "Engineering's actual 20:32:08Z completed result now reports all 105 historical registered Calendar instances across five domains passed retrieval/contract/privacy checks; Command acceptance remains pending and five original effect barriers remain. Current own scan confirms 6/6 description coverage. No current public storefront access verified; native DadX count remains exact 30 active + 4 draft. Coordinator schedule discrepancy remains unresolved. Commercial ledger still distinguishes prepared materials/34 prospects from incomplete native portfolio and monitoring. No new approval request.",
+      "proposal": "Priority: original owners recover five exact effect journals without replay, then existing Engineering introduce one revision-bound compact state projection/readback with parity tests on all claim states, target reservations, dated obligations, cursors and stop/approval rules; existing coordinator independently reviews exact candidate, preserving full authoritative history and CAS. Accept only actual representative run evidence of fewer full reads and unchanged decisions; rollback to prior full-read route if any mismatch. Reconcile coordinator transport schedule through existing authority; this worker makes no setting changes.",
+      "limitations": "No independent review of a new rollout, no direct public Command/storefront read, no fresh provider allowance meter, current native payment/fulfillment unverified; no claimed current receipt resolution or owner notification. Private checkpoint readback pending."
     }
   ]
 }
