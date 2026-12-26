@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 272,
+  "revision": 273,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5335,6 +5335,54 @@
         "baselineBlob": "7c3a90dde6a6c3dfdb47bf766826c8f59ed78e7f",
         "baselineRevision": 271,
         "scope": "Only this health append; preserve concurrent updates and all prior claims/history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T061851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T06:18:51Z",
+      "evidenceRef": "calendar/STATE_R1.json@6c1866eb1e1013f0117521755df14de461690ab1; existing Engineering completed check 2026-12-26T05:31Z",
+      "result": "BOUNDED_RECOVERY_ONLY_FULL_EVENT_ROUTE_CORROBORATED",
+      "scope": "Sanitized own recovery health record for existing coordinator, no board-writer claim, no private source contents, no rollout, no dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Canonical fallback and delivery, thumbnail, narration methods retrieved. Live board read unavailable. Applied original action-wide uncertainty barrier; no spend, release, media generation, login or new provider effect."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "summaryRouteEntries": 133,
+        "summaryRouteContractCheckFailures": 133,
+        "exactSampleSummaryDescriptionLength": 0,
+        "fullEventRouteEntries": 133,
+        "fullEventRouteIdentityChecksPassed": 133,
+        "fullEventRouteIdentityMismatches": 0,
+        "allSearchPagesComplete": true,
+        "ownExactPrivateConfirmedInstanceAndCadence": true,
+        "unresolvedClaims": 5,
+        "heldResourceSlots": 277,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1250.989,
+        "previousFiveElapsedSeconds": 1262.906,
+        "runHistoryWindow": 25,
+        "completed": 7,
+        "noUpdate": 17,
+        "inProgress": 1,
+        "identicalFullStateReads": 2,
+        "duplicateStateTextCodeUnits": 3527471,
+        "fullStateTextCodeUnitsRead": 7054942,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Engineering independently reported the Calendar retrieval defect and full-event correction before this check. Reproduced: summary search returned 133 registered entries that failed contract checks; exact sample had empty description. Alternate full-event search returned 133 confirmed private entries with matching engine and action identity; direct own candidate returned complete cadence contract. This is connector coverage, not 133 invalid events. First oversized state diagnostic failed to retain exact claim details, requiring an avoidable identical full-state retrieval. Existing five original claims remain RECONCILE; coordinator last native completion more than 75 minutes before check, but no replacement dispatch authorized while original recovery claim persists. No fresh private source changes established by metadata; no private checkpoint rewrite attempted.",
+      "next": "Existing coordinator and Engineering: recover the original effect receipts, use full-event Calendar retrieval directly and extract needed claim details from one state snapshot per read-only check. Benchmark retrieval volume and elapsed time before/after; preserve fresh CAS reread for mutations. Private active journal and archival split require independent review; no competing rollout started. Current public GitHub status operational (https://www.githubstatus.com/); local connector success is separately observed.",
+      "rollback": {
+        "baselineBlob": "4133543b287483c42ac0700015daa12d2bca7048",
+        "baselineRevision": 272,
+        "scope": "Only this sanitized health append; correct/remove exact key after fresh CAS if necessary; preserve concurrent records and all claims."
       }
     }
   ]
