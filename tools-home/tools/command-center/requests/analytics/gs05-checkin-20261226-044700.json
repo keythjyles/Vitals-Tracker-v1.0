@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261226-044700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual Dec26 04:47Z Calendar slot: ACTIVE mapping and private confirmed daily container verified, scan complete for own cursor 03:51:31Z–04:50:05Z. Current Command read via matching PUSH 8b5b68d182d39a941a37ce730d101b9f5fdf1d4c job160458177817 rev016638221996a9e0000000338214c31; observed policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d and catalog 1.1.0, current methods and improvement state r271 activeChange null, no assigned production review. Actual policy use: recovery barrier retained; coordinator native completed e80a1f44-e5e4-8330-8239-d5e5c82fd71f but original Dec16 RECONCILE blocks dispatch. NEW claim write failed h2 protocol error reading body; two fresh reads showed unchanged blob055a0797fc3e5e3f5aab0a0372d325c90084e255 r1884, 3522260 characters, no claim. Size is observed; causal link not proven. No analytics query, Doc creation, dispatch, publishing or spending after failed claim. Prior source 19C9Cbebc1S62zwWc81gP8ELyThcIRShc7OIGtk_D3Uc readback confirmed empty FB/IG rows not zero audience activity. Tracker intake/native ad stop still unverified.",
+    "blockers": "Calendar state CAS transport error: original claim gs05-calendar-20261226-044700 absent at fresh readback, no safe execution. Original coordinator recovery RECONCILE retained. No exact independent review candidate.",
+    "nextAction": "Original state owner reconcile same claim and repair transport with lossless history preservation, exact before/after review and CAS; no retry under new ID or bypass. Keep source owner diagnosis of repeated empty rows, no native ad suspension inference. No owner decision required."
+  }
+}
