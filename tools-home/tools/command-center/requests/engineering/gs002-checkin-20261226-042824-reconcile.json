@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261226-042824-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native scheduled run 4d80e290-c1d8-8324-bef0-81b4c225925c started 04:28:24.278814Z. Live COMMAND via exact GitHub PUSH read 21ae5c5528d2d40c04cadf077a59af592d18dace run51896842631 board-delivery job160450957855 rev0166381691f854f0000000338214c31. Policy CANONICAL_CACHED SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d; catalog 1.1.0 and current method documents retrieved. Actual use: observed policy, applied Calendar ownership/no-replay, media delivery evidence and release/stop constraints; no new deliverable or method-use completion claimed. Prior check-in gs002-checkin-20261226-032741-reconcile source122023f7a7b3d6bcc5cb11843d505c53bf625f09 run51890964231 job160432116141 persisted=true/readbackVerified=true, current board receipt and session lastCheckin03:33:28.417Z match. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README45fb83ccb2a450493e40ef4bb923e3906172db58; state rev1883 blob a6e8dad2b28b4ebe8ed727ab59da300f29d984de, 729 occurrences. Five registered owner domains searched directly using full search_events from earliest domain cursors/baselines through04:28:24Z; 95 matching live instances (33/38/10/1/13), one complete page per domain, no observed identity/private/cancellation mismatch in extracted action blocks. Current engineering daily instance be1be9bdf9ab4db8af9023c549e35fb2_20261225 confirmed etag3594233528139198; elapsed slot04:27Z. Original engineering Dec16 23:27Z claim gs002-calendar-20261216-232700-recovery and coordinator Dec16 03:17:58Z RECONCILE persist; no original effect journal/correlation newly established. Coordinator native lookup enabled, last completed run e80a1f44-e5e4-8330-8239-d5e5c82fd71f. No dispatch/claim/cursor advance because action-wide barrier. Improvement rev271 blob7c3a90dde6a6c3dfdb47bf766826c8f59ed78e7f activeChange null; queue contains observations/needs reproduction, no independently reviewed exact assigned candidate. Source capture fix from GS05 noted, not evidence of restored native metrics; existing source diagnosis remains pending. Shared operations document read; no private content copied. No deployments, spend, publication, email, provider mutation, or other owner work. Self-review: direct search_events used rather than known thin projection; initial oversized state/file projections and repeated board parse were avoidable, bound outputs by type and reuse parsed response within a call. Board job log initially returned BlobNotFound while in progress, same job read succeeded after completed; no replay. Credit savings unmeasured.",
+    "blockers": "Original engineering and coordinator RECONCILE claims and missing original effect journal/correlation; no eligible reviewed repair candidate. Direct HTTP reader unavailable, exact GitHub fallback succeeded.",
+    "nextAction": "Reconcile original exact operation journal/native receipts with existing owners, without repeating effects. Only consume exact reviewed assigned repair after eligibility and protected target verification. Preserve all stops, ownership, schedules and approval holds."
+  }
+}
