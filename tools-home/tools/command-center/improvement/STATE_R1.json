@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 286,
+  "revision": 287,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5964,6 +5964,66 @@
         "baselineBlob": "76115d0fc01646f4121e3f92e84599999647d457",
         "baselineRevision": 285,
         "scope": "Only appended own health record; if rollback warranted, fresh CAS and remove exact record only, preserving concurrent changes and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261226T201856Z",
+      "at": "2026-12-26T20:18:56Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "609aee6f-a2c4-8333-b87e-ad37e3cf9a66",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Own existing sanitized checkpoint only; no board writer or rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policyRawSha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Current fetched Git blobs match prior recorded raw hashes; no fresh raw hash computation. Public Command direct web read returned inaccessible.",
+        "actualUse": "Read current Calendar recovery, improvement protocol, current source policy and catalog, delivery/thumbnail/narration/derivative documents. Applied action-wide uncertainty barrier and exact live contract checks; no production completion."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "fdce151559aa369d4b3cb6aef68acdbe5caf4145",
+        "stateRevision": 1934,
+        "resourceSlot": "2026-12-26T19:23:26Z",
+        "recoverySlot": "2026-12-26T20:17:58Z",
+        "heldResourceSlotsElapsedAfterOriginalClaim": 291,
+        "originalResourceClaim": "resources-calendar-20261214-c63a6321",
+        "originalRecoveryClaim": "coord-calendar-recovery-20261216-031758",
+        "unresolvedClaims": 5,
+        "coverage": "Bounded current-day search_events on Production and Command domains: 6 and 5 returned rows respectively, 11/11 descriptions, no next page; direct read of matching Dec25 and Dec26 instances verified confirmed status, exact registered series and current-day action contracts. No full five-domain or outage scan, no cursor advance. Original action-wide barriers remain."
+      },
+      "measurements": {
+        "calendarFullStateReads": 2,
+        "identicalStateBlobConfirmedOnTwoReads": true,
+        "stateCodeUnitsEachConfirmed": 3607426,
+        "minimumDuplicateStateCodeUnits": 3607426,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 979.41,
+        "previousFiveWindowSeconds": 1061.623,
+        "actualCreditCost": "UNKNOWN",
+        "nativeShopifyCount": 34,
+        "nativeShopifyActive": 30,
+        "nativeShopifyDraft": 4,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0
+      },
+      "finding": "Bounded Calendar workaround reproduced, 11/11 descriptions and two exact current-date contracts. Latest five completed resource checks total 979.410s vs previous window 1061.623s (7.74% less elapsed, overlapping sample, not causal evidence). Duplicate full-state read still occurred; no permanent savings established. Private operations document searched; recovery references but no original receipt journal surfaced. Coordinator native last completion 14:09:18.773Z, saved twice daily configuration unchanged, prior escalation already issued; no dispatch while original RECONCILE persists. Engineering actual latest completion 19:30:02Z; no new independent acceptance obtained. DadX exact Admin counts 34/30/4; public storefront direct web read inaccessible, not proof of outage. Historical Dec14 catalog and payment-selection PASS retained; funding and actual payment/fulfillment not reverified. Commercial prior ledger has 34 prospects and critical native access gaps; no fresh native check due to action barrier. No Gemini login/replay or source transfer.",
+      "proposal": {
+        "priority": "Recover original effect journals before new claims; existing Engineering/Command use one full-state retrieval per bounded read-only check, compact output and exact live instance validation. Use compact Shopify count query rather than full catalog where count alone needed.",
+        "acceptance": "Preserve fresh SHA before mutations, exact date/series/action matching and all barriers/receipts. Compare before/after actual retrieval characters, elapsed time, coverage and owner effort. Verify independent exact implementation before rollout. No billed-credit savings claim without meter.",
+        "independentReview": "Prior Engineering corroboration preserved; current run repeats live read-only workaround but no separate reviewer accepted any new implementation."
+      },
+      "route": {
+        "to": "Existing coordinator via improvement health ledger",
+        "acknowledgment": "Pending exact checkpoint consumption; prior coordinator acknowledged backlog and diagnostic defect."
+      },
+      "rollback": {
+        "baselineBlob": "da1e53c71e354681c6363193db52bfc5b5077272",
+        "baselineRevision": 286,
+        "scope": "Remove only exact appended health record with fresh CAS if rollback warranted; preserve concurrent updates, claims and history."
       }
     }
   ]
