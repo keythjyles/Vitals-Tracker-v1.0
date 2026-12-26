@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 274,
+  "revision": 275,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5423,6 +5423,44 @@
         "baselineBlob": "30a874b1badf72f47fc1a3311bd31f70b49b2829",
         "baselineRevision": 273,
         "scope": "Only exact sanitized health append; remove/correct exact key after fresh CAS if necessary; preserve all concurrent records and claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T081852Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T08:18:52Z",
+      "evidenceRef": "calendar/STATE_R1.json@048574736954c1948e8556bfcc79e56af242dbdb; Engineering completed 07:32:49Z",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Sanitized existing coordinator health route; no board-writer identity; no private document body; no implementation or dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Canonical fallback, delivery/thumbnail/narration methods read; live board inaccessible; preserved action-wide no-replay and existing holds."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "registeredInstancesWithDescription": 104,
+        "allSearchPagesComplete": true,
+        "ownExactContractVerified": true,
+        "unresolvedClaims": 5,
+        "heldResourceSlots": 279,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 959.239224,
+        "previousFiveReportedSeconds": 1291.118,
+        "confirmedIdenticalFullCalendarStateReads": 2,
+        "duplicateStateCodeUnits": 3534566,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Direct Calendar search returned descriptions for 104 mapped instances in five bounded domain queries; exact current resource instance separately read confirmed cadence and identity. Full semantic validation of every instance not completed in this check: initial over-broad batched diagnostic exceeded call budget. Two identical full state fetches still occurred; later compact checks did not re-fetch Calendar state. Native five completed checks sum 959.239s, versus preceding reported rolling window 1291.118s; not causal proof of savings. Original resource claim native completion recorded but exact effect journal still not found in private checkpoint. Coordinator last completion 02:09:51Z; Engineering 07:32:49Z confirms same original blockers. No replacement dispatch. DadX and commercial source blobs unchanged; public storefront unavailable in this web context; no new checkout/marketplace evidence. GitHub status operational December26; direct Command read unavailable.",
+      "next": "Existing Engineering/coordinator: recover original effect journals and compact retrieval, extracting exact claim/cursor fields once per read-only check; retain CAS reread for mutations. Independent acceptance before rollout. Measure tool call counts and bytes and elapsed; no competing rollout.",
+      "rollback": {
+        "baselineBlob": "cda067faf575a5bec38317555af67a2b950e5e3b",
+        "baselineRevision": 274,
+        "scope": "Correct/remove only this exact sanitized health key using a fresh CAS if necessary; preserve all other records."
       }
     }
   ]
