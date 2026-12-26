@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261226-102207-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native run efa17a81-2fd0-8320-8e57-c41b0035e56a started 10:22:06.842470Z. COMMAND read via exact PUSH 51934139248/job160569738447 rev0166386506a6e1b0000000338214c31; policy CANONICAL_CACHED SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d canonical blob cbfdff05752a4fcf3fee3a0ca748ef2e7965a859; catalog1.1.0 source blob d60dc9131ec1399034d3e83d2c6fb410b9467514; retrieved current policy and four current method definitions/supplements, applied no-replay, platform/release holds and distinct persisted vs delivered evidence. Full policy display limited by output projection; no media completion. Prior gs002-checkin-20261226-093116-reconcile persisted=true/readbackVerified=true job160553301243; live matching lastCheckin09:35:18.220Z. Prior FB mapping corroboration message also present in live receipts, no new reviewed assignment. ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README45fb83ccb2a450493e40ef4bb923e3906172db58, state rev1896/blob2d677461dbc9769f8dc5e90eea4474095f2acb94. Five cursor-based live Calendar scans through10:22:07Z complete, 102/102 registered instances passed engine/action/runner identity, confirmed, private and organizer-self checks. Own Dec26 instance etag unchanged; latest elapsed slot09:27Z at scan time. Existing engineering Dec16 23:27Z claim gs002-calendar-20261216-232700-recovery remains RECONCILE; original effect journal and native correlation not established. Coordinator enabled, last completed02:09:51Z, original recovery claim still RECONCILE; no dispatch. Improvement rev277/blobc5165fc0738d66de5e3682c1c3d14266d5dfa1da activeChange null; latest resource health corroborates no original receipt recovery and no reviewed FB candidate. Private shared operations retrieved, last dated entries historical; no private write. No new claim, cursor update, code change, publication, email, deployment, spend or schedule change. Self-review: initial unbounded state output truncated (53k tokens estimated by tool), repeated identical full-state reads to extract required fields; use one bounded typed extraction of actions, cursors, barriers and candidate summaries, fresh read only before CAS; no measured credit savings.",
+    "blockers": "Original engineering effect journal/native-run correlation and coordinator recovery barrier unresolved. No independently reviewed FB ingestion repair assigned; deployed native handler effect not verified.",
+    "nextAction": "Reconcile exact original journals with original owners and retain same claim; verify original message/check-in receipts before further work. Await exact assigned reviewed FB repair candidate and current execution authority; do not replay or begin competing rollout."
+  }
+}
