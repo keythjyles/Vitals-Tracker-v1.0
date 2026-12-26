@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 276,
+  "revision": 277,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5500,6 +5500,44 @@
         "baselineBlob": "97a47f4a9250988e6b60aa59b470137fb945c138",
         "baselineRevision": 275,
         "procedure": "Remove only this exact health observation through fresh CAS if still appropriate; preserve all other records and concurrent changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T101852Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T10:18:52Z",
+      "evidenceRef": "calendar/STATE_R1.json@2d677461dbc9769f8dc5e90eea4474095f2acb94; engineering native run 784b1282-6308-8324-8d18-eef1ffe0408c",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Sanitized coordinator health route; no board writer, no private source bodies, no implementation or dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Canonical fallback; read current delivery/thumbnail/narration procedures and applied action-wide no-replay, platform and release holds. Live board inaccessible."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "registeredInstancesValidated": 121,
+        "identityContractMismatches": 0,
+        "coverage": "Three domains scanned from activation; remaining two from earliest relevant persisted cursor, weekly first occurrence included. Own current private confirmed instance and cadence verified. No cursor changes.",
+        "unresolvedClaims": 5,
+        "heldResourceSlotsElapsedAfterOriginalClaim": 281,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 869.252,
+        "previousFiveReportedSeconds": 977.647,
+        "confirmedIdenticalFullCalendarStateReads": 2,
+        "duplicateStateCodeUnits": 3541653,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Original resource and coordinator RECONCILE barriers persist; no claim or dispatch permitted. Private continuity record read; original resource claim reference absent; no private record mutation. Coordinator last completion 02:09:51Z; engineering completed 09:35:09Z and reports independently corroborating Analytics' missing Facebook mapping in Metricool ingestion source, deployed impact unverified. Engineering reports no original receipt recovery. Both repeated Calendar state reads had identical blob; second required because first summary omitted claim/cursor detail. Latest five completed check durations lower by 108.395 seconds, not causal evidence of cost savings. No new commerce or native audit under barrier; existing milestone ledgers read and preserved.",
+      "next": "Existing Engineering/coordinator: prioritize actual original receipt recovery; consolidate state extraction in one read-only pass, preserve fresh CAS for mutations. Treat reported missing Facebook mapping as a separate candidate requiring exact source/deployed route test and independent review; do not start competing rollout. Compact private checkpoint proposal remains pending. No owner relay.",
+      "rollback": {
+        "baselineBlob": "f24630f38691278bf28949bb4c8aa98fc729362d",
+        "baselineRevision": 276,
+        "procedure": "Remove only this exact health observation via fresh CAS if appropriate; retain other records and concurrent changes."
       }
     }
   ]
