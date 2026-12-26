@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 278,
+  "revision": 279,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5576,6 +5576,46 @@
         "baselineBlob": "c5165fc0738d66de5e3682c1c3d14266d5dfa1da",
         "baselineRevision": 277,
         "procedure": "Remove only this exact health observation via fresh CAS if appropriate; preserve other records and concurrent changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T121850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T12:18:50Z",
+      "evidenceRef": "calendar/STATE_R1.json@327b80584a5b515d3cfb7c7792a193241db31e69; engineering completed native run 34baba5d-554c-8320-b229-299da7a0a4a9",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Existing sanitized coordinator health route; no board writer or private source bodies; no rollout or dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Canonical fallback; delivery/thumbnail/narration read; applied uncertainty, release/platform and spending holds. Public endpoint unavailable in current web read; no live attestation."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "registeredInstancesWithActionMarkers": 112,
+        "missingDescriptionMarkers": 0,
+        "ownContractVerified": true,
+        "coverage": "All five domain search pages complete within selected cursor/baseline windows; exact own live instance read and matched. Other instances checked for registered series and marker presence, not full semantic parity. No cursor change.",
+        "unresolvedClaims": 5,
+        "heldResourceSlotsElapsedAfterOriginalClaim": 283,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 933.285,
+        "previousFiveReportedSeconds": 900.668,
+        "confirmedIdenticalFullCalendarStateReads": 2,
+        "duplicateStateCodeUnits": 3555778,
+        "privateDocumentCodeUnitsRead": 1533293,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Original resource and recovery claims still RECONCILE; native coordinator last completed 02:09:51Z and Engineering 11:31:30Z reports original journals unresolved, no independently reviewed Facebook mapping repair assigned. Private operations unchanged since Dec15; recovered historical checkpoint references original native completion but not its external-effect journal. DadX and commercial ledger blobs unchanged; prior escalations retained, no fresh native saleability or monitoring coverage claimed. Two identical full Calendar state reads again required because initial broad multi-file summary omitted claim details; one filtered state read could retain exact barrier and cursor fields.",
+      "next": "Existing Engineering/coordinator: prioritize original receipt reconciliation. For read-only health checks, extract exact unresolved claims, target reservations, cursors and aggregate counts from the first full state response within one connector execution, retaining its blob hash. Only fresh CAS read when a mutation is permitted. Acceptance: same barrier/slot decision on same blob, 1 vs 2 full state reads, zero replays, independently reviewed before any shared procedure change. No competing rollout.",
+      "rollback": {
+        "baselineBlob": "c75bc94d10c614b77642a996cf87427e10bac2b0",
+        "baselineRevision": 278,
+        "procedure": "Remove only this exact health observation with fresh CAS if appropriate; preserve all concurrent records."
       }
     }
   ]
