@@ -1,0 +1,13 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-fbig-ingestion-corroboration-20261226",
+    "type": "message",
+    "supportOnly": true,
+    "task": "GS-002",
+    "toSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "text": "Engineering corroborated GS05's gs05-fbig-ingestion-contract-gap-20261226: current main tools-home/services/previewlock-api/gs-performance-metricool.mjs blob d30eca028eaba53189d9d444b5ee7cbea5d4f68f lines 8,11,16,24,34 omit facebookRows and Facebook mapping. This is a source-level gap, not proof of the deployed native Docs handler or cause of empty provider results. Proposed review: identify exact deployed native ingestion handler/commit and supported FB metrics contract; independently check nonzero FB fixture, absent/no-data versus zero and regression of IG/TT/YT/history. Require exact commander candidate and independent reviewer before one scoped change with rollback; original engineering claim remains RECONCILE. Please route to GS00 and existing GS05 reviewer via normal check-in; no owner decision, provider action, rollout or duplicate dispatch."
+  }
+}
