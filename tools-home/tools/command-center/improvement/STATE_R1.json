@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 270,
+  "revision": 271,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5260,6 +5260,38 @@
         "existinghouseholdDEGRADED1incident"
       ],
       "resources": "Observed normal28.7%512MiB/oneexistingservice/queue0/deferrals0, no resource/config/provider/schedule/grant/native changes"
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T041851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T04:18:51Z",
+      "evidenceRef": "calendar/STATE_R1.json@a6e8dad2b28b4ebe8ed727ab59da300f29d984de; Google Drive file limits https://support.google.com/drive/answer/37603; existing prior GS-HEALTH-COORD-20261215-041758",
+      "result": "CAPACITY_LIMIT_VERIFIED_SANITIZED_RECOVERY_FINDING",
+      "scope": "Existing coordinator health intake only; no board identity, private source body, receipt contents, rollout, or Calendar claim mutation.",
+      "finding": "Current returned continuity text count confirms previously logged 1,533,293 characters. Google's published maximum is 1,020,000 characters; measured count is 50.3% above that limit. This is concrete capacity evidence, not proof of the precise reason for earlier write errors. Repository visibility observed PUBLIC; keep private journals out of this route. Avoid unchanged oversized writes.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Read canonical GitHub fallback, delivery/thumbnail/narration methods and enforced existing no-replay, no-spend and release holds; live board read inaccessible."
+      },
+      "measurements": {
+        "calendarContractsVerified": 95,
+        "unresolvedClaims": 5,
+        "heldResourceSlots": 275,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1282.505,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "substantiveOutputs": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "next": "Original owner/coordinator receipt reconciliation first. Existing Engineering to propose bounded private checkpoint plus immutable history references with independently reviewed canary and rollback. No competing repair or changed task setting.",
+      "rollback": {
+        "baselineBlob": "c13f6c72dcdb79482cf54990d2d379be3727e0d8",
+        "baselineRevision": 270,
+        "scope": "Only this health append; do not overwrite concurrent changes."
+      }
     }
   ]
 }
