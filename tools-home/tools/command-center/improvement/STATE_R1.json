@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 273,
+  "revision": 274,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5383,6 +5383,46 @@
         "baselineBlob": "4133543b287483c42ac0700015daa12d2bca7048",
         "baselineRevision": 272,
         "scope": "Only this sanitized health append; correct/remove exact key after fresh CAS if necessary; preserve concurrent records and all claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T071851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T07:18:51Z",
+      "evidenceRef": "calendar/STATE_R1.json@6c1866eb1e1013f0117521755df14de461690ab1; prior resource health 2026-12-26T06:18:51Z; Engineering completed 06:29:53Z",
+      "result": "BOUNDED_RECOVERY_ONLY_DIRECT_CALENDAR_ROUTE_PASS",
+      "scope": "Sanitized observation through existing coordinator ledger, no board-writer identity or private source contents, no new rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Canonical policy and delivery/thumbnail/narration methods retrieved; live public board inaccessible. Applied action-wide no-replay and release/spend/source holds; no new production or method-use completion."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "registeredInstances": 133,
+        "contractIdentityPass": 133,
+        "missingDescriptions": 0,
+        "mismatches": 0,
+        "allPagesComplete": true,
+        "unresolvedClaims": 5,
+        "heldResourceSlots": 278,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1291.118,
+        "previousFiveReportedSeconds": 1250.989,
+        "confirmedFullStateReads": 2,
+        "duplicateStateCodeUnits": 3527471,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Direct search_events route returned all 133 mapped event descriptions; all parsed engine/action/runner identities matched and events were not canceled. Prior unnecessary failed summary phase was omitted. Native task get returned 404, but existing peek route successfully returned own/coordinator/engineering run histories. Coordinator completion over 5 hours old and original recovery claim still RECONCILE; no dispatch. Five original barriers preserved. Private register metadata unchanged; no repeated full private document read or write. DadX and commercial milestone source blobs unchanged; no new saleability, funding or native marketplace acceptance evidence. Two confirmed full identical Calendar state reads still waste retrieval volume; initial overbroad tool output contributed. No external owner action.",
+      "next": "Existing Engineering and coordinator: reconcile original effects using exact original receipts; use direct complete Calendar route and one compact extraction from state per read-only check; preserve fresh CAS read for mutations. Compare elapsed/tool bytes across actual future runs and independently review private checkpoint/archive correction before rollout. No competing change. GitHub public status operational December 26 (https://www.githubstatus.com/).",
+      "rollback": {
+        "baselineBlob": "30a874b1badf72f47fc1a3311bd31f70b49b2829",
+        "baselineRevision": 273,
+        "scope": "Only exact sanitized health append; remove/correct exact key after fresh CAS if necessary; preserve all concurrent records and claims."
       }
     }
   ]
