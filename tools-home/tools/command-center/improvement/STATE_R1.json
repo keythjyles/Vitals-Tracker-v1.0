@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 277,
+  "revision": 278,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5538,6 +5538,44 @@
         "baselineBlob": "f24630f38691278bf28949bb4c8aa98fc729362d",
         "baselineRevision": 276,
         "procedure": "Remove only this exact health observation via fresh CAS if appropriate; retain other records and concurrent changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T111851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T11:18:51Z",
+      "evidenceRef": "calendar/STATE_R1.json@ba6acb3163f2ed7ff6b3e273e17c37381c6f8916; engineering completed native run efa17a81-2fd0-8320-8e57-c41b0035e56a",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Existing sanitized coordinator health route; no board writer, private source bodies, rollout or dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Current canonical GitHub fallback, delivery/thumbnail/narration read; action-wide uncertainty and release/platform/spend holds applied. Live board endpoint inaccessible; no board attestation."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "registeredInstancesMatchedEngineAndAction": 105,
+        "engineActionMismatches": 0,
+        "coverage": "Paged from earliest relevant domain cursor/activation through check time; own exact live instance additionally read, confirmed private owner mapping and cadence. Other instances matched engine/action and noncancelled status; full semantic parity not claimed. No cursor changes.",
+        "unresolvedClaims": 5,
+        "heldResourceSlotsElapsedAfterOriginalClaim": 282,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 900.668,
+        "previousFiveReportedSeconds": 869.252,
+        "confirmedIdenticalFullCalendarStateReads": 2,
+        "duplicateStateCodeUnits": 3549158,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "Targeted private document exact-text lookup located a prior recovery checkpoint referencing the original resource claim. Paragraph confirms later observation of original native completion, but explicitly lacks the original external-effect journal; not sufficient to clear the barrier. Prior broad extraction failed to surface this reference. Private record unchanged; no private content copied. Engineering's 10:25:22Z completed native result reports previous Facebook ingestion defect received by Command; independently reviewed repair remains pending. Coordinator last native completion 02:09:51Z; original coordinator and resource barriers still unresolved. No new due resource claim or coordinator invocation. Source state retrieved twice with identical SHA due to first broad combined output truncation; avoidable. Latest five completed check durations increased by 31.416s; no causal credit inference.",
+      "next": "Existing Engineering/coordinator prioritize original native effect/receipt journal finalization; use targeted document index lookup where evidence exists instead of repeatedly emitting large source bodies. One read-only state extraction with small summaries; fresh CAS only for mutation. Do not start competing Facebook mapping rollout or infer deployment.",
+      "rollback": {
+        "baselineBlob": "c5165fc0738d66de5e3682c1c3d14266d5dfa1da",
+        "baselineRevision": 277,
+        "procedure": "Remove only this exact health observation via fresh CAS if appropriate; preserve other records and concurrent changes."
       }
     }
   ]
