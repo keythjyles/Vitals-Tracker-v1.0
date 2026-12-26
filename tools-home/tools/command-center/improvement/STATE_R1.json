@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 283,
+  "revision": 284,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5803,6 +5803,57 @@
         "baselineBlob": "afbc32f05fe270923d3871fb351e58ce36549386",
         "baselineRevision": 282,
         "procedure": "If correction necessary remove only this exact health observation using fresh CAS; preserve all other records and original claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261226T171851Z",
+      "at": "2026-12-26T17:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ac8ec727-04e0-8323-9a29-a2a4b80901a0",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Existing sanitized coordinator health route; no board writer, claim mutation, new rollout or external effects.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policyRawSha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Same fresh GitHub blobs as prior recorded raw hashes; not freshly computed. Live public endpoint inaccessible.",
+        "actualUse": "Fresh Calendar registry/state and protocol inspected; applied original action-wide claim barrier; exact current live action contracts read. Current policy excerpt, platform focus, catalog and method procedure excerpts inspected. No live method acknowledgment or completed production attestation."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a94568900bc2b5ee985f1943eccc5905a17e8173",
+        "stateRevision": 1923,
+        "resourceSlot": "2026-12-26T16:23:26Z",
+        "recoverySlot": "2026-12-26T17:17:58Z",
+        "originalResourceClaim": "resources-calendar-20261214-c63a6321",
+        "originalRecoveryClaim": "coord-calendar-recovery-20261216-031758",
+        "unresolvedClaims": 5,
+        "coverage": "Two relevant domains Dec25 through observation; 12 summary rows, four matched daily containers with no descriptions; both latest exact event reads recovered required action descriptions. Historical cursors and other domains not fully scanned; no cursor advance.",
+        "heldResourceSlotsElapsedAfterOriginalClaim": 288
+      },
+      "measurements": {
+        "calendarFullStateReads": 2,
+        "identicalStateBlobOnBothReads": true,
+        "stateCodeUnitsEach": 3588663,
+        "duplicateStateCodeUnits": 3588663,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1068.282,
+        "actualCreditCost": "UNKNOWN",
+        "nativeShopifyCount": 34,
+        "nativeShopifyActive": 30,
+        "nativeShopifyDraft": 4,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0
+      },
+      "finding": "New verified cause of recurring coordination staleness: improvement protocol/registry describe hourly coordinator; actual enabled saved coordinator uses daily 08:00 and 20:00 CT exact schedule from Dec16, corroborated by eight recent run records at those two phases, last completed Dec26 08:09 CT. This is observed configuration drift, not proof of unauthorized change. Preserve actual current schedule; do not invoke against original RECONCILE barrier. Engineering latest completed 10:28 CT independently confirms five journals unresolved and no reviewed candidate assigned. Private Shared Operations current revision still dated Dec15, exact search locates historical recovery mentions but not complete original effect journal; no private document mutation. Native Shopify count unchanged; public store and Command URLs inaccessible through web tool. Commercial milestones retain existing critical/pending statuses; no new acceptance.",
+      "next": "Route via existing coordinator health ledger: reconcile actual twice-daily coordinator setting with hourly policy and 75-minute watchdog under current owner authority; determine whether intentional before any schedule repair. Original owners recover effect journals first; Engineering/role05 review compact state projection with same claim/reservation/cursor and SHA, identical barriers and due slots, one state read per read-only check, fresh CAS only on authorized writes. No competing rollout.",
+      "rollback": {
+        "baselineBlob": "7f3d0afef6e625e827ad7304e3b96f9b7d657be0",
+        "baselineRevision": 283,
+        "procedure": "If correction necessary remove only this exact health observation using fresh CAS; preserve all other records and claims."
       }
     }
   ]
