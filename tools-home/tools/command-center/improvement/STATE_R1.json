@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 275,
+  "revision": 276,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5461,6 +5461,45 @@
         "baselineBlob": "cda067faf575a5bec38317555af67a2b950e5e3b",
         "baselineRevision": 274,
         "scope": "Correct/remove only this exact sanitized health key using a fresh CAS if necessary; preserve all other records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261226T091850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-26T09:18:50Z",
+      "evidenceRef": "calendar/STATE_R1.json@2d677461dbc9769f8dc5e90eea4474095f2acb94; Engineering completed 08:26:03Z",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Sanitized existing coordinator health route; no board-writer identity; no private document content; no implementation or dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "actualUse": "Canonical fallback; delivery, thumbnail and narration exact method documents read; no output or release asserted; action-wide no-replay and existing holds applied."
+      },
+      "measurements": {
+        "calendarDomains": 5,
+        "registeredInstances": 105,
+        "validContracts": 105,
+        "allSearchPagesComplete": true,
+        "ownExactContractVerified": true,
+        "unresolvedClaims": 5,
+        "heldResourceSlots": 280,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 977.647,
+        "previousFiveReportedSeconds": 959.239224,
+        "confirmedIdenticalFullCalendarStateReads": 2,
+        "duplicateStateCodeUnits": 3541653,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "finding": "105/105 mapped instances validated for engine/action/runner/cadence/noncancelled status across five domains; exact own current instance read separately and private/confirmed. Latest elapsed slot 08:23:26Z; original resource claim still RECONCILE; no new action permitted. Native coordinator last completion 02:09:51Z, prior invocation inline-only, original recovery claim remains RECONCILE. Engineering completed 08:26:03Z independently reports no eligible reviewed repair. Two identical full Calendar state fetches occurred because initial extraction omitted necessary fields; reduce to one combined extraction for read-only diagnostics. Latest five completed checks total 977.647s, versus prior 959.239s; no causal cost or credit savings established. Shared Operations read successful but last dated resource checkpoint remains historical and document size 1,533,293 characters; no private write attempted. Live board endpoint not accessible via public web; canonical fallback read. Commercial milestone ledger confirms prepared portfolio and 34 prospects, native acceptance missing; no new escalation or provider work because claim barrier. Last saved private DadX evidence reports 30 active products, no checkout acceptance inferred. No current storefront/native marketplace verification.",
+      "next": "Existing Engineering and coordinator: recover original effect journals; combine Calendar state extraction into one read-only pass and retain fresh CAS reads only for mutations. Independently review compact private checkpoint migration before rollout. Measure actual tool calls/bytes and elapsed time. No competing rollout or request for owner relay.",
+      "rollback": {
+        "baselineBlob": "97a47f4a9250988e6b60aa59b470137fb945c138",
+        "baselineRevision": 275,
+        "procedure": "Remove only this exact health observation through fresh CAS if still appropriate; preserve all other records and concurrent changes."
       }
     }
   ]
