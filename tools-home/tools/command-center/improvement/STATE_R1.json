@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 285,
+  "revision": 286,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -5905,6 +5905,65 @@
         "baselineBlob": "4eee15e9debec8a3da071ff2e3bdbc13eaf30adc",
         "baselineRevision": 284,
         "procedure": "Remove only this exact health observation using a fresh CAS if correction required; preserve other records and claims."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261226T191851Z",
+      "at": "2026-12-26T19:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "25c51996-2e04-8323-8633-fd2c494550d2",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Own existing sanitized health checkpoint; no board writer, no claim replacement or competing rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policyRawSha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "hashBasis": "Fresh Git blob identities equal preceding recorded raw hashes; no new raw SHA256 computation, live Command endpoint inaccessible in current web read.",
+        "actualUse": "Calendar README and improvement protocol current; source policy, platform scope, method catalog and four method documents fetched. Exact event checks and no-replay rule used. No production or method-use completion claimed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "82d4c5dda4e592a6ab57f12677b460fc7dfb0e99",
+        "stateRevision": 1930,
+        "resourceSlot": "2026-12-26T18:23:26Z",
+        "recoverySlot": "2026-12-26T19:17:58Z",
+        "heldResourceSlotsElapsedAfterOriginalClaim": 290,
+        "originalResourceClaim": "resources-calendar-20261214-c63a6321",
+        "originalRecoveryClaim": "coord-calendar-recovery-20261216-031758",
+        "unresolvedClaims": 5,
+        "coverage": "Two relevant private domain searches from persisted cursors through observation returned 76 rows and 25 matching occurrences, no descriptions in search response. Search_events bounded Dec26 returned exact matching current occurrence for each, with description; direct read confirmed both private/confirmed, series IDs and action JSON/cadence. Broad scan returned historical instance on first selection, corrected via current-date exact query. No full five-domain validation, no cursor advance."
+      },
+      "measurements": {
+        "calendarFullStateReads": 3,
+        "identicalStateBlobConfirmedOnTwoReads": true,
+        "stateCodeUnitsEachConfirmed": 3599814,
+        "minimumDuplicateStateCodeUnits": 3599814,
+        "actualCreditCost": "UNKNOWN",
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1061.623,
+        "nativeShopifyCount": 34,
+        "nativeShopifyActive": 30,
+        "nativeShopifyDraft": 4,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0
+      },
+      "finding": "Read-only comparison of two supported Calendar queries: broad search omitted descriptions on 25/25 matched instances; bounded search_events supplied both current-day descriptions and exact read_event verified both. Engineering latest 18:35:08Z independently corroborated direct-read workaround, not a permanent repair. Native coordinator configuration remains twice daily; completed 14:09:18Z (309m32s before observation); prior 75-minute threshold already escalated, no retry under original RECONCILE. Analytics latest 18:50:26Z reports FB/IG empty datasets and no review candidate, independently corroborating no acceptance. DadX legacy milestone labels M0–M3 all CRITICAL despite same file's Dec14 independent public catalog/checkout-path PASS; preserve misses and recommend distinguish historical SLA vs current acceptance. Fresh native count unchanged; funding for eight Printify listings unverified. Commercial 34 qualified prospects per dated ledger; native coverage not verified, existing escalations preserved. Private Docs exact resource claim found only subsequent historical checkpoint, not original external receipt journal; coordinator original claim exact search no match. No private doc write, no Gemini login or source transfer.",
+      "proposal": {
+        "priority": "Recover original effects under original claims; existing Engineering/Command should consolidate full-state reads and use bounded search_events plus exact direct event validation before next fresh claim.",
+        "acceptance": "One full-state fetch per read-only check with compact output; preserve fresh SHA before any mutation; compare actual exact event selection and missing-description fallbacks, preserve historical dates, claims, receipts, stops and no-replay guards. Measure redundant characters and elapsed time; no billed-credit estimate without meter. Separate historical milestone miss and current readiness without overwriting history.",
+        "independentReview": "Engineering corroborates retrieval defect; proposed exact implementation not independently reviewed; no rollout."
+      },
+      "route": {
+        "to": "Existing coordinator via improvement health ledger",
+        "acknowledgment": "Current checkpoint not yet consumed; prior coordinator result acknowledges resource backlog/diagnostic defect, not this exact record."
+      },
+      "rollback": {
+        "baselineBlob": "76115d0fc01646f4121e3f92e84599999647d457",
+        "baselineRevision": 285,
+        "scope": "Only appended own health record; if rollback warranted, fresh CAS and remove exact record only, preserving concurrent changes and original claims."
       }
     }
   ]
