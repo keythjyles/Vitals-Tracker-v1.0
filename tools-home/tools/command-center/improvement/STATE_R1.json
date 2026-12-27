@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 314,
+  "revision": 315,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -8550,6 +8550,102 @@
         "scope": "Correct/remove only this exact own health append under fresh CAS, preserving all other entries and claims."
       },
       "publicStatus": "GitHub status all operational December 27; public Command web endpoint inaccessible; no broader outage inferred.",
+      "publicSource": "https://www.githubstatus.com/"
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T221851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T221851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "1234654f-1600-832b-8d84-d0cb9a9c562f",
+      "at": "2026-12-27T22:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_INDEPENDENT_TYPE_PROJECTION_REPRODUCTION",
+      "scope": "Own private coordinator-facing recovery checkpoint only; no competing rollout, substantive provider action, or claim replay.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Same current Git blobs, SHA256 corroborated from Engineering immutable request d7ffc82ece9b62a66d887abd7e6ab39da83d6c2e; not locally recomputed. Live Command endpoint inaccessible via web.",
+        "actualUse": "Current operating policy and relevant portions, methods README, catalog, Delivery R2, Thumbnail R1, Narration R1, platform direction retrieved; applied no replay, stop, ownership, manual FB, release/email and no-spend restrictions. No completed production method use claimed."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "9000a80172b0ab08a1d0c814d611a7b111ed67da",
+        "stateRevision": 2013,
+        "domainsScanned": 5,
+        "validatedContracts": 9,
+        "coverage": "Current local day midnight through 16:18:51 CT, all returned pages complete; bounded current-day health only, not full cursor-based historical rescan. No cursor advancement.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261227",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2026-12-27T21:23:26Z",
+        "heldLaterHourlySlots": 317,
+        "originalResourceClaim": "resources-calendar-20261214-c63a6321",
+        "noDispatchReason": "Fresh original resource RECONCILE observed; original native completion but exact effects not verified. Engineering reports five original RECONCILE claims. No replacement claim/dispatch."
+      },
+      "metrics": {
+        "substantiveOutputsThisRun": 0,
+        "duplicateDispatchesThisRun": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN",
+        "calendarFullStateReads": 2,
+        "secondReadCodeUnits": 3738277,
+        "avoidance": "Initial broad batch exceeded output limit; second full-state fetch needed for exact resource record. Repeated source reads also avoidable. Current shared Doc unchanged metadata so no 421529-byte body retrieval. No actual provider cost savings claimed.",
+        "independentReproduction": {
+          "sourceBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+          "sourceCodeUnits": 98974,
+          "beforeDiagnosticCodeUnits": 780683,
+          "afterDiagnosticCodeUnits": 31,
+          "reductionPercent": 99.99602911809275,
+          "testsPassed": 3,
+          "tests": [
+            "source is string",
+            "Object.keys length equals string length",
+            "corrected projection retains length"
+          ],
+          "limit": "Independent reproduction of primitive expansion only; not exact Engineering implementation, full ledger semantics, provider transport or rollout acceptance."
+        }
+      },
+      "receiptRecovery": {
+        "engineeringNativeRun": "c420dedd-a9fc-8328-94b6-9f305831e8f3",
+        "engineeringCompletedAt": "2026-12-27T21:26:32.318355Z",
+        "engineeringCheckpointCommit": "d7ffc82ece9b62a66d887abd7e6ab39da83d6c2e",
+        "verification": "Immutable commit retrieved, request BLOCKED. Reports prior board persistence/readback for bb4043782dcafc0e941f6000a757ea711e0f5711; current acceptance pending. This worker independently observed native peek success for coordinator, engineering and self despite Engineering's earlier 404. Original effect journal not resolved."
+      },
+      "watchdog": {
+        "dadx": "Current ledger read; last coordinator Dec14 30 active listings/34 total, public order-free payment-method path verified then; funding/full checkout not verified. No fresh native commerce probe under action-wide barrier.",
+        "commercial": "Current milestone and opportunity records read; M1/M3 native blocked; M4 partial pipeline monitoring, no new route or escalation effect.",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372"
+      },
+      "coordinator": {
+        "status": "completed",
+        "nativeRunId": "0f681ecd-8604-8330-9543-0005690854fb",
+        "completedAt": "2026-12-27T14:13:08.737718Z",
+        "acknowledgment": "No new acknowledgment. Existing private health checkpoint available to coordinator; no direct board writer or dispatch."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "activeChangeObserved": null,
+        "proposal": "Existing Engineering/Analytics: require bounded typed diagnostic by default, then revision-aware provider reader acceptance against actual fetch counts/bytes, latency, all unresolved claims/reservations/dated obligations; recover original effect journal first. Independent primitive regression reproduced; no competing rollout."
+      },
+      "privateSource": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "size": "421529",
+        "contentRetrieved": false,
+        "reason": "Current metadata unchanged; no Gemini lane replay."
+      },
+      "rollback": {
+        "baselineBlob": "c64f175862c8fb1ecfe810c42e41c8c83f4e9ccb",
+        "baselineRevision": 314,
+        "scope": "Correct/remove only this exact own health append via fresh CAS preserving concurrent records and original claims."
+      },
+      "publicStatus": "GitHub official status operational December 27; public Command endpoint inaccessible via web.",
       "publicSource": "https://www.githubstatus.com/"
     }
   ]
