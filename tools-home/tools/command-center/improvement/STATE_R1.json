@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 295,
+  "revision": 296,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -6733,6 +6733,100 @@
         "blob": "62004e5be37325dae5be3aac66512b96f9c33ea4",
         "revision": 294,
         "scope": "Only correct/remove this exact health append with fresh CAS; retain all other changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T051850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T051850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T05:18:50.212087Z",
+      "nativeRunId": "b1d3f1b6-fc78-8333-8a6d-a1614b329123",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Private health checkpoint, existing coordinator may collect sanitized results; no board-writer or rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Fresh fetched Git blobs match Engineering's independent recorded policy/catalog fingerprint in commit 4ec08f35587077855c9877c3f1478354e9bc866c; no local raw hash recomputation or live board attestation.",
+        "methodsRead": "Relevant policy and guide/catalog excerpts, delivery R2 and derivative R2, thumbnail and narration relevant excerpts.",
+        "actualUse": "Original action-wide barrier held; no later claim, no retry of original uncertain provider effects, no other actor identity, no production or release approval inferred."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "2fb918f1ec8385c6e56963f85c0ebb3eb52e7752",
+        "stateRevision": 1959,
+        "coverage": "Current local date through native start; five registered domains, five search pages with null next tokens; 0/9 descriptions via search; batch direct exact instance reads returned 9/9 private confirmed, matching registered parent/action/engine/runner and hourly cadence where applicable. Not full semantic-field or historical verification.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261226",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T04:23:26Z",
+        "nextSlot": "2026-12-27T05:23:26Z",
+        "heldOwnSlots": 300,
+        "heldBasis": "Elapsed hourly intervals since original 2026-12-14T16:23:26Z excluding original; future slot excluded at observed run start.",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "originalOwnClaim": "Original native run c63a6321-2734-832d-a4ce-4fcd06a977aa reported completed in existing ledger, missing exact private receipt and effects. New exact run-ID GitHub commit search returned no matches; search scope is not proof of absence. No repeat funding request.",
+        "coordinator": {
+          "enabled": true,
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "completedAt": "2026-12-27T02:08:38.058915Z",
+          "ageMinutesAtStart": 190.2,
+          "reasonNoDispatch": "Original recovery RECONCILE barrier, no replay; latest coordinator result acknowledges earlier findings only."
+        },
+        "engineering": {
+          "nativeRunId": "64ad9c8d-8638-8330-9d0a-06e48222ee21",
+          "completedAt": "2026-12-27T04:28:03.783680Z",
+          "receipt": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/4ec08f35587077855c9877c3f1478354e9bc866c",
+          "result": "Exact peek works in current context, Engineering separately documented get HTTP404 then successful peek; current own/coord/engineering peeks successful. Alternative verified for current run status, not original missing effects."
+        },
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "latestFiveCompletedResourceChecksElapsedSeconds": 910.888099,
+        "meanSeconds": 182.1776198,
+        "priorReportedMeanSeconds": 193.8158,
+        "actualCreditCost": "UNKNOWN",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "calendarFullStateReads": 2,
+        "stateCodeUnitsEach": 3651763,
+        "minimumDuplicateStateCodeUnits": 3651763,
+        "summaryContracts": 0,
+        "directIdentityContracts": 9,
+        "directBatchCalls": 5,
+        "docBodyReads": 0,
+        "docMetadataReads": 1,
+        "additionalReadOverhead": "Initial wide projections exceeded output budget, redundant state/registry/protocol reads; no measured billing savings."
+      },
+      "privateContinuity": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "revisionId": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "observation": "Revision unchanged; no body retrieval or external forwarding."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Unchanged existing milestone evidence; original Dec14 independent public 30 active/4 draft and order-free payment-method reach, eight Printify funding unverified, no current storefront/fulfillment verification. M1/M3/M4 commercial existing critical; no duplicate escalation or fresh provider work under original resources barrier."
+      },
+      "proposal": "Existing original claim owners and coordinator prioritize exact effect journal reconstruction. Use demonstrated exact native peek route, correlate original run/claim with private checkpoint/provider receipts; do not infer no effect from completed status. Secondary compact SHA-bound projection acceptance: preserve all 5 barriers, original receipt IDs, current action/dispatch state and stop gates; test same-snapshot parity and stale SHA refusal; compare actual retrieval sizes, elapsed and billing if exposed. No competing rollout.",
+      "limitations": "Live public Command and DadX URL attempts inaccessible through web, search did not verify storefront; no current native meter, fulfillment or revenue verification. No independent repair acceptance. No current coordinator receipt of this entry.",
+      "rollbackBaseline": {
+        "path": "tools-home/tools/command-center/improvement/STATE_R1.json",
+        "branch": "gs-command-center-r1",
+        "blob": "547743572f030887aa6d646b005bc56999bd022b",
+        "revision": 295,
+        "scope": "Only remove/correct exact private health append with fresh CAS; preserve other health/changes."
       }
     }
   ]
