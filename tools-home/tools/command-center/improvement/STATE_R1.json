@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 300,
+  "revision": 301,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -7187,6 +7187,98 @@
         "baselineBlob": "bc6713d29253cd6dfd25e1f880c0f2ad2f47e2ae",
         "baselineRevision": 299,
         "scope": "Only this private health append; no policy, claim, or provider change."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T101850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T101850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T10:18:50.387044Z",
+      "nativeRunId": "8602fe16-81dc-832f-9519-03dbb2d2c40a",
+      "evidenceRef": "Native worker peek receipts and connected GitHub calendar state blob 23ebd5f314fd122f7da6e5fb1926c3f2049018a7; live calendar instance and Shopify readbacks.",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Private health checkpoint only; no board writer, no competing rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Fresh GitHub blob identities match preceding checkpoint; SHA256 inherited, not recomputed. Current method files retrieved; live public board URL not accessible through web.",
+        "actualUse": "Preserved original action-wide uncertainty; no replay, new spend, publication or provider mutation."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "23ebd5f314fd122f7da6e5fb1926c3f2049018a7",
+        "stateRevision": 1980,
+        "coverage": "Five domain searches for current local date through run start returned nine confirmed mapped events with action-marker descriptions. Four critical direct reads requested; own and recovery contracts confirmed in returned excerpts. Exact full contract comparison for all nine not completed. Historical scan not repeated; cursors unchanged.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261227",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T09:23:26Z",
+        "nextSlot": "2026-12-27T10:23:26Z",
+        "heldOwnSlots": 305,
+        "heldBasis": "Elapsed hourly intervals after original Dec14 16:23:26Z through run start, not unique tasks.",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "coordinator": {
+          "enabled": true,
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "completedAt": "2026-12-27T02:08:38.058915Z",
+          "ageMinutesAtStart": 490.2055,
+          "reasonNoDispatch": "Original RECONCILE claim remains. No original effect receipt or safe replacement established. Daily/weekly obligations remain with coordinator."
+        },
+        "engineering": {
+          "nativeRunId": "ba632c19-dfb4-8330-8fe3-a943654cb356",
+          "completedAt": "2026-12-27T09:26:51.664005Z",
+          "result": "Independent completed report corroborates five barriers and no independently reviewed engineering repair candidate assigned."
+        },
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "meanSeconds": 189.834922,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 949.17461,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN",
+        "calendarFullStateReads": 2,
+        "stateCodeUnitsEach": 3684519,
+        "minimumDuplicateStateCodeUnits": 3684519,
+        "summaryMarkerContracts": 9,
+        "exactDirectContractsObserved": 2,
+        "directReadsRequested": 4,
+        "docBodyReads": 0,
+        "docMetadataReads": 1,
+        "avoidableCost": "Initial state projection emitted head/tail instead of unresolved claims; one redundant full-state read necessary. Initial peek extraction used wrong response envelope; corrected with second read. Filter within first tool response."
+      },
+      "privateSource": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "sizePreviouslyReported": 421529,
+        "bodySkipped": "Unchanged modification timestamp; metadata only, no original receipt newly established."
+      },
+      "watchdog": {
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "shopify": {
+          "count": 34,
+          "active": 30,
+          "draft": 4,
+          "hasNextPage": false
+        },
+        "result": "Prior critical readiness escalations retained. Native product count verified. Public storefront and Command open returned URL inaccessible via web; checkout, fulfillment, native partnership access unverified. No new owner decision."
+      },
+      "proposal": "Existing original claim owners and Engineering/coordinator reconcile original effect journals and recover only with native proof. First compact recovery projection from single state read, preserving CAS and all receipt history; no competing implementation.",
+      "rollback": {
+        "baselineBlob": "fc3fd6652484050ba3f38f2e55f1f17eed0486cc",
+        "baselineRevision": 300,
+        "scope": "Only private health append, no policy, claim or provider changes."
       }
     }
   ]
