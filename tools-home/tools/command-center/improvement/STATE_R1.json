@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 301,
+  "revision": 302,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -7279,6 +7279,94 @@
         "baselineBlob": "fc3fd6652484050ba3f38f2e55f1f17eed0486cc",
         "baselineRevision": 300,
         "scope": "Only private health append, no policy, claim or provider changes."
+      }
+    },
+    {
+      "reference": "GS-RESOURCE-RECOVERY-20261227T111851Z",
+      "at": "2026-12-27T11:18:51Z",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "dd34e3e8-133c-832f-a138-2483a8b20ded",
+      "status": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "authority": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "rawHashBasis": "Current GitHub blob identifiers; raw SHA256 not independently recalculated",
+        "methodsRead": [
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "No completion, publication, source sharing, generation, spend, or repeat of uncertain effects; preserve original claims and owner scope."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "c03ed172293d28b3c6c7a748c6fc6553a6b78b7b",
+        "stateRevision": 1983,
+        "status": "ACTIVE",
+        "registeredCurrentDayMatches": 9,
+        "semanticMismatches": 0,
+        "exactDirectReads": 4,
+        "window": "2026-12-27T06:00:00Z through 2026-12-27T11:18:51Z",
+        "historicalCoverage": "Not repeated; no cursor advanced",
+        "latestElapsedResourceSlot": "2026-12-27T10:23:26Z",
+        "heldLaterHourlySlots": 306,
+        "originalResourceClaim": "resources-calendar-20261214-c63a6321",
+        "originalRecoveryClaim": "coord-calendar-recovery-20261216-031758",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "dailyAndWeeklyDue": "2026-12-27T09:00:00Z both verified directly; coordinator owns these, no completion attested",
+        "noClaimOrCursorChange": true,
+        "coordinator": {
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "completedAt": "2026-12-27T02:08:38.058915Z",
+          "nativeStatus": "completed",
+          "nextCondition": "Resolve original recovery effect journal; latest observed native history scheduled at 02:00 and 14:00 UTC, inconsistent with documented hourly expectation; preserve schedule, require original owner review. No dispatch under RECONCILE."
+        },
+        "engineering": {
+          "nativeRunId": "e14582d8-7cac-832c-b5b8-9fa13c84d913",
+          "completedAt": "2026-12-27T10:31:43.922352Z",
+          "result": "Separate completed report corroborates five barriers; reported Command recovery after HTTP503, no reviewed repair candidate."
+        }
+      },
+      "measurements": {
+        "meanSeconds": 192.96058000000002,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 964.8029000000001,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN",
+        "calendarFullStateReads": 2,
+        "stateCodeUnitsEach": 3688019,
+        "minimumDuplicateStateCodeUnits": 3688019,
+        "docBodyReads": 0,
+        "docMetadataReads": 1,
+        "avoidableCost": "Initial parallel diagnostic emitted excessive excerpts and was truncated; one duplicate full state read and one duplicate native status query followed. Project compact projection inside first call and correct automations envelope (automations array)."
+      },
+      "privateSource": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "size": 421529,
+        "bodySkipped": "Unchanged modification time; no new original effect journal."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Shopify native catalog read succeeded but this run did not extract complete counts from returned result; last checkpoint 30 active/4 draft, no fresh count assertion. Prior escalations preserved; funding, checkout and fulfillment and native partner monitoring remain unverified. Command and storefront direct public web opens inaccessible in this tool. GitHub official status reports all systems operational December 27; not proof of project runtime."
+      },
+      "proposal": "Highest value: reconcile the original effect journals under their actual owners; separately review native coordinator timing discrepancy and compact state projections. No competing rollout; preserve exact claim and target dispatch state. Current run has no independent acceptance of a proposed permanent repair.",
+      "rollback": {
+        "baselineBlob": "df682c71291d68f17244ee88cb5ffb320104a987",
+        "baselineRevision": 301,
+        "scope": "Own private health append only, preserve concurrent history and all transaction/claim state."
       }
     }
   ]
