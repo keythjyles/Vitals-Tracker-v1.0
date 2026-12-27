@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 292,
+  "revision": 293,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -6454,6 +6454,92 @@
         "blob": "2192eb60b6f964743f0335732987c1302f4674df",
         "revision": 291,
         "scope": "Append only current own health record; preserve all prior history and concurrent changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T021851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T021851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T02:18:51Z",
+      "nativeRunId": "557a93ac-3bd0-8333-8584-ba5268cb7502",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Private checkpoint; no board writer, no new claim/dispatch or provider effect; preserve existing barriers and all owner holds.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "policyRawSha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashBasis": "Historical hashes bound to same observed blobs; not recomputed",
+        "catalogVersion": "1.1.0",
+        "methodsRead": [
+          "README.md",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Current policy source fetched, excerpts inspected; full textual coverage not attested. No replay or release, no ownership substitution; no media method-use claimed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "cecd233fce85e21e7c990ec10d29b5913a7e3cab",
+        "stateRevision": 1950,
+        "coverage": "Bounded current local day across all five calendars, no continuation tokens; historical cursor range not repeated or advanced.",
+        "searchDescriptions": "0/9",
+        "directContracts": "2/2",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261226",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T01:23:26Z",
+        "nextSlot": "2026-12-27T02:23:26Z",
+        "heldOwnSlots": 297,
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "originalOwnClaim": "Exact GitHub commit-message searches for claim and recovery reference returned zero; not proof of no provider effect. Original private effect journal still unverified; no repeated funding request.",
+        "coordinator": {
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "lastCompleted": "2026-12-27T02:08:38.058915Z",
+          "enabled": true,
+          "reasonNoDispatch": "Fresh coordinator completed and original recovery barrier persists.",
+          "observedAcknowledgment": "Actual latest coordinator result repeats prior 296 held slots, 7.27M duplicate characters, 3m36s mean and avoided 421KB body; prior findings received, current new checkpoint not yet acknowledged."
+        },
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "calendarFullStateReads": 2,
+        "stateCodeUnitsEach": 3637118,
+        "minimumDuplicateStateCodeUnits": 3637118,
+        "previousMinimumDuplicateStateCodeUnits": 7274236,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1040.221,
+        "meanSeconds": 208.0442,
+        "previousReportedFiveTotalSeconds": 1078.877,
+        "actualCreditCost": "UNKNOWN",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "docBodyReads": 0,
+        "docMetadataReads": 2,
+        "docMetadataRejectedRequests": 1
+      },
+      "privateContinuity": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "observation": "Metadata unchanged. First field mask included unsupported modifiedTime and returned 400; corrected read of revision ID succeeded with modified time returned by connector. No body read or private source forwarding."
+      },
+      "finding": "Calendar search again omits all nine descriptions; exact own and coordinator direct reads confirmed. Coordinator native result now explicitly acknowledges previous optimization report. Last Engineering result reports 113 descriptions and no identity mismatches, five barriers, no reviewed repair. Coordinator reports Turkey alternate native status access candidate submitted for independent review; no adoption established. DadX and commercial milestone blobs match prior; no new catalog audit under barrier.",
+      "proposal": "Existing original owners reconcile effects first. Engineering candidate: compact SHA-bound projection with parity and CAS regression tests; correct metadata field mask, use one full state read for bounded recovery where possible. No competing rollout, no new schedule, no new authority.",
+      "limitations": "Live Command and storefront web opens inaccessible; no fresh checkout, provider usage or revenue. Historical scan incomplete; no independently reviewed implementation, no permanent repair. Current checkpoint available to existing coordinator, not proof of receipt.",
+      "rollbackBaseline": {
+        "path": "tools-home/tools/command-center/improvement/STATE_R1.json",
+        "branch": "gs-command-center-r1",
+        "blob": "b33471ced3d09827ed1223a4f86c68b8de3673ee",
+        "revision": 292,
+        "scope": "Remove only this appended observation after fresh CAS; preserve all concurrent changes and original claims."
       }
     }
   ]
