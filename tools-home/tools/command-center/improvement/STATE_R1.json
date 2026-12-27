@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 310,
+  "revision": 311,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -8108,6 +8108,105 @@
         "scope": "Correct or remove exact own append with fresh CAS only, preserving concurrent entries and all claims."
       },
       "publicStatus": "GitHub official status operational Dec27; does not establish local connector or endpoint availability.",
+      "publicSource": "https://www.githubstatus.com/"
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T181850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T181850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "aefb2775-82f4-832f-8f4e-60cc3f25edf3",
+      "at": "2026-12-27T18:18:50Z",
+      "result": "BOUNDED_RECOVERY_ORIGINAL_CLAIMS_HELD",
+      "boardWriter": false,
+      "scope": "Existing private health checkpoint for coordinator. No substantive action or new claim while original resources RECONCILE is unresolved.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Prior recorded SHA256 bound to identical current Git blobs, not newly recomputed.",
+        "methodsRead": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Enforced original action-wide uncertainty and no-board-writer boundary; no delivery, release or new provider effect."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "45aa9a12c6c5e218beb84629c813d40fef2e5922",
+        "stateRevision": 2003,
+        "status": "ACTIVE",
+        "domainsScanned": 5,
+        "returnedSummaries": 9,
+        "coverage": "Current local day through 18:18:50Z, all returned pages complete. Historical cursor not advanced; no full historical acceptance claimed.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261227",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2026-12-27T17:23:26Z",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "noDispatchReason": "Original resources and coordinator action-wide RECONCILE unchanged; no new slot, reservation, invocation, or cursor advance."
+      },
+      "metrics": {
+        "resourceRecentCompletedRuns": 24,
+        "resourceMeanSeconds": 197.3988333333333,
+        "priorMeanSeconds": 197.623,
+        "substantiveOutputsThisRun": 0,
+        "duplicateDispatchesThisRun": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN",
+        "calendarFullStateReads": 2,
+        "calendarStateCodeUnitsEach": 3717977,
+        "avoidableRetrievalCodeUnits": 3717977,
+        "avoidance": "First parallel broad projection exceeded output cap; second read targeted original open claims. Actual repeated provider retrieval not avoided. Unchanged Shared Operations body avoided by metadata."
+      },
+      "receiptRecovery": {
+        "engineeringNativeRun": "a1467e44-a658-832c-b715-c07a6793a513",
+        "engineeringCompletedAt": "2026-12-27T17:31:32.910414Z",
+        "reportedDefect": "Latest Engineering native result reports HTTP404 worker-status probe and final checkpoint unsaved. Native completion verified; checkpoint persistence not independently established. Preserve original operation identity, no replay.",
+        "originalResourceReceipt": "Original complete effect journal still not established. Earlier exact immutable commit retrieval remains known-positive evidence, not closure."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "result": "Prior milestone records read; 30 active/4 drafts historical reported count not freshly checked due barrier; live portfolio/discovery/checkout/fulfillment unverified. Existing escalations retained."
+      },
+      "coordinator": {
+        "status": "completed",
+        "nativeRunId": "0f681ecd-8604-8330-9543-0005690854fb",
+        "completedAt": "2026-12-27T14:13:08.737718Z",
+        "cadenceDiscrepancy": "Native twice daily vs documented hourly; unchanged, no setting mutation.",
+        "acknowledgment": "Awaiting actual coordinator read, not a board delivery."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "activeChange": null,
+        "proposal": "Existing Engineering/Analytics: first reconcile original effect journals; bind exact native completion to independently verified checkpoint. A completed native run without durable checkpoint is not closure. Use one compact revision-bound projection in first fetch, keeping action-wide open claims, target reservations and pending dated work; test full versus bounded read counts and bytes, independent review/canary/rollback. No competing rollout."
+      },
+      "privateSource": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "revisionId": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "contentRetrieved": false,
+        "reason": "Metadata unchanged from previous verified checkpoint."
+      },
+      "rollback": {
+        "baselineBlob": "80ead339e9d99f22335e2b5c26b49f225b1b8787",
+        "baselineRevision": 310,
+        "scope": "Only correct exact own append with fresh CAS, preserving all concurrent entries and original claims."
+      },
+      "publicStatus": "GitHub official status all systems operational Dec27. Direct public Command endpoint not accessible through web tool; verified GitHub fallback used.",
       "publicSource": "https://www.githubstatus.com/"
     }
   ]
