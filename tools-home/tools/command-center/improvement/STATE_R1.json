@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 302,
+  "revision": 303,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -7367,6 +7367,102 @@
         "baselineBlob": "df682c71291d68f17244ee88cb5ffb320104a987",
         "baselineRevision": 301,
         "scope": "Own private health append only, preserve concurrent history and all transaction/claim state."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T121851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T121851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T12:18:51Z",
+      "nativeRunId": "5e493f71-9190-832f-aeeb-ccc400bc5ca3",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "scope": "Existing private health checkpoint; sanitized coordinator collection only; no competing rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Fresh GitHub blob IDs match preceding fingerprints; raw SHA256 inherited, not recomputed. Public endpoint not accessible via web tool. Retrieved current operating instructions, catalog, methods guide and exact three method files.",
+        "actualUse": "Enforce action-wide original RECONCILE barriers and protected release/spending/source scope; no provider effect replay or media delivery claim."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "37ebbec310b2ba362e225b24e59ee76ef603955a",
+        "stateRevision": 1985,
+        "status": "ACTIVE",
+        "coverage": "Five domain searches, local midnight through start, nine current events with descriptions and no next pages; two critical direct reads verified. Catalog/farm not within current-day elapsed window. Historical cursor-to-now coverage not completed; no cursor changes.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261227",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T11:23:26Z",
+        "heldOwnSlots": 307,
+        "heldBasis": "Elapsed hourly intervals since original 2026-12-14T16:23:26Z claim; not 307 distinct tasks.",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "coordinator": {
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "completedAt": "2026-12-27T02:08:38.058915Z",
+          "enabled": true,
+          "actualConfiguredCadence": "Daily 08:00 and 20:00 Central, DTSTART Dec16, 2026; exact_schedule; latest runs corroborate. Documentation specifies hourly. Preserve actual settings; no inference as to who changed them or why.",
+          "nextCondition": "Original recovery RECONCILE remains; no dispatch. Existing coordinator/Engineering reconcile intended cadence and original receipts."
+        },
+        "engineering": {
+          "nativeRunId": "d653034d-3da0-832c-8c80-a2605df384fc",
+          "completedAt": "2026-12-27T11:28:35.506025Z",
+          "result": "Independent completed report corroborates missing original execution receipts and no independently reviewed candidate."
+        },
+        "dailyAndWeeklyDue": "Both confirmed for 2026-12-27T09:00:00Z; no completion attested; coordinator owns.",
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1021.722,
+        "meanSeconds": 204.3444,
+        "priorMeanSeconds": 192.96058,
+        "calendarFullStateReads": 3,
+        "lastStateCodeUnits": 3691404,
+        "avoidableCost": "Initial broad output truncated; repeated full-state retrievals and overly broad health projection. Further reduce by one in-tool compact projection, preserve authoritative state and compare same SHA. Credit savings unmeasured.",
+        "docBodyReads": 0,
+        "docMetadataReads": 2,
+        "docMetadataError": "Initial modifiedTime field rejected; corrected to documentId,title,revisionId.",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "privateContinuity": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "revisionId": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "observation": "Unchanged revision, no document body download or new original journal evidence."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "activeProducts": 30,
+        "draftProducts": 4,
+        "shopifyNoNextPage": true,
+        "publicCheckoutFulfillment": "UNVERIFIED_CURRENT_RUN",
+        "commercial": "Prior critical native gaps remain recorded; no new provider commercial polling in blocked bounded recovery."
+      },
+      "findings": [
+        "Native configuration confirms twice-daily Command scheduling rather than merely slow hourly executions; no schedule edit authorized by this check.",
+        "GitHub official public status operational on Dec27; no current provider-wide outage reported, no proof of specific route health.",
+        "Original resource claim still RECONCILE. Original native run beyond available recent 25-run coverage; no complete original effect journal found. Do not clear based on later completion."
+      ],
+      "nextAction": "Existing original owners reconcile original effects and independently review receipt finalization; verify documented versus actual coordinator cadence, then compact revision-bound recovery retrieval. No competing rollout or new owner approval request.",
+      "checkpointRollback": {
+        "previousBlob": "384099f45f209c1b050d3bc055a31efead93e033",
+        "previousRevision": 302,
+        "rule": "If reverting this exact append, first verify destination still matches the candidate and preserve concurrent entries; no effect replay."
       }
     }
   ]
