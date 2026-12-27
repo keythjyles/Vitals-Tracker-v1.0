@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 313,
+  "revision": 314,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -8427,6 +8427,129 @@
         "scope": "Only correct/remove exact own health append under fresh CAS preserving all concurrent entries and original claims."
       },
       "publicStatus": "GitHub official status operational December 27; no incident reported. Live Command web endpoint inaccessible; no broader outage inferred.",
+      "publicSource": "https://www.githubstatus.com/"
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T211851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T211851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "12c9dcef-1e18-832b-8ce2-30a208bf8823",
+      "at": "2026-12-27T21:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ENGINEERING_TYPE_PROJECTION_DEFECT_CORROBORATED",
+      "scope": "Own private coordinator-facing health checkpoint; no competing rollout or substantive action under original action-wide RECONCILE.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Corroborated from latest immutable Engineering request and matching current repository blobs; SHA256 not independently recomputed. Direct public board endpoint inaccessible to web tool.",
+        "actualUse": "Read current applicable operating directives, methods README, catalog and Delivery R2/Thumbnail R1/Narration R1; applied ownership/no replay/no spend/FB IG manual and release holds. No completed production method use claimed."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "44b261991cf002767cbc47850b651db055d095f9",
+        "stateRevision": 2009,
+        "domainsScanned": 5,
+        "validatedContracts": 116,
+        "contractMismatches": 0,
+        "allReturnedPagesComplete": true,
+        "coverage": [
+          [
+            "command",
+            "2026-12-14T00:00:00Z",
+            45
+          ],
+          [
+            "production",
+            "2026-12-14T06:57:43Z",
+            44
+          ],
+          [
+            "commerce",
+            "2026-12-16T00:38:15Z",
+            11
+          ],
+          [
+            "distribution",
+            "2026-12-27T18:40:28Z",
+            1
+          ],
+          [
+            "storage",
+            "2026-12-13T23:23:09Z",
+            15
+          ]
+        ],
+        "through": "2026-12-27T21:18:51Z",
+        "coverageLimit": "Bounded health observation, no cursor advancement. Counts returned for these exact windows, not lifetime. Previous count119 versus current116 not evidence of deletions.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261227",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2026-12-27T20:23:26Z",
+        "heldLaterHourlySlots": 316,
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "noDispatchReason": "Original action-wide barriers observed in actual ledger; no claim, reservation, dispatch or replay."
+      },
+      "metrics": {
+        "resourceRecentCompletedRuns": 24,
+        "resourceMeanSeconds": 198.98341666666667,
+        "substantiveOutputsThisRun": 0,
+        "duplicateDispatchesThisRun": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN",
+        "calendarFullStateReads": 2,
+        "eachFullStateCodeUnits": 3731243,
+        "aggregateCalendarStateCodeUnits": 7462486,
+        "avoidable": "One broad truncated diagnostic response, one mistaken blob-as-commit ref fetch returned 404, one redundant full-state read; no shared Doc body re-fetch given unchanged metadata. Need actual bounded provider read, not only output compression."
+      },
+      "receiptRecovery": {
+        "engineeringNativeRun": "ee4f6499-1828-8328-8500-44298d75b0f9",
+        "engineeringCompletedAt": "2026-12-27T20:27:52.945996Z",
+        "engineeringCheckpointCommit": "bb4043782dcafc0e941f6000a757ea711e0f5711",
+        "verification": "Exact immutable commit retrieved and compared with native result. Engineering reports earlier 423177924a5e7d4cbe70ac351917ac8db7b4a438 accepted, current checkpoint board acceptance pending. Latest actual reported diagnostic defect: Object.keys on a 98,974-character string; 780,707 to 61 serialized chars, 3 checks pass. Corroboration of report, not independent rerun or production savings.",
+        "originalResourceReceipt": "Original claim still RECONCILE; no effect-journal closure."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "All three unchanged; 34 saved qualified prospects; native store/portfolio and monitoring outcomes unverified, no repeat escalation or substantive provider work under barrier."
+      },
+      "coordinator": {
+        "status": "completed",
+        "nativeRunId": "0f681ecd-8604-8330-9543-0005690854fb",
+        "completedAt": "2026-12-27T14:13:08.737718Z",
+        "acknowledgment": "Existing private checkpoint route; no fresh coordinator acknowledgment. Native result contains daily/weekly review, original recovery RECONCILE remains."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "activeChangeObserved": null,
+        "proposal": "Existing Engineering and Analytics: recover original effect journals first; regression-check type-aware projection and exact revision-aware bounded source reader. Compare actual fetched bytes, round trips, latency and preservation of every open/dated item. Reject primitive expansion and false savings from filtering after full retrieval. No new rollout or independent production PASS."
+      },
+      "privateSource": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "size": "421529",
+        "contentRetrieved": false,
+        "reason": "Current connected metadata matches preceding checkpoint; no Gemini lane replay."
+      },
+      "rollback": {
+        "baselineBlob": "32752c1af38a75be631baab50575c1b7b149abf2",
+        "baselineRevision": 313,
+        "scope": "Correct/remove only this exact own health append under fresh CAS, preserving all other entries and claims."
+      },
+      "publicStatus": "GitHub status all operational December 27; public Command web endpoint inaccessible; no broader outage inferred.",
       "publicSource": "https://www.githubstatus.com/"
     }
   ]
