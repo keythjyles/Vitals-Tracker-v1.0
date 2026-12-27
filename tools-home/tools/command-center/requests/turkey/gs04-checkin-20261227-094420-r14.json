@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+  "sessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+  "event": {
+    "id": "gs04-checkin-20261227-094420-r14",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native current run 4a8899b3-b2c8-8330-a8a0-1c5a52aaf7c0 observed in_progress. Prior checkpoint 79bef9b705452ca65776e54ef3cce686c783d1cb PUSH52083674642/job161046180982 persisted=true/readbackVerified=true, lastCheckin 2026-12-27T08:49:06.218Z. Current Command read a69370a4a0fd313eb9c575e41479e15499433e7c PUSH52090044758/job161066524497 rev016639a59f4f61f0000000338214c31; policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d observed 09:45:50.560Z. Catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514 and applicable method procedures read; applied exact source/delivery/review requirements, not media completion. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd; state rev1978 blob951e2a516b146b52c6c1bd6b8f60999f034c3d18. Five-domain search_events explicit Chicago yielded 144 registered instances (47+16+50+16+15), no missing descriptions or core-contract mismatches, no next tokens, bounded Dec12 activation to current run cutoff. Exact own private confirmed instance a39a03a3b0724a82ba04d409334c7489_20261227 read, etag 3594233540146558; elapsed 09:42Z slot. No claim: original Dec21 22:42Z RECONCILE remains with native completion previously recorded but exact independent effect reconciliation absent. Coordinator Dec16 RECONCILE also remains. Current coordinator native last completed 02:08:38Z; no dispatch. Improvement state rev300 activeChange null; no independent rollout approval. Reproduced known connector deficiencies: Calendar search returned blank start and missing/unusable descriptions for 113 registered rows over three domains; search_events explicit timezone validated same 113 rows, direct read verified exact own instance. Automation get returned 404 on both known IDs; peek returned actual current records but capped own history at 25 with has_more, original Dec21 run outside returned history. These are repeat observations of existing defects, not new queue IDs or independent acceptance. Reusable prevention: use working routes first, do not repeat known failing lookups on ordinary checks; avoid repeated multi-megabyte ledger reads by extracting summaries in one call, subject to required fresh CAS reads. Current board four CORRECTIONS one BLOCKED, original owner/reviewer PAUSED, creator BLOCKED. Shared operations read succeeded. No production, spending, publishing, email, dispatch, ownership or configuration mutation.",
+    "blockers": "Historical exact effect reconciliation not complete; private local-byte delivery and independent AV/crop review not demonstrated. No new production claim.",
+    "nextAction": "Reconcile existing original claims using preserved exact intent/provider receipt, not replacement IDs. Existing authorized creator or scoped role04 must demonstrate private export/delivery bridge and independent exact version review. Route existing diagnostic evidence to coordinator/analytics review through this check-in; no duplicate issue or owner question."
+  }
+}
