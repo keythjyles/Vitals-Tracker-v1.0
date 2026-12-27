@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261227-174700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Dec27 actual scheduled run. Command authority COMMAND verified from exact PUSH read 5ae9270c6233b9935542b760e4645f5f754c406a job161251602523 rev01663a12d0a726e0000000338214c31. Canonical policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d; methods README current1.1.0 read. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd protocol45fb83ccb2a450493e40ef4bb923e3906172db58. Live private confirmed campaigns occurrence 4e5275a4de7e4fa4927aaaafedece19e_20261227 etag3594233525727486, exact JSON contract matched; scan14:48:55–17:49:40Z fully returned, latest eligible 17:47Z. Attempted bounded exact claim gs05-calendar-20261227-174700 transaction returned Code Mode execution timed out; exact stage within call unknown. Two fresh readbacks same blob45aa9a12c6c5e218beb84629c813d40fef2e5922 rev2003, 3717977 chars; claim absent and cursor unchanged, no provider call. No replay or alternative ID. Existing defect gs05-ledger-defect-20261227-104700 previously routed, root cause unverified. Coordinator native get returned404 Action not found; original recovery RECONCILE 2026-12-16T03:17:58Z still present, no dispatch. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581 registry f11997c01def694fb540e6836c79e28433711e60 state80ead339e9d99f22335e2b5c26b49f225b1b8787 rev310 activeChange null, no pending review stage or matching production.work. No PASS. Prior checkpoint gs05-checkin-20261227-154700 verified persisted=true/readbackVerified=true job161226591341 saved lastCheckin16:47:34.120Z. Actual policy use: FB/IG only and fail closed on missing claim, no source queries, doc creation, ad spend, publishing, dispatch, schedule changes or ownership changes.",
+    "blockers": "Repeated Calendar claim transaction timeout, original coordinator recovery RECONCILE, previously observed empty FB/IG source datasets and unverified tracker intake/native ad suspension. No independent candidate assigned.",
+    "nextAction": "Existing Engineering/source owner reconcile already-routed ledger and source intake defects; original coordinator reconcile recovery. Next eligible run recheck current state and exact original claim, do not replay an uncertain effect or fabricate a PASS. No owner intervention requested."
+  }
+}
