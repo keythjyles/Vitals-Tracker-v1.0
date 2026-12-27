@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 293,
+  "revision": 294,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -6540,6 +6540,100 @@
         "blob": "b33471ced3d09827ed1223a4f86c68b8de3673ee",
         "revision": 292,
         "scope": "Remove only this appended observation after fresh CAS; preserve all concurrent changes and original claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T031851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T031851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T03:18:51Z",
+      "nativeRunId": "815cf4a2-a0a8-8333-8698-33f3c67ce9cd",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Private health checkpoint; no board-writer, no replay or competing rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "policyRawSha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashBasis": "Prior recorded raw hashes associated with same observed Git blobs; not freshly recomputed.",
+        "catalogVersion": "1.1.0",
+        "methodsRead": [
+          "README.md (excerpt)",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "catalog.json (excerpt)"
+        ],
+        "actualUse": "Applied receipt reconciliation/no-replay, separate observed vs unverified status and preserved release/stop boundaries; no media method-use claimed; canonical instruction fetched and relevant excerpts inspected, full coverage not attested."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "0907fb51580b02eac6df385c460205430a47dc79",
+        "stateRevision": 1955,
+        "coverage": "Current local day across all five domains; nine registered instances; no page tokens; historical cursor range not repeated or advanced.",
+        "searchDescriptions": "9/9",
+        "directContracts": "9/9",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261226",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T02:23:26Z",
+        "nextSlot": "2026-12-27T03:23:26Z",
+        "heldOwnSlots": 298,
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "originalOwnClaim": "Native completed 2026-12-14T17:20:54.727179Z; prior report described builder funding requirement, no card added and no additional expenditure reported; original checkpoint/effect journal still unverified. No retry, no repeated funding request.",
+        "coordinator": {
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "lastCompleted": "2026-12-27T02:08:38.058915Z",
+          "enabled": true,
+          "reasonNoDispatch": "Original recovery barrier persists; last native completed approximately 70 minutes before current check.",
+          "observedAcknowledgment": "Latest available result acknowledges earlier resource findings, not current checkpoint."
+        },
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "calendarFullStateReads": 2,
+        "stateCodeUnitsEach": 3644429,
+        "minimumDuplicateStateCodeUnits": 3644429,
+        "latestFiveCompletedResourceChecksElapsedSeconds": 985.34,
+        "meanSeconds": 197.068,
+        "previousReportedFiveTotalSeconds": 1040.221,
+        "actualCreditCost": "UNKNOWN",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "docBodyReads": 0,
+        "docMetadataReads": 1,
+        "additionalReadOverhead": "Initial broad discovery and repeated policy/method retrieval; exact credit cost unknown. One incorrect catalog path rejected then corrected."
+      },
+      "privateContinuity": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "revisionId": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "observation": "Metadata-only read succeeded; unchanged modified time versus prior, avoided body retrieval; no private source forwarding."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "shopify": "Exact native counts: 30 ACTIVE, 4 DRAFT; domain verified; no checkout/publication/fulfillment proof.",
+        "commercial": "Prior 34 qualified prospects; native marketplace coverage remains incomplete; unchanged milestone blobs."
+      },
+      "finding": "Current search and direct contract results 9/9; Turkey's latest actual result reports alternative retrieval and native status access, 113 instances verified, pending independent adoption. Engineering last actual result still lacks reviewed repair and confirms five barriers. No external effects initiated.",
+      "proposal": "Existing Engineering/GS00 prioritize exact original receipt reconciliation, then compact SHA-bound read projection tested against full ledger with parity and CAS regression. Select direct read only when summary contract missing, while preserving exact pre-execution check; no competing implementation.",
+      "limitations": "Current web opens of exact storefront and Command endpoint inaccessible via web tool, not evidence of downtime; current usage, checkout, fulfillment and revenue unverified. No independent review of permanent repair or current checkpoint yet.",
+      "rollbackBaseline": {
+        "path": "tools-home/tools/command-center/improvement/STATE_R1.json",
+        "branch": "gs-command-center-r1",
+        "blob": "d98ba8c0093326b9c4dac2ffc2f36d2d041243c0",
+        "revision": 293,
+        "scope": "Remove only this observation after fresh CAS; preserve concurrent changes and all existing records."
       }
     }
   ]
