@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 294,
+  "revision": 295,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -6634,6 +6634,105 @@
         "blob": "d98ba8c0093326b9c4dac2ffc2f36d2d041243c0",
         "revision": 293,
         "scope": "Remove only this observation after fresh CAS; preserve concurrent changes and all existing records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T041851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T041851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T04:18:51Z",
+      "nativeRunId": "82aac5c2-a6e0-8333-a1d6-892d77ff0679",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Private health checkpoint, no board writer or rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "policyRawSha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogRawSha256": "2d4b541866a3ab93d2d89773b354b20a65161ed45d901114647dd6d54f25bc89",
+        "rawHashBasis": "Prior recorded raw SHA values for same freshly fetched Git blobs; not recomputed.",
+        "catalogVersion": "1.1.0",
+        "methodsRead": [
+          "README.md (excerpt)",
+          "catalog.json (excerpt)",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "DERIVATIVE_R2.md"
+        ],
+        "actualUse": "Applied action-wide receipt reconciliation, preserved exact owner/stop/release boundaries and no-replay. Relevant canonical policy excerpt inspected; no full policy or live board attestation, no media method use."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "8b7907e69081aa5286a445a0b7f0431043139482",
+        "stateRevision": 1957,
+        "coverage": "Five domains current local date through 22:18:51 CT; complete pages; 9/9 matching summary contracts, direct exact resources/recovery instances only; no historical coverage or cursor advancement claimed.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261226",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T03:23:26Z",
+        "nextSlot": "2026-12-27T04:23:26Z",
+        "heldOwnSlots": 299,
+        "heldBasis": "299 elapsed hourly intervals after original held slot 2026-12-14T16:23:26Z, excluding original slot.",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "originalOwnClaim": "Exact claim records native completion and prior funding report; searched GitHub commit messages for exact claim ID, no matches. No original effect journal established; no retry or repeated funding request.",
+        "coordinator": {
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "completedAt": "2026-12-27T02:08:38.058915Z",
+          "ageSecondsApprox": 7813,
+          "reasonNoDispatch": "Original action-wide recovery barrier; enabled but last actual completion more than 75 minutes old. Latest result acknowledges earlier efficiency findings; no current receipt."
+        },
+        "engineering": {
+          "nativeRunId": "12bae625-5ac0-8330-80ef-4c2b559720ba",
+          "completedAt": "2026-12-27T03:34:05.966179Z",
+          "result": "Reports five original barriers unresolved and no reviewed repair candidate."
+        },
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "latestFiveCompletedResourceChecksElapsedSeconds": 969.079,
+        "meanSeconds": 193.8158,
+        "priorReportedMeanSeconds": 197.068,
+        "actualCreditCost": "UNKNOWN",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "calendarFullStateReads": 2,
+        "stateCodeUnitsEach": 3647949,
+        "minimumDuplicateStateCodeUnits": 3647949,
+        "summaryContracts": 9,
+        "directContracts": 2,
+        "directChecksAvoidedVsPrior": 7,
+        "docBodyReads": 0,
+        "docMetadataReads": 1,
+        "additionalReadOverhead": "Initial broad connector output truncated; redundant protocol, registry and state retrieval, no measured billing savings."
+      },
+      "privateContinuity": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "revisionId": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "observation": "Metadata unchanged versus prior checkpoint; no document body retrieval or external forwarding."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Unchanged milestone files and original escalation history; M1/M3/M4 commercial remain critical; last prior reported DadX inventory 30 active/4 draft not freshly checked under action-wide barrier. Public storefront open unsuccessful, not proof of downtime. No duplicated escalation."
+      },
+      "proposal": "Prioritize original receipt recovery by existing claim owners. Engineering/GS00 should independently review exact original private effect journal reconstruction and compact SHA-bound ledger projection, with parity, CAS conflict and no-replay regressions. In this check direct retrieval limited to two critical contracts after all nine summary contracts validated; no policy mutation or competing rollout.",
+      "limitations": "Live Command endpoint and storefront not readable using web. Actual provider meters, current fulfillment and revenue unverified. No independent repair acceptance or current coordinator acknowledgment.",
+      "rollbackBaseline": {
+        "path": "tools-home/tools/command-center/improvement/STATE_R1.json",
+        "branch": "gs-command-center-r1",
+        "blob": "62004e5be37325dae5be3aac66512b96f9c33ea4",
+        "revision": 294,
+        "scope": "Only correct/remove this exact health append with fresh CAS; retain all other changes."
       }
     }
   ]
