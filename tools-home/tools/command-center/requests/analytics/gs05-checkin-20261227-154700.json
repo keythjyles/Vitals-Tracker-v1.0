@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261227-154700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Dec27 actual run: current Command verified via exact PUSH read ee8d301dcdd8caa1bdb5dc652befd985dad9f94a job161225726459 rev01663a03c06a53b0000000338214c31; current policy canonical cached SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d, methods catalog1.1.0 read. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd protocol45fb83ccb2a450493e40ef4bb923e3906172db58; live private confirmed campaigns instance 4e5275a4de7e4fa4927aaaafedece19e_20261227 etag3594233525727486; complete scan14:48:55–16:43:53Z, latest elapsed slot15:47Z. One exact claim gs05-calendar-20261227-154700 CAS against dc52bb6b6985b2958f5d591aed9c05e531bdce46 failed h2 protocol error reading body. Independent fresh read same blob rev2001, 3714031 chars, claim absent and cursor unchanged. Zero analytics queries, new docs, dispatches, publishing or spend; no blind retry. Root cause not proven. Coordinator native lookup works, last completed14:13:08Z; original recovery RECONCILE barrier retained. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581 registry f11997c01def694fb540e6836c79e28433711e60 state ae1ee56e0e50867c5fe3153fcb0d03598b393319 activeChange null; no eligible independent candidate or own production review. Prior checkin gs05-checkin-20261227-154243 verified persisted=true/readbackVerified=true job161202037786 lastCheckin15:46:08.822Z. Actual policy use: current FB/IG only scope, fail closed on claim error, no duplicate effect, all ads and release gates preserved. Existing ledger defect gs05-ledger-defect-20261227-104700 already routed; no new owner action.",
+    "blockers": "Intermittent Calendar ledger CAS transport, original recovery RECONCILE; historical FB/IG empty source and ingestion/native ad-stop verification gaps. No new review candidate.",
+    "nextAction": "Existing Engineering/source owners examine already-routed transport and FB intake defects; original coordinator reconciles recovery claim. On next eligible scan reconcile same claim/cursor before collecting; no new ID retry of uncertain operation."
+  }
+}
