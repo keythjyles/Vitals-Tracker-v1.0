@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 296,
+  "revision": 297,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -6827,6 +6827,95 @@
         "blob": "547743572f030887aa6d646b005bc56999bd022b",
         "revision": 295,
         "scope": "Only remove/correct exact private health append with fresh CAS; preserve other health/changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T061850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T061850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T06:18:50.774839Z",
+      "nativeRunId": "f8b0e5e1-04dc-8333-892b-90bbd6bf5953",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Existing private health checkpoint, sanitized coordinator collection; no board writer or competing rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Fresh source blob IDs match prior independent fingerprint referenced by checkpoint e1945d5f27491ee0670bc772fbb905fbdf264907; SHA256 not independently recomputed here; live board inaccessible.",
+        "methodsRead": "Current guide, catalog and relevant method excerpts, recovery protocol and authority.",
+        "actualUse": "Action-wide unresolved barriers enforced. No production, release, new claims, original-effect retries or dispatch."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "9b3231f76a71a1cfd5e6833621667662cefdab2c",
+        "stateRevision": 1963,
+        "coverage": "Bounded five-domain search from Dec26 local midnight through current run start; summary descriptions present in returned samples. Direct exact own and recovery instance confirmed with matching identity, cadence, private visibility and status. Full historical scan and all-contract semantic parity not established.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261226",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T05:23:26Z",
+        "nextSlot": "2026-12-27T06:23:26Z",
+        "heldOwnSlots": 301,
+        "heldBasis": "Hourly elapsed intervals excluding original Dec14 16:23:26Z; calculated at actual run start.",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "coordinator": {
+          "enabled": true,
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "completedAt": "2026-12-27T02:08:38.058915Z",
+          "ageMinutesAtStart": 250.2,
+          "reasonNoDispatch": "Original recovery RECONCILE; native completion is not effect reconciliation. Latest report confirms earlier findings; current entry not yet acknowledged."
+        },
+        "engineering": {
+          "nativeRunId": "6bf2bee1-8f30-8330-b1a5-4f0fb7ad4069",
+          "completedAt": "2026-12-27T05:29:04.768604Z",
+          "result": "Native peek corroborated current completion; no original effects proven."
+        },
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "latestFiveCompletedResourceChecksElapsedSeconds": 877.0644400000001,
+        "meanSeconds": 175.412888,
+        "priorReportedMeanSeconds": 182.1776198,
+        "actualCreditCost": "UNKNOWN",
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "calendarFullStateReads": 2,
+        "stateCodeUnitsEach": 3659109,
+        "minimumDuplicateStateCodeUnits": 3659109,
+        "docBodyReads": 0,
+        "docMetadataReads": 1,
+        "directIdentityContracts": 2,
+        "additionalReadOverhead": "Wide output and duplicate protocol/registry/state reads; avoid next time using one in-tool bounded projection. No measured billing savings."
+      },
+      "privateContinuity": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "revisionId": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "observation": "Exact revision unchanged versus prior checkpoint; no body retrieval or forwarding."
+      },
+      "watchdog": {
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Native Shopify filtered count exact 30 active/4 draft, not proof of published availability or fulfillment. Existing commercial ledger 34 qualified leads, M1/M3/M4 critical, native monitoring incomplete. No new escalation duplicates."
+      },
+      "proposal": "Existing owners prioritize original exact effect journals, especially resources and recovery. Compact SHA-bound state projection in the same call as fetch: preserve all original barriers/claim IDs and current dispatches/stops; independent same-snapshot parity, stale-SHA rejection and before/after measured bytes and elapsed time; no competing rollout. Native peek currently works but is not historical receipt recovery.",
+      "limitations": "Public storefront and Command endpoint inaccessible in this run. No authenticated Gemini/browser tool discovered; no current usage, checkout, fulfillment, credit, revenue or independent repair acceptance established. No historical cursor advancement or current coordinator receipt.",
+      "rollbackBaseline": {
+        "path": "tools-home/tools/command-center/improvement/STATE_R1.json",
+        "branch": "gs-command-center-r1",
+        "blob": "fb565843704d49fe3ef52a2af9450311077f3f86",
+        "revision": 296,
+        "scope": "Remove/correct only exact private health append with fresh CAS; preserve every other change."
       }
     }
   ]
