@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 303,
+  "revision": 304,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -7463,6 +7463,103 @@
         "previousBlob": "384099f45f209c1b050d3bc055a31efead93e033",
         "previousRevision": 302,
         "rule": "If reverting this exact append, first verify destination still matches the candidate and preserve concurrent entries; no effect replay."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261227T131852Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261227T131852Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-27T13:18:52Z",
+      "nativeRunId": "7ee949c1-2bfc-832f-ae56-f17244e2e536",
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "boardWriter": false,
+      "scope": "Existing private health checkpoint for coordinator collection; no ownership transfer, rollout or provider mutation.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Current connected GitHub policy and catalog blob IDs exactly match prior recorded SHA-256 fingerprints; SHA-256 not independently recomputed. Public board access failed; GitHub fallback used. Current operating text, Calendar protocol, improvement protocol, method guide/catalog and delivery/thumbnail/narration files retrieved; some emitted excerpts truncated.",
+        "actualUse": "Original action-wide RECONCILE barrier retained; confirmed live cadence and preserved owner/release/spend restrictions."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "2735e2a5897a79d23f53f5f4a500f4ba1a9f7953",
+        "stateRevision": 1988,
+        "status": "ACTIVE",
+        "coverage": "Five domain searches local midnight through run start, nine elapsed current-day instances returned with descriptions; no pagination. Resource and recovery exact direct instance reads matched registered private contracts; historical cursor-to-now scan not repeated, no cursor movement. Engineering separately reports 118 historical/current entries verified, zero mismatches.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261227",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedSlot": "2026-12-27T12:23:26Z",
+        "heldOwnSlots": 308,
+        "heldBasis": "Elapsed hourly intervals since original 2026-12-14T16:23:26Z claim, not distinct tasks.",
+        "unresolvedClaims": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200"
+        ],
+        "coordinator": {
+          "nativeRunId": "117695b3-259c-8322-a01f-4b24ac757f42",
+          "completedAt": "2026-12-27T02:08:38.058915Z",
+          "enabled": true,
+          "actualConfiguredCadence": "08:00/20:00 Central exact schedule, native history confirms; documented hourly recovery differs; unchanged since previous check.",
+          "nextCondition": "Existing coordinator/Engineering reconcile intended cadence and original effects; no dispatch while action-wide RECONCILE persists."
+        },
+        "engineering": {
+          "nativeRunId": "fdcdd426-9280-832c-9432-e2b84d123480",
+          "completedAt": "2026-12-27T12:31:45.331206Z",
+          "result": "Completed independent Engineering report: 118 entries across five domains validated, zero mismatches, original summary path omitted descriptions; five barriers remain. Not independent approval of permanent repair.",
+          "checkpoint": "84c390a134cf324257cd95196fbd21378d91c935"
+        },
+        "dailyAndWeeklyDue": "Both current 03:00 local entries observed confirmed; no completion established; coordinator owns.",
+        "noClaimOrCursorChange": true
+      },
+      "measurements": {
+        "latestFiveCompletedResourceChecksElapsedSeconds": 1037.454,
+        "meanSeconds": 207.49079999999998,
+        "priorMeanSeconds": 204.3444,
+        "calendarFullStateReads": 2,
+        "lastStateCodeUnits": 3695535,
+        "avoidableCost": "One redundant full ledger retrieval occurred in this run after broad initial output truncated; compact projection of second read returned only barriers/cursors and avoided emitting full state to context. Retrieval savings not established, actual credit cost unknown. Prefer a single compact projection and revision-bound ledger index; avoid routine product UI payloads for watchdog counts where supported.",
+        "docBodyReads": 0,
+        "docMetadataReads": 1,
+        "substantiveOutputs": 0,
+        "duplicateDispatches": 0,
+        "ownerInterventionRequests": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditCost": "UNKNOWN"
+      },
+      "privateContinuity": {
+        "modifiedAt": "2026-12-15T05:46:39.765Z",
+        "revisionId": "AIABs58DiDD3dXMkEESMJUxL6q5VyithbiBj-wDfD0a-tsnAre1pZ4mz84omxuBUici5_lxq-ZstvWkTzEckxuNNZn3xZKNMyqDQ2zZytCA",
+        "observation": "Fresh metadata revision unchanged; no body download; no original effect journal evidenced."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "activeProducts": 30,
+        "draftProducts": 4,
+        "shopifyNoNextPage": true,
+        "publicCheckoutFulfillment": "UNVERIFIED_CURRENT_RUN",
+        "commercial": "Current milestone/opportunity ledger blobs unchanged; prior verified critical routes preserved. No duplicate outreach, no fresh native commercial polling in bounded recovery."
+      },
+      "findings": [
+        "Engineering independently reports expanded Calendar validation 118/118 with no mismatch; no reviewed permanent execution repair.",
+        "GitHub official status page operational on Dec27; public Command endpoint not accessible in this run. Repository reads succeeded.",
+        "Existing five original claims remain RECONCILE. Later completed native checks do not resolve their original uncertain effects.",
+        "No authenticated Gemini browser connector exposed; no login retry or substantive dispatch."
+      ],
+      "nextAction": "Original owners reconcile missing original execution journals and reviewed receipt finalization. Coordinator reconcile cadence discrepancy, then evaluate a compact revision-bound state projection with before/after bytes, regression test for claim/dispatch locks, independent reviewer and rollback. No competing rollout.",
+      "checkpointRollback": {
+        "previousBlob": "21504f9b41859fc76e97d11c698398d666294439",
+        "previousRevision": 303,
+        "rule": "Revert only exact append with fresh destination SHA and preserve any concurrent entries; no provider effect replay."
       }
     }
   ]
