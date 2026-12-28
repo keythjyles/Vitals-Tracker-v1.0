@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 317,
+  "revision": 318,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -8832,6 +8832,87 @@
       },
       "publicStatus": "GitHub official status operational; no incident December 27, 2026.",
       "publicSource": "https://www.githubstatus.com/"
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T011851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T011851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "b852db9c-0bac-832b-ac65-a3dc87f3544e",
+      "at": "2026-12-28T01:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Independent Resource Optimization; existing Calendar action-wide uncertainty barrier prevents substantive processing; no cross-owner claim.",
+      "evidenceRef": "Native run_details; Calendar detail readback for five registered calendars; calendar state blob 9520f1b5c80758fe0a310d71e6296501d2c15381 revision 2021; prior checkpoint f6b8791c1e73fdb763cacc3fa7c79d1f34013228",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Exact matching blobs and previous private checkpoint SHA256 values; not independently recomputed. Public endpoint inaccessible in this web context.",
+        "actualUse": "Retrieved canonical source, catalog, four method documents, platform policy and current Calendar recovery rules; applied no replay, no publication, exact owner review, ownership, no spend and platform holds. No media delivery certification."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "9520f1b5c80758fe0a310d71e6296501d2c15381",
+        "stateRevision": 2021,
+        "status": "ACTIVE",
+        "domains": 5,
+        "observedWindow": "2026-12-27T00:00:00-06:00 through 2026-12-28T01:18:51Z",
+        "searchRegistered": 10,
+        "searchMarkers": 10,
+        "exactDetailMatches": 10,
+        "remainingPages": 0,
+        "coverageLimit": "Current local-date bounded recovery read, not a full historical cursor scan or claim.",
+        "latestElapsedResourceSlot": "2026-12-28T00:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 320,
+        "unresolvedClaimCount": 5,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "originalNativeRunId": "c63a6321-2734-832d-a4ce-4fcd06a977aa",
+        "barrierState": "RECONCILE",
+        "originalEffectReceipt": "UNRESOLVED",
+        "dispatch": "NO_ACTION; recovery itself has original RECONCILE claim; no new invocation."
+      },
+      "measurement": {
+        "completedRecentRuns": 24,
+        "meanRunSeconds": 197.0439583333333,
+        "actualSubstantiveOutputsThisRun": 0,
+        "additionalCashInitiated": 0,
+        "ownerInterventionsRequested": 0,
+        "calendarStateFullReads": 3,
+        "confirmedCharsLastTwoReads": 7506586,
+        "sharedOperationsTextChars": 1533293,
+        "actualCreditSavings": "UNKNOWN",
+        "avoidableCost": "Repeated full reads and excessive diagnostic projection, plus repeated policy/registry reads. Current search markers present on all ten; exact detail still required. No new test claiming provider cost reduction."
+      },
+      "coordinator": {
+        "lastCompletedAt": "2026-12-27T14:13:08.737718Z",
+        "latestResult": "Weekly scorecard reports 308 held intervals as of morning; compact serialization test 18.29% reported; no actual credit savings.",
+        "currentAcknowledgment": "UNOBSERVED",
+        "routing": "Existing coordinator reads this private sanitized health record; no direct board event or native wake claimed."
+      },
+      "engineering": {
+        "lastCompletedAt": "2026-12-28T00:27:55.241500Z",
+        "checkpoint": "e0dc6fcc225e9c07eea5aaca6050c8b523b72a58",
+        "status": "Reported prior acceptance, current acceptance pending; original receipt and independent repair approval outstanding. Not revalidated as deployed."
+      },
+      "watchdog": {
+        "dadxLedgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "lastVerifiedStoreEvidence": "2026-12-14 original-owner plus independent public readback: 34 total/30 active/4 draft, order-free path reached payment methods; fulfillment funding unverified. Historical CRITICAL milestone states remain; no current count claimed.",
+        "commercialLedgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "M1/M3/M4 critical; M2 prepared with native crop pending; prior M4 escalation receipts recovered, 34 qualified prospects per ledger; coverage incomplete.",
+        "noDuplicateEscalation": true
+      },
+      "nextHighestValue": "Existing Engineering/GS00 recover original claim receipt via immutable provider/run references and durable intent/finalization journal; then bounded revision-aware reader with one full read only when necessary, preserve all unresolved claims, measured provider retrieval/credit evidence, independent reviewer and CAS rollback. No competing rollout.",
+      "rollbackBaseline": {
+        "stateBlob": "9f96a7fdcd66f2b775d661f123665b6f9b566aba",
+        "revision": 317,
+        "operation": "Append own health observation only; any correction must preserve other writers and existing history."
+      },
+      "limits": "No current Gemini browser tool discovered, no new sign-in, no media generation, no verified live Command public readback; no new delivery or configuration changes. No fresh Shopify native read, because substantive mapped work held."
     }
   ]
 }
