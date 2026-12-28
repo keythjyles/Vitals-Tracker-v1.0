@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 336,
+  "revision": 337,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -10396,6 +10396,40 @@
       },
       "nextAction": "Existing Engineering and coordinator reconcile original claim/effect receipts; prioritize single-read compact retrieval and independently reviewed Calendar detail procedure, no competing rollout. Coordinator may read this private health entry; receipt of routing not verified.",
       "limits": "Original receipt/effect journal, live Command, checkout readiness, all-domain scan and independent acceptance unverified. No direct board write. No new provider job, spend or publication."
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T191851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T191851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "9dd3c17d-0af0-8327-99fe-8e735513aa07",
+      "at": "2026-12-28T19:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY. Exact resource daily instance confirmed, full semantic contract matches. Latest elapsed slot at check start 18:23:26Z, 19:23:26Z future. Original resource and coordinator RECONCILE barriers remain; no new claim or dispatch. Engineering actual completed check validates nine current-day mapped instances across five domains, previous Command check-in acceptance verified by Engineering; no original receipt or independently approved FB/IG intake candidate. Current own Shared Operations read succeeds unchanged; no original effect journal established. Coordinator latest completed 14:13:44Z. No substantive production.",
+      "evidenceRef": "Calendar rev2069 blob f2bd0c285ce140d06addd67a83ed94b132bdc47a; confirmed resource instance 7bcc0a0e20aa490ab7261b5e863ce6c4_20261228 etag 3594233534592702; Engineering native 25763da5-fe08-8324-863b-b85e1452cf17 completed 18:26:31Z, commit 9356c325dc99309fda7139a04516352e34471f31 independently read; Shared Operations unchanged revision, 1965 paragraphs/1533293 chars; coordinator native b0837505-a998-8322-bab1-702e128e404b.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "actualUse": "Current GitHub instructions/catalog and three applicable method docs retrieved; applied no-replay, exact version/readback, scope holds and bounded recovery. Public endpoint inaccessible; no live adoption assertion or media method use."
+      },
+      "metrics": {
+        "heldOwnSlots": 338,
+        "originalReconcileBarriers": 5,
+        "ownExactInstanceReads": 1,
+        "engineeringReportedCurrentDayVerifiedContracts": 9,
+        "sharedOperationsFullReads": 1,
+        "duplicateCalendarLedgerChars": 3851388,
+        "ownerInterventionsRequested": 0,
+        "newProductionOutputs": 0,
+        "incrementalCashInitiated": 0,
+        "actualCredits": "UNKNOWN",
+        "coverage": "One exact resource instance, not a full five-domain scan by this actor; Engineering separate current-day scan. Two identical Calendar state reads caused by overly broad first output truncation."
+      },
+      "nextAction": "Existing coordinator/Engineering: reconcile original effect journals and native runs before claims; use typed, compact projection on first fetch; preserve single-review rollout and existing holds. This private checkpoint is available for coordinator retrieval; acknowledgment not verified.",
+      "limits": "No current native checkout, live Command, full historical scan or independent repair acceptance. No provider replay, new job, deployment, publishing, additional spending or settings mutation. Rollback for private append: remove only exact unique key after fresh CAS if necessary; preserve concurrent records and activeChange."
     }
   ]
 }
