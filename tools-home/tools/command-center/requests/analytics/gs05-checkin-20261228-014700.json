@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261228-014700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "text": "Current COMMAND authority verified via own read request aa44d0d1a65d2ab0dfd1a8debd202e06ea4d7c14, PUSH board-delivery job 161436145408 rev01663a7dd3091860000000338214c31; own previous lastCheckin 2026-12-28T00:50:37.718Z. Current canonical policy blob cbfdff05752a4fcf3fee3a0ca748ef2e7965a859 and board policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d observed; current methods catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514, methodContext and platform focus read. Applied actual no-replay, private-source, no-ad/no-spend, exact approval and FB/IG scope. Calendar ACTIVE; complete own scan from 00:10:09Z through 01:51:02Z, exact private confirmed event 4e5275a4de7e4fa4927aaaafedece19e_20261227 detail matches registered action. Latest due slot 01:47Z; one fresh CAS at 01:53:26Z with claim gs05-calendar-20261228-014700 failed h2 protocol error reading body. Fresh readback state blob 9520f1b5c80758fe0a310d71e6296501d2c15381 revision 2021 (3,753,293 chars), claim absent, cursor unchanged. No provider queries, docs writes, dispatch, ad, spend or release. Existing coordinator completed 14:13:08Z; original recovery RECONCILE barrier retained. Improvement protocol/registry/state read; no active change and no production review bound to actual own actor, no PASS. Same intermittent defect already routed; no duplicate escalation. Avoidable overhead observed: two overbroad diagnostic projections and repeated multi-MB ledger retrieval; use bounded projections and one fresh read for CAS, preserve all history. Public GitHub status operational; root cause not established.",
+    "blockers": "Calendar claim not persisted; permanent repair, tracker ingestion and native ad-stop evidence remain unverified.",
+    "nextAction": "Reconcile original claim and any pending effect under same stable ID before retry; existing Engineering/source owners repair transport and source mapping with exact independent review; coordinator reconcile original recovery barrier. No new owner decision.",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    }
+  }
+}
