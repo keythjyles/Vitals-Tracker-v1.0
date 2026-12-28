@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 326,
+  "revision": 327,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -9582,6 +9582,90 @@
         "baselineBlob": "1a5372ecd04bf94b8ecad1604dfbfa27500b46aa",
         "baselineRevision": 325,
         "scope": "Remove/correct only this exact health append under fresh CAS if required; retain every other record and concurrent change."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T101851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T101851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "4d3aa606-be64-8327-9cc6-69490f911f20",
+      "at": "2026-12-28T10:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY. Five original RECONCILE barriers remain. Independently inspected immutable parser and converter blobs; FB+IG inputs fail source platform gate because TikTok is mandatory and Facebook is not in the allowed columns. Existing Engineering/Analytics repair recommendation corroborated; no competing rollout or deployed-ingestion claim.",
+      "evidenceRef": "Calendar state a039fa2e5a6ac20b01f268098e3a127eb62167a0 rev2041; 5 domain searches and 5 batch reads; engineering commit 1d7a6a2ea91ac8bffe77817f271caa08bf4cad52; exact parser blob bd681eda0707a800bc87d791a9bb163924de15a6 and converter d30eca028eaba53189d9d444b5ee7cbea5d4f68f; current native resource/coordinator/engineering peeks.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "priorBoardPolicySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "priorBoardCatalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "rawSha256": "Not recomputed; current Git blobs match previous checkpoint; Engineering observed board hashes 09:27:05Z",
+        "actualUse": "GitHub fallback inspected; no replay, no takeover, source-level vs live acceptance separation, exact FB/IG scope, no new production/release/spend. No own live board attestation."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a039fa2e5a6ac20b01f268098e3a127eb62167a0",
+        "stateRevision": 2041,
+        "status": "ACTIVE",
+        "domains": 5,
+        "registeredSearchMatches": 146,
+        "remainingPages": 0,
+        "detailContractsMatched": 11,
+        "exactOwnContractVerified": true,
+        "latestElapsedResourceSlot": "2026-12-28T09:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 329,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "originalEffectReceipt": "UNRESOLVED",
+        "unresolvedOriginalClaims": 5,
+        "noClaimOrCursorAdvance": true,
+        "scanLimit": "Dec13 local midnight to Dec28 10:18:51Z, one page each domain; latest 11 details validated; earlier activation window and historical exact contracts not revalidated. Own due work held."
+      },
+      "measurement": {
+        "recentCompletedRunCount": 24,
+        "meanRunSeconds": 208.95425,
+        "actualSubstantiveOutputsThisRun": 0,
+        "additionalCashInitiated": 0,
+        "ownerInterventionsRequested": 0,
+        "duplicateDispatches": 0,
+        "calendarStateFullReads": 2,
+        "calendarStateChars": 7590416,
+        "calendarSearchCalls": 5,
+        "detailCalls": 5,
+        "detailCallsAvoidedComparedWithIndividual": 6,
+        "sharedOperationsTextCharsPerSuccessfulRead": 1535836,
+        "sharedOperationsSuccessfulFullReads": 2,
+        "sharedOperationsFailedRead": "400 invalid fields selector modified_time; corrected read succeeded",
+        "actualCreditSavings": "UNKNOWN",
+        "avoidance": "Batch detail read reduced 11 individual calls to 5; repeated full Calendar state, improvement state and Shared Operations reads and oversized diagnostic output remain avoidable. Targeted output filtering does not measure provider or billing savings."
+      },
+      "coordinator": {
+        "nativeRunId": "8760a36d-b058-8328-a86b-86806a566204",
+        "lastCompletedAt": "2026-12-28T02:03:37.773137Z",
+        "ageAtObservationSeconds": 29713,
+        "reasonNoDispatch": "Existing action-wide RECONCILE claim; no new reservation/invocation or identity takeover. Existing coordinator result previously acknowledged resource findings; latest exact private checkpoint acknowledgment not verified."
+      },
+      "engineering": {
+        "nativeRunId": "ef646a6e-2180-8328-9f05-b00576ed0d98",
+        "lastCompletedAt": "2026-12-28T09:30:39.378852Z",
+        "commit": "1d7a6a2ea91ac8bffe77817f271caa08bf4cad52",
+        "finding": "Independently read exact source lines. Parser requires both instagram and tiktok and rejects unknown keys; allowed columns exclude facebook. Converter only loops IG/TT/YT. This is source evidence, not full parser runtime or production ingestion test."
+      },
+      "watchdog": {
+        "dadx": "Prior coordinator report 30 active, four drafts; fresh public storefront open inaccessible; funding/fulfillment and checkout unverified. Existing escalation remains; no new substantive store mutation.",
+        "commercial": "Ledger M1/M3 critical native access; M2 materials prepared; M4 34 prospects, monitoring incomplete. Existing escalation retained.",
+        "privateOperations": "Original claim/run strings found in previous reconciliation notes, not original complete effect receipt; no replay."
+      },
+      "improvement": {
+        "activeChangeObserved": null,
+        "proposal": "Prioritize existing same-claim receipt-finalization and compact targeted retrieval repair; separately corroborate existing GS05/Engineering FB/IG parser+converter candidate: versioned native source schema, IG+FB accepted without requiring TT, distinguish null/empty and preserve historic reads; test exact native ID, idempotency and historical regression with independent reviewer, CAS and rollback. No implementation or deployment by this worker."
+      },
+      "rollback": {
+        "baselineBlob": "8dcd3fc4c24555b35d139edeb895d7645cd72a84",
+        "baselineRevision": 326,
+        "scope": "Only this private health append; preserve all changes, activeChange and historical receipts. Rollback only exact appended record after fresh CAS; no operational state changed."
       }
     }
   ]
