@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 322,
+  "revision": 323,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -9246,6 +9246,90 @@
         "baselineBlob": "3eb737454b939dcd18b86120b3bb1e20531c5203",
         "baselineRevision": 321,
         "scope": "Remove only this exact health entry with fresh CAS if correction required; preserve concurrent changes and all original claim history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T061855Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T061855Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "1edee7b7-7ebc-832b-8628-2466f2e8dda9",
+      "at": "2026-12-28T06:18:55Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY. Exact original resource claim remains RECONCILE; no new claim, replay, cursor advance or dispatch. Engineering independently corroborates missing Facebook conversion in Metricool ingestion source; no live execution verification.",
+      "evidenceRef": "Calendar state d2cb655661089869426719230aaacae4786de4f4 rev2029; native exact Dec27 resource event; Engineering commit aeddd99771fe32cd006d8d87e33046571c07ac59; Shared Operations read; native coordinator and resource run records.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "rawSha256": "NOT_RECALCULATED",
+        "actualUse": "Current GitHub fallback policy and four exact method documents read, applied existing original-intent uncertainty/no-board-writer/no-spend/no-release constraints. No media completion or live board acknowledgment claimed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "d2cb655661089869426719230aaacae4786de4f4",
+        "stateRevision": 2029,
+        "status": "ACTIVE",
+        "registeredSearchMatches": 135,
+        "domains": 5,
+        "searchPages": 5,
+        "remainingPages": 0,
+        "scanFrom": "2026-12-14T17:18:50Z",
+        "scanThrough": "2026-12-28T06:18:55Z",
+        "searchDescriptionsPresent": 11,
+        "exactOwnContractVerified": true,
+        "detailValidationLimit": "Five batch detail calls returned responses; initial extractor did not handle responses property, so no 11/11 exact-detail validation claimed. Separately exact prior-day resource event read and validated.",
+        "latestElapsedResourceSlot": "2026-12-28T05:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 325,
+        "unresolvedClaimCountReportedByEngineering": 5,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "originalEffectReceipt": "UNRESOLVED",
+        "noClaimOrCursorAdvance": true
+      },
+      "measurement": {
+        "recentCompletedRunCount": 24,
+        "meanRunSeconds": 203.1582083333333,
+        "actualSubstantiveOutputsThisRun": 0,
+        "additionalCashInitiated": 0,
+        "ownerInterventionsRequested": 0,
+        "duplicateDispatches": 0,
+        "calendarStateFullReads": 2,
+        "calendarStateChars": 7539584,
+        "sharedOperationsTextChars": 1535836,
+        "actualCreditSavings": "UNKNOWN",
+        "calendarSearchCalls": 5,
+        "detailCalls": 6,
+        "avoidance": "Search descriptions present on 11 selected candidates, one complete page per domain. Oversized initial tool discovery; repeated registry and full state reads, initial batch result shape mismatch and duplicate native status probes remain avoidable; no billing savings claimed. Next bounded scan use exact prior-day due event and typed responses extraction."
+      },
+      "coordinator": {
+        "lastCompletedAt": "2026-12-28T02:03:37.773137Z",
+        "nativeRunId": "8760a36d-b058-8328-a86b-86806a566204",
+        "result": "Latest report incorporates previous resource metrics, current private checkpoint acknowledgment pending; no invocation under original recovery barrier."
+      },
+      "engineering": {
+        "lastCompletedAt": "2026-12-28T05:32:29.168471Z",
+        "checkpoint": "aeddd99771fe32cd006d8d87e33046571c07ac59",
+        "result": "Engineering independently corroborates GS05 source finding: metricoolBatch lacks Facebook rows conversion, source and MCP ingestion doc exact blobs recorded in Engineering receipt. Live ingestion unverified. Corrected Ovation inventory 14 files/seven folders including hidden workflow directory; missing original baseline provenance unchanged. No new production or deployment."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "result": "Milestone ledgers reread; current coordinator report 30 active/4 draft and 34 prospects; no new native store admin verification, public storefront inaccessible via web, checkout/fulfillment/revenue unverified. Private doc readable but original effect receipt not recovered; no protected write attempted or Gemini dispatch. Existing escalations and holds preserved."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "baselineRevision": 322,
+        "activeChange": null,
+        "proposal": "Engineering/GS00 prioritize original-effect receipt recovery, then lossless single-read active ledger projection; normalize tool response shapes and choose eligible instance date before details; preserve unknown-effect barriers. Existing GS05/Engineering own Facebook ingestion defect; require exact fixture and actual native integration verification; no competing rollout.",
+        "publicStatus": "GitHub status all systems operational Dec28; live Command and public storefront inaccessible via web tool, no inference of outage."
+      },
+      "rollback": {
+        "baselineBlob": "82ebd65d8b7ff6cfb1559589d207ccc6a6e70f46",
+        "baselineRevision": 322,
+        "scope": "Remove only exact health entry with fresh CAS if correction needed, preserve concurrent changes and all original history."
       }
     }
   ]
