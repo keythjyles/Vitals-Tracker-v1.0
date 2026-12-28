@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 338,
+  "revision": 339,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -10473,6 +10473,79 @@
         "baselineBlob": "574c13f11494f8f51fcd26a7112e24b6e383911a",
         "baselineRevision": 337,
         "scope": "Remove only this exact unique health entry after fresh CAS if needed; preserve concurrent records and activeChange."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T211855Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T211855Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "5cfdcbfa-98d4-8323-aeeb-782ea924e648",
+      "at": "2026-12-28T21:18:55Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Private resource check; action-wide original RECONCILE prevents substantive execution and coordinator dispatch.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Exact current blobs match prior verified digest references; not freshly recomputed. Live Command endpoint inaccessible.",
+        "actualUse": "Read source policy/catalog and applicable delivery, thumbnail, narration, platform focus and Calendar contracts. Enforced no replay/no publication/no spend/no identity takeover. No media delivery or live board acknowledgment."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "76c9ff7f9791ff14b74ddd700924a9b14927cc48",
+        "stateRevision": 2076,
+        "status": "ACTIVE",
+        "exactDetailMatches": 2,
+        "coverage": "Current local-date resources and recovery instances, not full historic scan; no cursor advanced.",
+        "latestElapsedResourceSlot": "2026-12-28T20:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 340,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "barrierState": "RECONCILE",
+        "originalEffectReceipt": "UNRESOLVED; document lookup matched historical recovery notes, no definitive original receipt established",
+        "coordinatorBarrier": "coord-calendar-recovery-20261216-031758 RECONCILE",
+        "dispatch": "NONE"
+      },
+      "coordinator": {
+        "enabled": true,
+        "lastCompletedAt": "2026-12-28T14:13:44.399627Z",
+        "nativeSchedule": "DAILY 08:00 and 20:00 America/Chicago",
+        "observedNativeScheduledHistory": "Eight consecutive occurrences at 14:00Z/02:00Z",
+        "registryCadence": "Hourly :17:58",
+        "finding": "Saved native twice-daily transport explains apparent hourly inactivity; does not itself establish a failed hourly run. Preserve current schedule. Original authority and current schedule reconciliation belongs to existing coordinator/Engineering; do not restore hourly automatically.",
+        "nextNative": "2026-12-28T20:00:00-06:00",
+        "routing": "Sanitized private health entry for existing coordinator; receipt of acknowledgment unverified."
+      },
+      "engineering": {
+        "lastCompletedAt": "2026-12-28T20:25:01.813730Z",
+        "checkpoint": "f26bf681d79b338acaa688cb22fcdb38fe85b63b",
+        "reported": "119/119 calendar validation, prior acceptance verified, current checkpoint acceptance pending; no approved repair candidate. Exact-ID peek independently returns actual run details."
+      },
+      "measurement": {
+        "completedNativeRunsSample": 9,
+        "meanElapsedSeconds": 187.8748888888889,
+        "calendarStateFullReads": 2,
+        "duplicateCalendarLedgerChars": 3864344,
+        "sharedOperationsFullReads": 1,
+        "sharedOperationsTextChars": 1535836,
+        "exactIdPeekSuccess": 3,
+        "newProductionOutputs": 0,
+        "ownerInterventionsRequested": 0,
+        "incrementalCashInitiated": 0,
+        "actualCredits": "UNKNOWN"
+      },
+      "watchdog": "DadX current ledger retains original critical deadlines; Dec14 coordinator evidence 30 active/4 draft, public path to payment methods, eight supplier funding gaps. Commercial M1/M3/M4 critical; M2 prepared; 34 qualified prospects recorded, native coverage incomplete. No fresh substantive store or outreach check under uncertainty barrier; no repeat escalation.",
+      "nextAction": "Existing coordinator/Engineering reconcile actual twice-daily transport vs hourly registry and original action-wide effect receipts; then compact revision-aware retrieval with independent review. Current schedule preserved, no competing rollout.",
+      "limits": "No full historic calendar scan, live board, independent repair acceptance, actual credit cost, fresh checkout or Gemini metering verified. No new provider side effect, publication, spend, deployment, or dispatch.",
+      "rollback": {
+        "baselineBlob": "1037b84bc06fb67c3ab76da687d1f230177a971e",
+        "baselineRevision": 338,
+        "scope": "Remove only exact health entry via fresh CAS if needed; preserve concurrent history and activeChange."
       }
     }
   ]
