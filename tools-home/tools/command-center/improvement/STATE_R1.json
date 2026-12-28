@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 323,
+  "revision": 324,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -9330,6 +9330,87 @@
         "baselineBlob": "82ebd65d8b7ff6cfb1559589d207ccc6a6e70f46",
         "baselineRevision": 322,
         "scope": "Remove only exact health entry with fresh CAS if correction needed, preserve concurrent changes and all original history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T071851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T071851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "97a09bdc-6598-832b-be7e-4d8b36482c9d",
+      "at": "2026-12-28T07:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY. Original resource claim remains RECONCILE; no new claim, dispatch, replay or cursor advance. Engineering reports previous checkpoint acceptance verified; current acceptance pending.",
+      "evidenceRef": "Calendar state cc4b6cc6f9ba88074c397813448410b64ed0e2c0 rev2031, exact live Dec28 resource occurrence and 10 other contracts, native run records, Shared Operations exact original claim search, engineering native report afed4b08f9562177e79b560882e5db36b30a6b49.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "rawSha256": "NOT_RECALCULATED",
+        "actualUse": "GitHub fallback source and method definitions inspected; applied original-intent uncertainty, private writer boundary, existing no-spend and release holds. No media completion or live board acknowledgment."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "cc4b6cc6f9ba88074c397813448410b64ed0e2c0",
+        "stateRevision": 2031,
+        "status": "ACTIVE",
+        "registeredSearchMatches": 119,
+        "domains": 5,
+        "remainingPages": 0,
+        "searchDescriptionsPresent": 0,
+        "exactOwnContractVerified": true,
+        "detailContractsMatched": 11,
+        "latestElapsedResourceSlot": "2026-12-28T06:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 326,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "originalEffectReceipt": "UNRESOLVED",
+        "noClaimOrCursorAdvance": true,
+        "scanLimit": "Domain-specific cursor windows; command weekly activation history not fully rescanned; no cursor advance. Empty start and description in all-day summaries required date correction and individual detail reads."
+      },
+      "measurement": {
+        "recentCompletedRunCount": 24,
+        "meanRunSeconds": 205.223125,
+        "actualSubstantiveOutputsThisRun": 0,
+        "additionalCashInitiated": 0,
+        "ownerInterventionsRequested": 0,
+        "duplicateDispatches": 0,
+        "calendarStateFullReads": 2,
+        "calendarStateChars": 7548430,
+        "sharedOperationsTextChars": 1533293,
+        "calendarSearchCalls": 8,
+        "detailCalls": 11,
+        "actualCreditSavings": "UNKNOWN",
+        "avoidance": "Redundant state/registry retrieval reproduced. Search returned empty descriptions and all-day start strings; initial grouping selected earliest rather than latest for all-day events. Corrected with 3 extra searches and individual detail reads. Choose start_date and preserve exact occurrence validation in first scan; use compact projections within existing Engineering repair; no credit saving asserted."
+      },
+      "coordinator": {
+        "lastCompletedAt": "2026-12-28T02:03:37.773137Z",
+        "nativeRunId": "8760a36d-b058-8328-a86b-86806a566204",
+        "result": "Native last result >5h old; original recovery barrier/previous inline-only invocation not resolved. Existing target dispatch reservation COMPLETE_INLINE; no fresh dispatch or writer impersonation. Latest exact checkpoint acknowledgment unverified."
+      },
+      "engineering": {
+        "lastCompletedAt": "2026-12-28T06:28:59.118755Z",
+        "checkpoint": "afed4b08f9562177e79b560882e5db36b30a6b49",
+        "result": "Native engineering report: previous Command checkpoint accepted, current private checkpoint saved, current Command acceptance pending; original receipts and independent repair acceptance outstanding. No independent live Facebook ingestion result."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "result": "Both ledgers rechecked; last coordinator result 30 active/4 draft and 34 prospects; public checkout and funding unverified in this run; historical Dec14 public path receipt does not establish current checkout. Shared Operations readable but original complete receipt absent from matching records; no protected write, login or Gemini dispatch."
+      },
+      "improvement": {
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "baselineRevision": 323,
+        "activeChange": null,
+        "proposal": "Existing Engineering and GS00 recover original receipts and then implement compact single-read projection/date-aware Calendar selection under independent acceptance. Reproduced redundant work and all-day summary defect; no competing rollout. Existing GS05 Facebook conversion repair remains source finding, not live acceptance.",
+        "publicStatus": "GitHub all systems operational Dec28; public Command endpoint and DadX storefront inaccessible through web tool."
+      },
+      "rollback": {
+        "baselineBlob": "e614906f24b64227d6bb22c3e726382aa31031b7",
+        "baselineRevision": 323,
+        "scope": "Remove only this health entry with fresh CAS if correction required; preserve all other history, active change and concurrent edits."
       }
     }
   ]
