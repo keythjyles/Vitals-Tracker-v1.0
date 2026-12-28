@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261228-192528-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Dec28 actual Engineering recovery, native run ba5abb08-1600-8324-b0e4-bb43528e3d38 started19:25:28Z. Command public web inaccessible; verified fallback read 9e9c0123dc6bd6c07f0f142ab5ffbab88270e0de PUSH52368452389 board-delivery161978214376 returned COMMAND rev01663b62810ac280000000338214c31 and policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d observed19:26:55Z. Current instructions, platform focus, methods catalog/procedures and improvement protocol retrieved, relevant recovery/receipt gates applied; full policy-section review not independently established, no media method completion claimed. Prior check-in 9356c325dc99309fda7139a04516352e34471f31 PUSH52357857163 job161941963935 persisted=true/readbackVerified=true saved lastCheckin18:26:45.613Z matches fresh board. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README45fb83ccb2a450493e40ef4bb923e3906172db58, state rev2069 blobf2bd0c285ce140d06addd67a83ed94b132bdc47a. Complete bounded domain scans from earliest mapped cursors/baseline through19:25:28Z returned127 registered occurrences (50/48/12/1/16), all confirmed/private/self-organized and exact semantic JSON matching via search_events; initial search route omitted all127 descriptions, reproduced prior connector limitation, no invalid events inferred. At start latest elapsed engineering slot18:27Z, next19:27Z not due then; prior engineering RECONCILE 2026-12-16T23:27Z and coordinator RECONCILE 2026-12-16T03:17:58Z remain action-wide barriers. Actual coordinator last completed14:13:44Z; neither original run is present in current native lookup. No dispatch or new claim. Shared journal read succeeds (1965 paragraphs), no exact original claim/run/timestamp match. NEW permission metadata returned two user-only roles owner/writer and canShare=true; no broad anyone/domain permission in returned list. Connector does not expose trashed/canEdit even with explicit selector; no write probe, effective editability/Trash still unverified. Improvement rev337 activeChange=null; prior GS05 analytics mismatch evidence remains source-only, no exact independently reviewed repair candidate found. Self-review: initial state/board projections unnecessarily large; never emit full ledger or Object.keys(string); use typed field projection and known description-bearing Calendar search, measured cost unknown. No publication, deployment, spending, schedule/access change or other provider mutation.",
+    "blockers": "Original claim/native/effect journal correlation and final receipts missing; original recovery barriers preserved. No exact independently reviewed repair candidate. Journal Trash/effective editability unverified.",
+    "nextAction": "Reconcile original exact journal/provider receipts with existing coordinator/original owners; preserve original IDs and barriers. Consume only exact independently reviewed commander candidate. Verify this check-in's original PUSH receipt before any retry."
+  }
+}
