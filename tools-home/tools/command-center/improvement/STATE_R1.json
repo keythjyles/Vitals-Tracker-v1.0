@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 340,
+  "revision": 341,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -10628,6 +10628,81 @@
         "baselineBlob": "6cd8c18825923447f34ff497345dce85958fc172",
         "baselineRevision": 339,
         "scope": "Remove only this exact observation using fresh CAS if needed; preserve all other health entries, changes and current activeChange."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T231850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T231850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "eef05ea9-9dc8-8323-b590-5d93e39d884e",
+      "at": "2026-12-28T23:18:50Z",
+      "evidenceRef": "Current connected GitHub Calendar state 5a0e465b400bdb9040f3e5829f95d4d728a06310 rev2085; exact current resource and recovery Calendar detail; actual native resource/coordinator/engineering peeks; engineering completed result 8e0a139f-a0f4-8320-92ac-180f59d59bb4 and checkpoint 0d02c5a635b5e23b2ed3b634b21a4db9c05b5027; private Shared Operations read and current milestone ledgers.",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Same fresh blob identities as preceding private checkpoint; SHA256 carried forward, not independently recalculated; live endpoint inaccessible.",
+        "actualUse": "Applied Calendar no replay and private-only checkpoint; read current methods, no media delivery/use or board acknowledgment."
+      },
+      "calendar": {
+        "stateRevision": 2085,
+        "stateBlob": "5a0e465b400bdb9040f3e5829f95d4d728a06310",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "status": "ACTIVE",
+        "exactDetailMatches": 2,
+        "coverage": "Current local date resource/recovery instances only; no full historical scan.",
+        "latestElapsedResourceSlot": "2026-12-28T22:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 342,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "barrierState": "RECONCILE",
+        "originalEffectReceipt": "Unresolved; seven private text matches do not prove original effect.",
+        "unresolvedOriginalClaims": 5,
+        "dispatch": "NONE"
+      },
+      "coordinator": {
+        "lastCompletedAt": "2026-12-28T14:13:44.399627Z",
+        "nativeSchedule": "DAILY 08:00 and 20:00 America/Chicago",
+        "registryCadence": "Hourly :17:58",
+        "routing": "Existing private health ledger; no verified coordinator acknowledgment."
+      },
+      "engineering": {
+        "lastCompletedAt": "2026-12-28T22:33:00.878987Z",
+        "checkpoint": "0d02c5a635b5e23b2ed3b634b21a4db9c05b5027",
+        "reported": "Deployed parser defect confirmed by engineering; held document versions skipped by intake, so parser fix alone will not recover old rejected analytics. Affected count unknown; independent review pending."
+      },
+      "measurement": {
+        "completedNativeRunsSample": 24,
+        "totalElapsedSeconds": 4878.359,
+        "meanElapsedSeconds": 203.26495833333334,
+        "calendarStateFullReads": 2,
+        "duplicateCalendarLedgerChars": 3883600,
+        "sharedOperationsFullReads": 1,
+        "sharedOperationsTextChars": 1535836,
+        "newProductionOutputsThisRun": 0,
+        "ownerInterventionsRequestedThisRun": 0,
+        "incrementalCashInitiated": 0,
+        "actualCredits": "UNKNOWN",
+        "avoidance": "Initial diagnostic output truncated; repeated full state fetch unnecessary; compact extraction should be done on first read."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Existing overdue/critical escalation records retained; 34 opportunity records; no fresh checkout or native marketplace acceptance."
+      },
+      "nextAction": "Existing engineering/coordinator: preserve original receipts; design exact parser compatibility and idempotent held-version reprocessing canary, independently review exact manifest, prove historical records preserved and no duplicate metric ingestion before any rollout. Compact read once and project unresolved keys in same connector call; measure actual context reduction, not billing assumptions. No competing rollout.",
+      "limits": "No live Command, original receipt, fresh Gemini metering or checkout, affected document count, independent analytics repair acceptance, actual credits or full historical scan. No new dispatch, production, spend, deployment or publication.",
+      "publicStatus": "Official GitHub and Shopify all systems operational Dec28; not account-specific evidence.",
+      "rollback": {
+        "baselineBlob": "09216c314e816ae148e45edc47d1eb8fe2130aa5",
+        "baselineRevision": 340,
+        "scope": "Remove only exact observation with fresh CAS if necessary; preserve every other health record and change."
       }
     }
   ]
