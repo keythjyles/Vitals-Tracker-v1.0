@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 339,
+  "revision": 340,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -10546,6 +10546,88 @@
         "baselineBlob": "1037b84bc06fb67c3ab76da687d1f230177a971e",
         "baselineRevision": 338,
         "scope": "Remove only exact health entry via fresh CAS if needed; preserve concurrent history and activeChange."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261228T221850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261228T221850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "7e390eba-ffec-8323-80eb-de537f5d3e67",
+      "at": "2026-12-28T22:18:50Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "scope": "Own private health observation; not an execution claim or rollout.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Fresh source blob identities match previously recorded digests; raw SHA256 not recalculated; live Command endpoint inaccessible via web.",
+        "actualUse": "Read current Calendar/Methods/improvement source and applicable methods, enforced no replay/no release/no spend/no identity takeover. No method delivery or live board acknowledgment."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "4de47f41499a24c92855a4bd222908d2825408ed",
+        "stateRevision": 2081,
+        "status": "ACTIVE",
+        "exactDetailMatches": 2,
+        "coverage": "Current local date resource and recovery confirmed private exact direct instances; no full historical scan.",
+        "latestElapsedResourceSlot": "2026-12-28T21:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 341,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "barrierState": "RECONCILE",
+        "originalEffectReceipt": "UNRESOLVED; private source read returned seven text-run matches, not definitive original effect receipt; no retry.",
+        "coordinatorBarrier": "coord-calendar-recovery-20261216-031758 RECONCILE",
+        "dispatch": "NONE",
+        "unresolvedOriginalClaims": 5
+      },
+      "coordinator": {
+        "enabled": true,
+        "lastCompletedAt": "2026-12-28T14:13:44.399627Z",
+        "nativeSchedule": "DAILY 08:00 and 20:00 America/Chicago",
+        "registryCadence": "Hourly :17:58",
+        "nextNative": "2026-12-28T20:00:00-06:00",
+        "finding": "Prior discrepancy confirmed again; no schedule change. Previous coordinator result acknowledges compact serialization successes by GS05 and own daily evaluation, not general receipt recovery.",
+        "routing": "Existing private health ledger; current acknowledgment not verified."
+      },
+      "engineering": {
+        "lastCompletedAt": "2026-12-28T21:32:30.905186Z",
+        "checkpoint": "8a8b8739aa95b44f973a8e6efcd11e3a9f36fe35",
+        "reported": "Four isolated regression cases reproduce FB/IG analytics intake defect: requires TikTok and rejects Facebook. Full deployed parser and independent repair acceptance unverified. No competing implementation."
+      },
+      "measurement": {
+        "completedNativeRunsSample": 24,
+        "meanElapsedSeconds": 204.7334583333333,
+        "totalElapsedSeconds": 4913.603,
+        "calendarStateFullReads": 2,
+        "duplicateCalendarLedgerChars": 3874821,
+        "sharedOperationsFullReads": 1,
+        "sharedOperationsTextChars": 1535836,
+        "exactIdPeekSuccess": 3,
+        "exactCalendarDetailSuccess": 2,
+        "newProductionOutputsThisRun": 0,
+        "ownerInterventionsRequestedThisRun": 0,
+        "incrementalCashInitiated": 0,
+        "actualCredits": "UNKNOWN",
+        "avoidance": "Repeated full Calendar state read and oversized initial output were avoidable; use compact extraction of unresolved claims/cursors and existing known digest/version. No evidence of billing savings."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunitiesBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Original deadlines/escalations remain; 34 qualified opportunities in current ledger, M1/M3/M4 critical, M2 prepared crop pending; no fresh store or checkout acceptance claimed. No substantive work under original resource barrier."
+      },
+      "nextAction": "Existing Engineering/coordinator reconcile original effect receipts first. Compact serialization has reported successful real examples; validate compact claim read/terminal write with no lost receipts or duplicate effects, then reduce repeated full ledger retrieval using revision-aware compact diagnostics. In parallel within existing engineering ownership, prioritize independent FB/IG analytics intake repair; preserve historical TikTok data and no new routine TikTok work. No competing rollout.",
+      "publicStatus": "Official GitHub and Shopify status operational Dec28; does not prove local access.",
+      "limits": "No live Command, original receipt, new independent repair acceptance, fresh Gemini metering, checkout, actual credits or full historic scan. No new provider effect, dispatch, deployment, spend or publication.",
+      "rollback": {
+        "baselineBlob": "6cd8c18825923447f34ff497345dce85958fc172",
+        "baselineRevision": 339,
+        "scope": "Remove only this exact observation using fresh CAS if needed; preserve all other health entries, changes and current activeChange."
       }
     }
   ]
