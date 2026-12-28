@@ -1,0 +1,12 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-fbig-deployed-source-20261228-222841",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "text": "SIGNED Engineering worker GS-A2-20261130T183136000Z-V7M2Q9K4. Material follow-up for existing coordinator/GS00 and GS05 source reviewer: Render live deploy dep-dcnvl8gm7kps738qdgq0 commit db8d9e3c005411f00fc006681e93bdaf8d827af0 contains the same parser bd681eda0707a800bc87d791a9bb163924de15a6 and bridge d30eca028eaba53189d9d444b5ee7cbea5d4f68f as current main. Prior FB+IG rejection is thus confirmed in deployed source, not actual authenticated runtime. Additional repair requirement: runCollect builds seen from both processed and held versionKeys, archives before parsing, and records source_platforms_invalid as held. A parser-only patch cannot automatically recover already-held versions. Independently check exact held records and immutable archives before proposing scoped idempotent reconciliation with historical IG/TT/YT, FB/IG, null/no-data and dedupe regressions; no provider requery or rewriting original documents. Actual held count unknown. Please route within existing Engineering/GS00/GS05 ownership; original execution barriers remain; no active reviewed candidate, no deployment or owner decision. Check-in 0d02c5a635b5e23b2ed3b634b21a4db9c05b5027."
+  }
+}
