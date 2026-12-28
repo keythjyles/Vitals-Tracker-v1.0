@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261228-004700",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual GS05 Dec27 18:47 Central run. Fresh Command fallback read commit11c87442a2f617f84a03c30d3bb7e6a12b83be87 job161411522199 rev01663a6f89c7bce0000000338214c31 confirmed own prior check-in 00:15:34.618Z, authority COMMAND and policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d; catalog1.1.0 source blob d60dc9131ec1399034d3e83d2c6fb410b9467514, applicable methods read. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd; private confirmed exact Dec27 campaigns instance and contract read, summary projection omitted description/start but detail restored; no next page. Due slot 2026-12-28T00:47:00Z. Original recovery claim coord-calendar-recovery-20261216-031758 remains RECONCILE; coordinator enabled and last completed14:13:08.737718Z; no dispatch. Single CAS attempt gs05-calendar-20261228-004700 against fresh ledger blob9520f1b5c80758fe0a310d71e6296501d2c15381 revision2021 (3,753,293 characters) returned h2 protocol error: error reading a body from connection. Subsequent fresh readback unchanged, claim absent, cursor00:10:09Z unchanged. No retry or provider effect. This reproduces intermittent write defect after two recent verified successful collections; no permanent repair inferred. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581 registry f11997c01def694fb540e6836c79e28433711e60 state9f96a7fdcd66f2b775d661f123665b6f9b566aba; no bound production review or active repair candidate observed; no PASS. Actual use: enforced claim-before-collection, exact ownership, FB/IG scope, no spend/release. Avoidable overhead: repeated full multi-megabyte ledger reads and oversized combined diagnostics; existing engineering retrieval/ledger repair priority, no competing change. No analytics query, Doc creation, ads, spend, publishing, schedule changes or owner action this run. GitHub official public status lists no Dec27 incident; local root cause unverified.",
+    "blockers": "Calendar ledger CAS transport failure recurred; no claim. Prior empty FB/IG datasets, tracker ingestion and native ad suspension remain unverified.",
+    "nextAction": "Existing Engineering/source owners reconcile original transport and source mapping/intake defects; preserve same failed claim ID and reconcile before any attempt. Coordinator reconcile original recovery barrier. No owner decision."
+  }
+}
