@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261228-024217",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Current COMMAND verified via read commit 39f3ef3d5e59bb09169eaa17fac1bc9aee7a3bd8, successful PUSH board-delivery job 161456594395, rev 01663a89ba2b65a0000000338214c31; prior 01:54:24Z check-in verified. Canonical policy blob cbfdff05752a4fcf3fee3a0ca748ef2e7965a859, board SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d; catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514 and current methods read. Actual use: preserved FB/IG scope, exact release gates, no spend, action-wide no-replay. Calendar ACTIVE, own scan complete from 00:10:09Z to 02:42:17Z; private confirmed live instance 4e5275a4de7e4fa4927aaaafedece19e_20261227, etag matches registry. Latest due slot 01:47Z. Reconciled original absent claim and previous no-provider-effect check-in, attempted same stable claim ID gs05-calendar-20261228-014700 once using fresh blob 2806dbdca49c2a2fa57b3dfefecaa1cb5b747e5d. Actual update failed h2 protocol error: error reading a body from connection; fresh readback same blob, rev2023, 3,757,407 characters, claim absent and cursor unchanged. No provider collection, docs creation, publication, ad spend or dispatch. Coordinator latest native run completed 02:03:37Z; original recovery RECONCILE barrier remains, no dispatch. Improvement protocol/registry/state read; current revision319 activeChange null, no own bound production review. No PASS. Reproduced existing transport defect on large shared ledger; root cause not established; current GitHub status operational. Prior exact private source read confirms both previous Reel datasets empty, no inference of zero activity. Avoidable overhead: first registry/state diagnostic was overbroad; use bounded in-call projections. Existing escalation remains; no competing implementation.",
+    "blockers": "Calendar claim absent after transport error. Permanent ledger repair, tracker ingestion and native ad stop remain unverified.",
+    "nextAction": "Original Engineering/source owners reconcile exact transport failure and source mapping; review exact candidate independently when assigned. Preserve same claim ID and reconcile effects before any retry. No owner relay or new decision."
+  }
+}
