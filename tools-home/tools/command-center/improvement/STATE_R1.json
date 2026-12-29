@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 359,
+  "revision": 360,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -12056,6 +12056,82 @@
         "baselineBlob": "f53a09d33c59e7cfd34af0b293ce4ec075705f71",
         "baselineRevision": 358,
         "scope": "Only correct this exact private health append after fresh CAS; preserve all concurrent records and original claims. No external effect or configuration rollback needed."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T181852Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T181852Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "91ce4cab-98c8-8333-ac52-240c8126170e",
+      "at": "2026-12-29T18:18:52Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "calendar/STATE_R1.json@a8e6544848f3a55ab478100557cdf9d1b7beca0c rev2112; native coordinator fe5a743b-95b0-8328-97fa-62e3abc840a5; Engineering eedb79a8-404c-8330-bf6b-d41a8f8029bb; Distribution 9d93f8cd-c1e4-8322-8202-99e1de074d76",
+      "policyObserved": {
+        "policyBlob": "e1303f85d6149b44c8f12aee5b1c359a05014adf",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsRetrieved": [
+          "README.md",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Exact GitHub fallback retrieved; public Command endpoint inaccessible. Applied prior uncertainty barrier, current platform/release and creative lock; no new substantive work, publication, spend or claimed method completion. Output projections truncated parts of policy; not full adoption attestation."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "window": "Through 18:18:52Z Dec29. 11 bounded search calls, 128 distinct matching registered IDs (46 command,51 production,13 commerce,1 distribution,17 storage); descriptions present, no next page/error, exact resource instance semantic contract independently read. Weekly activation-to-cursor coverage and full per-instance semantic validation not certified.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261229",
+        "ownEtag": "\"3594233534592702\"",
+        "ownSlot": "2026-12-29T17:23:26Z",
+        "nextSlot": "2026-12-29T18:23:26Z",
+        "unresolved": [
+          "storage/2026-12-13T23:07:00Z RECONCILE",
+          "resources/2026-12-14T16:23:26Z RECONCILE",
+          "recovery/2026-12-16T03:17:58Z RECONCILE",
+          "engineering/2026-12-16T23:27:00Z RECONCILE",
+          "turkey/2026-12-21T22:42:00Z RECONCILE",
+          "distribution/2026-12-29T08:37:00Z RUNNING"
+        ],
+        "noClaimOrDispatch": true,
+        "noCursorAdvance": true
+      },
+      "measurement": {
+        "completedNativeChecks": 24,
+        "totalElapsedSeconds": 5085.452,
+        "meanSeconds": 211.8938333,
+        "calendarStateChars": 3940308,
+        "calendarStateReadCount": 2,
+        "avoidableRepeatStateChars": 3940308,
+        "ownerInterventionsRequestedThisRun": 0,
+        "duplicateEffectsInitiated": 0,
+        "substantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "billingSavings": "UNKNOWN",
+        "otherOverhead": "Initial oversized output projection caused repeated state retrieval, plus repeated improvement ledger for CAS and truncated policy reads. No sustained savings. Engineering and Distribution last 24 completed runs 99.8687 and 110.6147 minutes, respectively; elapsed runtime not credits and not all classified as waste."
+      },
+      "independentEvidence": {
+        "coordinator": "Last completed 14:05:00.811297Z, over four hours stale at cutoff; no new run. Original RECONCILE claim remains. Prior result confirms failed daily claim persistence.",
+        "engineering": "Completed 17:36:10.489389Z, independent exact result confirms 163 Calendar events and six unresolved barriers; no independently reviewed candidate. Existing checkpoint 3b8f9d3d28b124b71b19b3f7bf4e14f85b4d5405 pending Command acceptance.",
+        "distribution": "Completed 17:38:11.697790Z; original native run 4f577fb5-8f74-8326-b334-45220d25bd08 completed 08:44:49.010395Z, calendar claim still RUNNING. No new engagement/release verification.",
+        "watchdog": "DadX ledger ad63f00ecceccd9fe479c310060dde1b9ed5fb14 and commercial 49dcde19a776617ebc2707b821af73201ef89885 read unchanged. Dec14 coordinator ledger records 34 total/30 active/4 draft; no fresh count/checkout/funding. Commercial PRO006 collected; 34 qualified prospects, not revenue; native monitoring coverage incomplete. Shared Operations revision AIABs5_PH6PKwEUVfIk9R0YoPS6MwC_cfJJG0-T6zjoB70EqAsb2Rul1KRyKPW9AWYhxK7pMczFR8j9UscTRf_WY4WynCERd5tnC0xiYaXE read; no original effect receipt recovered from inspected excerpts. No Gemini collection or new login.",
+        "publicStatus": "Official GitHub and Shopify public status pages operational Dec29; account-specific readiness not established."
+      },
+      "proposal": "Keep existing Engineering repair ownership. Prioritize original-intent durable receipt persistence and bounded partitioned CAS state reads, with missing daily claim and completed Distribution run still marked RUNNING as regression cases. Require independent exact candidate review and verified canary before rollout; no competing change. Reduce output at source to avoid repeats; actual credit savings unmeasured.",
+      "routing": "Private health record only for existing coordinator route; no direct board writer or coordinator acknowledgment claimed.",
+      "rollback": {
+        "baselineBlob": "f5bcc99dce4fb9383a3d43245e6cee9317816e69",
+        "baselineRevision": 359,
+        "scope": "Correct only exact private health append using fresh CAS, preserve concurrent records and original claims."
       }
     }
   ]
