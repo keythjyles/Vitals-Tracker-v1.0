@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 369,
-  "activeChange": "GS-EYES-R1-20261229-0EA2992F",
+  "revision": 370,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -3120,7 +3120,7 @@
       "problemRef": "03 exact approved blue and white only present in one private recipe. Current common policy has no required matching and verification step.",
       "observedAt": "2026-12-29T21:54:19.920Z",
       "leaseUntil": "2026-12-29T22:24:19.924Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -3182,6 +3182,18 @@
             "readbackRef": "Reverified 03 receipt and sources. Exact 04 SHA256 e0f5bc3ac7d7302462afb2794cb2eb8be468d8e55c2be546e90a8dadc5f8439f. Private canary comparison 03 vs 04 at frames 85/99/185/218/382/425 SHA256 3fa293c5f0c8ca056d31928b8ebf259a3f74c20431c6b5f8a662e79c8a9fa412.",
             "executionRef": "GS00 rebuilt from original using eye recipe once. Independent /root/caption_review compared all 586 eye strip frames and open/shaded/occluded scenes on 03/04. No change to color, no drift, glow or spill and no timing/audio changes. 9:16 and 4:5 simulated. No device claim.",
             "effectIntentRef": "Prepend reviewed policy only to canonical OPERATING_INSTRUCTIONS.md via exact e1303f85d6149b44c8f12aee5b1c359a05014adf blob CAS and read back from GitHub and live board. No modifications to native projects, workers, automation or active catalog."
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-29T22:00:30.858Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "aa7a266c593de2c5d08facae886fd58bf6db9a16accebbcf2a47a0c0a93ec453",
+            "readbackRef": "GS00 GitHub b3b1c7dba8ff31fd52671f9d983a15e1ce6409e6, verified canonical 102534 byte blob 7326666aad97627d50bccffc7262084447751490. Live authority COMMAND revision 01663ccd872d6dd0000000338214c31 on Dec 29 21:59:13.887Z served exact same text. /root/eye_review independently compared byte for byte.",
+            "executionRef": "First pre-release use on 04. /root/eye_review independently measured all 234 tracked frames following policy readback. Worst per-eye mean channel delta 0.132/255. Reference 85 and 425 pixel matches. Received exact private Drive video and verified review receipt SHA256 1bb9bfcfeaa8987fcae4842bcbb6fcde9e7a2025e50c450c5489519ced5e2f05.",
+            "monitorRef": "Live check and post-deployment readback by independent reviewer passed. Scope is the shared instruction, not automatic rendering or claims of dormant worker adoption. Check each future film per GS-EYES-R1-20261229-0EA2992F."
           }
         }
       ],
