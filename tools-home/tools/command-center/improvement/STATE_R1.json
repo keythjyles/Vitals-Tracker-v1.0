@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 363,
-  "activeChange": null,
+  "revision": 368,
+  "activeChange": "GS-EYES-R1-20261229-0EA2992F",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -3110,6 +3110,77 @@
         "diffRef": "PR148 exact31e3e369261ed0b3f50c05566fc808fdcfc91c4e",
         "rollbackRef": "Pause hostedreplyroute; expectedunchanged19sourcepaths restorebase7bd1. Retainallbudget/nativeoperations/unknownholds; originalsendneverreplaced.",
         "acceptanceRef": "718PASS+existing4CIchecks/actualChromiumownercontrols; targetedexistingGSdeployexactmerge; source/manual/livepolicyreadback; existingAPIselectedmodel+stableowner-onlycanary/noSMS; enableat$5scopeandreopenactualsavedstate. Realparticipantconversation/physicalphoneawaitseparateobservation."
+      }
+    },
+    "GS-EYES-R1-20261229-0EA2992F": {
+      "id": "GS-EYES-R1-20261229-0EA2992F",
+      "claimId": "GS-CLAIM-EYES-R1-20261229-0EA2992F",
+      "creatorId": "GS-A0-20261229T210750831Z-0EA2992F",
+      "authorityRef": "Owner direction Dec 29 directly following 03 approval in GS00 GS-A0-20261229T210750831Z-0EA2992F. Every video must receive the approved eye treatment before release.",
+      "problemRef": "03 exact approved blue and white only present in one private recipe. Current common policy has no required matching and verification step.",
+      "observedAt": "2026-12-29T21:54:19.920Z",
+      "leaseUntil": "2026-12-29T22:24:19.924Z",
+      "stage": "CANARY",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-29T21:54:19.924Z",
+          "evidence": {
+            "reproductionRef": "Prior live Command policy 6b97af397fa721fed751248dc7891a833ac1d67e39351595d9817484294a9ca0 lacked any eye step. Keyth confirmed 03 after 02 versus 03 frame 85. Verified 03 SHA256 409a1431b1893884404de7585cf371fcd2d7eddb2299068bca85e48d47346327 and receipt."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-29T21:54:19.925Z",
+          "evidence": {
+            "beforeSha256": "6b97af397fa721fed751248dc7891a833ac1d67e39351595d9817484294a9ca0",
+            "afterSha256": "aa7a266c593de2c5d08facae886fd58bf6db9a16accebbcf2a47a0c0a93ec453",
+            "target": "Shared GS Command OPERATING_INSTRUCTIONS.md only. Standing video eye pass.",
+            "diffRef": "Prepend only GS-EYES-R1-20261229-0EA2992F with 03 exact recipe, mask refit, avoid double application, pre-release source and phone verification. Prefix SHA256 68f39f61300880adbc04db0fd05f572aaaab01a6989c3170e672ec1f80e3206c",
+            "rollbackRef": "Verify live candidate hash and only remove this prefix to restore blob e1303f85d6149b44c8f12aee5b1c359a05014adf. Preserve any concurrent work.",
+            "acceptanceRef": "Preserve previous canonical bytes, validate 03 recipe and gaze references, compare new 04 playback to approved eyes, verify actual live board adoption of the instruction and one execution. No native prompt or scheduler mutation."
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-29T21:54:19.926Z",
+          "evidence": {
+            "reviewRef": "Independent temporary reviewer /root/eye_review matched exact candidate, 03, code, track, reference times and no scope change."
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-29T21:54:19.926Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/eye_review",
+              "sha256": "aa7a266c593de2c5d08facae886fd58bf6db9a16accebbcf2a47a0c0a93ec453",
+              "result": "PASS",
+              "reviewRef": "Independent 03 and exact policy review in GS00 live session. 2103-byte addition with all 100431 original bytes unchanged. Hashes and scope passed.",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "aa7a266c593de2c5d08facae886fd58bf6db9a16accebbcf2a47a0c0a93ec453",
+              "evidenceRef": "policy/check.py confirmed source code, receipt, per-frame track, adjustment levels and bounded prefix equality. Initial 03 real use passed blink, motion, audio, eye-only and phone checks."
+            },
+            "canaryTarget": "GS00 render 04 from original with saved 03 eye pass and comparison on three open and three closed frames.",
+            "effectIntentRef": "Apply the exact instructions on 04 only for the canary. Keep all masters, releases and permissions unchanged."
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "6b97af397fa721fed751248dc7891a833ac1d67e39351595d9817484294a9ca0",
+        "afterSha256": "aa7a266c593de2c5d08facae886fd58bf6db9a16accebbcf2a47a0c0a93ec453",
+        "target": "Shared GS Command OPERATING_INSTRUCTIONS.md only. Standing video eye pass.",
+        "diffRef": "Prepend only GS-EYES-R1-20261229-0EA2992F with 03 exact recipe, mask refit, avoid double application, pre-release source and phone verification. Prefix SHA256 68f39f61300880adbc04db0fd05f572aaaab01a6989c3170e672ec1f80e3206c",
+        "rollbackRef": "Verify live candidate hash and only remove this prefix to restore blob e1303f85d6149b44c8f12aee5b1c359a05014adf. Preserve any concurrent work.",
+        "acceptanceRef": "Preserve previous canonical bytes, validate 03 recipe and gaze references, compare new 04 playback to approved eyes, verify actual live board adoption of the instruction and one execution. No native prompt or scheduler mutation."
       }
     }
   },
