@@ -19,6 +19,8 @@ Used [catalog1.0.0](versions/catalog-1.0.0.json), [original guide](versions/READ
 
 Authority: Keyth's direct updated plan, December12,2026, reference **GS-GRID-R2-20261212-C2D7B4E9**. [R1](PERFORMANCE_GRID_R1.md) remains immutable history. R2 supersedes its scrolling allowance, palette and zero-velocity handling. This mandatory analytics operating method leaves activated media catalog1.1.0 and existing owners/schedules unchanged.
 
+- [GS Vitals R1](GS_VITALS_R1.md) covers film retention, timed likes, Ovation, the two-second replay hypothesis and follows per second of runtime. Use it alongside the existing movement grid. Preserve the original curves and verify attribution for each release.
+
 ## Mandatory release approval supplement — December12,2026
 
 Apply [Unique covers, email approval and release monitoring R1](RELEASE_COVER_EMAIL_APPROVAL_R1.md), reference **GS-RELEASE-COVER-APPROVAL-20261212-FC4BC3F0**. Every new release requires newly made unique method-generated cover art, independent phone/crop review and verified owner email approval of the exact package BEFORE scheduling. Current14futureMetricoolentries/30destinations are held. The existing hourly Distribution worker checks accessible pending queues; every scheduling action also has immediate preflight. Unapproved pending schedules may be held reversibly; live posts are never removed without separate instruction. Preserve the current media catalog1.1.0 and all old method versions, owners, workers, schedules and canceled old-thumbnail batch. A scheduled monitor is not universal native interception.
