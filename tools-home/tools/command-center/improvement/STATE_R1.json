@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 361,
+  "revision": 362,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -12209,6 +12209,86 @@
         "baselineBlob": "bf95b34f08a8629f16849f9836ad510543d8acb2",
         "baselineRevision": 360,
         "scope": "Correct only this exact health append via fresh CAS after verifying exact entry; retain other records and original claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T201851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T201851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a75d32e0-c714-832f-84df-05f5ecd88fab",
+      "at": "2026-12-29T20:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar state rev2112 blob a8e6544848f3a55ab478100557cdf9d1b7beca0c; live direct resource/recovery/daily evaluation Calendar contracts; actual native run details; same unchanged ledger as previous private checkpoint.",
+      "policyObserved": {
+        "policyBlob": "e1303f85d6149b44c8f12aee5b1c359a05014adf",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Command public endpoint inaccessible via available web route. Verified GitHub file reads; applied original uncertainty barrier and creative decision lock, no production or release action. Policy/catalog Git blob identities observed, not runtime SHA256 attestation; no full adoption or method completion claimed."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "window": "Five domains, bounded seven-day pages from earliest applicable saved domain cursor or baseline through 20:18:51Z. 138 returned records matched registered series IDs (48 command,57 research,13 commerce,1 distribution,19 storage), no returned page errors. Exact direct own/recovery/daily instances read private confirmed contracts. Historical coverage limited by provider expansion and saved cursor validity; no cursor advanced.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261229",
+        "ownEtag": "\"3594233534592702\"",
+        "ownSlot": "2026-12-29T19:23:26Z",
+        "nextSlot": "2026-12-29T20:23:26Z",
+        "unresolved": [
+          "resources/2026-12-14T16:23:26Z RECONCILE",
+          "recovery/2026-12-16T03:17:58Z RECONCILE",
+          "engineering/2026-12-16T23:27:00Z RECONCILE",
+          "distribution/2026-12-29T08:37:00Z RUNNING"
+        ],
+        "previouslyRecordedSameBlob": [
+          "storage/2026-12-13T23:07:00Z RECONCILE",
+          "turkey/2026-12-21T22:42:00Z RECONCILE"
+        ],
+        "daily29": "Confirmed 09:00Z live instance; no exact Dec29 daily claim in state, preserve dated obligation; coordinator latest morning result does not prove a saved claim.",
+        "noClaimOrDispatch": true,
+        "noCursorAdvance": true
+      },
+      "measurement": {
+        "completedNativeChecks": 24,
+        "totalElapsedSeconds": 5258.241,
+        "meanSeconds": 219.093375,
+        "calendarStateChars": 3940308,
+        "calendarStateReadCount": 3,
+        "avoidableRepeatStateChars": 7880616,
+        "ownerInterventionsRequestedThisRun": 0,
+        "duplicateEffectsInitiated": 0,
+        "substantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "billingSavings": "UNKNOWN",
+        "otherOverhead": "First aggregate output truncated; second and third reads needed different projections, reproducing and worsening redundant retrieval. Use one parse with all relevant projected fields in one tool execution, avoid emitting full registry; preserve CAS write readback and separate delivery evidence. Engineering 100.7100 min, Distribution 106.1484 min, combined with Resources 294.4958 min across 24 completed runs each. Runtime is not billing or entirely waste."
+      },
+      "independentEvidence": {
+        "coordinator": "Native last completed fe5a743b-95b0-8328-97fa-62e3abc840a5 at 14:05:00.811297Z, 6h13m50s stale at observation; original RECONCILE claim bars redispatch.",
+        "engineering": "Native completed 3bfcda82-8a4c-8330-a610-322bef9d4c5a at 19:32:52.784294Z, reports alternative run-state read route and saved checkpoint 679ec44a0497463f3b1ee9c7d07e161e72d31b09. Permanent repair pending; source acceptance not reverified.",
+        "distribution": "Native completed b2bbcedf-5c54-8322-a4d2-516a4130e42e at 19:45:27.793840Z; original 08:37Z RUNNING unchanged. No fresh publication evidence.",
+        "watchdog": "DadX milestone blob ad63f00ecceccd9fe479c310060dde1b9ed5fb14 retains Dec14 actual original builder/independent public readback 34 total/30 active/4 draft and order-free payment-method path, no full shipping/payment/fulfillment verification. Previous hour fresh count 34, not newly recounted. Commercial ledger blob 49dcde19a776617ebc2707b821af73201ef89885 unchanged; prior escalations retained. Shared Operations native read succeeds, revision unchanged, 1965 paragraphs; prior original resource receipt still not established by selected evidence. No substantive Gemini action or new login under action-wide barrier.",
+        "publicStatus": "Dec29 official GitHub and Shopify operational; no account-specific readiness inferred."
+      },
+      "proposal": "Existing Engineering repair: partition action/receipt ledger with compact uncertainty index and verify original effect intent/receipt persistence, including absent daily claim and Distribution completed native run stuck RUNNING. First low-risk canary should show a single projected read per bounded check plus exact CAS, original-intent and rollback regression tests, with independent exact candidate acceptance. No competing rollout, no original claim overwrite.",
+      "routing": "Private health append for existing coordinator route only; no board writer, acknowledgment, or confirmed coordinator receipt.",
+      "rollback": {
+        "baselineBlob": "4533e43ba2400efcd4895eefee1e71116927454c",
+        "baselineRevision": 361,
+        "scope": "Correct only this exact health append via fresh CAS after verifying entry; preserve all other records and original claims."
       }
     }
   ]
