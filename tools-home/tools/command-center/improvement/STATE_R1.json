@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 351,
+  "revision": 352,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -11462,6 +11462,67 @@
         "acceptance": "Independent reviewer verifies preserved receipt keys and no false clearing; measured one full ledger read and no historical cursor advancement without coverage. Separate actual billing from character counts."
       },
       "routing": "Existing coordinator through private health ledger; no direct notification/acknowledgment claimed."
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T101852Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T101852Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "0450febf-3a0c-8333-883d-f56ac7a4d328",
+      "at": "2026-12-29T10:18:52Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "calendar/STATE_R1.json@a8e6544848f3a55ab478100557cdf9d1b7beca0c; Engineering native run e54bc4c9-4698-8320-9da4-9b2998d7d78c checkpoint 5b0254a771bcd380731754d04271e8bda1907e5a",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "hashBasis": "Fresh observed Git blob SHAs; no live SHA256 attestation. Bounded source excerpts, not a full-text attestation.",
+        "actualUse": "Applied ACTIVE gating, retained original RECONCILE claim and current platform/release/spend boundaries. No new substantive effect or borrowed board identity."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ledgerChars": 3940308,
+        "scanFrom": "2026-12-28T06:00:00Z",
+        "scanThrough": "2026-12-29T10:18:52Z",
+        "domains": 5,
+        "uniqueRegisteredMatches": 18,
+        "duplicateIds": 0,
+        "allPagesComplete": true,
+        "coverage": "Bounded recent scan; all 18 returned matched series ID and semantic engine/action/runner JSON, noncancelled. Historical cursor coverage incomplete; no advancement.",
+        "latestElapsedSlot": "2026-12-29T09:23:26Z",
+        "ownBarrier": "resources-calendar-20261214-c63a6321",
+        "coordinatorLastCompleted": "2026-12-29T02:05:35.354117Z",
+        "disposition": "Original resource effect journal still missing (Shared Operations recovered mentions only). Previous checkpoint records five original barriers; not independently recounted this run. No new claim/replay/dispatch; stale coordinator >8h, original receipt recovery necessary."
+      },
+      "measurement": {
+        "last24CompletedResourceRuns": 24,
+        "minutes": 78.43671666666665,
+        "calendarLedgerFullReads": 2,
+        "duplicateReadCharsApprox": 3940308,
+        "duplicateCause": "Combined output exceeded return limit; isolated state reread. Further repeated small and improvement-state reads; full provider read overhead distinct from displayed context.",
+        "measuredNewProductionDeliveries": 0,
+        "ownerInterventionsRequested": 0,
+        "incrementalCashInitiated": 0,
+        "actualBilling": "UNKNOWN",
+        "sharedOperationsChars": 1535257,
+        "sharedOperationsRead": "Secondary connector succeeded; original receipt search found recovery references only."
+      },
+      "independentEvidence": {
+        "engineering": "Latest completed Engineering result reports two independently corroborated GS05 Calendar save failures despite compact serialization. Prior Command checkpoint accepted; new checkpoint pending. Underlying transport cause and permanent FB/IG repair unresolved.",
+        "commercial": "Current milestone ledger confirms PRO006 collected, 34 qualified prospects, M1/M3/M4 critical native coverage; preparation milestone met. DadX milestone ledger retains older evidence and fulfillment/funding limitation; coordinator previously reported 34 catalog items, not freshly verified here; no new escalations duplicated."
+      },
+      "proposal": {
+        "priority": "Engineering-owned durable Calendar persistence repair ahead of further compression. Reproduce size/transport failure with exact candidate; propose partitioned/ bounded per-action persistence with retained stable keys and original receipts only if validated. Single-pass state projection for check-ins. Original intent reconciliation remains necessary.",
+        "acceptance": "Independent GS05 review of exact candidate, conflict/no-loss/rollback tests, compare read/write success and transferred characters on actual executions; no false clearing or historical cursor advancement. No competing rollout initiated."
+      },
+      "routing": "Existing private health ledger for coordinator; no board-writer or direct coordinator acknowledgement claimed."
     }
   ]
 }
