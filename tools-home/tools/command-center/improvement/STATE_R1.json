@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 368,
+  "revision": 369,
   "activeChange": "GS-EYES-R1-20261229-0EA2992F",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -3120,7 +3120,7 @@
       "problemRef": "03 exact approved blue and white only present in one private recipe. Current common policy has no required matching and verification step.",
       "observedAt": "2026-12-29T21:54:19.920Z",
       "leaseUntil": "2026-12-29T22:24:19.924Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -3170,6 +3170,18 @@
             },
             "canaryTarget": "GS00 render 04 from original with saved 03 eye pass and comparison on three open and three closed frames.",
             "effectIntentRef": "Apply the exact instructions on 04 only for the canary. Keep all masters, releases and permissions unchanged."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-29T21:58:58.068Z",
+          "evidence": {
+            "result": "PASS",
+            "sha256": "aa7a266c593de2c5d08facae886fd58bf6db9a16accebbcf2a47a0c0a93ec453",
+            "readbackRef": "Reverified 03 receipt and sources. Exact 04 SHA256 e0f5bc3ac7d7302462afb2794cb2eb8be468d8e55c2be546e90a8dadc5f8439f. Private canary comparison 03 vs 04 at frames 85/99/185/218/382/425 SHA256 3fa293c5f0c8ca056d31928b8ebf259a3f74c20431c6b5f8a662e79c8a9fa412.",
+            "executionRef": "GS00 rebuilt from original using eye recipe once. Independent /root/caption_review compared all 586 eye strip frames and open/shaded/occluded scenes on 03/04. No change to color, no drift, glow or spill and no timing/audio changes. 9:16 and 4:5 simulated. No device claim.",
+            "effectIntentRef": "Prepend reviewed policy only to canonical OPERATING_INSTRUCTIONS.md via exact e1303f85d6149b44c8f12aee5b1c359a05014adf blob CAS and read back from GitHub and live board. No modifications to native projects, workers, automation or active catalog."
           }
         }
       ],
