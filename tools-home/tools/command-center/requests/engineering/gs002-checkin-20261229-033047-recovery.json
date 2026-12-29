@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "methodContext": {
+    "libraryVersion": "1.1.0",
+    "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+  },
+  "event": {
+    "id": "gs002-checkin-20261229-033047-recovery",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "text": "Actual 2026-12-29 03:30:47Z bounded recovery, native own run 53e8c295-3a70-8320-aa80-3b5054034153 in_progress. Prior exact checkpoint 147a91c3ba40c42993656155279e3bacb5231224 PUSH 52434174057 board-delivery job 162201020816 persisted=true/readbackVerified=true, saved own lastCheckin 02:35:23.201Z confirmed on current Command read (99cc5c6b93190177b9a9490b8e70a94337e4f467 PUSH 52441660790 job 162226013863, matching read path, COMMAND rev01663bd644109700000000338214c31). Canonical-cached policy SHA256 6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d observed 03:32:09.858Z; current catalog 1.1.0 retrieved; current method documents retrieved, applied receipt/no-replay boundaries, no media completion. Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd ACTIVE, README45fb83ccb2a450493e40ef4bb923e3906172db58, state cf68da79b13aec5ce2ce6d60072cc722fc9602a1 rev2097. Own domain scan returned 40 rows, 13 own confirmed instances from Dec16–28, no next page; latest exact own container contract matched 03:27Z slot. Original engineering Dec16 23:27Z RECONCILE and original recovery Dec16 03:17:58Z RECONCILE retained. Full five-domain scan attempted but tool call limit prevented verified complete results; no cursor advanced. Coordinator latest run completed 02:05:35Z unchanged; no dispatch. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state 8f9450866814f9c3b617d1aeaad7835e84f62d0b activeChange null; no exact FB/IG repair candidate in nextRepairQueue or visible events. Production queue unchanged review/corrections scope not claimed. NEW: shared operations journal read recovered from prior 429: 1965 paragraphs returned, revision observed; tail dates Dec15, original Dec16 effect evidence not established; no source content disclosed. Transfer root still two folders .github and tools-home, no manifest/base/diff acceptance. Self-review: overlarge state serialization and multi-domain call-limit failures; use typed projections and separate bounded domain reads, do not infer complete coverage. No measured cost savings. No deployment, provider write, spend, publication, dispatch, schedule or ownership change.",
+    "blockers": "Original engineering and coordinator effect journals remain unresolved; exact independently reviewed repair candidate missing; full domain scan not verified; transfer manifest/base/diff and older recovery event not established.",
+    "nextAction": "Original actor reconcile existing stable journal/provider effect; consume exact reviewed FB/IG intake and held-version repair only when assigned. Reconcile this exact check-in receipt, do not resubmit uncertain effect."
+  }
+}
