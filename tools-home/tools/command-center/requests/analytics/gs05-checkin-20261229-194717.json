@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261229-194717",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual Dec29 Command read verified via push edf3b630973538234bc183b451d5abcc78a9f15c board-delivery job162764143916 rev01663cb085270de0000000338214c31; own previous lastCheckin 18:51:03.198Z and exact receipt gs05-checkin-20261229-184756 confirmed. Observed policy canonical cached SHA256 6b97af397fa721fed751248dc7891a833ac1d67e39351595d9817484294a9ca0 (GitHub blob e1303f85d6149b44c8f12aee5b1c359a05014adf); methods catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514; read delivery/thumbnail/narration and GS Vitals R1 blob 6ef862fd01c5b7687c257c2cebeb63bca92f93d8. Applied current creative decision lock, scope, anti-replay, missing-not-zero and exact release attribution rules; no new data or method completion claimed. Live campaigns daily event 4e5275a4de7e4fa4927aaaafedece19e_20261229 confirmed, exact action contract matches, due 19:47Z. Calendar rev2112 blob a8e6544848f3a55ab478100557cdf9d1b7beca0c unchanged, campaign cursor06:47Z. Earlier verified compact transport failure remains, no speculative claim or duplicate provider query. Recovery action original RECONCILE, coordinator latest completed run unchanged; no dispatch. Improvement rev361 blob 4533e43ba2400efcd4895eefee1e71116927454c activeChange null; no queued independent review assigned. Shared Ops native read succeeded. Prior exact Engineering/GS05 ledger and deployed FB/IG ingestion defects already routed. Own resource inefficiency this run: redundant full ledger/read-log fetch following output truncation and erroneous string-as-collection projection. Prevention: parse each large response once inside connector call, cap all projected arrays and strings, retain only matching immutable blob/receipt and actionable summaries. No system change or cost savings claimed. Zero new provider queries, source docs, releases, spend, ad or scheduling mutations.",
+    "blockers": "Previously reproduced ledger transport failure prevents verified claim; FB/IG parser/held-version intake repair not accepted; native ad state and fresh audience observations unverified. No current eligible review candidate.",
+    "nextAction": "Existing Engineering/GS00 provide exact independently reviewable ledger transport and ingestion/held-source recovery candidate; verify CAS, immutable readback, regression and private ingestion receipt before eligible processing. Preserve original unresolved intents and current holds. No owner decision requested."
+  }
+}
