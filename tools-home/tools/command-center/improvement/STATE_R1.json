@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 345,
+  "revision": 346,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -11019,6 +11019,89 @@
         "baselineBlob": "7bffca32c5491c96fca53162ee11458aa58a18a7",
         "baselineRevision": 344,
         "scope": "Remove only this exact health observation via fresh CAS if necessary, preserving all other records and changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T041851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T041851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "0c0e92ec-0ca0-8323-b2f5-a97ae540b131",
+      "at": "2026-12-29T04:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar state 8f61c29dfefc22d4f6947d5af28073ef477e7de3 rev2099; connected five-domain Calendar search_events; actual own/coordinator/Engineering native runs; private Shared Operations and milestone ledgers.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "hashBasis": "Fresh matching Git blob identities; prior raw SHA256 representations not newly attested. Current canonical documents retrieved; output projection truncated portions; direct live Command endpoint inaccessible. No board acknowledgment.",
+        "actualUse": "Calendar no-replay and own ownership; preserve FB/IG focus/manual Facebook and exact review/spend/stops; no provider action."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "stateRevision": 2099,
+        "stateBlob": "8f61c29dfefc22d4f6947d5af28073ef477e7de3",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "domains": 5,
+        "uniqueMarkerMatches": 120,
+        "duplicateIds": 0,
+        "pages": 5,
+        "allPagesComplete": true,
+        "coverage": "Different domain windows starting earliest observed persisted action cursor per domain, through 04:18:51Z; weekly covered by earlier recovery window. Identity/series/runner/private/status verified on latest returned examples, marker/engine/noncancelled checks on all; not full independent per-event semantic acceptance. No cursor advance.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261228",
+        "latestElapsedResourceSlot": "2026-12-29T03:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 347,
+        "heldCountBasis": "Arithmetic since previously verified RECONCILE original; current cursor remains 2026-12-14T17:18:50Z and current coordinator/Engineering report no reconciliation. Not individual failed-run count.",
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "barrierState": "RECONCILE from prior exact checkpoint and current recovery evidence; current individual claim payload not projected from initial read.",
+        "originalEffectReceipt": "Private document read succeeded; 7 exact claim references, inspected contexts are historical recovery notes rather than original effect receipt. No fresh receipt established.",
+        "dispatch": "NONE"
+      },
+      "coordinator": {
+        "lastNativeRun": "7885891c-2730-832e-92fe-d5dcd9fd4d1d",
+        "lastCompletedAt": "2026-12-29T02:05:35.354117Z",
+        "materialResult": "Two email-verified creative deliveries; 34 catalog items and Basic; restored mailbox/doc access; five original barriers still unresolved; no independently verified analytics repair. Existing twice-daily schedule preserved.",
+        "routing": "Existing private health ledger only; actual coordinator acknowledgment not verified."
+      },
+      "engineering": {
+        "lastNativeRun": "53e8c295-3a70-8320-aa80-3b5054034153",
+        "lastCompletedAt": "2026-12-29T03:34:33.685661Z",
+        "checkpoint": "8ebfeb3053720cd0cc56cb88d5ee020defc91de9",
+        "reported": "Shared Operations access restored after prior rate limit; previous Engineering checkpoint accepted by Command; current full scan tool-call limit, checkpoint acceptance pending; FB/IG repair still pending independent review."
+      },
+      "measurement": {
+        "completedNativeRunsSample": 24,
+        "totalElapsedSeconds": 4848.452,
+        "meanElapsedSeconds": 202.018833,
+        "calendarStateFullReads": 1,
+        "calendarStateChars": 3915177,
+        "duplicateCalendarLedgerChars": 0,
+        "priorDuplicateCalendarLedgerChars": 3910039,
+        "sharedOperationsFullReads": 1,
+        "sharedOperationsExtractedChars": 1535836,
+        "newProductionOutputsThisRun": 0,
+        "ownerInterventionsRequestedThisRun": 0,
+        "incrementalCashInitiated": 0,
+        "actualCredits": "UNKNOWN",
+        "avoidance": "One full Calendar state read vs previous two; approximately 3.91M redundant characters avoided relative to prior result. Initial combined projection was too verbose/truncated; several smaller source reads repeated. No verified billing savings or permanent fix."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunitiesBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "result": "Existing escalation receipts retained, original deadlines unchanged. Coordinator reported 34 catalog items and Basic; actual current checkout, funding, revenue, marketplace acceptance unverified. No duplicate escalation; action-wide barrier prevents substantive legacy execution."
+      },
+      "nextAction": "Existing Engineering and coordinator: recover exact original effect journals; complete independent FB/IG intake and held-document reprocessing review. Test compact deterministic first-read projection on exact same baseline with zero lost claims/receipts and report retrieval characters/time; no competing rollout.",
+      "limits": "Live Command direct access unavailable; original effect receipt not recovered; no new authenticated Gemini session or provider meters; no independent repair acceptance. No dispatch, publication, generation, deployment or schedule changes.",
+      "publicStatus": "Official GitHub and Shopify status operational Dec28; not proof of project/account readiness.",
+      "rollback": {
+        "baselineBlob": "8f9450866814f9c3b617d1aeaad7835e84f62d0b",
+        "baselineRevision": 345,
+        "scope": "Remove only exact health observation under fresh CAS if necessary, preserve all other changes and claims."
       }
     }
   ]
