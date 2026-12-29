@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 342,
+  "revision": 343,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -10777,6 +10777,81 @@
         "baselineBlob": "b14bf36d777ead5535f547fb9aaea6b667cd66c4",
         "baselineRevision": 341,
         "scope": "Remove only this exact observation through fresh CAS if needed; preserve every other health record, changes and activeChange."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T011851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T011851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "c1edf03f-4f20-8323-a9d2-936562b04b74",
+      "at": "2026-12-29T01:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Connected GitHub Calendar state 8d1fd094f77e520f4691d1ea94d03cab0529d4e6 rev2091; exact confirmed Dec28 resource/recovery event detail; own/coordinator/Engineering native peeks; private Shared Operations and current milestone ledgers.",
+      "policyObserved": {
+        "policyBlob": "cbfdff05752a4fcf3fee3a0ca748ef2e7965a859",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "policySha256": "6dc9e1ef42960092b01e91f06dfac4d1027ed15c28ed44da1fbb55bd17d51f3d",
+        "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd",
+        "hashBasis": "Fresh matching blob identities; prior SHA256 values carried forward, not independently recomputed. Live public endpoint inaccessible.",
+        "actualUse": "Applied original-claim no-replay and exact event/runner validation; retrieved current three method files; no media delivery or board acknowledgment."
+      },
+      "calendar": {
+        "stateRevision": 2091,
+        "stateBlob": "8d1fd094f77e520f4691d1ea94d03cab0529d4e6",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "status": "ACTIVE",
+        "exactDetailMatches": 2,
+        "coverage": "Current local date resource/recovery exact event details; no full historical scan or cursor movement.",
+        "latestElapsedResourceSlot": "2026-12-29T00:23:26Z",
+        "originalResourceSlot": "2026-12-14T16:23:26Z",
+        "heldLaterHourlySlots": 344,
+        "originalClaimId": "resources-calendar-20261214-c63a6321",
+        "barrierState": "RECONCILE",
+        "unresolvedOriginalClaims": 5,
+        "originalEffectReceipt": "Current Shared Operations read 1965 paragraphs, recovery mentions but no established original effect journal. Native prior completion alone insufficient.",
+        "dispatch": "NONE"
+      },
+      "coordinator": {
+        "lastCompletedAt": "2026-12-28T14:13:44.399627Z",
+        "nativeSchedule": "DAILY 08:00 and 20:00 America/Chicago",
+        "registryCadence": "Hourly :17:58",
+        "routing": "Existing shared private health ledger; no verified acknowledgment of this specific entry. Recovery barrier prevents invocation."
+      },
+      "engineering": {
+        "lastNativeRun": "72742108-c714-8320-8133-8b50580721c9",
+        "lastCompletedAt": "2026-12-29T00:27:47.453776Z",
+        "reported": "Native run completion verified; no latest result text returned in peek, so no new repair acceptance attributed. Previous analytics compatibility and held-document reprocessing remain priorities."
+      },
+      "measurement": {
+        "completedNativeRunsSample": 24,
+        "totalElapsedSeconds": 4817.976,
+        "meanElapsedSeconds": 200.749,
+        "calendarStateFullReads": 2,
+        "duplicateCalendarLedgerChars": 3897698,
+        "sharedOperationsFullReads": 1,
+        "newProductionOutputsThisRun": 0,
+        "ownerInterventionsRequestedThisRun": 0,
+        "incrementalCashInitiated": 0,
+        "actualCredits": "UNKNOWN",
+        "avoidance": "Initial multi-file combined projection truncated at 31,868 tokens; focused second read was necessary due to output selection failure. Avoid including full nested state/registry or prior reservations in next projection. Successful current private Docs read and 2 direct event details; neither resolves original effects."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "result": "Coordinator's actual Dec28 morning result reports 30 active/4 drafts; 34 prospects remain on saved ledger. Checkout/fulfillment and native portfolio acceptance not independently refreshed under barrier. Existing escalations retained."
+      },
+      "nextAction": "Existing Engineering/coordinator: reconcile original receipt and independently review FB/IG parser compatibility plus idempotent held-version recovery. Highest-value resource proposal: one bounded projection per state fetch, excluding recursive reservation history and emitting only relevant claim keys/statuses, measured before/after retrieval count. No competing rollout.",
+      "limits": "No live Command, original effect receipt, independent repair acceptance, actual credits, fresh Gemini/browser access, full historical calendar scan or new store/marketplace validation. No new dispatch, spend, production, publication, deployment or configuration change.",
+      "publicStatus": "Official GitHub and Shopify status pages operational Dec28; not account-specific proof.",
+      "rollback": {
+        "baselineBlob": "a41a3168a71fc110c5ae58ba14b8240f3856cf2c",
+        "baselineRevision": 342,
+        "scope": "Remove only this exact observation via fresh CAS if necessary, preserving all other records and active changes."
       }
     }
   ]
