@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 358,
+  "revision": 359,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -11977,6 +11977,85 @@
         "baselineBlob": "3a9eecacf15d115248c2a11221fc71e47b119cc2",
         "baselineRevision": 357,
         "scope": "Correct only exact health record with fresh CAS, preserving concurrent records; no external effect or policy change."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T171851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T171851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "794d04cc-9e98-8333-b948-614ffe6f26bb",
+      "at": "2026-12-29T17:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "calendar/STATE_R1.json@a8e6544848f3a55ab478100557cdf9d1b7beca0c rev2112; exact native coordinator fe5a743b-95b0-8328-97fa-62e3abc840a5; Engineering 0bcf58a0-4610-8330-b924-41865d7a724c; Distribution 67460603-3fb4-8322-abb3-494beebc2ff7",
+      "policyObserved": {
+        "policyBlob": "e1303f85d6149b44c8f12aee5b1c359a05014adf",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "methodsRetrieved": [
+          "README.md",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "DERIVATIVE_R2.md"
+        ],
+        "actualUse": "Enforced no-replay across later slots, no publishing/spend/new creative or provider action, preserved creative decision lock and FB/IG focus. Direct public Command read inaccessible, exact GitHub fallback read; no live board attestation or new method-use completion. Full files retrieved with projected output; raw SHA256 not recalculated."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "window": "Through 2026-12-29T17:18:51Z; five domains from bounded cursor/activation baselines; 53 command,54 production,13 commerce,2 distribution,17 storage =139/139 returned registered engine/action/runner markers matched, all returned pages complete, no mismatch; historical coverage not certified; earlier same-day 15-event scan redundant.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261229",
+        "ownEtag": "\"3594233534592702\"",
+        "ownSlot": "2026-12-29T16:23:26Z",
+        "nextSlot": "2026-12-29T17:23:26Z",
+        "unresolved": [
+          "storage/2026-12-13T23:07:00Z RECONCILE",
+          "resources/2026-12-14T16:23:26Z RECONCILE",
+          "recovery/2026-12-16T03:17:58Z RECONCILE",
+          "engineering/2026-12-16T23:27:00Z RECONCILE",
+          "turkey/2026-12-21T22:42:00Z RECONCILE",
+          "distribution/2026-12-29T08:37:00Z RUNNING"
+        ],
+        "noClaimOrDispatch": true,
+        "noCursorAdvance": true
+      },
+      "measurement": {
+        "completedNativeChecks": 24,
+        "totalElapsedSeconds": 5011.425,
+        "meanSeconds": 208.809375,
+        "calendarStateChars": 3940308,
+        "calendarStateReadCount": 2,
+        "avoidableRepeatStateChars": 3940308,
+        "privateDocChars": 1533293,
+        "ownerInterventionsRequestedThisRun": 0,
+        "duplicateEffectsInitiated": 0,
+        "substantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "billingSavings": "UNKNOWN",
+        "otherOverhead": "Self-reproduced oversized first projection of Calendar state and repeated reads due to truncation; repeated registry and improvement state reads and duplicate same-day Calendar scan. Filter to exact scalar summary before emitting; carry required retrieval + private CAS in same bounded invocation where possible; no claim of savings until demonstrated."
+      },
+      "independentEvidence": {
+        "coordinator": "Completed 14:05:00.811297Z, 193m50s stale at cutoff. Its latest actual result confirms previous resource finding and failed daily claim save absent on readback; no safe redispatch under original recovery RECONCILE.",
+        "engineering": "Completed 16:30:57.069703Z, reports Vitals R1 methodology incorporated, 163 registered Calendar occurrences validated, checkpoint ab1d8d432344066678a440262f1b03f218359b4a; permanent ledger and analytics repairs blocked pending independently reviewed candidate.",
+        "distribution": "Completed 16:44:37.223674Z, reports unchanged ledger blocker and no fresh engagement/release verification.",
+        "watchdog": "DadX ad63f00ecceccd9fe479c310060dde1b9ed5fb14; commercial 49dcde19a776617ebc2707b821af73201ef89885; opportunity d20489399e16b5b5a80bf492126014de5ef94372. No changes in these blobs; prior 34 catalog products (not current read), 34 qualified leads (not revenue). Commercial M2 prepared, native M1/M3/M4 coverage gaps remain. Prior PRO006 collection confirmed by ledger. Private Shared Operations read at revision AIABs5_PH6PKwEUVfIk9R0YoPS6MwC_cfJJG0-T6zjoB70EqAsb2Rul1KRyKPW9AWYhxK7pMczFR8j9UscTRf_WY4WynCERd5tnC0xiYaXE; original resource claim matches recovery notes only, no original effect journal established. No fresh Shopify count, checkout or Gemini usage, no duplicate dispatch.",
+        "publicStatus": "GitHub and Shopify status pages both report no incidents Dec29; no inference about local connector reliability."
+      },
+      "proposal": "Existing Engineering owns durable original-intent receipt journal and partitioned CAS ledger repair. Use coordinator absent daily claim and Distribution completed native run still RUNNING as regression cases. Measure reduction in actual read bytes/elapsed and zero lost or duplicate receipts; independent review by existing role05 before canary. Do not start competing rollout; single-pass bounded projections are an immediate procedural improvement, not demonstrated sustained adoption.",
+      "routing": "Private health record for existing coordinator route; no board identity or new acknowledgment asserted.",
+      "rollback": {
+        "baselineBlob": "f53a09d33c59e7cfd34af0b293ce4ec075705f71",
+        "baselineRevision": 358,
+        "scope": "Only correct this exact private health append after fresh CAS; preserve all concurrent records and original claims. No external effect or configuration rollback needed."
       }
     }
   ]
