@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 370,
+  "revision": 371,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -12460,6 +12460,82 @@
         "baselineBlob": "21cad397de90735183137f70ae74f36105fd3bd8",
         "baselineRevision": 362,
         "scope": "Correct only exact appended health entry via fresh CAS; preserve original claims, all other records and activeChange."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T221851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T221851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "aec9859a-b9f8-832f-94f1-a0f2c54901fa",
+      "at": "2026-12-29T22:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Fresh Calendar state rev2112 blob a8e6544848f3a55ab478100557cdf9d1b7beca0c identical to previous exact six-claim inspection at 5d146cdff1fa8888d692a217958f2753a1f9839e; native histories and current live Calendar search/direct read.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Live Command endpoint not accessible via web; GitHub fallback. Enforced action-wide uncertainty and no-replay; observed new Dec29 mandatory Hank eyes pre-release pass, preserve approved editorial decisions and all release gates; no media generated or release attempted. Blob IDs observed, not runtime SHA256 attestation."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "window": "Dec12 22:00Z through Dec29 22:18:51Z; five calendars, 163/163 returned registered confirmed records matched engine/action/runner, no next pages; exact resource and recovery live instance readback private/confirmed. Historical completeness unestablished; no cursor advance.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261229",
+        "ownSlot": "2026-12-29T21:23:26Z",
+        "nextSlot": "2026-12-29T22:23:26Z",
+        "unresolved": [
+          "storage/2026-12-13T23:07:00Z RECONCILE",
+          "resources/2026-12-14T16:23:26Z RECONCILE",
+          "recovery/2026-12-16T03:17:58Z RECONCILE",
+          "engineering/2026-12-16T23:27:00Z RECONCILE",
+          "turkey/2026-12-21T22:42:00Z RECONCILE",
+          "distribution/2026-12-29T08:37:00Z RUNNING"
+        ],
+        "noClaimOrDispatch": true,
+        "noCursorAdvance": true
+      },
+      "measurement": {
+        "completedNativeChecks": 24,
+        "totalElapsedSeconds": 5500.076,
+        "meanSeconds": 229.1698333,
+        "calendarStateChars": 3940308,
+        "calendarStateReadCount": 1,
+        "avoidableRepeatStateChars": 0,
+        "ownerInterventionsRequestedThisRun": 0,
+        "duplicateEffectsInitiated": 0,
+        "substantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "billingSavings": "UNKNOWN",
+        "otherOverhead": "One full state read, identical exact blob to prior checkpoint; avoided another 3,940,308 character retrieval. Registry and README re-read due to initial output truncation; improvement ledger re-read for current CAS. Native last 24 completed runs: resource 91.6679 min, Engineering 102.0613, Distribution 104.7783; total 298.50755 min. Not all waste or billable."
+      },
+      "independentEvidence": {
+        "coordinator": "Last completed fe5a743b-95b0-8328-97fa-62e3abc840a5 14:05:00.811297Z, 8h13m50s stale; original action-wide barrier prevents redispatch. Prior owner checkpoint cited in coordinator latest result; current receipt unconfirmed.",
+        "engineering": "Completed ebe73e5e-4714-832c-9453-55cbbe2ec2cc 21:30:03.601869Z; reports 135 matched records, six barriers, no independent repair candidate. Reported checkpoint 31c576ffff05b455fe027a3e26d9ead586972dc4; not independently reread.",
+        "distribution": "Completed 33d52c59-aef4-8332-92f5-0e9a0bbcf3eb 21:42:57.891604Z; no latest text available, original ledger blob unchanged.",
+        "watchdog": "DadX milestone blob ad63f00ecceccd9fe479c310060dde1b9ed5fb14 and commercial blob 49dcde19a776617ebc2707b821af73201ef89885 unchanged. Prior count 34 total (30 active/4 draft); no fresh store audit, checkout/fulfillment unverified. Shared Operations read 1965 paragraphs, last modified Dec28 01:41:17Z; no new original resource effect receipt established from inspected excerpts. No eligible authenticated Gemini browser tool discovered. Legacy work not authorized by unresolved action claim.",
+        "publicStatus": "Official GitHub and Shopify status operational Dec29, no provider-wide incident reported; local readiness not established."
+      },
+      "proposal": "Retain existing Engineering and coordinator repair ownership. Enforce one state read per unchanged bounded check by compact in-call projection plus exact blob equality with last inspected checkpoint; measure zero redundant state chars, with no cursor or execution claim alteration. Permanent partition/receipt journal repair requires one independently reviewed canary and reversible CAS, no competing rollout.",
+      "routing": "Existing private improvement health append for coordinator route, no board writer and no confirmed coordinator receipt.",
+      "rollback": {
+        "baselineBlob": "690acdada0cbf4df2348e988c4d57a522ebecdfd",
+        "baselineRevision": 370,
+        "scope": "Correct only this exact appended health entry via fresh CAS; preserve original claims, active change and all other records."
       }
     }
   ]
