@@ -1,3 +1,7 @@
+## Creative Decision Lock — December 29, 2026
+
+GS-CREATIVE-LOCK-20261229. Keyth directs production-wide preservation of approved and rejected creative decisions. Creative exploration is encouraged; present proposed changes separately, with original versus candidate and rationale, before incorporating them into an approved production. Rejected decisions remain binding until Keyth explicitly reopens them. Specifically retain the opening dialogue “Before I drop dead” in the approved Five Things film; do not trim it during compilation. Assembly authorization is not editorial authorization. Preserve approved source versions, dialogue, timing and score; disclose proposed deviations and obtain specific creative approval before substitution. Record approved and rejected decisions with source/version and owner direction. Independent reviewers compare the actual exact output against approved sources and decision history; undisclosed deviations fail review. Missing source or decision evidence is a blocker to the affected release, not permission to improvise. Preserve existing explicit release authority, routine metadata scope, owners, schedules and all other permission boundaries. Do not modify existing published posts under this instruction alone.
+
 ## Dual-title film identification — December 23, 2026
 
 GS00-CATALOG-DUAL-TITLES-20261223-B72F613C. Keyth directs that the team use both names together whenever discussing these films, including the board, production, analytics, release planning and asset references, so there is no ambiguity:
