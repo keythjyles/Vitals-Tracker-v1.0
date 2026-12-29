@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 362,
+  "revision": 363,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -12289,6 +12289,82 @@
         "baselineBlob": "4533e43ba2400efcd4895eefee1e71116927454c",
         "baselineRevision": 361,
         "scope": "Correct only this exact health append via fresh CAS after verifying entry; preserve all other records and original claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261229T211851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261229T211851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "b67eb3cf-bb0c-832f-9e07-56986e83a0bf",
+      "at": "2026-12-29T21:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar state rev2112 blob a8e6544848f3a55ab478100557cdf9d1b7beca0c; 839 occurrences, exact six unresolved claims; native peek and registered live Calendar reads",
+      "policyObserved": {
+        "policyBlob": "e1303f85d6149b44c8f12aee5b1c359a05014adf",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "GitHub canonical policy/catalog/method reads; direct Command web endpoint inaccessible. Applied existing action-wide uncertainty barrier and preserved editorial/release restrictions. Git blob identities, not runtime SHA256 attestation; no full adoption claimed."
+      },
+      "calendar": {
+        "status": "ACTIVE",
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "window": "Dec13 00:00Z through Dec29 21:18:51Z, five calendars; 163 matching returned records (53 command,57 research,17 commerce,18 distribution,18 storage), no next page; latest direct instances for all 11 registered series parsed and matched engine/action/runner. Provider historical completeness not established; no cursor moved.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261229",
+        "ownSlot": "2026-12-29T20:23:26Z",
+        "nextSlot": "2026-12-29T21:23:26Z",
+        "unresolved": [
+          "storage/2026-12-13T23:07:00Z RECONCILE",
+          "resources/2026-12-14T16:23:26Z RECONCILE",
+          "recovery/2026-12-16T03:17:58Z RECONCILE",
+          "engineering/2026-12-16T23:27:00Z RECONCILE",
+          "turkey/2026-12-21T22:42:00Z RECONCILE",
+          "distribution/2026-12-29T08:37:00Z RUNNING"
+        ],
+        "noClaimOrDispatch": true,
+        "noCursorAdvance": true
+      },
+      "measurement": {
+        "completedNativeChecks": 24,
+        "totalElapsedSeconds": 5457.006,
+        "meanSeconds": 227.37525,
+        "calendarStateChars": 3940308,
+        "calendarStateReadCount": 2,
+        "avoidableRepeatStateChars": 3940308,
+        "ownerInterventionsRequestedThisRun": 0,
+        "duplicateEffectsInitiated": 0,
+        "substantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "billingSavings": "UNKNOWN",
+        "otherOverhead": "Initial parallel output truncated; repeated ledger read required compact projection. Native get returned HTTP404 Action not found; peek returned actual histories. Engineering 102.2419 min, Distribution 106.97057 min, resources 90.9501 min; combined 300.16257 min across 24 completed runs each; not all waste or billing. Previous resource 87.63735 min, change +3.31275 min."
+      },
+      "independentEvidence": {
+        "coordinator": "Native last completed fe5a743b-95b0-8328-97fa-62e3abc840a5 at 14:05:00.811297Z, 7h13m50s stale; original RECONCILE blocks redispatch.",
+        "engineering": "Native completed 6aa95f19-f518-832c-bcf3-aa9a9da6eecb 20:30:38.122518Z; reports 163 matched, six barriers, no reviewed repair candidate; checkpoint 8fbc6f343e7d6045a90e96e153074a297c593c1e reported by owner worker, not independently reread.",
+        "distribution": "Native completed 399719f3-1d4c-8332-b937-d0db5885e6db 20:40:30.977523Z; original ledger RUNNING unchanged, no new release evidence.",
+        "watchdog": "DadX milestone file unchanged ad63f00ecceccd9fe479c310060dde1b9ed5fb14; all four states CRITICAL and 11 existing escalation entries retained. Prior 34 catalog count not freshly measured; checkout/fulfillment unverified. Commercial milestone file unchanged 49dcde19a776617ebc2707b821af73201ef89885, six existing escalation entries. Shared Ops read succeeded 1965 paragraphs; no new resource receipt established. Gemini substantive work remains blocked by original claim, no dispatch.",
+        "publicStatus": "Official GitHub and Shopify status operational Dec29; no account-specific readiness inferred."
+      },
+      "proposal": "Existing Engineering owner: compact projection first, then partition ledger with exact original receipt persistence and a compact uncertainty index, one independently reviewed canary. Verify one retrieval per bounded check, no lost original claims/receipts, CAS contention and rollback; no parallel rollout.",
+      "routing": "Private health append for existing coordinator route; no board writer, no confirmed coordinator receipt.",
+      "rollback": {
+        "baselineBlob": "21cad397de90735183137f70ae74f36105fd3bd8",
+        "baselineRevision": 362,
+        "scope": "Correct only exact appended health entry via fresh CAS; preserve original claims, all other records and activeChange."
       }
     }
   ]
