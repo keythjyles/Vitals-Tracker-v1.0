@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 395,
-  "activeChange": "GS-RELEASE-CHAT-20261230-D0E8ECEE",
+  "revision": 396,
+  "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -3215,7 +3215,7 @@
       "problemRef": "DLW10-3A exact owner approval in chat was followed by redundant email review.",
       "observedAt": "2026-12-30T17:01:35.028Z",
       "leaseUntil": "2026-12-30T18:01:35.028Z",
-      "stage": "ROLLOUT",
+      "stage": "VERIFIED",
       "history": [
         {
           "from": "OBSERVED",
@@ -3288,6 +3288,18 @@
             "readbackRef": "04db3e02c0813642bd068be1835a0d65fae1e017 exact supplement match",
             "executionRef": "GS00 applied the read-back direct chat rule to existing DLW10-3A. Owner instructed release of all three matching captions and pins. Chat decision stands without the later reply. Verified all 6 hashes, package, no scope for added YouTube and preserved manual-only FB. No canary sends.",
             "effectIntentRef": "Update index, approval register requirements and operating instructions with reviewed exact manifest. Preserve all saved approvals and ownership.",
+            "sha256": "775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438"
+          }
+        },
+        {
+          "from": "ROLLOUT",
+          "to": "VERIFIED",
+          "at": "2026-12-30T17:07:31.506Z",
+          "evidence": {
+            "result": "PASS",
+            "readbackRef": "Decoded GitHub current branch contents of all four files exactly matched reviewed manifest 775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438. Commits 04db3e02, aed2a762, 5e7dbcc4 and 4d4bc963.",
+            "executionRef": "GS00 used the procedure on DLW10-3A. Chat approval for reviewed three recorded before the reply, no second decision or expanded scope. Release status distinct per target. Checked decision channel and all six text hashes. No send from testing.",
+            "monitorRef": "Verified current live GitHub method, operating text, index and approval register against approved sources and reran all source preservation checks at 17:07 UTC. GS00 adopts directly. No claim about other workers or website refresh.",
             "sha256": "775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438"
           }
         }
