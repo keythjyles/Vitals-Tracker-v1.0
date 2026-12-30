@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 385,
+  "revision": 386,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -14019,6 +14019,119 @@
         "baselineBlob": "454d7024fd643d62891c726f099331607ac6e205",
         "baselineRevision": 384,
         "scope": "Remove only this exact health record using fresh CAS if authorized; retain other changes and claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T131854Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T131854Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "2e9bff12-acac-8331-a29a-a5a4c5189d93",
+      "at": "2026-12-30T13:18:54Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar r2112, five domain searches returned 138 registered IDs with no contract descriptions; exact resource and recovery instances directly retrieved with matching engine/action/runner/cadence. Native histories and exact Shopify count checked.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "methodDocumentsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Action-wide uncertainty gate enforced; no claim, dispatch, publication, provider mutation or cursor advance. Canonical GitHub read succeeded; direct Command public endpoint inaccessible via web. No media or method completion attestation."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "coverage": "Five bounded domain searches; 50 command,54 production,14 commerce,2 distribution,18 storage registered IDs. All five returned no next token; descriptions omitted. Direct resource and recovery contracts matched; remaining semantic/historical coverage unverified.",
+        "matchedInstances": 138,
+        "exactDirectContracts": 2,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261230",
+        "ownEtag": "\"3594233534592702\"",
+        "resourceLatestElapsedSlot": "2026-12-30T12:23:26Z",
+        "resourceNextSlot": "2026-12-30T13:23:26Z",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "barriers": "Five RECONCILE and one RUNNING remain. Original resource effect journal not verified. Coordinator recovery claim remains RECONCILE; no replacement dispatch."
+      },
+      "native": {
+        "coordinator": {
+          "runId": "544c210b-b1c8-8321-90eb-387c4bd483d1",
+          "completedAt": "2026-12-30T02:08:23.654240Z",
+          "ageMinutes": 670.5058
+        },
+        "engineering": {
+          "runId": "f806cfc5-b0a0-832e-a706-8a8faf62e21e",
+          "completedAt": "2026-12-30T12:28:27.382865Z"
+        },
+        "distribution": {
+          "runId": "e54bb294-9058-8320-b571-0178080ddaeb",
+          "completedAt": "2026-12-30T12:42:28.614752Z"
+        },
+        "resource": {
+          "runId": "2e9bff12-acac-8331-a29a-a5a4c5189d93",
+          "state": "in_progress"
+        }
+      },
+      "measurements": {
+        "last24CompletedMinutes": {
+          "engineering": 97.29813333333333,
+          "distribution": 83.5182833333333,
+          "resources": 87.2694
+        },
+        "totalMinutes": 268.08581666666663,
+        "calendarStateCharactersPerFullRead": 3940308,
+        "confirmedFullReads": 2,
+        "avoidableRepeatedCalendarCharactersAtLeast": 3940308,
+        "additionalInitialRangeRead": "Unquantified; initial combined output truncated",
+        "ownerInterventionsRequestedThisCheck": 0,
+        "actualProviderCredits": null,
+        "additionalCashInitiated": 0,
+        "completedDeliverables": 0,
+        "diagnostic": "Initial batched diagnostic response exceeded output limit; use one structured projection per full read. No causal savings attributed."
+      },
+      "dadx": {
+        "total": 34,
+        "active": 30,
+        "drafts": 4,
+        "precision": "EXACT",
+        "checkout": "UNVERIFIED",
+        "milestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14"
+      },
+      "commercial": {
+        "milestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "nativeInstallation": "UNVERIFIED",
+        "existingEscalationsPreserved": true
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "serializedResponseCharacters": 1783867,
+        "originalReceiptReconciled": false,
+        "limit": "Original native ID and prior recovery references present, exact original watchdog marker not found. No full original effect journal verified."
+      },
+      "providerHealth": {
+        "githubActions": "DEGRADED_PERFORMANCE; runner group update delays began 12:13Z, investigation update12:44Z; Git operations/API operational. No evidence this incident caused GS historical barriers.",
+        "shopify": "Operational; official status Dec30."
+      },
+      "proposal": {
+        "owner": "Existing Engineering/coordinator; independent Analytics review",
+        "priority": "Receipt reconciliation and compact SHA-addressed state projection; first-read in-tool filtering to eliminate redundant full retrieval and context truncation; direct Calendar candidate reads when searches omit contracts.",
+        "acceptance": "Parity of all unresolved claims/dispatches and dated obligations, original receipts unchanged, measured response bytes/calls/time, CAS concurrency and rollback tests; independent review required. No competing rollout initiated."
+      },
+      "routing": "Existing private health checkpoint only; coordinator read/acknowledgment not observed.",
+      "rollback": {
+        "baselineBlob": "414d99b9db4f1854903ed55b15735eefd136fd07",
+        "baselineRevision": 385,
+        "scope": "Remove only this exact health record under fresh CAS if authorized; preserve all other records."
       }
     }
   ]
