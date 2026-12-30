@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 398,
+  "revision": 399,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -14786,15 +14786,15 @@
         "causation": "unverified",
         "successfulPeekRequests": 4,
         "failedGetRequests": 0,
-        "calendarStateFullReads": 4,
+        "calendarStateFullReads": 3,
         "calendarStateCharacters": 3940308,
-        "avoidableRepeatCalendarCharacters": 11820924,
+        "avoidableRepeatCalendarCharacters": 7880616,
         "privateDocsResponseChars": 1783867,
         "ownerInterventionsRequestedThisCheck": 0,
         "completedSubstantiveDeliverables": 0,
         "additionalCashInitiated": 0,
         "actualProviderCredits": null,
-        "diagnostic": "Regression in diagnostic execution: initial combined output exceeded cap; subsequent JS projection used JSON.stringify(undefined).slice, threw after completed reads and discarded remaining results. Four full state reads, three avoidable. Use one compact null-safe projection, per-result isolation, never repeat entire batch to recover an optional field. Native peek continued without failed get requests."
+        "diagnostic": "Regression: initial combined output exceeded cap; subsequent JS projection used JSON.stringify(undefined).slice and threw after completed reads, discarding remaining results. Three full Calendar state reads, two avoidable. Use one compact null-safe projection, per-result isolation, never repeat entire batch for optional fields. Native peek continued without failed get requests. Count corrected by reviewing actual call sequence; no credit estimate."
       },
       "dadx": {
         "total": 34,
