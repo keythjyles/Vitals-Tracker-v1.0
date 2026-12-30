@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 384,
+  "revision": 385,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -13908,6 +13908,117 @@
         "baselineBlob": "a440eeff52efae71cf80faf01a9cd9f6db665ef9",
         "baselineRevision": 383,
         "scope": "Remove only this exact health record with fresh CAS if authorized; preserve concurrent updates and original claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T121851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T121851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a245c376-88c0-8331-8e62-27a3a61f15d4",
+      "at": "2026-12-30T12:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar state r2112; five cursor-bounded domain queries returned 137 registered IDs but omitted contract descriptions; exact current resource instance directly read and matched. Native histories and exact Shopify counts.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "methodDocumentsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Action-wide uncertainty gate applied. No later claim, dispatch or cursor advancement. No release or creative deviation, no method completion asserted. Public Command inaccessible via web; GitHub fallback."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "coverage": "Five cursor-bounded searches through observation timestamp; 49 command,54 production,14 commerce,2 distribution,18 storage registered ID matches; no further pages; descriptions omitted, semantic coverage incomplete.",
+        "matchedInstances": 137,
+        "exactDirectContracts": 1,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261230",
+        "ownEtag": "\"3594233534592702\"",
+        "resourceLatestElapsedSlot": "2026-12-30T11:23:26Z",
+        "resourceNextSlot": "2026-12-30T12:23:26Z",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "barriers": "Five RECONCILE (storage,resources,recovery,engineering,turkey), one RUNNING (distribution 2026-12-29T08:37Z). Original effects not reconciled; no invocation."
+      },
+      "native": {
+        "coordinator": {
+          "runId": "544c210b-b1c8-8321-90eb-387c4bd483d1",
+          "completedAt": "2026-12-30T02:08:23.654240Z",
+          "enabled": true,
+          "ageMinutes": 610.46
+        },
+        "engineering": {
+          "runId": "022618a4-3a68-832e-833e-7b19f029e143",
+          "completedAt": "2026-12-30T11:30:51.467863Z"
+        },
+        "distribution": {
+          "runId": "3d1ef264-d7e0-8320-b49f-16f049137401",
+          "completedAt": "2026-12-30T11:44:16.708529Z"
+        },
+        "resource": {
+          "runId": "a245c376-88c0-8331-8e62-27a3a61f15d4",
+          "state": "in_progress"
+        }
+      },
+      "measurements": {
+        "last24CompletedMinutes": {
+          "engineering": 98.19445,
+          "distribution": 84.68235,
+          "resources": 88.76698333333336
+        },
+        "totalMinutes": 271.6437833333334,
+        "calendarStateCharactersPerFullRead": 3940308,
+        "calendarStateFullReads": 2,
+        "avoidableRepeatedCalendarCharacters": 3940308,
+        "ownerInterventionsRequestedThisCheck": 0,
+        "actualProviderCredits": null,
+        "additionalCashInitiated": 0,
+        "completedDeliverables": 0,
+        "diagnostic": "Initial oversized batched response truncated; repeat state read required. Native peek direct worked for four IDs. Shopify exact compact count. No savings attributed to rollout."
+      },
+      "dadx": {
+        "total": 34,
+        "active": 30,
+        "drafts": 4,
+        "precision": "EXACT",
+        "checkout": "UNVERIFIED",
+        "milestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14"
+      },
+      "commercial": {
+        "milestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "nativeInstallation": "UNVERIFIED",
+        "existingEscalationsPreserved": true
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "modifiedAt": "2026-12-28T01:41:17.722Z",
+        "paragraphs": 1965,
+        "originalReceiptReconciled": false,
+        "limit": "Filtered matching recovery/assignment paragraphs; no fresh original effect receipt established."
+      },
+      "proposal": {
+        "owner": "Existing Engineering/coordinator; independent Analytics review",
+        "priority": "Receipt recovery and compact SHA-addressed state projection. Reproduce full-read truncation; project exact unresolved claims on first read. Use direct Calendar instance retrieval for candidate events when search omits contract.",
+        "acceptance": "Exact pending/uncertain/dated parity, measured bytes/calls/time, no lost receipts or duplicates, CAS conflict test and rollback, independent review before rollout."
+      },
+      "routing": "Existing private health checkpoint only; coordinator read/acknowledgment not observed.",
+      "rollback": {
+        "baselineBlob": "454d7024fd643d62891c726f099331607ac6e205",
+        "baselineRevision": 384,
+        "scope": "Remove only this exact health record using fresh CAS if authorized; retain other changes and claims."
       }
     }
   ]
