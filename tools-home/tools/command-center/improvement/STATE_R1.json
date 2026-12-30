@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 401,
+  "revision": 402,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -15060,6 +15060,119 @@
         "baselineBlob": "686bd00a90b95902ba09ae03a1245372bba2deb0",
         "baselineRevision": 400,
         "scope": "Only exact own appended health record; preserve concurrent history and all changes; fresh SHA required for any correction."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T211904Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T211904Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "d3a55548-c4f4-832d-aa5e-b8c3fc8a604a",
+      "at": "2026-12-30T21:19:04Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "GS-RESOURCE-RECOVERY-20261230T211904Z",
+      "policyObserved": {
+        "policyBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "methodsReadmeBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "releaseProcedureBlob": "bcac3b7d5508c60c7e55290323b45ee717d59da5",
+        "actualUse": "GitHub fallback after public endpoint inaccessible. Exact chat-or-email release approval and separate outgoing email review retained. No media delivery or release attempted. Git blob hashes only."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "stateChars": 3940308,
+        "latestResourceElapsedSlot": "2026-12-30T20:23:26Z",
+        "nextResourceSlot": "2026-12-30T21:23:26Z",
+        "historyRegisteredInstances": 172,
+        "historySemanticMatch": 172,
+        "currentDayContractsVerified": 8,
+        "historyPages": 5,
+        "domains": 5,
+        "historyCoverage": "Dec12 through Dec30 15:19 CT; all returned registered instances compared exact marker JSON, private and self-organized, noncancelled; no further pages. No cursor advance or claim acceptance implied.",
+        "unresolvedCount": 6,
+        "unresolvedClaimIds": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "barrierBasis": "Fresh Calendar state SHA/revision identical to prior checkpoint 401; barriers retained without replay.",
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "coordinator": {
+        "lastNativeRunId": "2c01e043-a890-832f-9ffd-32c5dd5fe3ea",
+        "status": "completed",
+        "completedAt": "2026-12-30T14:37:21.736492Z",
+        "staleMinutes": 401.7044,
+        "blockedBy": "Original recovery RECONCILE claim; no replacement or run_now.",
+        "routing": "Existing private improvement health ledger; coordinator acknowledgment pending."
+      },
+      "engineering": {
+        "lastNativeRunId": "839f69b0-1560-832a-8189-d613c56224cf",
+        "completedAt": "2026-12-30T20:30:30.652143Z",
+        "independentFinding": "Six barriers remain, no independently reviewed repair candidate."
+      },
+      "metrics": {
+        "completedRunsPerWorker": 24,
+        "engineeringElapsedMinutes": 87.55545,
+        "resourceElapsedMinutes": 82.97471666666667,
+        "distributionElapsedMinutes": 80.62828333333337,
+        "totalElapsedMinutes": 251.15845,
+        "coordinatorCompletedRuns": 21,
+        "coordinatorElapsedMinutes": 197.48035,
+        "duplicateFullCalendarLedgerReads": 0,
+        "duplicateCalendarChars": 0,
+        "privateDocsResponseChars": 1783867,
+        "actualBillingSavings": "UNKNOWN",
+        "ownerInterventionRequestsThisRun": 0,
+        "substantiveDeliverablesThisRun": 0,
+        "duplicateDispatchesThisRun": 0,
+        "additionalCashSpendInitiated": 0,
+        "defect": "Initial parallel diagnostic output truncated, requiring smaller separate reads of smaller policy/registry files. Large Calendar state fetched once. Avoid emitting oversized payloads; history semantic comparison done in memory."
+      },
+      "watchdog": {
+        "dadxLedgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialLedgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "store": "0mbvzw-au.myshopify.com",
+        "total": 34,
+        "active": 30,
+        "draft": 4,
+        "precision": "EXACT",
+        "checkout": "UNVERIFIED",
+        "commercial": "Native access remains unverified; 34 qualified leads previously recorded, not actual sales or installed portfolio.",
+        "noDuplicateEscalation": true
+      },
+      "privateSource": {
+        "docRevision": "AIABs5_PH6PKwEUVfIk9R0YoPS6MwC_cfJJG0-T6zjoB70EqAsb2Rul1KRyKPW9AWYhxK7pMczFR8j9UscTRf_WY4WynCERd5tnC0xiYaXE",
+        "observation": "Unchanged native doc revision; no new original resource effect receipt established. No authenticated Gemini browser capability in tool discovery. No duplicate production or sign-in."
+      },
+      "publicStatus": {
+        "github": "New Dec30 Actions start delays on self-hosted/larger runners, incident began 20:05 UTC; mitigation applied 20:10 UTC but recovery not confirmed in current sources. No causal link to GS claim barriers established.",
+        "shopify": "All systems operational.",
+        "sources": [
+          "https://www.githubstatus.com/",
+          "https://outages.live/outages/github-vq2ovi42sn",
+          "https://www.shopifystatus.com/"
+        ]
+      },
+      "proposal": "Existing Engineering and coordinator should reconcile original effect journals then implement lossless compact state projection with semantic parity, conflict/rollback and no-replay regression tests. No rollout begun; one-pass diagnostics demonstrated avoided repeat full state fetch but still smaller repeated reads.",
+      "rollback": {
+        "baselineBlob": "7287950b969c70ab0d79befdb37b1ab045b2b44b",
+        "baselineRevision": 401,
+        "scope": "Remove only exact own appended health entry if authorized using fresh CAS; preserve concurrent records."
       }
     }
   ]
