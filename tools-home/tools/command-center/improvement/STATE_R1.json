@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 381,
+  "revision": 382,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -13606,6 +13606,92 @@
         "baselineBlob": "5a57412c026f96981f59bbd862aacaea6e746ef8",
         "baselineRevision": 380,
         "scope": "Own health append only; remove exact entry using fresh CAS, preserve concurrent changes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T091851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T091851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "adba4318-7d58-8321-8e96-d4b006734b6f",
+      "at": "2026-12-30T09:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "actualUse": "Observed current GitHub documents and method excerpts; enforced action-wide uncertainty and creative/release holds; no substantive delivery or methods adoption attestation. Direct Command endpoint inaccessible."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "coverage": "Five one-page domain searches Dec29 06Z to Dec30 09:18:51Z, 17 matched instances; search omitted descriptions and starts, direct resource and recovery instances returned full contract and confirmed private owner calendar. No full historical semantic coverage or cursor advance.",
+        "matchedInstances": 17,
+        "exactDirectContracts": 2,
+        "resourceLatestElapsedSlot": "2026-12-30T08:23:26Z",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "barriers": [
+          "storage RECONCILE",
+          "resources RECONCILE",
+          "recovery RECONCILE",
+          "engineering RECONCILE",
+          "turkey RECONCILE",
+          "distribution RUNNING"
+        ],
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "native": {
+        "coordinator": {
+          "runId": "544c210b-b1c8-8321-90eb-387c4bd483d1",
+          "completedAt": "2026-12-30T02:08:23.654240Z",
+          "ageMinutes": 430.46
+        },
+        "resourceCompleted24Minutes": 90.2992,
+        "engineeringCompleted24Minutes": 99.1639166667,
+        "distributionCompleted24Minutes": 88.1476833333,
+        "engineeringReport": "Latest completed run reports checkpoint 27f64710c9a5836803c9a3459f957ff2b3a305ea and six unresolved barriers, no independently reviewed repair candidate.",
+        "nativePeekSuccesses": 4,
+        "nativePeekBatches": 2,
+        "projectionError": "First successful batch had incorrect response projection; second retrieved same four records. No failed get calls."
+      },
+      "resourceMeasurement": {
+        "calendarStateFullRetrievals": 2,
+        "calendarStateChars": 3940308,
+        "avoidableDuplicateChars": 3940308,
+        "actualProviderCreditCost": null,
+        "additionalCashInitiated": 0,
+        "ownerInterventionsRequested": 0,
+        "benefit": "Compact Shopify count and direct exact event reads succeeded; no substantive accepted output. Combined 24 completed-run duration per each of three workers 277.6108min versus prior 279.9198min; causation unknown. Reproduced missing search fields. Docs read rate limited. Initial oversized response projection and native peek parsing caused redundant retrieval."
+      },
+      "dadx": {
+        "nativeCount": 34,
+        "precision": "EXACT",
+        "active": 30,
+        "draft": 4,
+        "checkoutReadiness": "Unverified; no purchase or test checkout."
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "state": "Existing critical coverage gaps retained; no new substantive action under barrier."
+      },
+      "sharedOperations": {
+        "accessible": false,
+        "error": "Google Docs HTTP 429 RESOURCE_EXHAUSTED per-project read quota; no retry or private source sharing."
+      },
+      "providerLimits": "Public Command inaccessible; public GitHub and Shopify status operational Dec30. No authenticated Gemini browser tool discovered; no sign-in attempt.",
+      "proposal": "Existing Engineering: compact lossless ledger projection and reconcile original effect receipts, use search_events with full details or targeted read_event when search lacks fields; one correctly projected native peek per target; avoid repeated large state reads; apply bounded rate-limit handling without bypass. Independent acceptance required; no competing rollout.",
+      "nextCondition": "Coordinator may consume sanitized checkpoint; no new dispatch while recovery and resource original claim unresolved. No owner action requested.",
+      "rollback": {
+        "baselineBlob": "544b38d7f6c7c2735109c256dbd8ccb01de668a9",
+        "baselineRevision": 381,
+        "scope": "Own health append only; remove exact entry with fresh CAS, preserve other writers."
       }
     }
   ]
