@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 394,
+  "revision": 395,
   "activeChange": "GS-RELEASE-CHAT-20261230-D0E8ECEE",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -3215,7 +3215,7 @@
       "problemRef": "DLW10-3A exact owner approval in chat was followed by redundant email review.",
       "observedAt": "2026-12-30T17:01:35.028Z",
       "leaseUntil": "2026-12-30T18:01:35.028Z",
-      "stage": "CANARY",
+      "stage": "ROLLOUT",
       "history": [
         {
           "from": "OBSERVED",
@@ -3277,6 +3277,18 @@
             },
             "canaryTarget": "methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md",
             "effectIntentRef": "Apply only the review channel supplement to exact blob bcb3863aea730016cd8904308ccbe0421d3ae5ce. Verify against DLW10-3A in this session. No provider action from test."
+          }
+        },
+        {
+          "from": "CANARY",
+          "to": "ROLLOUT",
+          "at": "2026-12-30T17:03:15.679Z",
+          "evidence": {
+            "result": "PASS",
+            "readbackRef": "04db3e02c0813642bd068be1835a0d65fae1e017 exact supplement match",
+            "executionRef": "GS00 applied the read-back direct chat rule to existing DLW10-3A. Owner instructed release of all three matching captions and pins. Chat decision stands without the later reply. Verified all 6 hashes, package, no scope for added YouTube and preserved manual-only FB. No canary sends.",
+            "effectIntentRef": "Update index, approval register requirements and operating instructions with reviewed exact manifest. Preserve all saved approvals and ownership.",
+            "sha256": "775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438"
           }
         }
       ],
