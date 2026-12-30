@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 379,
+  "revision": 380,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -13389,6 +13389,118 @@
         "baselineBlob": "0f4026d9e511d5e646ced1925f0ef990e429bb18",
         "baselineRevision": 378,
         "scope": "Own health append only; revert exact record with fresh CAS preserving other history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T071851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T071851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "5562445f-cf94-8321-99b1-ce7d47c35a88",
+      "at": "2026-12-30T07:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar STATE r2112 a8e6544848f3a55ab478100557cdf9d1b7beca0c; 13 bounded live Calendar pages, exact current-date resource instance, native histories, Shopify aggregate read and Shared Operations.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "methodDocumentsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md",
+          "DERIVATIVE_R2.md",
+          "PRODUCTION_FAMILY_DELIVERY_R1.md",
+          "DRIVE_DOWNLOAD_DELIVERY_R1.md",
+          "SIGNIN_AUTHORIZATION_EMAIL_R1.md"
+        ],
+        "actualUse": "Current GitHub policy and method excerpts: preserved original uncertain claims, no additional release or spending, no new substantive work. Public Command endpoint inaccessible; no board acknowledgment or media-method acceptance claimed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "matchedInstances": 136,
+        "semanticMarkerMatches": 136,
+        "engineIdMismatches": 0,
+        "contractMismatches": null,
+        "domainCounts": [
+          48,
+          54,
+          14,
+          2,
+          18
+        ],
+        "coverage": "13 bounded pages over five domains, earliest persisted cursors per domain; deduplicated event IDs; all returned matched records had description/start and parsed engine ID. Full semantic comparison of every field not performed; no cursor advance. Exact current-date resource instance confirmed matching contract, private and organizer-self; event ID 7bcc0a0e20aa490ab7261b5e863ce6c4_20261230, etag 3594233534592702.",
+        "resourceLatestElapsedSlot": "2026-12-30T06:23:26Z",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "barriers": [
+          "storage RECONCILE",
+          "resources RECONCILE",
+          "recovery RECONCILE",
+          "engineering RECONCILE",
+          "turkey RECONCILE",
+          "distribution RUNNING"
+        ],
+        "noNewClaim": true,
+        "noDispatch": true,
+        "barrierBasis": "Direct state status projection; old effects unreconciled. Coordinator target reservation COMPLETE_INLINE does not clear recovery claim."
+      },
+      "native": {
+        "coordinator": {
+          "runId": "544c210b-b1c8-8321-90eb-387c4bd483d1",
+          "completedAt": "2026-12-30T02:08:23.654240Z",
+          "ageMinutes": 310.46,
+          "result": "No later native completion, recovery action-wide barrier still present."
+        },
+        "resourceCompleted24Minutes": 90.1238333333,
+        "engineeringCompleted24Minutes": 100.10375,
+        "distributionCompleted24Minutes": 91.9023333333,
+        "turkeyCompleted24Minutes": 101.0914833333,
+        "campaignsCompleted24Minutes": 89.7122166667,
+        "engineeringReport": "Previous Command checkpoint accepted, new checkpoint saved, no independently reviewed repair candidate.",
+        "campaignsReport": "Native report says coordinator access regressed to HTTP 404; current checkpoint awaiting acceptance; no independent review candidate."
+      },
+      "resourceMeasurement": {
+        "calendarStateFullRetrievals": 2,
+        "calendarStateChars": 3940308,
+        "avoidableDuplicateChars": 3940308,
+        "otherRedundantReadsObserved": true,
+        "actualProviderCreditCost": null,
+        "additionalCashInitiated": 0,
+        "ownerInterventionsRequested": 0,
+        "benefit": "136 cursor-bounded matched instances returned descriptions and starts, all parsed engine IDs matched. Different coverage window from previous 171, not a decrease in coverage quality claim. Combined last24 completed runs for resource/engineering/distribution 282.1299167 min vs 283.7723 previously; causation unknown. No substantive accepted output. A product-list response was unnecessarily large; compact productsCount query subsequently returned exact separate counts. Prefer projection on first retrieval."
+      },
+      "dadx": {
+        "nativeCount": 34,
+        "precision": "EXACT",
+        "active": 30,
+        "draft": 4,
+        "checkoutReadiness": "Not retested; active count is not proof of saleability or successful checkout.",
+        "milestoneLedgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14"
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "unchangedHistoricalEscalations": "Historical native coverage gaps retained; no duplicate escalation or outreach under action barrier."
+      },
+      "sharedOperations": {
+        "accessible": true,
+        "revision": "AIABs5_PH6PKwEUVfIk9R0YoPS6MwC_cfJJG0-T6zjoB70EqAsb2Rul1KRyKPW9AWYhxK7pMczFR8j9UscTRf_WY4WynCERd5tnC0xiYaXE",
+        "scope": "Read only, no private sharing."
+      },
+      "providerLimits": "No authenticated Gemini browser controls discovered; cancelled sign-in not restarted. Command web access returned inaccessible. GitHub and Shopify official status operational on December 30.",
+      "proposal": "Existing Engineering: prioritize original execution effect receipts and compact lossless per-action ledger projection, mandatory field completeness and unchanged-revision deduplication; no competing implementation. Use exact product aggregate instead of bulky listing for count-only oversight. Independent review and actual execution evidence required.",
+      "nextCondition": "Coordinator may consume sanitized checkpoint; original actors must reconcile exact effects. No owner intervention requested.",
+      "rollback": {
+        "baselineBlob": "a17883e236ea300fe41b9185c537783cb244309a",
+        "baselineRevision": 379,
+        "scope": "Own health append only; remove exact entry through fresh CAS preserving concurrent changes."
       }
     }
   ]
