@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 396,
+  "revision": 397,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -14609,6 +14609,114 @@
         "baselineBlob": "4b68d998a72cfccdbc50c3a60d6dc815bf80006b",
         "baselineRevision": 388,
         "scope": "Remove only this exact appended record through fresh CAS if needed; preserve all other records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T171859Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T171859Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "136d06fc-de28-8331-a7a6-2752edf8c7dc",
+      "at": "2026-12-30T17:18:59Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "policyObserved": {
+        "policyBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "releaseProcedureBlob": "bcac3b7d5508c60c7e55290323b45ee717d59da5",
+        "actualUse": "Current canonical instructions include Dec30 voice-friendly exact chat approval alternative. No release executed, approval/channel gates not altered by this worker. Original uncertainty/no-replay barrier enforced; no Gemini login, no new spend or media method completion. Blob identities observed, raw SHA256 not recomputed; direct live board inaccessible."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "coverage": "Five live calendar searches today 06:00Z–17:18:59Z, eight registered matches, all private confirmed, marker present; exact resources action JSON matched in search. One page each; historical coverage not refreshed; no cursor advance.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261230",
+        "ownEtag": "3594233534592702",
+        "latestElapsedSlot": "2026-12-30T16:23:26Z",
+        "nextSlot": "2026-12-30T17:23:26Z",
+        "barrier": "State blob identical to previous checkpoint; six unresolved claims; no new claim or invocation."
+      },
+      "native": {
+        "coordinator": {
+          "runId": "2c01e043-a890-832f-9ffd-32c5dd5fe3ea",
+          "state": "completed",
+          "completedAt": "2026-12-30T14:37:21.736492Z",
+          "note": "Existing unresolved action-wide recovery claim prevents replacement; prior findings acknowledged in morning result."
+        },
+        "engineering": {
+          "runId": "35f26acf-8ef4-832e-af49-cbe75848384f",
+          "completedAt": "2026-12-30T16:27:14.900867Z",
+          "note": "Reports six barriers; no independently reviewed repair candidate."
+        },
+        "distribution": {
+          "runId": "d376e0aa-5db0-8320-bcdb-0211fa9e041d",
+          "completedAt": "2026-12-30T16:39:53.967273Z"
+        },
+        "resource": {
+          "runId": "136d06fc-de28-8331-a7a6-2752edf8c7dc",
+          "state": "in_progress"
+        }
+      },
+      "measurements": {
+        "last24CompletedOrNoUpdateMinutes": {
+          "engineering": 91.1218,
+          "resources": 86.29358333333333,
+          "distribution": 81.6182666666667
+        },
+        "totalMinutes": 259.03365,
+        "previousTotalMinutes": 260.6593166666667,
+        "deltaMinutes": -1.6256666666667,
+        "causation": "unverified",
+        "successfulPeekRequests": 4,
+        "failedGetRequests": 0,
+        "priorFailedGetRequests": 4,
+        "calendarStateFullReads": 1,
+        "calendarStateCharacters": 3940308,
+        "priorFullReads": 2,
+        "avoidedRepeatCalendarCharacters": 3940308,
+        "privateDocsResponseChars": 1711857,
+        "ownerInterventionsRequestedThisCheck": 0,
+        "completedSubstantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "actualProviderCredits": null,
+        "diagnostic": "First combined output still truncated; smaller follow-up reads of other documents required. Avoided second full Calendar state read and four previously failed native get requests. No billing claim."
+      },
+      "dadx": {
+        "total": 34,
+        "precision": "EXACT",
+        "activeDraftSplit": "Prior 30/4; fresh total only recorded",
+        "checkout": "Unverified end-to-end; no spending."
+      },
+      "commercial": {
+        "nativeInstallation": "UNVERIFIED",
+        "existingEscalationsPreserved": true
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "serializedResponseCharacters": 1711857,
+        "originalEffectJournal": "Not established; matching excerpts are later recovery checkpoint references",
+        "gemini": "No authenticated browser tool surfaced"
+      },
+      "providerHealth": {
+        "github": "Official 16:09Z Dec30 backfill completed, Actions operational/monitoring",
+        "shopify": "All systems operational Dec30"
+      },
+      "proposal": {
+        "owner": "Existing Engineering/coordinator, independent Analytics reviewer",
+        "priority": "Reconcile original effect receipts before lossless compact state/history split. Continue direct native peek and narrow single-read projections. No competing rollout.",
+        "acceptance": "Original ID/obligation parity, CAS rollback, measured retrieval/call counts and elapsed time, independent acceptance."
+      },
+      "routing": "Existing private improvement health record; current coordinator acknowledgment not observed.",
+      "rollback": {
+        "baselineBlob": "fcab1996e455123d8e2987465cb2feced74e741c",
+        "baselineRevision": 396,
+        "scope": "Remove only this exact appended health record using fresh CAS if authorized; preserve all other records."
       }
     }
   ]
