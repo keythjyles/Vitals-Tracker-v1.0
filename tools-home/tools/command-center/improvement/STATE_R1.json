@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 377,
+  "revision": 378,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -13174,6 +13174,114 @@
         "baselineBlob": "9b9a0824f57ab1d7f158d8e91e754177d1baf736",
         "baselineRevision": 376,
         "scope": "Own health append only; revert exact own record after fresh CAS preserving concurrent history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T051854Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T051854Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "a1166d30-c004-8321-bf23-0882bc82a343",
+      "at": "2026-12-30T05:18:54Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar STATE r2112 unchanged blob a8e6544848f3a55ab478100557cdf9d1b7beca0c; native peek, five calendar search pages and exact resource instance read; Shopify count",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodDocumentsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Read relevant policy and methods excerpts via GitHub fallback after public endpoint failed. Applied no-replay and no-release holds; no full adoption or media acceptance claim."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "matchedInstances": 164,
+        "semanticMarkerMatches": 1,
+        "contractMismatches": 0,
+        "domainCounts": [
+          53,
+          57,
+          18,
+          18,
+          18
+        ],
+        "coverage": "Five pages, no continuation. Search surface omitted descriptions and start fields; all 164 IDs matched but full semantic checks not possible via this surface. Exact resource read supplied matching action, runner, cadence, private visibility and date. Earlier 164 semantic pass is historical, not reasserted. No cursor advance.",
+        "resourceLatestElapsedSlot": "2026-12-30T04:23:26Z",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "barriers": [
+          "storage RECONCILE",
+          "resources RECONCILE",
+          "recovery RECONCILE",
+          "engineering RECONCILE",
+          "turkey RECONCILE",
+          "distribution RUNNING"
+        ],
+        "barrierBasis": "Prior private checkpoint and current identical Calendar state blob; original effects not reconciled; initial direct projection used wrong status field, not a clearance.",
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "native": {
+        "coordinator": {
+          "runId": "544c210b-b1c8-8321-90eb-387c4bd483d1",
+          "completedAt": "2026-12-30T02:08:23.654240Z",
+          "ageMinutes": 190.5058,
+          "result": "No newer native completion; existing recovery barrier preserved."
+        },
+        "resourceCompleted24Minutes": 90.46815,
+        "engineeringCompleted24Minutes": 99.7372166667,
+        "distributionCompleted24Minutes": 94.8352333333,
+        "turkeyCompleted24Minutes": 100.5370833333,
+        "campaignsCompleted24Minutes": 93.0385166667,
+        "engineeringReport": "Latest native Engineering result reports Command accepted previous Ovation recovery correction; no independently reviewed ledger repair. Latest Turkey result reports alternate native status retrieval restored after HTTP404; independent review pending. Distribution and Campaigns report no eligible resolution."
+      },
+      "resourceMeasurement": {
+        "calendarStateFullRetrievals": 2,
+        "calendarStateChars": 3940308,
+        "avoidableDuplicateChars": 3940308,
+        "otherRedundantReadsObserved": true,
+        "actualProviderCreditCost": null,
+        "additionalCashInitiated": 0,
+        "ownerInterventionsRequested": 0,
+        "benefit": "Exact resource event details recovered via read_event after search omitted content; 164 ID matches. Combined resource/engineering/distribution 285.04 min vs 288.63 prior, no causal attribution. No new accepted substantive deliverable."
+      },
+      "dadx": {
+        "nativeCount": 34,
+        "precision": "EXACT",
+        "activePreviouslyVerified": 30,
+        "draftPreviouslyVerified": 4,
+        "checkoutReadiness": "Not retested; historical Dec14 order-free payment method path passed, actual supplier funding/payment processing unknown.",
+        "milestoneLedgerBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14"
+      },
+      "commercial": {
+        "ledgerBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "unchangedHistoricalEscalations": "M1/M3/M4 native coverage gaps remain in ledger. No duplicate escalation under original claim barrier."
+      },
+      "sharedOperations": {
+        "accessible": true,
+        "revision": "AIABs5_PH6PKwEUVfIk9R0YoPS6MwC_cfJJG0-T6zjoB70EqAsb2Rul1KRyKPW9AWYhxK7pMczFR8j9UscTRf_WY4WynCERd5tnC0xiYaXE",
+        "chars": 1533293,
+        "scope": "Existing private register read only; no sharing with Gemini."
+      },
+      "providerLimits": "No authenticated Gemini browser tool found in available capability discovery; direct Command endpoint inaccessible. GitHub/Shopify official status operational. No effectful external work beyond private checkpoint.",
+      "proposal": "Existing Engineering owner prioritize original receipt finalization and lossless compact per-action read projection. Add regression for search omitting descriptions/all-day starts; exact candidate read and explicit missing-field classification, not contract mismatch. Verify all 839 records/receipts/cursors/target locks, measured bytes/time and no replay; existing reviewer independently accepts. No competing rollout.",
+      "nextCondition": "Existing coordinator consume sanitized checkpoint; original actors reconcile exact unresolved effects. No owner intervention requested.",
+      "rollback": {
+        "baselineBlob": "ba166d3debef4984e2608979988d7f6b6439c16d",
+        "baselineRevision": 377,
+        "scope": "Own health append only; revert exact own entry after fresh CAS, preserve concurrent history."
       }
     }
   ]
