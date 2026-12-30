@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 373,
+  "revision": 374,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -12736,6 +12736,140 @@
         "baselineBlob": "c6261385dfe4c20a1e0632851a3203e5a395b3d7",
         "baselineRevision": 372,
         "scope": "This private health append only; preserve all prior changes, claims and review evidence."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T011851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T011851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "736c9078-9b00-8321-a901-383ad7ea9e22",
+      "at": "2026-12-30T01:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar STATE rev2112 blob a8e6544848f3a55ab478100557cdf9d1b7beca0c; actual native histories and exact current private event readbacks.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Applied action-wide uncertainty barrier and exact release/approved editorial safeguards; no production deliverable or method completion claimed. Live Command URL inaccessible; canonical GitHub policy fallback read; live board acknowledgment not established."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "latestElapsedResourceSlot": "2026-12-30T00:23:26Z",
+        "nextResourceSlotAtObservation": "2026-12-30T01:23:26Z",
+        "latestRecoverySlot": "2026-12-30T01:17:58Z",
+        "barriers": [
+          [
+            "storage",
+            "RECONCILE",
+            "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          ],
+          [
+            "resources",
+            "RECONCILE",
+            "resources-calendar-20261214-c63a6321"
+          ],
+          [
+            "recovery",
+            "RECONCILE",
+            "coord-calendar-recovery-20261216-031758"
+          ],
+          [
+            "engineering",
+            "RECONCILE",
+            "gs002-calendar-20261216-232700-recovery"
+          ],
+          [
+            "turkey",
+            "RECONCILE",
+            "turkey-calendar-claim-20261221-224200"
+          ],
+          [
+            "distribution",
+            "RUNNING",
+            "distribution-calendar-20261229-083700"
+          ]
+        ],
+        "coverage": {
+          "registeredMatches": {
+            "command": 48,
+            "production": 57,
+            "commerce": 14,
+            "distribution": 1,
+            "storage": 19
+          },
+          "descriptionMarkers": 139,
+          "exactSemanticContracts": 2,
+          "allPagesCompleteForQueriedWindows": true,
+          "limits": "Not full semantic validation of every dated occurrence; command weekly activation baseline and per-action earliest history not fully covered; no cursor advancement."
+        }
+      },
+      "metrics": {
+        "recentCompletedWindow": 24,
+        "resourceMinutes": 92.01883333333333,
+        "engineeringMinutes": 102.12735,
+        "distributionMinutes": 98.34231666666666,
+        "coordinatorCompletedCount": 20,
+        "coordinatorMinutes": 186.86105,
+        "calendarStateChars": 3940308,
+        "redundantCalendarStateChars": 3940308,
+        "duplicationReason": "Repeated Calendar STATE read for targeted unresolved claim extraction after overbroad summary exceeded output cap. Further repeated improvement/registry and native history retrieval overhead; not equated to billed credits.",
+        "substantiveDeliverablesThisRun": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "duplicateDispatchesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditSavings": "UNKNOWN"
+      },
+      "coordinator": {
+        "lastNativeRun": "fe5a743b-95b0-8328-97fa-62e3abc840a5",
+        "completedAt": "2026-12-29T14:05:00.811297Z",
+        "status": "completed",
+        "nextScheduled": "2026-12-29T20:00:00-06:00",
+        "reasonNoDispatch": "Original recovery claim RECONCILE; no replacement. Actual native schedule shows next at 20:00 CT, not hourly; no setting change."
+      },
+      "engineering": {
+        "lastNativeRun": "09c7b952-1250-8332-a034-6f6b8397f1a4",
+        "completedAt": "2026-12-30T00:32:09.367709Z",
+        "resultRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/640dc4b0fea1ed0297e61cef40d589d2394fc622",
+        "reported": "Six barriers persist; no independently reviewed candidate; six native run status lookups recovered via alternative route."
+      },
+      "distribution": {
+        "lastNativeRun": "fc35dfc2-c174-8324-bc8f-5ed53bc4885f",
+        "completedAt": "2026-12-30T00:42:57.335636Z",
+        "observed": "Exact claimed native run 4f577fb5-8f74-8326-b334-45220d25bd08 completed 08:44:49Z but original external effects unknown; RUNNING remains. No takeover."
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "revisionIdObserved": true,
+        "originalEffectJournal": "Not established by bounded inspection; no write attempted."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "result": "Existing deadline escalations retained; no new live inventory/checkout or marketplace access claim under action-wide barrier. No email or provider mutation."
+      },
+      "improvement": {
+        "priorRevision": 373,
+        "activeChange": null,
+        "proposal": "Engineering: first prioritize compact single retrieval per action/receipt and recovery of exact original provider journal. Measure 24 comparable completed runs before and after; require no lost history/duplicates/stops; independently reviewed bounded read canary, rollback to original read path. No competing rollout. Resource checkpoint is an audit record only."
+      },
+      "rollback": {
+        "baselineBlob": "432852a2305b0cdce7bc928d2699b843a711a38c",
+        "baselineRevision": 373,
+        "scope": "Only this private health append; no unrelated change."
       }
     }
   ]
