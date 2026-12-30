@@ -152,10 +152,10 @@
     "Exact release ID, source/output SHA256 and cover SHA256/version",
     "Verified independent cover-review reference",
     "Exact title/caption/platform/accounts and proposed Central time or approved window",
-    "Actual review email message/thread receipt and exact package fingerprint",
-    "Verified owner reply message/thread/time and exact approval scope",
+    "Exact package fingerprint and review reference, including caption and intended comment per destination, disclosures and scope",
+    "Verified direct owner chat decision with session, source and time, or authenticated owner email decision with message, thread and time. Require one channel only.",
     "Fresh pre-schedule native/provider package and cover readback"
   ],
-  "status": "ALL_FUTURE_RELEASES_HELD_PENDING_EXACT_EMAIL_APPROVAL",
-  "notes": "An empty approvals array grants no release approval. Historical blanket approvals remain preserved but do not waive this new gate. Private email content stays private."
+  "status": "ALL_FUTURE_RELEASES_HELD_PENDING_EXACT_OWNER_APPROVAL",
+  "notes": "An empty approvals array grants no release approval. Historical blanket approvals remain preserved but do not waive this new gate. Private email content stays private. GS-RELEASE-CHAT-20261230-D0E8ECEE permits DIRECT_OWNER_CHAT for the exact reviewed release. Preserve separate outbound email reviews."
 }
