@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 383,
+  "revision": 384,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -13800,6 +13800,114 @@
         "baselineBlob": "b2bb80756e0df6e0dafeee2f6955cfdde55b1074",
         "baselineRevision": 382,
         "scope": "Remove only this exact health record with fresh CAS if authorized; preserve concurrent updates, original claims and all change records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T111851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T111851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "abd47deb-9e84-8331-9cae-61ea68e17dd0",
+      "at": "2026-12-30T11:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar state r2112, same six original action barriers; nine current-day private registered occurrences direct-read and exact JSON contract match; native peek histories; Shopify exact count and existing Shared Operations original-claim search.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "methodDocumentsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Applied action-wide uncertainty gate; no new claim or retry; preserved platform scope and creative/approval locks. Public Command web read inaccessible; GitHub source fallback. No substantive method completion or adoption certification."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "coverage": "Five bounded local-day searches, nine matched confirmed occurrences. Direct reads validated exact JSON fields of all nine; catalog occurrence is future; daily review elapsed 09:00Z. Historical complete cursor coverage not established, no cursor advanced.",
+        "matchedInstances": 9,
+        "exactDirectContracts": 9,
+        "resourceLatestElapsedSlot": "2026-12-30T10:23:26Z",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "barriers": "Six original claims: storage/resources/recovery/engineering/turkey RECONCILE, distribution RUNNING. No repeat or native invocation; coordinator uncertainty remains."
+      },
+      "native": {
+        "coordinator": {
+          "runId": "544c210b-b1c8-8321-90eb-387c4bd483d1",
+          "completedAt": "2026-12-30T02:08:23.654240Z",
+          "enabled": true,
+          "ageMinutes": 550.46
+        },
+        "engineering": {
+          "runId": "6a7bfe2c-e694-832e-a142-c45553404117",
+          "completedAt": "2026-12-30T10:28:57.802536Z"
+        },
+        "distribution": {
+          "runId": "4897e2e5-1cac-8320-86a0-64cd488ee778",
+          "completedAt": "2026-12-30T10:42:18.663186Z"
+        },
+        "resource": {
+          "runId": "abd47deb-9e84-8331-9cae-61ea68e17dd0",
+          "state": "in_progress"
+        }
+      },
+      "measurements": {
+        "last24CompletedMinutes": {
+          "engineering": 97.3787,
+          "distribution": 86.63208333333331,
+          "resources": 90.814
+        },
+        "totalMinutes": 274.8247833333333,
+        "calendarStateCharactersPerFullRead": 3940308,
+        "calendarStateFullReads": 2,
+        "avoidableRepeatedCalendarCharacters": 3940308,
+        "ownerInterventionsObservedThisCheck": 0,
+        "actualProviderCredits": null,
+        "additionalCashInitiated": 0,
+        "completedDeliverables": 0,
+        "diagnostic": "Initial batched output exceeded context cap; a second full ledger fetch was needed to derive barriers. Use structured in-call projection on first read. Native peek direct without failed alternate status requests. No measured credit savings."
+      },
+      "dadx": {
+        "total": 34,
+        "active": 30,
+        "drafts": 4,
+        "precision": "EXACT",
+        "checkout": "UNVERIFIED",
+        "milestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14"
+      },
+      "commercial": {
+        "milestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "nativeInstallation": "UNVERIFIED",
+        "existingEscalationsPreserved": true
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "modifiedAt": "2026-12-28T01:41:17.722Z",
+        "paragraphs": 1965,
+        "originalClaimReferenceMatches": 8,
+        "originalReceiptReconciled": false
+      },
+      "proposal": {
+        "owner": "existing Engineering and coordinator; independent Analytics review",
+        "priority": "Compact SHA-addressed current action index and original receipt reconciliation; avoid rendering whole state into model context; derive exact barriers and due work in first tool call. Do not initiate competing rollout.",
+        "acceptance": "Compare exact derived pending/uncertain rows with immutable baseline, measure bytes/calls/time, verify no dropped dated obligations or duplicate effects, CAS conflict tests, independent review, reversible old route."
+      },
+      "routing": "Existing private health checkpoint for coordinator; no board writer, no direct delivery or wake claim.",
+      "rollback": {
+        "baselineBlob": "a440eeff52efae71cf80faf01a9cd9f6db665ef9",
+        "baselineRevision": 383,
+        "scope": "Remove only this exact health record with fresh CAS if authorized; preserve concurrent updates and original claims."
       }
     }
   ]
