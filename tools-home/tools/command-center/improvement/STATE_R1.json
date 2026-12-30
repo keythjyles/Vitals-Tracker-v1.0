@@ -1,7 +1,7 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 389,
-  "activeChange": null,
+  "revision": 393,
+  "activeChange": "GS-RELEASE-CHAT-20261230-D0E8ECEE",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
       "id": "GS-IMPROVEMENT-R1-20261214-C4FEDE73",
@@ -3205,6 +3205,80 @@
         "diffRef": "Prepend only GS-EYES-R1-20261229-0EA2992F with 03 exact recipe, mask refit, avoid double application, pre-release source and phone verification. Prefix SHA256 68f39f61300880adbc04db0fd05f572aaaab01a6989c3170e672ec1f80e3206c",
         "rollbackRef": "Verify live candidate hash and only remove this prefix to restore blob e1303f85d6149b44c8f12aee5b1c359a05014adf. Preserve any concurrent work.",
         "acceptanceRef": "Preserve previous canonical bytes, validate 03 recipe and gaze references, compare new 04 playback to approved eyes, verify actual live board adoption of the instruction and one execution. No native prompt or scheduler mutation."
+      }
+    },
+    "GS-RELEASE-CHAT-20261230-D0E8ECEE": {
+      "id": "GS-RELEASE-CHAT-20261230-D0E8ECEE",
+      "claimId": "GS-I-VOICE-20261230-D0E8ECEE",
+      "creatorId": "GS-A0-20261230T142732943Z-D0E8ECEE",
+      "authorityRef": "Keyth instructed GS00 in direct chat Dec30 to keep release gates and support review by voice. GS-SELF-IMPROVEMENT-20261214-C4FEDE73",
+      "problemRef": "DLW10-3A exact owner approval in chat was followed by redundant email review.",
+      "observedAt": "2026-12-30T17:01:35.028Z",
+      "leaseUntil": "2026-12-30T18:01:35.028Z",
+      "stage": "INDEPENDENT_REVIEW",
+      "history": [
+        {
+          "from": "OBSERVED",
+          "to": "REPRODUCED",
+          "at": "2026-12-30T17:01:35.028Z",
+          "evidence": {
+            "reproductionRef": "Release supplement bcb3863aea730016cd8904308ccbe0421d3ae5ce required emailed approval even after direct review. Both decisions were recorded in DLW10-3A. No extra email needed for that review."
+          }
+        },
+        {
+          "from": "REPRODUCED",
+          "to": "PROPOSED",
+          "at": "2026-12-30T17:01:35.028Z",
+          "evidence": {
+            "beforeSha256": "1b00ead567a223a273137c78053b8b47ad3dee95da84f921fc6d3a5556480a3f",
+            "afterSha256": "775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438",
+            "target": "OPERATING_INSTRUCTIONS.md, methods/README.md, methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md, production/RELEASE_EMAIL_APPROVAL_REGISTER_R1.json",
+            "diffRef": "GS00 voice.patch sha256 2b24c55b7a4636dcc5bc0dbb76c1e0d17cff1581c99adf01a8b7605479a403c8. Make exact direct owner chat and verified owner mail alternative approval channels. No other gate changes.",
+            "rollbackRef": "Original blobs retained in Git. Check for later changes before reverting policy-only lines. Preserve all subsequent approval or publication records.",
+            "acceptanceRef": "One direct owner release decision after the exact review is sufficient. Missing, changed, or stopped scope remains held. Preserve owner mail evidence, technical holds, separate outgoing email reviews, platform identity and per-destination recovery.",
+            "original": {
+              "OPERATING_INSTRUCTIONS.md": "7326666aad97627d50bccffc7262084447751490",
+              "methods/README.md": "74f12b9583c4dd5f8a52361ffd8b1a2fe23e128e",
+              "methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md": "bcb3863aea730016cd8904308ccbe0421d3ae5ce",
+              "production/RELEASE_EMAIL_APPROVAL_REGISTER_R1.json": "ee995cca1a41451b5877ab48cee8f99d3f87c16e"
+            },
+            "candidate": {
+              "OPERATING_INSTRUCTIONS.md": "46fd1c6a1b80e72e56934c0cff30b7197c9b2e04bfb7ee6e18d51372a0ee818b",
+              "methods/README.md": "02483d41cbdb7b7f210d46b16f31b342458299237c6146854b134ee3322ad9eb",
+              "methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md": "4f4154adad8cab5a4cf111e1131030a5c2aca1d0b8f49174b2fa0e2abe545b7b",
+              "production/RELEASE_EMAIL_APPROVAL_REGISTER_R1.json": "d15393304e34b21db93e5b22dd21c8c07c22b8b3e1c38e9b636046a7e39c19b9"
+            }
+          }
+        },
+        {
+          "from": "PROPOSED",
+          "to": "INDEPENDENT_REVIEW",
+          "at": "2026-12-30T17:01:35.028Z",
+          "evidence": {
+            "reviewRequestRef": "Current independent release_review exact manifest check in GS00 on Dec30"
+          }
+        }
+      ],
+      "uncertainEffect": null,
+      "plan": {
+        "beforeSha256": "1b00ead567a223a273137c78053b8b47ad3dee95da84f921fc6d3a5556480a3f",
+        "afterSha256": "775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438",
+        "target": "OPERATING_INSTRUCTIONS.md, methods/README.md, methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md, production/RELEASE_EMAIL_APPROVAL_REGISTER_R1.json",
+        "diffRef": "GS00 voice.patch sha256 2b24c55b7a4636dcc5bc0dbb76c1e0d17cff1581c99adf01a8b7605479a403c8. Make exact direct owner chat and verified owner mail alternative approval channels. No other gate changes.",
+        "rollbackRef": "Original blobs retained in Git. Check for later changes before reverting policy-only lines. Preserve all subsequent approval or publication records.",
+        "acceptanceRef": "One direct owner release decision after the exact review is sufficient. Missing, changed, or stopped scope remains held. Preserve owner mail evidence, technical holds, separate outgoing email reviews, platform identity and per-destination recovery.",
+        "original": {
+          "OPERATING_INSTRUCTIONS.md": "7326666aad97627d50bccffc7262084447751490",
+          "methods/README.md": "74f12b9583c4dd5f8a52361ffd8b1a2fe23e128e",
+          "methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md": "bcb3863aea730016cd8904308ccbe0421d3ae5ce",
+          "production/RELEASE_EMAIL_APPROVAL_REGISTER_R1.json": "ee995cca1a41451b5877ab48cee8f99d3f87c16e"
+        },
+        "candidate": {
+          "OPERATING_INSTRUCTIONS.md": "46fd1c6a1b80e72e56934c0cff30b7197c9b2e04bfb7ee6e18d51372a0ee818b",
+          "methods/README.md": "02483d41cbdb7b7f210d46b16f31b342458299237c6146854b134ee3322ad9eb",
+          "methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md": "4f4154adad8cab5a4cf111e1131030a5c2aca1d0b8f49174b2fa0e2abe545b7b",
+          "production/RELEASE_EMAIL_APPROVAL_REGISTER_R1.json": "d15393304e34b21db93e5b22dd21c8c07c22b8b3e1c38e9b636046a7e39c19b9"
+        }
       }
     }
   },
