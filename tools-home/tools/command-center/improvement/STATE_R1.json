@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 397,
+  "revision": 398,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -14716,6 +14716,115 @@
       "rollback": {
         "baselineBlob": "fcab1996e455123d8e2987465cb2feced74e741c",
         "baselineRevision": 396,
+        "scope": "Remove only this exact appended health record using fresh CAS if authorized; preserve all other records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T181850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T181850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "2e67675f-e464-8331-872d-abdbb5ae89ea",
+      "at": "2026-12-30T18:18:50Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "policyObserved": {
+        "policyBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "methodsReadmeBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "actualUse": "Canonical Dec30 release chat approval/creative lock verified; actual no-replay barrier applied. Engineering and Distribution latest native results independently corroborate adoption of release procedure; no release or media delivery executed here. GitHub blob hashes observed, not SHA256; direct Command endpoint unavailable."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "coverage": "Production domain 53 returned instances with descriptions, Dec14 cursor through now, no next page; exact current private confirmed resources instance matched. Other four domains today bounded searches returned 5 registered contracts, all private confirmed; historical full coverage not certified and no cursor advance.",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261230",
+        "ownEtag": "3594233534592702",
+        "latestElapsedSlot": "2026-12-30T17:23:26Z",
+        "nextSlot": "2026-12-30T18:23:26Z",
+        "barrier": "Calendar blob unchanged from previous checkpoint; last recorded own claim has no result; existing six barriers corroborated by engineering. No replacement claim, no new invocation."
+      },
+      "native": {
+        "coordinator": {
+          "runId": "2c01e043-a890-832f-9ffd-32c5dd5fe3ea",
+          "state": "completed",
+          "completedAt": "2026-12-30T14:37:21.736492Z",
+          "note": "Stale 3h41m at observation; original recovery barrier retained."
+        },
+        "engineering": {
+          "runId": "52eed13f-5c20-832e-8885-6cad79ab867b",
+          "completedAt": "2026-12-30T17:29:24.793455Z",
+          "note": "Release procedure independently reviewed, six barriers unchanged, no new repair deployed."
+        },
+        "distribution": {
+          "runId": "f2b03e26-6f18-8320-aaa1-2ac80a269377",
+          "completedAt": "2026-12-30T17:36:30.984549Z",
+          "note": "New procedure verified; FB personal publishing; no new engagement or publication."
+        },
+        "resource": {
+          "runId": "2e67675f-e464-8331-872d-abdbb5ae89ea",
+          "state": "in_progress"
+        }
+      },
+      "measurements": {
+        "last24CompletedOrNoUpdateMinutes": {
+          "engineering": 90.62868333333334,
+          "resources": 85.49575,
+          "distribution": 81.7741666666667
+        },
+        "totalMinutes": 257.89860000000004,
+        "previousTotalMinutes": 259.03365,
+        "deltaMinutes": -1.1350499999999784,
+        "causation": "unverified",
+        "successfulPeekRequests": 4,
+        "failedGetRequests": 0,
+        "calendarStateFullReads": 4,
+        "calendarStateCharacters": 3940308,
+        "avoidableRepeatCalendarCharacters": 11820924,
+        "privateDocsResponseChars": 1783867,
+        "ownerInterventionsRequestedThisCheck": 0,
+        "completedSubstantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "actualProviderCredits": null,
+        "diagnostic": "Regression in diagnostic execution: initial combined output exceeded cap; subsequent JS projection used JSON.stringify(undefined).slice, threw after completed reads and discarded remaining results. Four full state reads, three avoidable. Use one compact null-safe projection, per-result isolation, never repeat entire batch to recover an optional field. Native peek continued without failed get requests."
+      },
+      "dadx": {
+        "total": 34,
+        "precision": "PRIOR_LAST_VERIFIED_ONLY",
+        "activeDraftSplit": "Prior 30/4; fresh Shopify query issued but result lost to diagnostic exception; no new count claimed",
+        "checkout": "Unverified end-to-end; no spending."
+      },
+      "commercial": {
+        "nativeInstallation": "UNVERIFIED",
+        "existingEscalationsPreserved": true
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "serializedResponseCharacters": 1783867,
+        "originalEffectJournal": "Original receipt not established by retrieved excerpts",
+        "gemini": "No authenticated browser tool surfaced; no dispatch."
+      },
+      "providerHealth": {
+        "github": "Dec30 incident resolved per official GitHub community incident thread",
+        "shopify": "All systems operational Dec30"
+      },
+      "proposal": {
+        "owner": "Existing Engineering/coordinator, independent Analytics reviewer",
+        "priority": "First reconcile original effects; adopt null-safe compact single-read projection before lossless state/history split. No competing rollout.",
+        "acceptance": "Independent review, exact receipt/obligation parity, no changes to ownership/holds, zero redundant full state reads per check and measured tool volumes; rollback through previous blob."
+      },
+      "routing": "Existing private improvement health record; coordinator acknowledgment pending; no borrowed board writer.",
+      "rollback": {
+        "baselineBlob": "fae99cda796f980389658eac1bb2966006200ba4",
+        "baselineRevision": 397,
         "scope": "Remove only this exact appended health record using fresh CAS if authorized; preserve all other records."
       }
     }
