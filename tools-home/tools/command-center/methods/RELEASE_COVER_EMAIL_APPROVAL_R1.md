@@ -1,13 +1,13 @@
-# Unique covers, email approval and release monitoring · R1
+# Unique covers, owner approval and release monitoring · R1
 
 Owner authority: Keyth's direct December 12, 2026 instruction in conversation registered as GS-A0-20261212T191853741Z-FC4BC3F0.
 Stable reference: GS-RELEASE-COVER-APPROVAL-20261212-FC4BC3F0.
 
-This mandatory operating supplement takes precedence over older instructions to retain pending schedules, release without the new email review, or reuse existing art. It preserves the active media catalog 1.1.0, historical approvals/receipts, original task owners, worker identities, schedules, ad/spending holds and mandatory platform permissions. It does not restart the canceled older-thumbnail batch.
+This mandatory operating supplement takes precedence over older instructions to retain pending schedules, release without the exact owner review, or reuse existing art. It preserves the active media catalog 1.1.0, historical approvals/receipts, original task owners, worker identities, schedules, ad/spending holds and mandatory platform permissions. It does not restart the canceled older-thumbnail batch.
 
 ## Required outcome
 
-Every new release receives a new, unique cover created through the preserved individual cinematic poster method. Every release package is emailed to Keyth WITH its cover and receives verified owner email approval BEFORE it is scheduled, restored to a schedule, or published manually by an agent. A timeout, old blanket release instruction, QA pass, sent review email or scheduler record is not approval. Existing live posts remain untouched unless Keyth gives a separate exact instruction for their modification/removal. The current express Get Back Up cover repair is authorized; that does not authorize another release or repost.
+Every new release receives a new, unique cover created through the preserved individual cinematic poster method. Show each release package to Keyth WITH its cover and obtain verified owner approval BEFORE it is scheduled, restored to a schedule, or published manually by an agent. A timeout, old blanket release instruction, QA pass, sent review email or scheduler record is not approval. Existing live posts remain untouched unless Keyth gives a separate exact instruction for their modification/removal. The current express Get Back Up cover repair is authorized; that does not authorize another release or repost.
 
 ## Prepare one exact package
 
@@ -17,25 +17,21 @@ Every new release receives a new, unique cover created through the preserved ind
 4. Independently review the exact cover bytes at phone size and intended full portrait, 3:4, 4:5 and applicable square crops. Verify all required words and essential subject/face remain readable; record optional background/hand cropping honestly. Diagnose real native previews separately. Return routine defects to creator and independently recheck changed bytes.
 5. Assemble the exact video, accepted cover, title/caption/hashtags/credit, destinations/accounts, native disclosures and proposed Central date/time. Keep artist credit Glasco exactly. Preserve the existing Facebook manual-only technical hold and all excluded YouTube thumbnail uploads.
 
-## Email and approval
+## One review and one decision
 
-Send one review email per release through the established authorized owner-only route to the verified owner recipient. Include:
-- A stable release reference, production/cut and exact video filename/version/duration.
-- The new cover as an actual image attachment and a useful inline preview; include crop proof separately without replacing the portrait master.
-- A working exact-video link, exact proposed copy, destinations/accounts and proposed America/Chicago date/time.
-- Honest technical/native-readiness limits and a plain instruction to reply APPROVE plus the release reference, or request changes.
+Keyth's December 30, 2026 direction **GS-RELEASE-CHAT-20261230-D0E8ECEE** replaces the email-only release step. Direct owner chat is the default. Verified owner email remains available as an alternative. Preserve historical approvals in the existing register. This rule grants no release by itself.
 
-Preserve the send receipt, immutable message/thread IDs, attachment filenames/sizes/hashes and the exact package manifest. Reconcile uncertain send results before any retry. Respect exact email-draft reviews wherever the existing transport requires them.
-
-Read the actual authenticated owner's reply through the authorized mailbox. Verify sender against established owner identity; forwarded/quoted/third-party text is not approval. Save the reply message/thread ID and time, approval scope and package fingerprint in the existing release approval register. Do not put private mail bodies/addresses on the public board.
-
-An approval binds the exact video hash, cover hash/version, copy fingerprint, platforms/accounts and authorized date/time or explicitly approved scheduling window. Material changes require a revised review email and new approval. Routine metadata is covered only when included in the approved package/scope. A scheduling delay outside the approved window requires a new time decision.
+1. Show one stable review in chat. Name the exact film and cut, duration, video preview or working link, selected cover and applicable crops. For each destination give the account, full caption and intended pinned comment, disclosures, timing in America/Chicago and any known limitation. Keep it easy to read aloud. Leave the review visible. State whether each destination is an original post or a reshare.
+2. Accept a clear owner instruction in the active chat, including voice dictation. For the exact three items just reviewed, “Post all three now” approves all three. An explicit release instruction already covering the exact reviewed scope counts once. Never require a typed phrase, release ID, email reply, app switch or second general confirmation. An opinion without an instruction to release, silence, elapsed time, a forwarded quotation or a worker message cannot authorize posting. Honor a stop immediately. Ask one short question in chat only for an unresolved consequential choice. If the scope conflicts, keep the affected part on hold and continue unrelated authorized work.
+3. Record DIRECT_OWNER_CHAT against the existing release ID in the private approval register. Bind owner, original session, decision time and source reference, exact scope and timing, production family, source and output hashes, cover versions and hashes, independent review, each platform and account, titles, caption and pin fingerprints, credit, disclosures and package fingerprint. Leave missing email fields null. Never invent a receipt or put private correspondence on the public board.
+4. If Keyth chooses email, use the established owner-only route with the same review, attached portrait, useful preview, exact video link, copy and time. Retain the send receipt, original attachment names, sizes and hashes, and exact package manifest. Verify the actual owner reply, sender, message and thread IDs, time and scope. A matching decision in either channel completes the same gate. Preserve the existing conflict rules for authenticated owner mail and every separate approval required to send an outbound email. Reconcile uncertain sends before retrying.
+5. A material change requires a focused decision on the changed scope only. Do not assume permission outside an approved time window. Record changes and preserve unchanged approvals. Report what was prepared, submitted and confirmed live separately by destination. Check the actual link, comment and pin independently. An attached first comment is not evidence of a pin. Preserve blockers and the next action with the existing owner. Never submit again solely because a receipt is delayed.
 
 ## Fail-closed scheduling and publication
 
 Only the existing release owner executes. Before enabling a schedule:
 - Re-read current native/provider state and reconcile any uncertain earlier attempt.
-- Require exact matching APPROVED email evidence, independent current cover review and no technical/publication hold.
+- Require exact matching APPROVED direct owner chat or verified email evidence, independent current cover review and no technical/publication hold.
 - Confirm cover is actually attached/selected in the destination package, native disclosures persist, and no duplicate live production is created.
 - Create/restore only the exact approved schedule. Verify saved cover, media/version, account, date/time and actual provider/native IDs from a fresh readback.
 - If cover upload/save fails, or only an automatic video-frame fallback is present, keep the release held; do not publish first and repair later.
