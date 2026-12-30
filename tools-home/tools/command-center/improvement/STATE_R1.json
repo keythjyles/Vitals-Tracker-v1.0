@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 372,
+  "revision": 373,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -12612,6 +12612,130 @@
         "baselineBlob": "62f914108dcfecd7eec4e132a78b262081b18c9b",
         "baselineRevision": 371,
         "scope": "Correct only exact appended health entry with fresh CAS; retain all other records, original claims and activeChange."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T001850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T001850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "5abeb490-6ad8-8321-bc95-e2bda25bb1f1",
+      "at": "2026-12-30T00:18:50Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Calendar STATE rev2112 blob a8e6544848f3a55ab478100557cdf9d1b7beca0c, 839 occurrences. Exact live resource and recovery Dec29 private daily containers read with matching JSON and unchanged etags. Native histories independently read.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Command public endpoint inaccessible through web; GitHub fallback retrieved. Applied action-wide no-repeat barrier, preservation of approved edits, eye pass and exact release holds. No media delivery performed or method-completion claimed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "latestElapsedResourceSlot": "2026-12-29T23:23:26Z",
+        "nextResourceSlotAtObservation": "2026-12-30T00:23:26Z",
+        "latestRecoverySlot": "2026-12-30T00:17:58Z",
+        "resourceClaim": "resources-calendar-20261214-c63a6321",
+        "recoveryClaim": "coord-calendar-recovery-20261216-031758",
+        "barriers": [
+          [
+            "storage",
+            "RECONCILE",
+            "storage-calendar-claim-20261213-r76-bzs2n9c6"
+          ],
+          [
+            "resources",
+            "RECONCILE",
+            "resources-calendar-20261214-c63a6321"
+          ],
+          [
+            "recovery",
+            "RECONCILE",
+            "coord-calendar-recovery-20261216-031758"
+          ],
+          [
+            "engineering",
+            "RECONCILE",
+            "gs002-calendar-20261216-232700-recovery"
+          ],
+          [
+            "turkey",
+            "RECONCILE",
+            "turkey-calendar-claim-20261221-224200"
+          ],
+          [
+            "distribution",
+            "RUNNING",
+            "distribution-calendar-20261229-083700"
+          ]
+        ],
+        "coverage": "Five domain search queries for Dec22 through observation completed one page each, but search omitted descriptions; semantic match not verified for bulk results. Exact current resources and recovery event read succeeded. Historical coverage incomplete; cursors untouched. No claim or dispatch due to existing barriers."
+      },
+      "metrics": {
+        "recentCompletedWindow": 24,
+        "resourceMinutes": 92.51195,
+        "engineeringMinutes": 100.96388333333333,
+        "distributionMinutes": 99.96368333333334,
+        "coordinatorMinutes": 178.39805,
+        "calendarStateChars": 3940308,
+        "redundantCalendarStateChars": 3940308,
+        "duplicationReason": "Initial overbroad output was truncated; second exact retrieval needed to inspect barrier set. Avoidable by filtering initial connector response before output. Reproduced regression.",
+        "substantiveDeliverablesThisRun": 0,
+        "ownerInterventionRequestsThisRun": 0,
+        "duplicateDispatchesThisRun": 0,
+        "additionalSpendInitiated": 0,
+        "actualCreditSavings": "UNKNOWN"
+      },
+      "coordinator": {
+        "lastNativeRun": "fe5a743b-95b0-8328-97fa-62e3abc840a5",
+        "completedAt": "2026-12-29T14:05:00.811297Z",
+        "status": "completed",
+        "reasonNoDispatch": "Original recovery claim RECONCILE; no replacement."
+      },
+      "engineering": {
+        "lastNativeRun": "706742cc-6c74-832c-883e-855507aa792e",
+        "completedAt": "2026-12-29T23:34:42.568486Z",
+        "resultRef": "https://github.com/keythjyles/Vitals-Tracker-v1.0/commit/9c83c58de2a099ee3a8404979d759a3230957579",
+        "reported": "Previous Command checkpoint acceptance confirmed; current Command acceptance pending; barriers intact."
+      },
+      "distribution": {
+        "lastNativeRun": "a515ab69-a910-8332-9139-f277afe8ff33",
+        "completedAt": "2026-12-29T23:43:04.353822Z",
+        "observed": "Sixth barrier directly verified as original Dec29 08:37Z RUNNING claim; newer native worker completed but that does not reconcile original provider effects. No takeover."
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "modifiedAt": "2026-12-28T01:41:17.722Z",
+        "paragraphs": 1965,
+        "chars": 1533293,
+        "originalEffectJournal": "Not established by bounded inspection."
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "result": "Existing escalation and deadlines retained. Commercial M1 native blocked and M2 prepared; store checkout and live current count not freshly measured under action-wide barrier. No new escalation send or native mutation."
+      },
+      "improvement": {
+        "priorRevision": 372,
+        "activeChange": null,
+        "proposal": "Existing Engineering owns ledger transport and original receipt finalization. First canary compact per-occurrence read path and exact receipt recovery with no loss of historic claims; independent review and rollback. For this worker enforce filtered single retrieval per ledger, use exact event read when search strips descriptions, report actual duplicate bytes/characters and measure runtime versus native completed work. No competing rollout."
+      },
+      "rollback": {
+        "baselineBlob": "c6261385dfe4c20a1e0632851a3203e5a395b3d7",
+        "baselineRevision": 372,
+        "scope": "This private health append only; preserve all prior changes, claims and review evidence."
       }
     }
   ]
