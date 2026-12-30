@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 382,
+  "revision": 383,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -13692,6 +13692,114 @@
         "baselineBlob": "544b38d7f6c7c2735109c256dbd8ccb01de668a9",
         "baselineRevision": 381,
         "scope": "Own health append only; remove exact entry with fresh CAS, preserve other writers."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T101851Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T101851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "3fa3ecf6-88b8-8331-8f16-349666f300e2",
+      "at": "2026-12-30T10:18:51Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "Current Calendar STATE r2112 a8e6544848f3a55ab478100557cdf9d1b7beca0c; five current-day Calendar searches and two exact direct reads; native peek histories; exact Shopify aggregate; successful Shared Operations read.",
+      "policyObserved": {
+        "policyBlob": "7326666aad97627d50bccffc7262084447751490",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "rawSha256Recomputed": false,
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "methodDocumentsRetrieved": [
+          "README.md",
+          "catalog.json",
+          "DELIVERY_R2.md",
+          "THUMBNAIL_R1.md",
+          "NARRATION_R1.md"
+        ],
+        "actualUse": "Applied action-wide uncertainty gate, current FB/IG and creative decision/approval holds; no substantive execution, method completion or board acknowledgment. Command endpoint inaccessible to web reader; GitHub fallback."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registryStatus": "ACTIVE",
+        "coverage": "Five bounded current-local-day searches complete for returned pages, eight confirmed matching instances; search omitted descriptions and all-day starts. Direct resource/recovery read confirmed private owner calendar and registered action fields. Historical cursor gap unverified; no cursor advancement.",
+        "matchedInstances": 8,
+        "exactDirectContracts": 2,
+        "resourceLatestElapsedSlot": "2026-12-30T09:23:26Z",
+        "resourceOriginalClaim": "resources-calendar-20261214-c63a6321",
+        "barriers": "Prior six reported barriers remain on unchanged Calendar blob, including resources RECONCILE and recovery RECONCILE. No new claim, dispatch or retry."
+      },
+      "native": {
+        "coordinator": {
+          "runId": "544c210b-b1c8-8321-90eb-387c4bd483d1",
+          "completedAt": "2026-12-30T02:08:23.654240Z",
+          "enabled": true,
+          "ageMinutes": 490.46
+        },
+        "engineering": {
+          "runId": "eb308dbf-bb78-8332-bd3d-56acca554294",
+          "completedAt": "2026-12-30T09:30:12.434369Z"
+        },
+        "distribution": {
+          "runId": "55f28433-4b9c-8324-8365-e446ecd9ee5f",
+          "completedAt": "2026-12-30T09:43:36.060410Z"
+        },
+        "resource": {
+          "runId": "3fa3ecf6-88b8-8331-8f16-349666f300e2",
+          "state": "in_progress"
+        }
+      },
+      "measurements": {
+        "last24CompletedMinutes": {
+          "engineering": 98.51495,
+          "distribution": 87.65436666666665,
+          "resources": 90.82506666666669
+        },
+        "totalMinutes": 276.99438333333336,
+        "calendarStateCharactersPerFullRead": 3940308,
+        "calendarStateFullReads": 2,
+        "avoidableRepeatedCalendarCharacters": 3940308,
+        "ownerInterventionsObservedThisCheck": 0,
+        "actualProviderCredits": null,
+        "additionalCashInitiated": 0,
+        "completedDeliverables": 0
+      },
+      "dadx": {
+        "total": 34,
+        "active": 30,
+        "drafts": 4,
+        "precision": "EXACT",
+        "checkout": "UNVERIFIED",
+        "milestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14"
+      },
+      "commercial": {
+        "milestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "nativeInstallation": "UNVERIFIED",
+        "existingEscalationsPreserved": true
+      },
+      "privateSource": {
+        "read": "SUCCESS",
+        "modifiedAt": "2026-12-28T01:41:17.722Z",
+        "paragraphs": 1965,
+        "originalClaimReferenceMatches": 8,
+        "originalReceiptReconciled": false,
+        "prior429": "not reproduced this run"
+      },
+      "proposal": {
+        "owner": "existing Engineering and coordinator; independent Analytics review",
+        "priority": "Compact SHA-addressed current action index and original receipt reconciliation; compare exact derived pending/uncertain rows and receipts against full immutable baseline; no new rollout or dispatch.",
+        "acceptance": "Measure actual bytes/tool calls/time and equivalent barrier/dated-work detection, CAS safety, no duplicate effects, independent reviewer; retain full history and reversible old route."
+      },
+      "routing": "Existing private health checkpoint for coordinator; no board writer, no direct delivery or wake claim.",
+      "rollback": {
+        "baselineBlob": "b2bb80756e0df6e0dafeee2f6955cfdde55b1074",
+        "baselineRevision": 382,
+        "scope": "Remove only this exact health record with fresh CAS if authorized; preserve concurrent updates, original claims and all change records."
       }
     }
   ]
