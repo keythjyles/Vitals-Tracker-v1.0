@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 393,
+  "revision": 394,
   "activeChange": "GS-RELEASE-CHAT-20261230-D0E8ECEE",
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -3215,7 +3215,7 @@
       "problemRef": "DLW10-3A exact owner approval in chat was followed by redundant email review.",
       "observedAt": "2026-12-30T17:01:35.028Z",
       "leaseUntil": "2026-12-30T18:01:35.028Z",
-      "stage": "INDEPENDENT_REVIEW",
+      "stage": "CANARY",
       "history": [
         {
           "from": "OBSERVED",
@@ -3256,6 +3256,27 @@
           "at": "2026-12-30T17:01:35.028Z",
           "evidence": {
             "reviewRequestRef": "Current independent release_review exact manifest check in GS00 on Dec30"
+          }
+        },
+        {
+          "from": "INDEPENDENT_REVIEW",
+          "to": "CANARY",
+          "at": "2026-12-30T17:01:39.086Z",
+          "evidence": {
+            "review": {
+              "reviewerId": "/root/release_review",
+              "reviewRef": "Independent review verified all eight base and candidate hashes, historical records, holds, visibility and release decision scopes. PASS for the source changes only. Separate adoption receipts required.",
+              "result": "PASS",
+              "sha256": "775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438",
+              "limits": []
+            },
+            "tests": {
+              "result": "PASS",
+              "sha256": "775f9ae62cd2147052e33924700d3a4a7bfe25f4880a4dc06d64736c5abcd438",
+              "evidenceRef": "voice_method/support/check.py, test.log SHA256 acf090ebde83d2af49d3c24166527c925bd62aff45bfff6e2527318d8bc4213a. Four source pairs passed document structure, gate, receipt preservation and hash checks."
+            },
+            "canaryTarget": "methods/RELEASE_COVER_EMAIL_APPROVAL_R1.md",
+            "effectIntentRef": "Apply only the review channel supplement to exact blob bcb3863aea730016cd8904308ccbe0421d3ae5ce. Verify against DLW10-3A in this session. No provider action from test."
           }
         }
       ],
