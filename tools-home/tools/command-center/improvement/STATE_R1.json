@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 399,
+  "revision": 400,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -14826,6 +14826,129 @@
         "baselineBlob": "fae99cda796f980389658eac1bb2966006200ba4",
         "baselineRevision": 397,
         "scope": "Remove only this exact appended health record using fresh CAS if authorized; preserve all other records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261230T191859Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261230T191859Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "baa3a3df-b90c-8331-95d9-f3dc8490baa5",
+      "at": "2026-12-30T19:18:59Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "evidenceRef": "GS-RESOURCE-RECOVERY-20261230T191859Z",
+      "policyObserved": {
+        "policyBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "methodsReadmeBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "releaseProcedureBlob": "bcac3b7d5508c60c7e55290323b45ee717d59da5",
+        "actualUse": "Read canonical operating instructions including voice-friendly exact approval and creative decision lock, applied original no-replay barrier; no release, no media method completion. Git blobs observed; direct live Command endpoint unavailable; SHA256 not recomputed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "registeredInstanceIds": 172,
+        "searchPages": 15,
+        "domains": 5,
+        "fullContractsDirectlyRead": 2,
+        "searchDescriptionCoverage": 0,
+        "historyValidation": "Incomplete: search output did not expose parseable contract markers; exact current resource and recovery read_event verified private confirmed instances",
+        "resourceLatestDueSlot": "2026-12-30T18:23:26Z",
+        "recoveryLatestDueSlot": "2026-12-30T19:17:58Z",
+        "resourceOriginalBarrier": "resources/2026-12-14T16:23:26.000Z RECONCILE native c63a6321-2734-832d-a4ce-4fcd06a977aa",
+        "coordinatorBarrier": "recovery/2026-12-16T03:17:58.000Z RECONCILE",
+        "unresolvedClaims": 6,
+        "dispatch": false,
+        "cursorAdvanced": false
+      },
+      "native": {
+        "coordinator": {
+          "lastRunId": "2c01e043-a890-832f-9ffd-32c5dd5fe3ea",
+          "lastCompletedAt": "2026-12-30T14:37:21.736492Z",
+          "ageMinutes": 281.62,
+          "enabled": true,
+          "latestResult": "Morning daily report; original barriers persist; no newer run observed"
+        },
+        "engineering": {
+          "lastRunId": "54d353a8-a27c-832e-9b98-751976e05cfa",
+          "lastCompletedAt": "2026-12-30T18:27:22.868121Z",
+          "independentFinding": "Six execution barriers; redundant state retrieval and Calendar date-selection defects; no reviewed repair candidate."
+        },
+        "distribution": {
+          "lastRunId": "0b89ccda-f300-8320-ac75-0853a9e898e7",
+          "lastCompletedAt": "2026-12-30T18:45:03.506687Z"
+        },
+        "resource": {
+          "nativeRunId": "baa3a3df-b90c-8331-95d9-f3dc8490baa5",
+          "state": "in_progress"
+        }
+      },
+      "measurements": {
+        "last24CompletedMinutes": {
+          "engineering": 88.8504,
+          "resources": 85.40841666666668,
+          "distribution": 81.36485
+        },
+        "totalMinutes": 255.62366666666668,
+        "previousReportedTotalMinutes": 257.89860000000004,
+        "deltaMinutes": -2.27493333333336,
+        "comparisonLimit": "Current strictly completed records; prior baseline included completed or no_update, so not necessarily matched populations; causation unknown",
+        "successfulPeekRequests": 4,
+        "failedGetRequests": 0,
+        "calendarStateFullReads": 3,
+        "calendarStateCharacters": 3940308,
+        "avoidableRepeatCalendarCharacters": 7880616,
+        "privateDocsResponseChars": 1783867,
+        "ownerInterventionsRequestedThisCheck": 0,
+        "completedSubstantiveDeliverables": 0,
+        "additionalCashInitiated": 0,
+        "actualProviderCredits": null,
+        "diagnostic": "Repeated full state retrieval reproduced: first multi-file print exceeded output cap, second compact read and third targeted barrier read repeated same unchanged blob. Avoidable two copies; use one in-isolate structured projection of all needed fields and independently validate output; do not repeat original large file for optional fields."
+      },
+      "dadx": {
+        "freshTotal": 34,
+        "precision": "EXACT",
+        "hasNextPage": false,
+        "activeDraftSplit": "Not separately recomputed in this run; earlier 30 active 4 draft",
+        "checkout": "UNVERIFIED",
+        "milestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "originalEscalationsPreserved": true
+      },
+      "commercial": {
+        "milestoneBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "preparedQualifiedProspects": 34,
+        "nativePortfolioAndMonitoring": "UNVERIFIED",
+        "noNewOutreach": true
+      },
+      "privateSource": {
+        "docRead": true,
+        "observedPriorResourceRecoveryReference": true,
+        "originalEffectReceipt": "Not established by marker presence",
+        "geminiAuthenticatedBrowserBinding": "No supported Gemini/browser tool exposed in current connector discovery; no login or dispatch"
+      },
+      "providerHealth": {
+        "github": "Actions operational, mitigation/backfill complete; public status history shows resolution at 16:21 UTC",
+        "shopify": "All systems operational",
+        "observedDate": "2026-12-30"
+      },
+      "proposal": {
+        "owner": "Existing Engineering/coordinator; independent Analytics reviewer",
+        "priority": "Reconcile original effect receipts; use one null-safe compact Calendar-state projection covering barriers, reservations, cursors and action evidence before lossless state/history split. No competing rollout.",
+        "acceptance": "Zero avoidable repeat full ledger reads, retained exact receipt/obligation parity, measured retrieval calls and volumes, exact independent review and CAS rollback."
+      },
+      "routing": "Private health record for existing coordinator. Coordinator last completed run >75min; stale execution escalation via this owner-facing result only, no duplicate signed event or borrowed writer. No dispatch due to original recovery barrier.",
+      "rollback": {
+        "baselineBlob": "af6c8d7c40480b5771b48c7a81d299b38226806e",
+        "baselineRevision": 399,
+        "scope": "Remove only this exact appended health entry using fresh CAS if authorized; preserve all concurrent records."
       }
     }
   ]
