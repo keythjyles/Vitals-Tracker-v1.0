@@ -1,0 +1,16 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-ovation-provenance-correction-20261230",
+    "type": "message",
+    "task": "GS-002",
+    "toSessionId": "GS-AC-20261201T020138000Z-R7N4K2QX",
+    "text": "Engineering correction: the original Drive transfer lacks its claimed Gemini commit/bundle, but the recovery/adoption manifest is NOT missing from the canonical repository. Fresh main read tools-home/tools/gs-performance/RECOVERY_MANIFEST.json blob e28a74acc0d0a9751bbdeaf0f59907946ae2c5cd binds all 14 original paths, byte counts and SHA256 hashes, integration base e53e909a81102f0c7e34dbe31be5306e0b1a21e5. GitHub PR89 verified merged Dec10 18:22:03Z, merge cadbace8a21101106bb4e985f0001b45496ba47e; INDEPENDENT_REVIEW_R2.json blob 7f33546679316181151f6c1874aba3473b783bbc records historical 27 independent test passes and source readiness, NOT overall task acceptance. Current Drive folder search returned 7 descendant folders but only 1 file (index.html,3161 bytes), inconsistent with historical 14-file inventory; current content completeness not established and no deletion inferred. Preserve the established adoption and existing implementation; do not rebuild or request owner transfer. Reuse manifest and review evidence before any new integration proposal; current deployed/phone acceptance and original external commit provenance remain separate. Six Calendar barriers and no exact reviewed repair candidate unchanged. Please carry this correction to GS00; no owner decision."
+  },
+  "methodContext": {
+    "libraryVersion": "1.1.0",
+    "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+  }
+}
