@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 403,
+  "revision": 404,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -15260,6 +15260,101 @@
         "baselineBlob": "18a07d7651c66123af82551f8aecd585f6719dc5",
         "baselineRevision": 402,
         "scope": "Remove/correct only exact own health entry with fresh CAS and authorized reconciliation; preserve all concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261231T111853Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261231T111853Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "08712c1b-f968-8329-a7b7-3f80a01556b0",
+      "at": "2026-12-31T11:18:53Z",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "policyObserved": {
+        "policyBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "actualUse": "GitHub fallback; current direct-chat or email exact release approval; enforced no-replay and no ownership takeover. No media completion or live board acknowledgment."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "latestElapsedResourceSlot": "2026-12-31T10:23:26Z",
+        "nextResourceSlot": "2026-12-31T11:23:26Z",
+        "latestElapsedRecoverySlot": "2026-12-31T11:17:58Z",
+        "domainsScanned": 5,
+        "eventsLocated": 151,
+        "fullExactContracts": 2,
+        "coverageLimit": "All five query pages complete; two current relevant contracts matched; all other instances not individually validated; no cursor advancement.",
+        "unresolvedClaimIds": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "coordinator": {
+        "lastNativeRunId": "cfc332f4-93b8-8327-b726-137c94a14ed6",
+        "completedAt": "2026-12-31T02:02:30.099416Z",
+        "status": "completed",
+        "reasonNoDispatch": "Unresolved original recovery claim; no new invocation.",
+        "routing": "Existing sanitized health ledger; acknowledgment unknown."
+      },
+      "engineering": {
+        "lastNativeRunId": "bfb8cfe5-5294-8326-80d5-104742726031",
+        "completedAt": "2026-12-31T10:27:56.728356Z"
+      },
+      "distribution": {
+        "lastNativeRunId": "b539141e-d5a0-832c-a278-b5c6ac9e5765",
+        "completedAt": "2026-12-31T10:38:56.851267Z"
+      },
+      "privateCheckpoint": {
+        "source": "Existing Shared Operations, unchanged original references",
+        "boundedLookup": "Exact text-range and paragraph lookup retrieved a historical Dec14 recovery note of about 3891 UTF-16 units rather than returning entire document. Note confirms original run completed but explicitly lacks complete external effect journal. This is not that journal.",
+        "fullBodyReads": 0,
+        "originalEffectJournal": "UNVERIFIED",
+        "browser": "No authenticated Gemini browser capability surfaced."
+      },
+      "metrics": {
+        "resourceCompleted": 24,
+        "resourceMeanMinutes": 3.429693055555555,
+        "engineeringCompleted": 25,
+        "engineeringMeanMinutes": 3.515796666666667,
+        "distributionCompleted": 25,
+        "distributionMeanMinutes": 3.529018666666667,
+        "duplicateCalendarStateReads": 1,
+        "duplicateCalendarChars": 3940308,
+        "duplicateProductRead": 1,
+        "ownerInterventionRequests": 0,
+        "substantiveDeliverables": 0,
+        "duplicateDispatches": 0,
+        "additionalCashSpendInitiated": 0,
+        "actualBillingSavings": "UNKNOWN"
+      },
+      "watchdog": {
+        "dadxTotal": 34,
+        "dadxActive": 30,
+        "dadxDraft": 4,
+        "precision": "EXACT",
+        "checkout": "UNVERIFIED",
+        "commercial": "Existing portfolio installation and native monitoring gaps; no new substantive audit under barrier."
+      },
+      "publicStatus": "GitHub Actions resolved Dec31 00:19Z; Shopify operational. No causal link established.",
+      "proposal": "Existing Engineering/coordinator: adopt bounded exact receipt lookup, lossless indexed private receipt projection and no-replay/CAS tests. Native Docs range lookup has now demonstrated bounded returned text, not original receipt recovery or measured billing benefit. No competing rollout; independent review not obtained.",
+      "rollback": {
+        "baselineBlob": "c04af12091b53e985a667fa9e4e14e22c21b39a3",
+        "baselineRevision": 403,
+        "scope": "Only exact own health entry; preserve concurrent records and claims."
       }
     }
   ]
