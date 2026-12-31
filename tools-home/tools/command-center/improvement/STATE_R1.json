@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 409,
+  "revision": 410,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -15846,6 +15846,106 @@
         "baselineBlob": "b0747593670c16177751b6a3e6ab77ef320a7205",
         "baselineRevision": 408,
         "scope": "Remove only exact own checkpoint after fresh CAS if correction needed; preserve concurrent history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261231-171850",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-31T17:18:50Z",
+      "evidenceRef": "Native run 87e5c52f-497c-8329-beb0-9a88b2fe9521; GitHub source reads, five Calendar domain queries and exact resources occurrence read, native automation history, Shopify Admin total, bounded Docs lookup attempt.",
+      "scope": "Own private health checkpoint only; no board writer, no new claim, no dispatch or rollout.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsLibraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "actualUse": "GitHub canonical source fallback; live public board read inaccessible. Preserved no replay, exact current release review, paused Distribution, platform/stops; no media method completion, no raw SHA256 recomputation or independent acceptance claim."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "latestElapsedResourceSlot": "2026-12-31T16:23:26Z",
+        "nextResourceSlot": "2026-12-31T17:23:26Z",
+        "latestElapsedRecoverySlot": "2026-12-31T17:17:58Z",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261231",
+        "ownEtag": "\"3594233534592702\"",
+        "domainsScanned": 5,
+        "eventsLocated": 9,
+        "coverageLimit": "Current local day only; no cursor advance. Original resources and recovery RECONCILE confirmed on unchanged state blob. Other four barriers carried forward from last checkpoint, not individually extracted in this run.",
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "coordinator": {
+        "lastNativeRunId": "b42a7e79-6f1c-8321-a377-f4389ec3338a",
+        "completedAt": "2026-12-31T14:06:38.706799Z",
+        "enabled": true,
+        "reasonNoDispatch": "Original recovery RECONCILE and prior COMPLETE_INLINE reservation; no replay. Coordinator acknowledgment pending."
+      },
+      "distribution": {
+        "enabled": false,
+        "lastNativeRunId": "579aa9a2-5148-832c-ab66-aeddf0f06225",
+        "completedAt": "2026-12-31T14:38:46.694734Z"
+      },
+      "engineering": {
+        "lastNativeRunId": "fc3e8e23-587c-8326-aa78-f2f2b1928444",
+        "completedAt": "2026-12-31T16:34:45.049852Z",
+        "reportedBarriers": 6,
+        "independentRepairCandidate": "UNAVAILABLE"
+      },
+      "privateCheckpoint": {
+        "boundedLookup": "Docs exact original resource claim marker returned HTTP429 RESOURCE_EXHAUSTED, per-project read quota. No retry.",
+        "originalEffectJournal": "UNVERIFIED"
+      },
+      "metrics": {
+        "resourceCompleted": 24,
+        "resourceMeanMinutes": 3.313295833333333,
+        "engineeringCompleted": 25,
+        "engineeringMeanMinutes": 3.5270766666666664,
+        "distributionCompleted": 25,
+        "distributionMeanMinutes": 3.584412,
+        "calendarFullStateReads": 2,
+        "calendarFullStateChars": 3940308,
+        "duplicateFullStateReads": 1,
+        "avoidableDiagnostic": "Initial oversized batch truncated and required repeated full Calendar state. Repeated improvement state, policy/registry reads and unsolicited Shopify catalog widget also added avoidable overhead; no actual cost exposed. Compact first-pass projections are the recommended fix.",
+        "ownerInterventionsRequested": 0,
+        "incrementalCashInitiated": 0,
+        "actualCreditSavings": "UNKNOWN",
+        "substantiveDeliverablesThisRun": 0
+      },
+      "dadx": {
+        "total": 34,
+        "precision": "EXACT",
+        "completePage": true,
+        "priorActive": 30,
+        "priorDraft": 4,
+        "statusSplitRefreshed": false,
+        "checkoutReadiness": "UNVERIFIED_CURRENT"
+      },
+      "commercial": {
+        "milestonesBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "nativeMonitoring": "INCOMPLETE"
+      },
+      "publicStatus": "Shopify status operational; GitHub status operational with separate Actions runner start-delay investigation listed. No local causation established.",
+      "nextImprovement": "Existing coordinator/Engineering: reconcile original effects and restore authenticated community engagement, preserve Distribution pause. Existing compact receipt index and finalization guard proposal: independently review lossless reconstruction, exact CAS and replay regression, compare returned chars and elapsed times; no competing rollout. Avoid oversized first-pass model output.",
+      "providerEffects": {
+        "newDispatch": 0,
+        "publish": 0,
+        "spend": 0,
+        "configurationChange": 0
+      },
+      "rollback": {
+        "baselineBlob": "59ce42dfd7c43536ac1e2b4a5598c56b8c180481",
+        "baselineRevision": 409,
+        "scope": "Remove only this exact own checkpoint with fresh CAS if correction required; retain concurrent history."
       }
     }
   ]
