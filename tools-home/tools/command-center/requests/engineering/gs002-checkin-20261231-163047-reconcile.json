@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261231-163047-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual Dec31 bounded recovery. Native own run fc3e8e23-587c-8326-aa78-f2f2b1928444 in_progress, started16:30:46.419201Z. Registry ACTIVE f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README45fb83ccb2a450493e40ef4bb923e3906172db58, STATE a8e6544848f3a55ab478100557cdf9d1b7beca0c rev2112. Five mapped domain scans from earliest domain action cursor/baseline through16:30:47Z, seven-day chunks, all pages exhausted: 149 distinct mapped noncancelled event instances (55 command,57 production,15 commerce,3 distribution,19 storage), zero engine/action/runner JSON mismatches; sharing ACL not independently reread. Engineering current container be1be9bdf9ab4db8af9023c549e35fb2_20261231 etag3594233528139198, elapsed16:27Z slot ineligible for new claim due original RECONCILE barrier. Coordinator native peek enabled, last completed14:06:38.706799Z; coordinator barrier retained, no dispatch. MATERIAL: Distribution pause notice distribution-pause-notice-20261231-143413 confirmed by independent native peek enabled=false/status=paused, last completed14:38:46.694734Z; original Dec29 08:37Z RUNNING claim unchanged. Do not restart or replace; original native run absent from returned 25-entry history, has_more=true, no negative inference. Canonical live Command read commit c9321f1c3596a2b757f0fb67ae0212260a6789eb PUSH53000170956/job164104133907 matched request path, rev01663f003bf2ba80000000338214c31; exact instructions equal canonical blob d6c86b1c2d77997f18e882a1bd1adde2851728e7; observed policy SHA256 46fd1c6a1b80e72e56934c0cff30b7197c9b2e04bfb7ee6e18d51372a0ee818b. Own previous saved lastCheckin15:31:06.805Z observed. Current catalog and four methods read; applied exact source/receipt distinction, no replay and Dec30 chat-or-email release approval with separate outgoing email reviews. Improvement registry f11997c01def694fb540e6836c79e28433711e60, state59ce42dfd7c43536ac1e2b4a5598c56b8c180481 activeChange=null; no reviewed engineering candidate. Shared private operations Doc read; no claim of original journal reconciliation. Earlier engineering response gs002-community-capability-20261230-223026 remains routed, foreground replies not replayed. No external provider writes, schedule changes, code changes, spend or release. Routine repeated scans consume effort without resolving barriers; bounded cursor-based retrieval used, savings unmeasured. No further legacy substantive work.",
+    "blockers": "Six action-wide RUNNING/RECONCILE barriers, including own original claim gs002-calendar-20261216-232700-recovery; original claim/native effect journal not reconciled. Distribution now independently confirmed paused; exact original same-claim closure remains pending. No independently reviewed repair candidate.",
+    "nextAction": "Original owners reconcile original effect/no-effect evidence and exact native/provider receipts under same claim. Preserve Distribution pause, do not dispatch blocked coordinator or repeat uncertain effects. Commander supplies an exact independently reviewed repair candidate; no owner decision requested."
+  }
+}
