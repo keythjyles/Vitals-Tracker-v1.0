@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 407,
+  "revision": 408,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -15641,6 +15641,100 @@
         "checkoutReadiness": "UNVERIFIED"
       },
       "nextImprovement": "Existing Engineering/Coordinator: compact indexed receipt retrieval with first-fetch bounded projections; reconcile original effects before dispatch; independent exact-output review and measured reduction before rollout.",
+      "providerEffects": {
+        "newDispatch": 0,
+        "publish": 0,
+        "spend": 0,
+        "configurationChange": 0
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261231-151851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-31T15:18:52Z",
+      "evidenceRef": "native run cdba8ccd-3b80-8329-8178-0f14fbba66c3; Calendar verified live instances and GitHub blobs; Shopify exact count; private bounded lookup",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "scope": "Private-checkpoint worker only, sanitized recovery health; no board writer, no new Calendar claim or dispatch.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsLibraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "guideBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "actualUse": "Observed current GitHub policy and method excerpts; no release, preserve stops; no board hash or exact full-method adoption asserted."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "latestElapsedResourceSlot": "2026-12-31T14:23:26Z",
+        "nextResourceSlot": "2026-12-31T15:23:26Z",
+        "latestElapsedRecoverySlot": "2026-12-31T15:17:58Z",
+        "domainsScanned": 5,
+        "eventsLocated": 8,
+        "coverageLimit": "Bounded local day only; no cursor advance. Unchanged state blob matches prior six barriers.",
+        "unresolvedClaimIds": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "coordinator": {
+        "lastNativeRunId": "b42a7e79-6f1c-8321-a377-f4389ec3338a",
+        "completedAt": "2026-12-31T14:06:38.706799Z",
+        "status": "completed",
+        "reasonNoDispatch": "Original unresolved recovery/effect reservation; no new slot or replay. Latest result acknowledged prior checkpoint, current acknowledgment unverified."
+      },
+      "distribution": {
+        "lastNativeRunId": "579aa9a2-5148-832c-ab66-aeddf0f06225",
+        "completedAt": "2026-12-31T14:38:46.694734Z",
+        "enabled": false,
+        "materialChange": "Native task disabled; latest run explicitly reports self-pause due to unavailable authenticated FB/IG engagement and unresolved Dec29 execution record. Preserve pause. No new replies/likes/invites verified; previous owner-facing report states 11 prior replies, backlog unquantified. Coordinator notification delivery pending."
+      },
+      "engineering": {
+        "lastNativeRunId": "70b5664a-9654-8326-b9ca-cd04ff6b963a",
+        "completedAt": "2026-12-31T14:30:37.657318Z",
+        "latest": "Six barriers; independent repair candidate unavailable; current checkpoint awaits Command acceptance."
+      },
+      "privateCheckpoint": {
+        "boundedLookup": "Exact prior claim paragraph retrieved after previous quota error; 3891-character paragraph; earlier checkpoint explicitly lacks complete original effect journal. No replay.",
+        "originalEffectJournal": "UNVERIFIED"
+      },
+      "metrics": {
+        "resourceCompleted": 24,
+        "resourceMeanMinutes": 3.3853097222222215,
+        "engineeringCompleted": 25,
+        "engineeringMeanMinutes": 3.533492,
+        "distributionCompleted": 25,
+        "distributionMeanMinutes": 3.584412,
+        "calendarFullStateReads": 1,
+        "calendarFullStateChars": 3940308,
+        "duplicateFullStateReads": 0,
+        "improvementStateReadsBeforeWrite": 3,
+        "avoidableDiagnostic": "First multi-file result overfilled output; needed narrower projections and fresh CAS read. No duplicate Calendar full read; avoid large batching. Actual billed savings unknown.",
+        "ownerInterventionsRequested": 0,
+        "incrementalCashInitiated": 0,
+        "actualCreditSavings": "UNKNOWN"
+      },
+      "dadx": {
+        "active": 30,
+        "draft": 4,
+        "total": 34,
+        "completePage": true,
+        "checkoutReadiness": "UNVERIFIED"
+      },
+      "nextImprovement": "Coordinator/Engineering priority: recover authenticated engagement with exact original receipt and preserve paused Distribution; existing indexed ledger and finalization guard proposal remains efficiency priority. No competing rollout or automatic restart; independent review required.",
       "providerEffects": {
         "newDispatch": 0,
         "publish": 0,
