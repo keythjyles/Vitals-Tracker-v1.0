@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 406,
+  "revision": 407,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -15551,6 +15551,101 @@
         "baselineBlob": "dd24c6a5f81d6644451bb34a8516b749fd55043f",
         "baselineRevision": 405,
         "scope": "Correct only this health entry with fresh CAS and authorized reconciliation; preserve all concurrent changes and claims."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20261231T141850Z",
+      "reference": "GS-RESOURCE-RECOVERY-20261231T141850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "actorAutomationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "46440171-96e8-8329-a166-34e857c2b09b",
+      "at": "2026-12-31T14:18:51Z",
+      "evidenceRef": "Connected GitHub exact state and current policy, native Calendar events, native task run history and Shopify product readback",
+      "boardWriter": false,
+      "result": "BOUNDED_RECOVERY_ONLY",
+      "policyObserved": {
+        "policyBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "libraryVersion": "1.1.0",
+        "methodsReadmeBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "actualUse": "Canonical GitHub source; chat-or-email exact owner release decision, no retry, no board writer or media use."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "latestElapsedResourceSlot": "2026-12-31T13:23:26Z",
+        "nextResourceSlot": "2026-12-31T14:23:26Z",
+        "latestElapsedRecoverySlot": "2026-12-31T14:17:58Z",
+        "domainsScanned": 5,
+        "eventsLocated": 8,
+        "fullExactContracts": 2,
+        "coverageLimit": "Current local day bounded recovery only; no historical cursor advance.",
+        "unresolvedClaimIds": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "coordinator": {
+        "lastNativeRunId": "b42a7e79-6f1c-8321-a377-f4389ec3338a",
+        "completedAt": "2026-12-31T14:06:38.706799Z",
+        "status": "completed",
+        "materialChange": "Coordinator native execution resumed; checkpoint reported at 08:05 CT. Original action-wide effect barrier still unchanged.",
+        "reasonNoDispatch": "Coordinator recently completed; unresolved original receipt, no duplicate invocation.",
+        "routing": "Existing sanitized health ledger; acknowledgment of this entry unverified."
+      },
+      "engineering": {
+        "lastNativeRunId": "70714188-c7d8-8326-8de5-fa0b04fdd3ed",
+        "completedAt": "2026-12-31T13:25:33.939580Z"
+      },
+      "distribution": {
+        "lastNativeRunId": "88e7cef5-92f0-832c-8622-28ff3ca2f21d",
+        "completedAt": "2026-12-31T13:42:47.085191Z",
+        "latest": "No new engagement verified; authenticated controls and original receipt remain blocked."
+      },
+      "privateCheckpoint": {
+        "boundedLookup": "Google Docs HTTP 429 read quota; no full document retrieval or retry; prior original effect journal remains unverified.",
+        "originalEffectJournal": "UNVERIFIED"
+      },
+      "metrics": {
+        "resourceCompleted": 24,
+        "resourceMeanMinutes": 3.412150694444444,
+        "engineeringCompleted": 25,
+        "engineeringMeanMinutes": 3.5340753333333326,
+        "distributionCompleted": 25,
+        "distributionMeanMinutes": 3.5501933333333335,
+        "calendarFullStateReads": 2,
+        "calendarFullStateChars": 7880616,
+        "duplicateFullStateReads": 1,
+        "avoidableDiagnostic": "Line-limited fetch returned full minified state; initial batched diagnostic truncated, forced second fetch. Use compact parse on first fetch or reviewed indexed receipt route.",
+        "ownerInterventionsRequested": 0,
+        "incrementalCashInitiated": 0,
+        "actualCreditSavings": "UNKNOWN"
+      },
+      "dadx": {
+        "active": 30,
+        "draft": 4,
+        "total": 34,
+        "completePage": true,
+        "checkoutReadiness": "UNVERIFIED"
+      },
+      "nextImprovement": "Existing Engineering/Coordinator: compact indexed receipt retrieval with first-fetch bounded projections; reconcile original effects before dispatch; independent exact-output review and measured reduction before rollout.",
+      "providerEffects": {
+        "newDispatch": 0,
+        "publish": 0,
+        "spend": 0,
+        "configurationChange": 0
       }
     }
   ]
