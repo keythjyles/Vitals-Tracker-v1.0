@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_b88fcf6b34388191a53721a624c7ea7b",
+  "sessionId": "GS-A5-20261130T174621000Z-N8Q4K7V2",
+  "event": {
+    "id": "gs05-checkin-20261231-144752",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Dec31 actual bounded recovery. Command matching PUSH read commit e3f7f23d708f2718798cfc5b87f2ba9ffce03348 job164052643513 rev01663ef1dfa11970000000338214c31, authority COMMAND; policy SHA256 46fd1c6a1b80e72e56934c0cff30b7197c9b2e04bfb7ee6e18d51372a0ee818b observed14:48:25.299Z, current operating blob d6c86b1c2d77997f18e882a1bd1adde2851728e7, catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514 and current methods read. Previous saved own lastCheckin13:51:08.305Z verified. ACTIVE Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, ledger a8e6544848f3a55ab478100557cdf9d1b7beca0c revision2112 unchanged; campaigns scan Dec29 06:47Z to Dec31 14:47:52Z returned three registered private instances no next page; latest due14:47Z, exact confirmed Dec31 instance etag3594233525727486 matches runner and cadence. No durable new claim, no cursor advance or provider effects. Prior saved unchanged transport failure not retried. Recovery current confirmed instance, coordinator enabled, latest completed native run b42a7e79-6f1c-8321-a377-f4389ec3338a at14:06:38.706799Z; original Dec16 03:17:58Z RECONCILE persists; no dispatch. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581 registry f11997c01def694fb540e6836c79e28433711e60 state b46050c57e6c23b8341d697b40f32c467630d48e activeChange null, zero production reviews bound to this session. Shared operations native text read succeeded; original recovery effect receipt not established by this read. Main intake guide 78cccf3cf075be394ae96f183c22c1dda2b9cb41 unchanged IG/TT contract. Actual policy use: chat or email exact approval, no ads/spend, FB/IG scope, no claim bypass, preserve source and uncertainty. Self-evaluation: first multi-file projection truncated, required repeated full ledger reads (3940308 chars each); reduce next execution to one compact projection, obtain only needed state fields and exact receipt evidence; engineering indexed lossless CAS candidate needs independent review. No credits savings claimed. No provider analytics queries, spend, publication, schedule or configuration change.",
+    "blockers": "Unchanged previously reproduced ledger write transport; fresh durable CAS claim unavailable. FB/IG intake contract/actual private ingestion unverified. Original recovery effect journal unverified.",
+    "nextAction": "Existing Engineering/GS00 reconcile original effect receipts and independently review lossless ledger transport and FB/IG intake correction. Require actual CAS claim and private ingestion readback before substantive execution; no historical requery or dispatch."
+  }
+}
