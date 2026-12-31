@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 410,
+  "revision": 411,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -15945,6 +15945,119 @@
       "rollback": {
         "baselineBlob": "59ce42dfd7c43536ac1e2b4a5598c56b8c180481",
         "baselineRevision": 409,
+        "scope": "Remove only this exact own checkpoint with fresh CAS if correction required; retain concurrent history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20261231-181906",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2026-12-31T18:19:06Z",
+      "evidenceRef": "Native run 0607caa8-ad3c-8329-82ef-547d9e358da4; fresh GitHub source reads, live five-domain Calendar query and exact resource event, native run histories, bounded Docs exact lookup, Shopify Admin count and public status.",
+      "scope": "Own private health checkpoint only; no board writer, no dispatch, no new claim or rollout.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsLibraryVersion": "1.1.0",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "actualUse": "Enforced action-wide no-replay, preserved paused Distribution, exact current release review and owner stops. Current Dec30 Command policy accepts exact in-chat approval as alternative to email for releases only; no release attempted. Live public board inaccessible; GitHub fallback, blob hashes observed, raw SHA256 not recalculated. No media method completion or independent review claimed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "latestElapsedResourceSlot": "2026-12-31T17:23:26Z",
+        "nextResourceSlot": "2026-12-31T18:23:26Z",
+        "latestElapsedRecoverySlot": "2026-12-31T18:17:58Z",
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261231",
+        "ownEtag": "\"3594233534592702\"",
+        "domainsScanned": 5,
+        "registeredMarkerMatches": 181,
+        "invalidEngineOrCancelled": 0,
+        "coverageLimit": "Five domain searches Dec13 UTC to check time; alternative search returned descriptions, all pages complete. Exact current resource event verified. Not a full semantic comparison of all instance fields, no cursor advance.",
+        "unresolved": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-claim-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "coordinator": {
+        "lastNativeRunId": "b42a7e79-6f1c-8321-a377-f4389ec3338a",
+        "completedAt": "2026-12-31T14:06:38.706799Z",
+        "enabled": true,
+        "reasonNoDispatch": "Original recovery RECONCILE persists. Prior coordinator result acknowledges six barriers; this entry not yet acknowledged."
+      },
+      "distribution": {
+        "enabled": false,
+        "lastNativeRunId": "579aa9a2-5148-832c-ab66-aeddf0f06225",
+        "completedAt": "2026-12-31T14:38:46.694734Z",
+        "engagement": "No new replies/likes/invites in last result; native controls unavailable."
+      },
+      "engineering": {
+        "lastNativeRunId": "4ba35991-40a8-8326-9e35-8dde99eee2e1",
+        "completedAt": "2026-12-31T17:30:16.030098Z",
+        "reportedBarriers": 6,
+        "independentRepairCandidate": "UNAVAILABLE"
+      },
+      "privateCheckpoint": {
+        "boundedLookup": "Docs access recovered; exact original resource claim marker not found. No effect journal established.",
+        "originalEffectJournal": "UNVERIFIED"
+      },
+      "metrics": {
+        "resourceCompleted": 24,
+        "resourceMeanMinutes": 3.298815972222222,
+        "engineeringCompleted": 25,
+        "engineeringMeanMinutes": 3.4980106666666666,
+        "distributionCompleted": 25,
+        "distributionMeanMinutes": 3.584412,
+        "calendarFullStateReads": 2,
+        "calendarFullStateChars": 3940308,
+        "duplicateFullStateReads": 1,
+        "avoidableDiagnostic": "Initial registry and note projection exceeded output limit, required re-read. Alternate Calendar search needed to obtain descriptions. Shopify catalog UI unnecessarily surfaced for simple count. Repeated improvement state required for fresh CAS; actual credits unknown. Proposed bounded projection by exact keys on first read; no competing rollout.",
+        "ownerInterventionsRequested": 0,
+        "incrementalCashInitiated": 0,
+        "actualCreditSavings": "UNKNOWN",
+        "substantiveDeliverablesThisRun": 0
+      },
+      "dadx": {
+        "total": 34,
+        "precision": "EXACT",
+        "completePage": true,
+        "priorActive": 30,
+        "priorDraft": 4,
+        "statusSplitRefreshed": false,
+        "checkoutReadiness": "UNVERIFIED_CURRENT",
+        "milestonesBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "escalations": "Existing records retained; no repeat."
+      },
+      "commercial": {
+        "milestonesBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "qualifiedPrior": 34,
+        "nativeMonitoring": "INCOMPLETE"
+      },
+      "publicStatus": "GitHub Actions runner delays resolved Dec31 00:19 UTC; GitHub and Shopify report operational. No local causation established.",
+      "nextImprovement": "Existing coordinator/Engineering: reconcile original execution effect records and restore authenticated community engagement; preserve Distribution pause. Compact receipt index and exact finalization guard candidate requires independent review, lossless reconstruction, CAS and no-replay regression. Measure actual retrieved characters and elapsed time; no competing rollout.",
+      "providerEffects": {
+        "newDispatch": 0,
+        "publish": 0,
+        "spend": 0,
+        "configurationChange": 0
+      },
+      "rollback": {
+        "baselineBlob": "8f5b4c30e25617c6625eecbc9d29620a0eba8031",
+        "baselineRevision": 410,
         "scope": "Remove only this exact own checkpoint with fresh CAS if correction required; retain concurrent history."
       }
     }
