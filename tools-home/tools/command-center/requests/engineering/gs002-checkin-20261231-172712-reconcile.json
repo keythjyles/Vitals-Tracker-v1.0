@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20261231-172712-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual Dec31 bounded recovery; own native run 4ba35991-40a8-8326-9e35-8dde99eee2e1 in_progress started17:27:11.421092Z. Registry ACTIVE f94a5f8303f260711a4ed5bab1b7ab037054bfbd; README45fb83ccb2a450493e40ef4bb923e3906172db58; state a8e6544848f3a55ab478100557cdf9d1b7beca0c rev2112. Five domain scans from earliest domain cursor/baseline to17:27:12Z in seven-day chunks, all pages exhausted: 153 distinct registered instances (59 command,57 production,15 commerce,3 distribution,19 storage), no registered JSON mismatches/cancellations; ACL not independently reread. Elapsed engineering17:27 slot blocked by original RECONCILE claim; no new claim/dispatch. Coordinator enabled last completed14:06:38Z; Distribution independently remains paused, last completed14:38:46Z, original claim not resolved. Live Command via exact read commit bb44a90ab469f3112db7f480465d79579f0ee802 push53008445876 job164132037472 matched request path; instructions exactly equal canonical blob d6c86b1c2d77997f18e882a1bd1adde2851728e7, policy SHA256 46fd1c6a1b80e72e56934c0cff30b7197c9b2e04bfb7ee6e18d51372a0ee818b. Prior checkin commit03d7dcc5c09e67bba3e0a2eb630e1ebc8e795962 push53000527989 job164105391717 persisted/readbackVerified true; board lastCheckin16:34:39.909Z. Current catalog read and applied exact receipt distinction, no replay, Dec30 exact chat-or-email approval, separate outgoing email review. Improvement state8f5b4c30e25617c6625eecbc9d29620a0eba8031 rev410 activeChange=null; no reviewed candidate. Private shared operations Doc read returned transient HTTP429; no original effect journal evidence. Self-review: accidental oversized string-key projection produced excessive output; corrected with typed compact projection; repeated scans still required by current recovery contract; credit savings unmeasured. No substantive engineering, provider effect, deployment, spending, or schedule change.",
+    "blockers": "Six existing action-wide RUNNING/RECONCILE barriers; original engineering claim gs002-calendar-20261216-232700-recovery lacks exact effect/no-effect journal and native correlation. Private Docs read transient quota failure. No active independently reviewed engineering repair candidate.",
+    "nextAction": "Reconcile original receipts under same claim when available; preserve paused Distribution, coordinator barrier and all holds. No replacement dispatch, replay or new repair without exact reviewed candidate. No owner decision requested."
+  }
+}
