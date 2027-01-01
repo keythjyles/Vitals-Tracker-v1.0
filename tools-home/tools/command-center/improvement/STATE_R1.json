@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 438,
+  "revision": 439,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18537,6 +18537,95 @@
         "baselineBlob": "4ba174be6c2aea096ab2759b208ca986592e6661",
         "baselineRevision": 437,
         "scope": "Correct or remove only exact keyed observation using fresh CAS; retain all concurrent records and history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-221851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "eef50b98-bfa8-832f-a886-61d2e1151d3d",
+      "at": "2027-01-01T22:18:51Z",
+      "scope": "Bounded recovery/watchdog read only; private checkpoint for existing coordinator; no board writer or new claim.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "methodsReadmeBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "actualUse": "Observed source blobs via GitHub fallback; public board inaccessible; full SHA256 not recomputed, some document output truncated. Applied exact-claim no-replay guard; preserved current chat-or-email release approval and separate email review. No media method completion or independent acceptance claimed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T21:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T22:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "stateBasis": "Fresh state projection confirms original unresolved claim. No claim or dispatch. Current coordinator recovery ownership not cleared; no replay of prior terminal inline invocation.",
+        "scan": {
+          "from": "2027-01-01T21:18:51Z",
+          "through": "2027-01-01T22:18:51Z",
+          "domains": 5,
+          "pages": 5,
+          "ownDirectFullContractMatches": 1,
+          "coverage": "Bounded Calendar searches plus exact own event read; all-action verification not claimed."
+        },
+        "receiptSearch": "Targeted Google Docs exact claim reference at 1259604–1259640 confirmed; not original effect receipt. No retry."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "result": "Enabled, last completion 491m21s before observation; no verified recovery receipt or new dispatch."
+      },
+      "engineering": {
+        "lastNativeRunId": "03b71f9e-0704-832c-9471-032cad097008",
+        "completedAt": "2027-01-01T21:29:50.884429Z",
+        "result": "Six barriers unchanged; engineering reported 3.94M redundant characters, permanent repair unverified. Existing checkpoint 587f8373ace3d57459945f56ed2d109bf473f55f."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Fresh exact Shopify Admin count 34 total, 30 active, 4 draft. Historical ledger records order-free route reaching payment methods Dec14; funding and full payment/fulfillment not verified. No mutation.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "Same ledger blob; existing M4 L2 board delivery verified historically, recipient acceptance unobserved; no duplicate escalation or outreach."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4326.415,
+        "averageMinutes": 3.0044548611111113,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "First combined retrieval emitted large registry and truncated output (36,127 reported tokens); second full STATE fetch necessary to extract omitted claim details. Regression against previous single-read checkpoint. Projection within first call is recommended; no additional full calendar state fetch.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ operational",
+        "shopify": "https://www.shopifystatus.com/ operational"
+      },
+      "capability": "No authenticated Gemini browser controls among exposed tools; no sign-in or dispatch attempted. No live Command board read.",
+      "proposal": {
+        "priority": "Existing Engineering/coordinator independently review compact first-fetch state projection, prevent duplicate full retrieval, reconcile exact missing claim effect receipt and restore real coordinator execution. No competing rollout; target zero duplicate full reads without losing claim/stop evidence.",
+        "changeStarted": false,
+        "actualBenefit": "No new benefit established. Last 24 checks 72.1069 minutes vs prior 71.3881; 3.94M redundant source characters this run; billed cost unknown."
+      },
+      "rollback": {
+        "baselineBlob": "b3b0fc39bde2c43886032ca5e0e7926079cac273",
+        "baselineRevision": 438,
+        "scope": "Correct only this keyed private observation with fresh CAS; preserve all concurrent records and history."
       }
     }
   ]
