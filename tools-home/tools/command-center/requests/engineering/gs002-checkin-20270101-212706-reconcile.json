@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_7ebde98803f48191b502df06cf696bd9",
+  "sessionId": "GS-A2-20261130T183136000Z-V7M2Q9K4",
+  "event": {
+    "id": "gs002-checkin-20270101-212706-reconcile",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Jan 1 bounded recovery, actual current Command read verified via exact read request commit 018b4c9280f3850838e3b07eb94293633acda715, PUSH board-delivery 164752051017, rev 01664084a1c8b200000000338214c31. Prior checkin persisted/readbackVerified from job 164729697146. Current board policy SHA256 46fd1c6a1b80e72e56934c0cff30b7197c9b2e04bfb7ee6e18d51372a0ee818b and catalog hash as methodContext; fetched current policy blob d6c86b1c2d77997f18e882a1bd1adde2851728e7, current delivery/thumbnail/narration documents and relevant policy, not full section-level review. Calendar registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state a8e6544848f3a55ab478100557cdf9d1b7beca0c rev2112. Five private domain current-day bounded search returned 8 instances, no more pages; own exact engineering daily container confirmed private, etag 3594233528139198, latest elapsed slot 2027-01-01T21:27:00Z. Not a complete historical scan; no cursor advancement. Six action-wide barriers unchanged including engineering original RECONCILE claim gs002-calendar-20261216-232700-recovery. Coordinator enabled last completed 14:07:29Z, original recovery barrier prevents invocation. Distribution disabled. Improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60, state b3b0fc39bde2c43886032ca5e0e7926079cac273 revision438 activeChange null. No exact independently reviewed repair established. Shared operations document read and historical recovery references located, not original effect receipt. Applied no-replay, no claim/dispatch, no spend, no releases, no deployment. Efficiency defect reproduced: duplicate Calendar full state fetch (3,940,308 extra chars), first output truncation, and Object.keys applied to instructions string causing oversized diagnostics. Corrective rule: project typed fields in one invocation, never enumerate string indices; cap emitted summaries, use bounded live window with explicit coverage, fresh full state only when needed for authorized write. Credit savings unmeasured; no permanent repair claimed.",
+    "blockers": "Original effect journals/receipts not reconciled, no exact independently reviewed repair candidate. Full historical coverage and complete policy review not established in this bounded run.",
+    "nextAction": "Existing authorized actors reconcile original effect journals and obtain independently reviewed exact candidate; preserve original claim and all stops. Use compact typed projection on next read; no repeated full read absent changed evidence or authorized CAS write."
+  }
+}
