@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 428,
+  "revision": 429,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -17676,6 +17676,85 @@
         "baselineBlob": "2aa2ec1020f5a38285b24375ecb5109b0d0c56ca",
         "baselineRevision": 427,
         "scope": "Remove/correct exact keyed appended private observation only with fresh CAS; preserve concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-121850",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "144aaf0e-fdbc-8333-bb88-260fcbb4e040",
+      "at": "2027-01-01T12:18:50Z",
+      "scope": "Bounded read-only health/recovery and watchdog; own private checkpoint only, no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "actualUse": "Source fallback: live public board inaccessible; current source files fetched, applied action-wide uncertainty barrier and current Dec30 direct-chat OR email release approval (separate outgoing email review retained). Blob IDs not raw SHA256; no claim of full method adoption/independent media verification."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T11:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T12:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "receiptSearch": "Same exact state blob as previous checkpoint; original claim retained. Fresh private Docs read (1,533,293 chars) returned later recovery observations, not original complete effect journal. Own/recovery exact live instance contracts read and confirmed, today's two-domain bounded scan complete; no full cursor-to-now scan, no cursor advancement, no repeat claim or provider action."
+      },
+      "coordinator": {
+        "lastNativeRunId": "1b7723a4-d148-832d-b422-8ad3c46d6c09",
+        "completedAt": "2027-01-01T02:08:44.976018Z",
+        "route": "Existing private checkpoint only; native completion stale ~10h10m, unchanged from prior run; prior inline-return barrier retained; no dispatch without reconciliation and reservation. No actual coordinator acceptance observed."
+      },
+      "engineering": {
+        "lastNativeRunId": "43dee1bb-48e0-8330-8ec6-f5d6ddf5dc21",
+        "completedAt": "2027-01-01T11:33:12.379731Z",
+        "result": "Native report: 158 Calendar instances validated, six unresolved barriers; oversized diagnostic output locally corrected, independent repair acceptance pending. Checkpoint ac5d0d333d42506906b946566a8fc829449cd0fc. Distribution paused."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "dadx": "Fresh Shopify Admin productsCount EXACT active30 draft4; correct store. Prior ledger records 30 available public listings and order-free path to payment methods Dec14; present checkout/payment/funding/fulfillment not verified. Existing escalations preserved.",
+        "commercial": "34 qualified prospects in saved ledger; native monitoring coverage incomplete; no new outreach or mail poll in blocked resource slot."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4386.298,
+        "averageMinutes": 3.0460402777777777,
+        "calendarFullReads": 1,
+        "calendarFullReadChars": 3940308,
+        "avoidableCalendarRepeatChars": 0,
+        "privateDocsReadChars": 1533293,
+        "defect": "Single Calendar state fetch this run vs two previous; compact projection retained same exact state blob. Combined tool output initially truncated; repeated smaller policy/registry reads and repeated improvement state reads remain avoidable overhead. No durable targeted state retrieval fix.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "All systems operational (githubstatus.com)",
+        "shopify": "All systems operational (shopifystatus.com)"
+      },
+      "proposal": {
+        "priority": "Existing Engineering: independently review bounded exact claim projection and active/history split; preserve original receipt recovery as priority; eliminate redundant full ledger and register retrieval; do not launch competing rollout.",
+        "changeStarted": false,
+        "actualBenefit": "One full Calendar fetch vs two in prior checkpoint (3,940,308 fewer characters, 50% reduction for this ledger only). Last 24 completed run durations down 48.558 seconds vs prior sample; causation and actual credit savings unknown."
+      },
+      "rollback": {
+        "baselineBlob": "4e1ca9c83ebc9e936995f52416ed53602aae14df",
+        "baselineRevision": 428,
+        "scope": "Remove/correct exact keyed appended private observation only using fresh CAS; preserve concurrent records."
       }
     }
   ]
