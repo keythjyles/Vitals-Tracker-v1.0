@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 426,
+  "revision": 427,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -17513,6 +17513,91 @@
         "baselineBlob": "9097dc75f758f6158534fb414515228e6724a5d3",
         "baselineRevision": 425,
         "scope": "Correct/remove only exact keyed appended health observation under fresh CAS; preserve concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-101851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "0f1fee40-3e30-8333-b143-6d68314d6f82",
+      "at": "2027-01-01T10:18:51Z",
+      "scope": "Bounded health and original receipt reconciliation only; no board writer or new claim.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "releaseSupplementBlob": "bcac3b7d5508c60c7e55290323b45ee717d59da5",
+        "actualUse": "Git source retrieval and bounded projections; observed Dec30 chat or verified-email release approval replaces older email-only release approval while separate outgoing email review stays. Enforced original resource claim barrier; no release, new dispatch or method delivery claim. Live board endpoint inaccessible; Git blob IDs not raw SHA256."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T09:23:26Z",
+        "nextResourceSlot": "2027-01-01T10:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T10:17:58Z",
+        "domainsScanned": 5,
+        "returnedInstances": 155,
+        "coverageLimit": "No next page returned; domain cursor windows used, not exhaustive all-action baseline; own/recovery exact contracts visible, no cursor advance.",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "receiptSearch": "Targeted native Doc exact original run ID found at index1259685, revision AIABs5_PH6PKwEUVfIk9R0YoPS6MwC_cfJJG0-T6zjoB70EqAsb2Rul1KRyKPW9AWYhxK7pMczFR8j9UscTRf_WY4WynCERd5tnC0xiYaXE; paragraph read showed subsequent GS-RESOURCE-RECOVERY-20261214T181851Z, explicitly not original external receipt. No closure/replay."
+      },
+      "coordinator": {
+        "lastNativeRunId": "1b7723a4-d148-832d-b422-8ad3c46d6c09",
+        "completedAt": "2027-01-01T02:08:44.976018Z",
+        "enabled": true,
+        "actualCadence": "08:00 and 20:00 Central",
+        "route": "Existing private checkpoint; coordinator acceptance not observed. Prior native report Distribution paused, 11 previously verified replies, new replies 0 as of that report; no restart. No recovery replay."
+      },
+      "engineering": {
+        "lastNativeRunId": "0f04eb60-7e70-8320-b568-74a1b63b0f14",
+        "completedAt": "2027-01-01T09:34:39.510857Z",
+        "result": "Native completion observed; no latest result body returned; no repair acceptance inferred."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "dadx": "Prior Dec14 ledger 30 active/4 draft, checkout reached payment methods; no purchase or full shipping/payment test, Printify funding unverified. Current product read returned data but count projection failed; do not assert fresh count.",
+        "commercial": "34 saved prospects, M1/M3 native blocked, M2 prepared crop pending, M4 critical monitoring incomplete. No new outreach."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4468.378,
+        "averageMinutes": 3.1030402777777777,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "First projection was too large and truncated; repeat full read required for exact claim. Shared Operations full JSON 2159120 chars; targeted exact match and paragraph lookup succeeded without repeating full retrieval. No permanent repair.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "All systems operational",
+        "shopify": "All systems operational"
+      },
+      "proposal": {
+        "priority": "Existing Engineering and coordinator: use exact targeted private receipt lookup first; return only own relevant Calendar projection in one retrieval, preserve full state and receipts. Independent review for durable active/history split; no competing rollout.",
+        "changeStarted": false,
+        "actualBenefit": "24 completed run total 4468.378s vs prior 4507.562s, -39.184s; cause unestablished. Targeted original ID search and paragraph read succeeded but returned subsequent recovery only. Repeated Calendar 3.94M char retrieval; actual credits unknown."
+      },
+      "rollback": {
+        "baselineBlob": "db4fa28ab26f02b02e01f9b985bd872514737cc3",
+        "baselineRevision": 426,
+        "scope": "Correct/remove only exact keyed health entry under fresh CAS, preserving concurrent records."
       }
     }
   ]
