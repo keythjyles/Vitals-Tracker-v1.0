@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 433,
+  "revision": 434,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18095,6 +18095,86 @@
         "baselineBlob": "8baa95999c8bc6663c3bf7dcc318d205d346cead",
         "baselineRevision": 432,
         "scope": "Correct/remove only this exact keyed observation using fresh CAS; preserve all concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-171850",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "3077a0a7-e3b4-8333-9f17-bf2ea11c600c",
+      "at": "2027-01-01T17:18:50Z",
+      "scope": "Bounded recovery/watchdog read only; private checkpoint, no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "actualUse": "GitHub source fallback; public endpoint inaccessible. Observed Git blob hashes, not freshly calculated SHA256. Applied action-wide original uncertainty barrier; no new claim, dispatch, production or release. Current Dec30 chat review alternative noted; no approval inferred."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T16:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T17:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "scan": {
+          "from": "2026-12-12T21:34:25Z",
+          "through": "2027-01-01T17:18:50Z",
+          "domains": 5,
+          "returnedInstances": 190,
+          "pages": 5,
+          "coverage": "All pages returned without continuation; exact own confirmed private instance and JSON read in search result; not independently verified all other semantic contracts. No cursor advancement."
+        },
+        "receiptSearch": "Google Docs quota recovery observed: targeted recovery reference and native run ID located; paragraph read confirms original receipt absent at Dec14 recovery. Current ID match is within recovery record, not original effects journal. Do not replay."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "result": "Last completed run about 191m before observation; previous Resource findings acknowledged in that result. No new coordinator acknowledgment, existing recovery RECONCILE prevents repeat invocation."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Fresh native exact 34 total / 30 active / 4 draft, Basic plan, correct domain. Checkout, saleability and fulfillment not verified. Existing escalations unchanged.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "M1/M3 native access critical; M2 materials prepared native crop pending; no new commercial outreach or verified live portfolio."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4296.45,
+        "averageMinutes": 2.9836458333333336,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "Initial unbounded output projection truncated; repeat full state read. Five Calendar pages retained; targeted Docs reads now succeeded after prior quota error. Shopify initial deprecated field query rejected before execution; corrected read succeeded.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ all operational",
+        "shopify": "https://www.shopifystatus.com/ all operational"
+      },
+      "proposal": {
+        "priority": "Existing coordinator and Engineering recover original effect journal, then enforce a compact single-read Calendar state projection with validated action-wide barriers and cursor/contract regression tests. Preserve uncertainty and all stops; independent review pending.",
+        "changeStarted": false,
+        "actualBenefit": "24 completed-run duration 71.6075 minutes vs previous 72.38; 5-page retrieval maintained. Docs targeted search recovered without full document read. No credit savings or causal improvement attribution established."
+      },
+      "rollback": {
+        "baselineBlob": "406ffab43263c57e60e8e774781d90c82f5cbd73",
+        "baselineRevision": 433,
+        "scope": "Correct/remove only this keyed observation via fresh CAS; preserve concurrent records."
       }
     }
   ]
