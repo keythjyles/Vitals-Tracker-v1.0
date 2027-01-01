@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 439,
+  "revision": 440,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18626,6 +18626,80 @@
         "baselineBlob": "b3b0fc39bde2c43886032ca5e0e7926079cac273",
         "baselineRevision": 438,
         "scope": "Correct only this keyed private observation with fresh CAS; preserve all concurrent records and history."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-231850",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "86ab25d4-b148-832f-bcfc-42a5b3a98f2b",
+      "at": "2027-01-01T23:18:50Z",
+      "scope": "Bounded recovery/watchdog; private checkpoint, no board writer, no new claim.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "methodsReadmeBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cccdaf00adca5",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "actualUse": "Observed GitHub blob versions; content excerpts, combined output truncated. Live board web read inaccessible. Applied no-replay guard and current chat-or-email release policy; no media method completion claimed; raw SHA256 not verified."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T22:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T23:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "basis": "Same state blob as preceding verified checkpoint, original uncertain effect not cleared. Docs exact claim reference found again, not original receipt. Five domain searches today, 9 occurrences incl future catalog; exact own direct contract confirmed. Not a full persisted-cursor scan. No claim, no dispatch, no cursor advance."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "enabled": true,
+        "result": "No fresh native completion; original recovery uncertainty not cleared; no retry."
+      },
+      "engineering": {
+        "completedAt": "2027-01-01T22:29:19.541251Z",
+        "result": "Latest native result reports 124 instances without mismatches; 6 barriers; 4.96M redundant characters and additional diagnostic defect. Repair unverified. Checkpoint 106ccf0b211e06117d6fa569608b4ef5b1b0aea7."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Fresh exact Admin count 34 total, 30 active, 4 draft; checkout readiness unverified. No mutation.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "Unchanged ledger; no duplicate escalation/outreach."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4341.419,
+        "averageMinutes": 3.0148743055555567,
+        "calendarFullReads": 2,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "Combined first call exceeded output budget, requiring second state read. First-call projection not successfully adopted. Other repeated policy/improvement retrievals also occurred; cost unmeasured.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ operational",
+        "shopify": "https://www.shopifystatus.com/ operational"
+      },
+      "capability": "No authenticated Gemini browser tool exposed; no sign-in or dispatch. Public board inaccessible.",
+      "proposal": {
+        "priority": "Existing Engineering and coordinator: use one compact in-call projection of state and registry, output only due/uncertain/receipt fields; retain fresh CAS verification before writes; prioritize recovery of original receipt and coordinator execution. Independent reviewer must compare exact same input, prove no missing barriers and zero redundant reads. No competing rollout.",
+        "changeStarted": false
+      },
+      "rollback": {
+        "baselineRevision": 439,
+        "scope": "Correct/remove only this exact keyed observation via fresh CAS preserving all other records."
       }
     }
   ]
