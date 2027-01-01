@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 434,
+  "revision": 435,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18175,6 +18175,95 @@
         "baselineBlob": "406ffab43263c57e60e8e774781d90c82f5cbd73",
         "baselineRevision": 433,
         "scope": "Correct/remove only this keyed observation via fresh CAS; preserve concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-181855",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "abb9e0cd-ecf4-8333-b965-c905edab7ee4",
+      "at": "2027-01-01T18:18:55Z",
+      "scope": "Bounded recovery/watchdog read only; private checkpoint; no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "actualUse": "GitHub source fallback; live public endpoint inaccessible. Git blob hashes observed; raw SHA256 not freshly calculated. Latest Dec30 chat review alternative noted, exact email reviews retained; no approval inferred. No release, new claim, dispatch, or provider mutation. No media method completion."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T17:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T18:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "stateBasis": "Fresh identical blob to prior exact checkpoint; no second full state read. Prior state barriers preserved, Engineering latest result reports six.",
+        "scan": {
+          "from": "2027-01-01T06:00:00Z",
+          "through": "2027-01-02T06:00:00Z",
+          "domains": 5,
+          "returnedInstances": 9,
+          "pages": 5,
+          "coverage": "Today only; all pages returned, all nine mapped by registered ID, own exact confirmed private JSON directly read. No claim of fresh historical coverage or full independent contract validation; prior full scan 190 instances retained."
+        },
+        "receiptSearch": "Targeted Docs claim lookup and paragraph succeeded; Dec14 recovery record explicitly says original effect journal incomplete. This is not the original receipt. No replay."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "result": "Last completed 251m25s before observation. Previous findings acknowledged then, no fresh coordinator acceptance. Existing recovery RECONCILE prevents repeat invocation."
+      },
+      "engineering": {
+        "lastNativeRunId": "a2a6f985-42fc-8330-9d85-dc169b1afc7c",
+        "completedAt": "2027-01-01T17:35:24.352191Z",
+        "result": "Six barriers reported; no independently reviewed candidate, no changes."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Fresh Shopify read-only exact 34 total, 30 active, 4 draft, correct store. Checkout, saleability, funding and fulfillment unverified. Existing escalations preserved.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af89885",
+        "opportunitiesBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "commercial": "M1/M3 native access critical; M2 materials prepared native crop pending; M4 monitoring incomplete. No new outreach."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4313.231,
+        "averageMinutes": 2.9952993055555552,
+        "calendarFullReads": 1,
+        "calendarFullReadChars": 3940308,
+        "avoidableCalendarRepeatChars": 0,
+        "avoidedCalendarRepeatCharsComparedToPreviousRun": 3940308,
+        "defect": "Single calendar state fetch retained this run, no second fetch; initial registry/README/state output projection was oversized and truncated, registry was retrieved again for mapped current-day scan; broad skill discovery also unnecessary. Improvement state fresh CAS read and readback are necessary, not calendar duplicate. Targeted Docs access succeeded, single Shopify count query. Actual billing savings unknown.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ operational",
+        "shopify": "https://www.shopifystatus.com/ operational"
+      },
+      "capability": "No authenticated Gemini/browser tool discovered; no sign-in action. No new native Gemini observations.",
+      "proposal": {
+        "priority": "Original owners recover exact effect receipts; Engineering/coordinator implement independently reviewed compact state projection and finalization guard, with unchanged historical state, stop/claim barrier and CAS regression tests. Current single-read observation is local procedural execution, not deployment or permanent repair.",
+        "changeStarted": false,
+        "actualBenefit": "Avoided one 3,940,308-character repeat relative to previous run (50% calendar-state retrieval). Current 24-run window 71.8872 min vs 71.6075; elapsed improvement not established. Independent review pending."
+      },
+      "rollback": {
+        "baselineBlob": "30c7b3a848894f6aaab27dd08ce3ce266e965a99",
+        "baselineRevision": 434,
+        "scope": "Correct/remove only this exact keyed observation with fresh CAS; preserve all concurrent records."
       }
     }
   ]
