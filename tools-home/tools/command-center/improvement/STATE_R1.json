@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 425,
+  "revision": 426,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -17430,6 +17430,89 @@
         "baselineBlob": "b5f7c17167a9acf0cc5c45789e9e3ba8111e6e0b",
         "baselineRevision": 424,
         "scope": "Correct/remove only this exact keyed appended checkpoint with fresh CAS; preserve concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-091851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "61f8dfaf-70d0-8323-a2f3-957eb1b40869",
+      "at": "2027-01-01T09:18:51Z",
+      "scope": "Bounded health/reconciliation only; private checkpoint, no board writer or substantive claim.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "releaseSupplementBlob": "bcac3b7d5508c60c7e55290323b45ee717d59da5",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "actualUse": "Current repository sources retrieved; applied original action-wide uncertainty hold, no new claim/dispatch/spend/release. Dec30 exact chat-or-verified-email release review observed in policy and supplement, separate outgoing email review unchanged. Git blob IDs, not recomputed SHA256. Web board endpoint inaccessible; no board acknowledgment or completed media method use."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T08:23:26Z",
+        "nextResourceSlot": "2027-01-01T09:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T09:17:58Z",
+        "domainsScanned": 5,
+        "returnedInstances": 155,
+        "coverageLimit": "Live searches from persisted domain earliest available cursor returned command55 production60 commerce16 distribution4 storage20, no next page indicated. Exact contracts not independently verified in full; weekly baseline coverage not established. No cursor advance. Six unresolved claims (five RECONCILE, one RUNNING) directly observed; original resource and recovery barriers prohibit replay."
+      },
+      "coordinator": {
+        "lastNativeRunId": "1b7723a4-d148-832d-b422-8ad3c46d6c09",
+        "completedAt": "2027-01-01T02:08:44.976018Z",
+        "enabled": true,
+        "actualCadence": "08:00 and 20:00 Central",
+        "route": "Existing private health checkpoint; acceptance of this entry unobserved. No recovery invocation due to original RECONCILE barrier."
+      },
+      "engineering": {
+        "lastNativeRunId": "132f66d4-c634-8320-9334-5248bf7b4791",
+        "completedAt": "2027-01-01T08:30:05.331996Z",
+        "result": "Latest native report confirms Calendar connector defect; alternate method succeeded; no independently reviewed candidate. Engineering checkpoint 9f4094bb10db67759966aff871f3a8c3b4a5547d."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "dadx": "Dec14 recorded 30 active/4 draft, payment-method path reached, actual checkout/fulfillment funding unverified; no current count asserted.",
+        "commercial": "M1/M3 native access blocked, M2 crop pending, M4 critical incomplete monitoring. 34 saved qualified prospects; no duplicate escalation or outreach."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4507.562,
+        "averageMinutes": 3.130251388888889,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "Initial overlarge multi-file projection exceeded output cap, requiring repeated Calendar read. Second projection bounded. Repeat also incurred duplicate instruction/state reads and shared operations full JSON 2159120 chars. No permanent efficiency repair.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "All systems operational",
+        "shopify": "All systems operational"
+      },
+      "proposal": {
+        "priority": "Existing Engineering and coordinator: exact original receipt reconciliation; then single-read bounded projections and lossless active/history split subject to independent review. Require parity of original claim/stop/approval/receipt sets, regression against stale claims, one CAS and rollback. No competing rollout.",
+        "changeStarted": false,
+        "actualBenefit": "Latest 24 completed native runs total 4507.562s versus 4462.774s prior, +44.788s; cause unestablished. Repeated 3.94M Calendar chars again; actual credits unknown."
+      },
+      "rollback": {
+        "baselineBlob": "9097dc75f758f6158534fb414515228e6724a5d3",
+        "baselineRevision": 425,
+        "scope": "Correct/remove only exact keyed appended health observation under fresh CAS; preserve concurrent records."
       }
     }
   ]
