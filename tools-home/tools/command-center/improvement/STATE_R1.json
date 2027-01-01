@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 435,
+  "revision": 436,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18264,6 +18264,98 @@
         "baselineBlob": "30c7b3a848894f6aaab27dd08ce3ce266e965a99",
         "baselineRevision": 434,
         "scope": "Correct/remove only this exact keyed observation with fresh CAS; preserve all concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-191858",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "594739b1-601c-8333-a4d2-de93914dd67e",
+      "at": "2027-01-01T19:18:58Z",
+      "scope": "Bounded recovery/watchdog read only; private checkpoint; no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "actualUse": "Current GitHub policy, protocol, registry, methods and platform focus retrieved; matching blob hashes, raw SHA256 not freshly calculated. Live public endpoint inaccessible. Preserved action-wide no-replay, chat approval alternative and separate email reviews, platform and spending holds. No release, generation, new claim or dispatch; no media method completion."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T18:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T19:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "stateBasis": "Fresh full read identical blob to prior exact checkpoint; no second full Calendar state read. Original action-wide barriers retained.",
+        "scan": {
+          "from": "2027-01-01T06:00:00Z",
+          "through": "2027-01-01T19:18:58Z",
+          "domains": 5,
+          "returnedInstances": 15,
+          "pages": 5,
+          "mapped": 15,
+          "markerIdentityMatches": 15,
+          "ownDirectFullContractMatches": 2,
+          "coverage": "Bounded current window, provider also returned previous-day overlapping containers; exact own instance privately confirmed. No cursor advance, no claim, no fresh historical completeness assertion."
+        },
+        "receiptSearch": "Targeted Docs claim and paragraph read succeeded; same December14 recovery note reports original effect journal incomplete. No new receipt or replay."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "result": "Enabled, last completed 311m28s before observation; no fresh acceptance. Original recovery RECONCILE/uncertain route prohibits redispatch."
+      },
+      "engineering": {
+        "lastNativeRunId": "32440e4f-ea18-8330-a4b7-e6ce26258a5c",
+        "completedAt": "2027-01-01T18:31:42.109193Z",
+        "result": "Native completion observed, latest result content unavailable; prior six barriers and no reviewed repair remain last reported."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Fresh direct Shopify exact 34 total, 30 active, 4 draft, correct store. No checkout, saleability, funding or fulfillment verification. Existing escalations retained.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af89885",
+        "opportunitiesBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "commercial": "M1/M3 native access critical; M2 materials prepared native crop pending; M4 monitoring incomplete. No new outreach."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4314.212,
+        "averageMinutes": 2.9959805555555556,
+        "calendarFullReads": 1,
+        "calendarFullReadChars": 3940308,
+        "avoidableCalendarRepeatChars": 0,
+        "avoidedCalendarRepeatCharsComparedToDuplicateBaseline": 3940308,
+        "defect": "One full calendar state fetch, no repeat; broad registry/protocol display truncation and repeated registry/policy retrieval remain avoidable. Calendar scan five pages. Targeted Docs retrieval and single Shopify count query succeeded. No evidence of actual billing reduction.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ operational",
+        "shopify": "https://www.shopifystatus.com/ operational"
+      },
+      "capability": "No authenticated Gemini/browser connector discovered; no sign-in or new Gemini work; allowance unknown.",
+      "proposal": {
+        "priority": "Existing Engineering/coordinator recover original effect receipts, then independently review compact state projection and finalization guard preserving every claim, stop, historical record and CAS regression. Avoid repeating large diagnostic outputs.",
+        "changeStarted": false,
+        "actualBenefit": "One Calendar-state retrieval sustained vs duplicate baseline (3,940,308 chars avoided); 24-run elapsed 71.9035 min vs previous 71.8872, no time or billing savings established this interval. Independent acceptance pending."
+      },
+      "rollback": {
+        "baselineBlob": "8f14ceb3d8bc56e2c7039546cec612181d235383",
+        "baselineRevision": 435,
+        "scope": "Correct/remove only exact keyed observation using fresh CAS; preserve concurrent records."
       }
     }
   ]
