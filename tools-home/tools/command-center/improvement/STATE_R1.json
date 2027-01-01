@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 440,
+  "revision": 441,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18643,7 +18643,7 @@
         "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
         "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
         "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
-        "narrationBlob": "adb751ffc898021aa35667955cccdaf00adca5",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
         "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
         "actualUse": "Observed GitHub blob versions; content excerpts, combined output truncated. Live board web read inaccessible. Applied no-replay guard and current chat-or-email release policy; no media method completion claimed; raw SHA256 not verified."
       },
@@ -18700,6 +18700,12 @@
       "rollback": {
         "baselineRevision": 439,
         "scope": "Correct/remove only this exact keyed observation via fresh CAS preserving all other records."
+      },
+      "checkpointCorrection": {
+        "field": "policy.narrationBlob",
+        "previous": "adb751ffc898021aa35667955cccdaf00adca5",
+        "verified": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "scope": "Correct transcription only; no rollout or provider effects."
       }
     }
   ]
