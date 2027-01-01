@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 430,
+  "revision": 431,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -17830,6 +17830,93 @@
         "baselineBlob": "5ed619f9fc54d79a94a87313cfde6781ffe79e96",
         "baselineRevision": 429,
         "scope": "Remove or correct exact keyed appended observation only using fresh CAS; preserve concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-141851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "ec507967-d638-8333-a4a1-f827b8832f14",
+      "at": "2027-01-01T14:18:51Z",
+      "scope": "Bounded recovery and watchdog read-only; private health checkpoint, no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "actualUse": "Canonical GitHub read fallback. Observed current exact Git blobs, not recomputed raw SHA256 or live board attestation. Enforced original action-wide uncertainty barrier, no competing rollout. Latest Dec30 chat OR verified email exact release decision, separate outgoing email review retained; no release action or media method completion."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T13:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T14:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "barriers": 6,
+        "scan": {
+          "from": "2026-12-12T22:00:00Z",
+          "through": "2027-01-01T14:18:51Z",
+          "domains": 5,
+          "registeredMatches": 190,
+          "markerIdentityAndConfirmedChecks": 190,
+          "mismatches": 0,
+          "pages": 5,
+          "coverage": "Bounded marker search; not full field/semantic validation of each contract, exact own private confirmed event separately read. No cursor advancement."
+        },
+        "receiptSearch": "Targeted Docs exact claim and enclosing paragraph returned Dec14 18:18:51Z recovery checkpoint. Original native run c63a6321-2734-832d-a4ce-4fcd06a977aa recorded completed 17:20:54.727Z; reported funding-card requirement and no card added or expenditure by worker, not complete external effect journal. Do not replay. No new claim or dispatch."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "result": "Actual completed native run after prior >11h lapse. Latest result references prior Resource 72.57 minutes, confirms six barriers and community engagement paused; prior findings consumed, new checkpoint acknowledgment pending. Existing recovery RECONCILE barrier prevents new invocation."
+      },
+      "engineering": {
+        "lastNativeRunId": "57b961d3-6964-8330-b315-7a6f75a92d31",
+        "completedAt": "2027-01-01T13:33:04.249880Z",
+        "result": "Six barriers, no independent reviewed repair candidate; checkpoint 820e8b6a293ae2724f0beb816cba8eacdff0daaf."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Fresh exact Admin count verified correct domain: 34 total / 30 active / 4 draft. Current checkout, fulfillment and funding not verified; original ledger contains historical baseline. No duplicate escalation.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "Existing M1/M3/M4 native/monitoring gaps and prior escalation receipts preserved; no substantive commercial work while own barrier persists."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4321.274,
+        "averageMinutes": 3.0008847222222226,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "Initial oversized projection truncated output, required repeat state read; repeat improvement and policy retrieval also occurred. Targeted Docs find+paragraph avoided whole-document output. Actual billing unknown.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ all operational",
+        "shopify": "https://www.shopifystatus.com/ all operational"
+      },
+      "proposal": {
+        "priority": "Existing coordinator and Engineering: recover original effect journal, then independently review compact one-read projection and active/history partition. Require matching barrier sets and receipt preservation; measure actual retrieval and completed work. No competing change.",
+        "changeStarted": false,
+        "actualBenefit": "Coordinator native completion reestablished; rolling 24 completed checks 4321.274 seconds versus 4354.286 previous, decrease 33.012 seconds; attribution unknown."
+      },
+      "rollback": {
+        "baselineBlob": "35f24c3ef8a1e63bda1511dbcb165547fa7fece2",
+        "baselineRevision": 430,
+        "scope": "Correct/remove exact appended health observation only after fresh CAS; preserve all concurrent records."
       }
     }
   ]
