@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 432,
+  "revision": 433,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18001,6 +18001,100 @@
         "baselineBlob": "3cfcb8ba661c2c9576222f8e0d409f628a541997",
         "baselineRevision": 431,
         "scope": "Correct/remove only this exact keyed observation using fresh CAS; preserve concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-161851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "99d538b8-c540-8333-afc6-55fc32a815f8",
+      "at": "2027-01-01T16:18:52Z",
+      "scope": "Bounded recovery only; private checkpoint, no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "actualUse": "GitHub fallback; public board URL inaccessible. Observed Git blob hashes not freshly recalculated SHA256. Applied original action-wide uncertainty barrier; no release or substantive production. Current Dec30 chat-review alternative noted, no approvals inferred."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T15:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T16:17:58Z",
+        "originalClaim": "resources-calendar-claim-20261214-c63a6321",
+        "state": "RECONCILE",
+        "scan": {
+          "from": "2026-12-12T22:00:00Z",
+          "through": "2027-01-01T16:18:52Z",
+          "domains": 5,
+          "registeredMatches": 190,
+          "pages": 5,
+          "descriptionsPresent": 190,
+          "coverage": "Five complete returned pages, 190 registered matches with description present; own direct private confirmed instance exact JSON match; all other semantic contracts not independently checked. No cursor advancement."
+        },
+        "unresolved": [
+          "storage RECONCILE",
+          "resources RECONCILE",
+          "recovery RECONCILE",
+          "engineering RECONCILE",
+          "turkey RECONCILE",
+          "distribution RUNNING"
+        ],
+        "receiptSearch": "Targeted exact original claim reference search in private Docs failed HTTP 429 RATE_LIMIT_EXCEEDED; no retry or new effect. Original journal unverified."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "result": "Latest completed 131m22s before observation, acknowledged prior Resource findings in latest result. Original recovery RECONCILE prevents dispatch. No duplicate notification or invocation."
+      },
+      "engineering": {
+        "lastNativeRunId": "8032f429-df44-8330-a79a-4304f24def00",
+        "completedAt": "2027-01-01T15:26:58.584639Z",
+        "result": "Actual native completion observed; no independent repair acceptance established."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Fresh exact Shopify count 34 total, 30 active, 4 draft, correct store. Checkout/supplier/funding not independently verified. Existing escalations preserved; no new duplicate.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "34 qualified leads historically recorded; native coverage and live portfolio still not independently established. No new outreach."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4342.73,
+        "averageMinutes": 3.015784722222222,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "Initial oversized output projection truncated; repeated Calendar state read. Calendar search five pages vs prior 15, descriptions present in all 190; exact own verified. Private Docs quota error 429. No full Docs retry. Actual billing unknown.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ all operational",
+        "shopify": "https://www.shopifystatus.com/ all operational"
+      },
+      "proposal": {
+        "priority": "Existing coordinator and Engineering: recover original effect journal, then use one compact state projection with validated barrier sets and bounded cursor/page read; regression-test against exact original claim and missing fields, avoid Docs 429 retries. Independent review pending.",
+        "changeStarted": false,
+        "actualBenefit": "Calendar pages 15 to 5 for same 190 matches; completed 24-run sample increased 15.622 seconds vs prior checkpoint. No actual credit savings established."
+      },
+      "rollback": {
+        "baselineBlob": "8baa95999c8bc6663c3bf7dcc318d205d346cead",
+        "baselineRevision": 432,
+        "scope": "Correct/remove only this exact keyed observation using fresh CAS; preserve all concurrent records."
       }
     }
   ]
