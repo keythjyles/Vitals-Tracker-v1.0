@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 420,
+  "revision": 421,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -16977,6 +16977,102 @@
         "baselineBlob": "48444f8a46412f857f03c029da98cc2b2269fe09",
         "baselineRevision": 419,
         "scope": "Own append only, exact entry correction via fresh CAS preserving concurrent writes."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-041851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "at": "2027-01-01T04:18:51Z",
+      "scope": "Bounded recovery and own checkpoint only; no board writer, no rollout or change to execution authority.",
+      "evidenceRef": "Fresh connected GitHub, five domain Calendar current-day searches and exact own read_event, private Shared Operations source, coordinator/engineering/Distribution native run-state reads, Shopify counts and GitHub workflow job readbacks.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "methodsReadmeBlob": "942de94a073f68a9fb0db76c714cacc78e3cc793",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "actualUse": "Preserve action-wide uncertainty, no replay or unsupported DONE; Dec30 direct exact chat OR email approval, separate outgoing-email review; no media produced. Live board endpoint inaccessible via web; GitHub fallback. Blob IDs recorded, SHA256 not recomputed."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20261231",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T03:23:26Z",
+        "nextResourceSlot": "2027-01-01T04:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T04:17:58Z",
+        "domainsScanned": 5,
+        "returnedInstances": 9,
+        "coverageLimit": "Bounded current-day scan, no cursor advance. Prior original resource RECONCILE preserved on identical state blob and private source historical checkpoint; no fresh original receipt found. Engineering separately reports 116 validated instances across its cursor-bounded scan.",
+        "originalResourceClaim": "resources-calendar-20261214-c63a6321",
+        "originalResourceState": "RECONCILE",
+        "noNewClaim": true,
+        "noDispatch": true
+      },
+      "coordinator": {
+        "lastNativeRunId": "1b7723a4-d148-832d-b422-8ad3c46d6c09",
+        "completedAt": "2027-01-01T02:08:44.976018Z",
+        "enabled": true,
+        "nativeCadence": "08:00 and 20:00 Central",
+        "route": "Existing health record; coordinator acknowledgment unverified. Do not create a false hourly inactivity alarm."
+      },
+      "engineering": {
+        "lastNativeRunId": "a3c831ef-904c-8320-bfb1-f79c05d8f7d6",
+        "completedAt": "2027-01-01T03:31:29.604036Z",
+        "checkpointCommit": "cb193433da7ae9be1eb09fe97af0c0ce4962f64f",
+        "workflowRunId": 53082551046,
+        "workflowConclusion": "success",
+        "finding": "Engineering reports corrected Calendar response route and 116 validated instances; six action-wide barriers persist. Independently checked commit and workflow status. Earlier full test job 164307136873 failed; separate board delivery job 164374650227 succeeded with test skipped; full pricing regression repair not established."
+      },
+      "distribution": {
+        "enabled": false,
+        "engagement": "Native last result confirms paused, no new replies/likes/invitations. Preserve stop."
+      },
+      "watchdog": {
+        "dadxTotal": 34,
+        "active": 30,
+        "draft": 4,
+        "countPrecision": "EXACT",
+        "checkout": "Current end-to-end checkout and fulfillment not verified; Dec14 order-free payment-method reach historical",
+        "commercial": "34 qualified prospects per existing milestone; native installation and coverage incomplete. No duplicate escalation.",
+        "gemini": "No authenticated Gemini browser or usage tool discovered; no new login or job."
+      },
+      "metrics": {
+        "calendarFullReads": 1,
+        "calendarStateChars": 3940308,
+        "avoidableRepeatReads": 0,
+        "priorCheckpointFullReads": 3,
+        "priorCheckpointReturnedChars": 11820924,
+        "observedReductionChars": 7880616,
+        "observedReductionPercent": 66.67,
+        "privateDocumentReadCount": 1,
+        "newSubstantiveDeliverables": 0,
+        "newOwnerInterventionsRequested": 0,
+        "newCashInitiated": 0,
+        "actualBillingSavings": "UNKNOWN",
+        "limitation": "Observed reduction in ledger retrieval characters only, not total context or token billing. Other policy output truncation led to repeated smaller-file reads."
+      },
+      "proposal": "Existing Engineering should retain corrected Calendar read route, validate deterministic pricing-expiry tests and original receipt lookup, then compact revision-indexed per-action state. No competing rollout or mutation. Independent review of optimization pending.",
+      "publicStatus": {
+        "github": "Operational",
+        "shopify": "Operational",
+        "sources": [
+          "https://www.githubstatus.com/",
+          "https://shopify.statuspage.io/"
+        ]
+      },
+      "rollback": {
+        "baselineBlob": "fb38400620e4ad55caa5ee82056891f9003530c4",
+        "baselineRevision": 420,
+        "scope": "Own append only; exact entry correction via fresh CAS preserving concurrent writes."
       }
     }
   ]
