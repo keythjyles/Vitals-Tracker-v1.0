@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 427,
+  "revision": 428,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -17598,6 +17598,84 @@
         "baselineBlob": "db4fa28ab26f02b02e01f9b985bd872514737cc3",
         "baselineRevision": 426,
         "scope": "Correct/remove only exact keyed health entry under fresh CAS, preserving concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-111851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "486be22b-f804-8333-a780-7b7bb07fc12a",
+      "at": "2027-01-01T11:18:51Z",
+      "scope": "Bounded read-only health/recovery and watchdog; no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "actualUse": "Git source fallback; live board inaccessible. Preserved claim and release barriers; no media completion or board acknowledgment. Git blob IDs are not raw SHA256."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T10:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T11:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "receiptSearch": "Exact claim match at index1259604, same revision; paragraph shows subsequent recovery, not original external receipt. No closure or replay. Exact live own/recovery instances confirmed; no full other-domain scan, no cursor advancement."
+      },
+      "coordinator": {
+        "lastNativeRunId": "1b7723a4-d148-832d-b422-8ad3c46d6c09",
+        "completedAt": "2027-01-01T02:08:44.976018Z",
+        "route": "Existing private checkpoint only; acceptance not observed; prior inline-return barrier retained. Distribution paused."
+      },
+      "engineering": {
+        "lastNativeRunId": "ddb36fce-a9e8-8330-bbdc-b483b3a27f00",
+        "completedAt": "2027-01-01T10:27:00.406204Z",
+        "result": "Native report: 162 Calendar instances validated; six execution barriers; no independently reviewed repair. Checkpoint c014dceddae64ed15f747e3cfd52fb5d9f7db6d8."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "dadx": "Fresh Shopify Admin productsCount EXACT active30 draft4 for correct store. Checkout, supplier funding, fulfillment and full opening QA not newly verified. Existing escalation remains; no duplicate.",
+        "commercial": "34 qualified leads in saved ledger; native monitoring coverage incomplete; no new outreach. No fresh mail poll in blocked resource slot."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4434.856,
+        "averageMinutes": 3.079761111111111,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "First combined projection truncated; second full read for exact claim. Targeted Docs lookup and direct Shopify counts worked; no complete repair.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "All systems operational",
+        "shopify": "All systems operational"
+      },
+      "proposal": {
+        "priority": "Existing Engineering: one fetch with exact claim/receipt projection before output, followed by independent review of durable active/history split. Use narrow count queries for watchdog; retain original receipts and all gates.",
+        "changeStarted": false,
+        "actualBenefit": "Fresh exact store count recovered after prior projection failure; 24 completed run duration down 33.522 seconds vs previous sample; causation unknown."
+      },
+      "rollback": {
+        "baselineBlob": "2aa2ec1020f5a38285b24375ecb5109b0d0c56ca",
+        "baselineRevision": 427,
+        "scope": "Remove/correct exact keyed appended private observation only with fresh CAS; preserve concurrent records."
       }
     }
   ]
