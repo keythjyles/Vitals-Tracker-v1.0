@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 431,
+  "revision": 432,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -17917,6 +17917,90 @@
         "baselineBlob": "35f24c3ef8a1e63bda1511dbcb165547fa7fece2",
         "baselineRevision": 430,
         "scope": "Correct/remove exact appended health observation only after fresh CAS; preserve all concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270101-151851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "e303fc68-704c-8333-ba2e-874acaa861aa",
+      "at": "2027-01-01T15:18:51Z",
+      "scope": "Bounded recovery only; private health checkpoint, no board writer.",
+      "policy": {
+        "operatingInstructionsBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "improvementRegistryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "calendarReadmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "methodsVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "actualUse": "GitHub fallback; live public endpoint inaccessible. Actual observed Git blob hashes, not fresh raw SHA256 or board attestation. Applied action-wide uncertainty barrier and no competing rollout. No media completion."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "ownInstance": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsedResourceSlot": "2027-01-01T14:23:26Z",
+        "latestElapsedRecoverySlot": "2027-01-01T15:17:58Z",
+        "originalClaim": "resources-calendar-20261214-c63a6321",
+        "state": "RECONCILE",
+        "scan": {
+          "from": "2026-12-12T22:00:00Z",
+          "through": "2027-01-01T15:18:51Z",
+          "domains": 5,
+          "registeredMatches": 190,
+          "pages": 15,
+          "coverage": "Chunked search returned 190 distinct matching IDs, but description/start fields insufficient for full contract validation; all 190 marker checks could not be established. Exact own confirmed private daily instance read separately and JSON cadence matched. No cursor advancement."
+        },
+        "receiptSearch": "Targeted exact Docs reference and enclosing paragraph retrieved; original completed run effect journal still missing. No new claim or dispatch. Coordinator original recovery RECONCILE barrier also remains."
+      },
+      "coordinator": {
+        "lastNativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "completedAt": "2027-01-01T14:07:29.865053Z",
+        "result": "Latest actual completed native result at 08:07 CT, ~71.35min before this observation. Prior resource findings consumed. No new invocation due to original uncertainty barrier."
+      },
+      "engineering": {
+        "lastNativeRunId": "309dc90d-c090-8330-b9b8-b984eec72165",
+        "completedAt": "2027-01-01T14:35:12.898940Z",
+        "result": "Six existing barriers reported; no independently reviewed candidate; checkpoint 93b7675569c9e1f751c5b73eb28e5ebed09e802d. No rollout."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "dadx": "Read-only direct exact Shopify counts for verified domain: 34 total, 30 active, 4 draft. Checkout/fulfillment/funding not independently verified. No duplicate escalation.",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "commercial": "Historical milestone native-access gaps remain; no fresh substantive commercial action."
+      },
+      "efficiency": {
+        "completedRunSample": 24,
+        "elapsedSeconds": 4327.108,
+        "averageMinutes": 3.004936111111111,
+        "calendarFullReads": 2,
+        "calendarFullReadChars": 7880616,
+        "avoidableCalendarRepeatChars": 3940308,
+        "defect": "Oversized initial output projection truncated; subsequent full Calendar state read necessary to retrieve targeted barrier/cursor data. Search used inadequate summary fields, requiring own exact event read. Targeted Docs search avoids full document output. Billing unknown.",
+        "actualCreditSavings": "UNKNOWN",
+        "newCompletedProductionDeliverables": 0,
+        "ownerInterventionsRequested": 0,
+        "additionalExpenditureInitiatedUSD": 0
+      },
+      "publicStatus": {
+        "observedDate": "2027-01-01",
+        "github": "https://www.githubstatus.com/ all operational",
+        "shopify": "https://www.shopifystatus.com/ all operational"
+      },
+      "proposal": {
+        "priority": "Existing coordinator and Engineering: compact state projection in one call with validated barrier sets and exact source receipts; reconcile original native completed run effect journal before subsequent claim. Test missing descriptions, date-only daily containers and original receipt completeness. Independent review pending.",
+        "changeStarted": false,
+        "actualBenefit": "24-run sample increased by 5.834 seconds vs prior 4321.274. No demonstrated permanent saving. Avoided full private Docs retrieval. No owner relay requested."
+      },
+      "rollback": {
+        "baselineBlob": "3cfcb8ba661c2c9576222f8e0d409f628a541997",
+        "baselineRevision": 431,
+        "scope": "Correct/remove only this exact keyed observation using fresh CAS; preserve concurrent records."
       }
     }
   ]
