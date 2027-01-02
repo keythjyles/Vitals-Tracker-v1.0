@@ -1,0 +1,18 @@
+{
+  "schema": "GS-Command-Request-1",
+  "automationId": "Automation_175571b5dff081919f4a6cbf0bc5fa25",
+  "sessionId": "GS-A4-20261130T173846000Z-R4K9M2TX",
+  "event": {
+    "id": "gs04-checkin-20270102T124526Z",
+    "type": "checkin",
+    "status": "BLOCKED",
+    "supportOnly": true,
+    "methodContext": {
+      "libraryVersion": "1.1.0",
+      "catalogSha256": "b2b078ab171e5209422a7251f42081564670d157d7c3ea64aeead3f6ccc8e8cd"
+    },
+    "text": "Actual native run fe511ae5-0bd4-8328-ba7d-f2e03d12ec5e. Calendar ACTIVE registry f94a5f8303f260711a4ed5bab1b7ab037054bfbd, README 45fb83ccb2a450493e40ef4bb923e3906172db58, state a8e6544848f3a55ab478100557cdf9d1b7beca0c revision 2112. Bounded current-day five-domain check: standard search returned 8 instances with 8 missing descriptions; alternate search_events returned 8 unique confirmed instances with all registered semantic contracts matching, no pagination. Own private event a39a03a3b0724a82ba04d409334c7489_20270102, etag 3594233540146558, elapsed 12:42Z; recovery event 92c5b75399c240fc9dccade3cb858d44_20270102, etag 3594233537202430, elapsed 12:17:58Z. Historical cursor scan not completed or advanced; no new claim. Native get returned 404 for both workers; peek recovered actual coordinator completed run a8bc020a-e8f8-8333-bd14-e58775aa3216 and own in-progress native run. Both enabled observed. Prior checkpoint f3c74006f9f803d0856a4ee9f7babe319d73eaca PUSH board-delivery job 165041284356 persisted=true/readbackVerified=true; fresh public-read fallback c6b4736eb6c09dc6c3c3d98cb1ceff1c15f1325b job 165061749443 verified exact request path, COMMAND rev 0166415661d31bc0000000338214c31, own lastCheckin 11:47:13.908Z. Production 4 CORRECTIONS, 1 BLOCKED, review-stage. Read canonical operating blob d6c86b1c2d77997f18e882a1bd1adde2851728e7, methods index 942de94a073f68a9fb0db76c714cacc78e3cc793, catalog blob d60dc9131ec1399034d3e83d2c6fb410b9467514, delivery R2 1181d2dfc4291e5b55f88d4242f4822714da6d49, thumbnail b48bd9bce60a01a196ae0a407a05a2ff87114a61, narration adb751ffc898021aa35667955cc73cdaf00adca5, derivative R2 25808f04ec67340dbafb83e89cf3bb2ff56645c7, improvement protocol e16a47411c93ecfb7452190e9a8bd448b3a2d581, registry f11997c01def694fb540e6836c79e28433711e60. Actual policy use: preserved FB manual-only, YT/TT routine holds, exact owner release review via chat or email per current Dec30 policy, separate outgoing email review and no spending. No media method completion claimed. Improvement evidence: recurring missing description and native get failures reproduced, bounded alternate reads worked; own initial oversized GitHub diagnostic also truncated and caused duplicate ledger retrieval. Recommend in-process projection before emission, and independent acceptance of incremental scan against original cursor/dated-pending coverage. No policy mutation, spend, publication, duplicate dispatch or owner handoff.",
+    "blockers": "Original turkey-calendar-claim-20261221-224200 and coord-calendar-recovery-20261216-031758 remain RECONCILE; original private/provider effects unverified. Shared operations Docs read returned transient 429, no retry with new effect ID. No due substantive production or coordinator invocation while original barriers persist. Exact unit 4 requires original approved execution/byte-to-file binding and independent review.",
+    "nextAction": "Recover original claim/provider receipts through existing GS00/Engineering and exact private journal; do not reissue uncertain effects. Existing improvement reviewer to independently test cursor-preserving incremental retrieval and compact projection. Retain all original schedules, stopped work, ownership and gates."
+  }
+}
