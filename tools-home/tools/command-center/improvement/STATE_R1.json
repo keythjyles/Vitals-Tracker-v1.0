@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 452,
+  "revision": 453,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -19789,6 +19789,101 @@
       "rollbackBaseline": {
         "blob": "2490b3ddedfb67f35bb880a698f068a7a243b7b6",
         "revision": 451
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20270102T111851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "d75797e1-fae4-832b-b168-e41daa89bcf1",
+      "at": "2027-01-02T11:18:52Z",
+      "scope": "BOUNDED_RECOVERY_ONLY; own private checkpoint; no board writer; no competing rollout",
+      "evidenceRef": "Own native run d75797e1-fae4-832b-b168-e41daa89bcf1; GitHub Calendar state a8e6544848f3a55ab478100557cdf9d1b7beca0c; five live domain searches, exact own/recovery event reads, native Shopify exact count; Engineering native result d1604ab0-ff30-8328-9b44-72616eb37e4f",
+      "policy": {
+        "operatingBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "hashType": "Git blob SHA; raw SHA256 not computed",
+        "actualUse": "Canonical GitHub fallback after public board inaccessible. Enforced exact approval (chat or email per Dec30 canonical authority), separate outgoing email review, stopped old art and YT/TT, no new release/spend; no media deliverable or live board attestation."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "revision": 2112,
+        "engine": "ACTIVE",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270102",
+        "ownEtag": "3594233534592702",
+        "latestElapsed": "2027-01-02T10:23:26Z",
+        "nextSlot": "2027-01-02T11:23:26Z",
+        "recoveryEvent": "92c5b75399c240fc9dccade3cb858d44_20270102",
+        "recoveryEtag": "3594233537202430",
+        "scan": "Five domain searches for current local date window through 11:18:52Z, 15 returned including overlapping prior-date instances, 15 matched exact registered JSON fields; own/recovery confirmed private via direct reads. Historical cursors remain stale; no full cursor-to-now rescans or advancement in this bounded blocked check.",
+        "barriers": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "claimCreated": false,
+        "cursorAdvanced": false
+      },
+      "coordinator": {
+        "runId": "a8bc020a-e8f8-8333-bd14-e58775aa3216",
+        "completedAt": "2027-01-02T02:07:18.911807Z",
+        "enabled": true,
+        "ageMinutes": 551.55,
+        "dispatch": "Original recovery RECONCILE barrier; no new invocation. Private checkpoint for existing review route; no verified coordinator receipt."
+      },
+      "measurements": {
+        "completedRuns": 24,
+        "elapsedSeconds": 4775.399,
+        "averageMinutes": 3.316249305555556,
+        "engineeringRunId": "d1604ab0-ff30-8328-9b44-72616eb37e4f",
+        "engineeringCompletedAt": "2027-01-02T10:34:24.071620Z",
+        "engineeringReported": "Seven newly retrieved Calendar records validated with zero mismatches; incremental retrieval replaced repeated historical scans; acceptance pending.",
+        "ownDuplicateCalendarChars": 3940308,
+        "ownDuplicateRegistryChars": 109755,
+        "ownDuplicateImprovementChars": 1331346,
+        "ownOversizedDiagnostic": "Two initial response batches truncated; repeated file retrieval needed for compact source summary; one fresh improvement-state read required for CAS. Report character payload not credits.",
+        "ownCurrentDateCalendarCalls": 5,
+        "priorHistoricalCalendarCalls": 15,
+        "ownCurrentDateCalendarRows": 15,
+        "priorCalendarRows": 213,
+        "sharedOpsResponseChars": 2159120,
+        "actualBillingSavings": "UNKNOWN",
+        "ownerInterventionsRequested": 0,
+        "substantiveDeliverables": 0,
+        "additionalSpendInitiated": 0
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "nativeShopify": {
+          "total": 34,
+          "active": 30,
+          "draft": 4,
+          "precision": "EXACT"
+        },
+        "result": "No change; checkout and fulfillment evidence not established; commercial M3 live access and M4 monitoring incomplete, prior escalation retained. No outbound or repeated alert."
+      },
+      "privateSource": {
+        "read": true,
+        "revision": "AIABs5_PH6PKwEUVfIk9R0YoPS6MwC_cfJJG0-T6zjoB70EqAsb2Rul1KRyKPW9AWYhxK7pMczFR8j9UscTRf_WY4WynCERd5tnC0xiYaXE",
+        "originalEffectJournal": "Exact reference search found prior resource blocker report, not original effect receipt; no replay. No authenticated Gemini browser tool exposed by current capability discovery."
+      },
+      "proposal": "Existing Engineering/Analytics: independently compare incremental scan against exact original persisted complete-scan cursor contract and dated pending ledger, then accept only if no missed dated actions, no lost uncertainty/stop/receipt and no cursor advancement without coverage. Use one in-process compact projection before text emission; reduce duplicate large retrievals. Original effect receipt recovery remains critical. No competing rollout.",
+      "route": "Own private improvement health ledger for existing coordinator; no board writer",
+      "rollbackBaseline": {
+        "blob": "59eacaa251ee0301fe56a82c469eddeb25869f38",
+        "revision": 452
       }
     }
   ]
