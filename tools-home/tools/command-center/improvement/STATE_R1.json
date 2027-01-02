@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 442,
+  "revision": 443,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -18821,6 +18821,117 @@
         "baselineBlob": "d8b86bd39357ae56c8202222f13fbd62e9a40004",
         "baselineRevision": 441,
         "scope": "Remove or correct only this exact private health checkpoint with fresh CAS and preserve concurrent entries; no operational change."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-HEALTH-20270102-011851",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "035980e6-e970-832f-81a3-b7feb4b1e8c2",
+      "at": "2027-01-02T01:18:51Z",
+      "scope": "BOUNDED_RECOVERY_ONLY; own existing private checkpoint, no board writer, no substantive legacy execution under unreconciled action-wide barrier.",
+      "policy": {
+        "operatingBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "platformFocusBlob": "5cdb5bd545d3f3896483bbe6b4bd0780427b9e9e",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "hashType": "Observed Git blob SHA, not raw SHA256",
+        "actualUse": "Canonical GitHub instructions and method files retrieved; live board URL inaccessible through web. No media/release operation; preserved existing holds, original claim identity and no competing work."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "stateRevision": 2112,
+        "engine": "ACTIVE",
+        "scanStart": "2027-01-01T06:00:00Z",
+        "scanThrough": "2027-01-02T01:18:51Z",
+        "domains": 5,
+        "pages": 5,
+        "confirmedInstances": 9,
+        "coverageLimit": "Bounded current local-day scan only; historical full scan not repeated; no cursor advance. Own exact current event separately read, matches private organizer, action, recurrence and cadence.",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270101",
+        "ownEtag": "\"3594233534592702\"",
+        "latestElapsed": "2027-01-02T00:23:26Z",
+        "nextSlot": "2027-01-02T01:23:26Z",
+        "resourceBarrier": "resources-calendar-20261214-c63a6321 RECONCILE",
+        "barriers": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "claimCreated": false,
+        "cursorAdvanced": false
+      },
+      "coordinator": {
+        "nativeRunId": "31af01e0-7488-8327-9e30-b378ef1cf1ef",
+        "lastCompletedAt": "2027-01-01T14:07:29.865053Z",
+        "enabled": true,
+        "ageMinutesAtRun": 671.35,
+        "dispatch": "Not invoked: original recovery RECONCILE and previous inline invocation constraints; no identity takeover. Original coordinator result reports Distribution and Storage paused.",
+        "acknowledgment": "Pending; no native delivery acknowledgment."
+      },
+      "engineering": {
+        "nativeRunId": "433b4f19-e704-832c-9661-431a9701c50b",
+        "completedAt": "2027-01-02T00:27:48.187906Z",
+        "reportedRedundantCharacters": 5210000,
+        "priorReportedRedundantCharacters": 8900000,
+        "checkpoint": "8a2e459fa92dbeb1ec7b89a8d7cd97e06f070f0e",
+        "result": "Latest native report: 190 live instances across five calendars, full contract validation incomplete, six barriers, no independently approved repair candidate."
+      },
+      "milestones": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "opportunityBlob": "d20489399e16b5b5a80bf492126014de5ef94372",
+        "activeProducts": 30,
+        "countPrecision": "Fresh connected Shopify search status:active 30 edges, hasNextPage false",
+        "checkout": "Not independently verified",
+        "qualifiedProspects": 34,
+        "prospectAsOf": "2026-12-12",
+        "commercialNativeCoverage": "Not reverified in bounded recovery; no outreach."
+      },
+      "efficiency": {
+        "completedRuns": 24,
+        "elapsedSeconds": 4458.403,
+        "averageMinutes": 3.096113194444445,
+        "calendarStateChars": 3940308,
+        "calendarStateReads": 2,
+        "minimumDuplicateCalendarChars": 3940308,
+        "avoidableCost": "Oversized initial tool result caused by unbounded nested historical data summary; second calendar state read required compact recovery view. Five-page current-day scan avoided full historical repeated scan. Improvement-state checkpoint read required CAS; output intentionally bounded. No billable token/credit measurement.",
+        "ownerInterventionRequests": 0,
+        "substantiveDeliverables": 0,
+        "duplicateDispatches": 0,
+        "additionalCashInitiated": 0,
+        "billingSavings": "UNKNOWN"
+      },
+      "publicStatus": {
+        "github": "No incidents Jan1",
+        "shopify": "All systems operational Jan1",
+        "sources": [
+          "https://www.githubstatus.com/",
+          "https://www.shopifystatus.com/"
+        ]
+      },
+      "capability": {
+        "privateOps": "Targeted exact marker lookup GS-RESOURCE-WATCHDOG-20261214T171850Z returned no match; not evidence of absence of original receipt. No full effect journal located. No attempt to resume.",
+        "gemini": "No authenticated Gemini browser connector present; canceled incident not restarted.",
+        "nativeBoard": "Public web read inaccessible; verified GitHub fallback.",
+        "methodCompletion": "No media or delivery completion claimed."
+      },
+      "proposal": "Existing Engineering, independently reviewed by existing Analytics: recover original effect journal under its original claim; split compact active state from immutable history by a lossless, CAS-guarded migration and test single-fetch compact diagnostics, preserved receipts, rollback and zero duplicate effects. No competing rollout, independent acceptance pending.",
+      "rollback": {
+        "baselineBlob": "efd2324c87f08ff063987a91b10efd664660cdf5",
+        "baselineRevision": 442,
+        "scope": "Remove or correct only this exact private checkpoint with fresh CAS preserving concurrent entries; no operational rollout."
       }
     }
   ]
