@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 451,
+  "revision": 452,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -19699,6 +19699,96 @@
         "baselineBlob": "a5a049d1cf6fc96c927c7f1d7f001176eaccf7ba",
         "baselineRevision": 450,
         "scope": "Correct only this own exact health entry under fresh CAS, preserving concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20270102T101851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "2e855528-7444-832b-850a-03268d1e6a64",
+      "at": "2027-01-02T10:18:51Z",
+      "evidenceRef": "Native own run 2e855528-7444-832b-850a-03268d1e6a64; GitHub Calendar state a8e6544848f3a55ab478100557cdf9d1b7beca0c; live Calendar and native Shopify count read",
+      "scope": "BOUNDED_RECOVERY_ONLY; existing private checkpoint; no board writer, no competing change",
+      "policy": {
+        "operatingBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "hashType": "Observed Git blob SHA; raw SHA256 not recomputed",
+        "actualUse": "GitHub canonical fallback; enforced existing ownership, uncertainty barrier, release chat OR email exact approval and separate email reviews; no media output."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "revision": 2112,
+        "engine": "ACTIVE",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270102",
+        "ownEtag": "3594233534592702",
+        "latestElapsed": "2027-01-02T09:23:26Z",
+        "nextSlot": "2027-01-02T10:23:26Z",
+        "recoveryEvent": "92c5b75399c240fc9dccade3cb858d44_20270102",
+        "recoveryEtag": "3594233537202430",
+        "scan": "15 bounded calls, five domains, 213 rows, 199 unique within domain; 14 boundary duplicate rows excluded; all 199 parsed marker engine/action/runner presence checks passed, no returned errors; not full semantic contract comparison; exact own/recovery direct reads confirmed private, exact registered IDs and cadence.",
+        "barriers": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-claim-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "claimCreated": false,
+        "cursorAdvanced": false
+      },
+      "coordinator": {
+        "runId": "a8bc020a-e8f8-8333-bd14-e58775aa3216",
+        "completedAt": "2027-01-02T02:07:18.911807Z",
+        "enabled": true,
+        "ageMinutes": 491.53,
+        "dispatch": "Original RECONCILE barrier; no new dispatch. Existing coordinator receives private checkpoint via current review route; receipt of this checkpoint not yet verified."
+      },
+      "measurements": {
+        "completedRuns": 24,
+        "elapsedSeconds": 4748.5160000000005,
+        "averageMinutes": 3.2975805555555557,
+        "engineeringRunId": "420c09b2-3880-832c-80ef-eafeb7328107",
+        "engineeringCompletedAt": "2027-01-02T09:26:22.253491Z",
+        "engineeringReported": "199 Calendar instances validated, zero semantic mismatches, prior Command checkpoint accepted, at least 9.92 million redundant characters, permanent repair awaiting independent acceptance.",
+        "ownDuplicateCalendarChars": 3940308,
+        "ownDuplicateImprovementChars": 1325867,
+        "ownInitialOversizedDiagnostic": "Initial parallel output truncated at 24,671 tokens; duplicate registry/state/protocol and policy retrieval occurred. Shopify product detail query followed by compact count; avoid broad query next time.",
+        "sharedOpsChars": 1533293,
+        "actualBillingSavings": "UNKNOWN",
+        "ownerInterventionsRequested": 0,
+        "substantiveDeliverables": 0,
+        "additionalSpendInitiated": 0
+      },
+      "watchdog": {
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "nativeShopify": {
+          "total": 34,
+          "active": 30,
+          "draft": 4,
+          "precision": "EXACT"
+        },
+        "result": "30 active verified; checkout and fulfillment evidence not established. Commercial M3/M4 critical partial, 34 prospects previously prepared; prior escalations retained. No new outbound or duplicate alert."
+      },
+      "privateSource": {
+        "modifiedAt": "2026-12-28T01:41:17.722Z",
+        "read": true,
+        "originalEffectJournal": "Not established by bounded exact-reference matching; no retry."
+      },
+      "proposal": "Existing Engineering/Analytics review: reduce context payload before text emission and use count-only Shopify query. Test one active ledger compact projection against same full-state snapshot for all six uncertainty claims and exact event contracts; no mutation or rollout until independent acceptance and rollback evidence. Prioritize original receipts.",
+      "route": "Private improvement health ledger for existing coordinator; no board writer",
+      "rollbackBaseline": {
+        "blob": "2490b3ddedfb67f35bb880a698f068a7a243b7b6",
+        "revision": 451
       }
     }
   ]
