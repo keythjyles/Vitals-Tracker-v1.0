@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 453,
+  "revision": 454,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -19884,6 +19884,86 @@
       "rollbackBaseline": {
         "blob": "59eacaa251ee0301fe56a82c469eddeb25869f38",
         "revision": 452
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20270102T121851Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "bc3a934c-ff04-832b-bee2-94ff518b9e2c",
+      "at": "2027-01-02T12:18:51Z",
+      "scope": "BOUNDED_RECOVERY_ONLY; private health checkpoint; no board writer",
+      "evidenceRef": "Native own run bc3a934c-ff04-832b-bee2-94ff518b9e2c; Engineering actual result 3df43590-73e8-8328-b982-52039d94da86 and commit c894aa97dff6f78ffb0fea9260e1ba8daf8bb2d9; current connected Calendar and Shopify counts",
+      "policy": {
+        "operatingBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "hashType": "observed Git blob SHA; raw SHA256 not independently computed",
+        "actualUse": "Public endpoint inaccessible; current GitHub fallback read. Applied exact owner approval via chat or email (Dec30 amendment), no replay, no board writer, no publication or expenditure."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "revision": 2112,
+        "engine": "ACTIVE",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270102",
+        "latestElapsed": "2027-01-02T11:23:26Z",
+        "nextSlot": "2027-01-02T12:23:26Z",
+        "scan": "5 current-date domain queries, 8 matching confirmed private registered event instances, no pagination; historical coverage and direct exact event reread incomplete. No cursor advancement or claim. Original resources RECONCILE and coordinator barriers unchanged.",
+        "claimCreated": false,
+        "cursorAdvanced": false
+      },
+      "coordinator": {
+        "runId": "a8bc020a-e8f8-8333-bd14-e58775aa3216",
+        "completedAt": "2027-01-02T02:07:18.911807Z",
+        "ageMinutes": 611.5348166666666,
+        "enabled": true,
+        "dispatch": "Original barrier unresolved; no invocation or coordinator receipt"
+      },
+      "measurements": {
+        "completedRuns": 24,
+        "elapsedSeconds": 4823.812999999999,
+        "averageMinutes": 3.3498701388888885,
+        "engineeringRunId": "3df43590-73e8-8328-b982-52039d94da86",
+        "engineeringReported": "Seven instances validated; diagnostic inefficiency recurred. Exact engineering check-in says 103568 string keys, 1020230 chars board logs, 3940308 state chars. No independently accepted repair.",
+        "ownDuplicateCalendarChars": 3940308,
+        "ownDuplicateRegistryChars": 109755,
+        "ownDuplicateImprovementChars": 1337399,
+        "ownDuplicateOperatingChars": 103568,
+        "ownCurrentDateCalendarCalls": 5,
+        "ownCurrentDateCalendarRows": 8,
+        "sharedOpsResponseChars": 1783867,
+        "actualBillingSavings": "UNKNOWN",
+        "ownerInterventionsRequested": 0,
+        "substantiveDeliverables": 0,
+        "additionalSpendInitiated": 0
+      },
+      "watchdog": {
+        "dadxBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "nativeShopify": {
+          "total": 34,
+          "active": 30,
+          "draft": 4,
+          "precision": "EXACT"
+        },
+        "result": "Unchanged count. Checkout/fulfillment and native commercial milestones unverified; no repeat escalation or outbound."
+      },
+      "privateSource": {
+        "read": true,
+        "originalEffectJournal": "Original claim commit search c63a6321 returned no matches; private document read but original effect receipt not verified. No authenticated Gemini browser controls surfaced."
+      },
+      "proposal": "Existing Engineering and independent reviewer: adopt one typed projection at tool boundary, emit only bounded relevant fields, avoid repeated full ledger reads after truncated output; retain exact historical data and CAS. Compare incremental vs complete cursor scan and verify no missed dated work, receipt or stop. No competing rollout. Original effect reconciliation remains priority.",
+      "route": "Own private improvement health ledger; coordinator receipt not confirmed",
+      "rollbackBaseline": {
+        "blob": "a8b1e71dbca801ed4e8b0ed598a0fbce7b5bc990",
+        "revision": 453
       }
     }
   ]
