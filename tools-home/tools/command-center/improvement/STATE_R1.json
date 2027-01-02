@@ -1,6 +1,6 @@
 {
   "schema": "GS-Self-Improvement-State-1",
-  "revision": 448,
+  "revision": 449,
   "activeChange": null,
   "changes": {
     "GS-IMPROVEMENT-R1-20261214-C4FEDE73": {
@@ -19404,6 +19404,100 @@
         "baselineBlob": "f1b4d541eaac9a29e69e07c6b655b74b29cded47",
         "baselineRevision": 447,
         "scope": "Remove or correct only this exact private health record with fresh CAS; retain unrelated claims, history and concurrent records."
+      }
+    },
+    {
+      "key": "GS-RESOURCE-RECOVERY-20270102T071850Z",
+      "actorId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "automationId": "Automation_c245a99b58bc8191afc935720dc544c1",
+      "nativeRunId": "652f6fb2-9028-832f-93cf-b65a243012d1",
+      "at": "2027-01-02T07:18:50.139039Z",
+      "scope": "BOUNDED_RECOVERY_ONLY; own private checkpoint; no board writer; action-wide original uncertainty; no rollout.",
+      "policy": {
+        "operatingBlob": "d6c86b1c2d77997f18e882a1bd1adde2851728e7",
+        "catalogBlob": "d60dc9131ec1399034d3e83d2c6fb410b9467514",
+        "catalogVersion": "1.1.0",
+        "deliveryBlob": "1181d2dfc4291e5b55f88d4242f4822714da6d49",
+        "thumbnailBlob": "b48bd9bce60a01a196ae0a407a05a2ff87114a61",
+        "narrationBlob": "adb751ffc898021aa35667955cc73cdaf00adca5",
+        "derivativeBlob": "25808f04ec67340dbafb83e89cf3bb2ff56645c7",
+        "protocolBlob": "e16a47411c93ecfb7452190e9a8bd448b3a2d581",
+        "registryBlob": "f11997c01def694fb540e6836c79e28433711e60",
+        "hashType": "Observed Git blob SHA; not independently recomputed SHA256",
+        "actualUse": "Current canonical instructions and method sources retrieved; applied action-wide uncertainty hold, no duplicate dispatch and no production attestation; newer Dec30 exact direct chat OR email release approval; no spend or platform changes."
+      },
+      "calendar": {
+        "registryBlob": "f94a5f8303f260711a4ed5bab1b7ab037054bfbd",
+        "readmeBlob": "45fb83ccb2a450493e40ef4bb923e3906172db58",
+        "stateBlob": "a8e6544848f3a55ab478100557cdf9d1b7beca0c",
+        "revision": 2112,
+        "engine": "ACTIVE",
+        "ownEvent": "7bcc0a0e20aa490ab7261b5e863ce6c4_20270102",
+        "ownEtag": "3594233534592702",
+        "latestElapsed": "2027-01-02T06:23:26Z",
+        "nextSlot": "2027-01-02T07:23:26Z",
+        "scan": "Five private domain calls from earliest current action cursor/baseline to run start; 57/63/17/5/21=163 registered matches, all returned pages complete, zero mismatches on checked engine/action/runner/status fields. Not full contract or exact individual event read; no cursor advance or claim.",
+        "barriers": [
+          "storage-calendar-claim-20261213-r76-bzs2n9c6",
+          "resources-calendar-20261214-c63a6321",
+          "coord-calendar-recovery-20261216-031758",
+          "gs002-calendar-20261216-232700-recovery",
+          "turkey-calendar-20261221-224200",
+          "distribution-calendar-20261229-083700"
+        ],
+        "claimCreated": false,
+        "cursorAdvanced": false
+      },
+      "coordinator": {
+        "runId": "a8bc020a-e8f8-8333-bd14-e58775aa3216",
+        "completedAt": "2027-01-02T02:07:18.911807Z",
+        "enabled": true,
+        "ageMinutes": 311.52,
+        "dispatch": "No invocation; original recovery RECONCILE barrier retained; no uncertain retry.",
+        "acknowledgment": "Same coordinator result; no new acceptance."
+      },
+      "measurements": {
+        "completedRuns": 24,
+        "elapsedSeconds": 4589.891,
+        "averageMinutes": 3.187424305555555,
+        "engineeringRunId": "0ec03995-4ac8-832c-8357-bc034552a675",
+        "engineeringCompletedAt": "2027-01-02T06:30:50.229774Z",
+        "engineeringReported": "821003 to 32 characters in controlled test; six assertions reported passed. Previous Command checkpoint acceptance reported; independent repair acceptance/durable implementation pending.",
+        "engineeringDiagnosticBefore": 821003,
+        "engineeringDiagnosticAfter": 32,
+        "calendarStateReads": 2,
+        "calendarStateChars": 3940308,
+        "calendarStateDuplicateChars": 3940308,
+        "privateDocTextChars": 1535836,
+        "defect": "Large initial registry output truncated; repeated registry/state, policy, catalog and native peek reads due to initial broad output and result shape error; product search did not reduce nested edges correctly, so compact exact count queried separately. No duplicate live Calendar search. Avoidable repeated state alone 3940308 characters. No real credit conversion.",
+        "ownerInterventionRequests": 0,
+        "substantiveDeliverables": 0,
+        "duplicateDispatches": 0,
+        "additionalCashInitiated": 0,
+        "actualCreditSavings": "UNKNOWN"
+      },
+      "dadx": {
+        "activeProducts": 30,
+        "drafts": 4,
+        "precision": "EXACT",
+        "store": "0mbvzw-au.myshopify.com",
+        "checkout": "unverified",
+        "dadxMilestoneBlob": "ad63f00ecceccd9fe479c310060dde1b9ed5fb14",
+        "commercialBlob": "49dcde19a776617ebc2707b821af73201ef89885",
+        "escalation": "Existing escalations retained; coordinator exceeds 75m; no new board write or repeated alert."
+      },
+      "nextHighestValue": "Existing Engineering assignment: independently review and adopt bounded result compaction plus original-intent journal/finalization; one guarded canary, preserve receipts, rollback; compare real completed executions, not diagnostic fixtures. No competing rollout.",
+      "route": "Existing coordinator via private health ledger; new acknowledgment unobserved; no board writer.",
+      "limitations": [
+        "Live board endpoint inaccessible via web; GitHub current canonical fallback; no live method attestation.",
+        "Authenticated Gemini browser capability not exposed; no job dispatch or login restart. Shared operations read privately; Blue Angels R2 actual review-cut delivery already recorded, no duplicate edit.",
+        "Original receipt reconciliation, independent permanent repair acceptance, checkout and actual credit savings not verified.",
+        "GitHub and Shopify public status operational January 2; not private readiness."
+      ],
+      "rollback": {
+        "baselineBlob": "bc60c7b86028e31b08f3c95defd90a3ac31ae089",
+        "baselineRevision": 448,
+        "scope": "Remove/correct only this exact private health record using fresh CAS; preserve all unrelated concurrent records and prior claims."
       }
     }
   ]
